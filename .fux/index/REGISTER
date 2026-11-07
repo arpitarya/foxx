@@ -1,7 +1,7 @@
 # fux.register.v2	rules=5
 # loc	sha	decoder	[k=v ...]
 CHANGELOG.md	67544c070c5d3703fb9d38ced833669e23684964	prose
-CLAUDE.md	8b3b5c4df3aac209a394936c1d116b67d2b2ea98	prose
+CLAUDE.md	e905380223bf388f6f17bf441178c29646718006	prose
 README.md	4bdbb910a7d914c709ca0d9f256d090d695af5c6	prose
 archive/PLAN-v0.30.md	2e0ef4e71c9f6d31558cf644bbf0da82c0af9b1d	prose	archived=true
 archive/PRIORITY.md	7249a801980d585f6fcd43abc9bb6ebb05d82408	prose	archived=true
