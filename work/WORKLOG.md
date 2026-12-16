@@ -25,6 +25,43 @@ play: the worklog is the granular, per-exchange trail.
 
 
 
+
+
+
+## 2026-12-16 — W-306 built and closed; W-304 and W-308 closed  ·  Claude Code (Sonnet 5.5)
+
+- **Asked:** *"implement all the green items."* Agent-closable: W-307, W-306, W-304, W-281, W-308. The six `cowork` research items are Cowork's (CLAUDE.md).
+- **Done:** W-304 (nothing to build: v5.1.0/5.1.1 shipped; all 19 PyPI + 2 npm names verified at 5.1.1) and W-308 (SR-WORK-SESSION decision 15 amended, 0060/0069 re-stamped) closed. W-306 built end to end, Python and Node (see IMPLEMENTATION).
+- **Fixed on the way:** the resolver moved to core after `test_package_layers` refused `health`/`register` importing the reader; `test_the_freshness_gate_actually_consults_describers` patched the wrong module (`sr_lib` owns `changed_symbols`) and went red whenever `query/__init__.py` was dirty; the Node tune message still said `!` in `.fux/sources/`.
+- **Not done:** W-281 (DoD 5 needs a timed capture on a quiet shared machine). W-307 — see the end-of-turn reply for how far it got.
+- **Left for Arpit:** add `sr-owns.py` to `lockmaster.toml` `[checks]` (W-308 DoD 4); `origin/main` is behind and its CI red on stale ages already fixed locally — a push is his.
+
+## 2026-12-16 — W-306 and W-307 fully ruled, both ready to build  ·  Claude Code (Fable 5.2)
+
+- **Asked (voice):** *"Let's go one by one and we'll ratify all the questions."*
+- **Ruled, W-306 (documents turned off):** off beats a pin, doctor warns · no git email fails closed · the receipt records the email AND the matched rules (against the recommendation) · the email is read with one `git config` call and cached in memory only, never on disk.
+- **Ruled, W-307 (worktrees):** pending sources = git's worktree list + the config + lockmaster when present · own uncommitted edits win in every checkout · pending lane on by default (`--no-pending`) · merge preview parked · a worktree notes what main still says · ONE config file, local only, never committed (against the recommendation) — placed in the git common dir so every worktree shares it · lockmaster records read-only and optional · a missing local file means git's list only, a stated exception to L12.
+- **Done:** both items re-balled 🟢 `agent` and removed from the inbox; inbox ages recomputed. No code.
+- **Checked:** queue tests and `check-open-work-inbox.py` (bridge VM).
+- **Laws (Arpit: *"make sure laws are created. Everything that we discussed, we create laws for it"*):** **L15** — a document turned off is never shown, anywhere (SR-LAW-15, `0017`); **L16** — a checkout answers for itself (SR-LAW-16, `0018`); **L12 decision 3a** — the one per-machine file that may be absent. Both new laws are ruled and not built. Wired: SR-LAWS table and decisions 13–14, the register, `gen-laws.py` `LAW_ORDER`, `test_law_handles.py`, `test_sr_ownership.py`, the registry, root README's law list.
+- **`CLAUDE.md` changed, said out loud (SR-WORK-DOCS 7):** its generated law block gained the L15 and L16 lines, and two facts were corrected — the handles are `L0`–`L16`, the records run to SR-LAW-16. No instruction changed.
+- **W-308 filed (Arpit: *"Add a work item to fix it"*):** `test_sr_owns_hash` is red on three lockmaster kit hooks (`block-main.py`, `claim-guard.py`, `now-ledger.py`) whose owning records, SR-WORK-SESSION and SR-WORK-NOW, were not re-stamped after the November kit re-installs. Not caused by this session; it does not block a landing (`sr-owns.py` is not in lockmaster's checks).
+- **W-289 closed (Arpit: *"Go ahead and implement W289 … you go ahead and do it"*):** nothing was left to do — PyPI's JSON API shows all 14 hand-uploaded 4.1.1 plugin files already yanked. Row and inbox row removed, file moved to `archive/open/`, archive map row added, SR-PLUGINS' two links repointed, IMPLEMENTATION entry written. No PyPI action was taken by this session.
+- **L17 and `docs/commands.md` (Arpit: *"detailed documentation on how Fox works and what all commands are there. and how they can be used. And it should always be maintained"* → *"Create a law that the document should be maintained"*):** new `scripts/gen-commands.py` generates `docs/commands.md` from `fux.cli.build_parser()` — all 29 commands, arguments, every flag, hand-written usage examples; new `tests/test_commands_doc.py` (4 checks, green on Python 3.12); the handbook gained its 8 missing command rows; `lockmaster.toml [generated]` rebuilds the page at every landing; SR-LAW-17 (`0019`) written and wired. `CLAUDE.md`'s generated law block gained L17 (said out loud). ⚠ `gen-components.py --write` refused until the two new files are `git add`ed — the landing does it.
+- **Next:** Claude Code builds W-306, and W-307 phase 1 first; W-307 phase 2 creates SR-WORKTREES and files the parked merge preview's backlog row.
+## 2026-12-12 — W-307 filed: fux across worktrees (plan, not built)  ·  Claude Code (Fable 5.2)
+
+- **Asked:** diagrams of how fux works with one main index and many worktree indexes; then *"write a detailed plan and structure in workitem and once they are built the work item will update and create the SRs"*, with one place to name a worktree folder or each worktree, working through symlinks.
+- **Done:** **W-307** filed (🔴, seven questions first): five phases — skip other checkouts + hooks path, the worktree register (`.fux/config/worktrees.toml`, identity rule, symlink table, `fux worktrees`), the freshness overlay, the pending lane, Node + docs + records (a new SR-WORKTREES at phase 2). W-306: Q1 recorded as ruled silent (2026-12-10). Inbox ages recomputed. No code.
+- **Checked:** queue tests and `check-open-work-inbox.py` (bridge VM).
+- **Next:** Arpit answers W-307 Q1–Q7 and W-306 Q2–Q5; phase 1 of W-307 needs no ruling.
+## 2026-12-10 — W-306 filed: documents turned off (indexed, never shown)  ·  Claude Code (Opus 5.5)
+
+- **Asked (voice, then chat):** two features — on worktrees, only the updated copy of a document is fetched; and *"certain documents to be turned off … indexed, but never reply from those"*, conditionally on the git user email; *"It should go off everywhere"*; *"create a work item with all the details."*
+- **Done:** **W-306** filed (🔴, five questions first) with its inbox and open-items rows; the inbox's two stale ages recomputed (51d, 67d) so `test_open_work_is_not_stale` is green. No code.
+- **Found:** `tune.py`'s zero-priority refusal still points at `!` in `.fux/sources/`, retired by W-294 — folded into W-306. Worktrees: a non-dot nested worktree is indexed twice (tested); a symlink listed in `sources.yaml` is walked; `fux hooks install` inside a worktree writes hooks git never runs; refer's `current`/`stale` check runs after ranking. Measured on fux's corpus (cloud container): hashing every file per query 8.8 s, `git status` 20 ms warm, a stat check 13 ms.
+- **Checked:** queue tests 46 passed, 1 skipped; `check-open-work-inbox.py` clean (bridge VM).
+- **Next:** Arpit answers W-306's Q1–Q5; the worktree-freshness design (skip other checkouts, fix the hooks path, a per-worktree overlay) waits for his ruling before it is filed.
 ## 2026-10-26 — W-305 filed: ingest runs only in Rust, Python's ingest replaced  ·  Cowork (Opus 5.5)
 
 - **Asked:** how to re-set up fux as dogfood here (steps, plugins, decoders); why ingest is slow; whether Rust beats Python; then *"Let's design for it to be built on Rust. And Python will be replaced by Rust. The whole ingest part … would be only in Rust. Research, propose, create a work item. Ask me if there are any blockers."*

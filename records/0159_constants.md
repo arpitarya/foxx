@@ -8,10 +8,10 @@ status: accepted
 amended: 2026-10-24
 date: 2026-09-27
 feature: "`src/fux/constants.toml` and its two loaders"
-owns: [node/src/config/constants.mjs@916abe09cc01, src/fux/constants.py@e3b8a65f5c07, src/fux/constants.toml@412c8e6dbcca]
+owns: [node/src/config/constants.mjs@916abe09cc01, src/fux/constants.py@e3b8a65f5c07, src/fux/constants.toml@671056279c44]
 laws: [L10, L12]
 timestamp: 2026-09-27T00:00:00Z
-content_sha: a99136eb26ceb9df495f0107af90fdab4c8f93758f8a5c0c1b89ff9f47ac3958
+content_sha: 5e12a29b4485e839310f234f8287b3d66acc61c076dd71f6d75a0e72b2b34cdf
 ratifies: "W-225 — Arpit, 2026-09-27: fixed values go to 'another internal-to-code file for the rest of the values like SCHEMA, RULES_VERSION'; on the R5 scan the same day, a number fixed by a file format, protocol or algorithm is a fixed value too (R7)"
 ---
 
@@ -215,6 +215,8 @@ pattern. A consumer who wants other cues is I2, which is not built.
 **No decision here moved** (W-301, 2026-10-25): two tables added for [SR-PKG-INDEX](0166_pkg-index.md) decision 11 — `[pkg_location]` (the `pkg:` scheme and its two separators) and `[pkg_location_refusals]` (one set of words for Python and Node).
 
 **Another checkout (W-307 phase 1, [SR-LAW-16](0018_LAW-16-a-checkout-answers-for-itself.md)).** `constants.toml` gained `[checkouts]`: what marks a checkout (`.git`), where git runs hooks from (`commondir`, `hooks`, `core.hooksPath`), and the skip and doctor messages.
+
+**Documents turned off (W-306, [SR-LAW-15](0017_LAW-15-off-means-off.md)).** `constants.toml` gained the `[off]` table (the one git call, the config key it reads, its timeout), `[off_messages]`, and the `off_*` keys of `[sources_file]` and `[sources_messages]` — no literal of the feature lives in code.
 
 ### Consequences
 

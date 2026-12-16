@@ -230,6 +230,14 @@ dropped on 2026-10-25 because a reader who needs a product chatbot should not
 be talked out of one, and a reader who needs a committed index of their docs
 was being asked to evaluate the wrong axis.
 
+One more, said first because it is the one a security reviewer reads for:
+
+- **Access control.** `off:` in `.fux/sources.yaml` turns a document off — it stays in
+  the index and is never shown, for everyone or for askers whose git email matches
+  (`for`/`unless`). It **hides; it does not lock**: the file is still in the
+  repository and anyone can change their git email. Use the repository's own
+  permissions for a secret.
+
 Two more things fux does not do, said plainly because a buyer will ask:
 
 - **Semantic matching out of the box.** Ranking is lexical. "revert" does not

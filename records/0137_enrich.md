@@ -7,11 +7,11 @@ description: "`fux enrich` plans and validates; a coding agent generates. Fux ne
 status: accepted
 date: 2026-08-23
 feature: document enrichment — the deterministic halves fux owns, and the generation it refuses to own
-owns: [src/fux/correct.py@ec580d825bfb, src/fux/enrich.py@bdf3d2863f81, src/fux/templates/agents/ENRICH-SKILL.md@9279a34f85d7, node/src/correct.mjs@674182dced0e, node/test/pins.test.mjs@daebcdb98aac, src/fux/store/corrections.py@be66e8efb505, src/fux/store/enrichfile.py@2f1d9142b1b1]
+owns: [src/fux/correct.py@ec580d825bfb, src/fux/enrich.py@bdf3d2863f81, src/fux/templates/agents/ENRICH-SKILL.md@9279a34f85d7, node/src/correct.mjs@bf27e7cc495a, node/test/pins.test.mjs@daebcdb98aac, src/fux/store/corrections.py@be66e8efb505, src/fux/store/enrichfile.py@2f1d9142b1b1]
 laws: [L2, L3, L4, L5]
 supersedes: SR-ENRICHED
 timestamp: 2026-08-23T00:00:00Z
-content_sha: ee54e933a664590f64067090c96b10555912b30cc54d053544bdd88b7cdbbb4a
+content_sha: c6f0977a38cebc2af3852b24b80b7b28e446cb159a9a32c57aab0efbb5006d82
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->

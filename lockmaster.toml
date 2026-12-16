@@ -25,6 +25,8 @@ records = 'PY="$(git rev-parse --path-format=absolute --git-common-dir)/../.venv
 ".fux/index" = 'PY="$(git rev-parse --path-format=absolute --git-common-dir)/../.venv/bin/python" && FUX_NO_PROGRESS=1 PYTHONPATH=src "$PY" -m fux.cli ingest --no-fetch'
 "llms.txt" = 'PY="$(git rev-parse --path-format=absolute --git-common-dir)/../.venv/bin/python" && PYTHONPATH=src "$PY" -B scripts/gen-llms.py --write'
 "llms-full.txt" = 'PY="$(git rev-parse --path-format=absolute --git-common-dir)/../.venv/bin/python" && PYTHONPATH=src "$PY" -B scripts/gen-llms.py --write'
+# Law L17 (Arpit, 2026-12-16): the command reference is rebuilt from the CLI at every landing.
+"docs/commands.md" = 'PY="$(git rev-parse --path-format=absolute --git-common-dir)/../.venv/bin/python" && PYTHONPATH=src "$PY" -B scripts/gen-commands.py --write'
 
 [merge]
 "work/WORKLOG.md" = "append-newest-first"

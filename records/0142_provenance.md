@@ -8,11 +8,11 @@ status: accepted
 date: 2026-08-27
 ratified: 2026-08-27
 feature: answer provenance — the derivation, the receipt, the journal and verification
-owns: [src/fux/query/provenance.py@d769ffcf3cf4]
+owns: [src/fux/query/provenance.py@91224a607b75]
 laws: [L2, L4, L5, L9]
 ratifies: W-91
 timestamp: 2026-08-27T00:00:00Z
-content_sha: acf38340bb673d19f53ebbbc3478dd06157102c37eae32b1c0a61411789df954
+content_sha: e949cb4f59c691358d3107b5678471a31ed523d49f77b3f2de393912864f3be9
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -566,6 +566,8 @@ Provenance analyzes the question with the repo's identifier families, as the ran
 **No decision here moved** (W-278, 2026-10-13): the section term's form changed under `--why`'s `section` key ([SR-SECTIONS](0161_sections.md) decision 5); the key, its shape and its meaning — `λ · G` — are unchanged.
 
 **No decision here moved** (W-273 phase 2, 2026-10-13): the scan's section routes moved into `query/sections.py`; `--why`'s `section` key is unchanged.
+
+**Documents turned off (W-306, [SR-LAW-15](0017_LAW-15-off-means-off.md) decision 9).** When a rule took effect the receipt's `inputs.off` is `{email, rules: [[value, mode, patterns]]}`; absent means no rule applied. The receipt holds a personal email and is gitignored ([L9](0011_LAW-9-use-record.md)). `--why`'s `derivation.off` carries the same pair.
 
 ### Consequences
 

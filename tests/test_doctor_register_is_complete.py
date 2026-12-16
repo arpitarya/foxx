@@ -47,6 +47,8 @@ CONDITIONAL = {
     # W-299: both rows exist only when a `kind = "index"` package is pinned.
     "index packages": "`_index_packages` reports only when an index package is pinned",
     "merged corpus": "`_merged_corpus` reports only when an index package is pinned",
+    # W-306: reported only when `.fux/sources.yaml` has an `off:` rule.
+    "documents off": "`_documents_off` reports only when a document is turned off",
     "url daemon": "`_daemon` returns None unless a refresh daemon is configured",
     # W-233: the three rows about an INDEX need one; the parity row needs a [user] regex.
     "identifier families indexed": "`_identifiers` reports it only when an index exists",

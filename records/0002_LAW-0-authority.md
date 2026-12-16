@@ -7,10 +7,10 @@ description: "The constitutional law. A rule is stated in exactly one SR and eve
 status: accepted
 date: 2026-09-06
 feature: the authority of records — where a rule lives, which record wins, and who may amend one
-owns: [scripts/gen-laws.py@4cd2eb633a92, scripts/gen-components.py@d146ee4a28b1, tests/test_claude_md_laws.py@f68f17e068aa, tests/test_record_components.py@5559f217ae22]
+owns: [scripts/gen-laws.py@80989c2fb80d, scripts/gen-components.py@d146ee4a28b1, tests/test_claude_md_laws.py@f68f17e068aa, tests/test_record_components.py@5559f217ae22]
 laws: [L0]
 timestamp: 2026-09-06T00:00:00Z
-content_sha: 43c47ab8fc316776aef8e20f5880ab62377d32f7d925be796999642b43deeb15
+content_sha: 8830b43bf6e96a5b46c770bf8d6f0892679b90fd949f3b6db85f771531ff075f
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->

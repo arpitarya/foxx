@@ -14,7 +14,7 @@
 
 ## records
 
-- [SR-LAWS (0001) — the laws have exactly one home, and records cite it](https://raw.githubusercontent.com/arpitarya/fux/main/records/0001_LAWS.md): The non-negotiable constraints are normative in CLAUDE.md only; this record names them L0-L14 so a decision can cite one without restating it.
+- [SR-LAWS (0001) — the laws have exactly one home, and records cite it](https://raw.githubusercontent.com/arpitarya/fux/main/records/0001_LAWS.md): The non-negotiable constraints are normative in CLAUDE.md only; this record names them L0-L17 so a decision can cite one without restating it.
 - [SR-LAW-0 (0002) — L0 — SRs are the only source of truth, and the Law records outrank every other record](https://raw.githubusercontent.com/arpitarya/fux/main/records/0002_LAW-0-authority.md): The constitutional law. A rule is stated in exactly one SR and every other artifact links to it; the Law records outrank every other SR and a conflicting record is void in the conflicting part; a Law changes only on Arpit's ruling. Carries the describes/implements/enforces test that makes the source clause followable, and states plainly which half is gated and which is judgment.
 - [SR-LAW-1 (0003) — L1 — a retired SR is archived, never deleted](https://raw.githubusercontent.com/arpitarya/fux/main/records/0003_LAW-1-retired-records-archived.md): A standing record whose law, rule or subject is retired is MOVED to archive/records/, mirroring its path, in the change that retires it — with a row in archive/README.md, status: archived and a dated banner. It may be named, never cited. Superseded records are out of scope and are still rewritten or deleted in place.
 - [SR-LAW-2 (0004) — L2 — $0, FOSS-only](https://raw.githubusercontent.com/arpitarya/fux/main/records/0004_LAW-2-zero-cost.md): Why fux costs nothing and depends on nothing anyone must buy; the 2026-09-06 amendment that withdrew the zero-dependency guarantee while hardening the money clause; and the 2026-10-19 amendment that lets the committed repository, never the machine, choose an opt-in package.
@@ -30,6 +30,9 @@
 - [SR-LAW-12 (0014) — L12 — every value lives in a config file, never in code](https://raw.githubusercontent.com/arpitarya/fux/main/records/0014_LAW-12-values-live-in-config.md): No function, module constant or parameter default in fux's engine holds a value. A tunable value is read from a committed TOML file (fux.toml, .fux/config/tune.toml or another .fux/*.toml); a fixed engine value is read from one internal constants file shipped with the engine. Python and Node read the same key from the same file, and a missing file or key is a hard error that names it. Setup and its templates, tests, tools and scripts are the only places a literal value may sit.
 - [SR-LAW-13 (0015) — L13 — a ranking change ships only through the standing bar](https://raw.githubusercontent.com/arpitarya/fux/main/records/0015_LAW-13-the-standing-bar.md): One bar for every change meant to improve what fux ranks. The shape is fixed — gates, the change clearly helps the questions it targets, limited collateral on every other question, a net-positive whole set, and guardrails — and each pre-registration fills in only its parameters. One arm is decided, named before any number; a set already used to decide a mechanism may report another, never decide it. Tightening is free; loosening needs Arpit's ruling.
 - [SR-LAW-14 (0016) — L14 — work/MACHINE.md's budget section is always followed](https://raw.githubusercontent.com/arpitarya/fux/main/records/0016_LAW-14-machine-budget.md): The budget section of work/MACHINE.md binds every session and every agent — Claude Code or Cowork, main agent or sub-agent. Today it holds 5 GB of disk per project, all agents combined; past it, every further GB needs Arpit's approval before it is used. Only Arpit changes the number.
+- [SR-LAW-15 (0017) — L15 — a document turned off is never shown, anywhere](https://raw.githubusercontent.com/arpitarya/fux/main/records/0017_LAW-15-off-means-off.md): A repository may turn a document off: it stays in the index and is never shown, cited, pinned or linked from, on any surface, for every asker its rule matches. Off may depend on the asker's git email. It hides and never locks, it moves no other document's score, and every answer records who asked and which rules applied. Ruled by Arpit on 2026-12-10 and 2026-12-16; built by W-306.
+- [SR-LAW-16 (0018) — L16 — a checkout answers for itself; another checkout's work is shown only as pending](https://raw.githubusercontent.com/arpitarya/fux/main/records/0018_LAW-16-a-checkout-answers-for-itself.md): With git worktrees there is one committed index per checkout. A question reads only the index of the checkout it is asked from; fux never indexes another checkout's files. A checkout's own edited files are re-read at question time, so its latest bytes answer. What another worktree has changed is shown only beside the checkout's own results, labelled not merged. The list of a machine's worktrees is local and never committed. Ruled by Arpit on 2026-12-10, 2026-12-12 and 2026-12-16; built by W-307.
+- [SR-LAW-17 (0019) — L17 — every fux command is documented, and the documentation is maintained in the same change](https://raw.githubusercontent.com/arpitarya/fux/main/records/0019_LAW-17-the-docs-are-maintained.md): Every command fux has — what it does, its arguments, every flag and how it is used — is documented, and the documentation changes in the same change as the command. docs/commands.md is generated from the CLI itself, held equal by a test and rebuilt at every landing; every command carries usage examples the real CLI parses; the handbook's command tables name every command. Ruled by Arpit on 2026-12-16.
 
 ---
 
@@ -154,6 +157,7 @@ git add .fux fux.toml && git commit -m "Add fux index"
 That's it. Your teammates, their editors, your CI and their agents now get the same answers from a plain `git clone`.
 
 - **What gets indexed** is listed in `.fux/sources.yaml` (`README.md` and `docs` to start). Anything you don't want indexed goes in `.fux/.fuxignore`.
+- **A document you want indexed but never shown** goes under `off:` in `.fux/sources.yaml` — `fux add docs/salary.md --off`, or `--off-for '*@contractor.com'` / `--off-unless '*@corp.com'` to follow the asker's git email. It stays in the index, is never shown, cited or linked from on any surface, and moves no other document's score. ⚠ **It hides; it does not lock** — the file is still in the repository and anyone can change their git email. It is not access control.
 - **`fux ingest`** reports what it did: `ingested 3 docs (3 changed, 0 carried forward), 0 not indexed, 0 skipped, 3 shards written`.
 - **`fux doctor`** checks the setup. It's read-only and offline.
 
@@ -335,7 +339,10 @@ Every decision of record lives in the [SR register](records/README.md) ([SR-LAWS
 [L11 the sealed answer key is closed to Claude](records/0013_LAW-11-sealed-answer-key.md) ·
 [L12 every value lives in a config file](records/0014_LAW-12-values-live-in-config.md) ·
 [L13 a ranking change ships only through the standing bar](records/0015_LAW-13-the-standing-bar.md) ·
-[L14 the machine budget is always followed](records/0016_LAW-14-machine-budget.md).
+[L14 the machine budget is always followed](records/0016_LAW-14-machine-budget.md) ·
+[L15 a document turned off is never shown, anywhere](records/0017_LAW-15-off-means-off.md) ·
+[L16 a checkout answers for itself](records/0018_LAW-16-a-checkout-answers-for-itself.md) ·
+[L17 every command is documented, and the docs are maintained](records/0019_LAW-17-the-docs-are-maintained.md).
 The laws were renumbered on 2026-09-28; an older document is read through [SR-LAWS](records/0001_LAWS.md) decision 2a.
 
 </details>
@@ -1400,6 +1407,7 @@ records/            THE STANDING RECORDS — the register, TEMPLATE.md, SR-LAWS 
                     since 2026-09-13, and in the OKF bundle from wherever it sits
 docs/               WHAT THE PROJECT IS
   GLOSSARY.md       every recurring term, defined once
+  commands.md                   every command, every flag, usage examples — generated from the CLI (L17)
   how-fux-is-used.md            the five usage stories — the README's long form, for marketing and adoption
   publish-an-index-package.md   the package author's recipe: ingest, `fux pack`, ship
   index.md          the OKF bundle root — this file
@@ -1444,6 +1452,7 @@ gating rule stands for every milestone after it**
 * [Machine notes](../work/MACHINE.md) - what breaks on which surface, and why.
 * [Doc registry](../records/0067_WORK-registry.md) - maintained docs, update triggers, last-verified dates.
 * [Glossary](GLOSSARY.md) - recurring terms, defined once.
+* [Commands](commands.md) - every fux command, its arguments, every flag and usage examples; generated from the CLI, so it always matches the code (law L17).
 * [How fux is used](how-fux-is-used.md) - five stories: terminal, pull request, coding agent, a package shipping its own index, search with no AI; what fux is not; how to describe it.
 * [Publish an index package](publish-an-index-package.md) - the author's recipe: ingest, `fux pack`, ship in the wheel and the npm tarball.
 
@@ -2762,6 +2771,9 @@ numbering and nothing else — read the law itself in its own `SR-LAW-n` record.
 | **L12** | Every value lives in a config file, never in code — tunables in the consumer's TOML, fixed values in the engine's constants file; a missing key is an error | [SR-LAW-12](0014_LAW-12-values-live-in-config.md) |
 | **L13** | A ranking change ships only through the standing bar — helps its target by the paired floor, limited collateral, net positive, guardrails; one decided arm; fresh data | [SR-LAW-13](0015_LAW-13-the-standing-bar.md) |
 | **L14** | The machine budget is always followed — `work/MACHINE.md`'s budget section binds every session and agent: 5 GB of disk per project, all agents combined; every GB past it needs Arpit's approval | [SR-LAW-14](0016_LAW-14-machine-budget.md) |
+| **L15** | A document turned off is never shown, anywhere — it stays indexed, hides and never locks, may depend on the asker's git email, and moves no other document's score | [SR-LAW-15](0017_LAW-15-off-means-off.md) |
+| **L16** | A checkout answers for itself — one index per checkout, its own edits win, another worktree's change is shown only as pending, and the worktree list is local and never committed | [SR-LAW-16](0018_LAW-16-a-checkout-answers-for-itself.md) |
+| **L17** | Every fux command is documented, and the documentation is maintained in the same change — `docs/commands.md` generated from the CLI, usage examples the CLI parses, the handbook names every command | [SR-LAW-17](0019_LAW-17-the-docs-are-maintained.md) |
 
 **Two laws retired before the 2026-09-28 renumber carry an `ex-` handle in live
 text** (decision 2a): `ex-L5`, hashed display meta (retired 2026-09-20,
@@ -2787,7 +2799,7 @@ one line each from the record's title, L11 whole — rendered by
 
 ```mermaid
 flowchart TD
-    N["SR-LAWS<br/>(this record — the handles L0..L14)"]
+    N["SR-LAWS<br/>(this record — the handles L0..L17)"]
     W["SR-LAW-0 … SR-LAW-13<br/>(each STATES one law)"]
     L["CLAUDE.md §Non-negotiable constraints<br/>(GENERATED · test-bound · not the source)"]
     A["SR-RECORD"]
@@ -2807,7 +2819,7 @@ flowchart TD
 <summary><b>ASCII twin</b> — the same diagram, for terminals, diffs, and any reader without a Mermaid renderer</summary>
 
 ```text
-                    SR-LAWS          <-- this record: the handles L0..L14
+                    SR-LAWS          <-- this record: the handles L0..L17
                         |
         +---------------+---------------+---------------+
         v               v               v               v
@@ -2853,7 +2865,7 @@ record**, and `CLAUDE.md` carries a generated, test-bound view of all fourteen. 
 strike-through is deliberate: the sentence is what several live citations point
 at, and deleting it would make them resolve to nothing.
 
-**2. This record assigns the handles L0–L14, dense, in the order of the table
+**2. This record assigns the handles L0–L17, dense, in the order of the table
 above.** ⚠ **Amended 2026-09-28 on Arpit's ruling** (Cowork, W-234):
 *"law 13 … renumber it to law 1, renumber rest of them, then law 7 which says
 python 311, change it to Python 312 and create a new law for node similar to
@@ -3177,6 +3189,29 @@ same change that added L13.
 no citation moves. The record is [SR-LAW-14](0016_LAW-14-machine-budget.md),
 file `0016`. Arpit asked for a law so that no session can decide on its own to
 spend past the budget — past it, every GB is his to approve.
+
+**13. L15 was added on 2026-12-16 (Arpit, voice): a document turned off is
+never shown, anywhere.** A new handle at the end of the table, so no citation
+moves. The record is [SR-LAW-15](0017_LAW-15-off-means-off.md), file `0017`.
+Arpit asked for laws for everything ruled that day (*"Everything that we
+discussed, we create laws for it"*); "off" is a promise about every surface fux
+has or gains, so it has to outrank the session that adds the next one.
+
+**14. L16 was added on 2026-12-16 (Arpit, voice): a checkout answers for
+itself, and another checkout's work is shown only as pending.** A new handle at
+the end of the table. The record is
+[SR-LAW-16](0018_LAW-16-a-checkout-answers-for-itself.md), file `0018`. The same
+ruling amended [L12](0014_LAW-12-values-live-in-config.md) with decision 3a —
+the one per-machine file that may be absent. ⚠ **Both laws are ruled and not
+yet built**: W-306 builds L15, W-307 builds L16.
+
+**15. L17 was added on 2026-12-16 (Arpit, voice): every fux command is
+documented, and the documentation is maintained in the same change.** A new
+handle at the end of the table. The record is
+[SR-LAW-17](0019_LAW-17-the-docs-are-maintained.md), file `0019`. Arpit asked
+for detailed documentation of every command and *"Create a law that the document
+should be maintained"*; unlike L15 and L16 it is built the day it is ruled —
+`scripts/gen-commands.py` and `tests/test_commands_doc.py`.
 
 ### Consequences
 
@@ -6680,7 +6715,7 @@ Amending a law needs Arpit's ruling, named in this record
 ([SR-LAW-0](0002_LAW-0-authority.md) decision 3).
 
 <!-- LAW-TEXT:BEGIN L12 -->
-- **L12** · **Every value lives in a config file, never in code.** A *tunable* value — a weight, threshold, limit, timeout, TTL or sample size — is read from a committed TOML file: `fux.toml`, `.fux/config/tune.toml`, or another `.fux/*.toml`. A *fixed* engine value — a schema id, a format or rules version, the shard count, an artefact file name — is read from the engine's internal constants file, `src/fux/constants.toml`, shipped inside both distributions. Python and Node read the same key from the same file. **A missing file or key is a hard error that names it; no module constant, function body or parameter default supplies a fallback.** The only places a literal value may sit are `setup.py` and `src/fux/templates/`, which write the config files, and `tests/`, `tests_e2e/`, `tools/` and `scripts/`.
+- **L12** · **Every value lives in a config file, never in code.** A *tunable* value — a weight, threshold, limit, timeout, TTL or sample size — is read from a committed TOML file: `fux.toml`, `.fux/config/tune.toml`, or another `.fux/*.toml`. A *fixed* engine value — a schema id, a format or rules version, the shard count, an artefact file name — is read from the engine's internal constants file, `src/fux/constants.toml`, shipped inside both distributions. Python and Node read the same key from the same file. **A missing file or key is a hard error that names it; no module constant, function body or parameter default supplies a fallback.** **One exception, by name:** a per-machine file that is never committed and so never arrives with a clone — today only the worktree register of [L16](0018_LAW-16-a-checkout-answers-for-itself.md) — may be absent, and absent means what its law states; such a file that exists with a key missing is still a hard error. The only places a literal value may sit are `setup.py` and `src/fux/templates/`, which write the config files, and `tests/`, `tests_e2e/`, `tools/` and `scripts/`.
 <!-- LAW-TEXT:END L12 -->
 
 ### Context
@@ -6742,6 +6777,22 @@ key. No module constant, function body or parameter default supplies a value in
 its place. `fux doctor` reports every missing key in one pass; `fux setup` and
 `fux doctor --fix` write missing keys from the packaged template, and nothing
 else writes them.
+
+**3a. One exception: a per-machine file that never arrives with a clone — ruled
+by Arpit, 2026-12-16** (voice): *"Yes, write that exception."* Decision 3
+assumes the file is committed, so a clone always has it. The worktree register
+of [L16](0018_LAW-16-a-checkout-answers-for-itself.md) is local only and never
+committed, so a hard stop there would break every fresh clone for a file that
+is never shared.
+
+- **Absent means what the file's own law states**, written there and nowhere
+  else — for the worktree register, *git's own worktree list only* (L16
+  decision 12). That sentence is a rule in a record, not a default in code.
+- **`fux doctor --fix` writes the file with every key**, as it does any other.
+- **A file that EXISTS with a key missing is still a hard error.** The exception
+  is for absence of the whole file, never for a silent default inside one.
+- **The exception is closed at one file, by name.** A second per-machine file
+  needs its own ruling and its own line here.
 
 **4. Python and Node read the same key from the same file.** Neither plane
 carries its own copy of a value. Byte equality between the planes follows from
@@ -7335,3 +7386,439 @@ holds if it outranks the session that wants to exceed it — so it is a law.
 **Code** — [`.claude/hooks/disk-budget.py`](../.claude/hooks/disk-budget.py)
 
 **Project docs** — [`work/MACHINE.md`](../work/MACHINE.md)
+
+---
+
+Source: https://raw.githubusercontent.com/arpitarya/fux/main/records/0017_LAW-15-off-means-off.md
+
+# SR-LAW-15 — L15 — a document turned off is never shown, anywhere
+
+## §1 — For humans
+
+**The law (L15).**
+
+> **A document turned off is never shown — anywhere.** It stays in the index. It is never shown, cited, pinned or linked from, on any surface fux has, for every asker its rule matches. Off may depend on who is asking, by git email. **It hides; it never locks.**
+
+**Ruled by Arpit, 2026-12-10:** *"I want certain documents to be turned off, and even though they are indexed, but never reply from those."* — *"It should go off everywhere."* On 2026-12-16 he ruled the five open questions one by one, and then: *"make sure laws are created. Everything that we discussed, we create laws for it."*
+
+**Why it is a law and not a feature note.** "Off" is a promise about every surface fux has now and every one it gains later. A surface built next year by a session that never read the work item would leak a turned-off document — unless the rule outranks that session.
+
+```mermaid
+flowchart LR
+    Q["a question, from one asker"] --> R["rank every document<br/>(off ones still count in the statistics)"]
+    R --> F{"off for this asker?"}
+    F -->|no| S["shown"]
+    F -->|yes| H["never shown — the next result moves up"]
+    H --> W["the answer records who asked<br/>and which rules applied"]
+```
+
+<details>
+<summary><b>ASCII twin</b></summary>
+
+```text
+   a question, one asker --> rank every document --> off for this asker?
+                                                       no:  shown
+                                                       yes: never shown; the next result moves up
+                                                            the answer records who asked and which rules applied
+```
+
+</details>
+
+**Built (W-306, 2026-12-16)** on every surface except the pending lane, which is [W-307](../work/open/W-307-worktrees.md)'s ([L16](0018_LAW-16-a-checkout-answers-for-itself.md)). Its tests are `tests/query/test_off.py`, `tests/query/test_off_node_twin.py`, `tests/serve/test_off_routes.py` and `tests_e2e/test_off_verb.py`.
+
+---
+
+## §2 — For agents
+
+### Context
+
+Until this law, fux had one way to keep a document out of an answer: keep it out
+of the index (`.fux/.fuxignore`). That removes its terms, its statistics and its
+edges for everybody. Arpit asked for something else — a document that is **in**
+the index and is **never shown** — and for it to depend on who asks.
+
+<!-- LAW-TEXT:BEGIN L15 -->
+- **L15** · **A document turned off is never shown — anywhere.** A document a repository turns off stays in the index and is never shown, cited, pinned or linked from, on any surface, for every asker its rule matches. Off is declared in `.fux/sources.yaml` and read at question time, and it may depend on the asker's git email. **It hides and never locks** — it is not access control and is never presented as one. Turning a document off moves no other document's score, and every answer records who asked and which rules applied.
+<!-- LAW-TEXT:END L15 -->
+
+### Decision
+
+1. **Off is not exclude.** `.fux/.fuxignore` keeps a file out of the index. An
+   off document is in the index — terms, statistics, edges — and is never
+   shown. Switching it on or off needs no re-ingest.
+2. **Off means off everywhere** (Arpit, 2026-12-10). Every surface that shows,
+   cites, pins or links a document honours it: `ask`, `find`, `answer` and the
+   refer plane, pins, graph neighbours, the explorer, the MCP tools, the
+   language server, and the pending lane of
+   [L16](0018_LAW-16-a-checkout-answers-for-itself.md). **A surface added later
+   honours it in the change that adds it.**
+3. **An off document's links go silent** (Arpit, 2026-12-10). Its out-edges and
+   anchor text stop helping the documents they point to. Accepted cost: a
+   target whose main linker is off may rank lower.
+4. **Off beats a pin** (Arpit, 2026-12-16). A document that is pinned and off is
+   not shown, and `fux doctor` warns about the conflict.
+5. **Off may depend on the asker's git email** (Arpit, 2026-12-10) — a plain
+   entry is off for everyone; `for` turns it off when the email matches;
+   `unless` turns it off when it does not.
+6. **No git email fails closed** (Arpit, 2026-12-16). `for` rules do not match,
+   `unless` rules do, and a plain off is unaffected.
+7. **It hides; it never locks** (Arpit, 2026-12-10). The file is still in the
+   repository and anyone can change their git email. Every document that
+   describes this feature says so in those words.
+8. **Turning a document off moves no other document's score.** Corpus
+   statistics keep counting it; only membership of the results changes, and the
+   next result moves up.
+9. **Every answer records who asked and which rules applied** (Arpit,
+   2026-12-16, against the recommendation to record the rules alone): the
+   provenance receipt carries the asker's email and every matched rule, so a
+   difference between two people's answers can be traced. The receipt holds a
+   personal email and is never committed
+   ([L9](0011_LAW-9-use-record.md)).
+10. **The email is read with one git command and held in memory only** (Arpit,
+    2026-12-16). Nothing about it is written to disk. A long-running server
+    re-reads it when the git configuration it came from changes.
+11. **The same inputs give the same answer** ([L4](0006_LAW-4-deterministic.md)):
+    the index, `.fux/sources.yaml` and the asker's email. The email is the third
+    input, and decision 9 is what makes it visible.
+
+### Consequences
+
+- Two people can get different answers to one question from one committed
+  index. That is the feature; decision 9 is its audit trail.
+- A team cannot use this to keep a secret. Decision 7 says so wherever the
+  feature is described.
+- Every new surface owes one check. Decision 2 puts that in the change that
+  adds the surface.
+
+### Alternatives considered
+
+- **A zero weight in `tune.toml`** — refused: that table reweights, and zero
+  there was already refused as "exclude". Off is a third thing.
+- **A flag written into the committed index record** — refused: a config line
+  would rewrite committed bytes, and the email condition cannot be committed at
+  all.
+- **Hidden from answers only, still listed in search** — refused by Arpit:
+  *"It should go off everywhere."*
+- **The receipt records the rules and not the email** — recommended, and
+  overruled by Arpit (decision 9).
+- **A disk cache for the email** — refused by Arpit for memory only: a stale
+  disk cache shows one person another person's view.
+
+### Reference (required)
+
+- [W-306](../archive/open/W-306-documents-turned-off.md) — the build, its
+  definition of done and its tests (closed 2026-12-16; archived).
+- [SR-SOURCES](0116_url-list.md) — where the off list is declared.
+- [SR-RANKING](0111_ranking.md) — the one scorer an off document leaves by.
+- [SR-PROVENANCE](0142_provenance.md) — the receipt of decision 9.
+
+### Veto condition
+
+**Reopen this decision if:** a document that is off for an asker reaches that asker on any surface.
+
+**How to check it:** run the four test files named in §1 — a turned-off document appears on no surface for a matched asker, and every other document's score is byte-identical with and without the off list.
+
+---
+
+## References
+
+**Records** — [SR-LAW-4](0006_LAW-4-deterministic.md) · [SR-LAW-9](0011_LAW-9-use-record.md) · [SR-LAW-16](0018_LAW-16-a-checkout-answers-for-itself.md) · [SR-SOURCES](0116_url-list.md) · [SR-RANKING](0111_ranking.md) · [SR-PROVENANCE](0142_provenance.md)
+
+**Project docs** — [`work/open/W-306-documents-turned-off.md`](../archive/open/W-306-documents-turned-off.md)
+
+---
+
+Source: https://raw.githubusercontent.com/arpitarya/fux/main/records/0018_LAW-16-a-checkout-answers-for-itself.md
+
+# SR-LAW-16 — L16 — a checkout answers for itself; another checkout's work is shown only as pending
+
+## §1 — For humans
+
+**The law (L16).**
+
+> **A checkout answers for itself.** A question reads only the index of the checkout it is asked from. fux never indexes another checkout's files. A checkout's own latest edits are what answer. What another worktree has changed is shown only **beside** the answer, labelled **not merged** — never as the answer.
+
+**Ruled by Arpit, 2026-12-10:** *"I am in the main branch and I ask what is the latest node version. Now in main it says 18 … in the edited one it says node 20 … the answer should be that it is node 20 but the PR is yet to be merged."* Re-ingesting before every question: *"I don't think that is possible … an AI agent is working on five, six work trees in parallel."* On 2026-12-16 he ruled the eight open questions one by one, and then asked for laws.
+
+**Why it is a law.** Agents create worktrees by the dozen. Without a rule that outranks them, one document gets indexed twice, an agent answers from a copy it has already changed, and a change nobody has merged reads as the truth.
+
+```mermaid
+flowchart TD
+    Q["a question, asked in one checkout"] --> I["read THIS checkout's index"]
+    I --> E{"own files edited<br/>since they were indexed?"}
+    E -->|yes| O["re-read them now — the edit answers"]
+    E -->|no| A["answer from the index"]
+    O --> A
+    A --> P{"another worktree<br/>changed these documents?"}
+    P -->|yes| L["shown beside the answer:<br/>pending, not merged"]
+    P -->|no| D["done"]
+```
+
+<details>
+<summary><b>ASCII twin</b></summary>
+
+```text
+   a question, asked in one checkout
+        |
+   read THIS checkout's index
+        |
+   own files edited since indexed?  -- yes --> re-read them now; the edit answers
+        |
+   answer
+        |
+   another worktree changed these documents?  -- yes --> shown beside: pending, not merged
+```
+
+</details>
+
+⚠ **Not built yet.** The mechanism is [W-307](../work/open/W-307-worktrees.md), in five phases. This record binds the design from the day it is ruled.
+
+---
+
+## §2 — For agents
+
+### Context
+
+`.fux/index/` is committed, so every checkout of a repository carries the index
+of its own branch, and `.fux/runtime/` is per checkout. Three things followed,
+all found on 2026-12-10: a worktree in a non-dot folder inside the repository is
+indexed twice by the checkout above it; a worktree answers from the index of its
+branch point until something re-indexes it; and nothing tells a question in
+`main` that a worktree has already changed the document it is citing.
+
+<!-- LAW-TEXT:BEGIN L16 -->
+- **L16** · **A checkout answers for itself.** A question reads only the index of the checkout it is asked from; fux never indexes another checkout's files and never chooses between indexes. A file edited since it was indexed is re-read at question time, so a checkout's own latest bytes are what rank and what is cited — in every checkout, `main` included — and no committed index byte changes for it. What another worktree of the same repository has changed is shown only beside the checkout's own results, always labelled not merged, and never as the current answer. **The list of a machine's worktrees is local and is never committed.**
+<!-- LAW-TEXT:END L16 -->
+
+### Decision
+
+1. **One committed index per checkout, and a question reads its own.** There is
+   no step that compares indexes or picks one.
+2. **Ingest never walks into another checkout** (Arpit, 2026-12-10). A directory
+   holding its own `.git` entry is not entered, and a `sources.yaml` path that
+   resolves into another checkout is skipped and reported. The skip is never
+   written into a committed file.
+3. **Re-ingesting before every question is refused** (Arpit, 2026-12-10). The
+   cost of freshness grows with a checkout's own edits, never with the corpus or
+   the number of worktrees.
+4. **A checkout's own uncommitted edits win, in every checkout, `main`
+   included** (Arpit, 2026-12-16). The file's hash against its index record
+   decides what changed; a clock may only choose which files to re-hash
+   ([L4](0006_LAW-4-deterministic.md)). The re-indexed copies live in
+   `.fux/runtime/` and are never committed.
+5. **Another worktree's change is "pending" and is never the answer.** It is
+   shown in a lane beside the asking checkout's results, labelled not merged.
+   The asking checkout's own results are byte-identical with and without it.
+6. **Pending changes come from three sources** (Arpit, 2026-12-16): git's own
+   worktree list, the local worktree register, and lockmaster's change records
+   when they exist. **Not** branches without a worktree, and **not** GitHub pull
+   requests ([L5](0007_LAW-5-offline-by-default.md)).
+7. **The pending lane is on by default** whenever something is pending (Arpit,
+   2026-12-16); `--no-pending` turns it off for one question.
+8. **Inside a worktree the lane points the other way** (Arpit, 2026-12-16): it
+   says what `main` still says.
+9. **Only a checkout of this same repository counts as a worktree.** A path is
+   resolved to its real location and accepted only if its git directory leads
+   to this repository's common git directory. fux never reads another
+   repository because its path was typed.
+10. **Symlinked worktrees work** (Arpit, 2026-12-12). A worktree folder, an
+    entry inside it and a single worktree path may each be a symlink; identity
+    is the real path, so a worktree reachable two ways is one worktree.
+11. **The worktree register is one file, local only, never committed** (Arpit,
+    2026-12-16, against the recommendation of a committed file plus a local
+    one): *"work trees are only for local setup. They don't need to be tracked
+    in Git."* It names folders that hold worktrees, or worktrees one by one. It
+    lives in the git common directory, the one place every worktree of a
+    repository on a machine shares. **No folder name is hard-coded** — one
+    person's convention is an entry that person writes.
+12. **A missing register means git's own list only** (Arpit, 2026-12-16), and
+    `fux doctor --fix` writes the file. This is the exception
+    [L12](0014_LAW-12-values-live-in-config.md) decision 3a states: the file
+    never arrives with a clone. A register that exists with a key missing is
+    still a hard error.
+13. **lockmaster's records are read-only and optional** (Arpit, 2026-12-16).
+    When present, a pending entry names its work item and status; without
+    lockmaster everything works from decision 6's other two sources.
+14. **The merge preview is parked** (Arpit, 2026-12-16) — answering as if a
+    worktree had already landed is not part of this law.
+15. **A document turned off stays off in the pending lane**
+    ([L15](0017_LAW-15-off-means-off.md) decision 2).
+
+### Consequences
+
+- A question in `main` learns that a newer version exists without being told it
+  is the truth.
+- A fresh clone works with no worktree configuration at all (decision 12).
+- Every question pays a small check of its own files, and of the files other
+  worktrees claim. W-307 measures that before it builds the lane.
+- **What it cannot do:** it stops another *repository*, not a far-diverged
+  *branch*. The lane names the branch so a reader can judge.
+
+### Alternatives considered
+
+- **Re-ingest before every question** — refused by Arpit (decision 3).
+- **Pick the newest copy across checkouts by timestamp** — refused: the answer
+  would depend on the clock, and on a branch nobody has merged.
+- **Merge pending changes into the results** — refused: an unmerged change
+  would read as current.
+- **A committed worktree list** — recommended as one of two files, and overruled
+  by Arpit (decision 11).
+- **A hard stop when the register is missing** — refused by Arpit (decision 12):
+  it would break every fresh clone for a file that is never shared.
+
+### Reference (required)
+
+- [W-307](../work/open/W-307-worktrees.md) — the build, in five phases, with
+  the evidence and the measurements.
+- [SR-LAW-12](0014_LAW-12-values-live-in-config.md) decision 3a — the exception
+  decision 12 uses.
+- [SR-WORK-CLEANUP](0070_WORK-cleanup.md) — what removes a finished worktree.
+
+### Veto condition
+
+**Reopen this decision if:** a checkout answers from another checkout's bytes without the "not merged" label, or one document is indexed twice because a worktree sat inside the repository.
+
+**How to check it:** W-307's definition of done, items 1, 5, 6 and 7 — a nested or symlinked worktree is never indexed by another checkout; an uncommitted edit is what ranks in its own checkout; with no worktree and no edit every output is byte-identical; and from `main` a worktree's change appears only in the pending lane.
+
+---
+
+## References
+
+**Records** — [SR-LAW-4](0006_LAW-4-deterministic.md) · [SR-LAW-5](0007_LAW-5-offline-by-default.md) · [SR-LAW-12](0014_LAW-12-values-live-in-config.md) · [SR-LAW-15](0017_LAW-15-off-means-off.md) · [SR-WORK-CLEANUP](0070_WORK-cleanup.md)
+
+**Project docs** — [`work/open/W-307-worktrees.md`](../work/open/W-307-worktrees.md)
+
+---
+
+# SR-LAW-17 (0019) — L17 — every fux command is documented, and the documentation is maintained in the same change
+
+Source: https://raw.githubusercontent.com/arpitarya/fux/main/records/0019_LAW-17-the-docs-are-maintained.md
+
+<!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
+
+**Owns** — the components this record decides:
+
+- [`scripts/gen-commands.py`](../scripts/gen-commands.py) · file
+- [`tests/test_commands_doc.py`](../tests/test_commands_doc.py) · file
+
+<!-- COMPONENTS-END -->
+
+# SR-LAW-17 — L17 — every fux command is documented, and the documentation is maintained in the same change
+
+## §1 — For humans
+
+**The law (L17).**
+
+> **Every fux command is documented, and the documentation is maintained in the same change as the command.** What each command does, its arguments, every flag and how it is used — kept true by generating it from the CLI itself, and by tests that fail when it falls behind.
+
+**Ruled by Arpit, 2026-12-16 (voice):** *"I want a doc detailed documentation on how Fox works and what all commands are there. and how they can be used. And it should always be maintained."* — then: *"Create a law that the document should be maintained."*
+
+**Why it is a law.** Documentation goes stale one forgotten change at a time. On the day this law was written, the handbook's command tables were missing eight of the twenty-nine commands — `correct`, `inspect`, `lexical`, `observers`, `output`, `pack`, `serve` and `verify` — and listed fewer than half of the flags. Nobody had decided to leave them out; nothing stopped it.
+
+```mermaid
+flowchart LR
+    C["a change to a command<br/>(new verb, new flag, renamed, removed)"] --> G["regenerate docs/commands.md<br/>from the CLI"]
+    C --> H["update the handbook row<br/>and the usage examples"]
+    G --> T{"tests/test_commands_doc.py"}
+    H --> T
+    T -->|green| L["lands"]
+    T -->|red| X["does not land"]
+```
+
+<details>
+<summary><b>ASCII twin</b></summary>
+
+```text
+   a change to a command --+--> regenerate docs/commands.md from the CLI --+
+                           +--> update handbook row + usage examples ------+--> test: green -> lands
+                                                                                     red   -> does not land
+```
+
+</details>
+
+---
+
+## §2 — For agents
+
+### Context
+
+fux had a long-form handbook (`docs/handbook.html`) and five usage stories
+(`docs/how-fux-is-used.md`), both hand-written, and no reference that listed
+every command and flag. The handbook's registry trigger said *"a verb … changes"*
+— a rule with no check behind it, and it had drifted.
+
+<!-- LAW-TEXT:BEGIN L17 -->
+- **L17** · **Every fux command is documented, and the documentation is maintained in the same change as the command.** [`docs/commands.md`](../docs/commands.md) lists every command, its arguments, every flag and usage examples; it is generated from the CLI by `scripts/gen-commands.py`, held equal by a test and rebuilt at every landing, so it cannot fall behind the code. Every command has usage examples that the real CLI parses, and [the handbook](../docs/handbook.html)'s command tables name every command. A change that adds, removes, renames or changes a command or a flag updates all of them in that same change.
+<!-- LAW-TEXT:END L17 -->
+
+### Decision
+
+1. **`docs/commands.md` is the complete command reference, and it is generated.**
+   `scripts/gen-commands.py` reads `fux.cli.build_parser()` — the parser the CLI
+   actually runs — and writes every command, its arguments, every flag and its
+   help text. Flags most commands share are documented once, at the top.
+2. **How each command is used is hand-written, and required.** The generator's
+   `EXAMPLES` table holds usage lines for every command. A command without
+   examples, or an example the real CLI rejects, fails the test.
+3. **Every command is placed in a reader's group** (set up, index, ask, explore,
+   improve, serve, share). A new command is never filed in a catch-all.
+4. **The handbook's command tables name every command.** The handbook stays the
+   long-form guide — *why* each command exists and how the pieces fit — and it
+   links to `docs/commands.md` for the full flag list.
+5. **Same change, always.** A change that adds, removes, renames or changes a
+   command or a flag regenerates `docs/commands.md` and updates the examples and
+   the handbook row in that change. A help string that is wrong is fixed in the
+   CLI, never in the generated page.
+6. **Three gates, each mechanical.**
+   [`tests/test_commands_doc.py`](../tests/test_commands_doc.py) checks decisions
+   1–4 on every run of the unit suite (CI runs it on every change);
+   `lockmaster.toml [generated]` rebuilds `docs/commands.md` at every landing, so
+   `main`'s page matches `main`'s CLI; and the doc registry names the three
+   documents with this law as their trigger.
+7. **What the tests cannot check stays a duty.** Whether the handbook's prose
+   still describes what a command does, and whether `docs/how-fux-is-used.md`'s
+   stories still hold, is judgement. The session that changes a command re-reads
+   both (law zero's third obligation).
+
+### Consequences
+
+- The command reference can no longer drift from the code: the drift is a red
+  test.
+- Adding a command now costs three small edits — the verb, its examples, its
+  handbook row — and the test names whichever is missing.
+- The generator imports the CLI, so it runs on the engine's Python (L7), not on
+  a bare `python3` older than 3.12.
+
+### Alternatives considered
+
+- **A hand-written reference with a reviewer's promise** — refused: that is what
+  drifted.
+- **`fux --help` output pasted into a doc** — refused: argparse's help layout is
+  not a document, and it carries no examples.
+- **Generating the whole handbook** — refused: its value is the *why*, which no
+  parser holds. The generated page carries the facts; the handbook carries the
+  reasons.
+
+### Reference (required)
+
+- [`scripts/gen-commands.py`](../scripts/gen-commands.py) — decisions 1–3.
+- [`tests/test_commands_doc.py`](../tests/test_commands_doc.py) — decision 6.
+- [`docs/commands.md`](../docs/commands.md) · [`docs/handbook.html`](../docs/handbook.html) · [`docs/how-fux-is-used.md`](../docs/how-fux-is-used.md).
+- [SR-CLI](0101_cli-surface.md) — the command surface this law documents.
+- [SR-WORK-DOCS](0059_WORK-docs.md) and [SR-WORK-REGISTRY](0067_WORK-registry.md) — the documentation rules and the registry rows.
+
+### Veto condition
+
+**Reopen this decision if:** a fux command, or a flag, exists that `docs/commands.md` does not show, or a command has no usage example.
+
+**How to check it:** `python scripts/gen-commands.py --check` exits 0, and `pytest tests/test_commands_doc.py` passes.
+
+---
+
+## References
+
+**Code** — [`scripts/gen-commands.py`](../scripts/gen-commands.py) · [`tests/test_commands_doc.py`](../tests/test_commands_doc.py)
+
+**Records** — [SR-CLI](0101_cli-surface.md) · [SR-WORK-DOCS](0059_WORK-docs.md) · [SR-WORK-REGISTRY](0067_WORK-registry.md)
+
+**Project docs** — [`docs/commands.md`](../docs/commands.md) · [`docs/handbook.html`](../docs/handbook.html) · [`docs/how-fux-is-used.md`](../docs/how-fux-is-used.md)

@@ -357,6 +357,13 @@ def cmd_register(args) -> int:
     if root is None:
         raise FuxError("not inside a fux repository (no fux.toml or .git found up the tree)")
     rows, rules = from_index(root)
+    # SR-LAW-15: this verb *shows* the index; a document turned off is not shown.
+    # (The committed register `fux ingest` writes is not this view and keeps it.)
+    from .. import off as off_mod
+
+    off = off_mod.for_repo(root)
+    if off:
+        rows = [r for r in rows if not off.is_off(r.loc)]
     try:
         if getattr(args, "json", False):
             for row in sorted(rows, key=lambda r: r.loc):

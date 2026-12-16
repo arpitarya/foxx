@@ -27,6 +27,12 @@ The schema, in one place:
   ANY list is indexed, and each list it is in sets that flag (`include` sets
   none), so a plain path is a bare list item with no `{}`. The flags are
   **declared, never derived from a path** (SR-ARCHIVED-CONTENT).
+- **`off:` turns a document off** (W-306, [SR-LAW-15](../../../records/0017_LAW-15-off-means-off.md)):
+  still indexed, never shown. A path in it is indexed like any other. An item
+  is a bare path (off for everyone) or a map — `path:` plus at most one of
+  `for:` / `unless:`, each a non-empty list of email patterns. A `urls:` entry
+  spells it `off: true`, `off_for:` or `off_unless:`. It is not a flag list:
+  it sets nothing on the path.
 - **`urls:` is a list of entries**, keys `url` plus the seven attributes of
   `sourcelist.URLS`; `url`, `fetch` and `decoder` are required.
 - **The kind is the section**, never inferred from a `scheme://`: a URL under
@@ -64,11 +70,13 @@ from . import sourcelist, yamlsubset
 
 __all__ = [
     "FILE",
+    "OffRule",
     "Sources",
     "archived_paths",
     "check_legacy",
     "convert_legacy",
     "enrich_paths",
+    "off_rules",
     "parse",
     "read",
     "read_urls",
@@ -87,6 +95,18 @@ URLS_KEY = fixed("sources_file", "urls")
 INCLUDE = fixed("sources_file", "include")
 PATH_LISTS: tuple[str, ...] = tuple(fixed("sources_file", "path_lists"))
 URL_KEY = fixed("sources_file", "url_key")
+OFF_LIST = fixed("sources_file", "off_list")
+OFF_PATH = fixed("sources_file", "off_path")
+OFF_FOR = fixed("sources_file", "off_for")
+OFF_UNLESS = fixed("sources_file", "off_unless")
+OFF_URL = fixed("sources_file", "off_url")
+OFF_URL_FOR = fixed("sources_file", "off_url_for")
+OFF_URL_UNLESS = fixed("sources_file", "off_url_unless")
+#: Every list a path can sit in, in the order the writer keeps them.
+_ALL_LISTS: tuple[str, ...] = (*PATH_LISTS, OFF_LIST)
+#: What a rule's condition is: for everyone, when the asker's email matches, or
+#: when it does not.
+MODE_ALL, MODE_FOR, MODE_UNLESS = fixed("off", "mode_all"), fixed("off", "mode_for"), fixed("off", "mode_unless")
 
 _TEXTS = table("sources_messages")
 
@@ -99,11 +119,30 @@ def _fail(name: str, origin: str, line: int, **fill: object) -> FuxError:
 
 
 @dataclass(frozen=True)
+class OffRule:
+    """One document turned off — a path (or a directory) or a URL, and when.
+
+    `mode` is `all` (everyone), `for` (off when the asker's git email matches
+    one of `patterns`) or `unless` (off when it matches none — and when there
+    is no email, SR-LAW-15 decision 5). The resolution is `off.py`'s;
+    this is only what the file says.
+    """
+
+    value: str
+    mode: str = MODE_ALL
+    patterns: tuple[str, ...] = ()
+    url: bool = False
+    line: int = 0
+
+
+@dataclass(frozen=True)
 class Sources:
-    """The parsed file: path entries and URL entries, each sorted by value."""
+    """The parsed file: path entries and URL entries, each sorted by value,
+    and the `off` rules (a path in `off` is also a path entry — it is indexed)."""
 
     paths: tuple[sourcelist.Entry, ...] = ()
     urls: tuple[sourcelist.Entry, ...] = ()
+    off: tuple[OffRule, ...] = ()
 
 
 # -- reading -----------------------------------------------------------------
@@ -127,18 +166,69 @@ def _seq(pair: yamlsubset.Pair, origin: str) -> yamlsubset.Seq:
     return pair.value
 
 
-def _path_entries(pair: yamlsubset.Pair, origin: str) -> list[sourcelist.Entry]:
+def _patterns(item: yamlsubset.Map, key: str, value: str, origin: str) -> tuple[str, ...]:
+    """The email patterns under `for:` / `unless:` — a non-empty list of text."""
+    pair = item.pairs[key]
+    if not isinstance(pair.value, yamlsubset.Seq) or not pair.value.items:
+        raise _fail("off_patterns", origin, pair.line, key=key, value=value)
+    out = []
+    for leaf in pair.value.items:
+        text = _text(leaf, "email pattern", origin, pair.line)
+        if not text.text.strip():
+            raise _fail("off_pattern", origin, text.line, key=key, value=value)
+        out.append(text.text.strip())
+    return tuple(out)
+
+
+def _off_item(item, origin: str, line: int) -> OffRule:
+    """One item of `paths: off:` — a bare path, or a `path:` map with a condition."""
+    if isinstance(item, yamlsubset.Scalar):
+        return OffRule(value=item.text, line=item.line)
+    if not isinstance(item, yamlsubset.Map):
+        raise _fail("not_text", origin, getattr(item, "line", line), what="path")
+    for name, sub in item.pairs.items():
+        if name not in (OFF_PATH, OFF_FOR, OFF_UNLESS):
+            raise _fail("off_unknown", origin, sub.line, key=name)
+    if OFF_PATH not in item.pairs:
+        raise _fail("off_no_path", origin, item.line)
+    path_pair = item.pairs[OFF_PATH]
+    value = _text(path_pair.value, "path", origin, path_pair.line)
+    if OFF_FOR in item.pairs and OFF_UNLESS in item.pairs:
+        raise _fail("off_both", origin, item.line, value=value.text)
+    if OFF_FOR in item.pairs:
+        return OffRule(value.text, MODE_FOR, _patterns(item, OFF_FOR, value.text, origin), line=value.line)
+    if OFF_UNLESS in item.pairs:
+        return OffRule(value.text, MODE_UNLESS, _patterns(item, OFF_UNLESS, value.text, origin), line=value.line)
+    return OffRule(value.text, line=value.line)
+
+
+def _path_entries(
+    pair: yamlsubset.Pair, origin: str
+) -> tuple[list[sourcelist.Entry], list[OffRule]]:
     if isinstance(pair.value, yamlsubset.Null):
         raise _fail("empty", origin, pair.line, key=pair.key)
     if not isinstance(pair.value, yamlsubset.Map):
         raise _fail("not_map", origin, pair.line, key=pair.key)
     lists: dict[str, set[str]] = {}
     first: dict[str, int] = {}
+    off: list[OffRule] = []
     for name, sub in pair.value.pairs.items():
-        if name not in PATH_LISTS:
+        if name not in _ALL_LISTS:
             raise _fail("unknown", origin, sub.line, key=name, where=f" under `{PATHS_KEY}`",
-                        known=_known(PATH_LISTS))
+                        known=_known(_ALL_LISTS))
         seen: dict[str, int] = {}
+        if name == OFF_LIST:
+            for item in _seq(sub, origin).items:
+                rule = _off_item(item, origin, sub.line)
+                if rule.value in seen:
+                    raise _fail("path_twice", origin, rule.line, value=rule.value, list=name,
+                                first=seen[rule.value])
+                seen[rule.value] = rule.line
+                _check_path(rule.value, origin, rule.line)
+                off.append(rule)
+                lists.setdefault(rule.value, set())
+                first[rule.value] = min(first.get(rule.value, rule.line), rule.line)
+            continue
         for item in _seq(sub, origin).items:
             scalar = _text(item, "path", origin, sub.line)
             value = scalar.text
@@ -157,7 +247,7 @@ def _path_entries(pair: yamlsubset.Pair, origin: str) -> list[sourcelist.Entry]:
             declared=names,
         )
         for value, held in lists.items()
-    ]
+    ], off
 
 
 def _check_path(value: str, origin: str, line: int) -> None:
@@ -170,11 +260,34 @@ def _check_path(value: str, origin: str, line: int) -> None:
         raise _fail("reason", origin, line, reason=reason, value=value)
 
 
-def _url_entries(pair: yamlsubset.Pair, origin: str) -> list[sourcelist.Entry]:
+def _url_off(item: yamlsubset.Map, url: yamlsubset.Scalar, origin: str) -> "OffRule | None":
+    """The `off` / `off_for` / `off_unless` keys of a `urls:` entry, as a rule."""
+    held = [k for k in (OFF_URL, OFF_URL_FOR, OFF_URL_UNLESS) if k in item.pairs]
+    if not held:
+        return None
+    if OFF_URL in item.pairs:
+        flag = item.pairs[OFF_URL]
+        text = _text(flag.value, f"`{OFF_URL}`", origin, flag.line)
+        if text.text not in ("true", "false"):
+            raise _fail("off_url_bool", origin, text.line, value=url.text)
+        if len(held) > 1:
+            raise _fail("off_url_both", origin, item.line, value=url.text)
+        return OffRule(url.text, url=True, line=url.line) if text.text == "true" else None
+    if len(held) > 1:
+        raise _fail("off_url_both", origin, item.line, value=url.text)
+    key = held[0]
+    mode = MODE_FOR if key == OFF_URL_FOR else MODE_UNLESS
+    return OffRule(url.text, mode, _patterns(item, key, url.text, origin), url=True, line=url.line)
+
+
+def _url_entries(
+    pair: yamlsubset.Pair, origin: str
+) -> tuple[list[sourcelist.Entry], list[OffRule]]:
     spec = sourcelist.URLS
-    known = (URL_KEY, *spec.names)
+    known = (URL_KEY, *spec.names, OFF_URL, OFF_URL_FOR, OFF_URL_UNLESS)
     seen: dict[str, int] = {}
     out: list[sourcelist.Entry] = []
+    off: list[OffRule] = []
     for item in _seq(pair, origin).items:
         if not isinstance(item, yamlsubset.Map):
             raise _fail("not_map", origin, item.line, key=f"{URLS_KEY}` entry `")
@@ -208,9 +321,12 @@ def _url_entries(pair: yamlsubset.Pair, origin: str) -> list[sourcelist.Entry]:
             if attribute.required and attribute.name not in declared:
                 raise _fail("required", origin, url.line, value=url.text, key=attribute.name,
                             hint=attribute.required_hint)
+        rule = _url_off(item, url, origin)
+        if rule is not None:
+            off.append(rule)
         out.append(sourcelist.Entry(value=url.text, attrs=attrs, lineno=url.line,
                                     declared=frozenset(declared)))
-    return out
+    return out, off
 
 
 def parse(text: str, *, origin: str) -> Sources:
@@ -224,12 +340,13 @@ def parse(text: str, *, origin: str) -> Sources:
         if name not in (PATHS_KEY, URLS_KEY):
             raise _fail("unknown", origin, pair.line, key=name, where="",
                         known=_known((PATHS_KEY, URLS_KEY)))
-    paths = _path_entries(root.pairs[PATHS_KEY], origin) if PATHS_KEY in root.pairs else []
-    urls = _url_entries(root.pairs[URLS_KEY], origin) if URLS_KEY in root.pairs else []
+    paths, path_off = _path_entries(root.pairs[PATHS_KEY], origin) if PATHS_KEY in root.pairs else ([], [])
+    urls, url_off = _url_entries(root.pairs[URLS_KEY], origin) if URLS_KEY in root.pairs else ([], [])
     # Sorted: file order is presentation only (L4 applied to config).
     return Sources(
         paths=tuple(sorted(paths, key=lambda e: e.value)),
         urls=tuple(sorted(urls, key=lambda e: e.value)),
+        off=tuple(sorted([*path_off, *url_off], key=lambda r: (r.url, r.value))),
     )
 
 
@@ -283,6 +400,11 @@ def enrich_paths(root: Path, rel_path: str) -> list[str]:
     return [e.value for e in read(root, rel_path).paths if e.attrs.get("enrich") == "true"]
 
 
+def off_rules(root: Path, rel_path: str) -> list[OffRule]:
+    """Every `off` rule, paths then URLs (W-306) — what `off.py` resolves per asker."""
+    return list(read(root, rel_path).off)
+
+
 def read_urls(root: Path, rel_path: str, *, missing_hint: "str | None" = None) -> list[sourcelist.Entry]:
     """The `urls:` entries, sorted by URL, attributes resolved to the built-ins."""
     return list(read(root, rel_path, missing_hint=missing_hint).urls)
@@ -334,6 +456,16 @@ def _join(lines: list[str]) -> str:
     return text + "\n" if text else ""
 
 
+def _item_value(item) -> str:
+    """A list item's path: the scalar itself, or the `path:` of an `off` map."""
+    return item.text if isinstance(item, yamlsubset.Scalar) else item.pairs[OFF_PATH].value.text
+
+
+def _item_end(item) -> int:
+    """The index just past a list item's last line (a scalar is one line)."""
+    return getattr(item, "last", item.line)
+
+
 def _paths_lists(text: str, origin: str) -> dict[str, set[str]]:
     """`{path: {list names}}` as the file stands."""
     root = _root_map(text, origin)
@@ -342,17 +474,34 @@ def _paths_lists(text: str, origin: str) -> dict[str, set[str]]:
         return out
     for name, sub in root.pairs[PATHS_KEY].value.pairs.items():
         for item in sub.value.items:
-            out.setdefault(item.text, set()).add(name)
+            out.setdefault(_item_value(item), set()).add(name)
     return out
 
 
-def _insert_path(text: str, list_name: str, value: str, origin: str) -> str:
+def _off_lines(value: str, mode: str, patterns: tuple[str, ...], indent: int) -> list[str]:
+    """One `off` item as the writer spells it: a bare path, or a `path:` map."""
+    pad = " " * indent
+    if mode == MODE_ALL:
+        return [f"{pad}- {render_scalar(value)}"]
+    return [
+        f"{pad}- {OFF_PATH}: {render_scalar(value)}",
+        f"{pad}  {OFF_FOR if mode == MODE_FOR else OFF_UNLESS}:",
+        *(f"{pad}    - {render_scalar(p)}" for p in patterns),
+    ]
+
+
+def _insert_path(text: str, list_name: str, value: str, origin: str,
+                 *, mode: str = MODE_ALL, patterns: tuple[str, ...] = ()) -> str:
     lines = text.split("\n")
     root = _root_map(text, origin)
     rendered = render_scalar(value)
+    if list_name == OFF_LIST and mode != MODE_ALL:
+        block_for = lambda ind: _off_lines(value, mode, patterns, ind)  # noqa: E731
+    else:
+        block_for = lambda ind: [f"{' ' * ind}- {rendered}"]  # noqa: E731
     paths = root.pairs.get(PATHS_KEY) if root is not None else None
     if paths is None:
-        block = [f"{PATHS_KEY}:", f"  {list_name}:", f"    - {rendered}"]
+        block = [f"{PATHS_KEY}:", f"  {list_name}:", *block_for(4)]
         urls = root.pairs.get(URLS_KEY) if root is not None else None
         if urls is not None:
             at = urls.line - 1
@@ -367,21 +516,21 @@ def _insert_path(text: str, list_name: str, value: str, origin: str) -> str:
         indent = _lead(lines[seq.items[0].line - 1])
         at = seq.last  # after the last item
         for item in seq.items:
-            if item.text > value:
+            if _item_value(item) > value:
                 at = item.line - 1
                 break
-        lines[at:at] = [f"{' ' * indent}- {rendered}"]
+        lines[at:at] = block_for(indent)
         return _join(lines)
     first = next(iter(lists.values()))
     key_indent = _lead(lines[first.line - 1])
     item_indent = _lead(lines[first.value.items[0].line - 1])
-    order = PATH_LISTS.index(list_name)
+    order = _ALL_LISTS.index(list_name)
     at = paths.value.last
     for name, sub in lists.items():
-        if name in PATH_LISTS and PATH_LISTS.index(name) > order:
+        if name in _ALL_LISTS and _ALL_LISTS.index(name) > order:
             at = sub.line - 1
             break
-    lines[at:at] = [f"{' ' * key_indent}{list_name}:", f"{' ' * item_indent}- {rendered}"]
+    lines[at:at] = [f"{' ' * key_indent}{list_name}:", *block_for(item_indent)]
     return _join(lines)
 
 
@@ -390,10 +539,10 @@ def _delete_path(text: str, list_name: str, value: str, origin: str) -> tuple[st
     root = _root_map(text, origin)
     paths = root.pairs[PATHS_KEY]
     sub = paths.value.pairs[list_name]
-    item = next(i for i in sub.value.items if i.text == value)
+    item = next(i for i in sub.value.items if _item_value(i) == value)
     removed = lines[item.line - 1].strip()
     if len(sub.value.items) > 1:
-        del lines[item.line - 1]
+        del lines[item.line - 1 : _item_end(item)]
     elif len(paths.value.pairs) > 1:
         del lines[sub.line - 1 : sub.value.last]
     else:
@@ -416,8 +565,11 @@ def set_path(text: str, value: str, flags: dict[str, str], *, origin: str) -> tu
     """
     parse(text, origin=origin)
     wanted = {flag for flag in _FLAGS if flags.get(flag) == "true"} or {INCLUDE}
-    held = _paths_lists(text, origin).get(value, set())
-    if held == wanted:
+    every = _paths_lists(text, origin).get(value, set())
+    # An `off` rule is not a flag: re-adding the path never drops it, and a path
+    # that only sits in `off` is already indexed (SR-LAW-15 decision 2).
+    held = every - {OFF_LIST}
+    if held == wanted or (not held and OFF_LIST in every and wanted == {INCLUDE}):
         return text, "unchanged"
     for name in sorted(held - wanted):
         text, _ = _delete_path(text, name, value, origin)
@@ -425,6 +577,63 @@ def set_path(text: str, value: str, flags: dict[str, str], *, origin: str) -> tu
         text = _insert_path(text, name, value, origin)
     parse(text, origin=origin)
     return text, "updated" if held else "added"
+
+
+def set_off(
+    text: str, value: str, mode: str, patterns: tuple[str, ...], *, origin: str, url: "bool | None" = None
+) -> tuple[str, str]:
+    """Turn `value` off for `mode` (W-306). Returns `(new_text, action)`.
+
+    A path goes in `paths: off:` as a bare item or a `path:` map; a rule that
+    already says exactly this is `unchanged`, one that says something else is
+    replaced. A URL's keys are written onto its own `urls:` entry, which must
+    already exist — `fux add <url>` is what fetches and decodes it, and this
+    never makes an entry that has neither.
+    """
+    parse(text, origin=origin)
+    if url:
+        return _set_url_off(text, value, mode, patterns, origin)
+    present = next((r for r in parse(text, origin=origin).off if r.value == value and not r.url), None)
+    if present is not None and (present.mode, present.patterns) == (mode, patterns):
+        return text, "unchanged"
+    if present is not None:
+        text, _ = _delete_path(text, OFF_LIST, value, origin)
+    text = _insert_path(text, OFF_LIST, value, origin, mode=mode, patterns=patterns)
+    parse(text, origin=origin)
+    return text, "updated" if present is not None else "added"
+
+
+def _set_url_off(text: str, url: str, mode: str, patterns: tuple[str, ...], origin: str) -> tuple[str, str]:
+    root = _root_map(text, origin)
+    seq, item = _url_item(root, url)
+    if item is None:
+        raise FuxError(f"{url} is not listed in {origin} -- `fux add {url}` lists it (it needs a fetch and a decoder); then turn it off")
+    present = next((r for r in parse(text, origin=origin).off if r.value == url), None)
+    if present is not None and (present.mode, present.patterns) == (mode, patterns):
+        return text, "unchanged"
+    lines = text.split("\n")
+    # Drop the entry's existing off keys, bottom-up so earlier line numbers hold.
+    spans = []
+    for key in (OFF_URL, OFF_URL_FOR, OFF_URL_UNLESS):
+        pair = item.pairs.get(key)
+        if pair is not None:
+            spans.append((pair.line - 1, getattr(pair.value, "last", pair.line)))
+    for lo, hi in sorted(spans, reverse=True):
+        del lines[lo:hi]
+    first = lines[item.line - 1]
+    dash = _lead(first)
+    key_indent = dash + 1 + _lead(first[dash + 1 :])
+    pad = " " * key_indent
+    if mode == MODE_ALL:
+        add = [f"{pad}{OFF_URL}: true"]
+    else:
+        key = OFF_URL_FOR if mode == MODE_FOR else OFF_URL_UNLESS
+        add = [f"{pad}{key}:", *(f"{pad}  - {render_scalar(p)}" for p in patterns)]
+    end = item.last - sum(hi - lo for lo, hi in spans)
+    lines[end:end] = add
+    new = _join(lines)
+    parse(new, origin=origin)
+    return new, "updated" if present is not None else "added"
 
 
 def _url_item(root: "yamlsubset.Map | None", url: str):

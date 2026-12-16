@@ -157,14 +157,14 @@ its milestone needs it. Nothing else comes back.
 
 ⚠ **Not normative.** Each law is *stated* in exactly one record —
 [SR-LAW-0](records/0002_LAW-0-authority.md) through
-[SR-LAW-13](records/0015_LAW-13-the-standing-bar.md). The block below is **generated** by
+[SR-LAW-17](records/0019_LAW-17-the-docs-are-maintained.md). The block below is **generated** by
 [`scripts/gen-laws.py`](scripts/gen-laws.py) and held equal by
 [`tests/test_claude_md_laws.py`](tests/test_claude_md_laws.py): **one line per law,
 from its record's title — open the record before acting on it — and L11 in full**,
 because it is a prohibition every session must have read before going near
 `work/golden/`. Amend the record, then run `python scripts/gen-laws.py --write`.
 
-[SR-LAWS](records/0001_LAWS.md) assigns the handles `L0`–`L14` and routes
+[SR-LAWS](records/0001_LAWS.md) assigns the handles `L0`–`L17` and routes
 each to its record; that is all it does now.
 
 <!-- LAWS:BEGIN — GENERATED from records/*_LAW-*.md by scripts/gen-laws.py. Do not edit by hand: amend the record, then run `python scripts/gen-laws.py --write`. -->
@@ -272,6 +272,9 @@ each to its record; that is all it does now.
 - **L12** · every value lives in a config file, never in code — [SR-LAW-12](records/0014_LAW-12-values-live-in-config.md)
 - **L13** · a ranking change ships only through the standing bar — [SR-LAW-13](records/0015_LAW-13-the-standing-bar.md)
 - **L14** · work/MACHINE.md's budget section is always followed — [SR-LAW-14](records/0016_LAW-14-machine-budget.md)
+- **L15** · a document turned off is never shown, anywhere — [SR-LAW-15](records/0017_LAW-15-off-means-off.md)
+- **L16** · a checkout answers for itself; another checkout's work is shown only as pending — [SR-LAW-16](records/0018_LAW-16-a-checkout-answers-for-itself.md)
+- **L17** · every fux command is documented, and the documentation is maintained in the same change — [SR-LAW-17](records/0019_LAW-17-the-docs-are-maintained.md)
 
 <!-- LAWS:END -->
 

@@ -11,7 +11,7 @@ feature: section records — the committed section plane, the index section rule
 owns: [node/src/query/sections.mjs@db78e4d3c51b, src/fux/query/sections.py@d88c194f0e6c]
 laws: [L3, L4, L5, L12]
 timestamp: 2026-09-30T00:00:00Z
-content_sha: 1cf8b327debc6b5cef79faeb13153d450b9132c34d0c21e639527f2030f847cf
+content_sha: 24a3e309635f6db57aae34e34446ba48caea7aeccb9585595f5bba96637c9735
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -456,6 +456,8 @@ sections"*; the key lives in `fux.toml [index]`, not in `.fux/config/tune.toml`)
   unchanged, so this is not a ranking change and L13's bar does not apply.
 
 **No decision here moved** (W-287, 2026-10-19): `src/fux/text/chunk.py` changed outside the section rule — `_table_bands`, `_pieces`, `Passage` — and `_sections`, `_title_index` and `index_sections` are byte-identical, so no section record moves.
+
+**Documents turned off (W-306, [SR-LAW-15](0017_LAW-15-off-means-off.md)).** Section passages are read from the ranked results, so an off document contributes none; nothing in this record moved.
 
 ### Consequences
 

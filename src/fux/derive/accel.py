@@ -553,6 +553,12 @@ def _kth_score(
         if expansion is not None and not expansion.trivial
         else hits
     )
+    # 🔴 W-306 — the same trap, a second time: a candidate `rank()` will DROP
+    # may not set `theta`. An off document is dropped there (it weighs 0), so
+    # counting it here raises the threshold on the strength of a document nobody
+    # will be shown, and blocks holding true top-`k` documents get skipped.
+    if weighting.off:
+        guarded = {i: t for i, t in guarded.items() if not weighting.off.is_off(docs[i].get("loc", ""))}
     if len(guarded) < top:
         return None
     from ..query.bm25f import score_record

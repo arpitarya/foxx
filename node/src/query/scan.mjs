@@ -54,17 +54,28 @@ export function queryTermHashes(query, ids = EMPTY) {
   return out;
 }
 
+//: W-306 — a record line's own location, read off the bytes only when a
+//: document is turned off for the asker (twin of `scan._LOC_RE`).
+const LOC_RE = /"loc":"((?:[^"\\]|\\.)*)"/;
+
+function lineIsOff(latin1Text, off) {
+  const m = LOC_RE.exec(latin1Text);
+  if (m === null) return false;
+  const utf8 = Buffer.from(m[1], "latin1").toString("utf8");
+  return off.isOff(utf8.includes("\\") ? JSON.parse(`"${utf8}"`) : utf8);
+}
+
 /** The B2 pass: candidate records, `df`, and the corpus statistics — one
  *  segment, the repository at `root`, weighted into a `Corpus` here. */
-export function scanCandidates(root, queryHashes, { scoring, shards = null }) {
-  const [candidates, df, n, totalFlen, totalAnchorLen] = scanSegment(root, queryHashes, { scoring, shards });
+export function scanCandidates(root, queryHashes, { scoring, shards = null, off = null }) {
+  const [candidates, df, n, totalFlen, totalAnchorLen] = scanSegment(root, queryHashes, { scoring, shards, off });
   return [candidates, df, new Corpus(n, deriveWlen(totalFlen, scoring, totalAnchorLen))];
 }
 
 /** The raw B2 pass over one segment — `_scan_segment`'s twin: candidates,
  *  `df`, `n`, the RAW per-field totals and the anchor total, never weighted
  *  here, so a sum over segments is weighted ONCE (SR-PKG-INDEX d10). */
-export function scanSegment(root, queryHashes, { scoring, shards = null }) {
+export function scanSegment(root, queryHashes, { scoring, shards = null, off = null }) {
   // W-242 Tier 0: the call's shard set, so this pass, the graph plane and the
   // mined table read each shard once between them.
   const set = shardsFor(root, shards);
@@ -96,6 +107,7 @@ export function scanSegment(root, queryHashes, { scoring, shards = null }) {
       // latin1 keeps this a byte view: the regexes are ASCII-only and this
       // avoids decoding UTF-8 for every line in the corpus.
       const text = line.toString("latin1");
+      let silent = false;
       const flen = flenFromLine(text);
       if (flen !== null) for (let i = 0; i < flen.length; i++) totalFlen[i] += flen[i];
       // The substring check is a PREFILTER only: a query hash can appear as a
@@ -106,12 +118,16 @@ export function scanSegment(root, queryHashes, { scoring, shards = null }) {
         // Every line, candidate or not: a document's own anchor LENGTH belongs
         // in its `wlen` whether or not it matches, and `avgWlen` needs the
         // corpus total.
+        // W-306: a source turned off for this asker is silent — its anchor
+        // terms and lengths reach nobody — but it still counts in the corpus
+        // statistics (`totalAnchorLen`, `df`, `n`).
+        silent = off !== null && off.any && lineIsOff(text, off);
         EDGE_ANCHOR_RE.lastIndex = 0;
         let m;
         while ((m = EDGE_ANCHOR_RE.exec(text)) !== null) {
           const length = Number.parseInt(m.groups.len);
           const dst = m.groups.dst;
-          anchorLen.set(dst, (anchorLen.get(dst) ?? 0) + length);
+          if (!silent) anchorLen.set(dst, (anchorLen.get(dst) ?? 0) + length);
           totalAnchorLen += length;
         }
       }
@@ -122,7 +138,7 @@ export function scanSegment(root, queryHashes, { scoring, shards = null }) {
       const record = JSON.parse(line.toString("utf8"));
       const recordTerms = record.terms || {};
       for (const h of queryHashes) if (h in recordTerms) df[h]++;
-      if (anchorOn) {
+      if (anchorOn && !silent) {
         // This line was parsed because a query hash appears somewhere in it —
         // and an `at` key IS such an appearance, so a document that merely
         // LINKS using the word is parsed here for free. That is why anchor
@@ -189,7 +205,7 @@ export function mergedHashes(query, segments) {
 
 /** Every segment's B2 pass, statistics SUMMED, weighted once —
  *  `merged_candidates`' twin. Anchor text folds within a segment only. */
-export function mergedCandidates(segments, queryHashes, { scoring }) {
+export function mergedCandidates(segments, queryHashes, { scoring, off = null }) {
   const candidates = [];
   const df = {};
   for (const h of queryHashes) df[h] = 0;
@@ -198,7 +214,9 @@ export function mergedCandidates(segments, queryHashes, { scoring }) {
   let totalAnchorLen = 0;
   for (const segment of segments) {
     const [segCandidates, segDf, segN, segFlen, segAnchor] = scanSegment(
-      segment.root, queryHashes, { scoring, shards: segment.shards ?? null },
+      segment.root, queryHashes,
+      // a package's documents are never off (W-306 out of scope)
+      { scoring, shards: segment.shards ?? null, off: segment.package === null ? off : null },
     );
     if (segment.package !== null) for (const record of segCandidates) record.package = segment.package;
     for (const record of segCandidates) candidates.push(record);
@@ -221,7 +239,7 @@ export function mergedAsk(segments, queryHashes, top, opts) {
     return [];
   }
   const collect = expansion ? expansion.hashes : queryHashes;
-  const [candidates, df, corpus] = mergedCandidates(segments, collect, { scoring });
+  const [candidates, df, corpus] = mergedCandidates(segments, collect, { scoring, off: weighting === null ? null : weighting.off });
   if (statsOut !== null) { statsOut.df = df; statsOut.n = corpus.n; }
   return rank(candidates, collect, df, corpus, top, { weighting, scoring, statsOut, expansion });
 }
@@ -240,7 +258,9 @@ export function ask(root, query, top, opts) {
     return [];
   }
   const collect = expansion ? expansion.hashes : queryHashes;
-  const [candidates, df, corpus] = scanCandidates(root, collect, { scoring, shards });
+  const [candidates, df, corpus] = scanCandidates(root, collect, {
+    scoring, shards, off: weighting === null ? null : weighting.off,
+  });
   if (statsOut !== null) { statsOut.df = df; statsOut.n = corpus.n; }
   return rank(candidates, collect, df, corpus, top, { weighting, scoring, statsOut, expansion });
 }

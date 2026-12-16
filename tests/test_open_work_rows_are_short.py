@@ -734,9 +734,18 @@ def test_rule_37b_the_checker_rejects_what_it_should(tmp_path: Path) -> None:
     row = "- 🟢 **W-1** · `agent` — x. [detail](open/W-1-x.md)"
     def q(*lines: str) -> Path:
         p = tmp_path / "OPEN-WORK.md"
-        p.write_text("## Open items\n\n" + "\n".join(lines) + "\n\n---\n", encoding="utf-8")
+        total = sum(l.startswith("- 🟢") for l in lines)  # the total is right, so only the group counts are tested
+        p.write_text(f"## Open items ({total})\n\n" + "\n".join(lines) + "\n\n---\n", encoding="utf-8")
         return p
     assert check(q("### fux build (1)", "", row, "", "### testing (0)")) == []
     assert check(q("### fux build", "", row))          # no count
     assert check(q("### fux build (2)", "", row))      # wrong count
     assert check(q("### testing"))                     # an empty group still says (0)
+    assert check(q("### testing (0)")) == []
+    full = tmp_path / "full.md"
+    full.write_text("## Open items (1)\n\n### fux build (1)\n\n" + row + "\n\n---\n", encoding="utf-8")
+    assert check(full) == []
+    full.write_text("## Open items (3)\n\n### fux build (1)\n\n" + row + "\n\n---\n", encoding="utf-8")
+    assert check(full)                                 # the total is wrong
+    full.write_text("## Open items\n\n### fux build (1)\n\n" + row + "\n\n---\n", encoding="utf-8")
+    assert check(full)                                 # the total is missing

@@ -11,7 +11,7 @@ feature: "`.fux/runtime/stats.json` — the corpus-wide aggregates, and the rule
 owns: [node/src/derive/stats.mjs@04eace0fe7a4, src/fux/derive/stats.py@b9882b444f9a]
 laws: [L4]
 timestamp: 2026-08-19T00:00:00Z
-content_sha: df0071d3ed2c4da59f20d5e74e5af6817f35781a749af5e7ef51a109071ecba0
+content_sha: ec81b7ce20d5e50549c758f1d8c8dd3ccf95f2078c46119d32e34ef8fc49c984
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -231,6 +231,8 @@ The stats plane is unchanged by identifier families; the scan and the accelerato
 **No decision here moved** (W-273 phase 2, 2026-10-13): `derive/accel.py`, which reads this plane, lost the scan's section route to `query/sections.py`.
 
 **No decision here moved** (W-282, 2026-10-18): `derive/format.py` re-imports `runtime_dir` from `store/cachedir.py` (one formula, now core so the resident holder can read the stamp without importing the reader), and `derive/_build.py` gained `cmd_build`, the `fux build` handler, moved out of `ingest/`. Every field, name, byte and order this record states is unchanged; `fux ask/find/answer --json` were checked byte-identical before and after on this repository's own index.
+
+**Documents turned off (W-306, [SR-LAW-15](0017_LAW-15-off-means-off.md)).** The runtime stats count every document, off ones included — `n`, `df` and `avg_wlen` are the corpus's, so no other document's score moves.
 
 ### Consequences
 

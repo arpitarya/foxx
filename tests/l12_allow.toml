@@ -17,6 +17,7 @@ category = "identity"
 basis = "decision 6"
 why = "an arithmetic identity, an empty value or a zero-count start: `0`, `1`, `-1`, `0.0`, `1.0`, `''`"
 sites = [
+  "src/fux/acquire/sourcesfile.py::OffRule.line::class::0",
   "src/fux/acquire/yamlsubset.py::Map.last::class::0",
   "src/fux/acquire/yamlsubset.py::Map.line::class::0",
   "src/fux/refer/_assemble.py::Citation.order_key::class::''",
@@ -341,6 +342,8 @@ basis = "decision 6"
 why = "parsing logic: a regex, an algorithm's rule table, a character class, a struct layout"
 sites = [
   "node/src/ingest/sourcelist.mjs::DURATION_UNITS::module::\"s\"",
+  "node/src/query/off.mjs::readGit::inline::1000",
+  "src/fux/acquire/sourcesfile.py::_insert_path::inline::4",
   "node/src/ingest/yamlsubset.mjs::COLON::module::\":\"",
   "node/src/ingest/yamlsubset.mjs::COMMENT::module::\"#\"",
   "node/src/ingest/yamlsubset.mjs::DOC_MARKERS::module::\"---\"",

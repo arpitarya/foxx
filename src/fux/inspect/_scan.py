@@ -199,9 +199,17 @@ def read_index_view(root: Path, *, progress=None) -> IndexView:
     # is the same number in both planes and a reader can line up two reports.
     raw.sort(key=lambda pair: pair[0]["id"])
 
+    # SR-LAW-15: a document turned off is never shown, and this report names
+    # documents (worst, near-duplicates, probes). It is left out of the view; the
+    # term counts above keep counting it, as the ranking's statistics do.
+    from .. import off as off_mod
+
+    off = off_mod.for_repo(root)
     seen: set[int] = set()
     tokens = 0
     for record, ids in raw:
+        if off and off.is_off(record.get("loc", "")):
+            continue
         view.docs.append(
             Doc(
                 id=record["id"],
@@ -224,6 +232,8 @@ def read_index_view(root: Path, *, progress=None) -> IndexView:
         seen.update(ids)
         view.heaps.append((tokens, len(seen)))
         for edge in record.get("edges", []) or ():
+            if off and off.is_off(off_mod.loc_of_id(edge["dst"])):
+                continue
             view.edges.append(
                 (record["id"], edge["kind"], edge["dst"], int(edge["grade"]))
             )

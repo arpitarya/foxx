@@ -204,9 +204,17 @@ class Server:
     # -- the index -----------------------------------------------------------
 
     def _records(self) -> dict:
+        from . import off as off_mod
         from .store import read_index
 
-        return read_index(self.root)
+        records = read_index(self.root)
+        # W-306 / SR-LAW-15: a document turned off for this asker is not in the
+        # editor's index at all — no hover card, no symbol, no reference, and a
+        # link to it draws no diagnostic (it reads as a record fux does not hold).
+        hidden = off_mod.for_repo(self.root)
+        if not hidden:
+            return records
+        return {k: v for k, v in records.items() if not hidden.is_off(v.get("loc", ""))}
 
     def _text(self, rel: str) -> str:
         uri = uri_of(self.root, rel)

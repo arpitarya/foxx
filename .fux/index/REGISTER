@@ -1,11 +1,11 @@
 # fux.register.v2	rules=5
 # loc	sha	decoder	[k=v ...]
 CHANGELOG.md	67544c070c5d3703fb9d38ced833669e23684964	prose
-CLAUDE.md	e905380223bf388f6f17bf441178c29646718006	prose
-README.md	4bdbb910a7d914c709ca0d9f256d090d695af5c6	prose
+CLAUDE.md	0a08be0f07385effb8822c20aed4860262b20fa1	prose
+README.md	ea8ca7fc5def536fe817e1a7d14d44d04e50d23d	prose
 archive/PLAN-v0.30.md	2e0ef4e71c9f6d31558cf644bbf0da82c0af9b1d	prose	archived=true
 archive/PRIORITY.md	7249a801980d585f6fcd43abc9bb6ebb05d82408	prose	archived=true
-archive/README.md	c7be766f322027a6e0029cc5db3785879e589955	prose	archived=true
+archive/README.md	3a3c90f3c65843a67209eb835300caa3cd617dd4	prose	archived=true
 archive/benchmark-reports/2026-08-28-benchmark-contested-handbuilt-deck.html	488f8e5347af75ee9482d0370a2a34a2b6520ab6	pkg:fux-decoder-html@5.1.1/html@2+table@1+limits@1	archived=true
 archive/benchmark-reports/2026-08-28-benchmark-v1-vs-head-handbuilt-deck.html	7d0fbec1818866c000594c0c6278a876e27139bd	pkg:fux-decoder-html@5.1.1/html@2+table@1+limits@1	archived=true
 archive/benchmark-reports/2026-09-13-benchmark-captures-handbuilt-deck.html	f513074617593e5de84be32131644915d67050b1	pkg:fux-decoder-html@5.1.1/html@2+table@1+limits@1	archived=true
@@ -231,6 +231,7 @@ archive/open/W-285-language-server.md	e443ecf3199367d0ea7688d393ff5382115974ac	p
 archive/open/W-286-vscode-extension.md	dfb6d43e5863d6c273844745915b8f9d9bebdd4c	prose	archived=true
 archive/open/W-287-tables-by-row-and-column.md	9c94b2c7e166cc1e562f18a837402fa7bb6275d7	prose	archived=true
 archive/open/W-288-decoder-extensions.md	241ab0b069d1507a823d588ebc6dd5f99f741ffe	prose	archived=true
+archive/open/W-289-plugin-packages.md	fb9b0b1d3a024e63277cc174da39cbaeb8555e6c	prose	archived=true
 archive/open/W-290-front-door-docs.md	6e650cc17ecfa4ac6e11a7637740e4db80f32065	prose	archived=true
 archive/open/W-291-setup-installs-hooks.md	c364a0b472065cabbd2271e19b45be2059dda91b	prose	archived=true
 archive/open/W-292-node-reader-npm-only.md	75fbf6eb748661ab23e9682fc44b5d62c9d26120	prose	archived=true
@@ -245,6 +246,9 @@ archive/open/W-30-ratify-adr-0001.md	181d91e7e0dc2d19e4be278f34482a733fc8844d	pr
 archive/open/W-300-merged-query-over-segments.md	cd2e6bd862d074f70c1f12c45c56bd13ab1cba59	prose	archived=true
 archive/open/W-301-pkg-locations-read-in-place.md	55a1a31110852d194dbecebc9a5803ee2bd5fb59	prose	archived=true
 archive/open/W-302-fux-pack-publish-path.md	7b74c7d63e6bda2fb778a60315a7c1930902af61	prose	archived=true
+archive/open/W-304-release-index-packages.md	22a6e573486ca89d87c6a220ce453e9b0cf56cd0	prose	archived=true
+archive/open/W-306-documents-turned-off.md	44e2bdf5e518aa8e73d5b2d0b76627f00f6e9177	prose	archived=true
+archive/open/W-308-restamp-hook-hashes.md	da5e34a529ba9a634dcada29a8405175a66690b6	prose	archived=true
 archive/open/W-31-ratify-adr-0010-0011.md	f001d18e8a10412f1ba7454a9ab62efdc27addc0	prose	archived=true
 archive/open/W-32-claude-md-adoption.md	c108aeb7afd828c1ac3e873a20343fe3276bf0d6	prose	archived=true
 archive/open/W-33-adr-numbering-contradiction.md	fa2d2744236ebb802335e1263a0c576b62eb00cc	prose	archived=true
@@ -634,17 +638,17 @@ archive/v0.30-rev1-planning/v0.30.0-m0-m1-gate-prompt.md	ca7c72e29cb8df21ec0aca4
 archive/v0.30-rev1-planning/v0.30.0-m1-rerun-handoff.md	8e93360337e12c9258aa5b351312123ed4fe8511	prose	archived=true
 archive/v0.30-rev1-planning/v0.30.0-m1-rerun-prompt.md	1777ded8b60379e1a8b93eddbf3d5c5c5d6f6c53	prose	archived=true
 docs/GLOSSARY.md	f462c7e26fe8a62b3f4204b0fa0f4f75881dd3d3	prose
-docs/handbook.html	c41dd4a22132478181353e1f9095b7606532278f	pkg:fux-decoder-html@5.1.1/html@2+table@1+limits@1
-docs/how-fux-is-used.md	462dfc447230cccc031055584205bec05fd6b8a2	prose
-docs/index.md	d66c0fa45cce21d774ad6a488698d403a006266f	prose
+docs/handbook.html	1a15ab3e3ecbe07e894c26aa76edb80ee5c54159	pkg:fux-decoder-html@5.1.1/html@2+table@1+limits@1
+docs/how-fux-is-used.md	ef5f888072869730077a6132a6b690919bb7fcd9	prose
+docs/index.md	131abfa669016b494a21fa0bfcd69e9219e0580d	prose
 docs/paper/figures/README.md	27ded7ca65541e58e8876c68768d5a6ec883771c	prose
 docs/paper/figures/fig-06-expand.svg	284802f63550cfd46bd33dcb3f5fe0ed6a07a560	pkg:fux-decoder-svg@5.1.1/svg@1+xml@1+limits@1
 docs/paper/figures/fig-15-latency.svg	cf124bce629880208a1ef3872e4b57e20830a5bf	pkg:fux-decoder-svg@5.1.1/svg@1+xml@1+limits@1
 docs/paper/figures/mermaid.config.json	1085b4d4514eba7464626520653acb962f6c3376	pkg:fux-decoder-json@5.1.1/json@1+limits@1
 docs/paper/the-fux-index-paper.md	190293536116431477afe58d09d68c9129f25d71	prose
 docs/publish-an-index-package.md	9fb9f7640674164a5a917868f358b2a7970c6286	prose
-records/0001_LAWS.md	fd5d40989f6886bcb7b6ad0973d91493e4f38bb7	prose
-records/0002_LAW-0-authority.md	114e1c49e1d241f51454aee8af175959b57eecb0	prose
+records/0001_LAWS.md	33752b6bbbbc817bf2c80a25b84dce13f89ef16c	prose
+records/0002_LAW-0-authority.md	8ad0d93b9d351cde63fa05551bbf5071939ef3e1	prose
 records/0003_LAW-1-retired-records-archived.md	507be9a98edefe3d7fd75895cb337126c5af76b4	prose
 records/0004_LAW-2-zero-cost.md	2b027df47898ae56d2ab06b0e9e6a2088336a162	prose
 records/0005_LAW-3-content-never-durable.md	81297a96c7f0624c7f24dd624d49396a425e2c00	prose
@@ -656,45 +660,48 @@ records/0010_LAW-8-node-22.md	5a98aa95b24d70c519baf8c8b41dfbb61b646e90	prose
 records/0011_LAW-9-use-record.md	37828953b8b2631b3193558b494bdb2bb0792975	prose
 records/0012_LAW-10-bundled-output.md	e27cc4fc67a12f09b4525f86063c8f4cef56f600	prose
 records/0013_LAW-11-sealed-answer-key.md	d83aac397e8fe94301cd1409a81e20fa218bf736	prose
-records/0014_LAW-12-values-live-in-config.md	bd59a18d66c9a56c2a0eea755b90335def73176e	prose
+records/0014_LAW-12-values-live-in-config.md	9738c98f57ca73ea7d6a065719d8cb1110b2c2a3	prose
 records/0015_LAW-13-the-standing-bar.md	5c07ab3a65c25b05823adb4c1f6952d22469baa5	prose
 records/0016_LAW-14-machine-budget.md	9c886ea4bf511d572844a90d0df7b79d9d2a33a4	prose
-records/0051_WORK-open-queue.md	c04df3879c667a58a830216c73c6770096d920e0	prose
+records/0017_LAW-15-off-means-off.md	234dc8e4dccaff2f5e497f0ffd6a2f0cdc2f6633	prose
+records/0018_LAW-16-a-checkout-answers-for-itself.md	4260d3dd36c38900c21de3ca97ea54134f7a1d83	prose
+records/0019_LAW-17-the-docs-are-maintained.md	1fab64350a870dfece6160bef4373cb1e78f3e61	prose
+records/0051_WORK-open-queue.md	b4acb8a95603d8af62bccb8348b8b2d9f23e6aca	prose
 records/0052_WORK-environments.md	4ba7fbbffd0a04393dc416b170c9e1054df175ea	prose
 records/0053_WORK-benchmark.md	56b8418d65028dae9132b9c6a19ef8402ef9e05b	prose
-records/0054_WORK-ownership.md	d1cad1b042090b091f69f6aab7e2e6e4c92f52d1	prose
+records/0054_WORK-ownership.md	2ebfb805238d7fe9c75007118252658f811a8c02	prose
 records/0055_WORK-backlog.md	c84c190dec99454543c195f933731b3d99056890	prose
 records/0056_WORK-quality.md	0be9b3d0000ce540a95cfee2f3c3a483702b8f35	prose
 records/0057_WORK-scale.md	a39f7cb39c8a963c386c657ca2ad7b2febc132ff	prose
 records/0058_WORK-lifecycle.md	8d159737ee598d207fbbb582f0f4dd53d55b3c26	prose
 records/0059_WORK-docs.md	aba422be945940595e156f37beeb27d2aa97fa96	prose
-records/0060_WORK-session.md	52b58d568ef8486551781f6ca6f9f572a21fa2d4	prose
+records/0060_WORK-session.md	e2bd8376bf7e3a2debcc0c42a7967a82570069f3	prose
 records/0061_WORK-okf.md	499eaa7a4966a9f5b547368a6d1f6b3ac9b6054b	prose
 records/0062_WORK-archive.md	b34ce9d58d813b69ba7a44dec6620d58dbbffc70	prose
 records/0063_WORK-release.md	94a49d2cef47438f5551653f329940e4173f4820	prose
 records/0064_WORK-blockers.md	3ab32442306290e3d332a4fd737bb914a28d0c0f	prose
 records/0065_WORK-governance.md	b4f818bfed638eaf0464951e56ba505b331d913b	prose
 records/0066_WORK-golden.md	f9c6a6124b6e8cba4cb2f89a01348bbc92ee6b09	prose
-records/0067_WORK-registry.md	b7fa159172a7d4897c791c8a72a033018fe7d4b2	prose
+records/0067_WORK-registry.md	469a36c2d0cf69ba75ebe842efe99a369c657d45	prose
 records/0068_WORK-test-data.md	a437be3ce2d31a1d9d7c181339827df7bbd3ee86	prose
-records/0069_WORK-now.md	065b63e690589ce7ea17565c655e526ff351a90f	prose
+records/0069_WORK-now.md	ed94714f26dcfd13427639c817207e57784b8f7a	prose
 records/0070_WORK-cleanup.md	3f63e0ee315852a5efc7a6d178ff2f3504e0f059	prose
-records/0101_cli-surface.md	bb89741d974617f435b844f70a85f310857f8518	prose
+records/0101_cli-surface.md	b922a5600c5dcbbfbaeb31c31efe974dd4a9e622	prose
 records/0102_fux-directory.md	2cc3b88dd8d6a5eab710ddf33fb3e4aec6812623	prose
-records/0103_ask.md	937549ba315b91d9ab7889936bc823ac8e4aa41d	prose
-records/0104_find.md	6209b9c472b4be7c543f86a49d050526d49876fc	prose
-records/0105_answer.md	c9cc75eba14a678458b803031cf05088c6bff1ce	prose
-records/0106_ingest.md	6221260fdbe5c07c882c7f8888e6e8e5ef09b132	prose
+records/0103_ask.md	0b4b616c48026497c738cc9bccd9092346e5c71b	prose
+records/0104_find.md	882fb0e83614efc5d58506a70cc5e1f49f7f9b27	prose
+records/0105_answer.md	806fb9898c4075ed91a2cdd8756e1240873b8c85	prose
+records/0106_ingest.md	ce8cc78b3ab215e70f89118d0af9815deafc7041	prose
 records/0107_url-ingest.md	a7978b81a8c7bca531dc57796fae2954fec2b972	prose
 records/0108_index-lifecycle.md	adc15964f7a7c5f7e9e448a9c8d4c63b76d74b66	prose
 records/0109_index-record.md	20b3072c1ba4104ad14a979bb4c82f39d5cd0829	prose
-records/0110_accelerator.md	7828fa22d6e2fc07aa4cc454345a401f63386f55	prose
-records/0111_ranking.md	3c0e073b64154df239e73efe667a4162db89b140	prose
+records/0110_accelerator.md	9f167b6ade81aa6e158250da25907ec3f3563de1	prose
+records/0111_ranking.md	738ac8dc09f9da4103af550fb57ec0e29cd7fa94	prose
 records/0112_postings.md	f80c556c0c44afce54c58cfdda55ad3c930a510b	prose
 records/0113_config.md	706a725c749cab484a48a01844c5c75097a59034	prose
 records/0114_port-list.md	2602c632abbdb8c193141c52df0ff3d59ba565e6	prose
 records/0115_extracted-mode.md	597830e69de48bca13a8ac53609def0eec42377f	prose
-records/0116_url-list.md	55526536cd126c51c9376a2c5a6ce62ba272b022	prose
+records/0116_url-list.md	97f871c153e1da6e9cb1912edd83aa9d8792637a	prose
 records/0117_fetcher.md	82f1dfe61117f3bdc336a209c99f669acb3ea4f1	prose
 records/0118_cdp-fetcher.md	3de3fac95f05893b74022bbbfb050a4d3934dd4d	prose
 records/0119_http-fetcher.md	9066bdf71c009db2004c84c112f38c84b7cedab8	prose
@@ -702,9 +709,9 @@ records/0121_cachedir-tag.md	3945220c012ea199ab5a933281ddf9ddf58a437e	prose
 records/0122_docs-table.md	ce0704d2c014b2ec47d68a2d2cbf200b6e845ec6	prose
 records/0123_runtime-manifest.md	b8a27b619479f8f26fa5084bfb61e8f133e52936	prose
 records/0124_runtime-stamp.md	0f5742cbc0bb5b3cd737a0b3cba161c39fe43f93	prose
-records/0125_runtime-stats.md	5c832d48e761297e3d1630ca2bbb78f1cff99bc3	prose
-records/0126_graph.md	0e2de7cc664972023dc77b83d029b6aa016a23ad	prose
-records/0127_refer-plane.md	817e1649dee9d59bf07b1001bb15468d192fcc9d	prose
+records/0125_runtime-stats.md	486ea7d331316b4a20aac44948228ff77aae7e22	prose
+records/0126_graph.md	69fc1d3b1c9805903985ba13c72edfe5e227f2bf	prose
+records/0127_refer-plane.md	43cd23e40f51b791d5d675faa785271142bb1977	prose
 records/0128_types-list.md	84bcd6af177b3338f26f6cc89b268d2fc1639440	prose
 records/0129_hooks.md	4bbf9f2781a49674315c50ebf1f5262244a4e580	prose
 records/0130_merge-driver.md	42058862d92bce3bdb9880e88bac40b4b1665d92	prose
@@ -712,15 +719,15 @@ records/0131_cache.md	ab3777683644a8c7afbd4ef8302bed58f55119b9	prose
 records/0132_agent-policy.md	4a1228d09703fcd76691e4dc941da74f12f3d259	prose
 records/0133_predictions.md	f0c9626b27aaad67493843fc7929eeee0cfb0b1e	prose
 records/0134_archived-content.md	31a3706b2c86d063cc6ce7439535bda1b7f050d4	prose
-records/0135_tuning.md	f64dcce6fdcadb4923cdbf4dd39b6e11cfbb873b	prose
-records/0136_mcp.md	6f1e1d01bab240e97b393e15f317a163791ced1b	prose
-records/0137_enrich.md	2cd2860744ef421ab5834fbaa46987f012bac243	prose
+records/0135_tuning.md	98a9e09ef6b4185001a0249ca3f6b6b8c3e54ddc	prose
+records/0136_mcp.md	2d8ec0cab8e90c432cafb6cc7b9fe115424e182b	prose
+records/0137_enrich.md	66bb8c320db9b86d9fbffb70298709b2990e4ebf	prose
 records/0138_rerank.md	9430b76f717fba773721fc0243493a6cab898049	prose
 records/0139_decode.md	b25158aabac1fc2b83325fa3e619d20ece1db659	prose
 records/0140_locks.md	eda20971d73ad360a60cecd222ec6b0381a8cf08	prose
-records/0141_confidence.md	b5fbe2cc0efdeea73ff50f6e342fc4f779b875e6	prose
-records/0142_provenance.md	ec49667904e4eb5f51650004d1eaba151272d791	prose
-records/0143_output-defaults.md	834c4f06686af59ed9e372883723945a1db68516	prose
+records/0141_confidence.md	7f425037f051e433779423605509eebfbd120dc0	prose
+records/0142_provenance.md	6dbfb66e50e6bad62e0a1fad3bbbceb453095c54	prose
+records/0143_output-defaults.md	5c94007dcf4828ed5715b34849aa558e2458b51c	prose
 records/0144_fuxignore.md	6203e340f481c03daef44a8d1068d9386fcb62c1	prose
 records/0145_acquired-plane.md	128fce94c7120c2548ad402c475ba840e96fb967	prose
 records/0146_refusals.md	9bde2e529bc3e2fb89b6a0948ab2574191b963b6	prose
@@ -729,23 +736,23 @@ records/0148_pii.md	71f06b1f2e48a9cc8d9195ae10c298d4cc10ff66	prose
 records/0149_expand.md	b855a01b3d080e6ad35f4e63a9866d0c309a3e6d	prose
 records/0150_tabular.md	bab0499d476f3a1d93cddfaab4f1f14161924757	prose
 records/0151_chunking.md	235fb8a6cc7cf50ce19da24ab2e3872c5d770cf0	prose
-records/0152_doctor.md	556605816a8178dbda5a6f4ace72dd8892dbe064	prose
-records/0153_node-search.md	ab1c6a54a97d1b669422ffdd71e602ec539cd119	prose
+records/0152_doctor.md	7dfa0ae307497e91098a9bd07e6f49e81ca9adba	prose
+records/0153_node-search.md	bc910e2aab97eacee800f0d40ea617ae3b9be43c	prose
 records/0154_api.md	5c720f3d6e8c00cd04ffa65d80e4e465628a1079	prose
 records/0155_agent-surfaces.md	c0c2ecdbd9a406b030bd680c201e6dd44fb5947d	prose
-records/0156_inspect.md	000320ba9f647f1b8b5f5bcd2c053e83db7d1562	prose
+records/0156_inspect.md	5c4f79b88932baa102e661364a69166feaf46953	prose
 records/0157_observe.md	3be9e3db82cbde23d6b18c2e7d630de4e841fbcf	prose
-records/0158_serve.md	d652191a386f25fad203519be2d165e15b73cc81	prose
-records/0159_constants.md	49d9a6304f019906cf506665bb47ae43d7c9d112	prose
+records/0158_serve.md	5dfe873f8893991353fb24e922a7c7d7ec61e301	prose
+records/0159_constants.md	85f68ff0c5efbf2a57b3d7e5aa6d9ba888a18536	prose
 records/0160_identifiers.md	8d9abacc3f49a1d83c7150efa835d1dde48959a5	prose
-records/0161_sections.md	1e7442829269d2f760aead259a491c4064c8527c	prose
+records/0161_sections.md	e11315a58e669bec87711b322c340d2fd2af438a	prose
 records/0162_llms.md	ba1ce0dfe6aa2be5fda66f0f6f6421226006cbcb	prose
-records/0163_lsp.md	4a915a5980ade93d463ee923216ba644dd93ee22	prose
-records/0164_vscode.md	49869dc6809399dbfd66e21608dcf522f34e97b7	prose
-records/0165_plugins.md	ee66030221dc6ddc858aeffd5baed092157fd004	prose
+records/0163_lsp.md	0d4b425c72023609f6f7f701ad6d3d7722f13e37	prose
+records/0164_vscode.md	ff3dbf5f042eac62a6ce772c5549d8b065ffeb7e	prose
+records/0165_plugins.md	a149f55da23bd1afd9855eeb8cf60574f921f028	prose
 records/0166_pkg-index.md	f09cf6f696e520d8f3a994b4e8a6bcfe378daf4f	prose
 records/BIBLIOGRAPHY.md	d3b9cb6a23f44f9bd97360e36fea0efe11a83a17	prose
-records/README.md	575d792600d4eba2e2364f993cc951a214872c95	prose
+records/README.md	5e541ece9111e970d8e28395b7a77959951f05fc	prose
 records/TEMPLATE.md	5c8f49120633c5766122218aa4e9f9d09a5f35c5	prose
 tools/archived-signal-eval/PRE-REGISTRATION.md	e61f32202c7d8ff4146d1772c5ba8c017f522809	prose
 tools/archived-signal-eval/queries.jsonl	53451b6ed99085039dc8e1e95367604ed9bbb1dc	pkg:fux-decoder-json@5.1.1/jsonl@1+limits@1
@@ -774,14 +781,14 @@ tools/t2-eval/PRE-REGISTRATION.md	0678bc82904423b9aa82c801f4286abbdc84961c	prose
 tools/vector-gate/README.md	544da73b4409bef1e5dac598d9b8214d8abf4180	prose
 work/BACKLOG.md	908efa33e8d396c82d8cc66cc74552221d86ac65	prose
 work/BLOCKED.json	5598b94e0d231527edb50b11f34722b0a6a86ed4	pkg:fux-decoder-json@5.1.1/json@1+limits@1
-work/IMPLEMENTATION.md	b5e8654665dc3ac6e3191ed80192a14939943a8e	prose
+work/IMPLEMENTATION.md	b0e9acf7912d91e444141a33f7538b7e3f3ff039	prose
 work/INTERVIEW.md	a021a65662b47fcf9f88a71b0ee16adb0c406609	prose
 work/LESSONS.md	f91b46f8742c542fe12e2d871452148c56751eae	prose
 work/MACHINE.md	9db25bde124a67c191714cd380fbcd2ed3d67e5a	prose
-work/NOW.md	4a9ae51b9a9c183b1d5eb06736133d020bb12f72	prose
-work/OPEN-WORK.md	95820c632b3440a98bbaf5b3a8bbce01e4ea6eab	prose
+work/NOW.md	7a4995cd9af1e5bb243b2b5b2be7754f3b196dca	prose
+work/OPEN-WORK.md	95ed64c91c82a59877f7d3a831f50a70808c5ce2	prose
 work/README.md	d5073a07920179dc0c35071dc2337a8ed6856ddb	prose
-work/WORKLOG.md	9c9cb75109032e22397387f1858f3b6cd04c4017	prose
+work/WORKLOG.md	f0d7a85c250b32e1fa1814cebd31ff817163a41d	prose
 work/architecture-algorithms.svg	fdf6ef399bf2649dd92510973076e607cb955576	pkg:fux-decoder-svg@5.1.1/svg@1+xml@1+limits@1
 work/architecture-answer.svg	3e133168cf7695f77b23accae2835e28418ee770	pkg:fux-decoder-svg@5.1.1/svg@1+xml@1+limits@1
 work/architecture-ask.svg	40d6f07068f275412528bb14d5a3455bc0626778	pkg:fux-decoder-svg@5.1.1/svg@1+xml@1+limits@1
@@ -835,9 +842,7 @@ work/open/W-268-ingest-under-one-second.md	8c2c611a60fb3503e253e2c04676eab9c6287
 work/open/W-275-ranking-tuner-research.md	cfd785d941f8e566cea5eceff3db7f44f2878db7	prose
 work/open/W-280-intent-lexicon-research.md	4b582eae12e7d665d03c47716c5cbeab7e38070e	prose
 work/open/W-281-capture-harness-speed.md	c367af1fdef62dbf90ef7235ca6853c15d2edb53	prose
-work/open/W-289-plugin-packages.md	fb9b0b1d3a024e63277cc174da39cbaeb8555e6c	prose
 work/open/W-303-merged-query-right-test.md	f01f88cac4406092e70473f0be9125843ea53a61	prose
-work/open/W-304-release-index-packages.md	9794c9c3cdfad151954725c9e670b191a6889093	prose
 work/open/W-305-rust-ingest-core.md	bc8e1a8d5800121a83646872bdee643eaa09aef1	prose
 work/proposals/README.md	8d9bc64479a9b3e8afcca9f21596d251725393d1	prose
 work/proposals/build-plan-2026-10.md	7872d33ab8c7a411b8fc2b613b413b188ce2694b	prose

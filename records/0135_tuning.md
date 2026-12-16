@@ -8,10 +8,10 @@ status: accepted
 date: 2026-08-22
 amended: 2026-10-11
 feature: the tuning surface — `.fux/config/tune.toml`, its closed key set, its error contract, and per-source preference weights
-owns: [src/fux/tune.py@04c79d6cff9f, .fux/config/tune.toml@14cb619fbf17, node/src/config/tune.mjs@f465b6c3aed8]
+owns: [src/fux/tune.py@ac3960f296d8, .fux/config/tune.toml@14cb619fbf17, node/src/config/tune.mjs@bd98b00374ca]
 laws: [L2, L4, L7]
 timestamp: 2026-08-22T00:00:00Z
-content_sha: b2c4f01c8f0ef56281dc15eba200017e9fbebbc9d6bdfa6f42a7365e64d04a26
+content_sha: 8e72b1415a35c273ee1b3271bd399ee5c8f0c685337a9954be6d3b4687df53dc
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -1128,6 +1128,8 @@ this moved where they are written, not what they are.
 **W-278 → W-273 phase 2 — `section_weight`'s measured value is `1.0`, opt-in (2026-10-13).** W-278 came back INCONCLUSIVE (0 losses, +6 `hit@1`, slice 5 of 24) and Arpit ruled ship **as an opt-in pair**: the template value stays **`0.0`**, and `1.0` is what a repo sets together with `fux.toml [index] section_records = true` ([verdict](../work/regression/2026-10-13-section-term-v3/VERDICT.md)). The template comment says so.
 
 **No decision here moved** (W-288, 2026-10-20): `tune.py`'s module docstring names `decode/ext/limits.py`, the new home of the seam that reads `[index] max_table_rows` ([SR-DECODE](0139_decode.md) decision 24). No code changed.
+
+**Documents turned off (W-306, [SR-LAW-15](0017_LAW-15-off-means-off.md)).** `[priority]` zero stays refused, and its message now names the two homes exclusion has: `.fux/.fuxignore` (never indexed) and `off:` in `.fux/sources.yaml` (indexed, never shown). Off is a third thing, not a weight.
 
 ### Consequences
 

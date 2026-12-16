@@ -388,7 +388,11 @@ def _passage(root: Path, args: dict) -> dict:
         target = contain(root, local)
         if target is None:
             raise FuxError(f"{rel!r} resolves outside the repository")
-        if not target.is_file():
+        # W-306 / SR-LAW-15: a document turned off for this asker is answered as
+        # absent — the refusal does not say it exists.
+        from . import off as off_mod
+
+        if not target.is_file() or off_mod.for_repo(root).is_off(local):
             raise FuxError(f"{rel!r} is not a file in this repository")
         raw = target.read_bytes()
         sha = content_sha(raw)
@@ -473,7 +477,14 @@ def _related(root: Path, args: dict) -> dict:
     # The segment's own edges are W-300's merged-graph question, not this one.
     pkgsrc.refuse(rel, "fux_related")
     doc_id = rel if rel.startswith(("file:", "url:")) else f"file:{rel}"
+    from . import off as off_mod
+
     records = read_index(root)
+    hidden = off_mod.for_repo(root)
+    if hidden:
+        # W-306 / SR-LAW-15: off documents are not nodes — not the one asked
+        # about, not a neighbour. Pruned before the graph is built.
+        records = {k: v for k, v in records.items() if not hidden.is_off(v.get("loc", ""))}
     record = records.get(doc_id)
     if record is None:
         raise FuxError(f"{rel!r} is not in the index")
@@ -492,6 +503,7 @@ def _related(root: Path, args: dict) -> dict:
         "outbound": [
             {"path": e["dst"].removeprefix("file:"), "kind": e["kind"]}
             for e in record.get("edges", ())
+            if e["dst"] in records or not e["dst"].startswith(("file:", "url:")) or not hidden
         ],
         "inbound": sorted(inbound, key=lambda e: (e["kind"], e["path"])),
     }

@@ -33,6 +33,19 @@ const URLS_KEY = fixed("sources_file", "urls");
 const INCLUDE = fixed("sources_file", "include");
 const PATH_LISTS = fixed("sources_file", "path_lists");
 const URL_KEY = fixed("sources_file", "url_key");
+// W-306 / SR-LAW-15: the `off` list and the keys of its items. Python's
+// `sourcesfile.OFF_*`, one `constants.toml [sources_file]` for both readers.
+const OFF_LIST = fixed("sources_file", "off_list");
+const OFF_PATH = fixed("sources_file", "off_path");
+const OFF_FOR = fixed("sources_file", "off_for");
+const OFF_UNLESS = fixed("sources_file", "off_unless");
+const OFF_URL = fixed("sources_file", "off_url");
+const OFF_URL_FOR = fixed("sources_file", "off_url_for");
+const OFF_URL_UNLESS = fixed("sources_file", "off_url_unless");
+const ALL_LISTS = [...PATH_LISTS, OFF_LIST];
+export const MODE_ALL = fixed("off", "mode_all");
+export const MODE_FOR = fixed("off", "mode_for");
+export const MODE_UNLESS = fixed("off", "mode_unless");
 
 //: The flag each list sets on its paths; `include` sets none. Python's
 //: `sourcelist.PATHS` attribute names, held equal by
@@ -123,16 +136,60 @@ function checkPath(value, origin, line) {
   if (reason !== null) throw fail("reason", origin, line, { reason, value });
 }
 
+/** The email patterns under `for:` / `unless:` — a non-empty list of text. */
+function patterns(item, key, value, origin) {
+  const pair = item.pairs.get(key);
+  if (pair.value.kind !== "seq" || pair.value.items.length === 0) {
+    throw fail("off_patterns", origin, pair.line, { key, value });
+  }
+  const out = [];
+  for (const leaf of pair.value.items) {
+    const t = text(leaf, "email pattern", origin, pair.line);
+    if (t.text.trim() === "") throw fail("off_pattern", origin, t.line, { key, value });
+    out.push(t.text.trim());
+  }
+  return out;
+}
+
+/** One item of `paths: off:` — a bare path, or a `path:` map with a condition. */
+function offItem(item, origin, line) {
+  if (item.kind === "scalar") return { value: item.text, mode: MODE_ALL, patterns: [], url: false, line: item.line };
+  if (item.kind !== "map") throw fail("not_text", origin, item.line ?? line, { what: "path" });
+  for (const [name, sub] of item.pairs) {
+    if (name !== OFF_PATH && name !== OFF_FOR && name !== OFF_UNLESS) throw fail("off_unknown", origin, sub.line, { key: name });
+  }
+  if (!item.pairs.has(OFF_PATH)) throw fail("off_no_path", origin, item.line);
+  const pathPair = item.pairs.get(OFF_PATH);
+  const value = text(pathPair.value, "path", origin, pathPair.line);
+  if (item.pairs.has(OFF_FOR) && item.pairs.has(OFF_UNLESS)) throw fail("off_both", origin, item.line, { value: value.text });
+  if (item.pairs.has(OFF_FOR)) return { value: value.text, mode: MODE_FOR, patterns: patterns(item, OFF_FOR, value.text, origin), url: false, line: value.line };
+  if (item.pairs.has(OFF_UNLESS)) return { value: value.text, mode: MODE_UNLESS, patterns: patterns(item, OFF_UNLESS, value.text, origin), url: false, line: value.line };
+  return { value: value.text, mode: MODE_ALL, patterns: [], url: false, line: value.line };
+}
+
 function pathEntries(pair, origin) {
   if (pair.value.kind === "null") throw fail("empty", origin, pair.line, { key: pair.key });
   if (pair.value.kind !== "map") throw fail("not_map", origin, pair.line, { key: pair.key });
   const lists = new Map();
   const first = new Map();
+  const off = [];
   for (const [name, sub] of pair.value.pairs) {
-    if (!PATH_LISTS.includes(name)) {
-      throw fail("unknown", origin, sub.line, { key: name, where: ` under \`${PATHS_KEY}\``, known: known(PATH_LISTS) });
+    if (!ALL_LISTS.includes(name)) {
+      throw fail("unknown", origin, sub.line, { key: name, where: ` under \`${PATHS_KEY}\``, known: known(ALL_LISTS) });
     }
     const seen = new Map();
+    if (name === OFF_LIST) {
+      for (const item of seq(sub, origin).items) {
+        const rule = offItem(item, origin, sub.line);
+        if (seen.has(rule.value)) throw fail("path_twice", origin, rule.line, { value: rule.value, list: name, first: seen.get(rule.value) });
+        seen.set(rule.value, rule.line);
+        checkPath(rule.value, origin, rule.line);
+        off.push(rule);
+        if (!lists.has(rule.value)) lists.set(rule.value, new Set());
+        first.set(rule.value, Math.min(first.get(rule.value) ?? rule.line, rule.line));
+      }
+      continue;
+    }
     for (const item of seq(sub, origin).items) {
       const scalar = text(item, "path", origin, sub.line);
       const value = scalar.text;
@@ -146,18 +203,41 @@ function pathEntries(pair, origin) {
       first.set(value, Math.min(first.get(value) ?? scalar.line, scalar.line));
     }
   }
-  return [...lists].map(([value, held]) => ({
-    value,
-    attrs: Object.fromEntries(PATH_FLAGS.map((flag) => [flag, held.has(flag) ? "true" : "false"])),
-    lineno: first.get(value),
-  }));
+  return {
+    entries: [...lists].map(([value, held]) => ({
+      value,
+      attrs: Object.fromEntries(PATH_FLAGS.map((flag) => [flag, held.has(flag) ? "true" : "false"])),
+      lineno: first.get(value),
+    })),
+    off,
+  };
+}
+
+/** The `off` / `off_for` / `off_unless` keys of a `urls:` entry, as a rule (or null). */
+function urlOff(item, url, origin) {
+  const held = [OFF_URL, OFF_URL_FOR, OFF_URL_UNLESS].filter((k) => item.pairs.has(k));
+  if (held.length === 0) return null;
+  if (item.pairs.has(OFF_URL)) {
+    const flag = item.pairs.get(OFF_URL);
+    const t = text(flag.value, `\`${OFF_URL}\``, origin, flag.line);
+    if (t.text !== "true" && t.text !== "false") throw fail("off_url_bool", origin, t.line, { value: url.text });
+    if (held.length > 1) throw fail("off_url_both", origin, item.line, { value: url.text });
+    return t.text === "true" ? { value: url.text, mode: MODE_ALL, patterns: [], url: true, line: url.line } : null;
+  }
+  if (held.length > 1) throw fail("off_url_both", origin, item.line, { value: url.text });
+  const key = held[0];
+  return {
+    value: url.text, mode: key === OFF_URL_FOR ? MODE_FOR : MODE_UNLESS,
+    patterns: patterns(item, key, url.text, origin), url: true, line: url.line,
+  };
 }
 
 function urlEntries(pair, origin) {
   const names = URL_ATTRIBUTES.map(([name]) => name);
-  const knownKeys = [URL_KEY, ...names];
+  const knownKeys = [URL_KEY, ...names, OFF_URL, OFF_URL_FOR, OFF_URL_UNLESS];
   const seen = new Map();
   const out = [];
+  const off = [];
   for (const item of seq(pair, origin).items) {
     if (item.kind !== "map") throw fail("not_map", origin, item.line, { key: `${URLS_KEY}\` entry \`` });
     for (const [name, sub] of item.pairs) {
@@ -188,9 +268,11 @@ function urlEntries(pair, origin) {
         throw fail("required", origin, url.line, { value: url.text, key: name, hint: REQUIRED_HINTS[name] });
       }
     }
+    const rule = urlOff(item, url, origin);
+    if (rule !== null) off.push(rule);
     out.push({ value: url.text, attrs, lineno: url.line });
   }
-  return out;
+  return { entries: out, off };
 }
 
 const byValue = (a, b) => cmpCodePoints(a.value, b.value);
@@ -200,16 +282,18 @@ const byValue = (a, b) => cmpCodePoints(a.value, b.value);
  *  entry's `attrs` are the ones it STATED. */
 export function parseSources(source, origin) {
   const root = parseYamlSubset(source, origin);
-  if (root === null) return { paths: [], urls: [] };
+  if (root === null) return { paths: [], urls: [], off: [] };
   if (root.kind !== "map") throw fail("top", origin, root.line);
   for (const [name, pair] of root.pairs) {
     if (name !== PATHS_KEY && name !== URLS_KEY) {
       throw fail("unknown", origin, pair.line, { key: name, where: "", known: known([PATHS_KEY, URLS_KEY]) });
     }
   }
-  const paths = root.pairs.has(PATHS_KEY) ? pathEntries(root.pairs.get(PATHS_KEY), origin) : [];
-  const urls = root.pairs.has(URLS_KEY) ? urlEntries(root.pairs.get(URLS_KEY), origin) : [];
-  return { paths: paths.sort(byValue), urls: urls.sort(byValue) };
+  const paths = root.pairs.has(PATHS_KEY) ? pathEntries(root.pairs.get(PATHS_KEY), origin) : { entries: [], off: [] };
+  const urls = root.pairs.has(URLS_KEY) ? urlEntries(root.pairs.get(URLS_KEY), origin) : { entries: [], off: [] };
+  // `off`: paths then URLs, each by code point — Python's `(url, value)` key.
+  const off = [...paths.off.sort(byValue), ...urls.off.sort(byValue)];
+  return { paths: paths.entries.sort(byValue), urls: urls.entries.sort(byValue), off };
 }
 
 /** The refusal while a pre-W-294 list still exists — `sourcesfile.check_legacy`'s text. */

@@ -36,6 +36,7 @@ import { fixed } from "../config/constants.mjs";
 import { isFresh } from "../derive/accel.mjs";
 import { runtimeDir } from "../derive/format.mjs";
 import { graphRecords } from "../store/reader.mjs";
+import { forRepo as offForRepo, locOfId } from "../query/off.mjs";
 
 export const SCHEMA = fixed("graph", "schema");
 export const GRAPH_NAME = fixed("graph", "file");
@@ -90,11 +91,22 @@ export function loadFresh(root) {
  *
  *  Never throws for want of a plane — a rebuild is always possible. */
 export function planeFor(root, shards = null) {
-  if (process.env[REBUILD_ENV] !== "1") {
-    const read = loadFresh(root);
-    if (read !== null) return read;
-  }
-  return buildPlane(graphRecords(root, shards));
+  let plane = null;
+  if (process.env[REBUILD_ENV] !== "1") plane = loadFresh(root);
+  if (plane === null) plane = buildPlane(graphRecords(root, shards));
+  // 🔴 W-306 / SR-LAW-15: a document turned off for this asker is not a node,
+  // and its edges go silent — never a neighbour, a route or a community member.
+  // Twin of `plane.load`'s prune: a node's location is its id's (`file:docs/a.md`
+  // -> `docs/a.md`), so no record is read. No off rule costs one `stat`.
+  const hidden = offForRepo(root);
+  if (!hidden.any) return plane;
+  const gone = new Set(plane.graph.nodes.filter((n) => hidden.isOff(locOfId(n))));
+  if (gone.size === 0) return plane;
+  const kept = plane.graph.edges.filter((e) => !gone.has(e.src) && !gone.has(e.dst));
+  return new GraphPlane(
+    new Graph(kept),
+    new Map([...plane.communities].filter(([n]) => !gone.has(n))),
+  );
 }
 
 /** The exact bytes Python's `build_plane` writes, so the digests can be

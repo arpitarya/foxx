@@ -8,10 +8,10 @@ status: accepted
 amended: 2026-10-24
 date: 2026-08-19
 feature: "`.fux/sources.yaml` — the file format, its two readers (Python and Node), and the comment-preserving writer `fux add` / `fux remove` use"
-owns: [src/fux/acquire/sourcelist.py@f3a1da8f497a, src/fux/acquire/sourcesfile.py@dcfcfb73cabd, src/fux/acquire/yamlsubset.py@72a6bfe00fee, node/src/ingest/sourcelist.mjs@ffeab85e15f1, node/src/ingest/yamlsubset.mjs@441ff0dc530a]
+owns: [src/fux/acquire/sourcelist.py@f3a1da8f497a, src/fux/acquire/sourcesfile.py@31dccc81702c, src/fux/acquire/yamlsubset.py@72a6bfe00fee, node/src/ingest/sourcelist.mjs@5fd92d067bd5, node/src/ingest/yamlsubset.mjs@441ff0dc530a, src/fux/off.py@426ef55a6563, node/src/query/off.mjs@598e0038d2b6]
 laws: [L2, L3, L4, L5, L12]
 timestamp: 2026-08-19T00:00:00Z
-content_sha: 8d0d2771cb9cdd455d16e688bdcf7a709413d964a98b4c89cde0f081f71eb70a
+content_sha: a40ea5c5e1bcf5c96f77b45dd81e750ea6c1647d46bed67387ecd61610f4c024
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -20,9 +20,11 @@ content_sha: 8d0d2771cb9cdd455d16e688bdcf7a709413d964a98b4c89cde0f081f71eb70a
 
 - [`node/src/ingest/sourcelist.mjs`](../node/src/ingest/sourcelist.mjs) · file
 - [`node/src/ingest/yamlsubset.mjs`](../node/src/ingest/yamlsubset.mjs) · file
+- [`node/src/query/off.mjs`](../node/src/query/off.mjs) · file
 - [`src/fux/acquire/sourcelist.py`](../src/fux/acquire/sourcelist.py) · file
 - [`src/fux/acquire/sourcesfile.py`](../src/fux/acquire/sourcesfile.py) · file
 - [`src/fux/acquire/yamlsubset.py`](../src/fux/acquire/yamlsubset.py) · file
+- [`src/fux/off.py`](../src/fux/off.py) · file
 
 <!-- COMPONENTS-END -->
 
@@ -377,6 +379,8 @@ it ([SR-CONSTANTS](0159_constants.md)). `parse_duration` and the host-glob
 matcher hold no numeral.
 
 <!-- L12-VALUES-END -->
+
+**Documents turned off (W-306, [SR-LAW-15](0017_LAW-15-off-means-off.md)).** `paths:` takes an `off:` list and a `urls:` entry takes `off`, `off_for`, `off_unless` — the one place a repository declares which indexed documents are never shown, and for whom (`for`/`unless` patterns over the asker's git email; both on one rule is refused). `fux add --off | --off-for | --off-unless` writes it, keeping every comment and never dropping a rule when a path is re-added. `.fux/.fuxignore` stays the only home of *never indexed*; `off:` is *indexed, never shown*. Python (`acquire/sourcesfile.py`) and Node (`ingest/sourcelist.mjs`) parse it identically — the differential test compares the rules.
 
 ### Consequences
 

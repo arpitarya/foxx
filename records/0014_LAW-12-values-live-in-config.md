@@ -10,7 +10,7 @@ feature: the rationale, scope, exceptions and reopen-trigger of L12
 owns: []
 laws: [L12]
 timestamp: 2026-09-27T00:00:00Z
-content_sha: d880a692a8d555674578ade048386d06d029f9d425f69c7b310e5133b9ff7923
+content_sha: b1e02f553a2a415bbabb00c1c8b5b2e912f48f8f703bd68608e2950083db6216
 ratifies: "Arpit, 2026-09-27 — 'every const or default value will only and only be defined in tune.toml or fux.toml or in one of the other config files, or maybe create a new config file; if the value is missing throw an error, but there shouldn't be any default value within the functions … be it node or python it should always be read from one of the toml files; exception is the files used for setup.' Asked the scope the same day, he ruled: tunable values only in the TOML config, and 'another internal-to-code file for the rest of the values like SCHEMA, RULES_VERSION'; a missing file or key is a hard error naming the key; setup.py and templates/, tests/ and tests_e2e/, tools/ and scripts/ are exempt. Ratified by Arpit the same day on the W-225 step 1 classification (work/compare/l12-classify.compare.md), 'I accept the recommendation': enum tags, closed vocabularies and presentation counts are not values; the six two-home conflicts resolve to one home each, keeping today's behaviour; the veto check becomes one AST-based test because the greps reach about 60 % of what the law forbids; inspect thresholds get a new .fux/config/inspect.toml; and every decoder cap enters the extract-config digest. On the R5 scan the same day he ruled R7–R10: a number fixed by a format, protocol or algorithm is a fixed value for constants.toml; every boolean parameter default is a value and goes; the release is 3.0, breaking, with no automatic --fix; __version__ stays in src/fux/__init__.py"
 ---
 
@@ -104,7 +104,7 @@ Amending a law needs Arpit's ruling, named in this record
 ([SR-LAW-0](0002_LAW-0-authority.md) decision 3).
 
 <!-- LAW-TEXT:BEGIN L12 -->
-- **L12** · **Every value lives in a config file, never in code.** A *tunable* value — a weight, threshold, limit, timeout, TTL or sample size — is read from a committed TOML file: `fux.toml`, `.fux/config/tune.toml`, or another `.fux/*.toml`. A *fixed* engine value — a schema id, a format or rules version, the shard count, an artefact file name — is read from the engine's internal constants file, `src/fux/constants.toml`, shipped inside both distributions. Python and Node read the same key from the same file. **A missing file or key is a hard error that names it; no module constant, function body or parameter default supplies a fallback.** The only places a literal value may sit are `setup.py` and `src/fux/templates/`, which write the config files, and `tests/`, `tests_e2e/`, `tools/` and `scripts/`.
+- **L12** · **Every value lives in a config file, never in code.** A *tunable* value — a weight, threshold, limit, timeout, TTL or sample size — is read from a committed TOML file: `fux.toml`, `.fux/config/tune.toml`, or another `.fux/*.toml`. A *fixed* engine value — a schema id, a format or rules version, the shard count, an artefact file name — is read from the engine's internal constants file, `src/fux/constants.toml`, shipped inside both distributions. Python and Node read the same key from the same file. **A missing file or key is a hard error that names it; no module constant, function body or parameter default supplies a fallback.** **One exception, by name:** a per-machine file that is never committed and so never arrives with a clone — today only the worktree register of [L16](0018_LAW-16-a-checkout-answers-for-itself.md) — may be absent, and absent means what its law states; such a file that exists with a key missing is still a hard error. The only places a literal value may sit are `setup.py` and `src/fux/templates/`, which write the config files, and `tests/`, `tests_e2e/`, `tools/` and `scripts/`.
 <!-- LAW-TEXT:END L12 -->
 
 ### Context
@@ -166,6 +166,22 @@ key. No module constant, function body or parameter default supplies a value in
 its place. `fux doctor` reports every missing key in one pass; `fux setup` and
 `fux doctor --fix` write missing keys from the packaged template, and nothing
 else writes them.
+
+**3a. One exception: a per-machine file that never arrives with a clone — ruled
+by Arpit, 2026-12-16** (voice): *"Yes, write that exception."* Decision 3
+assumes the file is committed, so a clone always has it. The worktree register
+of [L16](0018_LAW-16-a-checkout-answers-for-itself.md) is local only and never
+committed, so a hard stop there would break every fresh clone for a file that
+is never shared.
+
+- **Absent means what the file's own law states**, written there and nowhere
+  else — for the worktree register, *git's own worktree list only* (L16
+  decision 12). That sentence is a rule in a record, not a default in code.
+- **`fux doctor --fix` writes the file with every key**, as it does any other.
+- **A file that EXISTS with a key missing is still a hard error.** The exception
+  is for absence of the whole file, never for a silent default inside one.
+- **The exception is closed at one file, by name.** A second per-machine file
+  needs its own ruling and its own line here.
 
 **4. Python and Node read the same key from the same file.** Neither plane
 carries its own copy of a value. Byte equality between the planes follows from

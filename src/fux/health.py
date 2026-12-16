@@ -2738,6 +2738,50 @@ def _another_checkout(root: Path) -> "Check | None":
         _ascii(fixed("checkouts", "doctor_bad").format(count=len(names), names=", ".join(names))), level="warn",
     )
 
+def _documents_off(root: Path) -> "Check | None":
+    """Which documents are turned off for the asker, and which rule did it
+    (W-306, SR-LAW-15 decision 9). No row when nothing is turned off.
+
+    **A warning**, never an error: an off document is a decision, not a fault —
+    but a person who cannot find a document needs the reason one command away,
+    and a pinned document that is also off is a conflict the pin loses (decision
+    4), which the row says. The email shown is the asker's own, read in memory
+    for this run and written nowhere.
+    """
+    from .acquire.sourcesfile import read as read_sources
+    from .config import load as load_config
+    from . import off as off_mod
+    from .store.corrections import load_corrections
+
+    try:
+        rules = read_sources(root, load_config(root).sources_file).off
+    except FuxError:
+        return None
+    if not rules:
+        return None
+    hidden = off_mod.for_root(root, rules)
+    records = _records(root)
+    off_docs = sorted(r.get("loc", "") for r in records.values() if hidden.is_off(r.get("loc", "")))
+    asker = hidden.email if hidden.email is not None else "no git user.email"
+    if not hidden:
+        return Check(
+            "documents off", True,
+            f"{len(rules)} off rule(s); none apply to you ({asker}). Hidden, not locked - not access control",
+            level="warn",
+        )
+    took = "; ".join(
+        f"{value}" + ("" if mode == "all" else f" [{mode} {', '.join(patterns)}]")
+        for value, mode, patterns in hidden.matched
+    )
+    detail = (
+        f"{len(off_docs)} document(s) off for you ({asker}) by {len(hidden.matched)} rule(s): {took}. "
+        "Hidden, not locked - anyone can change their git email"
+    )
+    conflicts = sorted({c.doc_id for c in load_corrections(root) if c.pin and hidden.is_off(off_mod.loc_of_id(c.doc_id))})
+    if conflicts:
+        detail += f". Pinned and off, so never shown: {', '.join(conflicts)}"
+    return Check("documents off", True, _ascii(detail), level="warn")
+
 
 def _ascii(text: str) -> str:
     """A doctor detail reaches a Windows console (SR-CLI veto 7)."""
@@ -2769,6 +2813,7 @@ ROWS: tuple[tuple[str, str], ...] = (
     ("core", "_plugins_undeclared"),
     ("core", "_index_packages"),
     ("core", "_merged_corpus"),
+    ("core", "_documents_off"),
     ("core", "_output_config_health"),
     ("reader", "_journal_size"),
     ("core", "_tune_config_health"),

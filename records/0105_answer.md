@@ -10,7 +10,7 @@ feature: "`fux answer` — one answer, its footing stated, and the report of wha
 owns: [src/fux/query/refer_answer.py@5068425dc3d7]
 laws: [L2, L3, L4]
 timestamp: 2026-08-21T00:00:00Z
-content_sha: a4eb793d3fe2f2ba84e3ea04281a08fdf2fb56862f9e630154d13ed9f305dc5b
+content_sha: 7dc473c870f5d7f8c3fbaeb32dd29f2ea7e3a5bc65ea103dbd181e5b6f8096b8
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -555,6 +555,8 @@ the docs package and the passage is read inside the installed package — Node's
 `obtain` is handed a record whose `id` is that location. The index fallback reads
 a package winner's phrases and title from its own segment. Decisions 1–4 (one
 question, three candidates, the refer/index fork) are unchanged.
+
+**Documents turned off (W-306, [SR-LAW-15](0017_LAW-15-off-means-off.md)).** `answer` never fetches, quotes or cites a document that is off for the asker, and `--receipt` records the asker's email and every rule that took effect under `inputs.off`.
 
 ### Consequences
 

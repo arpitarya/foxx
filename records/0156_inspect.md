@@ -8,10 +8,10 @@ amended: 2026-10-13
 status: accepted
 date: 2026-09-14
 feature: the index X-ray
-owns: [src/fux/inspect@d595cf8fb76c, .fux/config/inspect.toml@077909359c68, src/fux/inspect_config.py@5ae9b2f8170a]
+owns: [src/fux/inspect@fe59ce18004f, .fux/config/inspect.toml@077909359c68, src/fux/inspect_config.py@5ae9b2f8170a]
 laws: [L3, L4, L5, L6, L9]
 timestamp: 2026-09-14T00:00:00Z
-content_sha: 94ea2325d96822bae6f20b44f869422033c24deaf18cb60e73facf0093af1950
+content_sha: d75631046dd72d7b490dd981da6b4c9a66bfca7e56061e16d46c95c67ea0110c
 ratifies: W-169
 ---
 
@@ -480,6 +480,8 @@ evidence (`work/regression/2026-09-14-inspect-floors/`) are unchanged.
 **No decision here moved** (2026-10-04, found by W-249's capture): the families lens's misfit `missing` list now breaks a tied sort key by the heading, so `fux inspect --json` no longer moves with `PYTHONHASHSEED` (L4's no-set-iteration-order clause); `tests/test_inspect_families.py::test_a_misfits_missing_list_does_not_move_with_the_hash_seed`.
 
 **No decision here moved** (W-301, 2026-10-25): the document X-ray refuses a `pkg:` location by name; the lenses iterate the repository's own records, none of which carries one ([SR-PKG-INDEX](0166_pkg-index.md) decision 11).
+
+**Documents turned off (W-306, [SR-LAW-15](0017_LAW-15-off-means-off.md)).** `fux inspect` and the explorer's X-ray leave an off document, and the edges that end at one, out of the view; term counts keep counting it.
 
 ### Consequences
 

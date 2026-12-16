@@ -119,6 +119,14 @@ NARROWED = {
     # W-261 `derived_dir` is `cachedir.py`'s and the lock is `lock.py`'s, and
     # `store/cachedir.mjs` and `maintain/lock.mjs` are their whole-file twins.
     "store/fuxdir.mjs": "fux_dir",
+    # `derive/accel.py` has two Node twins: `accel.mjs` (the whole accelerator) and
+    # `fresh.mjs` (`is_fresh` and `attach_sections_by_id`, split out in W-278 to
+    # break an import cycle). A change to the accelerator's own bound or threshold
+    # (W-306: an off document may not set `theta`) moves the first and has nothing
+    # to port to the second. ⚠ Narrowing names ONE symbol: `is_fresh`, the one
+    # whose drift costs a wrong answer; a change confined to
+    # `attach_sections_by_id` is the gap, and `tests/derive`'s section tests hold it.
+    "derive/fresh.mjs": "is_fresh",
 }
 
 _DECLARED = re.compile(r"`?(src/fux/[A-Za-z0-9_/]+\.py)`?")

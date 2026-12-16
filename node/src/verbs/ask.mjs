@@ -2,6 +2,12 @@
  *  judging the engine. A projection of `runQuery`, never a second strategy.
  *  Twin of `src/fux/query/__init__.py`'s `ask` half (R4's one-to-many).
  *
+ * ⚠ **W-306 (SR-LAW-15): a document turned off never reaches this verb.**
+ * `runQuery` removes it before ranking returns, so this projection prints what
+ * it is given. The Python half's `--why` and `--receipt` record the asker's
+ * email and the rules that took effect; this reader has no `--why` and no
+ * receipt, so nothing here changed.
+ *
  * 🔴 **This is also `fux lexical`'s handler, and on this reader that is one
  * FUNCTION rather than one test.** `fux lexical` is BM25F alone, frozen
  * byte-identical to `ask` (W-160, SR-CLI decision 12). On the Python side the
