@@ -8,10 +8,10 @@ status: accepted
 amended: 2026-10-24
 date: 2026-09-27
 feature: "`src/fux/constants.toml` and its two loaders"
-owns: [node/src/config/constants.mjs@916abe09cc01, src/fux/constants.py@e3b8a65f5c07, src/fux/constants.toml@671056279c44]
+owns: [node/src/config/constants.mjs@916abe09cc01, src/fux/constants.py@e3b8a65f5c07, src/fux/constants.toml@b29ff7d3240d]
 laws: [L10, L12]
 timestamp: 2026-09-27T00:00:00Z
-content_sha: 5e12a29b4485e839310f234f8287b3d66acc61c076dd71f6d75a0e72b2b34cdf
+content_sha: 76948b731453e93035c5430f6beacff27973d64853e47ec2e002de86177b2669
 ratifies: "W-225 — Arpit, 2026-09-27: fixed values go to 'another internal-to-code file for the rest of the values like SCHEMA, RULES_VERSION'; on the R5 scan the same day, a number fixed by a file format, protocol or algorithm is a fixed value too (R7)"
 ---
 
@@ -217,6 +217,8 @@ pattern. A consumer who wants other cues is I2, which is not built.
 **Another checkout (W-307 phase 1, [SR-LAW-16](0018_LAW-16-a-checkout-answers-for-itself.md)).** `constants.toml` gained `[checkouts]`: what marks a checkout (`.git`), where git runs hooks from (`commondir`, `hooks`, `core.hooksPath`), and the skip and doctor messages.
 
 **Documents turned off (W-306, [SR-LAW-15](0017_LAW-15-off-means-off.md)).** `constants.toml` gained the `[off]` table (the one git call, the config key it reads, its timeout), `[off_messages]`, and the `off_*` keys of `[sources_file]` and `[sources_messages]` — no literal of the feature lives in code.
+
+**The worktree register (W-307 phase 2, [SR-LAW-16](0018_LAW-16-a-checkout-answers-for-itself.md)).** `constants.toml` gained `[worktrees]`: the register's directory and file name, git's bookkeeping file names, the closed key set, the sources and states, the missing-file default and the messages.
 
 ### Consequences
 

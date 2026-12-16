@@ -2783,6 +2783,29 @@ def _documents_off(root: Path) -> "Check | None":
     return Check("documents off", True, _ascii(detail), level="warn")
 
 
+def _worktree_register(root: Path) -> "Check | None":
+    """A registered checkout that is missing, or is not a checkout of this repository.
+
+    No row when the register is absent or every entry is usable (W-307 phase 2).
+    A warning: a missing folder is a legitimate afternoon, and a foreign one is
+    ignored by every question — never read.
+    """
+    from . import worktrees
+
+    try:
+        rows = worktrees.list_all(root)
+    except FuxError as exc:
+        return Check("worktree register", False, _ascii(str(exc)), level="warn")
+    bad = sorted(w.written for w in rows if w.state != fixed("worktrees", "state_ok"))
+    if not bad:
+        return None
+    return Check(
+        "worktree register", False,
+        _ascii(fixed("worktrees", "doctor_bad").format(count=len(bad), names=", ".join(bad)) + " " + fixed("worktrees", "doctor_stale")),
+        level="warn",
+    )
+
+
 def _ascii(text: str) -> str:
     """A doctor detail reaches a Windows console (SR-CLI veto 7)."""
     return text.replace("—", "-").encode("ascii", "replace").decode("ascii")
@@ -2814,6 +2837,8 @@ ROWS: tuple[tuple[str, str], ...] = (
     ("core", "_index_packages"),
     ("core", "_merged_corpus"),
     ("core", "_documents_off"),
+    ("core", "_another_checkout"),
+    ("core", "_worktree_register"),
     ("core", "_output_config_health"),
     ("reader", "_journal_size"),
     ("core", "_tune_config_health"),

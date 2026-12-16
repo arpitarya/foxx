@@ -2460,6 +2460,9 @@ def decode(path: Path, rel_path: str) -&gt; str | None: ...</code></pre>
         <td>Proposes identifier families (<code>RF-{n}</code>) from the index; <code>--write</code> records them in
           <code>.fux/config/identifiers.toml [detected]</code> so <code>RF 118</code>, <code>rf118</code> and <code>RF-118</code> are one term. An index change: <code>fux ingest</code> after.</td>
         <td><code>--write --json</code></td></tr>
+      <tr><td><code>fux worktrees</code></td>
+          <td>Lists this repository's checkouts on this machine — git's own worktree list, folders you name that hold worktrees, and single paths — one row per real path (symlinks resolved), with the branch and a state: <code>ok</code>, <code>missing</code> or <code>not this repository</code>. <code>add PATH [--dir]</code> and <code>remove PATH</code> edit the register, which is one local file in the git common directory and is never committed. <code>--json</code> for scripts.</td>
+          <td><code>add remove --dir --json</code></td></tr>
       <tr><td><code>fux register</code></td>
           <td>Prints what the index holds, one line per document, <em>from the index</em>: the rows of <code>.fux/index/REGISTER</code> (<code>loc</code>, <code>sha</code>, <code>decoder</code>, a <code>k=v</code> tail such as <code>archived=true</code>). Read-only; <code>--json</code> for scripts; <code>fux register | diff - .fux/index/REGISTER</code> is the drift check by hand.</td>
           <td><code>--json</code></td></tr>

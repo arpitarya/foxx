@@ -34,6 +34,7 @@ VERBS: dict[str, tuple[tuple[str, str, str], ...]] = {
     "identifiers": (('engine', 'fux.identifiers_cmd', 'cmd_identifiers'),),
     "inspect": (('engine', 'fux.inspect', 'cmd_inspect'),),
     "register": (('writer', 'fux.ingest.register', 'cmd_register'),),
+    "worktrees": (('engine', 'fux.worktrees_cmd', 'cmd_worktrees'),),
     "ingest": (('writer', 'fux.ingest', 'cmd_ingest'),),
     "pack": (('writer', 'fux.ingest.pack', 'cmd_pack'),),
     "ask": (('reader', 'fux.query', 'cmd_ask'),),
@@ -393,6 +394,19 @@ def build_parser() -> argparse.ArgumentParser:
     p_register.add_argument("--json", action="store_true", default=None, help="one JSON object per document")
     _add_output_flags(p_register, band=False)
     p_register.set_defaults(func=_dispatch)
+
+    # `worktrees` is the local register of this repository's checkouts (W-307
+    # phase 2, SR-WORKTREES): read-only by default, `add` / `remove` edit the
+    # one local file in the git common dir. Never touches the index.
+    p_worktrees = _verb(
+        "worktrees", help="list this repository's checkouts on this machine, or add / remove one in the local register"
+    )
+    p_worktrees.add_argument("action", nargs="?", choices=["add", "remove"], help="edit the register; omit to list")
+    p_worktrees.add_argument("path", nargs="?", help="the checkout (or, with --dir, the folder that holds them)")
+    p_worktrees.add_argument("--dir", action="store_true", default=None, help="with add: PATH is a folder holding worktrees")
+    p_worktrees.add_argument("--json", action="store_true", default=None, help="one JSON object: the register file and every checkout")
+    _add_output_flags(p_worktrees, band=False)
+    p_worktrees.set_defaults(func=_dispatch)
 
     # `inspect` reads the INDEX; `doctor` checks the ENVIRONMENT (SR-INSPECT
     # decision 1). A flag on `doctor` would have made one command answer two

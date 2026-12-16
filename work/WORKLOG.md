@@ -28,6 +28,13 @@ play: the worklog is the granular, per-exchange trail.
 
 
 
+## 2026-12-16 — W-307 phases 1–2 built; L17 finished and landed with W-306  ·  Claude Code (Sonnet 5.5)
+
+- **Asked again:** *"implement all green items"*; Arpit chose "land L17 with mine" when another session's unfinished law-L17 work blocked the landing.
+- **Done:** W-306 and L17 landed (`ad030adc`); W-307 phase 1 landed (`b64e92b8`); phase 2 (register, verb, SR-WORKTREES) in this change.
+- **Not done:** W-307 phases 3–5 (overlay in the shared read path, pending lane with its 50 ms measurement on the Mac, Node twin); W-281 (needs a timed capture on a quiet machine).
+- **Slips found:** phase 1's two doctor rows were not in `health.ROWS` after a merge conflict (found in phase 2, fixed); the worktree's `.venv` is main's editable install, so e2e in a worktree needs an absolute `PYTHONPATH`.
+
 ## 2026-12-16 — W-306 built and closed; W-304 and W-308 closed  ·  Claude Code (Sonnet 5.5)
 
 - **Asked:** *"implement all the green items."* Agent-closable: W-307, W-306, W-304, W-281, W-308. The six `cowork` research items are Cowork's (CLAUDE.md).

@@ -46,7 +46,7 @@ documented once here instead of on every command.
 ## Contents
 
 - **Set up a repository** — [`setup`](#fux-setup) · [`doctor`](#fux-doctor) · [`tune`](#fux-tune) · [`output`](#fux-output) · [`observers`](#fux-observers) · [`hooks`](#fux-hooks)
-- **Say what to index** — [`add`](#fux-add) · [`remove`](#fux-remove) · [`ingest`](#fux-ingest) · [`build`](#fux-build) · [`register`](#fux-register) · [`identifiers`](#fux-identifiers) · [`inspect`](#fux-inspect)
+- **Say what to index** — [`add`](#fux-add) · [`remove`](#fux-remove) · [`ingest`](#fux-ingest) · [`build`](#fux-build) · [`register`](#fux-register) · [`identifiers`](#fux-identifiers) · [`inspect`](#fux-inspect) · [`worktrees`](#fux-worktrees)
 - **Ask questions** — [`ask`](#fux-ask) · [`lexical`](#fux-lexical) · [`find`](#fux-find) · [`answer`](#fux-answer) · [`verify`](#fux-verify)
 - **Explore links between documents** — [`explain`](#fux-explain) · [`graph`](#fux-graph) · [`path`](#fux-path)
 - **Improve answers** — [`correct`](#fux-correct) · [`enrich`](#fux-enrich)
@@ -363,6 +363,33 @@ fux inspect --json --top 20
 | `--rebuild-dictionary` | re-tokenise the sources even when the cached hash-to-word dictionary is current |
 | `--no-progress` | never paint the progress bar, even on a TTY |
 | `--progress` | paint the progress bar even off a TTY, overriding FUX_NO_PROGRESS too |
+
+### `fux worktrees`
+
+list this repository's checkouts on this machine, or add / remove one in the local register.
+
+```text
+fux worktrees [add|remove] [path]
+```
+
+**Examples**
+
+```sh
+fux worktrees
+fux worktrees --json
+fux worktrees add ../fux-hotfix
+fux worktrees add ~/fux-worktrees --dir
+fux worktrees remove ../fux-hotfix
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `action` | optional | edit the register; omit to list. One of: `add`, `remove`. |
+| `path` | optional | the checkout (or, with --dir, the folder that holds them) |
+
+| Flag | What it does |
+|---|---|
+| `--dir` | with add: PATH is a folder holding worktrees |
 
 ## Ask questions
 

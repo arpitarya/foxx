@@ -8,10 +8,10 @@ status: accepted
 amended: 2026-10-25
 date: 2026-08-18
 feature: the `fux` command-line interface — every verb, its flags, its exit codes and its `--json` shape
-owns: [src/fux/cli.py@07036dcdda89, src/fux/__main__.py@0a1638c56e7b, src/fux/sources.py@3cef1d8bf400, src/fux/progress.py@e5f2459288d5, tests_e2e@01a48049ef2d, node/fux.mjs@bf529f661795, src/fux/stdio.py@9e270b49bdaa]
+owns: [src/fux/cli.py@1808322b5716, src/fux/__main__.py@0a1638c56e7b, src/fux/sources.py@3cef1d8bf400, src/fux/progress.py@e5f2459288d5, tests_e2e@c6a575336e29, node/fux.mjs@bf529f661795, src/fux/stdio.py@9e270b49bdaa]
 laws: [L2, L5, L7]
 timestamp: 2026-08-18T00:00:00Z
-content_sha: c1694bec901abe55bd6b8ce8f514dc9ce7c49d434acea4127b27d0040e941e59
+content_sha: 74b88a8eb4e3cfc196c56b3e95cdd8d486ab432489a58b8084c72658d96c1c7a
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -36,7 +36,7 @@ content_sha: c1694bec901abe55bd6b8ce8f514dc9ce7c49d434acea4127b27d0040e941e59
 
 | group | verbs | |
 |---|---|---|
-| **lifecycle** | `setup` · `doctor` · `inspect` · `identifiers` · `register` · `llms` | set the repo up, check the environment, then X-ray the index — `doctor`'s fix is a command or a config edit, `inspect`'s is a change to the corpus, `identifiers` records the ID families `inspect` found (SR-IDENTIFIERS) ([SR-INSPECT](0156_inspect.md)), `register` prints what the index holds, one line per document, for a machine ([SR-INGEST](0106_ingest.md) decision 22d; decision 18), and `llms` prints it as an llms.txt for a language model ([SR-LLMS](0162_llms.md)) |
+| **lifecycle** | `setup` · `doctor` · `inspect` · `identifiers` · `register` · `llms` · `worktrees` | set the repo up, check the environment, then X-ray the index — `doctor`'s fix is a command or a config edit, `inspect`'s is a change to the corpus, `identifiers` records the ID families `inspect` found (SR-IDENTIFIERS) ([SR-INSPECT](0156_inspect.md)), `register` prints what the index holds, one line per document, for a machine ([SR-INGEST](0106_ingest.md) decision 22d; decision 18), and `llms` prints it as an llms.txt for a language model ([SR-LLMS](0162_llms.md)) |
 | **write** | `ingest` · `build` · `pack` | one writes the committed plane, one derives from it, and `pack <outdir> --content NAME@VERSION` copies the committed index and `identifiers.toml` into `<outdir>` with a `fux-index.json` manifest, for a package author to ship (W-302, [SR-PKG-INDEX](README.md) — the publish path; **read-only on `.fux/`**, writes only `<outdir>`). **`ingest` is the first ingest AND every re-ingest**, directories and URLs alike — decision 16 |
 | **sources** | `add` · `remove` · `enrich` · `correct` | maintain what is indexed — `add` and `remove` write lines and end in an ingest, `enrich` plans and validates a MODEL's text, and `correct` writes one question a PERSON typed ([SR-ENRICH](0137_enrich.md) decision 19). ⚠ **`update` was a fourth verb here and decision 16 deleted it** |
 | **read** | `ask` · `find` · `answer` · `lexical` | differ only in how much they commit to. `lexical` is the words alone, **frozen** — decision 12 |
@@ -1499,6 +1499,8 @@ two parsers stay one factory. The choices are `[scope]`'s three values (L12). No
 other verb takes it.
 
 **Documents turned off (W-306, [SR-LAW-15](0017_LAW-15-off-means-off.md)).** `fux add` takes `--off`, `--off-for PATTERN` and `--off-unless PATTERN` (the last two repeat). They write only the rule, ingest only when the path was not already listed, and never clear another flag's value.
+
+**`fux worktrees` (W-307 phase 2, [SR-LAW-16](0018_LAW-16-a-checkout-answers-for-itself.md)).** Lists this repository's checkouts on this machine — path as written, real path, branch, sources and state — `--json` for scripts; `add PATH [--dir]` and `remove PATH` edit the one local register. `add`/`remove` is a positional action, not a subparser. [SR-WORKTREES](0167_worktrees.md) owns the register.
 
 ### Consequences
 

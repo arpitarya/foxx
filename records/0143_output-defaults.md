@@ -13,7 +13,7 @@ feature: configurable output defaults
 owns: [src/fux/output_config.py@c23c3f5f9278, src/fux/templates/output.toml.txt@b7dad8f4f7e4, .fux/config/output.toml@b7dad8f4f7e4, node/src/config/output.mjs@c1268149675c]
 laws: [1, 3, 4, 7]
 timestamp: 2026-08-27T00:00:00Z
-content_sha: 05c2211130ade24e545f5a6fe74e63cb206c770c12274c5c93caa45142c6516c
+content_sha: 51d080f9cddf038e75a6afc1ac8c7eb9ad29fb3da082b669b1c3489c30d9b624
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -873,6 +873,8 @@ anywhere: the caller passes them. `resolve()`'s `as_json` is now required too.
 **W-289 phase 2 (2026-10-20) — no decision here moved.** `cli.py`, which this record describes, gained the [SR-PLUGINS](0165_plugins.md) P4 refusal beside the PII gate, before dispatch. Output resolution is untouched and still runs after both gates.
 
 **Documents turned off (W-306, [SR-LAW-15](0017_LAW-15-off-means-off.md)).** Nothing here moved: `[mcp]` and the CLI gates are unchanged, and a document that is off is absent from every rendering rather than rendered differently.
+
+**No change (W-307 phase 2, [SR-LAW-16](0018_LAW-16-a-checkout-answers-for-itself.md)).** `fux worktrees` has no band and prints no confidence; it takes the shared output flags only.
 
 ### Consequences
 
