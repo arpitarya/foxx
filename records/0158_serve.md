@@ -8,10 +8,10 @@ status: accepted
 date: 2026-09-22
 amended: 2026-10-13
 feature: the explorer — a local page over the real ask
-owns: [src/fux/serve@d9d17a414f87]
+owns: [src/fux/serve@e745a3bee685]
 laws: [L2, L3, L5, L6, L9, L10]
 timestamp: 2026-09-22T00:00:00Z
-content_sha: 8c6adf09a953b0552d0f26d461e9d19a3ae01465e2e65afc11d898c659c84278
+content_sha: a6c1b7b6ebd8ddb30b3adccb7b9b8e89927d330acb6390dd750276aca2fa4e31
 ratifies: "Arpit, 2026-09-22 (Cowork, W-210) — three sample pages built on his machine, the per-token ingest X-ray REJECTED as a front page ('do you believe people will go through this big document?') and the question-first explorer ratified in its modern-dark form: 'the way I'm thinking about fux is something like Google. If a question gets asked, if you have the best 10 documents, the answer the agent gives is going to be mostly correct.'"
 ---
 
@@ -322,6 +322,8 @@ this moved where they are written, not what they are.
 **No decision here moved** (W-225 stage 5f, 2026-10-04): the Index tab passes `rebuild_dictionary=False` and the Words tab's dictionary `rebuild=False` explicitly, because the library functions no longer default them (L12 R8). The tab's output is unchanged.
 
 **The Answer tab shows a table row as a record** (W-287 C1, 2026-10-19): a passage carrying `cells` renders as a `column | value` table under its `table · row`, the asked cell first and marked, in `Citation.record`'s order ([SR-ANSWER](0105_answer.md) decision 12a); any other passage is unchanged. Display only.
+
+**Documents turned off (W-306, [SR-LAW-15](0017_LAW-15-off-means-off.md)).** Every route prunes an off document (`_send_json` via `off.prune`); the document list leaves it out and counts the rest; `/inspect/document` and `/inspect/document/probes` answer 404.
 
 ### Consequences
 

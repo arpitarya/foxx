@@ -2476,6 +2476,18 @@ def decode(path: Path, rel_path: str) -&gt; str | None: ...</code></pre>
       <tr><td><code>fux build</code></td>
         <td>Rebuild the derived accelerator from the committed index.</td>
         <td>progress flags</td></tr>
+      <tr><td><code>fux inspect</code></td>
+        <td>What the index looks like: boilerplate words, documents nobody can find by their own title, near-duplicates. Read-only; <code>--diff</code> compares two reports.</td>
+        <td><code>--json --top --retrieval-sample --probe-sample --all --diff --rebuild-dictionary</code></td></tr>
+      <tr><td><code>fux output</code></td>
+        <td>Prints the output-defaults file to paste into <code>.fux/config/output.toml</code>. Writes nothing.</td>
+        <td>—</td></tr>
+      <tr><td><code>fux observers init</code></td>
+        <td>Creates <code>.fux/observers/</code> and its README, for your own analytics.</td>
+        <td>—</td></tr>
+      <tr><td><code>fux pack &lt;outdir&gt;</code></td>
+        <td>Writes the committed index as a shippable segment, for a package author; another repository pins it and one query searches both. Refuses an index with uncommitted changes.</td>
+        <td><code>--content NAME@VERSION --npm --pypi</code></td></tr>
     </tbody>
   </table>
   </div>
@@ -2494,8 +2506,14 @@ def decode(path: Path, rel_path: str) -&gt; str | None: ...</code></pre>
         <td><code>--json --top N --explain --fast|--scan --no-tune</code></td></tr>
       <tr><td><code>fux find &lt;q&gt;</code></td><td>Ranked locations, one bare path per line.</td>
         <td><code>--json --top N --fast|--scan --no-tune</code></td></tr>
+      <tr><td><code>fux lexical &lt;q&gt;</code></td><td>The words-only baseline: <code>ask</code>'s output shape with no graph tier, for comparison.</td>
+        <td>the same flags as <code>ask</code></td></tr>
       <tr><td><code>fux answer &lt;q&gt;</code></td><td>The single best answer — fetched and re-scored.</td>
         <td><code>--json --no-refer --fast|--scan --no-tune</code></td></tr>
+      <tr><td><code>fux verify &lt;receipt&gt;</code></td><td>Re-runs a receipt from <code>fux answer --receipt</code> against this tree: reproduced, drifted or unverifiable.</td>
+        <td><code>--json --rerun</code></td></tr>
+      <tr><td><code>fux correct &lt;q&gt; &lt;doc&gt;</code></td><td>Adds the words people ask with to the document that answers — one human question line. <code>--pin</code> forces it to #1 for that exact question, rarely.</td>
+        <td><code>--pin --no-pin --reaffirm --list --json</code></td></tr>
       <tr><td><code>fux explain &lt;doc&gt;</code></td><td>One document's outbound edges and community.</td>
         <td><code>--json</code></td></tr>
       <tr><td><code>fux graph &lt;q&gt;</code></td><td>The neighbourhood around a query's best answers.</td>
@@ -2517,6 +2535,8 @@ def decode(path: Path, rel_path: str) -&gt; str | None: ...</code></pre>
         for editors: symbol search, link hovers, backlinks, archived-link warnings. The VS Code
         extension (a <code>.vsix</code> on each release) runs it and registers <code>fux mcp</code>.</td>
         <td><code>--no-output-config</code></td></tr>
+      <tr><td><code>fux serve</code></td><td>A local page on 127.0.0.1 that shows why each document ranked, over the real <code>ask</code>.</td>
+        <td><code>--port N --open</code></td></tr>
       <tr><td><code>fux llms</code></td><td>Print an llms.txt of the indexed documents — or, with
         <code>--full</code>, an llms-full.txt with each prose document's text. Stdout only.</td>
         <td><code>--in --full --title --summary --base-url</code></td></tr>
@@ -2529,6 +2549,7 @@ def decode(path: Path, rel_path: str) -&gt; str | None: ...</code></pre>
       needed. Kept as an explicit flag because it is what a bug report reproduces against.</li>
     <li><code>--fast</code> uses the accelerator when one exists: <strong>same results</strong>, only
       faster.</li>
+    <li><strong>Every command, every flag and a usage example</strong> — <a href="commands.md">docs/commands.md</a>, generated from the CLI itself (law L17).</li>
     <li><strong>Exit codes</strong> — <code>0</code> ok · <code>1</code> error · <code>2</code>
       blocking (strict) · <code>130</code> interrupted.</li>
     <li><strong>Errors</strong> are rendered only at the boundary; one <code>FuxError</code>, no

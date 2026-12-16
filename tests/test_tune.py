@@ -183,10 +183,10 @@ def test_a_negative_priority_is_refused_as_broken_not_as_aggressive(tmp_path):
         load_on(tmp_path)
 
 
-def test_a_zero_priority_is_refused_and_names_the_exclusion_prefix(tmp_path):
-    """Zero means exclude, and exclusion already has exactly one home."""
+def test_a_zero_priority_is_refused_and_names_the_two_homes_of_exclusion(tmp_path):
+    """Zero means exclude; never indexed is `.fuxignore`'s, never shown is `off:`'s (W-306)."""
     _write(tmp_path, tune_text(priority={"vendor/": 0}))
-    with pytest.raises(FuxError, match=r"prefix the entry with `!`"):
+    with pytest.raises(FuxError, match=r"\.fux/\.fuxignore.*`off:` entry in \.fux/sources\.yaml"):
         load_on(tmp_path)
 
 

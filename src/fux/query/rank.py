@@ -24,6 +24,7 @@ from .. import store as store_mod
 from ..constants import fixed
 from ..acquire.gitdir import is_archived_loc
 from .bm25f import Scoring, score_record
+from ..off import EMPTY as _NO_OFF, Resolved
 
 #: The sort key's resolution (SR-RANKING decision 8a): `round(x, score_digits)`.
 _SCORE_DIGITS = fixed("ranking", "score_digits")
@@ -212,6 +213,18 @@ class Weighting:
     doctype: tuple[tuple[str, str], ...] = ()
     intent_type: str | None = None
     intent_factor: float = 1.0
+    #: 🔴 **W-306 / SR-LAW-15 — the documents turned off for THIS asker.** An off
+    #: document weighs `0`, and `rank()` keeps only `s > 0`, so it leaves at the
+    #: one scorer both candidate paths reach and the next document moves up
+    #: (`--top 10` still returns ten). **Statistics are untouched** — `n`, `df`
+    #: and `avg_wlen` keep counting it (Lucene's deleted-but-unmerged
+    #: documents), so no other document's score moves; only membership changes.
+    #: Empty is the default and costs nothing: `trivial` stays true.
+    off: Resolved = _NO_OFF
+
+    def is_off(self, loc: str) -> bool:
+        """`loc` is turned off for the asker — `off.py`'s one definition."""
+        return bool(self.off) and self.off.is_off(loc)
 
     @property
     def intent_active(self) -> bool:
@@ -265,7 +278,7 @@ class Weighting:
         property it guards is the one the accelerator's bound rests on, and
         `[priority]` can still make it false.
         """
-        return not self.priority and not self.intent_active
+        return not self.priority and not self.intent_active and not self.off
 
     @property
     def maximum(self) -> float:
@@ -295,6 +308,8 @@ class Weighting:
         if self.trivial:
             return 1.0
         loc = record.get("loc", "")
+        if self.off and self.off.is_off(loc):
+            return 0.0
         weight = self.priority_for(loc)
         return weight * self.intent_for(loc) if self.intent_active else weight
 
@@ -421,6 +436,10 @@ def rank(
         anchor_tf = record.get("atf") if anchor_on else None
         # 🔴 The hallucinated-citation guard, before anything is scored.
         if not expansion.matches(terms, anchor_tf):
+            continue
+        # 🔴 W-306: an off document is never shown, so it is never scored either
+        # — it leaves HERE, once, for both paths (its statistics already counted).
+        if weighting.off and weighting.off.is_off(record.get("loc", "")):
             continue
         s = score_record(
             terms,

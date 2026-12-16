@@ -50,6 +50,7 @@ import { recordFor, shardsFor } from "../store/reader.mjs";
 import { idf } from "./bm25f.mjs";
 import { intentOf, typeOfIntent } from "./intent.mjs";
 import * as accel from "../derive/accel.mjs";
+import { forRepo as offForRepo } from "./off.mjs";
 
 
 /** The document-level multipliers and the directories they apply to.
@@ -64,6 +65,9 @@ export function archivedRanking(root, tune, query = "") {
     archivedWeight: tune.archivedWeight,
     archivedDirs: dirs,
     priority: tune.priority,
+    // W-306 / SR-LAW-15: the documents turned off for whoever is asking. No
+    // `off:` rule reads no git email.
+    off: offForRepo(root),
     ...intentPrior(tune, query),
   });
 }
@@ -267,7 +271,11 @@ export function runQuery(root, query, top, {
   );
   // W-242 Tier 1 — the plane answers only when asked AND fresh; anything else
   // (missing, stale, an unknown schema) is the scan, as in Python.
-  const useAccel = segs === null && fast === true && accel.usable(root);
+  // 🔴 W-306: the accelerator's anchor plane is aggregated per target at build
+  // time and cannot subtract one source, and what is off is per asker. While a
+  // document is off and the anchor field is live the scan answers (as in Python).
+  const useAccel = segs === null && fast === true && accel.usable(root)
+    && !(weighting.off.any && scoring.anchorOn);
 
   // W-168 step 4 — corpus-mined expansion. Off at 0.0, and off reads no pair.
   // Folded over the user's words only; stacks on `--expand`, whose hashes keep

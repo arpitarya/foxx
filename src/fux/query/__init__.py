@@ -104,18 +104,25 @@ def _archived_ranking(
     file is not covered by the tolerance either**; see `_tune`.
     """
     from ..config import CONFIG_NAME, load as load_config
-    from ..acquire.sourcesfile import archived_paths
+    from ..acquire.sourcesfile import read as read_sources
+    from .. import off as off_mod
 
+    resolved = off_mod.EMPTY
     if not (root / CONFIG_NAME).is_file():
         dirs: frozenset[str] = frozenset()
     else:
         sources_file = load_config(root).sources_file
         try:
-            dirs = frozenset(archived_paths(root, sources_file))
+            listed = read_sources(root, sources_file)
+            dirs = frozenset(e.value for e in listed.paths if e.attrs.get("archived") == "true")
+            # W-306 / SR-LAW-15: the documents turned off for whoever is asking.
+            # `for_root` reads no git email unless a rule needs one.
+            resolved = off_mod.for_root(root, listed.off)
         except FuxError:
             dirs = frozenset()
     return (
-        Weighting(archived_dirs=dirs, priority=tune.priority, **_intent_prior(tune, query)),
+        Weighting(archived_dirs=dirs, priority=tune.priority, off=resolved,
+                  **_intent_prior(tune, query)),
         dirs,
     )
 
@@ -270,6 +277,13 @@ def run_query(
         from ..derive import accel, format as derive_fmt
 
         use_accel = (derive_fmt.runtime_dir(root) / derive_fmt.STATS_NAME).exists() and accel.is_fresh(root)
+        # 🔴 W-306: the accelerator's anchor plane is aggregated per TARGET at
+        # build time and cannot subtract one source — and what is off is per
+        # asker, per question, never baked into a build. So while a document is
+        # off for this asker and the anchor field is live, the scan (the
+        # definition) answers; the accelerator is unchanged for everyone else.
+        if use_accel and weighting.off and scoring.anchor_on:
+            use_accel = False
 
     # W-168 step 4 — corpus-mined expansion. **Off at `0.0`, and off reads no
     # pair at all**, so the default is the engine before the key existed. The
@@ -519,6 +533,13 @@ def _apply_pin(root: Path, query: str, results: list, top: int) -> list:
         found = _result_for_pin(root, doc_id)
         if found is None:
             return results  # the document left the corpus between reads
+        # 🔴 W-306 / SR-LAW-15 (ruled 2026-12-16): **off beats a pin.** A pinned
+        # document turned off for this asker is not shown; `fux doctor` warns
+        # about the conflict.
+        from ..off import for_repo
+
+        if for_repo(root).is_off(found.loc):
+            return results
     # The pinned row keeps its own score, so a reader can see what the ranking
     # thought of it. What moved is its POSITION, and `pinned: True` says so.
     return [replace(found, pinned=True), *kept][:top]
@@ -1374,7 +1395,7 @@ def _derivation_for(root: Path, args, results, path, signals, trace, tune, scope
         stats = signals.get("stats") if isinstance(signals, dict) else None
         # W-300: a package hit's record is read from its own segment.
         roots = {r.id: _hit_root(root, r) for r in results if getattr(r, "package", None)}
-        return provenance.derive(
+        derived = provenance.derive(
             root,
             args.query,
             results,
@@ -1388,6 +1409,12 @@ def _derivation_for(root: Path, args, results, path, signals, trace, tune, scope
             rerank_uplift=(trace or {}).get("rerank_uplift"),
             intent=_intent_shown(tune, args.query),
         )
+        from .. import off as off_mod
+
+        resolved = off_mod.for_repo(root)
+        if resolved.matched:
+            derived.off = {"email": resolved.email, "rules": resolved.rules_json()}
+        return derived
     except Exception:  # pragma: no cover - a diagnostic must not break an answer
         return None
 
@@ -1676,6 +1703,7 @@ def _provenance_for(root: Path, args, bundle, block, *, best=None) -> dict:
         return {}
     out: dict = {}
     try:
+        from .. import off as off_mod
         from . import provenance
 
         record = bundle.as_record() if bundle is not None else None
@@ -1706,6 +1734,7 @@ def _provenance_for(root: Path, args, bundle, block, *, best=None) -> dict:
                 subject=subject,
                 confidence=_block_dict(block),
                 verdicts=verdicts,
+                off=off_mod.for_repo(root),
             )
             if want_receipt:
                 out["receipt"] = payload

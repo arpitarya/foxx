@@ -578,6 +578,10 @@ def build_parser() -> argparse.ArgumentParser:
         # `--no-fetch`, which observes nothing.
         p.add_argument("--decoder", metavar="STEM", help="URLs and types: record decoder=STEM - a built-in, `prose` for bytes that are already text, or a file in .fux/decoders/. For a URL, without it `fux add` writes the decoder it observed on its one fetch, and refuses if nothing maps")
         p.add_argument("--archived", action="store_true", help="dirs: record archived=true")
+        # W-306 / SR-LAW-15: turn a document off — still indexed, never shown. Hidden, not locked.
+        p.add_argument("--off", action="store_true", help="paths and URLs: turn this document off for everyone - it stays indexed and is never shown (hidden, not locked: it is not access control)")
+        p.add_argument("--off-for", dest="off_for", action="append", metavar="EMAIL_PATTERN", help="paths and URLs: turn it off for askers whose git user.email matches this pattern (`*` and `?`, case-insensitive); repeat for several")
+        p.add_argument("--off-unless", dest="off_unless", action="append", metavar="EMAIL_PATTERN", help="paths and URLs: turn it off unless the asker's git user.email matches this pattern - and when there is no email; repeat for several")
         p.add_argument("--keep", action="store_true", help="URLs: record keep=true - retain the fetched bytes in .fux/acquired/ (the default)")
         p.add_argument("--no-keep", action="store_true", help="URLs: record keep=false - do not retain the fetched bytes")
         p.add_argument(

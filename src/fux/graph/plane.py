@@ -119,7 +119,22 @@ def load(root: Path) -> GraphPlane:
     # that surfaces somewhere other than the change that caused it.
     _schema().validate(payload, label=str(path))
     edges = [Edge(src=s, kind=k, dst=d, grade=g) for s, k, d, g in payload["edges"]]
-    return GraphPlane(Graph(edges), dict(payload["communities"]))
+    communities = dict(payload["communities"])
+    # 🔴 W-306 / SR-LAW-15: a document turned off for this asker is not a node,
+    # and its edges go silent — it is never a neighbour, never a route, never a
+    # community member. Pruned HERE, in the one loader, so `ask`'s related tier,
+    # `fux graph`, `explain`, `path` and `fux_related` all agree. No off rule:
+    # this line costs one `stat`, and the graph is byte-for-byte what it was.
+    from .. import off as off_mod
+
+    hidden = off_mod.for_repo(root)
+    if hidden:
+        gone = {n for n in {*(e.src for e in edges), *(e.dst for e in edges), *communities}
+                if hidden.is_off(off_mod.loc_of_id(n))}
+        if gone:
+            edges = [e for e in edges if e.src not in gone and e.dst not in gone]
+            communities = {n: c for n, c in communities.items() if n not in gone}
+    return GraphPlane(Graph(edges), communities)
 
 
 def _schema():

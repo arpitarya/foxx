@@ -10,7 +10,7 @@ feature: the VS Code extension — the editor install for both protocols
 owns: [vscode@23f18e070685, scripts/build-vsix.py@220c1d54ada6]
 laws: [L2, L5, L10]
 timestamp: 2026-10-19T00:00:00Z
-content_sha: 1ef80ee7fb598508a3c663c342bc078a565af463edb7869b2b54b90c94753e69
+content_sha: 13c574a7fb4afcca310a99dec11a04660e06ceef00535d64595093216a442357
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -124,6 +124,8 @@ Extension 'fux-4.1.0.vsix' was successfully installed.
 9. **CI runs the client's units and builds the `.vsix`** on every push, in the
    FAST `build` job; `tests_e2e/test_lsp_verb.py` drives the real `fux lsp`
    with this client.
+
+**Documents turned off (W-306, [SR-LAW-15](0017_LAW-15-off-means-off.md)).** The extension's language-server surface inherits `lsp.py`'s filter: a document that is off for the asker is not offered ([SR-LSP](0163_lsp.md)).
 
 ### Consequences
 

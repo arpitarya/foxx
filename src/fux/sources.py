@@ -764,6 +764,58 @@ def _index_ids(root: Path) -> set[str]:
     return set(store_mod.read_index(root))
 
 
+def _off_of(args) -> "tuple[str, tuple[str, ...]] | None":
+    """`--off` / `--off-for` / `--off-unless` as `(mode, patterns)`, or `None` (W-306).
+
+    One condition per entry (the file takes one), and a refusal that says which
+    flags collided — a scripted call that asked for two things must not get one.
+    """
+    plain = bool(getattr(args, "off", False))
+    given_for = tuple(getattr(args, "off_for", None) or ())
+    given_unless = tuple(getattr(args, "off_unless", None) or ())
+    chosen = [name for name, on in (("--off", plain), ("--off-for", bool(given_for)),
+                                    ("--off-unless", bool(given_unless))) if on]
+    if not chosen:
+        return None
+    if len(chosen) > 1:
+        raise FuxError(f"{chosen[0]} and {chosen[1]} both set the condition - an off rule takes one; pick one")
+    if plain:
+        return sourcesfile.MODE_ALL, ()
+    if given_for:
+        return sourcesfile.MODE_FOR, given_for
+    return sourcesfile.MODE_UNLESS, given_unless
+
+
+def _add_off(root: Path, args, spec: sourcelist.ListSpec, entry: str, path: Path, off) -> int:
+    """`fux add <path|url> --off[-for|-unless]` — write the rule, and nothing else.
+
+    Turning a document off changes no committed byte of the index and needs no
+    re-ingest (SR-LAW-15 decision 1); a path that was not listed before is now
+    listed, so it is ingested once like any other `fux add`. A URL must already
+    be listed — it needs a fetch and a decoder, which `fux add <url>` resolves.
+    """
+    if spec is sourcelist.TYPES:
+        raise FuxError("--off turns a document off; a file-type pattern is not one (`--types` takes none of --off*)")
+    mode, patterns = off
+    is_url = spec is sourcelist.URLS
+    if not is_url and not (root / entry).exists():
+        raise FuxError(f"{entry} does not exist (looked in {root / entry}) - nothing would be turned off. Nothing was written")
+    text = path.read_text(encoding="utf-8") if path.is_file() else ""
+    listed = {e.value for e in (sourcesfile.parse(text, origin=str(path)).paths if text else ())}
+    new, action = sourcesfile.set_off(text, entry, mode, patterns, origin=str(path), url=is_url)
+    if new != text:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        _write_text(path, new)
+    how = {"all": "off for everyone", "for": f"off when the git email matches {', '.join(patterns)}",
+           "unless": f"off unless the git email matches {', '.join(patterns)} (and when there is none)"}[mode]
+    print(f"{action:9s} {entry}  ({how})")
+    print(f"  in {_rel(root, path)}  - hidden, not locked: this is not access control")
+    if action == "unchanged" or is_url or entry in listed or getattr(args, "no_ingest", False):
+        return 0
+    _ingest(root, args, refresh_urls=False)
+    return 0
+
+
 def cmd_add(args) -> int:
     """Record an entry in the list its shape implies, then ingest it."""
     import sys
@@ -779,6 +831,9 @@ def cmd_add(args) -> int:
     reason = spec.validate(entry)
     if reason is not None:
         raise FuxError(f"{reason}: {entry!r}")
+    off = _off_of(args)
+    if off is not None:
+        return _add_off(root, args, spec, entry, path, off)
     overrides = _overrides(args, spec)
     source_defaults = _source_defaults(root, spec)
     # 🔴 **Every written URL line states the fetcher it resolved to** (W-199 D1).
