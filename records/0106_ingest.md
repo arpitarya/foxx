@@ -8,10 +8,10 @@ status: accepted
 amended: 2026-10-20
 date: 2026-08-18
 feature: the `fux ingest` pipeline — sources to committed records
-owns: [src/fux/acquire/ingestlog.py@3953ad922b51, src/fux/ingest@b1016688dc98, src/fux/ingest/priors.py@4d5ec3f29df4, node/src/ingest/gitdir.mjs@949b30d77d12, node/src/ingest/priors.mjs@d8d4691d7e49, src/fux/acquire@2adca2e84c2e]
+owns: [src/fux/acquire/ingestlog.py@3953ad922b51, src/fux/ingest@04716503f9e5, src/fux/ingest/priors.py@4d5ec3f29df4, node/src/ingest/gitdir.mjs@949b30d77d12, node/src/ingest/priors.mjs@d8d4691d7e49, src/fux/acquire@2adca2e84c2e]
 laws: [L3, L4, L5]
 timestamp: 2026-08-20T00:00:00Z
-content_sha: 3c5791a8184f21c6dbb8d67641d9e231279dc15e7fd7fa3a1030cb72d98b9d11
+content_sha: 45686f25e383e4274b77e2fa9d2e58b6f76155e0f432d21541f30425e7ac46ed
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->

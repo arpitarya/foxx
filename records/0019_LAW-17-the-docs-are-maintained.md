@@ -7,10 +7,10 @@ description: "Every command fux has — what it does, its arguments, every flag 
 status: accepted
 date: 2026-12-16
 feature: "the command documentation is always maintained — as a law"
-owns: [scripts/gen-commands.py@6f81905ff060, tests/test_commands_doc.py@31985434c7ce]
+owns: [scripts/gen-commands.py@4ecb8089e6bd, tests/test_commands_doc.py@31985434c7ce]
 laws: [L0, L17]
 timestamp: 2026-12-16T00:00:00Z
-content_sha: 4ccb0daf070669edfea7a85a1776b26a8ad4579723660bcef6ac8039a08dec3a
+content_sha: 6d30005e16b7cceaa2e63162f905e086c5d6e92b5b2bd7506603c60f4e0a172e
 ratifies: "Arpit, 2026-12-16 (voice): Here is what I want. I want a doc detailed documentation on how Fox works and what all commands are there. and how they can be used. And it should always be maintained. → Create a law that the document should be maintained."
 ---
 
