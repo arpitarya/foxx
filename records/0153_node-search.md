@@ -12,7 +12,7 @@ owns: [node@e973ea28297a, src/fux/store/nodebundle.py@4a729b4224cd]
 laws: [L2, L4, L5, L6]
 ratifies: "Arpit, 2026-09-12 — R1-R6 in W-107, which closed the same day (archive/open/W-107-node-read-plane.md); and decisions 13-16, ruled the same day in the exchange recorded in work/open/W-149-the-consumer-gets-no-source.md §1. Arpit, 2026-10-21 (W-292) — the Node reader installs from npm only, superseding 13, 15 and 16 and narrowing 14"
 timestamp: 2026-09-12T00:00:00Z
-content_sha: b16f765b1e1b14722e67a011d584dd9b8debbfc877d1ccab1c6f79613c65402c
+content_sha: 8c4603f69a23a98fb84f9949a89a0945d24e398ebb4655ac90c8134cbfa25299
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -1142,6 +1142,8 @@ record whose `id` is the hit's `pkg:` location (W-301). **Held equal** by `tests
 fixture segment, at every scope: ids, `package` and order exactly, scores at
 decision 1's `round(9)` (this fixture's `n = 3` is one of the inputs where
 `Math.log` and `math.log` differ by one ulp).
+
+**No change (W-307 phase 1, [SR-LAW-16](0018_LAW-16-a-checkout-answers-for-itself.md)).** The walk that skips another checkout is the writer's; Node does not ingest, and what it reads is the index of the checkout it is asked from.
 
 ### Consequences
 

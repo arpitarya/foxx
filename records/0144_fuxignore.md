@@ -11,7 +11,7 @@ feature: the `.fux/.fuxignore` exclusion file
 owns: [src/fux/acquire/fuxignore.py@9ba7d3144bbc]
 laws: [L2, L4]
 timestamp: 2026-08-27T00:00:00Z
-content_sha: dca106b233afbd1df2b020582e3ce80eb949c101bc2d0c44125f56710e9c6b9b
+content_sha: 5007aa286f4b21fac652cf3173ec0ad71030b8d81aceb180c841a26899b9f0c3
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -376,6 +376,8 @@ this moved where they are written, not what they are.
 **No decision here moved** ([L12](0014_LAW-12-values-live-in-config.md) decision 6a R8, W-225 stage 6, 2026-09-28). A function this record owns or describes lost a boolean or value parameter default; every caller now passes the value the default had, so behaviour is unchanged.
 
 **W-289 phase 2 (2026-10-20) — no decision here moved.** `acquire/gitdir.py`, which this record describes, drops from the type filter the globs no declared package reads ([SR-PLUGINS](0165_plugins.md) P3), and such a file is **not a skip** — it never reaches the generated `.fuxignore` blocks, where a frozen line would keep it out after the package is declared ([SR-INGEST](0106_ingest.md) decision 4b). Decision 11's freeze is untouched for every other skip.
+
+**Another checkout is not a `.fuxignore` matter (W-307 phase 1, [SR-LAW-16](0018_LAW-16-a-checkout-answers-for-itself.md)).** The walk's skip of a nested or symlinked checkout is reported on stderr and by `fux doctor` and is **never written into `.fux/.fuxignore`** — that file is committed, and a worktree is one machine's.
 
 ### Consequences
 

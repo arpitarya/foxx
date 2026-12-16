@@ -8,10 +8,10 @@ status: accepted
 amended: 2026-10-20
 date: 2026-08-18
 feature: the `fux ingest` pipeline — sources to committed records
-owns: [src/fux/acquire/ingestlog.py@3953ad922b51, src/fux/ingest@6df1db4a14c4, src/fux/ingest/priors.py@4d5ec3f29df4, node/src/ingest/gitdir.mjs@949b30d77d12, node/src/ingest/priors.mjs@d8d4691d7e49, src/fux/acquire@6501cb7a5c64]
+owns: [src/fux/acquire/ingestlog.py@3953ad922b51, src/fux/ingest@6df1db4a14c4, src/fux/ingest/priors.py@4d5ec3f29df4, node/src/ingest/gitdir.mjs@949b30d77d12, node/src/ingest/priors.mjs@d8d4691d7e49, src/fux/acquire@3f0acb1a1e52]
 laws: [L3, L4, L5]
 timestamp: 2026-08-20T00:00:00Z
-content_sha: 15c4603396ff6ef208fc4d64c6c49a080fe5fa69bc5ebd6ec8cec57a9caff6a9
+content_sha: 764f89aaf606da1f07e4e8adf2bdd92213545711ef13c15d02d1f11f12c4a4eb
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -1171,6 +1171,8 @@ other home: `.fux/sources.yaml` lists includes only ([SR-SOURCES](0116_url-list.
 **No decision here moved** (W-289, 2026-10-20): under this record's directory claims, `acquire/urlsrc.py` (SR-FETCHER's) resolves a declared fetcher package when the consumer has no file of that name, and `ingest/health.py` (SR-DOCTOR's) gained the `seeded copies removable` row ([SR-PLUGINS](0165_plugins.md) P8, P9).
 
 **W-289 phase 2 (2026-10-20) — ingest reads `.fux/config/plugins.toml`.** Two decisions moved: **4b** (a format no declared package reads is counted on stderr, never written into the skip record) and **22**'s `decoder` column, which carries the `pkg:<dist>@<version>/<module>@<VERSION>` digest for a packaged decoder. The reuse key is that digest **without its `pkg:<dist>@<version>/` head** (W-289 ruling 1, Arpit 2026-10-20) — `<module>@<VERSION>+<ext tail>` — so a lockstep release (SR-PLUGINS P11) re-extracts nothing; only a moved module `VERSION` or extension tail does. 4b's count is unaffected: it reads no digest. `acquire/gitdir.py`'s type filter drops the globs no declared package can read (SR-TYPES decision 1), and `fux ingest` refuses before it reads anything when a declared package is missing or drifted (P4). `acquire/ingestlog.py` reads a digest's module through `decoderdigest.name_of`, so a pre-phase-2 `pdf@1` row and a live `pkg:…/pdf@1` row are one decoder.
+
+**Another checkout is never indexed (W-307 phase 1, [SR-LAW-16](0018_LAW-16-a-checkout-answers-for-itself.md)).** The walk does not enter a directory that holds a `.git` entry (a clone's directory, a worktree's file), and a `paths:` entry that resolves — through symlinks — into another checkout is skipped with a note on stderr and a `fux doctor` row (`another checkout listed`), so no document is indexed twice and one machine's worktree never reaches a committed index.
 
 ### Consequences
 

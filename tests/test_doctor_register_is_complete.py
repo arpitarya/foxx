@@ -42,6 +42,8 @@ RECORD = ROOT / "records" / "0152_doctor.md"
 #: ⚠ **By name, never by pattern.** A regex exemption would quietly grow to
 #: cover rows nobody meant to exempt, which is how a gate stops gating.
 CONDITIONAL = {
+    # W-307: the row exists only when a listed path lies in another checkout.
+    "another checkout listed": "`_another_checkout` reports only when a listed path lies in another checkout",
     # W-299: both rows exist only when a `kind = "index"` package is pinned.
     "index packages": "`_index_packages` reports only when an index package is pinned",
     "merged corpus": "`_merged_corpus` reports only when an index package is pinned",

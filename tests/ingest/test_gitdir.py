@@ -75,8 +75,10 @@ def test_non_utf8_file_skipped_with_reason(tmp_path):
 
 def test_dotfiles_and_dotdirs_excluded(tmp_path):
     (tmp_path / "docs").mkdir()
-    (tmp_path / "docs" / ".git").mkdir()
-    (tmp_path / "docs" / ".git" / "config").write_text("x", encoding="utf-8")
+    # (A `.git` here would make `docs` another checkout — W-307, tested in
+    # test_nested_checkouts.py — so the dot-dir is a different one.)
+    (tmp_path / "docs" / ".cache").mkdir()
+    (tmp_path / "docs" / ".cache" / "config").write_text("x", encoding="utf-8")
     (tmp_path / "docs" / ".DS_Store").write_text("x", encoding="utf-8")
     (tmp_path / "docs" / "real.md").write_text("real", encoding="utf-8")
     files, skipped = walk_sources(tmp_path, ["docs"])
