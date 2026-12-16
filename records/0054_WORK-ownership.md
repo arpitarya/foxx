@@ -9,11 +9,11 @@ amended: 2026-10-05
 date: 2026-10-21
 ratified: 2026-08-27
 feature: the record-to-component model, and the `describes` relation W-82 ruling 4 added to it
-owns: [scripts/sr-guard.sh@88af468d035b, scripts/sr-hash.py@0ea0d01ed4cb, scripts/sr-owns.py@1eba43715793, tests/sr_lib.py@5a1bb445c662, tests/test_sr_config_keys.py@8525f4428b39, tests/test_sr_content_hash.py@4e9d8237a674, tests/test_sr_freshness.py@471b8ad075b3, tests/test_sr_frontmatter.py@c8c81b4b394a, tests/test_sr_ownership.py@5357d8167597, tests/test_sr_owns_consistency.py@b3d92e0f7e55, tests/test_sr_owns_hash.py@8124ebcad40e, tests/test_sr_register_status.py@acae7406d76c]
+owns: [scripts/sr-guard.sh@88af468d035b, scripts/sr-hash.py@0ea0d01ed4cb, scripts/sr-owns.py@1eba43715793, tests/sr_lib.py@5a1bb445c662, tests/test_sr_config_keys.py@8525f4428b39, tests/test_sr_content_hash.py@4e9d8237a674, tests/test_sr_freshness.py@471b8ad075b3, tests/test_sr_frontmatter.py@c8c81b4b394a, tests/test_sr_ownership.py@817c5bbd2b8d, tests/test_sr_owns_consistency.py@b3d92e0f7e55, tests/test_sr_owns_hash.py@8124ebcad40e, tests/test_sr_register_status.py@acae7406d76c]
 laws: [0]
 ratifies: W-82 ruling 4
 timestamp: 2026-10-21T00:00:00Z
-content_sha: d6853f5e90289bf74ec97fa3e1061af7f2333e93c19b31527e6d444c67462a91
+content_sha: 119a5da52e84dd1419030d4264e7764ad50e6fa74f8f75045c5330bf8f9314d6
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->

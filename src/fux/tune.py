@@ -836,7 +836,9 @@ def _resolve(data: dict, label: "Path | str") -> Tune:
         if weight == 0:
             c.add(
                 f'[priority] "{entry}" is zero, which means EXCLUDE — and exclusion '
-                f'already has one home: prefix the entry with `!` in .fux/sources/. '
+                "already has homes of its own: a line in .fux/.fuxignore for a document "
+                "that is never indexed, or an `off:` entry in .fux/sources.yaml for one "
+                "that stays indexed and is never shown. "
                 "Two ways to do one thing is how they drift apart"
             )
             continue

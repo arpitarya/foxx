@@ -35,6 +35,7 @@ import { chunk, cellsOf } from "../refer/chunk.mjs";
 import { fixed } from "../config/constants.mjs";
 import { rootFor } from "../derive/segments.mjs";
 import { contain } from "../refer/source.mjs";
+import { forRepo as offForRepo } from "../query/off.mjs";
 import { hitFields, isPkg, read as readPkg, refuse as refusePkg, segments as pkgSegments } from "../refer/pkgsrc.mjs";
 
 const JSON_INDENT = fixed("json", "indent");
@@ -321,6 +322,9 @@ function fuxPassage(root, args) {
     if (target === null) throw new FuxError(`'${rel}' resolves outside the repository`);
     try {
       if (!statSync(target).isFile()) throw new Error("not a file");
+      // W-306 / SR-LAW-15: a document turned off for this asker is answered as
+      // absent — the refusal does not say it exists.
+      if (offForRepo(root).isOff(local)) throw new Error("off");
       raw = readFileSync(target);
     } catch {
       throw new FuxError(`'${rel}' is not a file in this repository`);
@@ -359,7 +363,13 @@ function fuxRelated(root, args, held = null) {
   // W-301: refused BY NAME, never read as `file:pkg:…` (twin of `_related`).
   refusePkg(rel, "fux_related");
   const docId = rel.startsWith("file:") || rel.startsWith("url:") ? rel : `file:${rel}`;
-  const records = recordsById(root, held);
+  let records = recordsById(root, held);
+  // W-306 / SR-LAW-15: off documents are not nodes — not the one asked about,
+  // not a neighbour. Pruned before the graph is built (twin of `_related`).
+  const hidden = offForRepo(root);
+  if (hidden.any) {
+    records = new Map([...records].filter(([, r]) => !hidden.isOff(r.loc ?? "")));
+  }
   const record = records.get(docId);
   if (record === undefined) throw new FuxError(`'${rel}' is not in the index`);
 
@@ -374,7 +384,9 @@ function fuxRelated(root, args, held = null) {
     title: record.title ?? "",
     archived: Boolean(record.archived ?? false),
     superseded: Boolean(record.superseded ?? false),
-    outbound: (record.edges ?? []).map((e) => ({
+    outbound: (record.edges ?? [])
+      .filter((e) => !hidden.any || records.has(e.dst) || !(e.dst.startsWith("file:") || e.dst.startsWith("url:")))
+      .map((e) => ({
       path: e.dst.startsWith("file:") ? e.dst.slice("file:".length) : e.dst, kind: e.kind,
     })),
     inbound,

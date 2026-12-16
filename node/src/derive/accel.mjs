@@ -326,6 +326,9 @@ function kthScore(hits, docs, openedOrder, df, corpus, top, avgWlen, weighting, 
   if (expansion !== null && !expansion.trivial) {
     guarded = guarded.filter(([i, t]) => expansion.matches(t, anchorOn ? (anchorTf.get(i) ?? null) : null));
   }
+  // 🔴 W-306 — a candidate `rank()` will DROP may not set `theta`: an off
+  // document weighs 0 there, so it must not raise the threshold here.
+  if (weighting.off.any) guarded = guarded.filter(([i]) => !weighting.off.isOff(docs[i].loc ?? ""));
   if (guarded.length < top) return null;
   const termWeights = expansion !== null && Object.keys(expansion.weights).length ? expansion.weights : null;
   const scores = [];

@@ -1,6 +1,12 @@
 /** `fux answer` — one passage, cited, with its footing stated every time.
  *  Twin of `src/fux/query/__init__.py`'s `answer` half (R4's one-to-many).
  *
+ * ⚠ **W-306 (SR-LAW-15): a document turned off never reaches this verb.**
+ * `runQuery` removes it before ranking returns, so this projection prints what
+ * it is given. The Python half's `--why` and `--receipt` record the asker's
+ * email and the rules that took effect; this reader has no `--why` and no
+ * receipt, so nothing here changed.
+ *
  * Ranks exactly as `ask` does with `top = 3`, then reads the cited documents
  * back from the source and says whether they still say what the index thinks.
  *

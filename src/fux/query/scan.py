@@ -61,7 +61,23 @@ _EDGE_ANCHOR_RE = re.compile(rb'"al":(?P<len>\d+),"at":\{[^}]*\},"dst":"(?P<dst>
 #: what the prefilter exists to avoid.
 _FLEN_RE = re.compile(rb'"flen":\[([0-9,\s]*)\]')
 
+#: W-306 — a record line's own location, off the raw bytes. Read only when a
+#: document is turned off for the asker: a source that is off contributes no
+#: anchor text (its links go silent, SR-LAW-15 decision 3), and the fold needs
+#: to know which lines those are before it parses anything.
+_LOC_RE = re.compile(rb'"loc":"((?:[^"\\]|\\.)*)"')
 
+
+
+
+def _line_is_off(line: bytes, off) -> bool:
+    """The record on `line` is turned off for the asker (location read off the bytes)."""
+    m = _LOC_RE.search(line)
+    if m is None:
+        return False
+    raw = m.group(1)
+    loc = json.loads(b'"' + raw + b'"') if b"\\" in raw else raw.decode("utf-8")
+    return off.is_off(loc)
 
 
 def _flen_from_line(line: bytes) -> list[int] | None:
@@ -95,7 +111,7 @@ def query_term_hashes(query: str, ids: IdentifierRules = EMPTY) -> list[str]:
 
 
 def scan_candidates(
-    root: Path, query_hashes: list[str], *, scoring: Scoring
+    root: Path, query_hashes: list[str], *, scoring: Scoring, off=None
 ) -> tuple[list[dict], dict[str, int], Corpus]:
     """The B2 pass: candidate records, `df`, and the corpus statistics.
 
@@ -104,7 +120,7 @@ def scan_candidates(
     segment and sums before weighting (`merged_candidates`).
     """
     candidates, df, n, total_flen, total_anchor_len = _scan_segment(
-        root, query_hashes, scoring=scoring
+        root, query_hashes, scoring=scoring, off=off
     )
     return (
         candidates,
@@ -114,7 +130,7 @@ def scan_candidates(
 
 
 def _scan_segment(
-    root: Path, query_hashes: list[str], *, scoring: Scoring
+    root: Path, query_hashes: list[str], *, scoring: Scoring, off=None
 ) -> tuple[list[dict], dict[str, int], int, list[int], int]:
     """The raw B2 pass over one segment: candidates, `df`, `n`, the five RAW
     per-field token totals and the anchor token total — never weighted here,
@@ -184,11 +200,17 @@ def _scan_segment(
             # Getting this wrong is exactly the class of bug derive/build.py's
             # `_assert_invariants` tripwire exists to catch on the accelerator
             # side — this is the same fix on the scan side, at the root.
+            # W-306: a source turned off for this asker is silent — its anchor
+            # terms and lengths reach nobody — but it still counts in the
+            # corpus statistics (`total_anchor_len`, `df`, `n`), as Lucene's
+            # deleted-but-unmerged documents do.
+            silent = bool(off) and anchor_on and _line_is_off(line, off)
             if anchor_on:
                 for m in _EDGE_ANCHOR_RE.finditer(line):
                     length = int(m.group("len"))
                     dst = m.group("dst").decode("utf-8")
-                    anchor_len[dst] = anchor_len.get(dst, 0) + length
+                    if not silent:
+                        anchor_len[dst] = anchor_len.get(dst, 0) + length
                     total_anchor_len += length
             if not any(pattern in line for pattern in patterns.values()):
                 continue
@@ -197,7 +219,7 @@ def _scan_segment(
             for h in query_hashes:
                 if h in record_terms:
                     df[h] += 1
-            if anchor_on:
+            if anchor_on and not silent:
                 # This line was parsed because a query hash appears somewhere
                 # in it — and an `at` key IS such an appearance, so a document
                 # that merely *links* using the word is parsed here for free.
@@ -304,7 +326,9 @@ def ask(
             stats_out.setdefault("n", 0)
         return []
     collect = list(expansion.hashes) if expansion is not None else query_hashes
-    candidates, df, corpus = scan_candidates(root, collect, scoring=scoring)
+    candidates, df, corpus = scan_candidates(
+        root, collect, scoring=scoring, off=weighting.off if weighting is not None else None
+    )
     return rank(
         candidates, collect, df, corpus, top,
         archived_dirs=archived_dirs,
@@ -385,7 +409,7 @@ def merged_hashes(query: str, segments: list[Segment]) -> list[str]:
 
 
 def merged_candidates(
-    segments: list[Segment], query_hashes: list[str], *, scoring: Scoring
+    segments: list[Segment], query_hashes: list[str], *, scoring: Scoring, off=None
 ) -> tuple[list[dict], dict[str, int], Corpus]:
     """Every segment's B2 pass, statistics SUMMED, weighted once.
 
@@ -403,7 +427,8 @@ def merged_candidates(
     total_anchor_len = 0
     for segment in segments:
         seg_candidates, seg_df, seg_n, seg_flen, seg_anchor = _scan_segment(
-            segment.root, query_hashes, scoring=scoring
+            segment.root, query_hashes, scoring=scoring,
+            off=off if segment.package is None else None,  # a package's documents are never off (W-306 out of scope)
         )
         if segment.package is not None:
             for record in seg_candidates:
@@ -445,7 +470,9 @@ def merged_ask(
             stats_out.setdefault("n", 0)
         return []
     collect = list(expansion.hashes) if expansion is not None else query_hashes
-    candidates, df, corpus = merged_candidates(segments, collect, scoring=scoring)
+    candidates, df, corpus = merged_candidates(
+        segments, collect, scoring=scoring, off=weighting.off if weighting is not None else None
+    )
     return rank(
         candidates, collect, df, corpus, top,
         archived_dirs=archived_dirs,

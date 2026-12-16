@@ -8,10 +8,10 @@ status: accepted
 date: 2026-08-18
 amended: 2026-09-24
 feature: scoring, ordering, and the analyzer they share with ingest
-owns: [src/fux/query/rank.py@0431c7e3baca, src/fux/query/intent.py@6b4e3d07f447, node/src/query/intent.mjs@29ee1fd6f4c4, src/fux/query/bm25f.py@38da8c6bfe7e, src/fux/text/tokenize.py@63f4c4872bd7, src/fux/text/analyzer.py@22dac31c725c, src/fux/text/stem.py@86954ab3789b, node/src/query/analyzer.mjs@9833b643cc8d, node/src/query/bm25f.mjs@d04cc99b5379, node/src/query/rank.mjs@5e950e871d9f, node/src/query/stem.mjs@90946a49a2d8, node/src/query/tokenize.mjs@8fd5727daa05, node/test/analyzer.test.mjs@823f6321024c, src/fux/text@55ec5a6b03bc]
+owns: [src/fux/query/rank.py@8f1c1bcf1e5c, src/fux/query/intent.py@6b4e3d07f447, node/src/query/intent.mjs@29ee1fd6f4c4, src/fux/query/bm25f.py@38da8c6bfe7e, src/fux/text/tokenize.py@63f4c4872bd7, src/fux/text/analyzer.py@22dac31c725c, src/fux/text/stem.py@86954ab3789b, node/src/query/analyzer.mjs@9833b643cc8d, node/src/query/bm25f.mjs@d04cc99b5379, node/src/query/rank.mjs@fa6deb0b7a3d, node/src/query/stem.mjs@90946a49a2d8, node/src/query/tokenize.mjs@8fd5727daa05, node/test/analyzer.test.mjs@823f6321024c, src/fux/text@55ec5a6b03bc]
 laws: [L2, L4]
 timestamp: 2026-08-18T00:00:00Z
-content_sha: 1650c4620ece9ab29e8af65af79f05ba06ce92ab637e31f84621c859bd85675c
+content_sha: d6a36e8e9e9d44ac28199ca2239a88f56f6f2792c2b1b1609d7c4d6e587454e6
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -653,6 +653,8 @@ decision 10. **It is not a score and not a sort key**; no arithmetic moved, and 
 repository candidate carries none, so the hit and every payload are byte-identical.
 `text/mined.py` gains `merge_tables` (the union of several segments' tables, sorted
 as one), used only by the merged query; `fold` and the shipped weight are untouched.
+
+**Documents turned off (W-306, [SR-LAW-15](0017_LAW-15-off-means-off.md)).** `Weighting.off` carries the documents off for this asker into the one scorer: `rank()` skips them and `of()` returns 0.0 for them, so both candidate paths agree. Corpus statistics (`n`, `df`, `avg_wlen`) keep counting them and no other document's score moves; the next result moves up. `trivial` is false when anything is off.
 
 ### Consequences
 

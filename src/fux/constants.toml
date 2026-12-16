@@ -1096,6 +1096,43 @@ include    = "include"
 path_lists = ["include", "archived", "enrich"]
 # The one key of a `urls:` entry that is not an attribute.
 url_key = "url"
+# W-306 / SR-LAW-15: the list of documents turned off (indexed, never shown). It is
+# NOT in `path_lists` -- it sets no flag on a path -- but a path in it is indexed.
+# An item is a bare path, or a map with `path:` and at most one of `for:` /
+# `unless:` (email patterns). A `urls:` entry spells the same with `off`,
+# `off_for` and `off_unless`.
+off_list      = "off"
+off_path      = "path"
+off_for       = "for"
+off_unless    = "unless"
+off_url       = "off"
+off_url_for   = "off_for"
+off_url_unless = "off_unless"
+
+# W-306 / SR-LAW-15: resolving who is asking, for the `off` rules. Read by
+# `off.py` and its Node twin (`node/src/query/off.mjs`).
+[off]
+# One call lists every config file in effect (with the file each value came
+# from), so the same call yields the email AND the files a running server must
+# re-stat to notice a change. `{root}` is the repository root.
+git_argv     = ["git", "-C", "{root}", "config", "--list", "--show-origin"]
+email_key    = "user.email"
+# A GIT_CONFIG* variable (GIT_CONFIG_GLOBAL, GIT_CONFIG_COUNT, ...) can change the
+# answer without touching a file: nothing is cached while one is set.
+env_prefix   = "GIT_CONFIG"
+# Config files git may read that might not exist yet; a file appearing or going
+# changes the answer, so each one's presence is part of the fingerprint.
+extra_files  = ["~/.gitconfig", "~/.config/git/config", "/etc/gitconfig"]
+timeout_s    = 10
+# The three shapes an off rule takes: always, when the asker matches, unless it does.
+mode_all     = "all"
+mode_for     = "for"
+mode_unless  = "unless"
+origin_file  = "file:"
+
+[off_messages]
+no_email    = "no git user.email here -- `for` rules do not match, `unless` rules do (a plain off document is off either way)"
+git_failed  = "could not read git config ({why}); treating the asker as having no email"
 
 [yaml_subset]
 tab         = "a tab in the indentation -- the fux YAML subset indents with spaces only"
@@ -1142,6 +1179,15 @@ legacy      = "{legacy} still exists, and fux reads .fux/sources.yaml now -- `fu
 # `fux.toml`'s two retired keys (SR-CONFIG decision 10), refused by name.
 retired_key = "[sources] {key} was replaced by [sources] sources_file (W-294): .fux/sources/dirs and .fux/sources/urls became one file, .fux/sources.yaml. Run `fux setup` -- it converts both lists (their `!` lines move to .fux/.fuxignore), writes `sources_file = \".fux/sources.yaml\"` here and deletes this key"
 sources_file_type = "[sources] sources_file must be a path to the include manifest (.fux/sources.yaml)"
+# W-306 / SR-LAW-15: what the `off` list is refused with. One text for the Python
+# reader and its Node twin.
+off_unknown   = "unknown key `{key}` in an `off` entry -- the keys are `path`, `for` and `unless`"
+off_no_path   = "an `off` entry with no `path:` key"
+off_both      = "`{value}` has both `for` and `unless` -- an off rule takes one condition; split it, or list the patterns under the one that means what you want"
+off_patterns  = "`{key}` of `{value}` must be a non-empty list of email patterns (`- \"*@example.com\"`)"
+off_pattern   = "`{key}` of `{value}` holds an empty email pattern"
+off_url_bool  = "`off` of `{value}` must be `true` or `false`"
+off_url_both  = "`{value}` has more than one of `off`, `off_for` and `off_unless` -- an off rule takes one condition"
 
 # What a `paths:` value, a `urls:` URL or a `urls:` attribute value is refused
 # with -- `acquire/sourcelist.py`'s validators and their Node twin

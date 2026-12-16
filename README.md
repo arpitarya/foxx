@@ -117,6 +117,7 @@ git add .fux fux.toml && git commit -m "Add fux index"
 That's it. Your teammates, their editors, your CI and their agents now get the same answers from a plain `git clone`.
 
 - **What gets indexed** is listed in `.fux/sources.yaml` (`README.md` and `docs` to start). Anything you don't want indexed goes in `.fux/.fuxignore`.
+- **A document you want indexed but never shown** goes under `off:` in `.fux/sources.yaml` — `fux add docs/salary.md --off`, or `--off-for '*@contractor.com'` / `--off-unless '*@corp.com'` to follow the asker's git email. It stays in the index, is never shown, cited or linked from on any surface, and moves no other document's score. ⚠ **It hides; it does not lock** — the file is still in the repository and anyone can change their git email. It is not access control.
 - **`fux ingest`** reports what it did: `ingested 3 docs (3 changed, 0 carried forward), 0 not indexed, 0 skipped, 3 shards written`.
 - **`fux doctor`** checks the setup. It's read-only and offline.
 
@@ -298,7 +299,10 @@ Every decision of record lives in the [SR register](records/README.md) ([SR-LAWS
 [L11 the sealed answer key is closed to Claude](records/0013_LAW-11-sealed-answer-key.md) ·
 [L12 every value lives in a config file](records/0014_LAW-12-values-live-in-config.md) ·
 [L13 a ranking change ships only through the standing bar](records/0015_LAW-13-the-standing-bar.md) ·
-[L14 the machine budget is always followed](records/0016_LAW-14-machine-budget.md).
+[L14 the machine budget is always followed](records/0016_LAW-14-machine-budget.md) ·
+[L15 a document turned off is never shown, anywhere](records/0017_LAW-15-off-means-off.md) ·
+[L16 a checkout answers for itself](records/0018_LAW-16-a-checkout-answers-for-itself.md) ·
+[L17 every command is documented, and the docs are maintained](records/0019_LAW-17-the-docs-are-maintained.md).
 The laws were renumbered on 2026-09-28; an older document is read through [SR-LAWS](records/0001_LAWS.md) decision 2a.
 
 </details>

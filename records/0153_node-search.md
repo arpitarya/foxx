@@ -8,11 +8,11 @@ status: accepted
 amended: 2026-10-25
 date: 2026-09-12
 feature: "`node/` — the zero-dependency Node.js read plane, published as `fux-engine` and installed by `npm install fux-engine` alone (W-292), and held byte-equal to Python by the third arm of the differential law"
-owns: [node@e973ea28297a, src/fux/store/nodebundle.py@4a729b4224cd]
+owns: [node@6d2ea9721c88, src/fux/store/nodebundle.py@4a729b4224cd]
 laws: [L2, L4, L5, L6]
 ratifies: "Arpit, 2026-09-12 — R1-R6 in W-107, which closed the same day (archive/open/W-107-node-read-plane.md); and decisions 13-16, ruled the same day in the exchange recorded in work/open/W-149-the-consumer-gets-no-source.md §1. Arpit, 2026-10-21 (W-292) — the Node reader installs from npm only, superseding 13, 15 and 16 and narrowing 14"
 timestamp: 2026-09-12T00:00:00Z
-content_sha: b16f765b1e1b14722e67a011d584dd9b8debbfc877d1ccab1c6f79613c65402c
+content_sha: bc0726da0f894efb8e84b7c7aae9ae8dce49389f9394ee6d2a81933d7b7768db
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -1142,6 +1142,8 @@ record whose `id` is the hit's `pkg:` location (W-301). **Held equal** by `tests
 fixture segment, at every scope: ids, `package` and order exactly, scores at
 decision 1's `round(9)` (this fixture's `n = 3` is one of the inputs where
 `Math.log` and `math.log` differ by one ulp).
+
+**Documents turned off (W-306, [SR-LAW-15](0017_LAW-15-off-means-off.md)).** `node/src/query/off.mjs` is the twin of `fux/off.py`: the same grammar, the same one `git config --list --show-origin` call, the same memory-only cache, the same pruning in rank, scan, accelerator, graph plane and MCP. `tests/query/test_off_node_twin.py` holds Python and Node to identical answers for plain, `for` and `unless` rules and for a missing email.
 
 ### Consequences
 

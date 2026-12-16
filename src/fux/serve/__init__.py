@@ -304,14 +304,27 @@ class _Handler(BaseHTTPRequestHandler):
     # `fux inspect --json` would print for the same index.
 
     def _send_json(self, payload) -> None:
+        # W-306 / SR-LAW-15: nothing turned off for this asker reaches the
+        # explorer — not a row, not an X-ray, not a name in a triage list.
+        from .. import off as off_mod
+
+        payload = off_mod.prune(off_mod.for_repo(self.server.state.root()), payload)
         body = json.dumps(payload, sort_keys=True).encode("utf-8") + b"\n"
         self._send(HTTPStatus.OK, body, _JSON)
+
+    def _is_off(self, loc_or_id: str) -> bool:
+        """The document is turned off for this asker (SR-LAW-15) — answered as absent."""
+        from .. import off as off_mod
+
+        return off_mod.for_repo(self.server.state.root()).is_off(off_mod.loc_of_id(loc_or_id))
 
     def _documents(self, params: dict) -> None:
         """Every document in `.fux/index/REGISTER` — the list, no X-ray."""
         from ..ingest import register
+        from .. import off as off_mod
 
         root = self.server.state.root()
+        off = off_mod.for_repo(root)
         rows = [
             {
                 "loc": r.loc,
@@ -320,6 +333,7 @@ class _Handler(BaseHTTPRequestHandler):
                 "decoder": r.decoder.split("@", 1)[0],
             }
             for r in sorted(register.read(root).rows.values(), key=lambda r: r.loc)
+            if not off.is_off(r.loc)
         ]
         self._send_json({"documents": rows, "count": len(rows)})
 
@@ -331,6 +345,9 @@ class _Handler(BaseHTTPRequestHandler):
         if not loc:
             self._json_error(HTTPStatus.BAD_REQUEST, "give me a document: /inspect/document?loc=…")
             return
+        if self._is_off(loc):
+            self._json_error(HTTPStatus.NOT_FOUND, f"no indexed document at {loc!r}")
+            return
         self._send_json(xray.document(self.server.state.root(), self.server.state.view(), loc))
 
     def _document_probes(self, params: dict) -> None:
@@ -338,6 +355,9 @@ class _Handler(BaseHTTPRequestHandler):
         from ..inspect import facts as facts_mod, probes as probes_mod
 
         loc = _first(params, "loc").strip()
+        if self._is_off(loc):
+            self._json_error(HTTPStatus.NOT_FOUND, f"no indexed document at {loc!r}")
+            return
         view = self.server.state.view()
         index = next((i for i, d in enumerate(view.docs) if d.loc == loc or d.id == loc), None)
         if index is None:

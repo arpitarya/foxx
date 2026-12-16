@@ -7,10 +7,10 @@ description: "Three files every session touches — the append-only worklog, the
 status: accepted
 date: 2026-09-14
 feature: the session contract — the three files, the running pointer, and how an agent narrates and answers
-owns: [scripts/commit-paths.py@aba59e8951c7, .claude/hooks/require-progress.sh@1f18eb786a47, .claude/hooks/block-main.py@d770a5aa4979, .claude/hooks/claim-guard.py@08638d6960bf, lockmaster.toml@8931056162d5]
+owns: [scripts/commit-paths.py@aba59e8951c7, .claude/hooks/require-progress.sh@1f18eb786a47, .claude/hooks/block-main.py@57d209ceeed9, .claude/hooks/claim-guard.py@ad102d604eda, lockmaster.toml@fe12d0d45d7f]
 laws: []
 timestamp: 2026-09-14T00:00:00Z
-content_sha: ca22d92c8a8859ad98bbc2816c18581db984e8669625dc2bc0db58ff9c4e9d16
+content_sha: c7c1581a5182b584194cb67b67b22aa8aeb1f3a526586d6e09c6dddd3df2ba3b
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -207,8 +207,11 @@ real regression and would have been filed as one.
     GA.**
 15. 🔴 **Changes land on `main` through lockmaster** (Arpit, 2026-10-26 —
     lockmaster W-09: *"implement in codelaw and fux"*). An agent session never
-    commits to `main`: `.claude/hooks/block-main.py` refuses it, and
-    `claim-guard.py` warns on a write outside the change's claim. The way round
+    commits to `main`: `.claude/hooks/block-main.py` refuses it (a plain
+    `git push` of `main` passes — every option on its allow-list, no `+` or `:`
+    refspec; the decider, 2026-10-26), and `claim-guard.py` warns on a write
+    outside the change's claim, and on an edit in the primary checkout to a path
+    a live change claims. The way round
     is `lockmaster start W-nn --paths …` → edit in its worktree →
     `lockmaster submit -m "…"`, which lands only the claimed paths, one change
     at a time, after the checks in [`lockmaster.toml`](../lockmaster.toml) —

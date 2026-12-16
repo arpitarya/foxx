@@ -28,6 +28,32 @@ Rules:
 
 ---
 
+## 2026-12-16 — **W-306 closed: documents turned off — indexed, never shown, on every surface**
+
+| | |
+|---|---|
+| **shipped** | `off:` under `paths:` (and `off`/`off_for`/`off_unless` on a `urls:` entry) in `.fux/sources.yaml`; `fux add --off | --off-for | --off-unless`; `src/fux/off.py` (core) resolves the rules against the asker's git email — one `git config --list --show-origin` call, memory only, fail-closed with no email; `Weighting.off` is the one filter both candidate paths reach, statistics keep counting off documents so no other score moves; an off document may not set `theta`; with any document off and the anchor field on, the scan answers; graph, MCP, LSP, explorer, `register`, `inspect` and pins all honour it; the receipt and `--why` record the email and every matched rule; doctor row `documents off`; the zero-priority refusal names `.fuxignore` and `off:`. Node twin: `node/src/query/off.mjs` and the same filters. 14 records amended, SR-SOURCES owns the resolver. |
+| **evidence** | `tests/query/test_off.py` (31), `test_off_node_twin.py` (11), `tests/serve/test_off_routes.py`, `tests_e2e/test_off_verb.py`, the differential sources test. Whole suites: unit 7902 pass (only `test_llms` red — lockmaster regenerates `llms*.txt`), e2e 209 pass (one serve timeout under load, green alone), Node 259 pass. |
+| **outcome** | Archived. The pending lane of L15 is W-307's. |
+
+## 2026-12-16 — **W-304 and W-308 closed: the index-package release is out; the hook records are re-stamped**
+
+| | |
+|---|---|
+| **shipped** | **W-304:** no code — it had shipped. `v5.1.0` (2026-10-26 07:06Z) carries W-299–W-302; `v5.1.1` (08:15Z) is the sdist patch (126 MB → 52 MB). **W-308:** SR-WORK-SESSION decision 15 gains two facts (a plain `git push` of `main` passes `block-main.py`; `claim-guard.py` warns on a primary-checkout edit to a claimed path); 0060 and 0069 re-stamped. |
+| **evidence** | PyPI's JSON API and npm's registry, read 2026-12-16: all nineteen PyPI distributions and both npm packages report 5.1.1 as latest (SR-WORK-RELEASE d15). `git tag`: `v5.1.1` = `859b4764`. `scripts/sr-owns.py`, `scripts/sr-hash.py` and `tests/test_sr_owns_hash.py` green. |
+| **outcome** | Both archived. ⚠ `origin/main` is 12 commits behind local `main`, and its nightly CI has failed daily since 2026-12-03 on two stale ages in `OPEN-WORK.md` (`test_open_work_is_not_stale`) — fixed in this tree, not yet pushed. ⚠ Open for Arpit: add `sr-owns.py` to `lockmaster.toml` `[checks]` (W-308 DoD 4), so a kit re-install cannot drift unseen again. |
+
+
+## 2026-12-16 — **W-289 closed: the 14 hand-uploaded 4.1.1 plugin files are yanked**
+
+| | |
+|---|---|
+| **shipped** | No code. W-289's last step was a PyPI action: yank the 14 plugin files uploaded by hand as 4.1.1, which pin a `fux-core==4.1.1` that was never released. |
+| **evidence** | PyPI's JSON API, read 2026-12-16 for all fifteen plugin projects and `fux-core`: every one of the fourteen 4.1.1 files reports `yanked`; `fux-decoder-json` has no 4.1.1 (it first appeared at 5.0.0); `fux-core` has no 4.1.1; every project's latest is 5.1.1. |
+| **outcome** | W-289 closed and archived. ⚠ Who yanked them, and when, is not recorded in this repository — the queue still said it was owed. |
+
+
 ## 2026-10-25 — **W-300: one query over the repository and every pinned package (main `ba661930`, unreleased; L13 ruled PASS by Arpit)**
 
 | | |

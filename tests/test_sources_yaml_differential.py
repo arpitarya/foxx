@@ -56,6 +56,19 @@ FIXTURES = {
     "fragment is text, spaced hash is a comment": (
         "urls:\n  - url: https://x.test/page#frag\n    fetch: http\n    decoder: prose  # a note\n"
     ),
+    # -- W-306: documents turned off ---------------------------------------------
+    "off: plain, for and unless": (
+        "paths:\n  include:\n    - docs\n  off:\n    - docs/old.md\n"
+        "    - path: docs/drafts\n      for:\n        - '*@contractor.com'\n"
+        "    - path: docs/internal\n      unless:\n        - '*@corp.com'\n        - a@b.c\n"
+    ),
+    "off alone indexes its path": "paths:\n  off:\n    - docs/secret.md\n",
+    "a url turned off, three spellings": (
+        "urls:\n  - url: https://x.test/a\n    fetch: http\n    decoder: prose\n    off: true\n"
+        "  - url: https://x.test/b\n    fetch: http\n    decoder: prose\n    off_for:\n      - '*@x.com'\n"
+        "  - url: https://x.test/c\n    fetch: http\n    decoder: prose\n    off_unless:\n      - '*@x.com'\n"
+        "  - url: https://x.test/d\n    fetch: http\n    decoder: prose\n    off: false\n"
+    ),
     # -- refused ---------------------------------------------------------------
     "flow list": "paths:\n  include: [docs]\n",
     "flow map": "urls:\n  - {url: https://x.test/a}\n",
@@ -84,6 +97,23 @@ FIXTURES = {
     "bad boolean": "urls:\n  - url: https://x.test/a\n    fetch: http\n    decoder: prose\n    keep: no\n",
     "bad ttl": "urls:\n  - url: https://x.test/a\n    fetch: http\n    decoder: prose\n    ttl: week\n",
     "bad update": "urls:\n  - url: https://x.test/a\n    fetch: http\n    decoder: prose\n    update: sometimes\n",
+    "off item with an unknown key": "paths:\n  off:\n    - path: docs\n      when: always\n",
+    "off item with no path": "paths:\n  off:\n    - for:\n        - '*@x.com'\n",
+    "off item with both conditions": (
+        "paths:\n  off:\n    - path: docs\n      for:\n        - '*@a.com'\n      unless:\n        - '*@b.com'\n"
+    ),
+    "off with an empty for": "paths:\n  off:\n    - path: docs\n      for:\n",
+    "off with a for that is not a list": "paths:\n  off:\n    - path: docs\n      for: '*@a.com'\n",
+    "off twice": "paths:\n  off:\n    - docs\n    - docs\n",
+    "off with a bang": "paths:\n  off:\n    - '!docs'\n",
+    "off with an escaping path": "paths:\n  off:\n    - ../outside\n",
+    "a url off that is not a boolean": (
+        "urls:\n  - url: https://x.test/a\n    fetch: http\n    decoder: prose\n    off: maybe\n"
+    ),
+    "a url with two off keys": (
+        "urls:\n  - url: https://x.test/a\n    fetch: http\n    decoder: prose\n    off: true\n"
+        "    off_for:\n      - '*@a.com'\n"
+    ),
 }
 
 
@@ -95,6 +125,7 @@ def _python(text: str) -> dict:
     return {
         "paths": [[e.value, {k: v for k, v in sorted(e.attrs.items())}] for e in parsed.paths],
         "urls": [[e.value, {k: e.attrs[k] for k in sorted(e.declared)}] for e in parsed.urls],
+        "off": [[r.value, r.mode, list(r.patterns), r.url] for r in parsed.off],
     }
 
 
@@ -107,7 +138,8 @@ def _node(texts: dict[str, str]) -> dict[str, dict]:
         f"   try {{ const s = m.parseSources(text, {json.dumps(ORIGIN)});"
         "     const sorted = (o) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));"
         "     out[name] = { paths: s.paths.map(e => [e.value, sorted(e.attrs)]),"
-        "                   urls: s.urls.map(e => [e.value, sorted(e.attrs)]) };"
+        "                   urls: s.urls.map(e => [e.value, sorted(e.attrs)]),"
+        "                   off: s.off.map(r => [r.value, r.mode, r.patterns, r.url]) };"
         "   } catch (e) { out[name] = { error: e.message }; }"
         " }"
         " process.stdout.write(JSON.stringify(out)); })"

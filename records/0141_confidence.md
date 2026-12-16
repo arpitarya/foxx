@@ -11,7 +11,7 @@ feature: the confidence plane
 owns: [src/fux/query/confidence.py@1b6e85d9e2a5, tests/test_confidence_floor_off.py@8ddc2a12406d, node/src/query/confidence.mjs@859703f4c0f8, node/test/confidence.test.mjs@77f997d159dc]
 laws: [L2, L4, L5]
 timestamp: 2026-08-27T00:00:00Z
-content_sha: 8cb988e15dd465dfd273ff750fd17e4e7b6860c1dc1f3b67c6628dbbb3db7741
+content_sha: 16957c80786421a06dab3d5525896ea8c2632bdf3ebdf8f3fb31c9d7d90b4cc5
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -907,6 +907,8 @@ The confidence block's pairs and hashes are both analyzed with the repo's identi
 **No decision here moved** (W-273 phase 2, 2026-10-13): `derive/accel.py::attach_sections_by_id` moved to `query/sections.py` ([SR-SECTIONS](0161_sections.md)).
 
 **No decision here moved** (W-287, 2026-10-19): `src/fux/query/__init__.py` changed in `answer`'s printers and payload only; the confidence block is assembled and emitted exactly as before.
+
+**Documents turned off (W-306, [SR-LAW-15](0017_LAW-15-off-means-off.md)).** Confidence is computed over the results that survive the off filter; an off document never contributes support, coverage or separation.
 
 ### Consequences
 

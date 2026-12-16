@@ -86,9 +86,9 @@ def _live_files() -> list[str]:
 
 
 def test_the_current_table_is_dense():
-    """Decision 2: L0–L14, no gaps, since 2026-09-28 (L13 added 2026-10-10, L14 2026-10-24)."""
+    """Decision 2: L0–L16, no gaps, since 2026-09-28 (L13 added 2026-10-10, L14 2026-10-24, L15, L16 and L17 2026-12-16)."""
     handles = _current_handles()
-    assert handles == {f"L{n}" for n in range(15)}, sorted(handles, key=lambda h: int(h[1:]))
+    assert handles == {f"L{n}" for n in range(18)}, sorted(handles, key=lambda h: int(h[1:]))
 
 
 def test_every_live_law_handle_exists():

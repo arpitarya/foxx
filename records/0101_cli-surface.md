@@ -8,10 +8,10 @@ status: accepted
 amended: 2026-10-25
 date: 2026-08-18
 feature: the `fux` command-line interface — every verb, its flags, its exit codes and its `--json` shape
-owns: [src/fux/cli.py@0149fc8ac950, src/fux/__main__.py@0a1638c56e7b, src/fux/sources.py@66d281d37048, src/fux/progress.py@e5f2459288d5, tests_e2e@18b3478ea30d, node/fux.mjs@bf529f661795, src/fux/stdio.py@9e270b49bdaa]
+owns: [src/fux/cli.py@07036dcdda89, src/fux/__main__.py@0a1638c56e7b, src/fux/sources.py@3cef1d8bf400, src/fux/progress.py@e5f2459288d5, tests_e2e@01a48049ef2d, node/fux.mjs@bf529f661795, src/fux/stdio.py@9e270b49bdaa]
 laws: [L2, L5, L7]
 timestamp: 2026-08-18T00:00:00Z
-content_sha: 2082859f94eee432d5ae2821bce4e838b3e5c32ac9a720b47bdde6100e1630fe
+content_sha: c1694bec901abe55bd6b8ce8f514dc9ce7c49d434acea4127b27d0040e941e59
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -1497,6 +1497,8 @@ parser and `node/fux.mjs`. `default=None`; `ask` then reads `constants.toml
 frozen baseline ranks the repository alone, so decision 12's freeze holds and the
 two parsers stay one factory. The choices are `[scope]`'s three values (L12). No
 other verb takes it.
+
+**Documents turned off (W-306, [SR-LAW-15](0017_LAW-15-off-means-off.md)).** `fux add` takes `--off`, `--off-for PATTERN` and `--off-unless PATTERN` (the last two repeat). They write only the rule, ingest only when the path was not already listed, and never clear another flag's value.
 
 ### Consequences
 

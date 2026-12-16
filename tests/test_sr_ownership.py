@@ -383,8 +383,13 @@ def test_the_freshness_gate_actually_consults_describers(monkeypatch) -> None:
     commit. `changed_symbols -> None` is the case "every describer" is the rule
     for; narrowing has its own tests.
     """
+    import sr_lib
     import test_sr_freshness as freshness
 
+    # `owning_records` lives in `sr_lib` and reads ITS global; patching only the
+    # re-export in `test_sr_freshness` left the narrowing live, so the test went
+    # red whenever the working tree carried an edit to `query/__init__.py`.
+    monkeypatch.setattr(sr_lib, "changed_symbols", lambda *_a, **_k: None)
     monkeypatch.setattr(freshness, "changed_symbols", lambda *_a, **_k: None)
     table = ownership_table()
     touched = freshness.owning_records(["src/fux/query/__init__.py"], table)
@@ -493,6 +498,11 @@ _UNREACHABLE_BY_THE_GATE = {
     # `src/` — disk-budget.py, now-ledger.py, worktree-cleanup.py and
     # release-locks.sh under `.claude/hooks/`, tested by test_agent_hooks.py.
     "SR-LAW-14", "SR-WORK-NOW", "SR-WORK-CLEANUP",
+    # SR-LAW-17 (2026-12-16) owns `scripts/gen-commands.py` and
+    # `tests/test_commands_doc.py`, both outside `src/`: no change to the engine
+    # opens it, and its own test is what fails when a verb or flag changes
+    # without the generated page — the gate it would otherwise need.
+    "SR-LAW-17",
     # SR-WORK-GOVERNANCE (2026-09-14) owns no component and never will: it is
     # the MAP of what governs what, converted from `work/governance.md`. Its
     # subject is the inventory of governing files, so no change under `src/`
@@ -542,6 +552,11 @@ _UNREACHABLE_BY_THE_GATE = {
     # `src/` can make it true or false -- SR-RS's reason, not SR-ANSWER's. Its
     # check is a grep over pre-registrations, stated in its veto condition.
     "SR-LAW-13",
+    # SR-LAW-15 and SR-LAW-16 (2026-12-16) are ruled and not built: documents
+    # turned off (W-306) and fux across worktrees (W-307). Each owns nothing
+    # until its work item lands the code, which claims it under the SR that
+    # work item names.
+    "SR-LAW-15", "SR-LAW-16",
     # SR-LAW-1 (2026-09-28) owns only its enforcement test: a retired record is
     # archived, and no change under `src/` can make that true or false.
     # (ex-SR-LAW-5 left this set the same day — it moved to `archive/records/`.)

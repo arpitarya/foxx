@@ -23,19 +23,16 @@ here. Read that record before changing anything below it.
 
 | what he decides | filed | age |
 |---|---|---|
-| 🔴 **W-289** — **5.0.0 released** 2026-10-25 (PyPI 19 names + npm 2). Left for you: **yank the 14 hand-uploaded 4.1.1 plugin files** on PyPI (they pin a fux-core 4.1.1 that never ships). [the item](open/W-289-plugin-packages.md) | 2026-10-20 | 5d |
-| ↳ **blocks:** nothing else in the queue | | |
-| 🔴 **W-258** — **on hold by his word** (2026-10-25, again): say when to run §1 (vanishing source, ~20 min) and §2 (a real 429). §3 parked as B-274. [the item](open/W-258-live-network-captures.md) | 2026-10-04 | 21d |
+| 🔴 **W-258** — **on hold by his word** (2026-10-25, again): say when to run §1 (vanishing source, ~20 min) and §2 (a real 429). §3 parked as B-274. [the item](open/W-258-live-network-captures.md) | 2026-10-04 | 73d |
 | ↳ **blocks:** nothing else in the queue | | |
 
 ---
 
-## Open items
+## Open items (10)
 
-### fux build (2)
+### fux build (1)
 
-- 🔴 **W-289** · `arpit` — plugin packages; **5.0.0 released 2026-10-25**, all 15 plugins on PyPI through CI. Left: Arpit yanks the 14 hand-uploaded 4.1.1 plugin files. Filed by Arpit (Cowork). [detail](open/W-289-plugin-packages.md)
-- 🟢 **W-304** · `agent` — release the index-package work: bump the version everywhere, fold the changelog, flip the "in build" docs; then Arpit publishes. **Sonnet.** Filed by Arpit (Cowork). [detail](open/W-304-release-index-packages.md)
+- 🟢 **W-307** · `agent` — fux across worktrees: never index another checkout, your own edits win, main shows unmerged changes as "pending", one local config names them. All ruled; ready to build. **Opus.** Filed by Arpit (Claude Code). [detail](open/W-307-worktrees.md)
 
 
 ### testing (2)
@@ -44,6 +41,7 @@ here. Read that record before changing anything below it.
 - 🔴 **W-258** · `arpit` — on hold by Arpit's word (2026-10-25): §1 (a source vanishes, ~20 min) and §2 (a real 429) run when he says; §3 parked as B-274. Checklist and bars written. Filed by Arpit (Cowork). [detail](open/W-258-live-network-captures.md)
 
 ### adr update (0)
+
 
 
 ### research (7)

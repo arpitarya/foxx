@@ -20,6 +20,7 @@ import { join } from "node:path";
 import { tokenize } from "./query/tokenize.mjs";
 import { shardsFor } from "./store/reader.mjs";
 import { fixed } from "./config/constants.mjs";
+import { forRepo as offForRepo } from "./query/off.mjs";
 
 export const CORRECTIONS_FILE = fixed("files", "corrections");
 
@@ -120,6 +121,10 @@ export function applyPin(root, query, results, top, shards = null, sectionOn = f
   if (found === undefined) {
     const record = recordsById(root, shards).get(docId);
     if (record === undefined) return results;
+    // 🔴 W-306 / SR-LAW-15 — off beats a pin: a pinned document turned off for
+    // this asker is not shown. (A pin already among the results was not dropped
+    // by the ranking, so it is not off.)
+    if (offForRepo(root).isOff(record.loc ?? "")) return results;
     found = {
       id: docId,
       title: record.title ?? "",  // W-194: `title_h` no longer exists

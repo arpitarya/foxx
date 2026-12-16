@@ -13,6 +13,7 @@ import { displayTitle, SECTION_SLOTS, sectionId } from "../store/format.mjs";
 import { isArchivedLoc } from "../ingest/gitdir.mjs";
 import { pyRound9, cmpCodePoints } from "../compat/pyfloat.mjs";
 import { typeFor } from "./intent.mjs";
+import { EMPTY as EMPTY_OFF } from "./off.mjs";
 
 export class Corpus {
   constructor(n = 0, totalWlen = 0.0) {
@@ -36,6 +37,7 @@ export class Weighting {
   constructor({
     archivedDirs = new Set(), priority = [],
     doctype = [], intentType = null, intentFactor = 1.0,
+    off = EMPTY_OFF,
   } = {}) {
     // 🔴 The three DOCUMENT priors were REMOVED on 2026-09-13 (W-151, W-152):
     // supersession, retirement and age are FACTS, not weights. `archivedDirs`
@@ -47,7 +49,14 @@ export class Weighting {
     this.doctype = doctype;
     this.intentType = intentType;
     this.intentFactor = intentFactor;
+    // 🔴 W-306 / SR-LAW-15 — the documents turned off for THIS asker. An off
+    // document weighs 0 and `rank` keeps only `s > 0`, so it leaves at the one
+    // scorer both paths reach; statistics still count it. Twin of `Weighting.off`.
+    this.off = off;
     Object.freeze(this);
+  }
+  isOff(loc) {
+    return this.off.any && this.off.isOff(loc);
   }
   get intentActive() {
     return this.doctype.length > 0 && this.intentType !== null && this.intentFactor !== 1.0;
@@ -57,7 +66,7 @@ export class Weighting {
     return typeFor(loc, this.doctype) === this.intentType ? this.intentFactor : 1.0;
   }
   get trivial() {
-    return this.priority.length === 0 && !this.intentActive;
+    return this.priority.length === 0 && !this.intentActive && !this.off.any;
   }
   /** `sup_d w(d)` over every document the configuration can produce — the
    *  accelerator's ceiling scale (W-242 Tier 1). Twin of `Weighting.maximum`:
@@ -82,6 +91,7 @@ export class Weighting {
   of(record) {
     if (this.trivial) return 1.0;
     const loc = record.loc || "";
+    if (this.off.any && this.off.isOff(loc)) return 0.0;
     const weight = this.priorityFor(loc);
     return this.intentActive ? weight * this.intentFor(loc) : weight;
   }
@@ -126,6 +136,9 @@ export function rank(
       for (const h of required) { if (h in anchorTf) { matches = true; break; } }
     }
     if (!matches) continue;
+    // 🔴 W-306: an off document is never shown, so it is never scored — it
+    // leaves HERE, once, for both paths (its statistics already counted).
+    if (w.off.any && w.off.isOff(record.loc || "")) continue;
 
     let s = scoreRecord(
       terms, record.flen || [], queryHashes, df, corpus.n, avgWlen, scoring, termWeights,

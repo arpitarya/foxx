@@ -7,10 +7,10 @@ description: A disposable term-major index under .fux/runtime/ that makes warm q
 status: accepted
 date: 2026-08-18
 feature: "`.fux/runtime/` — the derived index, `fux build`, and the block bound that makes skipping provable"
-owns: [src/fux/derive@387f11aff136, node/src/derive@56d456f3b49f, tools/differential@fff75655b225, src/fux/schemas/runtime.schema.json@e7f2d4f8acb3]
+owns: [src/fux/derive@a82eb0241406, node/src/derive@1a3bcf800947, tools/differential@fff75655b225, src/fux/schemas/runtime.schema.json@e7f2d4f8acb3]
 laws: [L2, L4]
 timestamp: 2026-08-18T00:00:00Z
-content_sha: 79f6150d41855a9232dc28823d6d53fe94c5a78b85e61b79f8ce19ec33a5a244
+content_sha: 21c54c8aedf55313ee4b8947b08d04d23f286a81e0f82e79152146c29f09159c
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -760,6 +760,8 @@ on 2026-10-04 (Arpit) and BUILT the same day (W-259;
 **W-273 phase 2 (2026-10-13):** `accel.py::attach_sections_by_id` moved to `query/sections.py` and its Node half from `fresh.mjs` to `node/src/query/sections.mjs`, both owned by [SR-SECTIONS](0161_sections.md); `fresh.mjs` keeps `isFresh` and `readStamp`. No decision here moved.
 
 **No decision here moved** (W-300, 2026-10-25): `derive/segments.py` and `segments.mjs` gain `root_for` / `rootFor` — where a package hit's own record lives — for [SR-PKG-INDEX](0166_pkg-index.md) decision 10's merged query, which **never reads this plane**: it is always the scan, because block-max skipping bounds a document against one segment's statistics and the merged answer is defined by the summed ones. Nothing in `accel.py`, `_build.py` or the runtime's bytes moved.
+
+**Documents turned off (W-306, [SR-LAW-15](0017_LAW-15-off-means-off.md)).** An off document may not set `theta` (`_kth_score` excludes it, as it does a candidate `rank()` will drop). The anchor plane is aggregated per target at build time and cannot subtract one linker, so with any document off and the anchor field on, `run_query` answers by the scan; the two paths still agree, which `tests/query/test_off.py` holds at top 1, 5, 10 and 20.
 
 ### Consequences
 

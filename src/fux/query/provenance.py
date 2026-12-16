@@ -485,6 +485,10 @@ class Derivation:
     #: this query: the intent the lexicon read, the document type it prefers,
     #: and `intent_weight`. Absent when it did not run (see `intent_factor`).
     intent: dict | None = None
+    #: SR-LAW-15 — the asker's email and every `off:` rule that took effect, so
+    #: `--why` can say *which rule* is why a document is absent. Absent when no
+    #: rule took effect.
+    off: dict | None = None
 
     def as_dict(self) -> dict:
         out = {
@@ -495,6 +499,8 @@ class Derivation:
         }
         if self.intent is not None:
             out["intent"] = dict(self.intent)
+        if self.off is not None:
+            out["off"] = dict(self.off)
         return out
 
 
@@ -761,6 +767,7 @@ def receipt(
     derivation: Derivation | None = None,
     verdicts=None,
     expand: str = "",
+    off=None,
 ) -> dict:
     """A content-addressed record of one answer.
 
@@ -787,6 +794,15 @@ def receipt(
     """
     from .. import __version__
 
+    # ⚠ SR-LAW-15 decision 9: a document turned off changes what an answer
+    # contains, and *who asked* decides which are off — so the asker's email and
+    # every rule that took effect are INPUTS. Written only when a rule took
+    # effect (the additive rule: absent means no rule applied, never unknown).
+    off_input = (
+        {"email": off.email, "rules": off.rules_json()}
+        if off is not None and off.matched
+        else None
+    )
     return {
         "_type": STATEMENT_TYPE,
         "subject": [_resource(s) for s in (subject or [])],
@@ -798,6 +814,7 @@ def receipt(
                 "tune": tune_digest(root),
                 "query": query,
                 **({"expand": expand} if expand else {}),
+                **({"off": off_input} if off_input else {}),
             },
             "confidence": dict(confidence) if confidence else {},
             "derivation": derivation.as_dict() if derivation is not None else {},

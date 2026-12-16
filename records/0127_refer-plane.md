@@ -11,7 +11,7 @@ feature: the refer plane — fetch, verify, chunk, re-score, assemble
 owns: [src/fux/refer@b49ff447327e, tools/refer-bench@971d72542a1f, tools/refer-budget-sweep@da100abfb8a5, node/src/refer/assemble.mjs@c87a7a3594a7, node/src/refer/rescore.mjs@eb08cb7e6d28, node/src/refer/source.mjs@4e34e6af732c, src/fux/acquire/source.py@c17e179f4853]
 laws: [L2, L3, L4, L5]
 timestamp: 2026-08-21T00:00:00Z
-content_sha: bdd5222bcef6371b08a64785596d9a9acfa2cb94aee8a4a656e373d7dfa3799c
+content_sha: 6d452c267cab0713247b535efc6d7eb928f301e5eb51fdcb2a617c8f65a43385
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -697,6 +697,8 @@ one containment function is `source.py::contain` (Node `source.mjs::contain`),
 shared with `fux_passage` ([SR-MCP](0136_mcp.md) decision 7). Node's `answer`
 reads a `pkg:` location through `refer/pkgsrc.mjs::readPackage`, declining a
 type it cannot decode exactly as it does a `file:`.
+
+**Documents turned off (W-306, [SR-LAW-15](0017_LAW-15-off-means-off.md)).** The refer plane fetches and cites only what the ranking returned, so an off document is never fetched on an asker's behalf and never cited; a pin on an off document loses (`_apply_pin` drops it).
 
 ### Consequences
 
