@@ -78,6 +78,7 @@ a switch that turned them off would only move the emptiness one layer down.
 from __future__ import annotations
 
 import os
+import sys
 import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
@@ -87,6 +88,8 @@ from ..config import DEFAULT_TYPES_FILE as TYPES_FILE
 from ..errors import FuxError
 from . import fuxignore, sourcelist
 from ..constants import fixed
+
+_GIT_ENTRY = fixed("checkouts", "git_entry")
 
 
 @dataclass(frozen=True)
@@ -368,6 +371,12 @@ def walk_sources(
         base = root / entry
         if not base.exists():
             raise FuxError(f"configured source not found: {entry!r} (looked in {base})")
+        other = another_checkout(root, base)
+        if other is not None:
+            # Reported here and by `fux doctor`; NEVER written into `.fuxignore`,
+            # which is committed while a worktree is one machine's (W-307).
+            print(fixed("checkouts", "skipped").format(entry=entry, where=other), file=sys.stderr)
+            continue
         for path in _candidate_paths(base, prune):
             # NFC, the same normalization `parse.py` applies to file content
             # (the R1/macOS-checkout hazard): a filesystem may return a path
@@ -435,8 +444,34 @@ def ignored_dir(ignores: fuxignore.Ignores, rel_dir: str) -> "fuxignore.Verdict 
     return verdict if verdict.ignored else None
 
 
+def another_checkout(root: Path, base: Path) -> "Path | None":
+    """The checkout `base` really lies in, when that is not `root`'s own (W-307).
+
+    **Real paths, so a symlink listed in `sources.yaml` is judged by where it
+    lands.** The nearest ancestor-or-self holding a `.git` entry (a directory for
+    a clone, a file for a linked worktree or a submodule) is the checkout; when
+    it is not `root` the path belongs to somebody else's index and fux never
+    reads it from here (SR-LAW-16). `None` when `base` is this checkout's own,
+    or lies in no checkout at all.
+    """
+    real_root = root.resolve()
+    real = base.resolve()
+    here = real if real.is_dir() else real.parent
+    for candidate in (here, *here.parents):
+        if os.path.lexists(candidate / _GIT_ENTRY):
+            return None if candidate == real_root else candidate
+        if candidate == real_root:
+            return None
+    return None
+
+
 def _candidate_paths(base: Path, prune=None):
     """Every file under `base`, dot-paths excluded.
+
+    🔴 **A directory holding a `.git` entry is another checkout and is never
+    entered** (W-307) — a worktree or a clone nested in a listed folder would
+    otherwise be indexed a second time under its own prefix. Git applies the
+    same rule to a nested repository.
 
     🔴 **A directory `prune` returns True for is never entered** (W-244). An
     `rglob` enumerated everything and filtered after, so the walk listed
@@ -452,7 +487,10 @@ def _candidate_paths(base: Path, prune=None):
         here = Path(dirpath)
         # dotfiles/dotdirs (.git, .DS_Store, …) are never doc content
         dirnames[:] = sorted(
-            d for d in dirnames if not d.startswith(".") and not (prune is not None and prune(here / d))
+            d for d in dirnames
+            if not d.startswith(".")
+            and not os.path.lexists(here / d / _GIT_ENTRY)
+            and not (prune is not None and prune(here / d))
         )
         for name in sorted(filenames):
             if name.startswith("."):

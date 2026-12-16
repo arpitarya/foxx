@@ -8,10 +8,10 @@ status: accepted
 date: 2026-08-20
 amended: 2026-10-24
 feature: maintenance — the hooks, the deferring runner, the write lock, and the URL freshness daemon
-owns: [src/fux/maintain@fce3cec50c58, tools/maintenance-bench@1327184f960f, tools/runner-race@1d357606f738, src/fux/schemas/state.schema.json@fc7d0f478383, src/fux/acquire/urlstate.py@02bff7516346, src/fux/store/dirty.py@94e65bb0120f, src/fux/store/lastcited.py@f9d94f9e600b]
+owns: [src/fux/maintain@907584da49a5, tools/maintenance-bench@1327184f960f, tools/runner-race@1d357606f738, src/fux/schemas/state.schema.json@fc7d0f478383, src/fux/acquire/urlstate.py@02bff7516346, src/fux/store/dirty.py@94e65bb0120f, src/fux/store/lastcited.py@f9d94f9e600b]
 laws: [L4, L5, ex-L5, L7]
 timestamp: 2026-08-20T00:00:00Z
-content_sha: a46a2c96a6c13529005ca68326775eb748b73c8c85e44dbf8065145e4b8b7b2a
+content_sha: 1fb456173b52a82081cbdd06d8bb24ae570e731aeec8c2096db3b98c1b667107
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -671,6 +671,8 @@ this moved where they are written, not what they are.
 
 
 **W-236 — section records (2026-10-10; built on branch `w236-sections`, unmerged until [its run](../work/regression/2026-10-10-section-records/PRE-REGISTRATION.md) passes).** `fux hooks install` binds the driver to `.fux/index/sections/*.jsonl` too. A `.gitattributes` `*.jsonl` does not cross a `/`, so the existing line never covered the section plane ([SR-SECTIONS](0161_sections.md) decision 9).
+
+**Hooks install where git runs them (W-307 phase 1, [SR-LAW-16](0018_LAW-16-a-checkout-answers-for-itself.md)).** From a linked worktree, `_hooks_dir` follows the gitdir's `commondir` file to `<common dir>/hooks` (no git command), as git itself does; `core.hooksPath`, when set, wins over both and a relative value is relative to the checkout. Before this, a worktree installed into `.git/worktrees/<name>/hooks`, which git never runs.
 
 ### Consequences
 

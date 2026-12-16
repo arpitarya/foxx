@@ -8,11 +8,11 @@ status: accepted
 amended: 2026-10-24
 date: 2026-09-11
 feature: "`fux doctor` — the read-only, offline health command and its check register"
-owns: [src/fux/doctor.py@020abfea858a, tests/test_doctor_register_is_complete.py@ee8015a4591b, src/fux/health.py@5b1e68d5d969, src/fux/query/health.py@1152ad21e863, src/fux/ingest/health.py@790330a4e1fc]
+owns: [src/fux/doctor.py@020abfea858a, tests/test_doctor_register_is_complete.py@b1563fcbb4c3, src/fux/health.py@22742669c0dc, src/fux/query/health.py@1152ad21e863, src/fux/ingest/health.py@790330a4e1fc]
 laws: [L5, L9]
 ratifies: "Arpit, 2026-09-11 — *create a new adr for doctor*"
 timestamp: 2026-09-11T00:00:00Z
-content_sha: e957a099c769529ed60cdb987b651bea21db9bf2f9e99b33eed5be242480db88
+content_sha: b297dba0dda1d0d47978918a09744407fdfc716502cb6dd494b5bd968c09e472
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -176,6 +176,7 @@ authoritative about the row.**
 | `plugins declared` | warn when absent, **error** when unreadable | `.fux/config/plugins.toml` — present and parsed, with the declared packages and how many are first-party. **Absent is ONE line with the lever, `fux setup`**: a repository with no declaration reads only Markdown and plain text (W-289 phase 2) and runs no decoder or fetcher package, and every row that would list what that costs defers to this one. **A warning, not an error, deliberately**: prose only is a legal state (SR-PLUGINS P3), so phase 1's plan to promote it was dropped | [SR-PLUGINS](0165_plugins.md) P2 |
 | `plugins installed` | **error** | every declared package installed at its pinned version and digest — **located and hashed, never imported** — its dependencies declared, and `fux-decoder-html` declared wherever a fetcher is (every fetcher emits HTML). Names the package, what was expected, and the `pip install` line or `fux setup --pin` | [SR-PLUGINS](0165_plugins.md) P4 · P10 |
 | `index packages` | **error** | one row per `kind = "index"` pin: installed at its pinned version, its segment digest equal to the pin and to its manifest, its shard headers the reader's own — **located and hashed, never imported**. Names the package and the install line, in SR-PKG-INDEX d7's order. No row when nothing is pinned | [SR-PKG-INDEX](0166_pkg-index.md) d7 |
+| `another checkout listed` | warn | a `paths:` entry in `.fux/sources.yaml` that really lies (through symlinks) in another checkout of this repository — a linked worktree or a clone. `fux ingest` skips it and says so on stderr; it is never written into `.fux/.fuxignore`. No row when none does | [SR-LAW-16](0018_LAW-16-a-checkout-answers-for-itself.md) · W-307 |
 | `merged corpus` | warn | the repository's documents plus every readable pinned segment's, against the 10 000 ceiling; above it, a warning. No row when nothing is pinned | [SR-PKG-INDEX](0166_pkg-index.md) d9 · [SR-WORK-SCALE](0057_WORK-scale.md) d16 |
 | `documents off` | warn | how many documents are turned off **for you** (the git email read in memory for this run) and which rule did it; a pinned document that is also off is named, because off beats the pin. No row when `.fux/sources.yaml` has no `off:` rule | [SR-LAW-15](0017_LAW-15-off-means-off.md) d4, d9 · W-306 |
 | `plugins cover sources` | warn | a suffix in the configured sources that a first-party package reads and nothing in the repository does — no declared package and, since phase 2, no consumer file in `.fux/decoders/` — with its count and the package — **never silent**, because a corpus that loses its PDFs looks exactly like one that never had any. `fux ingest` prints the same lines on stderr (`plugins.notes`). Lists names; opens no file; prunes an excluded directory rather than entering it | [SR-PLUGINS](0165_plugins.md) P5 |

@@ -11,7 +11,7 @@ feature: the file-type allowlist and `.fux/config/formats.toml`
 owns: [src/fux/acquire/typesfile.py@1a0421594be1, .fux/config/formats.toml@9c112c6568dd]
 laws: [L2, L4]
 timestamp: 2026-08-20T00:00:00Z
-content_sha: eef29f5b80190856bce9eb65c7d6254389b455af27857fd2a02c25ee45e0aada
+content_sha: 237917ebcd7d8cf61331338ccfedeef3b6dbab1574914d6fb4e5339a9ef0402b
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -568,6 +568,8 @@ carries them.
 **No decision here moved** (W-261, 2026-10-05): `acquire/gitdir.py`, which this record describes, holds no source-list reader — those are `acquire/sourcesfile.py`'s (SR-SOURCES's). `read_types`, `TypeFilter` and `_default_types` are untouched.
 
 **No decision here moved** (W-288, 2026-10-20): a comment in `acquire/typesfile.py` names `decode.ext.limits.check`, the new home of the `[limits]` presence check ([SR-DECODE](0139_decode.md) decision 24). No code changed.
+
+**No change (W-307 phase 1, [SR-LAW-16](0018_LAW-16-a-checkout-answers-for-itself.md)).** `acquire/gitdir.py` gained `another_checkout` and the walk's `.git` pruning; the type allowlist is untouched.
 
 ### Consequences
 

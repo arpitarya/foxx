@@ -1250,3 +1250,15 @@ refused     = "'{given}' is a pkg: location, and {verb} reads only this reposito
 # the repository's documents plus every pinned index package's -- and warns above it.
 [scale]
 ceiling = 10000
+
+# W-307 / SR-LAW-16: another checkout of this repository is never indexed from here.
+[checkouts]
+# What marks a directory as a checkout: a `.git` directory (a clone) or file (a worktree).
+git_entry = ".git"
+# Where git runs hooks from: `<common dir>/hooks`, the common dir named by a worktree gitdir's `commondir` file; `core.hooksPath` overrides.
+commondir_file = "commondir"
+hooks_dir = "hooks"
+hooks_path_key = "core.hooksPath"
+git_timeout_s = 10
+skipped = "fux: {entry}: another checkout of this repository ({where}) - not indexed from here"
+doctor_bad = "{count} listed path(s) lie in another checkout and are not indexed from here: {names}"

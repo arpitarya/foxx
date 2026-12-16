@@ -182,7 +182,14 @@ class HookReport:
 
 
 def _hooks_dir(root: Path) -> Path:
-    """`.git/hooks`, resolving a worktree's `.git` file to its real gitdir."""
+    """The directory git RUNS hooks from, for the checkout at `root`.
+
+    ⚠ **In a linked worktree that is not `.git/worktrees/<name>/hooks`** (W-307,
+    found 2026-12-10): git runs `<common dir>/hooks`, shared by every checkout of
+    the repository. The worktree's gitdir names its common dir in a `commondir`
+    file — read directly, no git command — and `core.hooksPath`, when set, wins
+    over both, as it does for git (a relative value is relative to `root`).
+    """
     dot_git = root / ".git"
     if dot_git.is_file():  # a worktree or submodule: `.git` is a pointer
         text = dot_git.read_text(encoding="utf-8").strip()
@@ -193,7 +200,31 @@ def _hooks_dir(root: Path) -> Path:
             dot_git = (root / dot_git).resolve()
     if not dot_git.is_dir():
         raise FuxError(f"no git repository at {root} — hooks need one")
-    return dot_git / "hooks"
+    custom = _hooks_path(root)
+    if custom is not None:
+        return custom
+    pointer = dot_git / fixed("checkouts", "commondir_file")
+    if pointer.is_file():
+        dot_git = (dot_git / pointer.read_text(encoding="utf-8").strip()).resolve()
+    return dot_git / fixed("checkouts", "hooks_dir")
+
+
+def _hooks_path(root: Path) -> "Path | None":
+    """`core.hooksPath`, when the repository sets one — the one place hooks run from."""
+    import subprocess
+
+    try:
+        out = subprocess.run(
+            ["git", "-C", str(root), "config", "--get", fixed("checkouts", "hooks_path_key")],
+            capture_output=True, text=True, timeout=fixed("checkouts", "git_timeout_s"),
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    value = out.stdout.strip() if out.returncode == 0 else ""
+    if not value:
+        return None
+    path = Path(value).expanduser()
+    return path if path.is_absolute() else (root / path).resolve()
 
 
 def install(root: Path) -> HookReport:

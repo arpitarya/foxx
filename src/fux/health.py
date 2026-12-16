@@ -2713,6 +2713,31 @@ def _merged_corpus(root: Path) -> "Check | None":
     return Check("merged corpus", True, detail)
 
 
+def _another_checkout(root: Path) -> "Check | None":
+    """A listed path that really lies in another checkout (W-307, SR-LAW-16).
+
+    No row when there is none. A warning: the ingest already skips it and says
+    so on stderr, and the fix is the user's (remove the entry, or index that
+    checkout from itself).
+    """
+    from .acquire import sourcesfile
+    from .acquire.gitdir import another_checkout
+
+    sources_file = _sources_file(root)
+    if sources_file is None or not (root / sources_file).is_file():
+        return None
+    try:
+        entries = sourcesfile.parse((root / sources_file).read_text(encoding="utf-8"), origin=sources_file).paths
+    except (FuxError, OSError):
+        return None
+    names = sorted(e.value for e in entries if (root / e.value).exists() and another_checkout(root, root / e.value))
+    if not names:
+        return None
+    return Check(
+        "another checkout listed", False,
+        _ascii(fixed("checkouts", "doctor_bad").format(count=len(names), names=", ".join(names))), level="warn",
+    )
+
 def _documents_off(root: Path) -> "Check | None":
     """Which documents are turned off for the asker, and which rule did it
     (W-306, SR-LAW-15 decision 9). No row when nothing is turned off.
