@@ -11,7 +11,7 @@ feature: the acquired plane
 owns: [src/fux/store/acquired.py@89dd8c94308a]
 laws: []
 timestamp: 2026-09-01T00:00:00Z
-content_sha: 447cd16a8993e3d71d5b6f41d68925ce0aae282045ff7a1fab1194470b5cbf01
+content_sha: e99ced65ae4c038a82ccc7716a61d4a29be593a00539f23aae4b4ca64546f48e
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -330,6 +330,8 @@ this moved where they are written, not what they are.
 **No decision here moved** (W-289, 2026-10-20): `acquire/urlsrc.py`'s `load_fetcher` now resolves `fetch=<name>` to the consumer's `.fux/fetchers/<name>.py`, else the fetcher package `.fux/config/plugins.toml` declares ([SR-PLUGINS](0165_plugins.md) P8). Retention still lives in `fetch_all()` and never inside a fetcher (decision 5), so a package fetcher gains it with no line changed; `store/fuxdir.py` added the `plugins.toml` row, and the `acquired/` row and its kind did not move.
 
 **W-289 phase 2 (2026-10-20) — no decision here moved.** `acquire/urlsrc.py` and `store/fuxdir.py`, which this record describes, changed for [SR-PLUGINS](0165_plugins.md): a retained blob's suffix still comes from the declared decoder, read from `constants.toml` when that decoder's package is not declared here, and the `.fux/README.md` wording changed. Nothing about the acquired plane moved.
+
+**No change (W-307 phase 2, [SR-LAW-16](0018_LAW-16-a-checkout-answers-for-itself.md)).** The worktree register reads no acquired content.
 
 ### Consequences
 

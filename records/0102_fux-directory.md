@@ -8,10 +8,10 @@ status: accepted
 amended: 2026-10-24
 date: 2026-08-18
 feature: "the layout of `.fux/`, the two scaffolding moments, and the invariants that keep both honest"
-owns: [src/fux/store/fuxdir.py@7f5e95fed435, node/src/store/fuxdir.mjs@c7319007458f, src/fux/setup.py@ea36f2fff35a, tests/test_verb_table_agreement.py@1e7999ffd28f, src/fux/templates@268e522c2686, src/fux/configfiles.py@6e46d13a7b71, tests/test_configfiles.py@f8c6f69e97d4]
+owns: [src/fux/store/fuxdir.py@15810ccda2af, node/src/store/fuxdir.mjs@c7319007458f, src/fux/setup.py@ea36f2fff35a, tests/test_verb_table_agreement.py@1e7999ffd28f, src/fux/templates@268e522c2686, src/fux/configfiles.py@6e46d13a7b71, tests/test_configfiles.py@f8c6f69e97d4]
 laws: [L3, L4, ex-L5]
 timestamp: 2026-08-18T00:00:00Z
-content_sha: 6cd1867c5037981aaef1ac048b4c9bcebac50aca3b9fd456d315fdbdcda30e71
+content_sha: 7593e2d1cc4e6c355e391431967dfe7442281187681513aae82fa23218de048e
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -942,6 +942,8 @@ default for either attribute.
 - **Index bytes do not move.** Where a policy file sits changes no byte of the index (L4): `fux ingest` after the move leaves the committed `.fux/index/` diff empty — W-295 step 8's proof, run on this repository.
 
 The code is `src/fux/configfiles.py` (it imports `constants` and `errors` only, because the gate runs before every verb); its test is `tests/test_configfiles.py`.
+
+**The `.fux/README.md` verb table lists `fux worktrees` (W-307 phase 2, [SR-LAW-16](0018_LAW-16-a-checkout-answers-for-itself.md)).** The register itself is not under `.fux/` — it lives in the git common dir, so no checkout's `.fux/` carries a machine's worktree paths.
 
 ### Consequences
 

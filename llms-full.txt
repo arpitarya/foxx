@@ -7571,7 +7571,7 @@ flowchart TD
 
 </details>
 
-⚠ **Not built yet.** The mechanism is [W-307](../work/open/W-307-worktrees.md), in five phases. This record binds the design from the day it is ruled.
+⚠ **Built in part.** The mechanism is [W-307](../work/open/W-307-worktrees.md), in five phases. **Landed:** phase 1 (another checkout is never indexed; hooks install where git runs them) and phase 2 (the worktree register, [SR-WORKTREES](0167_worktrees.md)). **Not built:** the freshness overlay (3), the pending lane (4) and the Node twin (5) — their parts of this law are still design.
 
 ---
 

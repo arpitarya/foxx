@@ -445,6 +445,7 @@ Start from [`TEMPLATE.md`](TEMPLATE.md).
 | [0164](0164_vscode.md) | **SR-VSCODE** | the VS Code extension — registers `fux mcp` through VS Code's MCP API and runs `fux lsp` through a hand-rolled client, for every folder with `.fux/index/`; no dependency, one bundled file, a deterministic `.vsix` attached to the GitHub release (W-286) | accepted | yes |
 | [0165](0165_plugins.md) | **SR-PLUGINS** | plugin packages — only the engine is mandatory; every decoder, fetcher and extension package is declared per repository in a committed `.fux/config/plugins.toml`, pinned to a version and a RECORD-format digest, loaded by one fixed import name with no entry-point scan, and refused loudly when missing or drifted; the consumer's own file in `.fux/fetchers/` or `.fux/decoders/` overrides the package; `fux setup` scans the sources, writes the declaration and prints one install line, installing nothing (W-289) | accepted | yes — phase 1: the declaration, verification, the fetcher packages and the fifteen distributions; phase 2: the decoder modules in their packages, the registry and allowlist gated on the declaration, the verb-wide refusal, the stderr count and the real-venv L4 gate. The first PyPI release waits on fifteen trusted publishers (Arpit's) |
 | [0166](0166_pkg-index.md) | **SR-PKG-INDEX** | index packages — a package may ship a built fux index segment (shards, `identifiers.toml`, a `fux-index.json` manifest), data and never code; a consumer pins it with one `kind = "index"` row in `.fux/config/plugins.toml` (name, version, a segment-files-only digest, npm and PyPI names); both runtimes locate it by module resolution from the repository root, verify digest and lockstep header, refuse loudly when missing, other or drifted, and inflate it into the gitignored `.fux/runtime/pkg/<name>@<version>/` (W-299; the merged query is W-300's, `pkg:` locations W-301's, `fux pack` W-302's) | accepted | partly — the pin, the verification and the runtime (W-299), `fux pack` (W-302) and `pkg:` locations read in place (W-301); the merged query (W-300) is not built |
+| [0167](0167_worktrees.md) | **SR-WORKTREES** | the worktree register — a local, never-committed `<git common dir>/fux/worktrees.toml` naming this machine's checkouts (git's list, `dirs`, `paths`), de-duplicated by real path, held to an identity rule, symlink-safe; a missing file means git's list only; `fux worktrees` lists and edits it, `fux doctor --fix` writes it. Phase 2 of W-307; the overlay and the pending lane read it | accepted | yes |
 | [0002](0002_LAW-0-authority.md) | **SR-LAW-0** | L0 — a rule is stated in exactly one SR and every other artifact links to it; the Law records outrank every other record and a conflicting record is void in the conflicting part; a Law changes only on Arpit's ruling | accepted | yes |
 
 > ## Renumbered again on 2026-09-13 — the quality contract became a WORK record
@@ -654,6 +655,8 @@ table does not grant.
 | `src/fux/progress.py` | SR-CLI | the progress plane — stderr-only, TTY-gated, counts not clocks |
 | `src/fux/stdio.py` | SR-CLI | UTF-8 on stdout and stderr, named rather than inherited — called first by both console scripts, `fux` and `fux-merge-index`. **Its own core-layer module** (W-282) so the writer's merge driver need not import the engine's CLI for it |
 | `src/fux/config.py` | SR-CONFIG | `fux.toml`'s schema, the opaque `[sources.url.config]` table, and the tables refused by name rather than ignored |
+| `src/fux/worktrees.py` | SR-WORKTREES | the register: the common dir read without a git command, the file's closed key set, `list_all` (git's list ∪ `dirs` ∪ `paths`, one row per real path), the identity rule, `add` / `remove`, `write_default`. **Core**: doctor and the later read-path phases need it |
+| `src/fux/worktrees_cmd.py` | SR-WORKTREES | `fux worktrees` — the verb: list, `--json`, `add`, `remove` |
 | `src/fux/off.py` | SR-SOURCES | which documents are off for THIS asker (W-306, [SR-LAW-15](0017_LAW-15-off-means-off.md)) — the rules resolved against the asker's git email, read with one `git config --list --show-origin` call and held in memory only, and `prune`, the one filter every surface that prints a document runs. **Core**: the doctor row and the reader both need it, and `register`, `inspect` and `serve` import it |
 | `src/fux/tune.py` | SR-TUNE | `.fux/config/tune.toml` — the loader, the closed key set, the two refusals, and the `[priority]` data. **The priority RESOLUTION is not here**: it lives on `query/rank.py::Weighting`, next to the bound that has to agree with it |
 | `src/fux/doctor.py` | SR-DOCTOR | the engine's `fux doctor` — every row, in `health.ROWS` order, with the identifier-family rows that read `inspect/`; it re-exports every row so `doctor.<check>` keeps its callers (the rows themselves live in `health.py`, `query/health.py` and `ingest/health.py` since W-282). **Carved out of SR-DOTFUX for a different DECISION, not a different concern** (Arpit, 2026-09-11): the layout assertions are still SR-DOTFUX's subject, but this file's subject is the health command itself — and seven records describing one file made the freshness gate demand all eight for any change to any check |
@@ -997,6 +1000,7 @@ verbs that need both. `fux-engine` installs all four, exactly as today.
 | `src/fux/config.py` | core |
 | `src/fux/tune.py` | core |
 | `src/fux/off.py` | core |
+| `src/fux/worktrees.py` | core |
 | `src/fux/output_config.py` | core |
 | `src/fux/inspect_config.py` | core |
 | `src/fux/plugins.py` | core |
@@ -1021,6 +1025,7 @@ verbs that need both. `fux-engine` installs all four, exactly as today.
 | `src/fux/ingest/` | writer |
 | `src/fux/maintain/` | writer |
 | `src/fux/doctor.py` | engine |
+| `src/fux/worktrees_cmd.py` | engine |
 | `src/fux/identifiers_cmd.py` | engine |
 | `src/fux/inspect/` | engine |
 | `src/fux/serve/` | engine |

@@ -1262,3 +1262,39 @@ hooks_path_key = "core.hooksPath"
 git_timeout_s = 10
 skipped = "fux: {entry}: another checkout of this repository ({where}) - not indexed from here"
 doctor_bad = "{count} listed path(s) lie in another checkout and are not indexed from here: {names}"
+
+# W-307 phase 2 / SR-WORKTREES: the local register of this repository's checkouts.
+[worktrees]
+# `<git common dir>/<dir>/<file>` -- local to one machine, never committed (SR-LAW-16).
+dir = "fux"
+file = "worktrees.toml"
+# Git's own bookkeeping, read directly -- no git command.
+linked_dir = "worktrees"
+gitdir_file = "gitdir"
+head_file = "HEAD"
+head_ref_prefix = "ref: refs/heads/"
+detached = "(detached)"
+# What a MISSING file means (L12 decision 3a): git's own list only.
+default_discover = true
+# The closed key set of the file's one table.
+table = "worktrees"
+keys = ["discover", "dirs", "paths"]
+# The four places a checkout was learned from, and the three states it can be in.
+sources = ["git", "dirs", "paths"]
+state_ok = "ok"
+state_missing = "missing"
+state_foreign = "not this repository"
+# Messages.
+bad_toml = "{path}: {error}"
+bad_table = "{path}: needs a [worktrees] table"
+missing_key = "{path}: [worktrees] is missing `{key}` -- `fux doctor --fix` writes every key"
+unknown_key = "{path}: [worktrees] has an unknown key `{key}` (the keys are {keys})"
+bad_type = "{path}: [worktrees] `{key}` must be {want}"
+not_git = "not inside a git checkout: {root}"
+added = "added {kind}: {entry}"
+removed = "removed: {entry}"
+present = "already listed: {entry}"
+absent = "not listed: {entry}"
+wrote = "wrote {path}"
+doctor_bad = "{count} registered checkout(s) are not usable: {names}"
+doctor_stale = "(run `fux worktrees` for the detail)"

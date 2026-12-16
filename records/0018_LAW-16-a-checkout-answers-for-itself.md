@@ -10,7 +10,7 @@ feature: "fux across git worktrees — one index per checkout, own edits win, pe
 owns: []
 laws: [L0, L16]
 timestamp: 2026-12-16T00:00:00Z
-content_sha: d1f7f2de92b3bb5f83d3cbb206295d26a47af0ad1e83bc14e20fa5d642e0ff16
+content_sha: d36820761197872c811353ed2f655c545547a4a31a7c3aac17219578c0eae86a
 ratifies: "Arpit, 2026-12-10 (voice): I work on work trees … there will be two indexes … How do we make sure that the updated document is the only one that gets fetched? … I am in the main branch and I ask what is the latest node version … in the edited one it says node 20 … the answer should be that it is node 20 but the PR is yet to be merged. → 2026-12-12 (chat): the worktree could be symlinked so i want a place where i can mention the path of worktree dir … it should work with symlinked worktrees as well. → 2026-12-16 (voice), ruling each open question in turn, then: make sure laws are created. Everything that we discussed, we create laws for it."
 ---
 
@@ -55,7 +55,7 @@ flowchart TD
 
 </details>
 
-⚠ **Not built yet.** The mechanism is [W-307](../work/open/W-307-worktrees.md), in five phases. This record binds the design from the day it is ruled.
+⚠ **Built in part.** The mechanism is [W-307](../work/open/W-307-worktrees.md), in five phases. **Landed:** phase 1 (another checkout is never indexed; hooks install where git runs them) and phase 2 (the worktree register, [SR-WORKTREES](0167_worktrees.md)). **Not built:** the freshness overlay (3), the pending lane (4) and the Node twin (5) — their parts of this law are still design.
 
 ---
 

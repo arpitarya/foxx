@@ -28,6 +28,14 @@ Rules:
 
 ---
 
+## 2026-12-16 — **W-307 phases 1–2: another checkout is never indexed; the worktree register**
+
+| | |
+|---|---|
+| **shipped** | **Phase 1:** the walk never enters a directory holding a `.git` entry, a listed path that resolves into another checkout is skipped (stderr, `fux doctor` row `another checkout listed`, never `.fuxignore`), hooks install into `<common dir>/hooks` (and honour `core.hooksPath`). **Phase 2:** SR-WORKTREES; `src/fux/worktrees.py` — the local register `<git common dir>/fux/worktrees.toml` (`discover`, `dirs`, `paths`; missing file = git's list only; closed key set; the identity rule; symlinks by real path); `fux worktrees [--json] [add|remove PATH [--dir]]`; doctor row `worktree register`; `fux doctor --fix` writes the file; backlog B-268 for the parked `--as-of` preview. |
+| **evidence** | `tests/ingest/test_nested_checkouts.py`, `tests/maintain/test_hooks_in_worktree.py`, `tests/test_worktrees.py` (10, one per symlink-table row), `tests_e2e/test_worktrees_verb.py`. |
+| **outcome** | W-307 stays open: phases 3 (freshness overlay), 4 (pending lane, with the step 4.0 measurement) and 5 (Node twin, worktree story) are not built. |
+
 ## 2026-12-16 — **W-306 closed: documents turned off — indexed, never shown, on every surface**
 
 | | |

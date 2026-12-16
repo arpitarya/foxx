@@ -507,6 +507,17 @@ def _fix() -> None:
     if root is None:
         raise FuxError("fux doctor --fix: not inside a fux repository (no fux.toml above here)")
     changed = setup_mod.fill_missing(root)
+    # W-307: the worktree register is the one config file that lives in the git
+    # common dir, so `fill_missing` (which reads templates under `.fux/`) does not
+    # reach it; a missing one means "git's own list only" and is written here.
+    from .. import worktrees as worktrees_mod
+
+    try:
+        wrote = worktrees_mod.write_default(root)
+    except FuxError:
+        wrote = None  # not a git checkout: nothing to register
+    if wrote is not None:
+        changed = [*changed, f"{wrote} (every key)"]
     for line in changed:
         print(f"fixed: {line}", file=sys.stderr)
     if not changed:

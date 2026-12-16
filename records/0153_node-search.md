@@ -12,7 +12,7 @@ owns: [node@6d2ea9721c88, src/fux/store/nodebundle.py@4a729b4224cd]
 laws: [L2, L4, L5, L6]
 ratifies: "Arpit, 2026-09-12 — R1-R6 in W-107, which closed the same day (archive/open/W-107-node-read-plane.md); and decisions 13-16, ruled the same day in the exchange recorded in work/open/W-149-the-consumer-gets-no-source.md §1. Arpit, 2026-10-21 (W-292) — the Node reader installs from npm only, superseding 13, 15 and 16 and narrowing 14"
 timestamp: 2026-09-12T00:00:00Z
-content_sha: bfef1f68c4beb13cfeaa7c1e398f04fd5b7213a4ca48e47984d6b2f724f10b7f
+content_sha: 99fe07f0fe33b44d4905fb8568b6ef950d97e1b99092fe87e67bbadf9edfaad4
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -1146,6 +1146,8 @@ decision 1's `round(9)` (this fixture's `n = 3` is one of the inputs where
 **No change (W-307 phase 1, [SR-LAW-16](0018_LAW-16-a-checkout-answers-for-itself.md)).** The walk that skips another checkout is the writer's; Node does not ingest, and what it reads is the index of the checkout it is asked from.
 
 **Documents turned off (W-306, [SR-LAW-15](0017_LAW-15-off-means-off.md)).** `node/src/query/off.mjs` is the twin of `fux/off.py`: the same grammar, the same one `git config --list --show-origin` call, the same memory-only cache, the same pruning in rank, scan, accelerator, graph plane and MCP. `tests/query/test_off_node_twin.py` holds Python and Node to identical answers for plain, `for` and `unless` rules and for a missing email.
+
+**No change (W-307 phase 2, [SR-LAW-16](0018_LAW-16-a-checkout-answers-for-itself.md)).** The worktree register is the Python half's; the Node reader gains its twin in phase 5.
 
 ### Consequences
 

@@ -41,7 +41,7 @@ GROUPS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
     ("Set up a repository", "Create the `.fux/` files, check health, and print the defaults you may paste into config.",
      ("setup", "doctor", "tune", "output", "observers", "hooks")),
     ("Say what to index", "Add or remove sources, build the index, and see what it holds.",
-     ("add", "remove", "ingest", "build", "register", "identifiers", "inspect")),
+     ("add", "remove", "ingest", "build", "register", "identifiers", "inspect", "worktrees")),
     ("Ask questions", "Search the index and get ranked, cited answers.",
      ("ask", "lexical", "find", "answer", "verify")),
     ("Explore links between documents", "Follow the edges the index records between documents.",
@@ -75,6 +75,13 @@ EXAMPLES: dict[str, tuple[str, ...]] = {
     "ingest": ("fux ingest", "fux ingest --check", "fux ingest --no-fetch", "fux ingest --list-skipped"),
     "build": ("fux build   # rebuild the derived accelerator after an ingest",),
     "register": ("fux register", "fux register --json"),
+    "worktrees": (
+        "fux worktrees",
+        "fux worktrees --json",
+        "fux worktrees add ../fux-hotfix",
+        "fux worktrees add ~/fux-worktrees --dir",
+        "fux worktrees remove ../fux-hotfix",
+    ),
     "identifiers": ("fux identifiers", "fux identifiers --write"),
     "inspect": ("fux inspect", "fux inspect --json --top 20"),
     "ask": (

@@ -18,7 +18,7 @@ ball: agent
 |---|---|---|---|
 | 0 | Arpit answered all eight questions (below) | every decision made | ✅ |
 | 1 | Ingest never walks into another checkout; the hooks install goes where git runs it | no document indexed twice; hooks that fire in a worktree | ✅ 2026-12-16 |
-| 2 | One local config file, never committed, names the worktrees — a folder that holds them, or each one by path — and works through symlinks | fux knows every checkout of this repository | ⏳ |
+| 2 | One local config file, never committed, names the worktrees — a folder that holds them, or each one by path — and works through symlinks | fux knows every checkout of this repository | ✅ 2026-12-16 |
 | 3 | In any checkout, files edited since the last index are re-read at question time | your own latest edit is the copy that answers | ⏳ |
 | 4 | Main (and every checkout) shows what other worktrees have changed, beside its own answer, labelled "not merged" | "Node 18 now, Node 20 pending" | ⏳ |
 | 5 | Node does the same; docs written; each phase creates or amends its record and updates this table | one behaviour on both readers, records true | ⏳ |

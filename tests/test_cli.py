@@ -128,6 +128,8 @@ def test_parser_has_the_verb_surface():
         "daemon",
         # W-296. `init` is a positional action, not a subparser.
         "observers",
+        # W-307 phase 2. `add` / `remove` are a positional action, not a subparser.
+        "worktrees",
         # SR-SERVE (W-210, 2026-09-22). A verb, not a flag on `ask`: it does
         # not return, which is the whole of what the `serve` GROUP means, and
         # it answers a different question -- `ask` hands an agent ten links,
