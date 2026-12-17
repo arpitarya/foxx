@@ -163,6 +163,7 @@ def run_query(
     expand: str = "",
     related_out: list | None = None,
     scope: str | None = None,
+    overlay_override=None,
 ) -> tuple[list[AskResult], str]:
     """Scan by default; use the accelerator only when `force_scan` is False
     and a fresh build exists. Return `(results, path)`.
@@ -265,7 +266,10 @@ def run_query(
     # line below is the code that ran before the overlay existed (gate G0).
     from .. import overlay as overlay_mod
 
-    overlay = overlay_mod.current(root)
+    # `overlay_override` is the pending lane's "if that worktree merged" view
+    # (`pending.lane`): it stands in for the overlay and is never remembered, so
+    # nothing that shows the real answer can read it.
+    overlay = overlay_override if overlay_override is not None else overlay_mod.current(root)
     segs = _merged_segments(root, scope)
     if segs is not None:
         return _run_merged(
@@ -904,6 +908,14 @@ def _related_dict(row) -> dict:
     }
 
 
+def _print_pending(entries) -> None:
+    """The pending lane, on stdout under the results — part of the answer, like `related` (W-307 phase 4)."""
+    from .. import pending as pending_mod
+
+    for line in pending_mod.render(entries):
+        print(line)
+
+
 def _declare_related(related) -> None:
     """The Tier B block, **on stdout and under the results** (W-161).
 
@@ -1185,6 +1197,9 @@ class AskBuilt:
     show_band: bool
     max_headings: int
     explain: bool
+    #: W-307 phase 4: other worktrees' changes, in a lane of their own. Empty is
+    #: the case for every checkout with nothing pending, and then no key is written.
+    pending: list = field(default_factory=list)
 
     def payload(self) -> dict:
         # `--explain` is not text-only: a caller that wants to log which path
@@ -1220,6 +1235,12 @@ class AskBuilt:
         # not comparable. Absent means "one question", never "unknown".
         if self.fused:
             payload["fused"] = True
+        # W-307 phase 4. **Its own key, never merged into `results`**, for
+        # `related`'s reason: a document another worktree changed and nobody has
+        # merged is not an answer of this checkout. Absent means nothing is
+        # pending (or `--no-pending`), never a claim about the answer.
+        if self.pending:
+            payload["pending"] = self.pending
         if self.explain:
             payload["path"] = self.path
         if self.why is not None:
@@ -1271,6 +1292,16 @@ def build_ask(root: Path, args, *, compose: bool, with_related: bool) -> AskBuil
     )
     block = signals.get("confidence")
     why = _derivation_for(root, args, results, path, signals, trace, tune, scope) if want_why else None
+    pending: list = []
+    if compose and getattr(args, "pending", True) is not False:
+        # After the answer is final, and only reading it: the ranking above is
+        # byte-identical with and without the lane (G0).
+        from .. import pending as pending_mod
+
+        pending = pending_mod.lane(
+            root, _queries_of(args)[0], results, top=args.top, tune=tune,
+            expand=_expand_of(args), scope=scope,
+        )
     return AskBuilt(
         root=root, query=args.query, results=results, related=related, block=block,
         path=path, why=why, tune=tune, fused=fused,
@@ -1279,6 +1310,7 @@ def build_ask(root: Path, args, *, compose: bool, with_related: bool) -> AskBuil
         # there is no built-in to fall back to).
         show_sections=bool(args.sections), show_band=_show_band(args),
         max_headings=args.max_headings, explain=bool(getattr(args, "explain", False)),
+        pending=pending,
     )
 
 
@@ -1301,6 +1333,7 @@ def _ask_shaped(args, *, compose: bool) -> int:
 
     if not results:
         _decline()
+        _print_pending(built.pending)
         _declare_confidence(block, built.show_band)
         _note_run(args, results, related, block)
         return 0
@@ -1338,6 +1371,7 @@ def _ask_shaped(args, *, compose: bool) -> int:
             for heading in _headings_for(record, args.query, args.max_headings):
                 print(f"        {SECTION_MARKER} {heading}")
     _declare_related(related)
+    _print_pending(built.pending)
     if getattr(args, "explain", False):
         print(f"\n[{path}]")
     if why is not None:

@@ -40,6 +40,7 @@ import { recordFor, Shards } from "../store/reader.mjs";
 import { declareArchived, declareConfidence, declareFloorOff, decline } from "./find.mjs";
 import { fixed } from "../config/constants.mjs";
 import { rootFor } from "../derive/segments.mjs";
+import { lane as pendingLane, render as renderPending } from "../pending.mjs";
 
 const JSON_INDENT = fixed("json", "indent");
 
@@ -106,6 +107,17 @@ export function runAsk(root, args, { compose }) {
   });
   declareFloorOff(tune, Boolean(args.json));
 
+  // W-307 phase 4 (SR-WORKTREES): what other worktrees have changed, in a lane of
+  // its own. After the answer is final and only reading it, so the ranking above
+  // is the same with and without it (G0). `fux lexical` is the frozen baseline
+  // and never reads another checkout. Twin of `build_ask`'s `pending` block.
+  const pending = compose && args.pending !== false
+    ? pendingLane(root, query, results, {
+      top, tune, expand: args.expand ?? "", scope: compose ? (args.scope ?? fixed("scope", "default")) : null,
+      related: args.related,
+    })
+    : [];
+
   // Headings are display-only and are resolved AFTER ranking, exactly like the
   // title fallback — so they can never reach a score.
   const showSections = args.sections !== false;
@@ -142,6 +154,9 @@ export function runAsk(root, args, { compose }) {
     // An RRF score and a BM25F score are not comparable, so a consumer must be
     // told which it is holding. Absent means "one question", never "unknown".
     if (fused) payload.fused = true;
+    // W-307 phase 4. Its own key, never merged into `results`; absent means
+    // nothing is pending (or `--no-pending`), never a claim about the answer.
+    if (pending.length) payload.pending = pending;
     process.stdout.write(JSON.stringify(payload, null, JSON_INDENT) + "\n");
     declareArchived(results);
     return 0;
@@ -149,6 +164,7 @@ export function runAsk(root, args, { compose }) {
 
   if (!rows.length) {
     decline();
+    for (const line of renderPending(pending)) process.stdout.write(`${line}\n`);
     declareConfidence(confidence, args.band);
     return 0;
   }
@@ -173,6 +189,7 @@ export function runAsk(root, args, { compose }) {
     for (const h of r.headings || []) process.stdout.write(`        ${SECTION_MARKER} ${h}\n`);
   }
   declareRelated(related);
+  for (const line of renderPending(pending)) process.stdout.write(`${line}\n`);
   declarePinned(results);
   declareArchived(results);
   declareConfidence(confidence, args.band);

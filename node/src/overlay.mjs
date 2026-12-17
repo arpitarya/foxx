@@ -64,6 +64,18 @@ export class Overlay {
     this._text = new Map([...records.keys()].map((id, i) => [id, lines[i].toString("utf8")]));
   }
 
+  /** `Overlay.merged`: this overlay with `other` laid over it — the pending lane's "if it merged" view. */
+  merged(other) {
+    const text = new Map([...this._text, ...other._text]);
+    const ids = [...text.keys()].sort(cmpCodePoints);
+    return new Overlay(
+      new Map(ids.map((id) => [id, JSON.parse(text.get(id))])),
+      new Map([...this.sections, ...other.sections]),
+      new Set([...this.hidden, ...other.hidden]),
+      ids.map((id) => Buffer.from(text.get(id), "utf8")),
+    );
+  }
+
   /** A fresh copy of one overlay record (a candidate is mutated by the anchor fold). */
   copyOf(docId) {
     return this._text.has(docId) ? JSON.parse(this._text.get(docId)) : null;
@@ -148,13 +160,20 @@ function stateOf(signature, changed, live, deleted) {
 /** The overlay for a question asked from `root`, or `null` — no edit, no manifest,
  *  or an edit Python has not built a record for (said on stderr). */
 export function current(root) {
-  const directory = join(fmt.runtimeDir(root), OVERLAY_DIR);
+  return compute(root, { base: root, directory: join(fmt.runtimeDir(root), OVERLAY_DIR), deletions: true, quiet: false });
+}
+
+/** `overlay.py::compute`: `root`'s files against `base`'s committed index, read from the
+ *  manifest and cache Python wrote into `directory`. `root !== base` is ANOTHER worktree
+ *  (the pending lane, W-307 phase 4): a file it lacks is not a change it made
+ *  (`deletions: false`), and an unbuilt cache is silent — the lane just is not there. */
+export function compute(root, { base, directory, deletions, quiet }) {
   const manifest = readJson(join(directory, MANIFEST));
   if (manifest === null) return null;
-  const signature = indexSignature(root);
+  const signature = indexSignature(base);
   const shas = manifest.index_sig === signature
     ? new Map(Object.entries(manifest.index_shas))
-    : indexShas(root);
+    : indexShas(base);
 
   const live = new Map();
   for (const [rel, [size, mtime, sha]] of Object.entries(manifest.files)) {
@@ -178,12 +197,12 @@ export function current(root) {
     if (moved) live.set(rel, moved);
   }
   const changed = [...live.keys()].filter((rel) => shas.get(rel) !== live.get(rel)).sort(cmpCodePoints);
-  const deleted = [...shas.keys()].filter((rel) => !live.has(rel)).sort(cmpCodePoints);
+  const deleted = deletions ? [...shas.keys()].filter((rel) => !live.has(rel)).sort(cmpCodePoints) : [];
   if (!changed.length && !deleted.length) return null;
 
   const built = readJson(join(directory, BUILT));
   if (built === null || built.state !== stateOf(signature, changed, live, deleted)) {
-    process.stderr.write(UNBUILT.replace("{count}", String(changed.length + deleted.length)) + "\n");
+    if (!quiet) process.stderr.write(UNBUILT.replace("{count}", String(changed.length + deleted.length)) + "\n");
     return null;
   }
   const ids = Object.keys(built.lines).sort(cmpCodePoints);

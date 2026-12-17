@@ -21,6 +21,11 @@
  * `runQuery`, so the best-section term reaches its ranking there, and it emits
  * no hit rows, so it has no `section` key to carry.
  *
+ * ⚠ **W-307 phase 4 changed `ask`'s half and `mcp`'s** (the pending lane of
+ * other worktrees' unmerged changes, SR-WORKTREES). **`answer` carries no lane**:
+ * it cites one passage as the current answer, and nothing pending is ever
+ * presented as that. Unchanged here, on both readers.
+ *
  * ⚠ **No observer hook on this reader.** Python calls `.fux/observers/` once a
  * verb has fully rendered (`cli.main`); Node does not, and that is declared
  * rather than missing — SR-NODE-SEARCH decision 18. The reason is that this

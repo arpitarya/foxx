@@ -20,7 +20,7 @@ ball: agent
 | 1 | Ingest never walks into another checkout; the hooks install goes where git runs it | no document indexed twice; hooks that fire in a worktree | ✅ 2026-12-16 |
 | 2 | One local config file, never committed, names the worktrees — a folder that holds them, or each one by path — and works through symlinks | fux knows every checkout of this repository | ✅ 2026-12-16 |
 | 3 | In any checkout, files edited since the last index are re-read at question time | your own latest edit is the copy that answers | ✅ 2026-12-17 (Python; Node reads the overlay Python built — see SR-WORKTREES d14) |
-| 4 | Main (and every checkout) shows what other worktrees have changed, beside its own answer, labelled "not merged" | "Node 18 now, Node 20 pending" | ⏳ |
+| 4 | Main (and every checkout) shows what other worktrees have changed, beside its own answer, labelled "not merged" | "Node 18 now, Node 20 pending" | ✅ 2026-12-17 (`ask` and `fux_search`, Python and Node — see SR-WORKTREES d16–23; `answer`/`serve` show none by decision) |
 | 5 | Node does the same; docs written; each phase creates or amends its record and updates this table | one behaviour on both readers, records true | ⏳ |
 
 **Arpit, 2026-12-10 (voice):** *"I work on work trees … there will be two indexes
@@ -254,9 +254,30 @@ Records: SR-WORKTREES (the lane, the label, the clash rule), SR-ASK, SR-FIND,
 SR-REFER, SR-CONFIDENCE (the band ignores the lane), SR-PROVENANCE (the receipt
 names the worktrees consulted), SR-MCP, SR-SERVE, SR-NODE-SEARCH.
 
+### Phase 4 — what was built, and what was measured (2026-12-17)
+
+- **Step 4.0:** [the filed run](../regression/2026-12-17-w307-step-4-0-pending-lane-latency/ANALYSIS.md)
+  — a per-worktree stat manifest added **23 ms** for six worktrees of 2 500
+  documents (15 001 files); `git diff` 100–234 ms; threads slower than none;
+  lockmaster's claimed paths 0 ms but not a source of changes. Method A built.
+- **Built:** `src/fux/pending.py` (reader layer), `overlay.compute(root, base=…)`
+  generalised from phase 3, `Overlay.merged`, `run_query(overlay_override=)`;
+  `ask` (`--json` key `pending`, text block, `--no-pending`) and `fux_search`
+  (`pending`, always an array); `node/src/pending.mjs` reading the caches Python's
+  lane leaves. SR-WORKTREES decisions 16–23.
+- **By decision, no lane:** `fux lexical` (frozen), `fux find` (piping), `fux
+  answer` (cites the current answer; nothing pending is ever that). **Not built:**
+  the lane in `fux serve`, and the `fux doctor` row for stale worktrees — both in
+  [B-276](../BACKLOG.md).
+- **Stated limits:** a worktree on an older branch shows every document this
+  checkout changed since as differing (the lane cannot tell who moved; gated by
+  query words); the latency bar is measured at 15 001 files, a 10 000-document
+  corpus per worktree extrapolates to ~90 ms and is not measured.
+
 ## Phase 5 — both readers, the docs, the records
 
-- Node twin for the register, the overlay and the lane; differential tests hold
+- Node twin for the register (the overlay and the lane have theirs, narrowed:
+  Node reads what Python's questions left); differential tests hold
   Python = Node = bundle.
 - README and `docs/how-fux-is-used.md`: a worktree story (the Node 18 → 20
   example).

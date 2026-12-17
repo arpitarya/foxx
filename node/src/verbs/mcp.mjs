@@ -36,6 +36,7 @@ import { fixed } from "../config/constants.mjs";
 import { rootFor } from "../derive/segments.mjs";
 import { contain } from "../refer/source.mjs";
 import { forRepo as offForRepo } from "../query/off.mjs";
+import { lane as pendingLane } from "../pending.mjs";
 import { hitFields, isPkg, read as readPkg, refuse as refusePkg, segments as pkgSegments } from "../refer/pkgsrc.mjs";
 
 const JSON_INDENT = fixed("json", "indent");
@@ -225,6 +226,9 @@ function fuxSearch(root, args, top, maxHeadings, held = null) {
     // fresh, and the scan when it is not (W-242 Tier 1).
     fast: true,
   });
+  // W-307 phase 4: what other worktrees have changed, in a key of its own, read
+  // from the answer after it is final (twin of `mcp.py::_search`).
+  const pending = pendingLane(root, query, results, { top: k, tune: null, expand, scope, related: undefined });
   const records = results.length ? recordsById(root, shards, shards.overlay) : new Map();
   // W-301 — each pin's verified segment, read once per call, named by pin.
   const segs = results.some((r) => r.package !== undefined)
@@ -279,6 +283,9 @@ function fuxSearch(root, args, top, maxHeadings, held = null) {
     // Which candidate path answered — `"accelerator"` on a fresh plane, `"scan"`
     // otherwise — exactly as `mcp.py` reports it (W-242 Tier 1).
     ranked_by: path,
+    // W-307 phase 4. **Not results** — other worktrees' unmerged copies, each with
+    // the result it would replace. Cite none of them as the answer.
+    pending,
     // **The single most important key on this surface**: an agent handed a
     // ranked list cannot otherwise tell "these documents answer your question"
     // from "these are the closest things in a corpus that never discusses it".

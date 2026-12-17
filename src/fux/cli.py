@@ -730,6 +730,14 @@ def build_parser() -> argparse.ArgumentParser:
             "--no-related", dest="related", action="store_false", default=None,
             help="omit the related tier, in text and in --json alike",
         )
+        # W-307 phase 4 (SR-WORKTREES): other worktrees' changes are shown in a
+        # lane of their own whenever something is pending; this turns the lane
+        # off for one question. ⚠ **Inert on `lexical`**, like `--related`: the
+        # frozen baseline never reads another checkout.
+        p.add_argument(
+            "--no-pending", dest="pending", action="store_false", default=True,
+            help="omit the lane of changes other worktrees have not merged, in text and in --json alike",
+        )
         # SR-PROVENANCE. A separate flag from `--explain`, not an extension of it:
         # `--explain` answers "which code path ran" and `--why` answers "why this
         # document" — different questions, different costs. `--why` runs a second
