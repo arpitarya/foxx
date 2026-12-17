@@ -11,7 +11,7 @@ feature: the refer plane — fetch, verify, chunk, re-score, assemble
 owns: [src/fux/refer@b49ff447327e, tools/refer-bench@971d72542a1f, tools/refer-budget-sweep@da100abfb8a5, node/src/refer/assemble.mjs@c87a7a3594a7, node/src/refer/rescore.mjs@eb08cb7e6d28, node/src/refer/source.mjs@4e34e6af732c, src/fux/acquire/source.py@c17e179f4853]
 laws: [L2, L3, L4, L5]
 timestamp: 2026-08-21T00:00:00Z
-content_sha: 6d452c267cab0713247b535efc6d7eb928f301e5eb51fdcb2a617c8f65a43385
+content_sha: 06fb5b39d3d7f2c6a311b84113048d6752e2df67793400914ceba5c871252030
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -728,6 +728,7 @@ type it cannot decode exactly as it does a `file:`.
   document's title say*, not *is this citation's content still current*. **A
   URL document's title in `ask` carries no freshness verdict and is not a
   citation.** Full rationale on [SR-RECORD](0109_index-record.md).
+- **Freshness overlay (W-307 phase 3, [SR-WORKTREES](0167_worktrees.md)).** The verdict compares the file on disk with the indexed hash; the indexed hash a candidate arrives with is now the overlay's for an edited file, so `current` / `stale` agrees with what ranked. Only a file that changes between the ranking and the fetch is `stale`.
 
 ### Alternatives considered
 

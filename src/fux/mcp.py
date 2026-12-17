@@ -241,7 +241,6 @@ def _search(root: Path, args: dict, *, top: int, max_headings: int) -> dict:
     # agent cannot talk fux into citing a document that answers none of what
     # was asked.
     expand = str(args.get("expand") or "")
-    from .store import read_index
 
     signals: dict = {}
     # W-161 — this surface takes BOTH tiers. An agent is the reader the related
@@ -258,7 +257,9 @@ def _search(root: Path, args: dict, *, top: int, max_headings: int) -> dict:
         use_tune=True,
     )
     block = signals.get("confidence")
-    records = read_index(root) if results else {}
+    from . import overlay as overlay_mod
+
+    records = overlay_mod.read_index(root) if results else {}
     # W-301 — each pin's verified segment, read once per call, named by pin.
     segs = (
         {seg.pin.name: seg for seg in pkgsrc.segments(root)}

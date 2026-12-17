@@ -22,7 +22,18 @@ const FLEN_AT_RE = /"flen":\[([0-9,\s]*)\]/g;
 /** Attach `secs` to every sectioned candidate: the derived plane when fresh,
  *  the committed plane otherwise. `shards` is the call's set (W-242 Tier 0), so
  *  a `-q` fusion's second phrasing reads no section shard a second time. */
-export function attach(root, candidates, queryHashes, shards = null) {
+export function attach(root, candidates, queryHashes, shards = null, overlay = null) {
+  // W-307 phase 3: a document the freshness overlay holds takes its sections
+  // from the overlay and is withheld from both committed routes — the committed
+  // plane still holds its OLD sections under the same id.
+  if (overlay !== null) {
+    for (const record of candidates) {
+      if (!overlay.records.has(record.id)) continue;
+      const found = record.nsec ? overlay.secs(record.id, queryHashes) : [];
+      if (found.length) record.secs = found;
+    }
+    candidates = candidates.filter((record) => !overlay.records.has(record.id));
+  }
   if (!fromRuntime(root, candidates, queryHashes)) fromCommitted(root, candidates, queryHashes, shardsFor(root, shards));
 }
 

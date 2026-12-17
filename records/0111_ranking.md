@@ -11,7 +11,7 @@ feature: scoring, ordering, and the analyzer they share with ingest
 owns: [src/fux/query/rank.py@8f1c1bcf1e5c, src/fux/query/intent.py@6b4e3d07f447, node/src/query/intent.mjs@29ee1fd6f4c4, src/fux/query/bm25f.py@38da8c6bfe7e, src/fux/text/tokenize.py@63f4c4872bd7, src/fux/text/analyzer.py@22dac31c725c, src/fux/text/stem.py@86954ab3789b, node/src/query/analyzer.mjs@9833b643cc8d, node/src/query/bm25f.mjs@d04cc99b5379, node/src/query/rank.mjs@fa6deb0b7a3d, node/src/query/stem.mjs@90946a49a2d8, node/src/query/tokenize.mjs@8fd5727daa05, node/test/analyzer.test.mjs@823f6321024c, src/fux/text@55ec5a6b03bc]
 laws: [L2, L4]
 timestamp: 2026-08-18T00:00:00Z
-content_sha: d6a36e8e9e9d44ac28199ca2239a88f56f6f2792c2b1b1609d7c4d6e587454e6
+content_sha: 78d14f352fc41b9cfe114a0af7f7fde25727d7552a6375ce74b3b19e760f747a
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -705,6 +705,7 @@ as one), used only by the merged query; `fold` and the shipped weight are untouc
   queries is below [SR-RS](0133_predictions.md)'s resolution floor. The
   **direction** carries: four breakages sharing one mechanism is structural, not
   noise.
+- **Freshness overlay (W-307 phase 3, [SR-WORKTREES](0167_worktrees.md)).** `rank()` is unchanged. The overlay changes only which records and statistics reach it, through the scan's one loop, so the scorer and the sort remain the single definition.
 
 ### Alternatives considered
 

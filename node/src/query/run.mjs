@@ -50,6 +50,7 @@ import { recordFor, shardsFor } from "../store/reader.mjs";
 import { idf } from "./bm25f.mjs";
 import { intentOf, typeOfIntent } from "./intent.mjs";
 import * as accel from "../derive/accel.mjs";
+import { current as overlayCurrent } from "../overlay.mjs";
 import { forRepo as offForRepo } from "./off.mjs";
 
 
@@ -219,6 +220,12 @@ export function runQuery(root, query, top, {
     if (value !== true && value !== false) throw new FuxError(`runQuery: \`${name}\` is required (true or false)`);
   }
   const set = shardsFor(root, shards);
+  // W-307 phase 3 (SR-LAW-16): this checkout's own edits win in its own
+  // questions. `null` when nothing differs from the index, and then every line
+  // below is the code that ran before the overlay existed (gate G0). Held on
+  // the call's shard set so the verbs' display reads (`recordFor`) see it too.
+  const overlay = overlayCurrent(root);
+  set.overlay = overlay;
   let resolved = tune ?? loadTune(root, { enabled: useTune });
   // 🔴 **The freeze, enforced on the one line where it could be lost.**
   // `compose: false` is `fux lexical`, which has no graph tier by definition;
@@ -274,8 +281,11 @@ export function runQuery(root, query, top, {
   // 🔴 W-306: the accelerator's anchor plane is aggregated per target at build
   // time and cannot subtract one source, and what is off is per asker. While a
   // document is off and the anchor field is live the scan answers (as in Python).
+  // 🔴 W-307 phase 3: while a checkout has an edit the scan -- the definition --
+  // answers, as in Python (`run_query`): the accelerator's postings are baked
+  // from the committed bytes.
   const useAccel = segs === null && fast === true && accel.usable(root)
-    && !(weighting.off.any && scoring.anchorOn);
+    && !(weighting.off.any && scoring.anchorOn) && overlay === null;
 
   // W-168 step 4 — corpus-mined expansion. Off at 0.0, and off reads no pair.
   // Folded over the user's words only; stacks on `--expand`, whose hashes keep
@@ -290,10 +300,10 @@ export function runQuery(root, query, top, {
 
   const statsOut = {};
   const window = segs !== null
-    ? mergedAsk(segs, queryHashes, depth, { weighting, scoring, statsOut, expansion })
+    ? mergedAsk(segs, queryHashes, depth, { weighting, scoring, statsOut, expansion, overlay })
     : useAccel
       ? accel.ask(root, query, depth, { skipping: true, weighting, scoring, statsOut, expansion })
-      : scanAsk(root, query, depth, { weighting, scoring, statsOut, expansion, shards: set });
+      : scanAsk(root, query, depth, { weighting, scoring, statsOut, expansion, shards: set, overlay });
   // W-162. **After the reranker, and the confidence block is built from the
   // PINNED list** — the band describes the answer the reader was shown, so a
   // pinned #1 the corpus barely supports must still say `weak`.

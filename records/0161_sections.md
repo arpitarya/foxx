@@ -8,10 +8,10 @@ status: accepted
 date: 2026-09-30
 amended: 2026-10-13
 feature: section records — the committed section plane, the index section rule, and the B2 best-section term
-owns: [node/src/query/sections.mjs@db78e4d3c51b, src/fux/query/sections.py@d88c194f0e6c]
+owns: [node/src/query/sections.mjs@73ca719e4a70, src/fux/query/sections.py@498f8520a03a]
 laws: [L3, L4, L5, L12]
 timestamp: 2026-09-30T00:00:00Z
-content_sha: 24a3e309635f6db57aae34e34446ba48caea7aeccb9585595f5bba96637c9735
+content_sha: 2d80a30e739b104976136beb5de6f5aa62e8185b5ff7a299e31e187618dc8354
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -478,6 +478,7 @@ sections"*; the key lives in `fux.toml [index]`, not in `.fux/config/tune.toml`)
 - **Headroom is unproven.** `b = 0.15` already takes most of the length
   penalty away, and the pool is 1 on set-4-claude. The compare doc's *low
   confidence* stands.
+- **Freshness overlay (W-307 phase 3, [SR-WORKTREES](0167_worktrees.md)).** `sections.attach` takes the overlay: an overlay document's `secs` come from the overlay's own section records and it is withheld from both committed routes, which still hold its old sections under the same id. Node's twin does the same.
 
 ### Alternatives considered
 

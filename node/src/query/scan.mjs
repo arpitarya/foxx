@@ -16,6 +16,7 @@ import { Corpus, rank } from "./rank.mjs";
 import { tokenize } from "./tokenize.mjs";
 import { EMPTY, identifiersFor } from "./identifiers.mjs";
 import { attach as attachSections } from "./sections.mjs";
+import { Overlay } from "../overlay.mjs";
 
 //: The byte-level oracle, over per-field counts. `wlen` is DERIVED from `flen`
 //: at the weights in force, so this parses the array and applies `deriveWlen`
@@ -65,17 +66,33 @@ function lineIsOff(latin1Text, off) {
   return off.isOff(utf8.includes("\\") ? JSON.parse(`"${utf8}"`) : utf8);
 }
 
+/** Every record line the pass reads: the committed shards, then the overlay —
+ *  `scan._segment_lines`' twin. **The freshness overlay folds in HERE and nowhere
+ *  else** (W-307 phase 3): a committed line the overlay replaces or deletes is not
+ *  yielded and the overlay's own lines follow, so the one loop body below counts
+ *  `n`, the field totals, `df` and the anchor lengths over the edited corpus
+ *  exactly as it would over a freshly ingested one. */
+function* segmentLines(set, overlay) {
+  for (const path of set.paths()) {
+    for (const line of set.lines(path)) {
+      if (overlay !== null && overlay.hides(line.toString("latin1"))) continue;
+      yield line;
+    }
+  }
+  if (overlay !== null) yield* overlay.lines;
+}
+
 /** The B2 pass: candidate records, `df`, and the corpus statistics — one
  *  segment, the repository at `root`, weighted into a `Corpus` here. */
-export function scanCandidates(root, queryHashes, { scoring, shards = null, off = null }) {
-  const [candidates, df, n, totalFlen, totalAnchorLen] = scanSegment(root, queryHashes, { scoring, shards, off });
+export function scanCandidates(root, queryHashes, { scoring, shards = null, off = null, overlay = null }) {
+  const [candidates, df, n, totalFlen, totalAnchorLen] = scanSegment(root, queryHashes, { scoring, shards, off, overlay });
   return [candidates, df, new Corpus(n, deriveWlen(totalFlen, scoring, totalAnchorLen))];
 }
 
 /** The raw B2 pass over one segment — `_scan_segment`'s twin: candidates,
  *  `df`, `n`, the RAW per-field totals and the anchor total, never weighted
  *  here, so a sum over segments is weighted ONCE (SR-PKG-INDEX d10). */
-export function scanSegment(root, queryHashes, { scoring, shards = null, off = null }) {
+export function scanSegment(root, queryHashes, { scoring, shards = null, off = null, overlay = null }) {
   // W-242 Tier 0: the call's shard set, so this pass, the graph plane and the
   // mined table read each shard once between them.
   const set = shardsFor(root, shards);
@@ -100,65 +117,62 @@ export function scanSegment(root, queryHashes, { scoring, shards = null, off = n
   const candidates = [];
   const sectionOn = scoring.sectionOn;
 
-  for (const path of set.paths()) {
-    const lines = set.lines(path);
-    for (const line of lines) {
-      totalDocs++;
-      // latin1 keeps this a byte view: the regexes are ASCII-only and this
-      // avoids decoding UTF-8 for every line in the corpus.
-      const text = line.toString("latin1");
-      let silent = false;
-      const flen = flenFromLine(text);
-      if (flen !== null) for (let i = 0; i < flen.length; i++) totalFlen[i] += flen[i];
-      // The substring check is a PREFILTER only: a query hash can appear as a
-      // literal 16-hex string outside `terms` (a title, an id, a sha) without
-      // the document containing that term. Once a line is worth parsing, `df`
-      // is counted from the parsed record's own `terms` keys, which is exact.
-      if (anchorOn) {
-        // Every line, candidate or not: a document's own anchor LENGTH belongs
-        // in its `wlen` whether or not it matches, and `avgWlen` needs the
-        // corpus total.
-        // W-306: a source turned off for this asker is silent — its anchor
-        // terms and lengths reach nobody — but it still counts in the corpus
-        // statistics (`totalAnchorLen`, `df`, `n`).
-        silent = off !== null && off.any && lineIsOff(text, off);
-        EDGE_ANCHOR_RE.lastIndex = 0;
-        let m;
-        while ((m = EDGE_ANCHOR_RE.exec(text)) !== null) {
-          const length = Number.parseInt(m.groups.len);
-          const dst = m.groups.dst;
-          if (!silent) anchorLen.set(dst, (anchorLen.get(dst) ?? 0) + length);
-          totalAnchorLen += length;
-        }
+  for (const line of segmentLines(set, overlay)) {
+    totalDocs++;
+    // latin1 keeps this a byte view: the regexes are ASCII-only and this
+    // avoids decoding UTF-8 for every line in the corpus.
+    const text = line.toString("latin1");
+    let silent = false;
+    const flen = flenFromLine(text);
+    if (flen !== null) for (let i = 0; i < flen.length; i++) totalFlen[i] += flen[i];
+    // The substring check is a PREFILTER only: a query hash can appear as a
+    // literal 16-hex string outside `terms` (a title, an id, a sha) without
+    // the document containing that term. Once a line is worth parsing, `df`
+    // is counted from the parsed record's own `terms` keys, which is exact.
+    if (anchorOn) {
+      // Every line, candidate or not: a document's own anchor LENGTH belongs
+      // in its `wlen` whether or not it matches, and `avgWlen` needs the
+      // corpus total.
+      // W-306: a source turned off for this asker is silent — its anchor
+      // terms and lengths reach nobody — but it still counts in the corpus
+      // statistics (`totalAnchorLen`, `df`, `n`).
+      silent = off !== null && off.any && lineIsOff(text, off);
+      EDGE_ANCHOR_RE.lastIndex = 0;
+      let m;
+      while ((m = EDGE_ANCHOR_RE.exec(text)) !== null) {
+        const length = Number.parseInt(m.groups.len);
+        const dst = m.groups.dst;
+        if (!silent) anchorLen.set(dst, (anchorLen.get(dst) ?? 0) + length);
+        totalAnchorLen += length;
       }
-      let hit = false;
-      for (const p of patterns) { if (line.includes(p)) { hit = true; break; } }
-      if (!hit) continue;
-
-      const record = JSON.parse(line.toString("utf8"));
-      const recordTerms = record.terms || {};
-      for (const h of queryHashes) if (h in recordTerms) df[h]++;
-      if (anchorOn && !silent) {
-        // This line was parsed because a query hash appears somewhere in it —
-        // and an `at` key IS such an appearance, so a document that merely
-        // LINKS using the word is parsed here for free. That is why anchor
-        // terms are committed as hashes.
-        for (const edge of record.edges || []) {
-          const at = edge.at;
-          if (!at) continue;
-          for (const term of Object.keys(at)) {
-            if (!wanted.has(term)) continue;
-            let bag = anchorTf.get(edge.dst);
-            if (bag === undefined) { bag = {}; anchorTf.set(edge.dst, bag); }
-            bag[term] = (bag[term] ?? 0) + at[term];
-          }
-        }
-      }
-      candidates.push(record);
     }
+    let hit = false;
+    for (const p of patterns) { if (line.includes(p)) { hit = true; break; } }
+    if (!hit) continue;
+
+    const record = JSON.parse(line.toString("utf8"));
+    const recordTerms = record.terms || {};
+    for (const h of queryHashes) if (h in recordTerms) df[h]++;
+    if (anchorOn && !silent) {
+      // This line was parsed because a query hash appears somewhere in it —
+      // and an `at` key IS such an appearance, so a document that merely
+      // LINKS using the word is parsed here for free. That is why anchor
+      // terms are committed as hashes.
+      for (const edge of record.edges || []) {
+        const at = edge.at;
+        if (!at) continue;
+        for (const term of Object.keys(at)) {
+          if (!wanted.has(term)) continue;
+          let bag = anchorTf.get(edge.dst);
+          if (bag === undefined) { bag = {}; anchorTf.set(edge.dst, bag); }
+          bag[term] = (bag[term] ?? 0) + at[term];
+        }
+      }
+    }
+    candidates.push(record);
   }
 
-  if (sectionOn) attachSections(root, candidates, queryHashes, set);
+  if (sectionOn) attachSections(root, candidates, queryHashes, set, overlay);
 
   if (anchorOn) {
     // 🔴 The RETRIEVAL half. A document whose only match is a linker's wording
@@ -169,7 +183,10 @@ export function scanSegment(root, queryHashes, { scoring, shards = null, off = n
     const seen = new Set(candidates.map((r) => r.id));
     for (const docId of [...anchorTf.keys()].sort()) {
       if (seen.has(docId)) continue;
-      const record = recordFor(root, docId, set);
+      // W-307 phase 3: an overlay document is read from the overlay, a hidden
+      // (replaced or deleted) one never from its committed shard.
+      const held = overlay === null ? undefined : overlay.record(docId);
+      const record = held !== undefined ? held : recordFor(root, docId, set);
       // ⚠ `df` is deliberately NOT counted here: a document whose own `terms`
       // carry the hash was already counted above, and one that does not carry
       // it must not be — anchor terms are in no committed posting, so they are
@@ -205,7 +222,7 @@ export function mergedHashes(query, segments) {
 
 /** Every segment's B2 pass, statistics SUMMED, weighted once —
  *  `merged_candidates`' twin. Anchor text folds within a segment only. */
-export function mergedCandidates(segments, queryHashes, { scoring, off = null }) {
+export function mergedCandidates(segments, queryHashes, { scoring, off = null, overlay = null }) {
   const candidates = [];
   const df = {};
   for (const h of queryHashes) df[h] = 0;
@@ -216,7 +233,10 @@ export function mergedCandidates(segments, queryHashes, { scoring, off = null })
     const [segCandidates, segDf, segN, segFlen, segAnchor] = scanSegment(
       segment.root, queryHashes,
       // a package's documents are never off (W-306 out of scope)
-      { scoring, shards: segment.shards ?? null, off: segment.package === null ? off : null },
+      {
+        scoring, shards: segment.shards ?? null, off: segment.package === null ? off : null,
+        overlay: segment.package === null ? overlay : null, // only the repository has a working tree
+      },
     );
     if (segment.package !== null) for (const record of segCandidates) record.package = segment.package;
     for (const record of segCandidates) candidates.push(record);
@@ -230,7 +250,7 @@ export function mergedCandidates(segments, queryHashes, { scoring, off = null })
 
 /** `ask` over several segments — ONE `rank()` call over the union. */
 export function mergedAsk(segments, queryHashes, top, opts) {
-  const { weighting = null, scoring, statsOut = null, expansion = null } = opts;
+  const { weighting = null, scoring, statsOut = null, expansion = null, overlay = null } = opts;
   if (!queryHashes.length) {
     if (statsOut !== null) {
       if (!("df" in statsOut)) statsOut.df = {};
@@ -239,14 +259,14 @@ export function mergedAsk(segments, queryHashes, top, opts) {
     return [];
   }
   const collect = expansion ? expansion.hashes : queryHashes;
-  const [candidates, df, corpus] = mergedCandidates(segments, collect, { scoring, off: weighting === null ? null : weighting.off });
+  const [candidates, df, corpus] = mergedCandidates(segments, collect, { scoring, off: weighting === null ? null : weighting.off, overlay });
   if (statsOut !== null) { statsOut.df = df; statsOut.n = corpus.n; }
   return rank(candidates, collect, df, corpus, top, { weighting, scoring, statsOut, expansion });
 }
 
 /** The reference path. */
 export function ask(root, query, top, opts) {
-  const { weighting = null, scoring, statsOut = null, expansion = null, shards = null } = opts;
+  const { weighting = null, scoring, statsOut = null, expansion = null, shards = null, overlay = null } = opts;
   const queryHashes = queryTermHashes(query, identifiersFor(root));
   if (!queryHashes.length) {
     // A query that tokenizes to nothing still owes the caller its corpus
@@ -259,7 +279,7 @@ export function ask(root, query, top, opts) {
   }
   const collect = expansion ? expansion.hashes : queryHashes;
   const [candidates, df, corpus] = scanCandidates(root, collect, {
-    scoring, shards, off: weighting === null ? null : weighting.off,
+    scoring, shards, off: weighting === null ? null : weighting.off, overlay,
   });
   if (statsOut !== null) { statsOut.df = df; statsOut.n = corpus.n; }
   return rank(candidates, collect, df, corpus, top, { weighting, scoring, statsOut, expansion });

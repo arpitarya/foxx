@@ -427,6 +427,58 @@ def walk_sources(
     return walked, skips
 
 
+def candidate_files(
+    root: Path,
+    dirs: list[str],
+    *,
+    types: TypeFilter | None = None,
+    ignores: fuxignore.Ignores | None = None,
+    entered: "list[Path] | None" = None,
+) -> list[tuple[str, Path]]:
+    """`(rel, path)` of every file `walk_sources` would READ, with no byte read.
+
+    `entered`, when given, receives every directory the walk went into — what a
+    caller needs to know whether the answer can have changed (a directory's mtime
+    moves when an entry is added, removed or renamed in it).
+
+    The freshness overlay (W-307 phase 3, [SR-WORKTREES](../../../records/0167_worktrees.md))
+    has to know which files are documents on every question, and `walk_sources`
+    reads each one to decide. This is its filter alone: the same candidate walk,
+    the same `.fuxignore` verdict, the same type allowlist, and the same silence
+    on a missing source or another checkout. What it cannot say — an empty,
+    binary or unreadable file — needs the bytes, and the overlay asks for those
+    only for a file that moved.
+
+    ⚠ **Held equal to `walk_sources` by `tests/test_overlay.py`** (every file it
+    returns is one the walk read, or one the walk skipped for its BYTES). A
+    change to either filter that the other does not follow fails there.
+    """
+    ignores = ignores if ignores is not None else fuxignore.Ignores()
+    seen: set[str] = set()
+    out: list[tuple[str, Path]] = []
+
+    def prune(directory: Path) -> bool:
+        rel_dir = unicodedata.normalize("NFC", directory.relative_to(root).as_posix())
+        return ignored_dir(ignores, rel_dir) is not None
+
+    for entry in dirs:
+        base = root / entry
+        if not base.exists() or another_checkout(root, base) is not None:
+            continue
+        for path in _candidate_paths(base, prune, entered):
+            rel = unicodedata.normalize("NFC", path.relative_to(root).as_posix())
+            if rel in seen:
+                continue
+            seen.add(rel)
+            verdict = ignores.decide(rel, is_dir=False, hand_only=False)
+            if verdict.ignored:
+                continue
+            if not verdict.reincluded and types is not None and not types.accepts(rel):
+                continue
+            out.append((rel, path))
+    return sorted(out)
+
+
 def ignored_dir(ignores: fuxignore.Ignores, rel_dir: str) -> "fuxignore.Verdict | None":
     """The verdict that ignores directory `rel_dir`, when a HAND-written line does.
 
@@ -465,7 +517,7 @@ def another_checkout(root: Path, base: Path) -> "Path | None":
     return None
 
 
-def _candidate_paths(base: Path, prune=None):
+def _candidate_paths(base: Path, prune=None, entered=None):
     """Every file under `base`, dot-paths excluded.
 
     🔴 **A directory holding a `.git` entry is another checkout and is never
@@ -485,6 +537,8 @@ def _candidate_paths(base: Path, prune=None):
         return
     for dirpath, dirnames, filenames in os.walk(base):
         here = Path(dirpath)
+        if entered is not None:
+            entered.append(here)
         # dotfiles/dotdirs (.git, .DS_Store, …) are never doc content
         dirnames[:] = sorted(
             d for d in dirnames
@@ -530,3 +584,7 @@ def _skip_reason(content: bytes, rel: str = "", root: Path | None = None) -> str
     except UnicodeDecodeError:
         return "non-utf8"
     return None
+
+
+#: The byte-level verdict `walk_sources` applies after its filters, public for the freshness overlay (W-307 phase 3).
+skip_reason = _skip_reason

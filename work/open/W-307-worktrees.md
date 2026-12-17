@@ -5,8 +5,8 @@ description: "Arpit, 2026-12-10 and 2026-12-12 (voice, then chat): fux works pro
 item: W-307
 filed: 2026-12-12
 filed_by: "Arpit (Claude Code, Fable 5.2)"
-updated: 2026-12-16
-updated_by: "Arpit (Claude Code, Fable 5.2)"
+updated: 2026-12-17
+updated_by: "Claude Code (Sonnet 5.5)"
 ball: agent
 ---
 
@@ -19,7 +19,7 @@ ball: agent
 | 0 | Arpit answered all eight questions (below) | every decision made | ✅ |
 | 1 | Ingest never walks into another checkout; the hooks install goes where git runs it | no document indexed twice; hooks that fire in a worktree | ✅ 2026-12-16 |
 | 2 | One local config file, never committed, names the worktrees — a folder that holds them, or each one by path — and works through symlinks | fux knows every checkout of this repository | ✅ 2026-12-16 |
-| 3 | In any checkout, files edited since the last index are re-read at question time | your own latest edit is the copy that answers | ⏳ |
+| 3 | In any checkout, files edited since the last index are re-read at question time | your own latest edit is the copy that answers | ✅ 2026-12-17 (Python; Node reads the overlay Python built — see SR-WORKTREES d14) |
 | 4 | Main (and every checkout) shows what other worktrees have changed, beside its own answer, labelled "not merged" | "Node 18 now, Node 20 pending" | ⏳ |
 | 5 | Node does the same; docs written; each phase creates or amends its record and updates this table | one behaviour on both readers, records true | ⏳ |
 
@@ -36,6 +36,8 @@ and once they are built the work item will update and create the SRs. the
 worktree could be symlinked so i want a place where i can mention the path of
 worktree dir which will have all worktrees or independently mention all
 worktree. it should work with symlinked worktrees as well."*
+
+**Phase 3 built 2026-12-17** (Sonnet 5.5 session, by Arpit's *"implement all open items till closure"*): `src/fux/overlay.py` (reader) + `src/fux/ingest/overlay_build.py` (writer), the fold in `scan._segment_lines`, the overlay-aware display reads, `node/src/overlay.mjs`, SR-WORKTREES decisions 10–15. **Measured on this repository (2 584 files, Mac):** the first question in a checkout hashes every document once (2.1 s); a warm question with no edit adds ~40 ms (stat of every file; the directory walk is cached and busted by a directory's mtime or a walk input moving). **Two deviations from the plan, both in the record:** Node cannot extract, so it reads the overlay Python built and says so on stderr when it cannot (d14); and the accelerator is skipped while an overlay exists, the W-306 precedent, instead of being folded into.
 
 **Model:** Claude Code, **Opus** for phases 2–4 (a new read-time plane, the shared
 read path, the Node twin); **Sonnet** for phase 1. **Ratified — all eight

@@ -11,7 +11,7 @@ feature: the confidence plane
 owns: [src/fux/query/confidence.py@1b6e85d9e2a5, tests/test_confidence_floor_off.py@8ddc2a12406d, node/src/query/confidence.mjs@859703f4c0f8, node/test/confidence.test.mjs@77f997d159dc]
 laws: [L2, L4, L5]
 timestamp: 2026-08-27T00:00:00Z
-content_sha: 16957c80786421a06dab3d5525896ea8c2632bdf3ebdf8f3fb31c9d7d90b4cc5
+content_sha: e4d05fd371acf6797979bace1efc4946bf839181b729006c42f25adb991a0504
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -1004,6 +1004,7 @@ this record's taste. Filed as
 [W-90](../archive/open/W-90-the-confidence-plane.md).
 ⚠ **Decision 13 does not reduce that debt.** A tunable floor makes the missing
 measurement *easier to paper over*, not less owed.
+- **Freshness overlay (W-307 phase 3, [SR-WORKTREES](0167_worktrees.md)).** `df`, `n` and the band's inputs come from the scan, which folds the overlay, so the band describes the edited corpus; `_band_guard` reads the top record through the overlay-aware `_record_for`. The band's rules are unchanged.
 
 ### Alternatives considered
 

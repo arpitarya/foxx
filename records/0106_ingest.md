@@ -8,10 +8,10 @@ status: accepted
 amended: 2026-10-20
 date: 2026-08-18
 feature: the `fux ingest` pipeline — sources to committed records
-owns: [src/fux/acquire/ingestlog.py@3953ad922b51, src/fux/ingest@04716503f9e5, src/fux/ingest/priors.py@4d5ec3f29df4, node/src/ingest/gitdir.mjs@949b30d77d12, node/src/ingest/priors.mjs@d8d4691d7e49, src/fux/acquire@2adca2e84c2e]
+owns: [src/fux/acquire/ingestlog.py@3953ad922b51, src/fux/ingest@40e0d0941656, src/fux/ingest/priors.py@4d5ec3f29df4, node/src/ingest/gitdir.mjs@949b30d77d12, node/src/ingest/priors.mjs@d8d4691d7e49, src/fux/acquire@7ae1a3f5dadf]
 laws: [L3, L4, L5]
 timestamp: 2026-08-20T00:00:00Z
-content_sha: 45686f25e383e4274b77e2fa9d2e58b6f76155e0f432d21541f30425e7ac46ed
+content_sha: 7e5fad503ebf7b9b3b9c91920f21b433d83151eec148e7a3b38cdf18037d04cc
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -1306,6 +1306,7 @@ other home: `.fux/sources.yaml` lists includes only ([SR-SOURCES](0116_url-list.
   NFC-normalizes `rel_path`, because a filesystem can hand back NFD for a path
   committed as NFC and the same document would otherwise get a different `loc`
   per checkout machine.
+- **`ingest/overlay_build.py` (W-307 phase 3, [SR-WORKTREES](0167_worktrees.md)).** The writer half of the freshness overlay builds the record a fresh ingest would write for each edited file by the same calls `run()` makes (`parse_document`, redaction, `extract_fields`, hashing, `edges.resolve`), and digests every input a file's bytes do not carry. `run()` itself is unchanged; `tests/test_overlay.py` holds an overlay answer equal to the answer after a real ingest.
 
 ### Alternatives considered
 

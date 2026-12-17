@@ -657,6 +657,8 @@ table does not grant.
 | `src/fux/config.py` | SR-CONFIG | `fux.toml`'s schema, the opaque `[sources.url.config]` table, and the tables refused by name rather than ignored |
 | `src/fux/worktrees.py` | SR-WORKTREES | the register: the common dir read without a git command, the file's closed key set, `list_all` (git's list ∪ `dirs` ∪ `paths`, one row per real path), the identity rule, `add` / `remove`, `write_default`. **Core**: doctor and the later read-path phases need it |
 | `src/fux/worktrees_cmd.py` | SR-WORKTREES | `fux worktrees` — the verb: list, `--json`, `add`, `remove` |
+| `src/fux/overlay.py` | SR-WORKTREES | the freshness overlay (W-307 phase 3, [SR-LAW-16](0018_LAW-16-a-checkout-answers-for-itself.md)) — the stat manifest, the hash that decides what changed, the `Overlay` the scan folds in, and the cache it reads. **Reader layer**: a reader-only install reads a built overlay and says so when it cannot build one |
+| `src/fux/ingest/overlay_build.py` | SR-WORKTREES | the writer half of the overlay — the record a fresh ingest would write for each edited file, by the same calls (`parse_document` → redaction → `extract_fields` → hashing → edges), and the digest of every input a file's bytes do not carry |
 | `src/fux/off.py` | SR-SOURCES | which documents are off for THIS asker (W-306, [SR-LAW-15](0017_LAW-15-off-means-off.md)) — the rules resolved against the asker's git email, read with one `git config --list --show-origin` call and held in memory only, and `prune`, the one filter every surface that prints a document runs. **Core**: the doctor row and the reader both need it, and `register`, `inspect` and `serve` import it |
 | `src/fux/tune.py` | SR-TUNE | `.fux/config/tune.toml` — the loader, the closed key set, the two refusals, and the `[priority]` data. **The priority RESOLUTION is not here**: it lives on `query/rank.py::Weighting`, next to the bound that has to agree with it |
 | `src/fux/doctor.py` | SR-DOCTOR | the engine's `fux doctor` — every row, in `health.ROWS` order, with the identifier-family rows that read `inspect/`; it re-exports every row so `doctor.<check>` keeps its callers (the rows themselves live in `health.py`, `query/health.py` and `ingest/health.py` since W-282). **Carved out of SR-DOTFUX for a different DECISION, not a different concern** (Arpit, 2026-09-11): the layout assertions are still SR-DOTFUX's subject, but this file's subject is the health command itself — and seven records describing one file made the freshness gate demand all eight for any change to any check |
@@ -1001,6 +1003,7 @@ verbs that need both. `fux-engine` installs all four, exactly as today.
 | `src/fux/tune.py` | core |
 | `src/fux/off.py` | core |
 | `src/fux/worktrees.py` | core |
+| `src/fux/overlay.py` | reader |
 | `src/fux/output_config.py` | core |
 | `src/fux/inspect_config.py` | core |
 | `src/fux/plugins.py` | core |
@@ -1035,6 +1038,7 @@ verbs that need both. `fux-engine` installs all four, exactly as today.
 | `src/fux/__init__.py` | `fux.api` | `fux.open` raises `ImportError` naming fux-reader; everything else in `fux` imports as usual |
 | `src/fux/ingest/__init__.py` | `fux.derive` | `build_runtime` returns `None`: the writer stops once the committed index is written, because a machine that never ranks has no runtime to keep current |
 | `src/fux/enrich.py` | `fux.query` | `fux enrich --check` refuses with a `FuxError` naming fux-reader rather than passing questions it could not rank |
+| `src/fux/overlay.py` | `fux.ingest` | `current` answers from a built overlay when one matches the edited files and otherwise says so on stderr and answers from the committed index: a reader-only install cannot build a record |
 
 <!-- LAYER-MAP-END -->
 

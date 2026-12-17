@@ -28,6 +28,13 @@ play: the worklog is the granular, per-exchange trail.
 
 
 
+## 2026-12-17 — W-307 phase 3 built: the freshness overlay  ·  Claude Code (Sonnet 5.5)
+
+- **Asked:** *"Implement all open items till closure."* Agent-closable: W-307 (phases 3–5) and W-281 (DoD 5 needs a timed capture on a quiet machine, which this surface cannot honestly produce). W-309 and W-258 are Arpit's; the seven research items are Cowork's.
+- **Done:** phase 3 — the overlay (see IMPLEMENTATION). The old `W-307` worktree is untouched: it is stale, cannot be brought up to main, and W-309 holds it for Arpit's keep-or-drop.
+- **Slips found:** (1) the first version walked the directory tree on every question — 250 ms warm on 2 584 files; profiling found `os.walk` + ignore verdicts and the walk is now cached on directory mtimes (40 ms). (2) `current` raised on a repo with no `sources.yaml`, failing ~40 hand-built test repos; a question must never fail because the overlay cannot be built, so it now returns no overlay. (3) The layer map forbids a reader-layer module importing the writer layer, so the builder was split out behind a guarded import.
+- **Red on arrival, not mine:** `tests/test_sr_freshness.py::test_no_behaviour_change_landed_without_its_adr` fails on commit `063d4e27` (phase 2 touched SR-LAW-17's component without touching `0019`) — history on main, cannot be rewritten; `tests/test_llms.py` is the generated `llms*.txt`, rebuilt by lockmaster at landing.
+
 ## 2026-12-16 — W-307 phases 1–2 built; L17 finished and landed with W-306  ·  Claude Code (Sonnet 5.5)
 
 - **Asked again:** *"implement all green items"*; Arpit chose "land L17 with mine" when another session's unfinished law-L17 work blocked the landing.

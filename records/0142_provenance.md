@@ -12,7 +12,7 @@ owns: [src/fux/query/provenance.py@91224a607b75]
 laws: [L2, L4, L5, L9]
 ratifies: W-91
 timestamp: 2026-08-27T00:00:00Z
-content_sha: e949cb4f59c691358d3107b5678471a31ed523d49f77b3f2de393912864f3be9
+content_sha: f61b2fa21a8d88c6327b36f8e9e65c9a68128bc1693ff99d3c9a34fd201c5799
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -592,6 +592,7 @@ Provenance analyzes the question with the repo's identifier families, as the ran
   proves an answer reproduces *here*; it proves nothing about a machine you
   cannot run it on. That is a smaller claim than "audit trail" usually implies
   and it is deliberately the one being made.
+- **Freshness overlay (W-307 phase 3, [SR-WORKTREES](0167_worktrees.md)).** A receipt names the sha the ranking used; with an overlay that is the edited copy's, and `verify` reproduces it from the same bytes. The receipt does not yet record that an overlay was consulted — phase 4 makes it name the worktrees it consulted.
 
 ### Alternatives considered
 
