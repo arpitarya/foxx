@@ -111,7 +111,7 @@ def query_term_hashes(query: str, ids: IdentifierRules = EMPTY) -> list[str]:
 
 
 def scan_candidates(
-    root: Path, query_hashes: list[str], *, scoring: Scoring, off=None
+    root: Path, query_hashes: list[str], *, scoring: Scoring, off=None, overlay=None
 ) -> tuple[list[dict], dict[str, int], Corpus]:
     """The B2 pass: candidate records, `df`, and the corpus statistics.
 
@@ -120,7 +120,7 @@ def scan_candidates(
     segment and sums before weighting (`merged_candidates`).
     """
     candidates, df, n, total_flen, total_anchor_len = _scan_segment(
-        root, query_hashes, scoring=scoring, off=off
+        root, query_hashes, scoring=scoring, off=off, overlay=overlay
     )
     return (
         candidates,
@@ -129,8 +129,27 @@ def scan_candidates(
     )
 
 
+def _segment_lines(root: Path, overlay):
+    """Every record line the pass reads: the committed shards, then the overlay.
+
+    **The freshness overlay folds in HERE and nowhere else** (W-307 phase 3).
+    A committed line the overlay replaces or deletes is not yielded, and the
+    overlay's own lines follow, so the one loop body below counts `n`, the field
+    totals, `df` and the anchor lengths over the edited corpus exactly as it
+    would over a freshly ingested one. With no overlay this is the old
+    `for path ... for line` loop, byte for byte.
+    """
+    for path in store_mod.iter_shard_paths(root):
+        _, lines = store_mod.raw_record_lines(path)
+        if overlay:
+            lines = [line for line in lines if not overlay.hides(line)]
+        yield from lines
+    if overlay:
+        yield from overlay.lines
+
+
 def _scan_segment(
-    root: Path, query_hashes: list[str], *, scoring: Scoring, off=None
+    root: Path, query_hashes: list[str], *, scoring: Scoring, off=None, overlay=None
 ) -> tuple[list[dict], dict[str, int], int, list[int], int]:
     """The raw B2 pass over one segment: candidates, `df`, `n`, the five RAW
     per-field token totals and the anchor token total — never weighted here,
@@ -183,56 +202,54 @@ def _scan_segment(
     candidates: list[dict] = []
     section_on = scoring.section_on
 
-    for path in store_mod.iter_shard_paths(root):
-        _, lines = store_mod.raw_record_lines(path)
-        for line in lines:
-            total_docs += 1
-            flen = _flen_from_line(line)
-            if flen is not None:
-                for i, count in enumerate(flen):
-                    total_flen[i] += count
-            # The substring check is a prefilter only: a query hash can appear
-            # as a literal 16-hex string somewhere outside `terms` (a title,
-            # an id, a sha — anything quoted) without the document actually
-            # containing that term. Once a line is worth parsing at all, `df`
-            # is counted from the parsed record's own `terms` keys, which is
-            # exact, rather than from the raw substring match, which is not.
-            # Getting this wrong is exactly the class of bug derive/build.py's
-            # `_assert_invariants` tripwire exists to catch on the accelerator
-            # side — this is the same fix on the scan side, at the root.
-            # W-306: a source turned off for this asker is silent — its anchor
-            # terms and lengths reach nobody — but it still counts in the
-            # corpus statistics (`total_anchor_len`, `df`, `n`), as Lucene's
-            # deleted-but-unmerged documents do.
-            silent = bool(off) and anchor_on and _line_is_off(line, off)
-            if anchor_on:
-                for m in _EDGE_ANCHOR_RE.finditer(line):
-                    length = int(m.group("len"))
-                    dst = m.group("dst").decode("utf-8")
-                    if not silent:
-                        anchor_len[dst] = anchor_len.get(dst, 0) + length
-                    total_anchor_len += length
-            if not any(pattern in line for pattern in patterns.values()):
-                continue
-            record = json.loads(line)
-            record_terms = record.get("terms", {})
-            for h in query_hashes:
-                if h in record_terms:
-                    df[h] += 1
-            if anchor_on and not silent:
-                # This line was parsed because a query hash appears somewhere
-                # in it — and an `at` key IS such an appearance, so a document
-                # that merely *links* using the word is parsed here for free.
-                # That is the whole reason anchor terms are committed as
-                # hashes: the prefilter finds them at no extra cost.
-                _fold_out_edges(record, wanted, anchor_tf)
-            candidates.append(record)
+    for line in _segment_lines(root, overlay):
+        total_docs += 1
+        flen = _flen_from_line(line)
+        if flen is not None:
+            for i, count in enumerate(flen):
+                total_flen[i] += count
+        # The substring check is a prefilter only: a query hash can appear
+        # as a literal 16-hex string somewhere outside `terms` (a title,
+        # an id, a sha — anything quoted) without the document actually
+        # containing that term. Once a line is worth parsing at all, `df`
+        # is counted from the parsed record's own `terms` keys, which is
+        # exact, rather than from the raw substring match, which is not.
+        # Getting this wrong is exactly the class of bug derive/build.py's
+        # `_assert_invariants` tripwire exists to catch on the accelerator
+        # side — this is the same fix on the scan side, at the root.
+        # W-306: a source turned off for this asker is silent — its anchor
+        # terms and lengths reach nobody — but it still counts in the
+        # corpus statistics (`total_anchor_len`, `df`, `n`), as Lucene's
+        # deleted-but-unmerged documents do.
+        silent = bool(off) and anchor_on and _line_is_off(line, off)
+        if anchor_on:
+            for m in _EDGE_ANCHOR_RE.finditer(line):
+                length = int(m.group("len"))
+                dst = m.group("dst").decode("utf-8")
+                if not silent:
+                    anchor_len[dst] = anchor_len.get(dst, 0) + length
+                total_anchor_len += length
+        if not any(pattern in line for pattern in patterns.values()):
+            continue
+        record = json.loads(line)
+        record_terms = record.get("terms", {})
+        for h in query_hashes:
+            if h in record_terms:
+                df[h] += 1
+        if anchor_on and not silent:
+            # This line was parsed because a query hash appears somewhere
+            # in it — and an `at` key IS such an appearance, so a document
+            # that merely *links* using the word is parsed here for free.
+            # That is the whole reason anchor terms are committed as
+            # hashes: the prefilter finds them at no extra cost.
+            _fold_out_edges(record, wanted, anchor_tf)
+        candidates.append(record)
 
     if section_on:
-        sections_mod.attach(root, candidates, query_hashes)
+        sections_mod.attach(root, candidates, query_hashes, overlay=overlay)
 
     if anchor_on:
-        _add_anchor_only_candidates(root, candidates, anchor_tf)
+        _add_anchor_only_candidates(root, candidates, anchor_tf, overlay=overlay)
         for record in candidates:
             doc_id = record["id"]
             record["atf"] = anchor_tf.get(doc_id, {})
@@ -260,7 +277,7 @@ def _fold_out_edges(record: dict, wanted: set[bytes], anchor_tf: dict[str, dict[
 
 
 def _add_anchor_only_candidates(
-    root: Path, candidates: list[dict], anchor_tf: dict[str, dict[str, int]]
+    root: Path, candidates: list[dict], anchor_tf: dict[str, dict[str, int]], overlay=None
 ) -> None:
     """Fetch the records reachable ONLY through a linker's wording.
 
@@ -283,6 +300,12 @@ def _add_anchor_only_candidates(
     # Every key here is a `ref` edge's `dst`, so every key is a document id:
     # only `ref` edges carry `at`, and a `tag` node is never a `ref` target.
     missing = set(anchor_tf) - {record["id"] for record in candidates}
+    if overlay:
+        # An overlay document is read from the overlay; a hidden one (replaced
+        # or deleted) is never read from its committed shard.
+        for doc_id in sorted(missing & overlay.records.keys()):
+            candidates.append(json.loads(store_mod.canonical_dumps(overlay.records[doc_id])))
+        missing -= overlay.hidden
     by_shard: dict[str, set[str]] = {}
     for doc_id in missing:
         by_shard.setdefault(store_mod.shard_for(doc_id), set()).add(doc_id)
@@ -308,6 +331,7 @@ def ask(
     scoring: Scoring,
     stats_out: dict | None = None,
     expansion=None,
+    overlay=None,
 ) -> list[AskResult]:
     """The reference path. `expansion` is W-109's `Expansion`, or `None`.
 
@@ -327,7 +351,8 @@ def ask(
         return []
     collect = list(expansion.hashes) if expansion is not None else query_hashes
     candidates, df, corpus = scan_candidates(
-        root, collect, scoring=scoring, off=weighting.off if weighting is not None else None
+        root, collect, scoring=scoring, off=weighting.off if weighting is not None else None,
+        overlay=overlay,
     )
     return rank(
         candidates, collect, df, corpus, top,
@@ -409,7 +434,7 @@ def merged_hashes(query: str, segments: list[Segment]) -> list[str]:
 
 
 def merged_candidates(
-    segments: list[Segment], query_hashes: list[str], *, scoring: Scoring, off=None
+    segments: list[Segment], query_hashes: list[str], *, scoring: Scoring, off=None, overlay=None
 ) -> tuple[list[dict], dict[str, int], Corpus]:
     """Every segment's B2 pass, statistics SUMMED, weighted once.
 
@@ -429,6 +454,7 @@ def merged_candidates(
         seg_candidates, seg_df, seg_n, seg_flen, seg_anchor = _scan_segment(
             segment.root, query_hashes, scoring=scoring,
             off=off if segment.package is None else None,  # a package's documents are never off (W-306 out of scope)
+            overlay=overlay if segment.package is None else None,  # only the repository has a working tree
         )
         if segment.package is not None:
             for record in seg_candidates:
@@ -457,6 +483,7 @@ def merged_ask(
     scoring: Scoring,
     stats_out: dict | None = None,
     expansion=None,
+    overlay=None,
 ) -> list[AskResult]:
     """`ask` over several segments — ONE `rank()` call over the union.
 
@@ -471,7 +498,8 @@ def merged_ask(
         return []
     collect = list(expansion.hashes) if expansion is not None else query_hashes
     candidates, df, corpus = merged_candidates(
-        segments, collect, scoring=scoring, off=weighting.off if weighting is not None else None
+        segments, collect, scoring=scoring, off=weighting.off if weighting is not None else None,
+        overlay=overlay,
     )
     return rank(
         candidates, collect, df, corpus, top,

@@ -79,6 +79,8 @@ export function sectionOrdinal(secId) {
 export class Shards {
   constructor(root) {
     this.root = root;
+    /** The freshness overlay for the question in flight (`overlay.mjs`), or `null`. Set by `runQuery`. */
+    this.overlay = null;
     this._paths = null;
     this._lines = new Map();
     /** Disk reads made filling this set — a long-lived owner re-keys after a
@@ -164,6 +166,10 @@ export function rawRecordLines(path) {
  *  calls this, because ranking must stay a pure function of the record it was
  *  already handed. `shards` is the call's `Shards` (W-242 Tier 0). */
 export function recordFor(root, docId, shards = null) {
+  // W-307 phase 3: the record as THIS checkout's question saw it (the call's
+  // `shards` carries the overlay `runQuery` computed).
+  const held = shards?.overlay ? shards.overlay.record(docId) : undefined;
+  if (held !== undefined) return held;
   const shard = shardFor(docId);
   const path = join(indexDir(root), `${shard}.jsonl`);
   const set = shardsFor(root, shards);

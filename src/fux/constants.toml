@@ -1298,3 +1298,16 @@ absent = "not listed: {entry}"
 wrote = "wrote {path}"
 doctor_bad = "{count} registered checkout(s) are not usable: {names}"
 doctor_stale = "(run `fux worktrees` for the detail)"
+
+[overlay]
+# W-307 phase 3 (SR-WORKTREES): the freshness overlay lives in `.fux/runtime/<dir>/` -- derived, gitignored, never committed.
+dir = "overlay"
+# Per-file `[size, mtime_ns, sha]` plus what the committed index holds, so a question stats files and re-hashes only the ones that moved.
+manifest = "manifest.json"
+# The records built for the changed files, keyed by everything that decides them.
+built = "built.json"
+# A committed record's own identity, read off its line's bytes.
+file_prefix = "file:"
+# A 16-byte blake2b: the cache keys and the index signature (drift detection, not content addressing).
+digest_bytes = 16
+unbuilt = "fux: {count} edited or deleted file(s) are not in this checkout's overlay and this install cannot build one -- answering from the committed index (any `fux ask` from the full `fux-engine` builds it)"

@@ -11,7 +11,7 @@ feature: "`.fux/runtime/stats.json` — the corpus-wide aggregates, and the rule
 owns: [node/src/derive/stats.mjs@04eace0fe7a4, src/fux/derive/stats.py@b9882b444f9a]
 laws: [L4]
 timestamp: 2026-08-19T00:00:00Z
-content_sha: ec81b7ce20d5e50549c758f1d8c8dd3ccf95f2078c46119d32e34ef8fc49c984
+content_sha: 168c644ba740d47b635bfeed109859154526d31a4400258eddf26916ad1cb1a0
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -255,6 +255,7 @@ The stats plane is unchanged by identifier families; the scan and the accelerato
   [`tests/test_sr_freshness.py`](../tests/test_sr_freshness.py) demands it
   when any of them changes. **This record's own veto fired unnoticed before
   that row existed, by a change that touched only the accelerator's record.**
+- **Freshness overlay (W-307 phase 3, [SR-WORKTREES](0167_worktrees.md)).** The stats plane describes committed bytes, so while a checkout has an overlay the scan answers instead of the accelerator and derives `n` and the field totals over the edited corpus in the one pass. The plane's contents and writer are unchanged.
 
 ### Alternatives considered
 

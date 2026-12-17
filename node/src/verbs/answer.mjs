@@ -160,6 +160,7 @@ export function answerPayload(root, args) {
   // "unverified" — deliberately not upgraded, because nothing was checked.
   if (args.noRefer) {
     const top = results[0];
+    // `recordFor(…, shards)` is overlay-aware (W-307 phase 3): the sha cited is the one the ranking used.
     const record = top.package !== undefined ? recordFor(rootFor(root, top.package), top.id) : recordFor(root, top.id, shards);
     const payload = {
       answer: { passages: [{ id: top.id, loc: top.loc, heading: top.title,

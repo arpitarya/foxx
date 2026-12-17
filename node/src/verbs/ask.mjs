@@ -118,6 +118,7 @@ export function runAsk(root, args, { compose }) {
     const out = { ...r };
     // W-300: a package hit's record is its own segment's, never a repository
     // document that happens to share its id.
+    // `recordFor(…, shards)` is overlay-aware (W-307 phase 3): the shard set `runQuery` filled carries this checkout's edits.
     const record = r.package !== undefined ? recordFor(rootFor(root, r.package), r.id) : recordFor(root, r.id, shards);
     if (showSections) out.headings = headingsFor(record, query, args.maxHeadings);
     return out;

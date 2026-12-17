@@ -10,7 +10,7 @@ feature: "`fux answer` — one answer, its footing stated, and the report of wha
 owns: [src/fux/query/refer_answer.py@5068425dc3d7]
 laws: [L2, L3, L4]
 timestamp: 2026-08-21T00:00:00Z
-content_sha: 7dc473c870f5d7f8c3fbaeb32dd29f2ea7e3a5bc65ea103dbd181e5b6f8096b8
+content_sha: 25fd3b56e56e092d578e56095c866c3f739a28001626e941dd9a1ef3cea1e52f
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -643,6 +643,7 @@ question, three candidates, the refer/index fork) are unchanged.
   different number of candidates than the answer did is not a rerun, and would
   have reported `drifted` on every multi-document answer while being right
   about nothing.
+- **Freshness overlay (W-307 phase 3, [SR-WORKTREES](0167_worktrees.md)).** The `sha` each candidate is referred with comes from `_record_for`, which reads the overlay this checkout's last question computed: an edited document is cited at its edited hash and verifies `current`, so the verdict agrees with the ranking. Nothing in `cmd_answer`'s own flow moved.
 
 ### Alternatives considered
 

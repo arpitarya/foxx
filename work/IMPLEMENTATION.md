@@ -28,6 +28,14 @@ Rules:
 
 ---
 
+## 2026-12-17 — **W-307 phase 3: a checkout's own edits win in its own questions (the freshness overlay)**
+
+| | |
+|---|---|
+| **shipped** | `src/fux/overlay.py` (reader layer) — the stat manifest, the hash that decides what changed, the cached directory walk, the `Overlay` and its cache; `src/fux/ingest/overlay_build.py` (writer layer) — the record a fresh ingest would write for each edited file, by the same calls; `gitdir.candidate_files`; the fold in `scan._segment_lines` (committed lines minus the replaced, plus the overlay's), `sections.attach(overlay=)`, overlay-aware `_record_for` / `read_index` so titles, hashes and the pin show what ranked; the scan answers while an overlay exists (the accelerator is skipped, W-306's precedent); `node/src/overlay.mjs` + `scanSegment`, `attach`, `recordFor`, `runQuery`, `fux_search`. SR-WORKTREES decisions 10–15; 16 records amended and stamped. |
+| **evidence** | `tests/test_overlay.py` (the differential: a question over an overlay equals the same question after a real ingest — edit, add, delete, anchor field on, section plane on; the overlay record equals the ingested record; committed bytes untouched; empties when the index catches up; the hash decides not the clock; the walk is the ingest walk; the walk cache is busted by a new file, a new directory and a `.fuxignore` edit; a warm question walks and writes nothing), `tests/query/test_overlay_node_twin.py` (Node = Python over a built overlay; Node declares an unbuilt edit). Whole fast suite and e2e green except the three recorded in the worklog. |
+| **outcome** | W-307 stays open: phases 4 (pending lane, with the step 4.0 measurement) and 5 (worktree story in the docs) are not built. Stated limits (SR-WORKTREES d14–15): Node reads but cannot build an overlay; the mined table and the committed graph plane read the committed index. |
+
 ## 2026-12-16 — **W-307 phases 1–2: another checkout is never indexed; the worktree register**
 
 | | |

@@ -166,7 +166,7 @@ export class Resident {
 }
 
 /** Every committed record, keyed by id — `store.read_index`'s shape. */
-function recordsById(root, shards = null) {
+function recordsById(root, shards = null, overlay = null) {
   const out = new Map();
   const set = shardsFor(root, shards);
   for (const path of set.paths()) {
@@ -175,6 +175,12 @@ function recordsById(root, shards = null) {
       const record = JSON.parse(line.toString("utf8"));
       out.set(record.id, record);
     }
+  }
+  // W-307 phase 3 — `overlay.read_index`'s twin: the records this checkout's
+  // question saw (`fux_search` only; `fux_related` reads the committed graph).
+  if (overlay !== null) {
+    for (const id of overlay.hidden) out.delete(id);
+    for (const id of overlay.records.keys()) out.set(id, overlay.copyOf(id));
   }
   return out;
 }
@@ -219,7 +225,7 @@ function fuxSearch(root, args, top, maxHeadings, held = null) {
     // fresh, and the scan when it is not (W-242 Tier 1).
     fast: true,
   });
-  const records = results.length ? recordsById(root, shards) : new Map();
+  const records = results.length ? recordsById(root, shards, shards.overlay) : new Map();
   // W-301 — each pin's verified segment, read once per call, named by pin.
   const segs = results.some((r) => r.package !== undefined)
     ? new Map(pkgSegments(root).map((seg) => [seg.pin.name, seg]))

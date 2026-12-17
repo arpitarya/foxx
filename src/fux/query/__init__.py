@@ -260,12 +260,18 @@ def run_query(
     # W-233: the families the index was written with, so the question gains
     # the same canonical terms (`RF 118` -> `rf-118`).
     ids = ids_mod.for_root(root)
+    # W-307 phase 3 (SR-LAW-16): this checkout's own edits win in its own
+    # questions. `None` when nothing differs from the index -- and then every
+    # line below is the code that ran before the overlay existed (gate G0).
+    from .. import overlay as overlay_mod
+
+    overlay = overlay_mod.current(root)
     segs = _merged_segments(root, scope)
     if segs is not None:
         return _run_merged(
             root, query, top, segs, tune=tune, weighting=weighting, dirs=dirs, depth=depth,
             stats=stats, expand=expand, confidence_out=confidence_out, trace_out=trace_out,
-            related_out=related_out, ids=segs[0].ids if segs else ids,
+            related_out=related_out, ids=segs[0].ids if segs else ids, overlay=overlay,
         )
     query_hashes = query_term_hashes(query, ids)
     expansion = build_expansion(
@@ -283,6 +289,12 @@ def run_query(
         # off for this asker and the anchor field is live, the scan (the
         # definition) answers; the accelerator is unchanged for everyone else.
         if use_accel and weighting.off and scoring.anchor_on:
+            use_accel = False
+        # 🔴 W-307 phase 3: the same, for the freshness overlay. The accelerator's
+        # postings and statistics are baked from the committed bytes; the scan
+        # folds the overlay in its one pass (`scan._segment_lines`), so while a
+        # checkout has an edit the scan -- the definition -- answers.
+        if use_accel and overlay:
             use_accel = False
 
     # W-168 step 4 — corpus-mined expansion. **Off at `0.0`, and off reads no
@@ -312,7 +324,7 @@ def run_query(
         return final, "accelerator"
     results = scan_ask(
         root, query, top=depth, weighting=weighting, archived_dirs=dirs,
-        scoring=scoring, stats_out=stats, expansion=expansion,
+        scoring=scoring, stats_out=stats, expansion=expansion, overlay=overlay,
     )
     final = _compose(
         root, query, results, rerank_weight, top, depth, tune, stats, related_out, trace_out
@@ -338,7 +350,7 @@ def _merged_segments(root: Path, scope: str | None):
 
 def _run_merged(
     root, query, top, segs, *, tune, weighting, dirs, depth, stats, expand,
-    confidence_out, trace_out, related_out, ids,
+    confidence_out, trace_out, related_out, ids, overlay=None,
 ):
     """`run_query` over several segments (SR-PKG-INDEX d10). Same stages, same
     order; what differs is only where the candidates and statistics come from.
@@ -369,7 +381,7 @@ def _run_merged(
         expansion = stack(expansion, mined_mod.fold(table, query_hashes), tune.mined_weight)
     results = merged_ask(
         segs, query_hashes, depth, weighting=weighting, archived_dirs=dirs,
-        scoring=tune.scoring, stats_out=stats, expansion=expansion,
+        scoring=tune.scoring, stats_out=stats, expansion=expansion, overlay=overlay,
     )
     final = _compose(
         root, query, results, tune.rerank_weight, top, depth, tune, stats, related_out,
@@ -555,8 +567,10 @@ def _result_for_pin(root: Path, doc_id: str):
     from .. import store as store_mod
     from .rank import AskResult
 
+    from .. import overlay as overlay_mod
+
     try:
-        record = store_mod.read_index(root).get(doc_id)
+        record = overlay_mod.read_index(root).get(doc_id)
     except Exception:  # pragma: no cover
         return None
     if record is None:
@@ -2160,6 +2174,15 @@ def _hit_root(root: Path, result) -> Path:
 def _record_for(root: Path, doc_id: str) -> dict | None:
     """`doc_id`'s own committed record, read from its shard alone — one shard,
     not the corpus, the same shape as `_phrases_for`."""
+    from .. import store as store_mod
+
+    from .. import overlay as overlay_mod
+
+    # W-307 phase 3: the record as this checkout's last question saw it.
+    return overlay_mod.record_for(root, doc_id, _committed_record_for(root, doc_id))
+
+
+def _committed_record_for(root: Path, doc_id: str) -> dict | None:
     from .. import store as store_mod
 
     path = store_mod.shard_path(root, store_mod.shard_for(doc_id))

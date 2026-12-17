@@ -8,10 +8,10 @@ status: accepted
 amended: 2026-10-13
 date: 2026-08-18
 feature: generation and update of the committed index, and the refusal that keeps its derived accelerator from diverging
-owns: [src/fux/store@3dc75bdb7804, node/src/store/format.mjs@4fc4a43aafe0, node/src/store/reader.mjs@ea5bf3de3b4d]
+owns: [src/fux/store@3dc75bdb7804, node/src/store/format.mjs@4fc4a43aafe0, node/src/store/reader.mjs@f5068bc826a4]
 laws: [L2, L3, L4, L6]
 timestamp: 2026-08-18T00:00:00Z
-content_sha: 9c824639fba29fe547ab56cd39c00480476d6baba943949eb3adecbd2b5c1ba9
+content_sha: 6189aabead71f146cd5051f2e6a37b507bbd541c8a6c779904ec4b42426c83c5
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -648,6 +648,7 @@ exactly v5's property set.
   [SR-POSTINGS](0112_postings.md)'s designed encoding, which is unbuilt. Read
   it as a number to watch, never as a pass or a fail; see
   [the analysis](../work/regression/2026-08-21-r7-preliminary-analysis/ANALYSIS.md).
+- **Node `recordFor` (W-307 phase 3, [SR-WORKTREES](0167_worktrees.md)).** The Node reader's `recordFor` and `Shards` consult the overlay the call's `runQuery` computed, so a Node verb shows the record the ranking used. The committed shards are never written.
 
 ### Alternatives considered
 

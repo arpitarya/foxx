@@ -11,7 +11,7 @@ feature: the file-type allowlist and `.fux/config/formats.toml`
 owns: [src/fux/acquire/typesfile.py@1a0421594be1, .fux/config/formats.toml@9c112c6568dd]
 laws: [L2, L4]
 timestamp: 2026-08-20T00:00:00Z
-content_sha: 237917ebcd7d8cf61331338ccfedeef3b6dbab1574914d6fb4e5339a9ef0402b
+content_sha: 9af92c185780f9d269823182e72f3dfa71dd410508efc055608ed77ae54a9cf2
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -628,6 +628,7 @@ carries them.
   decision 1 working as intended and it is a real coupling: adding
   `decode/logdoc.py` widens what every consumer with no types file indexes.
   Decision 1a is what keeps a *consumer's* decoder from doing the same.
+- **`gitdir.candidate_files` (W-307 phase 3, [SR-WORKTREES](0167_worktrees.md)).** The overlay applies this list's allowlist and `awaits_package` exactly as `walk_sources` does, through the same `TypeFilter`; no new rule.
 
 ### Alternatives considered
 

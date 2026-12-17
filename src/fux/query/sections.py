@@ -38,9 +38,21 @@ _FLEN_RE = re.compile(rb'"flen":\[([0-9,\s]*)\]')
 _ID_RE = re.compile(rb'"id":"((?:[^"\\]|\\.)*)"')
 
 
-def attach(root: Path, candidates: list[dict], query_hashes: list[str]) -> None:
+def attach(root: Path, candidates: list[dict], query_hashes: list[str], overlay=None) -> None:
     """Attach `secs` to every sectioned candidate: the derived plane when
-    fresh, the committed plane otherwise."""
+    fresh, the committed plane otherwise.
+
+    A document the freshness overlay holds (W-307 phase 3) takes its sections
+    from the overlay and is withheld from both committed routes: the committed
+    plane still holds the OLD sections under the same id.
+    """
+    if overlay:
+        mine = [record for record in candidates if record["id"] in overlay.records]
+        for record in mine:
+            found = overlay.secs(record["id"], query_hashes) if record.get("nsec") else []
+            if found:
+                record["secs"] = found
+        candidates = [record for record in candidates if record["id"] not in overlay.records]
     if not _from_runtime(root, candidates, query_hashes):
         _from_committed(root, candidates, query_hashes)
 

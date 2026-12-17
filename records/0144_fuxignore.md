@@ -11,7 +11,7 @@ feature: the `.fux/.fuxignore` exclusion file
 owns: [src/fux/acquire/fuxignore.py@9ba7d3144bbc]
 laws: [L2, L4]
 timestamp: 2026-08-27T00:00:00Z
-content_sha: 5007aa286f4b21fac652cf3173ec0ad71030b8d81aceb180c841a26899b9f0c3
+content_sha: 178df6486f810fb04b667d606191658d77fa00963994f1d25e841bd8281695a9
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -426,6 +426,7 @@ this moved where they are written, not what they are.
   `fux remove` and `fux setup` write `/docs/`, a gitignore pattern pinned to the
   root; a *hand-written* `docs` in this file still means any depth, which is the
   grammar and is not being changed.
+- **`gitdir.candidate_files` (W-307 phase 3, [SR-WORKTREES](0167_worktrees.md)).** The freshness overlay needs the files `walk_sources` would read without reading them: the same candidate walk and the same `.fuxignore` verdict, returning paths only. `tests/test_overlay.py` holds the two filters equal. The overlay never writes `.fuxignore`.
 
 ### Alternatives considered
 
