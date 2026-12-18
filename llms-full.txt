@@ -4189,7 +4189,7 @@ foxx ships none and imports none by name.
 **3. Bundling happens at publish, in foxx's pipeline.** One build, off the single
 `release: published` trigger in
 [`publish.yml`](../.github/workflows/publish.yml), and that artefact goes into
-the npm tarball — `foxx`, and the same bytes as `@foxx/reader`.
+the npm tarball — `foxx`, and the same bytes as `@foxx-engine/reader`.
 **The consumer never builds.** ⚠ **Amended on Arpit's ruling of 2026-10-21
 (W-292):** until then the same artefact also went into the PyPI wheel (as the
 `foxx/templates/node/` payload) and `foxx setup` vendored it; **no wheel carries

@@ -347,8 +347,8 @@ all-in-one distribution** — it depends on all three and owns `cli.py`, so
 `pip install foxx` installs what it installs today, and a consumer who
 never hears the words *reader* or *writer* loses nothing. `pip install foxx-reader[postgres]` is the SPA
 backend's whole install. **Mechanism (Node, L10).** **Node is reader-only — ruled**
-(Arpit, 2026-10-05). One bundle, `@foxx/reader`, with core inlined so it stays
-ONE artefact; **no `@foxx/writer` ever**. **`foxx` on npm stays what it
+(Arpit, 2026-10-05). One bundle, `@foxx-engine/reader`, with core inlined so it stays
+ONE artefact; **no `@foxx-engine/writer` ever**. **`foxx` on npm stays what it
 is today — the one combined bundle, which on Node *is* the reader** (its own
 description already says *"Read a foxx index from Node"*). The Python side
 alone carries `foxx-writer`.
@@ -369,7 +369,7 @@ a new generation, visible as such. In git mode nothing moves: the files beside
 the index are the generation.
 
 **The SPA, concretely.** Browser → the SPA's Node (or Python) backend →
-`import { ask } from '@foxx/reader'` → the backend synced a generation from the
+`import { ask } from '@foxx-engine/reader'` → the backend synced a generation from the
 sql store at start and on `NOTIFY`/poll → ranks locally → returns `--json`'s
 shape (SR-API: *one schema for three readers*). The backend holds the DSN; the
 browser never does. **A reader in the browser itself is F7**: the ranking code

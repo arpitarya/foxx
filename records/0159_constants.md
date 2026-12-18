@@ -8,10 +8,10 @@ status: accepted
 amended: 2026-10-24
 date: 2026-09-27
 feature: "`src/foxx/constants.toml` and its two loaders"
-owns: [node/src/config/constants.mjs@8aea8df1c58d, src/foxx/constants.py@72b8da69dd38, src/foxx/constants.toml@1ab69ae633c0]
+owns: [node/src/config/constants.mjs@8aea8df1c58d, src/foxx/constants.py@72b8da69dd38, src/foxx/constants.toml@954c5810f98c]
 laws: [L10, L12]
 timestamp: 2026-09-27T00:00:00Z
-content_sha: b625d79a0222c058327e86a23010447b1b331ed5fd67b757424e2425a926646d
+content_sha: ef51edf1484a99c002e8784eac68e8f46b279b021a51af6ca37f8a1b767bd7dd
 ratifies: "W-225 — Arpit, 2026-09-27: fixed values go to 'another internal-to-code file for the rest of the values like SCHEMA, RULES_VERSION'; on the R5 scan the same day, a number fixed by a file format, protocol or algorithm is a fixed value too (R7)"
 ---
 

@@ -8,11 +8,11 @@ status: accepted
 amended: 2026-10-25
 date: 2026-09-12
 feature: "`node/` — the zero-dependency Node.js read plane, published as `foxx` and installed by `npm install foxx` alone (W-292), and held byte-equal to Python by the third arm of the differential law"
-owns: [node@cf7055f71400, src/foxx/store/nodebundle.py@fdda267601d9]
+owns: [node@06f633ac0846, src/foxx/store/nodebundle.py@41f021ce38d0]
 laws: [L2, L4, L5, L6]
 ratifies: "Arpit, 2026-09-12 — R1-R6 in W-107, which closed the same day (archive/open/W-107-node-read-plane.md); and decisions 13-16, ruled the same day in the exchange recorded in work/open/W-149-the-consumer-gets-no-source.md §1. Arpit, 2026-10-21 (W-292) — the Node reader installs from npm only, superseding 13, 15 and 16 and narrowing 14"
 timestamp: 2026-09-12T00:00:00Z
-content_sha: 653b09b51a5b34d9f33e3c3f00baf37f3301b8b922dc2170528a3b3c95edda8d
+content_sha: ceb7bb0176488f154785cbe535918c7f361ce77f1d1738321c4893e7b86c3255
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -468,7 +468,7 @@ tree goes and `node_modules/` stays. **The test that used to assert the opposite
 honest way to record that a decision reversed.
 
 🔴 **NARROWED by W-292 (Arpit, 2026-10-21): the bundle ships on npm ONLY** —
-`foxx` and the same bytes as `@foxx/reader`. No PyPI wheel carries
+`foxx` and the same bytes as `@foxx-engine/reader`. No PyPI wheel carries
 it: `packages/layer_hook.py` no longer force-includes `foxx/templates/node/`
 into `foxx-writer`, and CI and `publish.yml` assert that no built wheel holds a
 `.mjs`. Everything else here stands — one build in `publish.yml`, the

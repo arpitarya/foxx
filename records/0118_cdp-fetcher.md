@@ -7,10 +7,10 @@ description: "The browser fetcher, for documents a plain GET cannot read. Drives
 status: accepted
 date: 2026-08-19
 feature: "`foxx-fetcher-cdp` — the reference fetcher for documents behind a session a headless client does not have: it borrows your browser's and hands foxx the bytes"
-owns: [packages/foxx-fetcher-cdp@14f65ac6ced4]
+owns: [packages/foxx-fetcher-cdp@5f52a24314c0]
 laws: [L2, L5]
 timestamp: 2026-08-19T00:00:00Z
-content_sha: f489bf54faf047a4dc34f7801be2f67cdadecef55ad4d3be9b4261210eec566e
+content_sha: fbd6d972e6c1a1cf66f2932fd97baf52f1919eaac237a10c32eabf7676c2aaee
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->

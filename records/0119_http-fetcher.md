@@ -8,10 +8,10 @@ status: accepted
 date: 2026-08-19
 amended: 2026-10-20
 feature: "`foxx-fetcher-http` — the fetcher a URL line gets when it says `fetch=http`"
-owns: [packages/foxx-fetcher-http@97a141437ad7]
+owns: [packages/foxx-fetcher-http@8b4b6dce4054]
 laws: [L2, L5, ex-L5]
 timestamp: 2026-08-19T00:00:00Z
-content_sha: fff82f708200a13cf664cfc0008f9c99c4f9bb8d9fcf07564838a250b7047337
+content_sha: 77e2ed703aaf1ee304961079b87fd54413370dad2a2c3082e55ab70aa390e2a1
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->

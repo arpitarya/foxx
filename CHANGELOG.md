@@ -8,6 +8,17 @@ history is archived at [`archive/v0.26/CHANGELOG.md`](archive/v0.26/CHANGELOG.md
 
 ## [Unreleased]
 
+## [6.0.0] - 2026-12-18
+
+**fux is now Foxx** (still said "fox"). A breaking release: everything that carried the old name carries the new one.
+
+### Changed
+
+- **Names:** the command is `foxx`, the Python module `foxx`, the PyPI distribution `foxx` (was `fux-engine`), the role and plugin packages `foxx-core`, `foxx-reader`, `foxx-writer`, `foxx-decoder-*`, `foxx-fetcher-*`, `foxx-extension-table`, the npm packages `foxx` and `@foxx-engine/reader`, and the repository `github.com/arpitarya/foxx`.
+- **The consumer directory is `.foxx/`** (was `.fux/`), with `.foxx/.foxxignore`; agent skills, rules and steering files are renamed to match.
+- **Wire tags** are `foxx.index.v8`, `foxx.register.v2` and so on. An index written by fux 5.x does not load: rename `.fux/` to `.foxx/`, then run `foxx ingest --full`.
+- Also ships the worktree work merged since 5.1.1 (W-307: the freshness overlay and the pending lane).
+
 ## [5.1.1] - 2026-10-26
 
 **A packaging patch.** No engine change for Python. 5.1.0 reached PyPI without `foxx`'s source distribution: the sdist was 126 MB, over PyPI's 100 MB project limit. 5.1.1 ships it at about 52 MB.
@@ -81,7 +92,7 @@ the node package for foxx."*
   `foxx setup` runs.
 - **No PyPI wheel carries the Node bundle.** `foxx-writer` stops shipping
   `foxx/templates/node/`; the bundle ships on npm alone, as `foxx` and
-  `@foxx/reader`, and CI fails a wheel that holds a `.mjs`.
+  `@foxx-engine/reader`, and CI fails a wheel that holds a `.mjs`.
 - The new `.foxx/.gitignore` template drops `node/node_modules/`; an existing
   file is yours and keeps it.
 
@@ -232,7 +243,7 @@ for, a roadmap from the queue, and an FAQ. It now says what PyPI and npm serve
 
 **No engine change.** A version bump on all six names — `foxx-core`,
 `foxx-reader`, `foxx-writer` and `foxx` on PyPI, `foxx` and
-`@foxx/reader` on npm — and on the VS Code extension's `.vsix`, with the
+`@foxx-engine/reader` on npm — and on the VS Code extension's `.vsix`, with the
 committed index re-ingested to match the tree it ships from. The extension's
 README names the `.vsix` by `<version>` rather than a fixed release.
 
@@ -267,14 +278,14 @@ README names the `.vsix` by `<version>` rather than a fixed release.
 
 **No engine change.** A version bump on all six names — `foxx-core`,
 `foxx-reader`, `foxx-writer` and `foxx` on PyPI, `foxx` and
-`@foxx/reader` on npm — with the committed index re-ingested to match the
+`@foxx-engine/reader` on npm — with the committed index re-ingested to match the
 tree it ships from. 4.0.2 was cut but never published; use 4.0.3.
 
 ## [4.0.1] - 2026-10-18
 
 **No engine change.** The first release published entirely by the workflow to
 all six names — `foxx-core`, `foxx-reader`, `foxx-writer` and `foxx` on
-PyPI, `foxx` and `@foxx/reader` on npm — on one version.
+PyPI, `foxx` and `@foxx-engine/reader` on npm — on one version.
 
 ### Fixed
 
@@ -302,7 +313,7 @@ same files as before, now as four packages. Details below.
   machine that only reads or only writes; a verb from a package that is not
   installed is refused by name, and `foxx doctor` runs the rows that install
   has. No third-party dependency anywhere in the tree.
-- **The Node reader also publishes as `@foxx/reader`** — the same single
+- **The Node reader also publishes as `@foxx-engine/reader`** — the same single
   file as `foxx` on npm, which is unchanged.
 
 ### Changed (BREAKING)

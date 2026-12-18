@@ -70,12 +70,12 @@ valuable judgement, but not the state of play.
 
 ### 🟢 2026-10-18 — 4.0.1 ON ALL SIX NAMES; W-282 AND W-283 CLOSED
 
-- foxx is four PyPI packages (`foxx-core`, `foxx-reader`, `foxx-writer`, `foxx`) and two npm names (`foxx`, `@foxx/reader`), all at 4.0.1, published by `publish.yml`. 4.0.0 was finished by hand-triggered single-job re-runs.
+- foxx is four PyPI packages (`foxx-core`, `foxx-reader`, `foxx-writer`, `foxx`) and two npm names (`foxx`, `@foxx-engine/reader`), all at 4.0.1, published by `publish.yml`. 4.0.0 was finished by hand-triggered single-job re-runs.
 - **For the next new distribution:** PyPI keeps one pending publisher per identical config, and while one exists the minted token covers only that pending project; every project sharing a workflow must carry an identical publisher (environment included) or PyPI may mint a token for another's. Archived W-283 has the whole account.
 
 ### 🔴 2026-10-18 — v4.0.0 RELEASED: NPM LIVE, PYPI WAITS ON ARPIT'S REGISTRY STEPS (W-283)
 
-- npm `foxx` 4.0.0 is `latest`. PyPI refused the three new names (*"Non-user identities cannot create new projects"* — no pending publishers), so foxx 4.0.0 was **skipped by the guard** and PyPI's latest is an intact 3.0.1. `@foxx/reader`: no org yet.
+- npm `foxx` 4.0.0 is `latest`. PyPI refused the three new names (*"Non-user identities cannot create new projects"* — no pending publishers), so foxx 4.0.0 was **skipped by the guard** and PyPI's latest is an intact 3.0.1. `@foxx-engine/reader`: no org yet.
 - **Next:** Arpit does W-283 steps 1–3; then `gh run rerun 39115990157 --failed` publishes the rest. Do **not** cut another release for it.
 
 ### 🔴 2026-10-18 — W-282 STEP 2: FOUR DISTRIBUTIONS FROM ONE TREE; THE RELEASE WAITS ON ARPIT (W-283)
@@ -83,7 +83,7 @@ valuable judgement, but not the state of play.
 - **Built:** `foxx-core` / `foxx-reader` / `foxx-writer` under `packages/`, the root as `foxx`; each wheel's files come from [the layer map](../records/README.md) via `packages/layer_hook.py`. `cli.py` is core and runs verbs by layer (`VERBS`); doctor is split by layer with one row order (`health.ROWS`). Step 1 is commit `1cce3ac4`; Step 2 is the commit after it.
 - **Departures, both deliberate:** `foxx` ships in foxx-core and `foxx-merge-index` in foxx-writer (not foxx); the Node bundle rides foxx-writer only. One owning wheel per file, or an uninstall deletes another package's file.
 - **Evidence:** the engine's output is unchanged (worktree comparison, every query and `--help`); each wheel installs and works alone offline (`tests_e2e/test_role_packages.py`); all suites green.
-- 🔴 **Waits on Arpit — W-283 (closed — [SR-WORK-RELEASE](../records/0063_WORK-release.md) d15):** PyPI pending publishers for the three new names, the `@foxx` npm org, the first `@foxx/reader` publish, then *"release 4.0.0"*. **Until a release, the three PyPI names are unreserved** — a pending publisher reserves them.
+- 🔴 **Waits on Arpit — W-283 (closed — [SR-WORK-RELEASE](../records/0063_WORK-release.md) d15):** PyPI pending publishers for the three new names, the `@foxx` npm org, the first `@foxx-engine/reader` publish, then *"release 4.0.0"*. **Until a release, the three PyPI names are unreserved** — a pending publisher reserves them.
 - ⚠ **Development install changed:** `pip install -e ".[dev]"` alone no longer resolves (foxx pins the role packages); use `uv sync --extra dev` or the four-package pip line in SR-WORK-RELEASE d15.
 
 ### 🟢 2026-10-18 — W-282 STEP 1: READER AND WRITER NO LONGER IMPORT EACH OTHER
@@ -107,10 +107,10 @@ valuable judgement, but not the state of play.
 
 - **Arpit:** *"Research and put this in work item. We are going to build it out"* — index-stores §8: `foxx-core`, `foxx-reader` (Python + Node), `foxx-writer` (Python only), `foxx` unchanged. Filed as W-282 (closed — [the layer map](../records/README.md), [SR-WORK-RELEASE](../records/0063_WORK-release.md) d15), 🔴; the database store stays B-272.
 - **Research changed the shape:** §8's *"the split already exists in the module tree"* is wrong — 86 reader→writer and 36 writer→reader imports. `derive/` is the reader's; `answer` needs decoders, fetchers and PII; PEP 420 clashes with `foxx/__init__.py`; `@foxx` on npm is another account's; the three PyPI names are free.
-- **Ruled later the same day:** F1 — SR-LAW-2 amended: *`foxx` is the one install; `foxx-reader` and `foxx-writer` are role packages*; CLAUDE.md regenerated. F4 — npm scope `@foxx`, first package `@foxx/foxx-reader` (the registry shows `@foxx` owned by npm user `foxx`, not `aarya11`: Arpit to confirm before release). F3 parked by him as a blocker, the store kept in B-272.
+- **Ruled later the same day:** F1 — SR-LAW-2 amended: *`foxx` is the one install; `foxx-reader` and `foxx-writer` are role packages*; CLAUDE.md regenerated. F4 — npm scope `@foxx`, first package `@foxx-engine/foxx-reader` (the registry shows `@foxx` owned by npm user `foxx`, not `aarya11`: Arpit to confirm before release). F3 parked by him as a blocker, the store kept in B-272.
 - **F2 ruled (a):** the reader's `answer` is exactly today's — refer included, same output, a test compares it with `foxx`.
-- **F4 re-ruled:** `@foxx` is another person's npm user account (checked in his browser); the scope is **`@foxx`**, first package **`@foxx/reader`**.
-- **F3 ruled:** split first; index-stores.md is rewritten after it lands. Package names final: PyPI `foxx`, `foxx-core`, `foxx-reader`, `foxx-writer`; npm `foxx`, `@foxx/reader`.
+- **F4 re-ruled:** `@foxx` is another person's npm user account (checked in his browser); the scope is **`@foxx`**, first package **`@foxx-engine/reader`**.
+- **F3 ruled:** split first; index-stores.md is rewritten after it lands. Package names final: PyPI `foxx`, `foxx-core`, `foxx-reader`, `foxx-writer`; npm `foxx`, `@foxx-engine/reader`.
 - **Next:** 🟢 W-282 Step 1, the untangle behind a layer test (Claude Code, Opus). Arpit creates the `@foxx` npm org before Step 3.
 
 ### 🔴 2026-10-13 — W-278 CAPTURED: EVERY GATE PASS, LATENCY +49.5 ms; ARPIT SCORES

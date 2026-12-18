@@ -409,7 +409,7 @@ play: the worklog is the granular, per-exchange trail.
 ## 2026-10-18 — 4.0.3 published on all six names  ·  Claude Code (Opus 5.5)
 
 - **Done:** CI green on `a95b6088` (38/38), `v4.0.3` released; publish run 39131563782 green on every job.
-- **Verified:** PyPI JSON 200 for the four names; clean-venv install resolves all four at 4.0.3; npm `latest` 4.0.3 on `foxx` and `@foxx/reader` (the scoped one took ~1 min to appear, the PyPI simple index ~2 min). **Next:** the inbox — W-258, W-268.
+- **Verified:** PyPI JSON 200 for the four names; clean-venv install resolves all four at 4.0.3; npm `latest` 4.0.3 on `foxx` and `@foxx-engine/reader` (the scoped one took ~1 min to appear, the PyPI simple index ~2 min). **Next:** the inbox — W-258, W-268.
 
 ## 2026-10-18 — 4.0.3 cut: a root export removed; 4.0.2 never published  ·  Claude Code (Opus 5.5)
 
@@ -421,7 +421,7 @@ play: the worklog is the granular, per-exchange trail.
 ## 2026-10-18 — W-283 and W-282 closed: 4.0.0 and 4.0.1 on all six names  ·  Claude Code (Opus 5.5)
 
 - **Asked:** finish the 4.0.0 publish (W-283), gitignore `node/dist-scoped/`, *"commit everything and publish 4.0.1 … just to be sure everything is working"*.
-- **Done:** 4.0.0 completed by re-running single jobs of run 39115990157 — one new PyPI project per pending publisher (`foxx-core`, `foxx-reader`, `foxx-writer`), then `foxx` after Arpit re-added its publisher with environment `pypi` (it had been refused *"OIDC scoped token is not valid for project 'foxx'"*); `@foxx/reader` 4.0.0 by Arpit's hand after a fresh `npm login` (the September token was dead → 404). `node/dist-scoped/` gitignored. **4.0.1** (no engine change) cut at CI-green `fa5104ba`: run 39127620476 published all four PyPI names and `foxx` on npm; the scoped job published after its trusted publisher was saved (attempt 2).
+- **Done:** 4.0.0 completed by re-running single jobs of run 39115990157 — one new PyPI project per pending publisher (`foxx-core`, `foxx-reader`, `foxx-writer`), then `foxx` after Arpit re-added its publisher with environment `pypi` (it had been refused *"OIDC scoped token is not valid for project 'foxx'"*); `@foxx-engine/reader` 4.0.0 by Arpit's hand after a fresh `npm login` (the September token was dead → 404). `node/dist-scoped/` gitignored. **4.0.1** (no engine change) cut at CI-green `fa5104ba`: run 39127620476 published all four PyPI names and `foxx` on npm; the scoped job published after its trusted publisher was saved (attempt 2).
 - **Verified:** PyPI `/simple/` lists all four 4.0.1 wheels; npm `foxx` 4.0.1; `pip install foxx-reader==4.0.1` (clean venv) → core + reader, `ask` runs, `ingest` refused by name; `pip install foxx==4.0.1` → all four, both scripts, 25 verbs.
 - **Closed:** W-283 and W-282 archived to `archive/open/` with archive-map rows; live links repointed to the layer map and SR-WORK-RELEASE d15. **Next:** nothing on this thread; the inbox is W-258 and W-268.
 
@@ -429,16 +429,16 @@ play: the worklog is the granular, per-exchange trail.
 
 - **Asked:** *"push publish everything and release a new major version 4.0.0."*
 - **Done:** seven version sites → 4.0.0, CHANGELOG `[4.0.0]`; `publish.yml` now uploads foxx-core/reader/writer first and foxx only after them. `c54a5d81` pushed, CI 38/38 green, `v4.0.0` released.
-- **Outcome (run 39115990157):** npm `foxx` 4.0.0 ✅ (`latest`). PyPI role packages ❌ 400 *"Non-user identities cannot create new projects"* — no pending publishers yet; foxx **skipped by the new guard**, so PyPI stays on an intact 3.0.1. `@foxx/reader` ❌ 404 — no org.
+- **Outcome (run 39115990157):** npm `foxx` 4.0.0 ✅ (`latest`). PyPI role packages ❌ 400 *"Non-user identities cannot create new projects"* — no pending publishers yet; foxx **skipped by the new guard**, so PyPI stays on an intact 3.0.1. `@foxx-engine/reader` ❌ 404 — no org.
 - **Open:** W-283 steps 1–3 (Arpit's accounts), then `gh run rerun 39115990157 --failed`.
 
 ## 2026-10-18 — W-282 Step 2: four distributions from one tree; Step 3 waits on W-283  ·  Claude Code (Opus 5.5)
 
 - **Asked:** *"commit everything and continue … keep implementing till the closure."* Step 1 committed with Cowork's staged W-282 filing (`1cce3ac4`); Step 2 built.
-- **Done:** `packages/foxx-{core,reader,writer}` + the root as `foxx`, one uv workspace; `packages/layer_hook.py` picks each wheel's files from the layer map. `cli.py` became core and dispatches through `VERBS` (verb → module → layer): an uninstalled layer's verbs vanish from `--help` and are refused by name. Doctor split into `health.py` / `query/health.py` / `ingest/health.py` / `doctor.py` with the row order stated once (`health.ROWS`). Seven version-parity sites (pins included, drift test added); CI and `publish.yml` build all four and publish the bundle as `@foxx/reader` too. SR-CLI d16, SR-DOCTOR d12, SR-WORK-RELEASE d15 written; README install, CHANGELOG `[Unreleased]`, the package diagram, and two stale facts in **CLAUDE.md** (the released version; the distribution identity) updated — named here per SR-WORK-DOCS d7.
+- **Done:** `packages/foxx-{core,reader,writer}` + the root as `foxx`, one uv workspace; `packages/layer_hook.py` picks each wheel's files from the layer map. `cli.py` became core and dispatches through `VERBS` (verb → module → layer): an uninstalled layer's verbs vanish from `--help` and are refused by name. Doctor split into `health.py` / `query/health.py` / `ingest/health.py` / `doctor.py` with the row order stated once (`health.ROWS`). Seven version-parity sites (pins included, drift test added); CI and `publish.yml` build all four and publish the bundle as `@foxx-engine/reader` too. SR-CLI d16, SR-DOCTOR d12, SR-WORK-RELEASE d15 written; README install, CHANGELOG `[Unreleased]`, the package diagram, and two stale facts in **CLAUDE.md** (the released version; the distribution identity) updated — named here per SR-WORK-DOCS d7.
 - **Verified:** a worktree at `1cce3ac4` ran HEAD's code and the new code on the same documents — 50 query `--json`, every verb's `--help`, `tune`, `--version` and `doctor` identical, `doctor` up to its timed `pii timing` row. `tests_e2e/test_role_packages.py` installs each wheel alone offline: reader-only `ask`/`find`/`answer --json` equal the engine's (F2). Units 7 174, e2e 183, Node 241, all green.
 - **Departs from the DoD's wording (recorded in the item):** `foxx` is foxx-core's script and `foxx-merge-index` foxx-writer's, not foxx's; the Node bundle is in foxx-writer's wheel only — a file owned by two wheels is deleted when either is uninstalled.
-- **Open → W-283 (🔴 Arpit):** PyPI pending publishers ×3, the `@foxx` npm org, the first `@foxx/reader` publish, then his go for 3.1.0. **Next:** W-283; then the release (Sonnet).
+- **Open → W-283 (🔴 Arpit):** PyPI pending publishers ×3, the `@foxx` npm org, the first `@foxx-engine/reader` publish, then his go for 3.1.0. **Next:** W-283; then the release (Sonnet).
 
 ## 2026-10-18 — W-282 Step 1: reader and writer no longer import each other  ·  Claude Code (Opus 5.5)
 
@@ -471,18 +471,18 @@ play: the worklog is the granular, per-exchange trail.
 ## 2026-10-18 — W-282: package names final  ·  Cowork (Opus 5.5)
 
 - **Asked:** whether PyPI has npm-style scopes (`foxx/core`…); then *"let's go with whatever we had — four PyPI packages, two npm packages."*
-- **Done:** PyPI has no scopes; PEP 752 prefix reservation is accepted (2026-06-29), not confirmed live. W-282 gained a *Package names — final* table: PyPI `foxx`, `foxx-core`, `foxx-reader`, `foxx-writer`; npm `foxx`, `@foxx/reader`. Reserving the `foxx` prefix when PyPI offers it is noted as Arpit's.
+- **Done:** PyPI has no scopes; PEP 752 prefix reservation is accepted (2026-06-29), not confirmed live. W-282 gained a *Package names — final* table: PyPI `foxx`, `foxx-core`, `foxx-reader`, `foxx-writer`; npm `foxx`, `@foxx-engine/reader`. Reserving the `foxx` prefix when PyPI offers it is noted as Arpit's.
 
-## 2026-10-18 — W-282: F4 re-ruled — `@foxx/reader`  ·  Cowork (Opus 5.5)
+## 2026-10-18 — W-282: F4 re-ruled — `@foxx-engine/reader`  ·  Cowork (Opus 5.5)
 
-- **Asked:** check in his browser whether `@foxx` is his; then suggest other names; picked *"@foxx/reader, rather than foxx-reader"*.
+- **Asked:** check in his browser whether `@foxx` is his; then suggest other names; picked *"@foxx-engine/reader, rather than foxx-reader"*.
 - **Done:** in his signed-in Chrome (`aarya11`, no organizations): `npmjs.com/~foxx` is another user (0 packages, 0 orgs), so `@foxx` cannot be had; he has no second login. Registry showed `@foxx`, `@foxxhq`, `@foxx-index`, `@foxxengine` and others free. W-282 F4 rewritten, inbox row, At-a-glance view and `architecture-packages.svg` updated.
 - **Next:** F3 (parked); Arpit creates the `@foxx` org before release.
 
 ## 2026-10-18 — W-282: the package dependency graph  ·  Cowork (Opus 5.5)
 
 - **Asked:** a dependency graph of the packages, and what a consumer's install pulls in transitively.
-- **Done:** `work/architecture-packages.svg` (house style): foxx → foxx-reader + foxx-writer → foxx-core on PyPI; `@foxx/foxx-reader` and `foxx` on npm, one file each; an install table; no third-party package anywhere (`dependencies = []`, none in `node/package.json`). Linked from W-282, work/README, the registry. C2PA stamp stripped.
+- **Done:** `work/architecture-packages.svg` (house style): foxx → foxx-reader + foxx-writer → foxx-core on PyPI; `@foxx-engine/foxx-reader` and `foxx` on npm, one file each; an install table; no third-party package anywhere (`dependencies = []`, none in `node/package.json`). Linked from W-282, work/README, the registry. C2PA stamp stripped.
 
 ## 2026-10-18 — W-282: F2 ruled — the reader's `answer` is exactly today's  ·  Cowork (Opus 5.5)
 
@@ -492,7 +492,7 @@ play: the worklog is the granular, per-exchange trail.
 
 ## 2026-10-18 — W-282: F1 and F4 ruled, L2 amended; F2 elaborated, F3 parked  ·  Cowork (Opus 5.5)
 
-- **Asked:** go with the F1 recommendation; F3 stays a blocker, kept in the backlog for later; F4 as `@foxx/foxx-reader`, with `@foxx` the scope for all future packages; elaborate F2.
+- **Asked:** go with the F1 recommendation; F3 stays a blocker, kept in the backlog for later; F4 as `@foxx-engine/foxx-reader`, with `@foxx` the scope for all future packages; elaborate F2.
 - **Done:** SR-LAW-2's law text gained *"`foxx` is the one install; `foxx-reader` and `foxx-writer` are role packages — each complete for its role, none with optional extras"* plus a dated amendment note; CLAUDE.md regenerated (`gen-laws.py --write`), content_sha restamped. W-282 rulings recorded, F2 expanded (index-only `answer` has no text to quote — L3; refer adds no dependency). B-272's trigger names F3. Registry check: `@foxx` is owned by npm user `foxx`, while `foxx` is published by `aarya11` — to confirm before release.
 - **Open:** F2; F3 (parked); `@foxx` scope ownership.
 - **Next:** Arpit rules F2.

@@ -333,7 +333,7 @@ writer = "foxx-writer"
 engine = "foxx"
 # The Node reader's second npm name, under the @foxx scope (W-282 F4);
 # the unscoped `foxx` on npm is the same bundle.
-npm_reader = "@foxx/reader"
+npm_reader = "@foxx-engine/reader"
 
 # -- Plugin packages (W-289, SR-PLUGINS) --------------------------------------
 # Every package beyond the engine is DECLARED per repository in the committed
@@ -526,7 +526,7 @@ cachedir_signature = "Signature: 8a477f597d28d172789f06886806bc55"
 
 [bundle]
 # The one generated Node artefact and its sidecars (L10) -- what npm ships as
-# `foxx` and `@foxx/reader`, and nothing else (W-292).
+# `foxx` and `@foxx-engine/reader`, and nothing else (W-292).
 # `dir` and `shim` also name what an earlier `foxx setup` vendored -- `.foxx/node/`
 # and the `.foxx/foxx` shim -- which setup now removes and doctor warns about.
 dir      = "node"

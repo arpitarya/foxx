@@ -4,7 +4,7 @@
     python scripts/npm-scoped.py node/dist node/dist-scoped
 
 The Node reader publishes twice from ONE bundle: as `foxx` (unchanged)
-and as `@foxx/reader`. The bytes are the bundle's; only `package.json`'s
+and as `@foxx-engine/reader`. The bytes are the bundle's; only `package.json`'s
 `name` changes, read from `src/foxx/constants.toml [distributions] npm_reader`
 (L12), with public access because a scoped package is private by default.
 Stdlib only: the release workflow runs it before anything is installed.

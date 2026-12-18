@@ -31,7 +31,7 @@ PY
 
 pypi_names=(foxx)
 for d in packages/foxx-*/; do [ -f "$d/pyproject.toml" ] && pypi_names+=("$(basename "$d")"); done
-npm_names=(foxx @foxx/reader)
+npm_names=(foxx @foxx-engine/reader)
 
 echo "## foxx $v — what reached a registry"
 echo

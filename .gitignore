@@ -9,7 +9,7 @@ build/
 # output is never committed; foxx-writer's wheel builds its own copy through
 # packages/layer_hook.py.
 dist/
-# The same bundle renamed `@foxx/reader` by scripts/npm-scoped.py (W-282 F4).
+# The same bundle renamed `@foxx-engine/reader` by scripts/npm-scoped.py (W-282 F4).
 node/dist-scoped/
 .venv/
 venv/

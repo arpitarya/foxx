@@ -1,6 +1,6 @@
 {
   "name": "foxx",
-  "version": "5.1.1",
+  "version": "6.0.0",
   "description": "Read a foxx index from Node. foxx (pronounced \"fox\") is the index for the playbook of how an AI agent should work: ranked, cited answers from a small index committed to git — no server, no model, no Python.",
   "type": "module",
   "engines": { "node": ">=22" },

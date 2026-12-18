@@ -14,7 +14,7 @@ Each distribution's `pyproject.toml` names this hook and its layer::
 
 and the hook force-includes every file of that layer at `foxx/<path>`, and
 nothing else. 🔴 **No wheel carries the Node reader's bundle** (W-292, Arpit
-2026-10-21): it ships on npm alone — `foxx` and `@foxx/reader` —
+2026-10-21): it ships on npm alone — `foxx` and `@foxx-engine/reader` —
 and `foxx setup` vendors nothing. Until then the writer's wheel carried it at
 `foxx/templates/node/`; `tests_e2e/test_role_packages.py` now asserts that no
 built wheel holds a `.mjs`.

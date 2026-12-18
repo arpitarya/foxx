@@ -10,7 +10,7 @@ feature: the rationale, history and reopen-trigger of L10
 owns: []
 laws: [L10]
 timestamp: 2026-09-12T00:00:00Z
-content_sha: 9bc696db3adc66245156839264a46a61f68fdcb08a626caa94c6013b1a8f899e
+content_sha: 39fdf57e79d375c1814b7b5a41b02dfa270cbcdc2d469d49c689902e1ec4a00b
 ---
 
 # SR-LAW-10 — L10 — the consumer is served build output, never source
@@ -185,7 +185,7 @@ foxx ships none and imports none by name.
 **3. Bundling happens at publish, in foxx's pipeline.** One build, off the single
 `release: published` trigger in
 [`publish.yml`](../.github/workflows/publish.yml), and that artefact goes into
-the npm tarball — `foxx`, and the same bytes as `@foxx/reader`.
+the npm tarball — `foxx`, and the same bytes as `@foxx-engine/reader`.
 **The consumer never builds.** ⚠ **Amended on Arpit's ruling of 2026-10-21
 (W-292):** until then the same artefact also went into the PyPI wheel (as the
 `foxx/templates/node/` payload) and `foxx setup` vendored it; **no wheel carries

@@ -196,7 +196,7 @@ Rules:
 
 | | |
 |---|---|
-| **shipped** | **4.1.0** (tag `v4.1.0` at `0e5a950f`, CI 38/38 run 39215702521) published by the workflow (run 39217050658) to PyPI `foxx-core`, `foxx-reader`, `foxx-writer`, `foxx`, npm `foxx`, `@foxx/reader`; `foxx-4.1.0.vsix` attached to the GitHub release by the new `publish-vsix` job |
+| **shipped** | **4.1.0** (tag `v4.1.0` at `0e5a950f`, CI 38/38 run 39215702521) published by the workflow (run 39217050658) to PyPI `foxx-core`, `foxx-reader`, `foxx-writer`, `foxx`, npm `foxx`, `@foxx-engine/reader`; `foxx-4.1.0.vsix` attached to the GitHub release by the new `publish-vsix` job |
 | **evidence** | PyPI `/pypi/<name>/4.1.0/json` 200 for all four; clean-venv `uv pip install --no-cache foxx==4.1.0` → the four packages, `foxx --version` = 4.1.0, `foxx llms` and a whole `foxx lsp` session run; npm `latest` = 4.1.0 on both names; the released `.vsix` installs with `code --install-extension` into a scratch extensions dir |
 ---
 
@@ -212,7 +212,7 @@ Rules:
 
 | | |
 |---|---|
-| **shipped** | **4.0.3** (tag `v4.0.3` at `a95b6088`, CI 38/38 run 39130424649) published by the workflow to PyPI `foxx-core`, `foxx-reader`, `foxx-writer`, `foxx` and npm `foxx`, `@foxx/reader` (run 39131563782). A root-level export removed with its exemptions. `4.0.2` (`fc9df93b`) was cut and superseded before a release |
+| **shipped** | **4.0.3** (tag `v4.0.3` at `a95b6088`, CI 38/38 run 39130424649) published by the workflow to PyPI `foxx-core`, `foxx-reader`, `foxx-writer`, `foxx` and npm `foxx`, `@foxx-engine/reader` (run 39131563782). A root-level export removed with its exemptions. `4.0.2` (`fc9df93b`) was cut and superseded before a release |
 | **evidence** | PyPI `/pypi/<name>/4.0.3/json` 200 for all four; clean-venv `uv pip install foxx==4.0.3` → the four packages, `foxx --version` = 4.0.3; npm `latest` = 4.0.3 on both names |
 ---
 
@@ -220,7 +220,7 @@ Rules:
 
 | | |
 |---|---|
-| **shipped** | 4.0.0 completed on PyPI by single-job re-runs (run 39115990157); **4.0.1** (tag at `fa5104ba`, CI green) published by the workflow to PyPI `foxx-core`, `foxx-reader`, `foxx-writer`, `foxx` and npm `foxx`, `@foxx/reader` (run 39127620476) |
+| **shipped** | 4.0.0 completed on PyPI by single-job re-runs (run 39115990157); **4.0.1** (tag at `fa5104ba`, CI green) published by the workflow to PyPI `foxx-core`, `foxx-reader`, `foxx-writer`, `foxx` and npm `foxx`, `@foxx-engine/reader` (run 39127620476) |
 | **evidence** | `/simple/` lists the four 4.0.1 wheels; clean-venv `pip install foxx-reader==4.0.1` and `foxx==4.0.1` behave as SR-CLI d16 states |
 ---
 
@@ -229,14 +229,14 @@ Rules:
 | | |
 |---|---|
 | **shipped** | npm `foxx@4.0.0` (`latest`). Tag `v4.0.0` at `c54a5d81`, CI 38/38 |
-| **not yet** | PyPI `foxx-core`/`foxx-reader`/`foxx-writer` (400: no pending publishers), PyPI `foxx` 4.0.0 (skipped by design until they land), npm `@foxx/reader` (no org) — W-283 |
+| **not yet** | PyPI `foxx-core`/`foxx-reader`/`foxx-writer` (400: no pending publishers), PyPI `foxx` 4.0.0 (skipped by design until they land), npm `@foxx-engine/reader` (no org) — W-283 |
 ---
 
 ## 2026-10-18 — **W-282 Step 2: four distributions from one tree (unreleased)**
 
 | | |
 |---|---|
-| **shipped (main, not released)** | `foxx-core`, `foxx-reader`, `foxx-writer` (`packages/`) + `foxx` (the root), one uv workspace, files chosen from the layer map by `packages/layer_hook.py`; `cli.py` core with a layer-checked `VERBS` table; doctor split by layer (`health.ROWS`); seven version-parity sites; CI + `publish.yml` build all four; the bundle also as `@foxx/reader` |
+| **shipped (main, not released)** | `foxx-core`, `foxx-reader`, `foxx-writer` (`packages/`) + `foxx` (the root), one uv workspace, files chosen from the layer map by `packages/layer_hook.py`; `cli.py` core with a layer-checked `VERBS` table; doctor split by layer (`health.ROWS`); seven version-parity sites; CI + `publish.yml` build all four; the bundle also as `@foxx-engine/reader` |
 | **evidence** | engine output unchanged (worktree at `1cce3ac4`: 50 query `--json`, all 25 `--help`, `doctor` up to its timed row); `tests_e2e/test_role_packages.py` — each wheel alone, offline, reader `answer` = engine's; units 7 174 · e2e 183 · Node 241 |
 | **open** | the release — W-283 (Arpit's registry steps and go) |
 ---

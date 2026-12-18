@@ -39,7 +39,7 @@
 <rect x="690" y="166" width="270" height="498" rx="12" fill="#ffffff" stroke="#e4e4e0" stroke-width="1.2"/>
 <text x="710" y="192" font-size="11" fill="#9aa3af" font-weight="600" letter-spacing="1.1">NPM -- NODE 22+</text>
 <rect x="708" y="206" width="234" height="124" rx="10" fill="#ffffff" stroke="#c9cfd8" stroke-width="1.4"/>
-<text x="726" y="234" font-size="14" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">@foxx/reader</text>
+<text x="726" y="234" font-size="14" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">@foxx-engine/reader</text>
 <text x="726" y="256" font-size="12" fill="#4a5260">new -- the @foxx scope</text>
 <text x="726" y="274" font-size="12" fill="#4a5260">one file: reader + core inlined</text>
 <text x="726" y="292" font-size="12" fill="#4a5260">ask . find . answer . graph . mcp</text>
@@ -75,8 +75,8 @@
 <text x="330" y="862" font-size="12" fill="#4a5260">foxx-core -- 1 package (foxx tune . foxx output; a library)</text>
 <text x="850" y="862" font-size="12" fill="#1d8a5e" font-weight="600">none</text>
 <line x1="60" y1="872" x2="960" y2="872" stroke="#eef0f2" stroke-width="1"/>
-<text x="80" y="892" font-size="12" fill="#14181f" font-family="ui-monospace, Menlo, monospace">npm install @foxx/reader</text>
-<text x="330" y="892" font-size="12" fill="#4a5260">@foxx/reader -- 1 package, 1 file</text>
+<text x="80" y="892" font-size="12" fill="#14181f" font-family="ui-monospace, Menlo, monospace">npm install @foxx-engine/reader</text>
+<text x="330" y="892" font-size="12" fill="#4a5260">@foxx-engine/reader -- 1 package, 1 file</text>
 <text x="850" y="892" font-size="12" fill="#1d8a5e" font-weight="600">none</text>
 <line x1="60" y1="902" x2="960" y2="902" stroke="#eef0f2" stroke-width="1"/>
 <text x="80" y="922" font-size="12" fill="#14181f" font-family="ui-monospace, Menlo, monospace">npm install foxx</text>

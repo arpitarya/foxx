@@ -2,7 +2,7 @@
 
 **Why this file exists.** [L10](../../../records/0012_LAW-10-bundled-output.md)
 says the consumer is served build output, never source: what the npm tarball
-exports (`foxx`, and the same bytes as `@foxx/reader`) is ONE
+exports (`foxx`, and the same bytes as `@foxx-engine/reader`) is ONE
 generated `.mjs`, never a copy of `node/src/**`. This is the thing that
 generates it. **npm is the only place it ships** (W-292, Arpit 2026-10-21):
 `foxx setup` vendors nothing and no PyPI wheel carries it.
