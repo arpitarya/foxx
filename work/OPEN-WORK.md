@@ -23,11 +23,9 @@ here. Read that record before changing anything below it.
 
 | what he decides | filed | age |
 |---|---|---|
-| 🔴 **W-307 landing** — phase 5 (docs, close) waits on main's uncommitted `work/OPEN-WORK.md`, `work/NOW.md`, `work/open/W-309-session-cleanup.md`: run `lockmaster save -m "W-309: file the cleanup item" work/OPEN-WORK.md work/NOW.md work/open/W-309-session-cleanup.md`, then it lands by itself | 2026-12-18 | 0 d |
-| ↳ **blocks:** W-307 closing (code and records are on main; only the docs and the queue row wait) | | |
-| 🔴 **W-309** — keep or drop each worktree in [the item](open/W-309-session-cleanup.md): removing it would lose data (SR-WORK-CLEANUP decision 3) | 2026-12-17 | 0 d |
+| 🔴 **W-309** — keep or drop each worktree in [the item](open/W-309-session-cleanup.md): removing it would lose data (SR-WORK-CLEANUP decision 3) | 2026-12-17 | 1d |
 | ↳ **blocks:** nothing else in the queue | | |
-| 🔴 **W-258** — **on hold by his word** (2026-10-25, again): say when to run §1 (vanishing source, ~20 min) and §2 (a real 429). §3 parked as B-274. [the item](open/W-258-live-network-captures.md) | 2026-10-04 | 73d |
+| 🔴 **W-258** — **on hold by his word** (2026-10-25, again): say when to run §1 (vanishing source, ~20 min) and §2 (a real 429). §3 parked as B-274. [the item](open/W-258-live-network-captures.md) | 2026-10-04 | 75d |
 | ↳ **blocks:** nothing else in the queue | | |
 
 ---

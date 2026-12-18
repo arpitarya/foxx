@@ -24,6 +24,8 @@ These worktrees were left untouched. Rule per worktree: **keep** (merge it or co
 
 - `/Users/arpitarya/my_programs/foxx/.claude/worktrees/W-307` — 61 modified, staged, deleted or untracked files
 
+**Model: NONE — Arpit's call.** Whether to keep or drop a worktree decides which unlanded work is lost, so no model makes it.
+
 ## Record affected
 
 No SR affected — the rule is SR-WORK-CLEANUP.
