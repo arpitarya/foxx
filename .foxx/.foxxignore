@@ -8,7 +8,7 @@ archive/handoff/v0.32.0-adr-numbering.diff                                      
 archive/v0.26-docs/architecture-flow.mermaid                                                    # not an indexed file type
 archive/v0.26/src/fux/embed/data/model.bin                                                      # not an indexed file type
 docs/paper/figures/src/fig-01-index-and-refer.mmd                                               # not an indexed file type
-docs/paper/figures/src/fig-02-dotfoxx.mmd                                                        # not an indexed file type
+docs/paper/figures/src/fig-02-dotfoxx.mmd                                                       # not an indexed file type
 docs/paper/figures/src/fig-03-ingest.mmd                                                        # not an indexed file type
 docs/paper/figures/src/fig-04-record.mmd                                                        # not an indexed file type
 docs/paper/figures/src/fig-05-ask.mmd                                                           # not an indexed file type
@@ -50,7 +50,7 @@ work/regression/2026-09-30-shared-runtime/evidence/t1-arm-adversarial.err       
 work/regression/2026-09-30-shared-runtime/evidence/t1-arm-rung-10000.err                        # not an indexed file type
 work/regression/2026-09-30-shared-runtime/evidence/t2-identity.err                              # not an indexed file type
 work/regression/2026-10-04-node-arm-2/evidence/run.log                                          # not an indexed file type
-work/regression/2026-10-04-node-graph-read/evidence/node-arm-foxx.log                            # not an indexed file type
+work/regression/2026-10-04-node-graph-read/evidence/node-arm-fux.log                            # not an indexed file type
 work/regression/2026-10-05-ladder-gen4-rebuild/evidence/build.log                               # not an indexed file type
 work/regression/2026-10-05-ladder-gen4-rebuild/evidence/new_seed_name_leaks.out                 # not an indexed file type
 work/regression/2026-10-05-ladder-gen4-rebuild/evidence/planted-check.out                       # not an indexed file type
