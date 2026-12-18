@@ -64,7 +64,7 @@ The longer version, as five short stories, is [**How foxx is used**](how-foxx-is
 ## Setting up, in detail
 
 ```bash
-pip install foxx           # Python ≥ 3.12 · Linux, macOS, Windows · zero deps
+pip install foxx-engine           # Python ≥ 3.12 · Linux, macOS, Windows · zero deps
 cd your-repo
 foxx setup                        # writes .foxx/, foxx.toml, the agent files; prints one pip install line if your docs need decoders
 foxx ingest                       # indexes README.md and docs/ by default

@@ -7,9 +7,9 @@
 **Write it down once. Every AI agent follows it.**<br>
 No server · no API key · no model · zero dependencies · offline by default
 
-[![PyPI](https://img.shields.io/pypi/v/foxx?label=pypi&color=3b82f6)](https://pypi.org/project/foxx/)
+[![PyPI](https://img.shields.io/pypi/v/foxx-engine?label=pypi&color=3b82f6)](https://pypi.org/project/foxx-engine/)
 [![npm](https://img.shields.io/npm/v/foxx-engine?label=npm&color=3b82f6)](https://www.npmjs.com/package/foxx-engine)
-[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-3b82f6)](https://pypi.org/project/foxx/)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-3b82f6)](https://pypi.org/project/foxx-engine/)
 [![Node 22+](https://img.shields.io/badge/node-22%2B-3b82f6)](node/README.md)
 [![Dependencies: 0](https://img.shields.io/badge/dependencies-0-16a34a)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-16a34a)](LICENSE)
@@ -147,7 +147,7 @@ confidence: none - nothing in the index scored for this query.
 ### Set it up
 
 ```bash
-pip install foxx           # Python ≥ 3.12 · Linux, macOS, Windows · zero deps
+pip install foxx-engine           # Python ≥ 3.12 · Linux, macOS, Windows · zero deps
 cd your-repo
 foxx setup                        # writes .foxx/, foxx.toml and the agent files
 foxx ingest                       # indexes README.md and docs/ by default

@@ -100,7 +100,7 @@ MUTATIONS = (
     "source .venv/bin/activate",
     "source venv/bin/activate",
     "export path=",
-    "pip install foxx",
+    "pip install foxx-engine",
     "pip install -e",
     "uv pip install",
 )

@@ -84,8 +84,8 @@ def test_npm_install_foxx_engine_then_npx_foxx_answers(tmp_path):
                                        encoding="utf-8")
     installed = _npm("install", "--offline", "--no-save", str(tarball), cwd=repo, env=env)
     assert installed.returncode == 0, installed.stderr
-    assert (repo / "node_modules" / "foxx" / "foxx.mjs").is_file()
-    assert not (repo / "node_modules" / "foxx" / "src").exists(), "L10: no source tree"
+    assert (repo / "node_modules" / "foxx-engine" / "foxx.mjs").is_file()
+    assert not (repo / "node_modules" / "foxx-engine" / "src").exists(), "L10: no source tree"
 
     # 4. `npx foxx find …` answers, from a subdirectory too (findRoot walks up).
     for cwd in (repo, repo / "docs"):

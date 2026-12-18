@@ -41,7 +41,7 @@ the protocol moved to the lab with the scoring.
 
 | | A | B |
 |---|---|---|
-| install | `pip install foxx==1.0.0` | `pip install -e ~/my_programs/foxx` |
+| install | `pip install foxx-engine==1.0.0` | `pip install -e ~/my_programs/foxx` |
 | version | **1.0.0** — the newest release of the previous major | **2.0.0-alpha.7** — the current build |
 | Python | 3.11.15 | 3.11.15 |
 | enrichment | none | none |

@@ -178,7 +178,7 @@ jobs:
         # 🔴 W-282: the role packages go FIRST and foxx only after every
         # one of them is on PyPI. foxx pins all three at this version, so
         # an engine published beside a role package whose upload failed (a
-        # missing trusted publisher, say) would break `pip install foxx`
+        # missing trusted publisher, say) would break `pip install foxx-engine`
         # for everyone. In this order, a failure here leaves the previous
         # foxx as the latest, intact.
         run: |
@@ -232,7 +232,7 @@ jobs:
       id-token: write
     environment:
       name: pypi
-      url: https://pypi.org/project/foxx/
+      url: https://pypi.org/project/foxx-engine/
 
     steps:
       - uses: actions/download-artifact@v7

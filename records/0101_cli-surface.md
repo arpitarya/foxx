@@ -8,10 +8,10 @@ status: accepted
 amended: 2026-10-25
 date: 2026-08-18
 feature: the `foxx` command-line interface — every verb, its flags, its exit codes and its `--json` shape
-owns: [src/foxx/cli.py@d3bb5ee65413, src/foxx/__main__.py@436bab6bd3ae, src/foxx/sources.py@bae36b3b901a, src/foxx/progress.py@93cd97088310, tests_e2e@0542a8caf7ed, node/foxx.mjs@8e4cfaab9d99, src/foxx/stdio.py@854b48132056]
+owns: [src/foxx/cli.py@d3bb5ee65413, src/foxx/__main__.py@436bab6bd3ae, src/foxx/sources.py@bae36b3b901a, src/foxx/progress.py@93cd97088310, tests_e2e@48d071e98a5a, node/foxx.mjs@8e4cfaab9d99, src/foxx/stdio.py@854b48132056]
 laws: [L2, L5, L7]
 timestamp: 2026-08-18T00:00:00Z
-content_sha: 288332722648b475219420b8d1fe184aa935a58f27539f707a4ca97b4795cdec
+content_sha: 7d591022bbf0b118fb64d7903da5e71a0f336cf3b4a50251a5ea68b180604bb5
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->

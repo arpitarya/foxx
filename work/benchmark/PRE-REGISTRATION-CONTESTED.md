@@ -62,7 +62,7 @@ arms at once would leave every difference unattributable.
 
 | arm | what it is | how it is installed |
 |---|---|---|
-| **A** | `foxx==1.0.0` | `pip install foxx==1.0.0`, own venv |
+| **A** | `foxx==1.0.0` | `pip install foxx-engine==1.0.0`, own venv |
 | **B-core** | `HEAD`, **shipped defaults only** | `pip install -e .` at the frozen sha, own venv |
 | **A′** | arm A, second corpus seed | the null control (C5) |
 | **B-tuned** | arm B, `rerank_weight` raised off its `0.0` default | **an ablation** (C2) — one engine, one knob, **no version claim** |

@@ -71,7 +71,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install foxx
+      - run: pip install foxx-engine
       - run: foxx ingest --no-progress
       - name: the committed index must already be current
         run: git diff --exit-code -- .foxx/index .foxx/config/identifiers.toml

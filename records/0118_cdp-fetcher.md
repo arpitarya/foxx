@@ -10,7 +10,7 @@ feature: "`foxx-fetcher-cdp` — the reference fetcher for documents behind a se
 owns: [packages/foxx-fetcher-cdp@5f52a24314c0]
 laws: [L2, L5]
 timestamp: 2026-08-19T00:00:00Z
-content_sha: fbd6d972e6c1a1cf66f2932fd97baf52f1919eaac237a10c32eabf7676c2aaee
+content_sha: 21c5235f014cc643b08d2d6dc0a4e6e9742ad2f23232ca13daa2ef197aa463c9
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -45,7 +45,7 @@ Three properties are worth stating because none was forced:
 **It carries no dependency.** The WebSocket client is hand-rolled RFC 6455 on
 stdlib `socket`. L2 binds foxx's runtime, not your fetcher — this file could have
 imported `websockets` and nothing would have broken. It does not, so
-`pip install foxx` remains the whole install even for the browser path.
+`pip install foxx-engine` remains the whole install even for the browser path.
 
 **It never renders.** Until 2026-09-01 this file read
 `document.documentElement.outerHTML` back out of the page. A rendered DOM

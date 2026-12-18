@@ -70,7 +70,7 @@ SITES = {
     ),
     # W-282: four PyPI distributions on one version. Each takes its version
     # from src/foxx/__init__.py; what can drift is the PINS between them, which
-    # a release must bump with the source or `pip install foxx` resolves
+    # a release must bump with the source or `pip install foxx-engine` resolves
     # a role package from the previous release.
     "pyproject.toml": _pins("pyproject.toml", ("foxx-core", "foxx-reader", "foxx-writer")),
     "packages/foxx-reader/pyproject.toml": _pins("packages/foxx-reader/pyproject.toml", ("foxx-core",)),

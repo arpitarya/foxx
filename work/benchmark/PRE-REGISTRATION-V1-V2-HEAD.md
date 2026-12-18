@@ -54,8 +54,8 @@ a mixture nobody can name.
 
 | arm | what it is | install | index format it writes |
 |---|---|---|---|
-| **v1** | `foxx==1.0.0`, tag `v1.0.0`, 2026-08-22 | `uv pip install foxx==1.0.0` into `foxx-lab/arms/v1` (Python 3.11.15) | `foxx.index.v1` |
-| **v2** | `foxx==2.0.1`, the release on PyPI | `uv pip install foxx==2.0.1` into `foxx-lab/arms/v2` (Python 3.11.15) | `foxx.index.v2` |
+| **v1** | `foxx==1.0.0`, tag `v1.0.0`, 2026-08-22 | `uv pip install foxx-engine==1.0.0` into `foxx-lab/arms/v1` (Python 3.11.15) | `foxx.index.v1` |
+| **v2** | `foxx==2.0.1`, the release on PyPI | `uv pip install foxx-engine==2.0.1` into `foxx-lab/arms/v2` (Python 3.11.15) | `foxx.index.v2` |
 | **HEAD** | the frozen sha below, from this working tree | the repo's own `.venv` | `foxx.index.v4` |
 | **v1′** | arm v1, run twice on the same rung | the null control (§4) | — |
 
@@ -72,7 +72,7 @@ and would introduce a second engine state to reconcile.
 ⚠ **`uv` rather than `pip`, and Python 3.11 rather than the system one, and
 both are recorded because both were forced.** macOS `python3` here is **3.9.6**,
 below foxx's floor of 3.11 ([L7](../../records/0008_LAW-7-python-311.md)), so
-`python3 -m venv` + `pip install foxx==1.0.0` fails with *"No matching
+`python3 -m venv` + `pip install foxx-engine==1.0.0` fails with *"No matching
 distribution found"* — a message that reads exactly like *the version was never
 published*. It was published; the interpreter was too old.
 

@@ -31,7 +31,7 @@
 <path d="M300,242 L300,266" fill="none" stroke="#8a93a0" stroke-width="1.6" marker-end="url(#m)" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M880,242 L880,266" fill="none" stroke="#8a93a0" stroke-width="1.6" marker-end="url(#m)" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="46" y="270" width="520" height="112" rx="10" fill="#ffffff" stroke="#c9cfd8" stroke-width="1.4"/>
-<text x="66" y="296" font-size="12.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">Python  `foxx`   --   pip install foxx  (3.0.0-alpha.10)</text>
+<text x="66" y="296" font-size="12.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">Python  `foxx`   --   pip install foxx-engine  (3.0.0-alpha.10)</text>
 <text x="66" y="316" font-size="11.5" fill="#4a5260">50 117 lines of .py in src/foxx. 24 verbs; Node implements 9 of them.</text>
 <text x="66" y="333" font-size="11.5" fill="#4a5260">THE REFERENCE IMPLEMENTATION: when the two disagree, this one is right</text>
 <text x="66" y="350" font-size="11.5" fill="#4a5260">by definition. It writes the index (ingest) and every committed .foxx/ file.</text>

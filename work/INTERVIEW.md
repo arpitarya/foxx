@@ -2862,7 +2862,7 @@ rule.
 ### Before that: two releases, and the queue is nearly empty (2026-08-21)
 
 **`v0.35.0` is released and live on PyPI**, verified black-box from the
-published wheel — a clean venv, `pip install foxx==0.35.0`, then `add` /
+published wheel — a clean venv, `pip install foxx-engine==0.35.0`, then `add` /
 `remove` / `update --check` / `ask`. `foxx url` answers `invalid choice`, which
 is the retirement working. `v0.34.0` (the graph, refer and maintenance planes,
 delta ingest) shipped the same day, ahead of it.

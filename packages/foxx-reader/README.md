@@ -6,7 +6,7 @@ it; verify freshness at answer time.
 
 **`foxx-reader` is the reader: `foxx ask`, `find`, `answer` (refer included — the cited document is re-read from its source and re-checked), `lexical`, `verify`, `explain`, `graph`, `path`, `build`, `mcp`, `lsp` and `llms`, plus a reader's `foxx doctor`. It reads a committed index; it never writes one.**
 
-Most people want everything: `pip install foxx` installs `foxx-core`,
+Most people want everything: `pip install foxx-engine` installs `foxx-core`,
 `foxx-reader` and `foxx-writer` together, exactly as one package did before.
 Install a role package alone for a machine that only reads (an agent backend)
 or only writes (a CI job that keeps the index current). A verb from a package

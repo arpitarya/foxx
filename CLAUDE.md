@@ -554,7 +554,7 @@ archive/v0.26/.venv/bin/python tools/pruning-eval/run.py --corpus acme orbit syn
 
 ## Package identity and release (do not change casually)
 
-**Distribution name `foxx`; import package `foxx`; released on PyPI and on
+**Distribution name `foxx-engine`; import package `foxx`; released on PyPI and on
 npm** — and since W-282 `foxx` depends on `foxx-core`, `foxx-reader` and
 `foxx-writer`, built from the same tree by `records/README.md` §The layer map. How a release reaches both registries, where the version number lives and
 what keeps its copies equal, and what the merge wall does and does not block are

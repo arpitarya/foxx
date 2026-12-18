@@ -28,7 +28,7 @@ code --install-extension foxx-<version>.vsix
 ## Requirements
 
 - VS Code 1.101 or later.
-- `foxx` on your `PATH`: `pip install foxx`. If it lives somewhere else, set `foxx.command` to its full path.
+- `foxx` on your `PATH`: `pip install foxx-engine`. If it lives somewhere else, set `foxx.command` to its full path.
 - A repository with a foxx index. Run `foxx setup` and then `foxx ingest` once.
 
 The extension runs `foxx mcp` and `foxx lsp`. It has no index logic of its own,

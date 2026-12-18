@@ -208,7 +208,7 @@ requires-dist = [
 ]
 
 [[package]]
-name = "foxx"
+name = "foxx-engine"
 source = { editable = "." }
 dependencies = [
     { name = "foxx-core" },

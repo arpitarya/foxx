@@ -344,7 +344,7 @@ cleanly:
 distributions sharing the `foxx` import namespace as PEP 420 packages
 (`foxx.core`, `foxx.reader`, `foxx.writer`); **`foxx` stays the
 all-in-one distribution** — it depends on all three and owns `cli.py`, so
-`pip install foxx` installs what it installs today, and a consumer who
+`pip install foxx-engine` installs what it installs today, and a consumer who
 never hears the words *reader* or *writer* loses nothing. `pip install foxx-reader[postgres]` is the SPA
 backend's whole install. **Mechanism (Node, L10).** **Node is reader-only — ruled**
 (Arpit, 2026-10-05). One bundle, `@foxx-engine/reader`, with core inlined so it stays

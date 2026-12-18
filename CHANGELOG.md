@@ -14,7 +14,7 @@ history is archived at [`archive/v0.26/CHANGELOG.md`](archive/v0.26/CHANGELOG.md
 
 ### Changed
 
-- **Names:** the command is `foxx`, the Python module `foxx`, the PyPI distribution `foxx` (was `fux-engine`), the role and plugin packages `foxx-core`, `foxx-reader`, `foxx-writer`, `foxx-decoder-*`, `foxx-fetcher-*`, `foxx-extension-table`, the npm packages `foxx-engine` and `@foxx-engine/reader`, and the repository `github.com/arpitarya/foxx`.
+- **Names:** the command is `foxx`, the Python module `foxx`, the PyPI distribution `foxx-engine` (was `fux-engine`), the role and plugin packages `foxx-core`, `foxx-reader`, `foxx-writer`, `foxx-decoder-*`, `foxx-fetcher-*`, `foxx-extension-table`, the npm packages `foxx-engine` and `@foxx-engine/reader`, and the repository `github.com/arpitarya/foxx`.
 - **The consumer directory is `.foxx/`** (was `.fux/`), with `.foxx/.foxxignore`; agent skills, rules and steering files are renamed to match.
 - **Wire tags** are `foxx.index.v8`, `foxx.register.v2` and so on. An index written by fux 5.x does not load: rename `.fux/` to `.foxx/`, then run `foxx ingest --full`.
 - Also ships the worktree work merged since 5.1.1 (W-307: the freshness overlay and the pending lane).
@@ -298,7 +298,7 @@ PyPI, `foxx` and `@foxx-engine/reader` on npm — on one version.
 
 **Breaking for anyone who imports foxx internals or develops foxx; nothing
 changes for a `foxx` user.** Same verbs, same flags, same `--json`, same index
-format (`foxx.index.v8` — no re-ingest). `pip install foxx` installs the
+format (`foxx.index.v8` — no re-ingest). `pip install foxx-engine` installs the
 same files as before, now as four packages. Details below.
 
 ### Added

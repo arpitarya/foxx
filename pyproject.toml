@@ -3,7 +3,7 @@ requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
 
 [project]
-name = "foxx"
+name = "foxx-engine"
 dynamic = ["version"]
 description = "foxx (pronounced \"fox\") — the index for the playbook of how an AI agent should work: your decisions, rules and runbooks, ranked and cited from a small index committed to git, with freshness verified at answer time."
 readme = "README.md"

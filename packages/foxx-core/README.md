@@ -6,7 +6,7 @@ it; verify freshness at answer time.
 
 **`foxx-core` is the shared core every foxx package depends on: the committed record format, the text analyzer, config, decoders, the source plane (fetching and PII redaction) and the `foxx` command itself. On its own it runs only `foxx tune` and `foxx output`.**
 
-Most people want everything: `pip install foxx` installs `foxx-core`,
+Most people want everything: `pip install foxx-engine` installs `foxx-core`,
 `foxx-reader` and `foxx-writer` together, exactly as one package did before.
 Install a role package alone for a machine that only reads (an agent backend)
 or only writes (a CI job that keeps the index current). A verb from a package

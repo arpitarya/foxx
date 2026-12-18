@@ -27,7 +27,7 @@
         "foxx.command": {
           "type": "string",
           "default": "foxx",
-          "description": "The foxx executable. Install it with `pip install foxx` (or `foxx-reader`), or give its full path."
+          "description": "The foxx executable. Install it with `pip install foxx-engine` (or `foxx-reader`), or give its full path."
         },
         "foxx.mcp.enable": {
           "type": "boolean",

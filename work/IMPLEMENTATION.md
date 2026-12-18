@@ -213,7 +213,7 @@ Rules:
 | | |
 |---|---|
 | **shipped** | **4.0.3** (tag `v4.0.3` at `a95b6088`, CI 38/38 run 39130424649) published by the workflow to PyPI `foxx-core`, `foxx-reader`, `foxx-writer`, `foxx` and npm `foxx`, `@foxx-engine/reader` (run 39131563782). A root-level export removed with its exemptions. `4.0.2` (`fc9df93b`) was cut and superseded before a release |
-| **evidence** | PyPI `/pypi/<name>/4.0.3/json` 200 for all four; clean-venv `uv pip install foxx==4.0.3` → the four packages, `foxx --version` = 4.0.3; npm `latest` = 4.0.3 on both names |
+| **evidence** | PyPI `/pypi/<name>/4.0.3/json` 200 for all four; clean-venv `uv pip install foxx-engine==4.0.3` → the four packages, `foxx --version` = 4.0.3; npm `latest` = 4.0.3 on both names |
 ---
 
 ## 2026-10-18 — **4.0.1 on all six names; W-282 and W-283 closed**
