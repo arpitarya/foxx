@@ -54,7 +54,7 @@ from .constants import fixed
 from .errors import FuxError
 from .store.cachedir import runtime_dir
 
-__all__ = ["Overlay", "current", "overlay_dir", "read_index", "recalled", "record_for"]
+__all__ = ["Overlay", "compute", "current", "overlay_dir", "read_index", "recalled", "record_for"]
 
 _ID_RE = re.compile(rb'"id":"((?:[^"\\]|\\.)*)"')
 _SHA_RE = re.compile(rb'"sha":"([0-9a-f]+)"')
@@ -75,6 +75,15 @@ class Overlay:
 
     def __bool__(self) -> bool:
         return bool(self.hidden or self.records)
+
+    def merged(self, other: "Overlay") -> "Overlay":
+        """This overlay with `other` laid over it — a pending lane's "if it merged" view."""
+        records = {**self.records, **other.records}
+        lines = {i: store_mod.canonical_dumps(r).decode("utf-8").rstrip("\n") for i, r in records.items()}
+        return Overlay(
+            records=records, sections={**self.sections, **other.sections},
+            hidden=self.hidden | other.hidden, lines=tuple(lines[i].encode("utf-8") for i in sorted(lines)),
+        )
 
     def hides(self, line: bytes) -> bool:
         """The committed `line` is replaced or deleted here."""
@@ -292,13 +301,25 @@ def current(root: Path) -> "Overlay | None":
 
 
 def _current(root: Path) -> "Overlay | None":
-    directory = overlay_dir(root)
+    return compute(root, base=root, directory=overlay_dir(root), deletions=True)
+
+
+def compute(root: Path, *, base: Path, directory: Path, deletions: bool) -> "Overlay | None":
+    """The overlay of `root`'s files against `base`'s committed index, cached in `directory`.
+
+    `root == base` is a checkout's own edits (`current`). A different `root` is
+    ANOTHER worktree read for the pending lane (W-307 phase 4,
+    [SR-WORKTREES](../../records/0167_worktrees.md)): its files are compared to
+    the ASKING checkout's index, the cache lives under the asking checkout, and
+    a file `root` lacks is not a change (`deletions=False` — a worktree on an
+    older branch lacks files `base` has, and that is not something it changed).
+    """
     manifest = _read_json(directory / fixed("overlay", "manifest")) or {}
-    signature = _index_signature(root)
+    signature = _index_signature(base)
     if manifest.get("index_sig") == signature:
         index_shas, index_ids = manifest["index_shas"], manifest["index_ids"]
     else:
-        index_shas, index_ids = _index_facts(root)
+        index_shas, index_ids = _index_facts(base)
     hashed = _hash_files(root, manifest)
     if hashed is None:
         return None
@@ -309,7 +330,7 @@ def _current(root: Path) -> "Overlay | None":
 
     live = {rel: sha for rel, (_, _, sha) in files.items() if sha}
     changed = sorted(rel for rel, sha in live.items() if index_shas.get(rel) != sha)
-    deleted = sorted(rel for rel in index_shas if rel not in live)
+    deleted = sorted(rel for rel in index_shas if rel not in live) if deletions else []
     if not changed and not deleted:
         (directory / fixed("overlay", "built")).unlink(missing_ok=True)
         return None

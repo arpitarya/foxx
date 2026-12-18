@@ -429,6 +429,7 @@ fux ask "fees schedule" --scope packages
 | `--no-sections` | omit the matched section headings, in text and in --json alike |
 | `--related` | show documents the answers link to but no query word matched (default) |
 | `--no-related` | omit the related tier, in text and in --json alike |
+| `--no-pending` | omit the lane of changes other worktrees have not merged, in text and in --json alike |
 | `--why` | how the ranking got here: matched terms, the cut line, rerank and tune deltas |
 | `--scope` `{repo,packages,all}` | rank the repository, the pinned index packages, or all (default all) |
 | `-q`, `--query` `TEXT` | another phrasing of the same question; results are fused by RRF (repeatable) |
@@ -464,6 +465,7 @@ fux lexical "rotate keys"   # the words-only baseline, same output shape as ask
 | `--no-sections` | omit the matched section headings, in text and in --json alike |
 | `--related` | show documents the answers link to but no query word matched (default) |
 | `--no-related` | omit the related tier, in text and in --json alike |
+| `--no-pending` | omit the lane of changes other worktrees have not merged, in text and in --json alike |
 | `--why` | how the ranking got here: matched terms, the cut line, rerank and tune deltas |
 | `--scope` `{repo,packages,all}` | rank the repository, the pinned index packages, or all (default all) |
 | `-q`, `--query` `TEXT` | another phrasing of the same question; results are fused by RRF (repeatable) |

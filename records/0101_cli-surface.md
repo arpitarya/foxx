@@ -8,10 +8,10 @@ status: accepted
 amended: 2026-10-25
 date: 2026-08-18
 feature: the `fux` command-line interface — every verb, its flags, its exit codes and its `--json` shape
-owns: [src/fux/cli.py@1808322b5716, src/fux/__main__.py@0a1638c56e7b, src/fux/sources.py@3cef1d8bf400, src/fux/progress.py@e5f2459288d5, tests_e2e@c6a575336e29, node/fux.mjs@bf529f661795, src/fux/stdio.py@9e270b49bdaa]
+owns: [src/fux/cli.py@76d28d8a9175, src/fux/__main__.py@0a1638c56e7b, src/fux/sources.py@3cef1d8bf400, src/fux/progress.py@e5f2459288d5, tests_e2e@c6a575336e29, node/fux.mjs@6bfa4d189d94, src/fux/stdio.py@9e270b49bdaa]
 laws: [L2, L5, L7]
 timestamp: 2026-08-18T00:00:00Z
-content_sha: 74b88a8eb4e3cfc196c56b3e95cdd8d486ab432489a58b8084c72658d96c1c7a
+content_sha: 149b19586cd415ec94cd10e5f7a6965c2ed05a274842b42ddb615e0c81925117
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -1501,6 +1501,8 @@ other verb takes it.
 **Documents turned off (W-306, [SR-LAW-15](0017_LAW-15-off-means-off.md)).** `fux add` takes `--off`, `--off-for PATTERN` and `--off-unless PATTERN` (the last two repeat). They write only the rule, ingest only when the path was not already listed, and never clear another flag's value.
 
 **`fux worktrees` (W-307 phase 2, [SR-LAW-16](0018_LAW-16-a-checkout-answers-for-itself.md)).** Lists this repository's checkouts on this machine — path as written, real path, branch, sources and state — `--json` for scripts; `add PATH [--dir]` and `remove PATH` edit the one local register. `add`/`remove` is a positional action, not a subparser. [SR-WORKTREES](0167_worktrees.md) owns the register.
+
+**`--no-pending` on `ask` (W-307 phase 4, [SR-WORKTREES](0167_worktrees.md)).** Turns the pending lane — other worktrees' unmerged changes, shown under the results — off for one question, in text and in `--json` alike. Inert on `fux lexical`, which never reads another checkout, exactly as `--no-related` is.
 
 ### Consequences
 

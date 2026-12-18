@@ -10,7 +10,7 @@ feature: "`fux answer` — one answer, its footing stated, and the report of wha
 owns: [src/fux/query/refer_answer.py@5068425dc3d7]
 laws: [L2, L3, L4]
 timestamp: 2026-08-21T00:00:00Z
-content_sha: 25fd3b56e56e092d578e56095c866c3f739a28001626e941dd9a1ef3cea1e52f
+content_sha: 02738484c3a9d85bc10919c34a2383877601814711b6140939ca4072f689794d
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -644,6 +644,7 @@ question, three candidates, the refer/index fork) are unchanged.
   have reported `drifted` on every multi-document answer while being right
   about nothing.
 - **Freshness overlay (W-307 phase 3, [SR-WORKTREES](0167_worktrees.md)).** The `sha` each candidate is referred with comes from `_record_for`, which reads the overlay this checkout's last question computed: an edited document is cited at its edited hash and verifies `current`, so the verdict agrees with the ranking. Nothing in `cmd_answer`'s own flow moved.
+- **No pending lane on `answer` (W-307 phase 4, [SR-WORKTREES](0167_worktrees.md)).** `answer` cites one passage as the current answer, and nothing another worktree has changed and not merged is ever presented as that — so it carries no lane on either reader. `ask` and `fux_search` do (SR-WORKTREES decision 16).
 
 ### Alternatives considered
 

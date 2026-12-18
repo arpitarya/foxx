@@ -258,7 +258,12 @@ def _search(root: Path, args: dict, *, top: int, max_headings: int) -> dict:
     )
     block = signals.get("confidence")
     from . import overlay as overlay_mod
+    from . import pending as pending_mod
 
+    # W-307 phase 4: what other worktrees have changed, in a key of its own. It
+    # is computed after the answer is final and read from it, so `results`,
+    # `confidence` and `ranked_by` are the same with and without it.
+    pending = pending_mod.lane(root, query, results, top=k, tune=None, expand=expand, scope=scope)
     records = overlay_mod.read_index(root) if results else {}
     # W-301 — each pin's verified segment, read once per call, named by pin.
     segs = (
@@ -331,6 +336,9 @@ def _search(root: Path, args: dict, *, top: int, max_headings: int) -> dict:
             for r in related
         ],
         "ranked_by": path,
+        # W-307 phase 4. **Not results** -- other worktrees' unmerged copies, each
+        # with the result it would replace. Cite none of them as the answer.
+        "pending": pending,
         # SR-CONFIDENCE. **The single most important key on this surface**, and
         # the reason the record exists: an agent handed a ranked list cannot
         # tell "these documents answer your question" from "these are the

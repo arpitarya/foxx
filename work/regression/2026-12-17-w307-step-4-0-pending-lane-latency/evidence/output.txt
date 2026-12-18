@@ -1,0 +1,8 @@
+15001 files over 6 worktrees; python 3.9.6; Darwin arm64
+A   stat every file, sequential, walk cached : 23.1 ms
+A2  scandir + stat every file, no walk cache : 59.3 ms
+B   stat every file, 6 threads               : 58.4 ms
+Cs  git diff --name-only, sequential         : 233.8 ms
+C   git diff --name-only, 6 parallel         : 100.7 ms
+C2  + untracked files, 12 parallel           : 146.8 ms
+D   3 claimed files per worktree             : 0.0 ms

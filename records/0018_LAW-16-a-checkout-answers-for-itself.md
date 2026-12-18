@@ -10,7 +10,7 @@ feature: "fux across git worktrees — one index per checkout, own edits win, pe
 owns: []
 laws: [L0, L16]
 timestamp: 2026-12-16T00:00:00Z
-content_sha: 1f9b9a5ec2ca511bda421a355b9d6f0a82117a5a8c7e16887b9a3be457da2298
+content_sha: 71f13b117a4ed4af8523eafaeb531617f8a704d0f4aef1ca8cab7f5a7913300b
 ratifies: "Arpit, 2026-12-10 (voice): I work on work trees … there will be two indexes … How do we make sure that the updated document is the only one that gets fetched? … I am in the main branch and I ask what is the latest node version … in the edited one it says node 20 … the answer should be that it is node 20 but the PR is yet to be merged. → 2026-12-12 (chat): the worktree could be symlinked so i want a place where i can mention the path of worktree dir … it should work with symlinked worktrees as well. → 2026-12-16 (voice), ruling each open question in turn, then: make sure laws are created. Everything that we discussed, we create laws for it."
 ---
 
@@ -55,7 +55,7 @@ flowchart TD
 
 </details>
 
-⚠ **Built in part.** The mechanism is [W-307](../work/open/W-307-worktrees.md), in five phases. **Landed:** phase 1 (another checkout is never indexed; hooks install where git runs them), phase 2 (the worktree register, [SR-WORKTREES](0167_worktrees.md)) and phase 3 (the freshness overlay — a checkout's own edits win in its own questions, with Node reading the overlay Python built). **Not built:** the pending lane (4) and the rest of the Node twin (5) — their parts of this law are still design.
+⚠ **Built in part.** The mechanism is [W-307](../work/open/W-307-worktrees.md), in five phases. **Landed:** phase 1 (another checkout is never indexed; hooks install where git runs them), phase 2 (the worktree register, [SR-WORKTREES](0167_worktrees.md)), phase 3 (the freshness overlay — a checkout's own edits win in its own questions, with Node reading the overlay Python built) and phase 4 (the pending lane — other worktrees' changes beside the answer, never in it, on `ask` and `fux_search`, both readers). **Not built:** the lane on `answer` and `serve`, the stale-worktree doctor row, and the docs (5) — their parts of this law are still design.
 
 ---
 

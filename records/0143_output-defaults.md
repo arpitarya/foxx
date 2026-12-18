@@ -13,7 +13,7 @@ feature: configurable output defaults
 owns: [src/fux/output_config.py@c23c3f5f9278, src/fux/templates/output.toml.txt@b7dad8f4f7e4, .fux/config/output.toml@b7dad8f4f7e4, node/src/config/output.mjs@c1268149675c]
 laws: [1, 3, 4, 7]
 timestamp: 2026-08-27T00:00:00Z
-content_sha: 1ff5be790a71fbde5271b30d292bd3ad72436beebbb2b8c8cb7691b11c80f16a
+content_sha: 6de5d6ea1f9dcb9332ee8186882d57df4767d038583511f2e1103a8791ee14ba
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -975,6 +975,7 @@ catchable by the tests that existed when they were written.**
   `.fux/README.md`'s table declares every child, and an undeclared entry is a
   `doctor` warning — so the row is part of shipping this, not a follow-up.
 - **Freshness overlay (W-307 phase 3, [SR-WORKTREES](0167_worktrees.md)).** No key, default or shape moves. `fux_search`'s `sha` is the hash the ranking was computed against, which in a checkout with an edit is the edited file's.
+- **`--no-pending` has no output default (W-307 phase 4, [SR-WORKTREES](0167_worktrees.md)).** The lane is on whenever something is pending and the flag turns it off for one question; no `[cli.ask]` key sets it, so nothing in `output.toml` can hide another worktree's work from every question.
 
 ### Alternatives considered
 

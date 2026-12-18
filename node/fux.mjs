@@ -127,6 +127,8 @@ function parseArgs(argv) {
     // checked where it is used, against `constants.toml [scope]`.
     else if (a === "--scope") out.scope = argv[++i];
     else if (a === "--no-refer") out.noRefer = true;
+    // W-307 phase 4 — `cli.py`'s `--no-pending`: the lane of other worktrees' unmerged changes, off for one question.
+    else if (a === "--no-pending") out.pending = false;
     // W-242 Tier 1 — `cli.py`'s pair. `--fast` reads `.fux/runtime/` when it is
     // fresh and scans when it is not; `--scan` is the default, kept for a bug
     // report to name explicitly. Only speed may differ, by law.

@@ -28,6 +28,14 @@ play: the worklog is the granular, per-exchange trail.
 
 
 
+## 2026-12-17 — W-307 phase 4 built: the pending lane  ·  Claude Code (Sonnet 5.5)
+
+- **Asked:** the same *"Implement all open items till closure."* W-309 and W-258 stay Arpit's; W-281 still needs a timed capture.
+- **Done:** step 4.0 measured and filed (method A, 23 ms / six worktrees; git, threads and lockmaster's paths measured and refused as the source); phase 4 built on both readers — `pending.py`, `overlay.compute` generalised, `ask`/`fux_search` lanes, Node `pending.mjs`, SR-WORKTREES d16–23, 12 records stamped.
+- **Slips found:** (1) the first `_change` used `difflib`, which Node cannot reproduce byte for byte — both readers now use a multiset line difference; (2) a regex literal with `\u2028` written through a heredoc turned into a real line separator and broke the module — built from `String.fromCharCode`/constants now; (3) the lane's tool description cannot change on one side (`test_the_node_tool_file_matches_the_python_literal`), so the `pending` key of `fux_search` is documented in SR-MCP and SR-WORKTREES, not in the tool text.
+- **Not done:** phase 5; B-276 (serve's lane, stale-worktree doctor row, 10 000-document latency). `work/OPEN-WORK.md` still calls W-307 "ready to build" — left alone because main's checkout holds uncommitted edits to it and a claim would make this landing wait.
+- **Red on arrival, not mine:** unchanged from the phase 3 entry.
+
 ## 2026-12-17 — W-307 phase 3 built: the freshness overlay  ·  Claude Code (Sonnet 5.5)
 
 - **Asked:** *"Implement all open items till closure."* Agent-closable: W-307 (phases 3–5) and W-281 (DoD 5 needs a timed capture on a quiet machine, which this surface cannot honestly produce). W-309 and W-258 are Arpit's; the seven research items are Cowork's.

@@ -28,6 +28,14 @@ Rules:
 
 ---
 
+## 2026-12-17 — **W-307 phase 4: other worktrees' unmerged changes, in a lane of their own (the pending lane)**
+
+| | |
+|---|---|
+| **shipped** | `src/fux/pending.py` (reader layer) — finds each OTHER registered worktree's changed files with the phase 3 manifest machinery against this checkout's index (`overlay.compute(root, base=…)`, caches under `.fux/runtime/overlay/pending/<key>/`), gates on query words, scores by asking again over this checkout's view with that worktree's records laid over it (`Overlay.merged`, `run_query(overlay_override=)`), and shows entries with `rank_if_merged`, the result each `replaces`, the changed lines, a `clash` flag and lockmaster's item/status when present; `ask` (`--json` key `pending`, a text block under `related`, `--no-pending`) and `fux_search` (`pending`); `node/src/pending.mjs` reading the caches Python's lane leaves. SR-WORKTREES decisions 16–23; 12 records amended and stamped. |
+| **evidence** | The step 4.0 run `work/regression/2026-12-17-w307-step-4-0-pending-lane-latency/` (23 ms for six worktrees; git 100–234 ms; threads slower). `tests/test_pending.py` (12: uncommitted and committed changes, G0, gating, new documents, entries clear, clash and no-clash, `.fuxignore`, lockmaster, main seen from a worktree, not-a-checkout), `tests/query/test_pending_node_twin.py` (Node = Python in `ask --json`, text and `fux_search`; the lane never moves a result; Node shows nothing Python has not seen), `tests_e2e/test_pending_lane_cli.py` (the real CLI; `lexical` and `find` show none; no other worktree prints what it did before). |
+| **outcome** | W-307 stays open: phase 5 (the README / `how-fux-is-used` worktree story, the register's Node twin) is not built. Not built by decision: the lane on `answer`, `lexical`, `find`; not built yet: `serve` and the stale-worktree doctor row (B-276). Stated limits (SR-WORKTREES d23): an older-branch worktree shows documents this checkout changed since as differing; 10 000-document latency extrapolated (~90 ms), not measured. |
+
 ## 2026-12-17 — **W-307 phase 3: a checkout's own edits win in its own questions (the freshness overlay)**
 
 | | |

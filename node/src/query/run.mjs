@@ -213,6 +213,7 @@ function withTier(tune, overrides) {
 export function runQuery(root, query, top, {
   tune = null, useTune, expand = "", wantConfidence,
   compose, related: wantRelated, shards = null, fast = false, scope = null,
+  overlayOverride = null,
 }) {
   // Required, and a JS destructure cannot say so: a missing `compose` would read
   // as `fux lexical` and silently drop the graph tier (W-225 stage 6, L12 R8).
@@ -224,8 +225,12 @@ export function runQuery(root, query, top, {
   // questions. `null` when nothing differs from the index, and then every line
   // below is the code that ran before the overlay existed (gate G0). Held on
   // the call's shard set so the verbs' display reads (`recordFor`) see it too.
-  const overlay = overlayCurrent(root);
-  set.overlay = overlay;
+  // `overlayOverride` is the pending lane's "if that worktree merged" view
+  // (`pending.mjs`, twin of `run_query`'s `overlay_override`): it stands in for
+  // the overlay and is never held on the shard set, so nothing that shows the
+  // real answer can read it.
+  const overlay = overlayOverride !== null ? overlayOverride : overlayCurrent(root);
+  if (overlayOverride === null) set.overlay = overlay;
   let resolved = tune ?? loadTune(root, { enabled: useTune });
   // 🔴 **The freeze, enforced on the one line where it could be lost.**
   // `compose: false` is `fux lexical`, which has no graph tier by definition;

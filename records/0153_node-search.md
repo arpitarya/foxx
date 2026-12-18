@@ -8,11 +8,11 @@ status: accepted
 amended: 2026-10-25
 date: 2026-09-12
 feature: "`node/` — the zero-dependency Node.js read plane, published as `fux-engine` and installed by `npm install fux-engine` alone (W-292), and held byte-equal to Python by the third arm of the differential law"
-owns: [node@79b0ab1820da, src/fux/store/nodebundle.py@4a729b4224cd]
+owns: [node@abc46f166c0b, src/fux/store/nodebundle.py@4a729b4224cd]
 laws: [L2, L4, L5, L6]
 ratifies: "Arpit, 2026-09-12 — R1-R6 in W-107, which closed the same day (archive/open/W-107-node-read-plane.md); and decisions 13-16, ruled the same day in the exchange recorded in work/open/W-149-the-consumer-gets-no-source.md §1. Arpit, 2026-10-21 (W-292) — the Node reader installs from npm only, superseding 13, 15 and 16 and narrowing 14"
 timestamp: 2026-09-12T00:00:00Z
-content_sha: be0df3c35bdf6c6288a009400a8a08478f97eaae4182096030dd0f48bc386ed0
+content_sha: 4a322919579f8258bcef3553eecddc5ef42644fc8d452ac4df6fc37495faadbe
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -1354,6 +1354,7 @@ decision 1's `round(9)` (this fixture's `n = 3` is one of the inputs where
   the lab, so the premise was stale, and what the new document actually fixes is the index
   version, the six surfaces and the declared out-of-scope list.
 - **`node/src/overlay.mjs` (W-307 phase 3, [SR-WORKTREES](0167_worktrees.md)) — a NARROWED twin.** Node reads the overlay Python built — the stat manifest and the cache under `.fux/runtime/overlay/` — re-verifies every file they name by stat and hash, and folds the cached records into the scan loop; it cannot extract, so it cannot build one. An edit Python has not built a record for is declared on stderr and Node answers from the committed index; a file created since Python's last walk is not seen until a Python question has run. `tests/query/test_overlay_node_twin.py` holds both readers equal over a built overlay.
+- **`node/src/pending.mjs` (W-307 phase 4, [SR-WORKTREES](0167_worktrees.md)) — a NARROWED twin.** Node reads the caches Python's lane left under `.fux/runtime/overlay/pending/` (the manifest, the built records and `who.json`), re-verifies them against this checkout's index and scores with the same scan, so `ask --json`, `ask` and `fux_search` print the same `pending` entries. It has no register and cannot build a record: it shows the worktrees Python's last question found, and a worktree or file Python has not seen is not shown until a Python question has run. `--no-pending` is parsed. `tests/query/test_pending_node_twin.py` holds both readers equal.
 
 ### Alternatives
 
