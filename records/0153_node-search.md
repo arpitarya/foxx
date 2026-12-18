@@ -3,16 +3,16 @@ type: Standing Record
 kind: component
 name: SR-NODE-SEARCH
 title: "SR-NODE-SEARCH (0153) — the Node read plane: one index, two readers, three arms"
-description: "Why a Node reader exists, what it may and may not do, and the decisions that keep it from becoming a second product: the _format version policy, the never-fetch rule, the url: verdict asymmetry, the shared tool-description file, and the three places where Node is deliberately a SUBSET of Python rather than a copy — the derived graph plane, the accelerator label, and the decoder boundary. Decisions 13-16 carry the SHIPPING shape: the consumer gets a published artefact rather than source, built once at publish. Since W-292 (Arpit, 2026-10-21) that artefact ships on npm ONLY — `npm install foxx` is the one way to install the Node reader; decisions 13, 15 and 16 (vendoring into .foxx/node/, monorepo wiring, the .foxx/foxx shim) are superseded and decision 14 is narrowed to npm."
+description: "Why a Node reader exists, what it may and may not do, and the decisions that keep it from becoming a second product: the _format version policy, the never-fetch rule, the url: verdict asymmetry, the shared tool-description file, and the three places where Node is deliberately a SUBSET of Python rather than a copy — the derived graph plane, the accelerator label, and the decoder boundary. Decisions 13-16 carry the SHIPPING shape: the consumer gets a published artefact rather than source, built once at publish. Since W-292 (Arpit, 2026-10-21) that artefact ships on npm ONLY — `npm install foxx-engine` is the one way to install the Node reader; decisions 13, 15 and 16 (vendoring into .foxx/node/, monorepo wiring, the .foxx/foxx shim) are superseded and decision 14 is narrowed to npm."
 status: accepted
 amended: 2026-10-25
 date: 2026-09-12
-feature: "`node/` — the zero-dependency Node.js read plane, published as `foxx` and installed by `npm install foxx` alone (W-292), and held byte-equal to Python by the third arm of the differential law"
-owns: [node@06f633ac0846, src/foxx/store/nodebundle.py@41f021ce38d0]
+feature: "`node/` — the zero-dependency Node.js read plane, published as `foxx-engine` and installed by `npm install foxx-engine` alone (W-292), and held byte-equal to Python by the third arm of the differential law"
+owns: [node@290a7e7476ea, src/foxx/store/nodebundle.py@41f021ce38d0]
 laws: [L2, L4, L5, L6]
 ratifies: "Arpit, 2026-09-12 — R1-R6 in W-107, which closed the same day (archive/open/W-107-node-read-plane.md); and decisions 13-16, ruled the same day in the exchange recorded in work/open/W-149-the-consumer-gets-no-source.md §1. Arpit, 2026-10-21 (W-292) — the Node reader installs from npm only, superseding 13, 15 and 16 and narrowing 14"
 timestamp: 2026-09-12T00:00:00Z
-content_sha: ceb7bb0176488f154785cbe535918c7f361ce77f1d1738321c4893e7b86c3255
+content_sha: 40a5c32a34b85245e0df55f99295f164f4382d2ce704cad5fab8d1740e3314cc
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -40,7 +40,7 @@ it. Until now Python was also the only thing that could read it, which made
 "clone and ask" a promise foxx could only keep for people who had Python.
 
 `node/` is a second reader. It is published to npm as **`foxx`** and
-invoked as **`foxx`**. 🔴 **`npm install foxx` is the only way to install
+invoked as **`foxx`**. 🔴 **`npm install foxx-engine` is the only way to install
 it** (Arpit, 2026-10-21, W-292): *"if somebody wants to install it, they can
 install it using npm … that will be the only way to install the node package
 for foxx."* `foxx setup` vendors nothing into `.foxx/node/` and writes no
@@ -409,7 +409,7 @@ The rule this decision made — *the consumer gets build output, never source* �
 stands, and is L10's. What it built does not: neither shape is written, the
 `.foxx/node/` payload and its prune are deleted (`ensure_node_reader`,
 `_packaged_node_files`, `_prune_node_reader`, `node_shape`), and a consumer who
-wants the Node reader runs `npm install foxx`. **`foxx setup` now REMOVES
+wants the Node reader runs `npm install foxx-engine`. **`foxx setup` now REMOVES
 what an earlier setup wrote** — shape A's four files, or shape C's manifest, and
 only when that manifest is the one setup wrote; anything else under
 `.foxx/node/` (a `node_modules/`, a stale `src/`) is kept and named

@@ -14,7 +14,7 @@ history is archived at [`archive/v0.26/CHANGELOG.md`](archive/v0.26/CHANGELOG.md
 
 ### Changed
 
-- **Names:** the command is `foxx`, the Python module `foxx`, the PyPI distribution `foxx` (was `fux-engine`), the role and plugin packages `foxx-core`, `foxx-reader`, `foxx-writer`, `foxx-decoder-*`, `foxx-fetcher-*`, `foxx-extension-table`, the npm packages `foxx` and `@foxx-engine/reader`, and the repository `github.com/arpitarya/foxx`.
+- **Names:** the command is `foxx`, the Python module `foxx`, the PyPI distribution `foxx` (was `fux-engine`), the role and plugin packages `foxx-core`, `foxx-reader`, `foxx-writer`, `foxx-decoder-*`, `foxx-fetcher-*`, `foxx-extension-table`, the npm packages `foxx-engine` and `@foxx-engine/reader`, and the repository `github.com/arpitarya/foxx`.
 - **The consumer directory is `.foxx/`** (was `.fux/`), with `.foxx/.foxxignore`; agent skills, rules and steering files are renamed to match.
 - **Wire tags** are `foxx.index.v8`, `foxx.register.v2` and so on. An index written by fux 5.x does not load: rename `.fux/` to `.foxx/`, then run `foxx ingest --full`.
 - Also ships the worktree work merged since 5.1.1 (W-307: the freshness overlay and the pending lane).
@@ -69,14 +69,14 @@ that was never released; use 5.0.0.
 
 ### Breaking — the Node reader installs from npm only (W-292)
 
-Arpit, 2026-10-21: *"`npm install foxx` … will be the only way to install
+Arpit, 2026-10-21: *"`npm install foxx-engine` … will be the only way to install
 the node package for foxx."*
 
 - **`foxx setup` no longer vendors the Node reader.** It writes no `.foxx/node/`
   and no `.foxx/foxx` shim, and never edits your root `package.json` or
   `pnpm-workspace.yaml` to wire a workspace. ⚠ **Anything that calls
   `.foxx/foxx` — a CI step, an agent config, an MCP registration — breaks.**
-  Replace it with `npm install foxx` (or list `foxx` in your own
+  Replace it with `npm install foxx-engine` (or list `foxx` in your own
   `package.json`) and `npx foxx …`; the package's `bin` is `foxx`.
 - ⚠ **The "a clone with nothing installed still answers" promise is
   withdrawn.** Node needs one package install first; after it, the reader is

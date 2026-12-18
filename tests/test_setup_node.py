@@ -1,7 +1,7 @@
 """`foxx setup` writes NO Node reader — W-292 (Arpit, 2026-10-21).
 
 *"If somebody wants to install it, they can install it using npm. That means
-`npm install foxx`. And that will be the only way to install the node
+`npm install foxx-engine`. And that will be the only way to install the node
 package for foxx."*
 
 This file asserted the opposite until then — that setup vendored the bundle into
@@ -202,7 +202,7 @@ def test_doctor_passes_a_repo_with_no_node_reader(tmp_path):
     _setup(tmp_path)
     check = health._node_reader(tmp_path)
     assert check.ok
-    assert "npm install foxx" in check.detail
+    assert "npm install foxx-engine" in check.detail
 
 
 def test_doctor_warns_on_a_leftover_and_names_the_fix(tmp_path):

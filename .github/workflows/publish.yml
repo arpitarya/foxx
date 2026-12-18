@@ -266,7 +266,7 @@ jobs:
     # appeared under the repository's Deployments; this is what shows them.
     environment:
       name: npm
-      url: https://www.npmjs.com/package/foxx
+      url: https://www.npmjs.com/package/foxx-engine
 
     steps:
       - uses: actions/checkout@v5

@@ -10,7 +10,7 @@ feature: the rationale, history and reopen-trigger of L10
 owns: []
 laws: [L10]
 timestamp: 2026-09-12T00:00:00Z
-content_sha: 39fdf57e79d375c1814b7b5a41b02dfa270cbcdc2d469d49c689902e1ec4a00b
+content_sha: 152710b1d91af56b74843fcef5e4ed667e81cfc6c45123a6785fc61bdb33eaef
 ---
 
 # SR-LAW-10 — L10 — the consumer is served build output, never source
@@ -40,7 +40,7 @@ and before this record each one decided for itself.
 
 | what a consumer got BEFORE 2026-09-12 | what L10 requires — ✅ **all of it ships** |
 |---|---|
-| `.foxx/node/src/**` — 30+ readable `.mjs` modules, vendored by `foxx setup` | one generated `foxx.mjs` — vendored into `.foxx/node/` from 2026-09-12, and **since W-292 (Arpit, 2026-10-21) installed from npm alone** (`npm install foxx`); `foxx setup` vendors nothing and removes what it once wrote |
+| `.foxx/node/src/**` — 30+ readable `.mjs` modules, vendored by `foxx setup` | one generated `foxx.mjs` — vendored into `.foxx/node/` from 2026-09-12, and **since W-292 (Arpit, 2026-10-21) installed from npm alone** (`npm install foxx-engine`); `foxx setup` vendors nothing and removes what it once wrote |
 | npm `foxx`: `exports: {".": "./src/index.mjs"}`, `files` carries `"src"` | the bundle is the export; `files` drops `src` |
 | `.foxx/decoders/*.py` | ✅ **exempt** — the consumer writes these |
 | `.foxx/fetchers/*.py` | ✅ **exempt** — the consumer writes these |
@@ -64,7 +64,7 @@ concatenation satisfies it. Minification is a separate, ungated choice.
 quoted in [SR-NODE-SEARCH](0153_node-search.md) decision 14 (**W-149**, closed;
 its file is deleted, per OPEN-WORK rule 2, so it is named and never cited). The
 bundle is a release artefact built once in foxx's own pipeline. Since W-292
-(Arpit, 2026-10-21 — *"`npm install foxx` … will be the only way to
+(Arpit, 2026-10-21 — *"`npm install foxx-engine` … will be the only way to
 install the node package for foxx"*) it ships in **one** distribution, the npm
 package; no PyPI wheel carries it. A consumer runs no build step; that is what
 [L5](0007_LAW-5-offline-by-default.md) is owed.
@@ -125,7 +125,7 @@ Amending a law needs Arpit's ruling, named in this record
 
 ⚠ **This section is the 2026-09-12 history the law was written from.** Since
 W-292 (Arpit, 2026-10-21) `foxx setup` vendors nothing: the Node reader is
-`npm install foxx` and nothing else, and the code named below
+`npm install foxx-engine` and nothing else, and the code named below
 (`_packaged_node_files`, `ensure_node_reader`) is deleted.
 
 `foxx setup` vendored the Node read plane into `.foxx/node/` so a fresh clone can
@@ -273,7 +273,7 @@ case decision 2 names, not a gap.
 - **Bundle on the consumer's machine at `foxx setup` time.** Rejected by Arpit
   explicitly, 2026-09-12: *"It shouldn't be bundled at the consumer end."* It
   would put a build step — and a toolchain — inside the offline promise.
-- **Vendor nothing; make the consumer `npm install foxx`.** Rejected on
+- **Vendor nothing; make the consumer `npm install foxx-engine`.** Rejected on
   2026-09-12 as breaking [L5](0007_LAW-5-offline-by-default.md) — and ✅
   **ADOPTED by Arpit on 2026-10-21 (W-292)**: *"if somebody wants to install it,
   they can install it using npm … that will be the only way."* The L5 reading

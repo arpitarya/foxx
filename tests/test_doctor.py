@@ -1348,7 +1348,7 @@ def test_doctor_fix_writes_the_missing_file_and_then_passes(tmp_path, monkeypatc
 
 # --- the `foxx on PATH` row (SR-NODE-SEARCH R1a mitigation 3) ----------------
 #
-# The row exists because `npm i -g foxx` puts a second `foxx` on PATH with
+# The row exists because `npm i -g foxx-engine` puts a second `foxx` on PATH with
 # a DIFFERENT verb set. R1a deferred it on the reasoning "no global bin ships in
 # the first npm release"; the bin shipped on 2026-09-12 and Arpit ruled it stays,
 # so the premise is gone and the row is owed. These tests are what stop it from
@@ -1372,7 +1372,7 @@ def _fake_bin(directory, body, name=None):
 
     ⚠ **The name is platform-dependent and that is the whole of W-159's test
     half.** `which` honours PATHEXT, so an extensionless `foxx` is invisible on
-    Windows — `npm i -g foxx` writes `foxx.cmd` there. The fixture wrote the
+    Windows — `npm i -g foxx-engine` writes `foxx.cmd` there. The fixture wrote the
     Unix shape unconditionally, the Windows job could not resolve it, and the
     test was skipped with a reason that blamed the ROW. The row was fine; the
     fixture was building a file Windows would never find.

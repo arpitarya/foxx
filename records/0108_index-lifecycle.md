@@ -8,10 +8,10 @@ status: accepted
 amended: 2026-10-13
 date: 2026-08-18
 feature: generation and update of the committed index, and the refusal that keeps its derived accelerator from diverging
-owns: [src/foxx/store@ca93af119612, node/src/store/format.mjs@fea007732a02, node/src/store/reader.mjs@6571becace7a]
+owns: [src/foxx/store@b14255047d96, node/src/store/format.mjs@fea007732a02, node/src/store/reader.mjs@6571becace7a]
 laws: [L2, L3, L4, L6]
 timestamp: 2026-08-18T00:00:00Z
-content_sha: f68fc90720b3e07b551f43e487770691a64aa002423b909a52a48dc5c2e03bbd
+content_sha: 1842f2d400b8ec80274a35650d36a367d41e42bf5cd9b743dc2e0554cde23405
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->

@@ -79,7 +79,7 @@
 <text x="330" y="892" font-size="12" fill="#4a5260">@foxx-engine/reader -- 1 package, 1 file</text>
 <text x="850" y="892" font-size="12" fill="#1d8a5e" font-weight="600">none</text>
 <line x1="60" y1="902" x2="960" y2="902" stroke="#eef0f2" stroke-width="1"/>
-<text x="80" y="922" font-size="12" fill="#14181f" font-family="ui-monospace, Menlo, monospace">npm install foxx</text>
+<text x="80" y="922" font-size="12" fill="#14181f" font-family="ui-monospace, Menlo, monospace">npm install foxx-engine</text>
 <text x="330" y="922" font-size="12" fill="#4a5260">foxx -- 1 package, 1 file (unchanged)</text>
 <text x="850" y="922" font-size="12" fill="#1d8a5e" font-weight="600">none</text>
 <circle cx="58" cy="966" r="11" fill="#3d6df2"/><text x="58" y="970" font-size="12" fill="#ffffff" font-weight="600" text-anchor="middle">3</text>

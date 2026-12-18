@@ -146,7 +146,7 @@ Rules:
 
 | | |
 |---|---|
-| **shipped** | **W-291** `foxx setup` installs the hooks + merge driver (`--no-hooks`). **W-292** the Node reader is `npm install foxx` only: setup vendors no `.foxx/node/` / `.foxx/foxx`, wires no workspace, removes exactly what an earlier setup wrote; no wheel carries a `.mjs`. **W-295** the eight policy TOMLs → `.foxx/config/` (`configfiles.py`; old address a loud error, pii says *moved*). **W-296** `foxx observers init`; setup no longer seeds `.foxx/observers/`. **W-281** `tools/quality-controls/capture-driver/` — capture template (no gpg, G1 + G3 in parallel, latency last and alone, step timing). Five worktree branches, merged on `merge-w29x` and fast-forwarded. |
+| **shipped** | **W-291** `foxx setup` installs the hooks + merge driver (`--no-hooks`). **W-292** the Node reader is `npm install foxx-engine` only: setup vendors no `.foxx/node/` / `.foxx/foxx`, wires no workspace, removes exactly what an earlier setup wrote; no wheel carries a `.mjs`. **W-295** the eight policy TOMLs → `.foxx/config/` (`configfiles.py`; old address a loud error, pii says *moved*). **W-296** `foxx observers init`; setup no longer seeds `.foxx/observers/`. **W-281** `tools/quality-controls/capture-driver/` — capture template (no gpg, G1 + G3 in parallel, latency last and alone, step timing). Five worktree branches, merged on `merge-w29x` and fast-forwarded. |
 | **evidence** | SR-MAINTENANCE d5, SR-CLI, SR-DOTFOXX (incl. d11), SR-NODE-SEARCH d13–16, SR-LAW-10 d3, SR-WORK-RELEASE, SR-DOCTOR, SR-OBSERVE d1. Tests: `test_setup_hooks.py`, `tests_e2e/test_setup_installs_hooks.py`, `test_setup_node.py`/`test_setup_workspace.py` (inverted), `tests_e2e/test_node_from_npm.py`, `test_configfiles.py`, `test_observe.py`, `test_capture_driver.py`. Merged `main`, whole: unit 7530 passed / 13 failed, then fixed down to the pre-existing W-293 pair (workflow files not placed); e2e 197 passed / 1 failed (index not yet committed). |
 | **outcome** | Landed on `main`, not pushed. 🔴 W-292 stays open: Arpit confirms two L10 rationale edits; fig-12 not redrawn. W-295's fig-02 not redrawn. W-281 DoD 5 owed by the next capture. **W-294 not merged**: half built on its branch (`c42c45ee`); merging it would leave this repo's golden exclusion (L11) unconverted. ⚠ The disk filled twice (six parallel suites). |
 
@@ -2475,7 +2475,7 @@ repository held. Decision 8a's other clause also resolved itself: `2.0.0` and
 | install from PyPI and run | `foxx 3.0.0-alpha.0` |
 | the headline breaking change, black-box | `foxx update` → `invalid choice: 'update'`, and the message lists all 22 surviving verbs |
 | the npm tarball's contents | exactly `foxx.mjs`, `package.json`, `mcp-tools.json`, `README.md` — **no `src/`**, which is [L10](../records/0012_LAW-10-bundled-output.md) holding at the registry rather than in the workflow that asserts it |
-| the npm `bin` end to end | `npm install foxx@3.0.0-alpha.0` links `foxx → ../foxx/foxx.mjs` and it runs: `foxx 3.0.0-alpha.0 (node 24.13.0)` |
+| the npm `bin` end to end | `npm install foxx-engine@3.0.0-alpha.0` links `foxx → ../foxx/foxx.mjs` and it runs: `foxx 3.0.0-alpha.0 (node 24.13.0)` |
 
 🔴 **A standing claim in this file is WRONG, and the correction is the finding.**
 The 2026-09-14 entry calls npm's `"bin[foxx]" script name foxx.mjs was invalid and
@@ -3325,7 +3325,7 @@ the same bundler here **keeps** `bin: {"foxx": "./foxx.mjs"}`, and the published
 `2.0.0-alpha.7` carries `bin: {"foxx": "foxx.mjs"}` in its registry metadata, so
 this may be npm 11.x normalising rather than dropping. **It is unverifiable
 until the stage is approved** — a staged version has no public metadata. If the
-bin is gone, `npm i -g foxx` installs no `foxx` command, which is the
+bin is gone, `npm i -g foxx-engine` installs no `foxx` command, which is the
 mitigation R1a ships and what W-159 already concerned itself with. ⚠ **W-159
 closed 2026-09-14** (archived at
 [`archive/open/W-159-windows-shadowing-row.md`](../archive/open/W-159-windows-shadowing-row.md),

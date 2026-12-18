@@ -8,7 +8,7 @@
 No server · no API key · no model · zero dependencies · offline by default
 
 [![PyPI](https://img.shields.io/pypi/v/foxx?label=pypi&color=3b82f6)](https://pypi.org/project/foxx/)
-[![npm](https://img.shields.io/npm/v/foxx?label=npm&color=3b82f6)](https://www.npmjs.com/package/foxx)
+[![npm](https://img.shields.io/npm/v/foxx-engine?label=npm&color=3b82f6)](https://www.npmjs.com/package/foxx-engine)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-3b82f6)](https://pypi.org/project/foxx/)
 [![Node 22+](https://img.shields.io/badge/node-22%2B-3b82f6)](node/README.md)
 [![Dependencies: 0](https://img.shields.io/badge/dependencies-0-16a34a)](pyproject.toml)
@@ -157,7 +157,7 @@ git add .foxx foxx.toml && git commit -m "Add foxx index"
 
 Your teammates, their editors, your CI and their agents now get the same answers from a plain `git clone`.
 
-> **No Python?** `npm install foxx`, then `npx foxx find rollback` (Node ≥ 22). The Node reader ranks and answers; ingest is Python.
+> **No Python?** `npm install foxx-engine`, then `npx foxx find rollback` (Node ≥ 22). The Node reader ranks and answers; ingest is Python.
 
 ### Connect your agent
 

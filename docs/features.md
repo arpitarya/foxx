@@ -79,7 +79,7 @@ That's it. Your teammates, their editors, your CI and their agents now get the s
 - **`foxx ingest`** reports what it did: `ingested 3 docs (3 changed, 0 carried forward), 0 not indexed, 0 skipped, 3 shards written`.
 - **`foxx doctor`** checks the setup. It's read-only and offline.
 
-> **No Python on the machine?** Install the single-file, zero-dependency Node reader from npm: `npm install foxx`, then `npx foxx find rollback` (Node ≥ 22; the package's `bin` is `foxx`). The Node reader ranks and answers; ingest is Python. A repository pins it by listing `foxx` in its own `package.json`.
+> **No Python on the machine?** Install the single-file, zero-dependency Node reader from npm: `npm install foxx-engine`, then `npx foxx find rollback` (Node ≥ 22; the package's `bin` is `foxx`). The Node reader ranks and answers; ingest is Python. A repository pins it by listing `foxx` in its own `package.json`.
 
 > **A machine that only reads, or only writes?** foxx ships as four packages on one version. `foxx` is all of them. `foxx-reader` ranks and answers, `foxx-writer` ingests and keeps the index current, and `foxx-core` is what both share. A verb from a package you didn't install is refused by name.
 

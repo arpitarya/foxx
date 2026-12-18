@@ -11,7 +11,7 @@ feature: how a release reaches two registries, how the version stays equal acros
 owns: [scripts/check-version-parity.py@5c012ae51572, scripts/law-gate.py@cebe05bc9329, scripts/smoke.py@5dbdaff61e44, scripts/withdraw.sh@f64d86151411, tests/test_law_gate.py@2285f1a15ca8, tests/test_version_parity.py@14a0365143af, scripts/ci-key.py@bb8d2f1f515e, tests/test_ci_key.py@d3657f4fa7a8, packages@2f3b6d3402f9, scripts/npm-scoped.py@f7b717ef9be6]
 laws: []
 timestamp: 2026-10-21T00:00:00Z
-content_sha: a841afd26f2e44908807cb7176cf33523bf43d7b4c5cf4924b435e7064c733a4
+content_sha: 49a38b99efb245127020f9a68e3ec8ec2b5874d77f9e61262b745738ddbb56b7
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -315,7 +315,7 @@ rather than a string somebody might forget to edit.
     | PyPI | `foxx-reader` | the reader layer; depends on `foxx-core` | `packages/foxx-reader/` — wheel |
     | PyPI | `foxx-writer` | the writer layer and `foxx-merge-index`; depends on `foxx-core`. **No Node bundle** since W-292 (Arpit, 2026-10-21) — it carried one at `foxx/templates/node/` until then | `packages/foxx-writer/` — wheel |
     | PyPI | `foxx` | the engine layer; depends on the three — **installs what it installed before** | the root — sdist + wheel |
-    | npm | `foxx` | the Node reader bundle — **the only place it ships**: `npm install foxx` is the one way to install the Node reader (W-292) | `node/dist/` |
+    | npm | `foxx-engine` | the Node reader bundle — **the only place it ships**: `npm install foxx-engine` is the one way to install the Node reader (W-292) | `node/dist/` |
     | npm | `@foxx-engine/reader` | the same bundle under the scope | `scripts/npm-scoped.py` |
     | PyPI | `foxx-decoder-json` · `-config` · `-html` · `-sheet` · `-office` · `-pdf` · `-xml` · `-svg` · `-drawio` · `-image` · `-mail` · `-rtf` | twelve decoder packages; each depends on `foxx-core`, and `-html`/`-sheet`/`-office` on `foxx-extension-table` | `packages/foxx-decoder-*/` — wheel |
     | PyPI | `foxx-fetcher-http` · `foxx-fetcher-cdp` | the two fetchers; **depend on nothing**, import nothing from foxx | `packages/foxx-fetcher-*/` — wheel |

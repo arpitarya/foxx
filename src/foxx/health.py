@@ -2349,7 +2349,7 @@ def _node_reader(root: Path) -> Check:
     """Is a Node reader an earlier `foxx setup` vendored still in this repository?
 
     🔴 **Since W-292 (Arpit, 2026-10-21) the Node reader installs from npm
-    alone** — `npm install foxx` — and `foxx setup` writes nothing for it.
+    alone** — `npm install foxx-engine` — and `foxx setup` writes nothing for it.
     **A repository with no Node reader is the normal state**, so the row passes.
     It warns on a leftover `.foxx/node/` or `.foxx/foxx` from a setup before then:
     a vendored bundle frozen at the version that wrote it, which nothing
@@ -2363,7 +2363,7 @@ def _node_reader(root: Path) -> Check:
     found = foxxdir.vendored_leftovers(root)
     if not found:
         return Check(
-            "node reader", True, "none vendored - `npm install foxx` installs one", level="warn"
+            "node reader", True, "none vendored - `npm install foxx-engine` installs one", level="warn"
         )
     names = ", ".join(
         f"{p.relative_to(root).as_posix()}{'/' if p.is_dir() else ''}" for p in found
@@ -2372,7 +2372,7 @@ def _node_reader(root: Path) -> Check:
         "node reader",
         False,
         f"{names} left by an earlier `foxx setup` - run `foxx setup` to remove "
-        "(the Node reader is `npm install foxx` now)",
+        "(the Node reader is `npm install foxx-engine` now)",
         level="warn",
     )
 
@@ -2427,7 +2427,7 @@ def _is_node_shim(path: Path) -> bool:
 def _foxx_on_path() -> Check:
     """Which `foxx` does this shell resolve -- Python's, or the Node reader's?
 
-    **SR-NODE-SEARCH R1a mitigation 3.** `npm i -g foxx` puts a `foxx` on
+    **SR-NODE-SEARCH R1a mitigation 3.** `npm i -g foxx-engine` puts a `foxx` on
     PATH beside Python's, **with a different verb set**, and whichever resolves
     first wins. So `foxx ingest` can answer *"this only reads"* on a machine
     where Python foxx is installed and would have worked.

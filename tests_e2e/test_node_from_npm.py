@@ -1,6 +1,6 @@
-"""The Node reader as a consumer installs it: `npm install foxx` (W-292).
+"""The Node reader as a consumer installs it: `npm install foxx-engine` (W-292).
 
-Arpit, 2026-10-21: *"`npm install foxx` … will be the only way to install
+Arpit, 2026-10-21: *"`npm install foxx-engine` … will be the only way to install
 the node package for foxx."* So this is the one Node install path, exercised end
 to end: Python's `foxx setup` + `foxx ingest` make a repository (and write no
 Node), the published payload is built exactly as `publish.yml` builds it and
@@ -79,7 +79,7 @@ def test_npm_install_foxx_engine_then_npx_foxx_answers(tmp_path):
     assert packed.returncode == 0, packed.stderr
     tarball = next(tmp_path.glob("foxx-*.tgz"))
 
-    # 3. `npm install foxx` — from the tarball, offline.
+    # 3. `npm install foxx-engine` — from the tarball, offline.
     (repo / "package.json").write_text(json.dumps({"name": "consumer", "private": True}) + "\n",
                                        encoding="utf-8")
     installed = _npm("install", "--offline", "--no-save", str(tarball), cwd=repo, env=env)

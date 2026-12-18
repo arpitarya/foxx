@@ -682,7 +682,7 @@ as Python does — until 2026-09-12 it did not, and this repository disagreed on
 
 The consumer sees Node as **one generated file**, `foxx.mjs`, built at publish
 (L10): 244 KB where the vendored source tree had been 44–47 files. Since W-292
-(2026-10-21) it ships on npm alone — `npm install foxx` is the one way to
+(2026-10-21) it ships on npm alone — `npm install foxx-engine` is the one way to
 install it; `foxx setup` no longer vendors it into `.foxx/node/`, and Figure 12's
 `.foxx/node/foxx.mjs` label predates that. The Python side is served the same way — installed by pip,
 with `.foxx/decoders/` and `.foxx/fetchers/` the readable exceptions.

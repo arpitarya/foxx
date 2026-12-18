@@ -380,7 +380,7 @@ def ensure_layout(root: Path) -> list[Path]:
 
     🔴 **It writes no Node reader** (W-292, Arpit 2026-10-21). Until then this
     function vendored `.foxx/node/` and the `.foxx/foxx` shim at the head of every
-    ingest; the reader now installs from npm alone (`npm install foxx`),
+    ingest; the reader now installs from npm alone (`npm install foxx-engine`),
     and a copy an earlier setup left behind is removed by `foxx setup` — never
     here, because ingest must not edit committed files outside its plane
     (SR-NODE-SEARCH).
@@ -402,7 +402,7 @@ def ensure_layout(root: Path) -> list[Path]:
 # Until 4.1.x `foxx setup` wrote the Node reader into the consumer's tree:
 # `.foxx/node/` (the bundle and its sidecars, or a workspace manifest) and the
 # `.foxx/foxx` shim. **Neither is written any more**: the Node reader is
-# installed by `npm install foxx` and nothing else. These two names stay
+# installed by `npm install foxx-engine` and nothing else. These two names stay
 # only so `foxx setup` can remove what it once wrote and `foxx doctor` can say a
 # leftover is there -- they are the paths of a migration, not of a layout.
 # ---------------------------------------------------------------------------

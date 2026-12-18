@@ -17,7 +17,7 @@ consumer drops into `.foxx/fetchers/` or `.foxx/decoders/` still overrides the
 package of the same name (P8).
 
 **`foxx setup` writes no Node reader** (W-292, Arpit 2026-10-21): the reader is
-installed by `npm install foxx` and nothing else. What an earlier setup
+installed by `npm install foxx-engine` and nothing else. What an earlier setup
 vendored — `.foxx/node/`, the `.foxx/foxx` shim, a `.foxx/node` workspace entry — is
 removed here, exactly that set and nothing more (`remove_vendored_reader`).
 
@@ -1510,7 +1510,7 @@ def _vendored_files(target: Path) -> "frozenset[str]":
     deps = meta.get("dependencies")
     if meta.get("name") == "foxx-reader" and isinstance(deps, dict) and "foxx" in deps:
         return _SHAPE_C
-    if meta.get("name") == "foxx" and isinstance(meta.get("bin"), dict) and not deps:
+    if meta.get("name") in ("foxx", "foxx-engine") and isinstance(meta.get("bin"), dict) and not deps:
         return _SHAPE_A
     return frozenset()
 
@@ -1945,7 +1945,7 @@ def cmd_setup(args) -> int:
             "`foxx observers init` creates it when you want one)"
         )
     for rel in report.removed:
-        print(f"  removed {rel} (an earlier setup vendored it; the Node reader is `npm install foxx` now)")
+        print(f"  removed {rel} (an earlier setup vendored it; the Node reader is `npm install foxx-engine` now)")
     for rel in report.unwired:
         print(f"  updated {rel} (removed the {WORKSPACE_MEMBER} workspace entry an earlier setup added)")
     for note in report.left:

@@ -7,13 +7,13 @@ is `foxx`; the package is `foxx`** — `foxx` was taken on npm in 2016.
 
 ## Install it
 
-**`npm install foxx` is the one way to install the Node reader.** The
+**`npm install foxx-engine` is the one way to install the Node reader.** The
 Python package does not carry it and `foxx setup` does not write it into your
 repository. Setups through 4.1.0 vendored a copy into `.foxx/node/` and a
 `.foxx/foxx` shim; the next `foxx setup` removes both, and only what it wrote.
 
 ```console
-$ npm install foxx            # or add "foxx" to your package.json
+$ npm install foxx-engine            # or add "foxx-engine" to your package.json
 $ npx foxx find rollback
 $ npx foxx ask "how do we roll back a release" --band
 $ npx foxx answer "retry policy" --json

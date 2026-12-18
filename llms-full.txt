@@ -47,7 +47,7 @@ Source: https://raw.githubusercontent.com/arpitarya/foxx/main/README.md
 No server · no API key · no model · zero dependencies · offline by default
 
 [![PyPI](https://img.shields.io/pypi/v/foxx?label=pypi&color=3b82f6)](https://pypi.org/project/foxx/)
-[![npm](https://img.shields.io/npm/v/foxx?label=npm&color=3b82f6)](https://www.npmjs.com/package/foxx)
+[![npm](https://img.shields.io/npm/v/foxx-engine?label=npm&color=3b82f6)](https://www.npmjs.com/package/foxx-engine)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-3b82f6)](https://pypi.org/project/foxx/)
 [![Node 22+](https://img.shields.io/badge/node-22%2B-3b82f6)](node/README.md)
 [![Dependencies: 0](https://img.shields.io/badge/dependencies-0-16a34a)](pyproject.toml)
@@ -196,7 +196,7 @@ git add .foxx foxx.toml && git commit -m "Add foxx index"
 
 Your teammates, their editors, your CI and their agents now get the same answers from a plain `git clone`.
 
-> **No Python?** `npm install foxx`, then `npx foxx find rollback` (Node ≥ 22). The Node reader ranks and answers; ingest is Python.
+> **No Python?** `npm install foxx-engine`, then `npx foxx find rollback` (Node ≥ 22). The Node reader ranks and answers; ingest is Python.
 
 ### Connect your agent
 
@@ -4044,7 +4044,7 @@ and before this record each one decided for itself.
 
 | what a consumer got BEFORE 2026-09-12 | what L10 requires — ✅ **all of it ships** |
 |---|---|
-| `.foxx/node/src/**` — 30+ readable `.mjs` modules, vendored by `foxx setup` | one generated `foxx.mjs` — vendored into `.foxx/node/` from 2026-09-12, and **since W-292 (Arpit, 2026-10-21) installed from npm alone** (`npm install foxx`); `foxx setup` vendors nothing and removes what it once wrote |
+| `.foxx/node/src/**` — 30+ readable `.mjs` modules, vendored by `foxx setup` | one generated `foxx.mjs` — vendored into `.foxx/node/` from 2026-09-12, and **since W-292 (Arpit, 2026-10-21) installed from npm alone** (`npm install foxx-engine`); `foxx setup` vendors nothing and removes what it once wrote |
 | npm `foxx`: `exports: {".": "./src/index.mjs"}`, `files` carries `"src"` | the bundle is the export; `files` drops `src` |
 | `.foxx/decoders/*.py` | ✅ **exempt** — the consumer writes these |
 | `.foxx/fetchers/*.py` | ✅ **exempt** — the consumer writes these |
@@ -4068,7 +4068,7 @@ concatenation satisfies it. Minification is a separate, ungated choice.
 quoted in [SR-NODE-SEARCH](0153_node-search.md) decision 14 (**W-149**, closed;
 its file is deleted, per OPEN-WORK rule 2, so it is named and never cited). The
 bundle is a release artefact built once in foxx's own pipeline. Since W-292
-(Arpit, 2026-10-21 — *"`npm install foxx` … will be the only way to
+(Arpit, 2026-10-21 — *"`npm install foxx-engine` … will be the only way to
 install the node package for foxx"*) it ships in **one** distribution, the npm
 package; no PyPI wheel carries it. A consumer runs no build step; that is what
 [L5](0007_LAW-5-offline-by-default.md) is owed.
@@ -4129,7 +4129,7 @@ Amending a law needs Arpit's ruling, named in this record
 
 ⚠ **This section is the 2026-09-12 history the law was written from.** Since
 W-292 (Arpit, 2026-10-21) `foxx setup` vendors nothing: the Node reader is
-`npm install foxx` and nothing else, and the code named below
+`npm install foxx-engine` and nothing else, and the code named below
 (`_packaged_node_files`, `ensure_node_reader`) is deleted.
 
 `foxx setup` vendored the Node read plane into `.foxx/node/` so a fresh clone can
@@ -4277,7 +4277,7 @@ case decision 2 names, not a gap.
 - **Bundle on the consumer's machine at `foxx setup` time.** Rejected by Arpit
   explicitly, 2026-09-12: *"It shouldn't be bundled at the consumer end."* It
   would put a build step — and a toolchain — inside the offline promise.
-- **Vendor nothing; make the consumer `npm install foxx`.** Rejected on
+- **Vendor nothing; make the consumer `npm install foxx-engine`.** Rejected on
   2026-09-12 as breaking [L5](0007_LAW-5-offline-by-default.md) — and ✅
   **ADOPTED by Arpit on 2026-10-21 (W-292)**: *"if somebody wants to install it,
   they can install it using npm … that will be the only way."* The L5 reading
@@ -6436,6 +6436,11 @@ every command and flag. The handbook's registry trigger said *"a verb … change
   handbook row — and the test names whichever is missing.
 - The generator imports the CLI, so it runs on the engine's Python (L7), not on
   a bare `python3` older than 3.12.
+- **2026-12-18, recorded late:** W-307 phase 2 (`063d4e27a`, 2026-12-16) added
+  `worktrees` to `scripts/gen-commands.py`'s GROUPS and EXAMPLES — the edit this
+  law requires of a new command — without touching this record in that commit.
+  The change stands; `records/RULE-SINCE`'s eighth entry moves the freshness
+  baseline past it.
 
 ### Alternatives considered
 
