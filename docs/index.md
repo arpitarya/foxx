@@ -4,6 +4,8 @@ okf_version: "0.1"
 
 # Fux docs — knowledge bundle root (v0.30 rebuild)
 
+> **fux** is pronounced **"fox"**. It is the index for the playbook of how an AI agent should work.
+
 The bundle is **`docs/` + `records/` + `work/`**, and this index spans all three. It was one tree
 until 2026-08-18; the split does not change the bundle, only its shape:
 
@@ -96,6 +98,9 @@ docs/               WHAT THE PROJECT IS
   GLOSSARY.md       every recurring term, defined once
   commands.md                   every command, every flag, usage examples — generated from the CLI (L17)
   how-fux-is-used.md            the five usage stories — the README's long form, for marketing and adoption
+  why-fux.md                    plain words, fux vs grep, measured results, who it is for, the FAQ — moved out of the README 2026-12-16
+  features.md                   what fux does in full: who reads it, setup, agents, packages, formats, commands — moved out of the README 2026-12-16
+  under-the-hood.md             diagrams, the laws, security, roadmap, status, contributor reading order — moved out of the README 2026-12-16
   publish-an-index-package.md   the package author's recipe: ingest, `fux pack`, ship
   index.md          the OKF bundle root — this file
 src/fux/            the engine — every component claimed in records/README.md

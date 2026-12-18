@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "fux-engine"
 dynamic = ["version"]
-description = "Fux — rank your written knowledge (decisions, runbooks, specs, wikis) from a small index committed to git; fetch content from the systems that own it; verify freshness at answer time."
+description = "fux (pronounced \"fox\") — the index for the playbook of how an AI agent should work: your decisions, rules and runbooks, ranked and cited from a small index committed to git, with freshness verified at answer time."
 readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "MIT" }

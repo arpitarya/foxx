@@ -1,6 +1,6 @@
 # fux-core
 
-Part of [fux](https://github.com/arpitarya/fux) — rank your written knowledge
+Part of [fux](https://github.com/arpitarya/fux) (pronounced "fox") — rank your written knowledge
 from a small index committed to git; fetch content from the systems that own
 it; verify freshness at answer time.
 

@@ -5,6 +5,8 @@ description: "How a package author ships a docs index: sources.yaml, fux ingest,
 
 # Publish an index package
 
+> **fux** is pronounced **"fox"**. It is the index for the playbook of how an AI agent should work.
+
 You maintain documentation (or a library's docs) and want consumers to search it
 with `fux` without copying a corpus. You ship the **index**, not the content: a
 small segment of data files in a PyPI wheel **and** an npm tarball. Consumers pin

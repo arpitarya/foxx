@@ -5,8 +5,10 @@ description: "How fux is used, told as five short stories — a developer at the
 
 # How fux is used
 
-**One idea, five ways in.** This page is the long form of the README's *Who
-searches it* table. It exists so that anyone describing fux — in a README, a
+> **fux** is pronounced **"fox"**. It is the index for the playbook of how an AI agent should work.
+
+**One idea, five ways in.** This page is the long form of the *Who searches it*
+table in [What fux does](features.md#who-searches-it). It exists so that anyone describing fux — in a README, a
 blog post, a talk, a sales call — tells the same true story, and so that a
 reader deciding whether to adopt it can see themselves in one of the five.
 
@@ -272,8 +274,8 @@ filed run (see [`work/regression/`](../work/regression/README.md)):
   are silent;
 - zero dependencies, nothing hosted, offline by default, PII redacted before
   commit;
-- the numbers in the README's *Measured, not assumed* section, exactly as
-  written there.
+- the numbers in *Measured, not assumed* in [Why fux](why-fux.md#measured-not-assumed),
+  exactly as written there.
 
 **Claims never to make:** semantic search, code search, anything above
 10 000 documents, and anything in this page marked *in build* described as
@@ -281,7 +283,8 @@ shipped.
 
 ## Where to go next
 
-- [`README.md`](../README.md) — the front door, with the quickstart.
+- [`README.md`](../README.md) — the front door: the playbook, a week with it, and how to use it.
+- [What fux does](features.md) and [Why fux](why-fux.md) — the detail the README links to.
 - [Publish an index package](publish-an-index-package.md) — the author's
   recipe for Story 4.
 - [The paper](paper/the-fux-index-paper.md) — the architecture of record.

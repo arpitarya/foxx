@@ -1,5 +1,7 @@
 # fux-engine — the Node read plane
 
+> **fux** is pronounced **"fox"**. It is the index for the playbook of how an AI agent should work.
+
 Read a [fux](https://github.com/arpitarya/fux) index from Node. **The command
 is `fux`; the package is `fux-engine`** — `fux` was taken on npm in 2016.
 

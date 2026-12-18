@@ -9,6 +9,8 @@ description: "Every fux command — what it does, its arguments and every flag �
 
 # fux commands
 
+> **fux** is pronounced **"fox"**. It is the index for the playbook of how an AI agent should work.
+
 **Every command fux has, generated from the CLI itself** — so this page always
 matches the code ([law L17](../records/0019_LAW-17-the-docs-are-maintained.md)).
 For *why* each command exists and how the pieces fit, read the

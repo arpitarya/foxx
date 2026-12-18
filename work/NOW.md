@@ -12,11 +12,10 @@ Rule: [SR-WORK-NOW](../records/0069_WORK-now.md).
 
 | session | surface | started | working on |
 |---|---|---|---|
-| a0fcc2d3-a588-4cd0-a00f-a03730c0d568 | Claude Code | 2026-12-16 10:09 | W-306 built (landing waits on gen-commands.py); W-307 phase 1 in worktree |
+| 8a8e6fb3-0776-41b1-8aac-947d2cfe5ed2 | Claude Code | 2026-12-17 21:36 | W-307 phase 4 (pending lane) — landed as d234a46a; phase 5 (docs, register's Node twin) not started |
 
 ## Resources this session created
 
 | kind | where | host | session | created |
 |---|---|---|---|---|
-| worktree | `/Users/arpitarya/my_programs/fux/.claude/worktrees/W-307` | Arpits-MacBook | a0fcc2d3-a588-4cd0-a00f-a03730c0d568 | 2026-12-16 |
-| worktree | `/Users/arpitarya/my_programs/fux/.claude/worktrees/save-20261216-111537` | Arpits-MacBook | a0fcc2d3-a588-4cd0-a00f-a03730c0d568 | 2026-12-16 |
+| worktree | `/Users/arpitarya/my_programs/fux/.claude/worktrees/W-307-p5` | Arpits-MacBook | 8a8e6fb3-0776-41b1-8aac-947d2cfe5ed2 | 2026-12-18 |

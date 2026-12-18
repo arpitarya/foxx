@@ -1,6 +1,6 @@
 # Fux
 
-> Fux ranks a repository's documentation, decisions and runbooks from a small index committed to git, fetches the cited text from the system that owns it, and verifies freshness at answer time — deterministic, offline, $0, no model in the maintenance path. Agents reach it over MCP (`fux mcp`), editors over LSP (`fux lsp`), people over the CLI.
+> fux (pronounced "fox") is the index for the playbook of how an AI agent should work. It ranks a repository's documentation, decisions and runbooks from a small index committed to git, fetches the cited text from the system that owns it, and verifies freshness at answer time — deterministic, offline, $0, no model in the maintenance path. Agents reach it over MCP (`fux mcp`), editors over LSP (`fux lsp`), people over the CLI.
 
 ## Overview
 

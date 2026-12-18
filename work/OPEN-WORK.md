@@ -23,14 +23,20 @@ here. Read that record before changing anything below it.
 
 | what he decides | filed | age |
 |---|---|---|
+| 🔴 **W-307 landing** — phase 5 (docs, close) waits on main's uncommitted `work/OPEN-WORK.md`, `work/NOW.md`, `work/open/W-309-session-cleanup.md`: run `lockmaster save -m "W-309: file the cleanup item" work/OPEN-WORK.md work/NOW.md work/open/W-309-session-cleanup.md`, then it lands by itself | 2026-12-18 | 0 d |
+| ↳ **blocks:** W-307 closing (code and records are on main; only the docs and the queue row wait) | | |
+| 🔴 **W-309** — keep or drop each worktree in [the item](open/W-309-session-cleanup.md): removing it would lose data (SR-WORK-CLEANUP decision 3) | 2026-12-17 | 0 d |
+| ↳ **blocks:** nothing else in the queue | | |
 | 🔴 **W-258** — **on hold by his word** (2026-10-25, again): say when to run §1 (vanishing source, ~20 min) and §2 (a real 429). §3 parked as B-274. [the item](open/W-258-live-network-captures.md) | 2026-10-04 | 73d |
 | ↳ **blocks:** nothing else in the queue | | |
 
 ---
 
-## Open items (10)
+## Open items (11)
 
-### fux build (1)
+### fux build (2)
+
+- 🔴 **W-309** · `arpit` — Worktrees left by session a0fcc2d3-a588-4cd0-a00f-a03730c0d568 would lose data if removed. Filed by now-ledger.py (Claude Code). [detail](open/W-309-session-cleanup.md)
 
 - 🟢 **W-307** · `agent` — fux across worktrees: never index another checkout, your own edits win, main shows unmerged changes as "pending", one local config names them. All ruled; ready to build. **Opus.** Filed by Arpit (Claude Code). [detail](open/W-307-worktrees.md)
 

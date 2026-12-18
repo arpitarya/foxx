@@ -1,5 +1,7 @@
 # Contributing to fux
 
+> **fux** is pronounced **"fox"**. It is the index for the playbook of how an AI agent should work.
+
 Thanks for helping. **The most useful contribution is a failing query:** the question, the document that should have answered it, and what fux returned instead.
 
 ---

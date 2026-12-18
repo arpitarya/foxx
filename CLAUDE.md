@@ -1,6 +1,7 @@
 # CLAUDE.md — coding-agent guide for the Fux engine (v0.30 rebuild)
 
-Fux ranks organizational knowledge — documentation, decisions, runbooks — from
+**fux is pronounced "fox".** It is the index for the playbook of how an AI agent
+should work. Fux ranks organizational knowledge — documentation, decisions, runbooks — from
 a **small index committed to git**, fetches content from the systems that own
 it, and verifies freshness at answer time. Agents get ranked, cited answers;
 nothing about the corpus is copied, and no model sits anywhere in the
@@ -326,6 +327,12 @@ once in [SR-WORK-OKF](records/0061_WORK-okf.md), enforced by
   a date per row, bumped in the same change — are
   [SR-WORK-REGISTRY](records/0067_WORK-registry.md)'s, and
   the table is §3 of that record — `work/DOC-REGISTRY.md` is retired.
+
+**fux is pronounced "fox", and it is the index for the playbook of how an AI
+agent should work.** Every public doc says the first once near its top; the
+README sells the playbook, tells the story, then shows how to use it, and links
+out for the rest — [SR-WORK-DOCS](records/0059_WORK-docs.md) decision 15
+(Arpit, 2026-12-16).
 
 **The shared memory between sessions is [`work/`](work/README.md)**; `docs/`
 holds what the project *is*. Read [`work/README.md`](work/README.md) once; it is

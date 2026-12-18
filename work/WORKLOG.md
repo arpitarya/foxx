@@ -28,6 +28,14 @@ play: the worklog is the granular, per-exchange trail.
 
 
 
+## 2026-12-18 — the docs sell the playbook; fux is pronounced "fox"  ·  Cowork (Opus 5.5)
+
+- **Asked (Arpit, voice, 2026-12-16, then "go ahead and do it"):** say everywhere that fux is pronounced "fox"; market it as *the index for the playbook of how an AI agent should work*; explain the playbook (no skill or agent per job, chat normally, a mistake is written down once and not repeated); the README sells the pitch, tells a story with prompts and examples **inside the README**, keeps the diagrams, shows how to use it, and links out for everything else.
+- **Done:** README rewritten (pitch → *A week with the playbook* → how it was thought through → diagram → how to use it → links). The story's output is real: a throwaway repo with one runbook, run through this tree's `fux` under Python 3.12. Everything the README held is moved, not deleted, into `docs/why-fux.md`, `docs/features.md`, `docs/under-the-hood.md` (links re-rooted; the six diagram PNGs shown inline there). Pronounced-"fox" line: node, vscode and all 18 package READMEs, `docs/` guides, the paper, the handbook cover, `commands.md` (in its generator), CONTRIBUTING. New lead line in `pyproject.toml`, `node/package.json` and `gen-llms.py`'s summary.
+- **Records:** SR-WORK-DOCS decision 15 (the ruling; 0059 restamped). **`CLAUDE.md` changed, said out loud (d7):** its opening line and §Documentation carry the pronunciation and the pitch. Registry: 8 rows bumped, 3 created (0067 restamped).
+- **Not done, on purpose:** records and `work/` documents (internal; many frozen by law) and `AGENTS.md`/the shipped agent templates (consumer-facing bytes from `src/fux/templates/`, a separate change). Nothing committed — a Cowork session does not land on `main`; lockmaster rebuilds `llms*.txt` at landing.
+- **Landing note:** commit with `no SR affected` — `test_sr_freshness` names the package READMEs, `gen-*.py` and `node/package.json` as owned components, and this change is wording only. Green here: doc links, registry, OKF bundle, commands doc, CLAUDE.md laws/golden, SR hashes (591). `test_llms`' end-to-end verb test is red on this VM only because the declared decoder packages are not installed.
+
 ## 2026-12-17 — W-307 phase 4 built: the pending lane  ·  Claude Code (Sonnet 5.5)
 
 - **Asked:** the same *"Implement all open items till closure."* W-309 and W-258 stay Arpit's; W-281 still needs a timed capture.

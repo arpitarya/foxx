@@ -1,5 +1,7 @@
 # Fux for VS Code
 
+> **fux** is pronounced **"fox"**. It is the index for the playbook of how an AI agent should work.
+
 Your repository's [fux](https://github.com/arpitarya/fux) index, in the editor.
 It works in every workspace folder that has a committed `.fux/index/`.
 

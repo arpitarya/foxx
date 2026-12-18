@@ -10,6 +10,8 @@ supersedes: archive/paper/the-fux-index-paper-v0.2.md
 
 # The Fux Index: Index-and-Refer Retrieval over Git-Carried Knowledge
 
+> **fux** is pronounced **"fox"**. It is the index for the playbook of how an AI agent should work.
+
 **Arpit Arya** · drafted with Claude (Anthropic)
 *v1.0 — 2026-09-14 · supersedes v0.2 (2026-08-09), kept byte-for-byte at
 [`archive/paper/`](../../archive/paper/the-fux-index-paper-v0.2.md)*

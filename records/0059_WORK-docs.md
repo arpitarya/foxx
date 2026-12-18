@@ -10,7 +10,7 @@ feature: the documentation contract — form, editing authority, and the sync se
 owns: [tests/test_doc_links.py@5cf7ba56ddbd]
 laws: [L0]
 timestamp: 2026-09-14T00:00:00Z
-content_sha: 67b00300efc8393e0f20fd61f5fd0e54f38ac20a4e78689b7ac107e8dac07f3b
+content_sha: e961728f48c8e9c774079af99d980cf4da36b115f7b47eb0e5081cc12002c3e7
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -170,6 +170,27 @@ package on `main` yet"* while `fux-engine` was on PyPI, because nobody would
 14. **A `kind: process` record owns its enforcement**, and this one owns the two
     tests above — both of which had **no owner at all** until this record
     existed, so the freshness gate could not fire for either.
+
+15. **fux is pronounced "fox", and the front door sells the playbook**
+    (Arpit, 2026-12-16, standing — *"it should always mention that FUX should
+    be pronounced as fox"*; *"the README … more like selling this pitch and
+    ultimately how to use it"*).
+
+    - **The line.** Every public document — `README.md`, the package READMEs,
+      the `docs/` guides — says once, near the top, that fux is pronounced
+      "fox". Never repeated in the body.
+    - **The pitch.** fux is **the index for the playbook of how an AI agent
+      should work**: the playbook is what a team writes down (decisions,
+      rules, runbooks, lessons); people chat with their agent as usual and
+      fux hands it the right page, so no skill or custom agent is needed per
+      job; a mistake is written into the playbook once and never repeated.
+    - **The README's order.** The pitch, then the story (in the README
+      itself, with real commands and real output), then the diagram, then
+      how to use it, then links. **Everything else lives in linked docs**
+      ([why-fux](../docs/why-fux.md), [features](../docs/features.md),
+      [under-the-hood](../docs/under-the-hood.md)), never deleted.
+    - **Not covered:** records and `work/` documents (internal, and many are
+      frozen by law), and files generated from a template a consumer receives.
 
 ### Consequences
 

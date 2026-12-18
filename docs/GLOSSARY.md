@@ -5,6 +5,8 @@ description: "Recurring terms in the fux repo, defined once, alphabetical."
 
 # Glossary
 
+> **fux** is pronounced **"fox"**. It is the index for the playbook of how an AI agent should work.
+
 *Alphabetical. Each entry is short and links to the doc that owns the detail.
 New recurring term in the repo → new entry here, same change (registry
 trigger).*
