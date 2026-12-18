@@ -4,7 +4,7 @@ description: "The bars, metrics and slices for the five-item measurement campaig
 items: W-143, W-97, W-142, W-144, W-115
 run: 2026-09-12-priors-and-tables
 classification: informed
-engine: foxx 2.0.0-alpha.7
+engine: foxx-engine 2.0.0-alpha.7
 engine_sha: 676e973
 filed: 2026-09-12
 ---

@@ -5,7 +5,7 @@ ones here read only core (config, the store, the source plane, decoders); the
 reader's live in `query/health.py`, the writer's in `ingest/health.py`, and the
 engine's identifier rows in `doctor.py`, which runs all of them. **The row
 order is stated once, below, as `ROWS`**, so every install prints its rows in
-the same order `foxx` does. Doctor stays offline and read-only: it never
+the same order `foxx-engine` does. Doctor stays offline and read-only: it never
 touches a fetcher or the network ([SR-DOCTOR](../../records/0152_doctor.md)).
 """
 
@@ -2435,7 +2435,7 @@ def _foxx_on_path() -> Check:
     ⚠ **This row was deferred, and the reason it was deferred is gone.** R1a
     originally ruled *"No global bin ships in the first npm release"*, and the
     row was left unbuilt because nothing would shadow Python's `foxx`.
-    `foxx` 2.0.0-alpha.7 went to npm on 2026-09-12 **carrying the bin**,
+    `foxx-engine` 2.0.0-alpha.7 went to npm on 2026-09-12 **carrying the bin**,
     and Arpit ruled the bin stays -- so the shadowing is real and this is the
     only one of R1a's three mitigations that speaks to a person who has both
     installed and cannot tell which one they are typing. The other two
@@ -2486,7 +2486,7 @@ def _foxx_on_path() -> Check:
     return Check(
         "foxx on PATH",
         False,
-        f"{found} is the NODE reader (foxx), and it resolves before "
+        f"{found} is the NODE reader (foxx-engine), and it resolves before "
         f"{ours} - it only READS, so write verbs will refuse. Run `foxx --version` "
         "to see which you get, or call this one as `python -m foxx`",
         level="warn",
@@ -2817,7 +2817,7 @@ def _ascii(text: str) -> str:
 
 #: **The order is stated here, once, for every install** (W-282). Each row is
 #: `(layer, check)`: a core row always runs; a reader, writer or engine row runs
-#: where that layer is installed — `foxx` runs every row, in this order,
+#: where that layer is installed — `foxx-engine` runs every row, in this order,
 #: exactly as before the split, and `foxx-reader` or `foxx-writer` alone run the
 #: core rows and their own. `tests/test_package_layers.py` holds each name to
 #: the module of the layer it claims. Every check takes the root and returns a

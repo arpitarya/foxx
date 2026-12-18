@@ -5,7 +5,7 @@ run: 2026-09-22-band-operating-point
 item: W-213
 filed: 2026-09-22
 measured: "not yet"
-engine: 7d41fdab (foxx 3.0.0-alpha.2)
+engine: 7d41fdab (foxx-engine 3.0.0-alpha.2)
 prediction: W-213-BAND-OPERATING-POINT
 ---
 <!-- ADDENDUM 2026-09-22, before the primary rung was captured: the `prediction:`

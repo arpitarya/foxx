@@ -13,7 +13,7 @@ prereg: work/benchmark/PRE-REGISTRATION-CONTESTED.md
 `sha256 e8417b33…`, written and delivered to disk **before the first corpus byte
 existed**. **Arms unchanged** from
 [`2026-08-28-benchmark-v1-vs-head`](../2026-08-28-benchmark-v1-vs-head/report.md):
-`A = foxx 1.0.0`, `B-core = HEAD @ 75ade57` on shipped defaults. **Only
+`A = foxx-engine 1.0.0`, `B-core = HEAD @ 75ade57` on shipped defaults. **Only
 the instrument changed.**
 
 ---

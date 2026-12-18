@@ -341,7 +341,7 @@ def _unretrievable(root: Path, path: Path, record: dict, k: int) -> list[tuple[s
     import dataclasses
 
     # ⚠ **A guarded import of the reader** (W-282): self-retrieval RANKS, and
-    # ranking is the reader's. Wherever the reader is installed — `foxx`
+    # ranking is the reader's. Wherever the reader is installed — `foxx-engine`
     # always — this is the check it always was; on a writer-only install it
     # refuses rather than reporting every question as fine.
     try:
@@ -349,7 +349,7 @@ def _unretrievable(root: Path, path: Path, record: dict, k: int) -> list[tuple[s
     except ImportError:  # a writer-only install: nothing here can rank
         raise FoxxError(
             "`foxx enrich --check` ranks every question against the index, and ranking "
-            "is foxx-reader's — install foxx (or foxx-reader beside foxx-writer), "
+            "is foxx-reader's — install foxx-engine (or foxx-reader beside foxx-writer), "
             "or set [enrich] self_retrieval_k = 0 in .foxx/config/tune.toml"
         ) from None
     from .tune import load as load_tune

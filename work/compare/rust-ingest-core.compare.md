@@ -27,7 +27,7 @@ description: "W-305 — the ingest engine in Rust. Eight forks: R1 the order, R2
 | R5 | Analyzer | **both, held equal** | Rust's where a wheel exists (ingest and query), Python's kept for the fallback, a differential test between them; Node keeps its twin and parity test |
 | R6 | Consumer regexes | **a — `fancy-regex` where needed** | `regex` for linear-time rules, `fancy-regex` for look-around and back-references; `foxx doctor` refuses a rule neither compiles; no consumer file changes |
 | R7 | `.foxx/runtime/` build | **a — in Rust** | Node's builder and Python's are kept and held equal |
-| R8 | Packaging | **a — new `foxx-native`** | the only platform-wheel distribution; `foxx-core`, `foxx-reader`, `foxx-writer`, `foxx` stay pure Python. Needs Arpit's PyPI trusted publisher for the new name before its first publish |
+| R8 | Packaging | **a — new `foxx-native`** | the only platform-wheel distribution; `foxx-core`, `foxx-reader`, `foxx-writer`, `foxx-engine` stay pure Python. Needs Arpit's PyPI trusted publisher for the new name before its first publish |
 
 ## Consequences
 

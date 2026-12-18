@@ -35,7 +35,7 @@ One throwaway monorepo, three runs. The root manifest declares
 
 ```json
 {"name":"foxx-reader","private":true,"version":"1.0.0",
- "dependencies":{"foxx":"2.0.0-alpha.7"}}
+ "dependencies":{"foxx-engine":"2.0.0-alpha.7"}}
 ```
 
 Reproduce: [`evidence/probe.sh`](evidence/probe.sh).

@@ -98,7 +98,7 @@ the defect this ordering exists to make visible.*
   hashes). Reader and writer become separate packages over a shared core (an
   SPA backend installs only the reader, a git hook only the writer; the writer
   is Python only, the reader Python and Node — ruled 2026-10-05) while
-  `foxx` stays everything combined exactly as today, and the generation
+  `foxx-engine` stays everything combined exactly as today, and the generation
   carries the ranking knobs. Database research: SQLite is the
   format, Postgres the one hosted server. A committed SQLite file stays
   refused; a vector DB is not a store.

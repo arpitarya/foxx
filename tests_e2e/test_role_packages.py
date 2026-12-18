@@ -6,11 +6,11 @@ tree, installed with no network into fresh virtual environments.
 
 - **writer alone** ingests a fixture repository, and has no `foxx.query`;
 - **reader alone** ranks and answers from that index, has no `foxx.ingest`, and
-  its `ask` / `find` / `answer --json` are byte-identical to `foxx`'s on
+  its `ask` / `find` / `answer --json` are byte-identical to `foxx-engine`'s on
   the same repository (ruling F2: the reader's `answer` is today's, refer
   included);
 - **each refuses the other's verbs by name**, and `--help` lists only its own;
-- **foxx** is every verb, and its `--help` is the development tree's.
+- **foxx-engine** is every verb, and its `--help` is the development tree's.
 
 Wheels are built offline with `python -m hatchling build` (hatchling is a dev
 dependency) and installed with `pip --no-index` from a local directory, so the
@@ -35,7 +35,7 @@ PROJECTS = {
     "foxx-core": ROOT / "packages" / "foxx-core",
     "foxx-reader": ROOT / "packages" / "foxx-reader",
     "foxx-writer": ROOT / "packages" / "foxx-writer",
-    "foxx": ROOT,
+    "foxx-engine": ROOT,
 }
 QUERIES = ("pruning gates", "café body text", "what does B say")
 
@@ -61,7 +61,7 @@ def wheels(tmp_path_factory) -> Path:
 @pytest.fixture(scope="module")
 def envs(wheels, tmp_path_factory) -> dict[str, Path]:
     made = {}
-    for dist in ("foxx-core", "foxx-reader", "foxx-writer", "foxx"):
+    for dist in ("foxx-core", "foxx-reader", "foxx-writer", "foxx-engine"):
         env = tmp_path_factory.mktemp(dist)
         # A subprocess, not `venv.EnvBuilder` in-process: inside pytest the
         # in-process ensurepip aborted on macOS, and a user makes one this way.
@@ -149,7 +149,7 @@ def test_the_readers_output_is_the_engines(envs, ingested):
     for query in QUERIES:
         for verb in ("ask", "find", "answer"):
             mine = _foxx(envs["foxx-reader"], ingested, verb, "--json", query).stdout
-            engine = _foxx(envs["foxx"], ingested, verb, "--json", query).stdout
+            engine = _foxx(envs["foxx-engine"], ingested, verb, "--json", query).stdout
             assert mine == engine, f"{verb} {query!r}: the reader and the engine disagree"
 
 
@@ -158,7 +158,7 @@ def test_each_install_lists_only_its_own_verbs(envs, corpus):
         usage = _foxx(envs[dist], corpus, "--help").stdout
         return set(usage[usage.index("{") + 1: usage.index("}")].split(","))
 
-    core, reader, writer, engine = (verbs(d) for d in ("foxx-core", "foxx-reader", "foxx-writer", "foxx"))
+    core, reader, writer, engine = (verbs(d) for d in ("foxx-core", "foxx-reader", "foxx-writer", "foxx-engine"))
     assert core == {"tune", "output"}
     assert {"ask", "answer", "find", "build", "doctor"} <= reader and "ingest" not in reader
     assert {"ingest", "setup", "hooks", "doctor"} <= writer and "ask" not in writer
@@ -166,7 +166,7 @@ def test_each_install_lists_only_its_own_verbs(envs, corpus):
 
 
 def test_the_engines_help_is_the_development_trees(envs, corpus):
-    installed = _foxx(envs["foxx"], corpus, "--help").stdout
+    installed = _foxx(envs["foxx-engine"], corpus, "--help").stdout
     here = subprocess.run([sys.executable, "-m", "foxx.cli", "--help"], cwd=corpus,
                           capture_output=True, text=True, encoding="utf-8", check=True).stdout
     assert installed == here
@@ -175,7 +175,7 @@ def test_the_engines_help_is_the_development_trees(envs, corpus):
 def test_each_role_doctor_runs_its_own_rows(envs, ingested):
     reader = json.loads(_foxx(envs["foxx-reader"], ingested, "doctor", "--json", check=False).stdout)
     writer = json.loads(_foxx(envs["foxx-writer"], ingested, "doctor", "--json", check=False).stdout)
-    engine = json.loads(_foxx(envs["foxx"], ingested, "doctor", "--json", check=False).stdout)
+    engine = json.loads(_foxx(envs["foxx-engine"], ingested, "doctor", "--json", check=False).stdout)
     names = {k: {c["name"] for c in v["checks"]} for k, v in
              (("reader", reader), ("writer", writer), ("engine", engine))}
     assert names["reader"] < names["engine"] and names["writer"] < names["engine"]
@@ -211,7 +211,7 @@ def test_no_wheel_carries_the_node_reader(wheels):
 
 def test_the_installed_setup_writes_no_node_reader(envs, tmp_path):
     """`pip install` -> `foxx setup`: no `.foxx/node/`, no `.foxx/foxx` (W-292)."""
-    for dist in ("foxx-writer", "foxx"):
+    for dist in ("foxx-writer", "foxx-engine"):
         repo = tmp_path / dist
         repo.mkdir()
         (repo / ".git").mkdir()

@@ -11,7 +11,7 @@ feature: which sibling environment may do what — the playground, the lab and t
 owns: [tests/test_work_environments.py@1e803eae6926]
 laws: []
 timestamp: 2026-09-11T00:00:00Z
-content_sha: 3ff4257bd3b4406b2a662d264ae642d7629b27e89d315f760aea222b20ac5342
+content_sha: 883d58ad16c21febe6bfa8738de484b7ad71326b2e240ec7cfecd9b0f8e4caf7
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -204,7 +204,7 @@ ruled on 2026-09-11.
   first run, with its 1.x arm, is filed in
   [`setup/foxx-benchmark.md`](../work/setup/foxx-benchmark.md).
 - **Every benchmark run carries two installs**, so the previous major must stay
-  installable — a pinned `foxx==1.x` in its own virtualenv, per SETUP-BENCHMARK.
+  installable — a pinned `foxx-engine==1.x` in its own virtualenv, per SETUP-BENCHMARK.
 - **Easier:** Arpit can break, edit or wipe the playground without moving any
   number anywhere.
 - **Decision 1 is enforced mechanically:**

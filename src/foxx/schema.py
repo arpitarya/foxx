@@ -301,6 +301,6 @@ def load(name: str) -> Schema:
     except (OSError, ValueError, ModuleNotFoundError) as exc:
         raise FoxxError(
             f"schema {package}/{name} is missing or unreadable ({exc}). "
-            "This is a broken install, not a configuration problem — reinstall foxx"
+            "This is a broken install, not a configuration problem — reinstall foxx-engine"
         ) from exc
     return Schema(raw, origin=name)

@@ -165,7 +165,7 @@ The instrument does not exist. **Three ways to get one, and choosing is his:**
 
 | | |
 |---|---|
-| engine | `foxx` 2.0.0-alpha.7, foxx `107b5d6` |
+| engine | `foxx-engine` 2.0.0-alpha.7, foxx `107b5d6` |
 | corpus | `foxx-playground` `fece5a3`, `docs/` only — 10 documents, sha256 of sorted file digests `871c492f…` |
 | where | `~/my_programs/foxx-lab/2026-09-11-four-priors-headroom` — a **copy**; `foxx-playground` was not touched |
 | python | 3.14.3 · **os** Darwin arm64 |

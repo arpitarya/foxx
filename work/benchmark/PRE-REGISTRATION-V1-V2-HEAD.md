@@ -1,7 +1,7 @@
 ---
 type: PreRegistration
 name: PRE-REG-BENCH-V1-V2-HEAD
-description: "W-204 phase B, frozen before any number existed. Three engines — foxx 1.0.0, 2.0.1 and the frozen HEAD — on the same eight golden rungs and the same three question sets, end to end from ingest. Descriptive per set; it files no score, because the key is not open."
+description: "W-204 phase B, frozen before any number existed. Three engines — foxx-engine 1.0.0, 2.0.1 and the frozen HEAD — on the same eight golden rungs and the same three question sets, end to end from ingest. Descriptive per set; it files no score, because the key is not open."
 timestamp: 2026-09-21T00:00:00Z
 item: W-204
 status: frozen
@@ -54,8 +54,8 @@ a mixture nobody can name.
 
 | arm | what it is | install | index format it writes |
 |---|---|---|---|
-| **v1** | `foxx==1.0.0`, tag `v1.0.0`, 2026-08-22 | `uv pip install foxx-engine==1.0.0` into `foxx-lab/arms/v1` (Python 3.11.15) | `foxx.index.v1` |
-| **v2** | `foxx==2.0.1`, the release on PyPI | `uv pip install foxx-engine==2.0.1` into `foxx-lab/arms/v2` (Python 3.11.15) | `foxx.index.v2` |
+| **v1** | `foxx-engine==1.0.0`, tag `v1.0.0`, 2026-08-22 | `uv pip install foxx-engine==1.0.0` into `foxx-lab/arms/v1` (Python 3.11.15) | `foxx.index.v1` |
+| **v2** | `foxx-engine==2.0.1`, the release on PyPI | `uv pip install foxx-engine==2.0.1` into `foxx-lab/arms/v2` (Python 3.11.15) | `foxx.index.v2` |
 | **HEAD** | the frozen sha below, from this working tree | the repo's own `.venv` | `foxx.index.v4` |
 | **v1′** | arm v1, run twice on the same rung | the null control (§4) | — |
 

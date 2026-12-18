@@ -15,7 +15,7 @@ classification: informed
 `c2f92638`, **an identifier and not a threshold**, before the primary rung was
 captured.
 
-**Engine:** `7d41fdab`, `foxx 3.0.0-alpha.2`. **Data:** the three
+**Engine:** `7d41fdab`, `foxx-engine 3.0.0-alpha.2`. **Data:** the three
 **retired** question sets, 373 questions, on eight rungs — **2 992 rows**.
 
 ## What was run

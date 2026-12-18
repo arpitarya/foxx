@@ -1,4 +1,4 @@
-/** The library surface — the half of `foxx` that is not a CLI.
+/** The library surface — the half of `foxx-engine` that is not a CLI.
  *
  * Twin of `src/foxx/api.py`.
  *
@@ -6,7 +6,7 @@
  * returns the same shapes (W-107 R3). A frontend project wants this; shelling
  * out to a binary is the fallback, not the point.
  *
- *     import { open } from 'foxx'
+ *     import { open } from 'foxx-engine'
  *     const ix = await open('.')
  *     await ix.find('rollback', { top: 5 })
  *

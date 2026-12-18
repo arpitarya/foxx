@@ -8,11 +8,11 @@ status: accepted
 amended: 2026-10-24
 date: 2026-09-11
 feature: "`foxx doctor` — the read-only, offline health command and its check register"
-owns: [src/foxx/doctor.py@ecf963de7958, tests/test_doctor_register_is_complete.py@cb0298840daf, src/foxx/health.py@a0a3adc19d67, src/foxx/query/health.py@bd237137f500, src/foxx/ingest/health.py@b93b32d88e6b]
+owns: [src/foxx/doctor.py@ecf963de7958, tests/test_doctor_register_is_complete.py@cb0298840daf, src/foxx/health.py@e59317b90205, src/foxx/query/health.py@65058a7be022, src/foxx/ingest/health.py@b93b32d88e6b]
 laws: [L5, L9]
 ratifies: "Arpit, 2026-09-11 — *create a new adr for doctor*"
 timestamp: 2026-09-11T00:00:00Z
-content_sha: 8798195e48823da729328d2672daa5d913ed6817dd8bbec9b9fd1a25e475e501
+content_sha: 0196bcfd745aad08d8bda6cabecb2bd9e958711902e4e6d0b88096a1c4f0ab53
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -480,7 +480,7 @@ because they read `inspect/`. **`health.ROWS` is the one order**, as
 
 | install | runs | `--json` blocks beside `checks` |
 |---|---|---|
-| foxx | every row, exactly as before the split | `runner` · `freshness` · `provenance` |
+| foxx-engine | every row, exactly as before the split | `runner` · `freshness` · `provenance` |
 | foxx-reader alone | core rows + reader rows | `freshness` · `provenance` |
 | foxx-writer alone | core rows + writer rows; the only one that can `--fix` | `runner` · `provenance` |
 

@@ -1,7 +1,7 @@
 ---
 type: Report
 name: BENCH-V1-VS-HEAD
-title: "foxx 1.0.0 vs working-tree HEAD — the version benchmark, executed"
+title: "foxx-engine 1.0.0 vs working-tree HEAD — the version benchmark, executed"
 description: "Two engines, one corpus, three tiers, 240 generated marker queries per tier plus 40 supersession chains and 20 unanswerables. Every pre-registered paired test returned a discordant count of ZERO. The primary endpoint is saturated at 100% in both arms and could not have detected anything; the supersession endpoint failed its predicted PASS because the prior that would fix it ships switched off."
 classification: informed
 timestamp: 2026-08-28T00:00:00Z

@@ -8,10 +8,10 @@ status: accepted
 date: 2026-08-22
 amended: 2026-10-20
 feature: the prediction system — the R ids, their register, the rules that make a frozen claim mean something, and the classification of the runs those claims are measured by
-owns: [tests/test_regression_runs.py@eb966c0c9149, tools/t2-eval@ca2d483bfc19, tools/quality-controls@9846ba109784, tools/vector-gate@94cc7a842db0, tools/section-size@f23f7121c3a1]
+owns: [tests/test_regression_runs.py@eb966c0c9149, tools/t2-eval@ca2d483bfc19, tools/quality-controls@ffe13f6453f7, tools/vector-gate@94cc7a842db0, tools/section-size@f23f7121c3a1]
 laws: [L4, L13]
 timestamp: 2026-08-22T00:00:00Z
-content_sha: 1082860117748fa00a4d83d0b66ab282920b21179898a0379394cb6b4f618306
+content_sha: 55e7d22c8210ba488d0403f2888adc3f18230d391506a9a77d6f3dc278cecd5a
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -1205,7 +1205,7 @@ ranked and answered by each arm separately.
 - **The source declarations are held identical**, because *what is in the corpus*
   is not the variable under test.
 - 🔴 **A seed document an arm SKIPS is reported and is never patched away.**
-  `foxx 1.0.0` has no `formats.toml` and indexes `.md`/`.txt` only, so it
+  `foxx-engine 1.0.0` has no `formats.toml` and indexes `.md`/`.txt` only, so it
   cannot see 4 of the 28 golden seed documents. **That is the arm**; forcing it
   would measure an engine nobody ships, and hiding it would attribute a
   capability difference to ranking.
@@ -1219,7 +1219,7 @@ one harness serves a single-arm run and a version benchmark alike, with every ro
 stamped with the arm that produced it.
 
 🔴 **`--band` had to become per arm, and hardcoding it would have failed
-silently in the worst available way.** `foxx 1.0.0`'s `ask` has no
+silently in the worst available way.** `foxx-engine 1.0.0`'s `ask` has no
 `--band`, and **argparse exits 2 on an unknown flag** — so an arm run with it
 hardcoded records an *empty result* for every question, thousands of them, and
 those rows read as a catastrophic ranking collapse rather than as a flag error.
@@ -1230,7 +1230,7 @@ the trap is not hypothetical.** The harness now passes `ask --band --why` and
 records `derivation.gates` on every hand-off row, because
 [SR-WORK-QUALITY](0056_WORK-quality.md) decision 13 requires the run that
 produces the funnel's counts to capture them — **that rule is stated there and
-not here**. `foxx 1.0.0`'s `ask` has **no `--why` either**, measured
+not here**. `foxx-engine 1.0.0`'s `ask` has **no `--why` either**, measured
 against the arm venv phase B actually ran, so the harness carries `--no-why`
 beside `--no-band` and that arm's `gates` are **`null`, never zeros**. 🔴 **Zeros
 would be the worse failure of the two**: an unknown-flag collapse at least looks

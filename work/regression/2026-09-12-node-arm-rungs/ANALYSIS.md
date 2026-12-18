@@ -19,7 +19,7 @@ else. No file under `node/src/` mentions tune. W-107 R5's fixed read path lists
 `.foxx/tune.toml   absent = defaults; malformed = hard error`; that row is
 unbuilt, and `query/rerank.mjs` — listed in Phase 2 — does not exist.
 
-**Why it matters more than a missing feature.** `foxx` is **published on
+**Why it matters more than a missing feature.** `foxx-engine` is **published on
 npm** and `foxx setup` **vendors the reader into every consumer's `.foxx/`**
 (R2). A consumer who runs `foxx tune` and then reads with Node gets a different
 ranked list from the same index, with nothing saying so — which is the

@@ -4,7 +4,7 @@ Two machines on one repository must never build different indexes because of
 what each happened to have installed. Asserted the way a consumer meets it:
 wheels built from this tree, installed with no network into fresh venvs.
 
-- **env A** has `foxx` and the one package the repository declares
+- **env A** has `foxx-engine` and the one package the repository declares
   (`foxx-decoder-json`);
 - **env B** has the same, plus `foxx-decoder-pdf` — installed, NOT declared.
 
@@ -89,9 +89,9 @@ def _env(wheels: Path, where: Path, *dists: str) -> Path:
 @pytest.fixture(scope="module")
 def envs(wheels, tmp_path_factory) -> dict[str, Path]:
     return {
-        "A": _env(wheels, tmp_path_factory.mktemp("env-a"), "foxx", "foxx-decoder-json"),
+        "A": _env(wheels, tmp_path_factory.mktemp("env-a"), "foxx-engine", "foxx-decoder-json"),
         "B": _env(wheels, tmp_path_factory.mktemp("env-b"),
-                  "foxx", "foxx-decoder-json", "foxx-decoder-pdf"),
+                  "foxx-engine", "foxx-decoder-json", "foxx-decoder-pdf"),
     }
 
 

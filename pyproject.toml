@@ -27,7 +27,7 @@ classifiers = [
 # L2: OSI-approved licences only, ever — source-available (BSL, SSPL, Elastic
 # v2, Commons Clause) does NOT qualify. Foxx ships packaged: no feature-extras tier. Anything on the ingest path is pinned: byte-identity is a
 # function of what resolves here. See CLAUDE.md and records/0004_LAW-2-zero-cost.md.
-# W-282: foxx is the one install of everything — the three role
+# W-282: foxx-engine is the one install of everything — the three role
 # packages, pinned to this release's one version (held equal by
 # scripts/check-version-parity.py), plus the engine's own verbs.
 dependencies = ["foxx-core==6.0.0", "foxx-reader==6.0.0", "foxx-writer==6.0.0"]
@@ -45,7 +45,7 @@ Repository = "https://github.com/arpitarya/foxx"
 [project.optional-dependencies]
 # hatchling: the e2e suite builds the four wheels offline (W-282 DoD 10).
 # W-289: the fifteen plugin packages are DEV tooling here, so the tests can
-# import them from this tree. foxx itself depends on none of them — a
+# import them from this tree. foxx-engine itself depends on none of them — a
 # repository declares the ones it needs in `.foxx/plugins.toml` (SR-PLUGINS).
 dev = [
     "pytest>=8", "pytest-xdist>=3", "hatchling>=1.27",

@@ -29,9 +29,9 @@ print(m.group(1) + {"alpha": "a", "beta": "b", "rc": "rc"}[m.group(2)] + m.group
 PY
 )"
 
-pypi_names=(foxx)
+pypi_names=(foxx-engine)
 for d in packages/foxx-*/; do [ -f "$d/pyproject.toml" ] && pypi_names+=("$(basename "$d")"); done
-npm_names=(foxx @foxx-engine/reader)
+npm_names=(foxx-engine @foxx-engine/reader)
 
 echo "## foxx $v — what reached a registry"
 echo

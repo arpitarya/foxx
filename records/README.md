@@ -873,7 +873,7 @@ table does not grant.
 | `tests/test_okf_bundle.py` | SR-WORK-OKF | parseable frontmatter and a non-empty `type` across `docs/` + `records/` + `work/`, the asserted document count, and the three declared boundaries whose reasons live in the docstring. **Previously unowned** — the conformance claim was gated and the gate belonged to nobody |
 | `tests/test_archive_law.py` | SR-WORK-ARCHIVE | one archive, and no live document pointing into it where the rule forbids it. **Previously unowned.** What it cannot check is the naming-versus-citing line, which is stated in [SR-WORK-ARCHIVE](0062_WORK-archive.md) decision 8 as an unguarded hole rather than approximated by a looser check |
 | `tests/test_retired_records_archived.py` | SR-LAW-1 | law L1's enforcement — no file in `records/` at a retired status, and every file in `archive/records/` marked archived three ways (status, banner, archive row) |
-| `packages/` | SR-WORK-RELEASE | the three role distributions (`foxx-core`, `foxx-reader`, `foxx-writer`), `layer_hook.py`, the build hook every wheel — `foxx`'s too — selects its files with, from §The layer map (W-282), and the plugin distributions' build and release (W-289, SR-PLUGINS P11). The two fetcher packages, the twelve decoder packages and `foxx-extension-table` are carved out to the records whose code they carry (W-289 phase 2) |
+| `packages/` | SR-WORK-RELEASE | the three role distributions (`foxx-core`, `foxx-reader`, `foxx-writer`), `layer_hook.py`, the build hook every wheel — `foxx-engine`'s too — selects its files with, from §The layer map (W-282), and the plugin distributions' build and release (W-289, SR-PLUGINS P11). The two fetcher packages, the twelve decoder packages and `foxx-extension-table` are carved out to the records whose code they carry (W-289 phase 2) |
 | `scripts/npm-scoped.py` | SR-WORK-RELEASE | the same Node bundle under `@foxx-engine/reader` — only `package.json`'s name changes (W-282 F4) |
 | `scripts/check-version-parity.py` | SR-WORK-RELEASE | the `SITES` list and the `--with-bundle` derivation check — the only thing standing between a missed version bump and a PyPI wheel and npm tarball naming different releases. **The first claimed component under `scripts/`**, and previously unowned despite being run by CI and by the release workflow |
 | `tests/test_version_parity.py` | SR-WORK-RELEASE | runs the parity script on every push and builds a bundle to check the derivation. **Previously unowned** |
@@ -921,7 +921,7 @@ table does not grant.
 | `.foxx/config/plugins.toml` | SR-PLUGINS | this repository's own declaration — the packages its sources need, each pinned. `foxx setup` wrote it; its rows change what this repository's index can read |
 | `tests/test_plugins.py` | SR-PLUGINS | the declaration, P3, P4, P7, P8 and the scan, against the real installed distributions |
 | `tests/test_plugin_fence.py` | SR-PLUGINS | L5's import fence extended to the plugin packages: no engine module imports one by name, and `foxx ingest --no-fetch` and `foxx doctor` never execute one (P10, P13's fetcher half) |
-| `tests/test_plugin_packages.py` | SR-PLUGINS | the fifteen distributions against the table — lockstep, SPDX licence, dependencies, a fetcher importing nothing from foxx, and foxx depending on none of them |
+| `tests/test_plugin_packages.py` | SR-PLUGINS | the fifteen distributions against the table — lockstep, SPDX licence, dependencies, a fetcher importing nothing from foxx, and foxx-engine depending on none of them |
 | `tests/test_plugin_registry.py` | SR-PLUGINS | the decoder registry gated on the declaration (W-289 phase 2): P3 (only a declared package is imported; none declared is prose only), P8 (a consumer file beats the package), P5 (the per-suffix count on stderr), P4 (a drifted package stops every reading verb, before any index is written; `doctor` and `setup` still run) |
 | `src/foxx/derive/segments.py` | SR-PKG-INDEX | the inflation of a verified, pinned index segment into `.foxx/runtime/pkg/<name>@<version>/` with the repository's own builder, keyed on the pin digest (W-299). Carved out of SR-T1-ACCELERATOR's `derive/` claim: what it decides is when a package's segment is read, not how a runtime is built |
 | `tests/test_pkg_index.py` | SR-PKG-INDEX | the `kind = "index"` row, the segment digest, the refusals in order, the lockstep header, the runtime keyed on the pin digest, and the differential against the Node twin (W-299) |
@@ -955,7 +955,7 @@ layer decides which distribution will carry it (W-282, from
 [`index-stores.md` §8](../work/proposals/index-stores.md)): **core** is
 shared and has no verbs; **reader** ranks and answers, refer included;
 **writer** ingests and keeps the index current; **engine** is the CLI and the
-verbs that need both. `foxx` installs all four, exactly as today.
+verbs that need both. `foxx-engine` installs all four, exactly as today.
 
 - **Who may import whom.** core imports only core; reader imports core and
   reader; writer imports core and writer; engine imports anything. An import

@@ -343,7 +343,7 @@
 <path d="M832,1662 L832,1802 L840,1802" fill="none" stroke="#1d8a5e" stroke-width="1.6" marker-end="url(#g)" stroke-linejoin="round"/>
 <rect x="814.0" y="1724" width="40" height="17" rx="5" fill="#fcfcfb" stroke="none"/>
 <text x="834" y="1736" font-size="10.5" fill="#626b78" text-anchor="middle">needs</text>
-<text x="846" y="2044" font-size="10" fill="#8a93a0">Both publish foxx. Both trusted</text>
+<text x="846" y="2044" font-size="10" fill="#8a93a0">Both publish foxx-engine. Both trusted</text>
 <text x="846" y="2058" font-size="10" fill="#8a93a0">publishers are bound to the file NAME</text>
 <text x="846" y="2072" font-size="10" fill="#8a93a0">publish.yml -- rename it and the next</text>
 <text x="846" y="2086" font-size="10" fill="#8a93a0">release fails at the registry (d13).</text>

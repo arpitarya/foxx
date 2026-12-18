@@ -69,7 +69,7 @@ different session — and it is clean on all eight.
 
 ## 🔴 The stamp gained a field, because the version alone was a false match
 
-The engine that wrote these indexes reports **`foxx 2.0.1`**. `foxx 2.0.1`
+The engine that wrote these indexes reports **`foxx 2.0.1`**. `foxx-engine 2.0.1`
 is published on PyPI and npm, and it writes **`foxx.index.v2`**. `foxx.index.v3`
 sits under `[Unreleased]` in the changelog, which is the normal shape — the
 version bumps at release.

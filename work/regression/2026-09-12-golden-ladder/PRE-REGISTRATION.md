@@ -4,7 +4,7 @@ description: "Frozen before any number: what the golden ladder's phase-4 run mea
 item: W-136
 run: 2026-09-12-golden-ladder
 classification: informed
-engine: foxx 2.0.0-alpha.7
+engine: foxx-engine 2.0.0-alpha.7
 engine_sha: 676e973
 filed: 2026-09-12
 ---
@@ -49,7 +49,7 @@ recorded now: they are what makes the later comparison possible at all.
 
 ## 2. Arms
 
-**One arm.** Engine `foxx 2.0.0-alpha.7` at repo sha `676e973`, stock
+**One arm.** Engine `foxx-engine 2.0.0-alpha.7` at repo sha `676e973`, stock
 configuration, each rung's own committed index, no re-ingest, no tuning
 override, no flag that changes ranking.
 

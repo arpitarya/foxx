@@ -10,7 +10,7 @@ feature: the rationale, history and reopen-trigger of L10
 owns: []
 laws: [L10]
 timestamp: 2026-09-12T00:00:00Z
-content_sha: 152710b1d91af56b74843fcef5e4ed667e81cfc6c45123a6785fc61bdb33eaef
+content_sha: 994e4b7e966da7f423b9952abaec7254f8f089bad4b1d55294b3e719738244f0
 ---
 
 # SR-LAW-10 — L10 — the consumer is served build output, never source
@@ -41,7 +41,7 @@ and before this record each one decided for itself.
 | what a consumer got BEFORE 2026-09-12 | what L10 requires — ✅ **all of it ships** |
 |---|---|
 | `.foxx/node/src/**` — 30+ readable `.mjs` modules, vendored by `foxx setup` | one generated `foxx.mjs` — vendored into `.foxx/node/` from 2026-09-12, and **since W-292 (Arpit, 2026-10-21) installed from npm alone** (`npm install foxx-engine`); `foxx setup` vendors nothing and removes what it once wrote |
-| npm `foxx`: `exports: {".": "./src/index.mjs"}`, `files` carries `"src"` | the bundle is the export; `files` drops `src` |
+| npm `foxx-engine`: `exports: {".": "./src/index.mjs"}`, `files` carries `"src"` | the bundle is the export; `files` drops `src` |
 | `.foxx/decoders/*.py` | ✅ **exempt** — the consumer writes these |
 | `.foxx/fetchers/*.py` | ✅ **exempt** — the consumer writes these |
 | `.foxx/observers/*.py` · `*.mjs` | ✅ **exempt** — the consumer (or a tool it installs) writes these; [SR-OBSERVE](0157_observe.md). Ruled by Arpit 2026-09-14 |
@@ -75,8 +75,8 @@ package; no PyPI wheel carries it. A consumer runs no build step; that is what
 flowchart LR
     S["node/src/** · src/foxx/**<br/>(foxx's own source — THIS repo)"]
     B["bundle, at publish<br/>(in-repo, deterministic)"]
-    W["the npm tarball, foxx<br/>(the only carrier since W-292)"]
-    C["node_modules/foxx/foxx.mjs<br/>(ONE file, installed by npm)"]
+    W["the npm tarball, foxx-engine<br/>(the only carrier since W-292)"]
+    C["node_modules/foxx-engine/foxx.mjs<br/>(ONE file, installed by npm)"]
     D[".foxx/decoders/ · .foxx/fetchers/ · .foxx/observers/<br/>(SOURCE — the exemption)"]
     S --> B --> W --> C
     W -. "seeded once, then the consumer owns it" .-> D
@@ -90,11 +90,11 @@ flowchart LR
             |
             |  bundle, at PUBLISH (in-repo, deterministic)
             v
-   the npm tarball, foxx    the only carrier since W-292
+   the npm tarball, foxx-engine    the only carrier since W-292
             |
      +------+---------------------------+
      v                                  v
-  node_modules/foxx/     .foxx/decoders/  .foxx/fetchers/  .foxx/observers/
+  node_modules/foxx-engine/     .foxx/decoders/  .foxx/fetchers/  .foxx/observers/
   foxx.mjs -- ONE file,         SOURCE -- seeded once, then
   installed by npm             the consumer owns it
                                (THE EXEMPTION)

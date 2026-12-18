@@ -7,8 +7,8 @@ sdist in `dist/` and the npm directories — never the source tree that built
 them, and refuses when any of them breaks a law that can be read off an
 artefact:
 
-    completeness  one wheel per distribution — foxx and every
-                  packages/foxx-* directory — plus foxx's sdist, all on
+    completeness  one wheel per distribution — foxx-engine and every
+                  packages/foxx-* directory — plus foxx-engine's sdist, all on
                   the one version in src/foxx/__init__.py (SR-WORK-RELEASE)
     L2            every distribution declares an OSI licence; every runtime
                   dependency on a foxx package is pinned `==` this version; a
@@ -77,9 +77,9 @@ def pep440(v: str) -> str:
 
 
 def expected_dists() -> list[str]:
-    """foxx and one distribution per packages/foxx-* directory."""
+    """foxx-engine and one distribution per packages/foxx-* directory."""
     pkgs = sorted(p.name for p in (ROOT / "packages").glob("foxx-*") if (p / "pyproject.toml").is_file())
-    return ["foxx", *pkgs]
+    return ["foxx-engine", *pkgs]
 
 
 def norm(name: str) -> str:

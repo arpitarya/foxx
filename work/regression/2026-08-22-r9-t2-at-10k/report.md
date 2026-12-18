@@ -87,7 +87,7 @@ values to replace projections. Recorded in the report JSON under the key
    the cloud; no cloud runner was available. **The same deviation R3
    declared.** Absolute milliseconds are machine-specific; a 12× margin is not
    in question because of it.
-2. **The lab's `setup.sh` was not used.** It installs `foxx==0.33.0` from
+2. **The lab's `setup.sh` was not used.** It installs `foxx-engine==0.33.0` from
    PyPI, and the pre-registration requires the working tree. The corpus
    generator was called directly and the repo ingested with the working-tree
    `foxx`.

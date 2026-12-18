@@ -752,7 +752,7 @@ def template_bytes(name: str) -> bytes:
         return (resources.files("foxx") / "templates" / name).read_bytes()
     except (FileNotFoundError, ModuleNotFoundError) as exc:  # pragma: no cover - broken install
         raise FoxxError(
-            f"the shipped template {name!r} is missing from this install — reinstall foxx"
+            f"the shipped template {name!r} is missing from this install — reinstall foxx-engine"
         ) from exc
 
 
@@ -1073,7 +1073,7 @@ def agent_template_bytes(name: str) -> bytes:
     except (FileNotFoundError, ModuleNotFoundError) as exc:  # pragma: no cover - broken install
         raise FoxxError(
             f"the shipped agent policy {name!r} is missing from this install — "
-            "reinstall foxx, or run `foxx setup --no-agents`"
+            "reinstall foxx-engine, or run `foxx setup --no-agents`"
         ) from exc
 
 
@@ -1466,14 +1466,14 @@ def _write_root_agents(root: Path, report: SetupReport) -> None:
 # be the only way to install the node package for foxx").
 #
 # Until 4.1.x `foxx setup` wrote `.foxx/node/` (the bundle and three sidecars --
-# shape A -- or, in a detected monorepo, a manifest declaring `foxx` --
+# shape A -- or, in a detected monorepo, a manifest declaring `foxx-engine` --
 # shape C), the `.foxx/foxx` shim, and in shape C a `.foxx/node` entry spliced
 # into the consumer's root `package.json` or `pnpm-workspace.yaml`. **Setup now
 # removes exactly that, and nothing else:**
 #
 # - a file is removed only when its NAME is one setup wrote AND `.foxx/node/`'s
-#   manifest is the one setup wrote (`foxx` with `bin`, or the
-#   `foxx-reader` stub depending on `foxx`). Anything else under
+#   manifest is the one setup wrote (`foxx-engine` with `bin`, or the
+#   `foxx-reader` stub depending on `foxx-engine`). Anything else under
 #   `.foxx/node/` -- a `node_modules/`, a stale `src/`, a consumer's own file --
 #   is KEPT and named, because foxx deletes nothing it did not write;
 # - the shim is removed only when its bytes say `foxx setup` wrote it;
@@ -1508,7 +1508,7 @@ def _vendored_files(target: Path) -> "frozenset[str]":
     if not isinstance(meta, dict):
         return frozenset()
     deps = meta.get("dependencies")
-    if meta.get("name") == "foxx-reader" and isinstance(deps, dict) and "foxx" in deps:
+    if meta.get("name") == "foxx-reader" and isinstance(deps, dict) and "foxx-engine" in deps:
         return _SHAPE_C
     if meta.get("name") in ("foxx", "foxx-engine") and isinstance(meta.get("bin"), dict) and not deps:
         return _SHAPE_A

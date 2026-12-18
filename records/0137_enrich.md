@@ -7,11 +7,11 @@ description: "`foxx enrich` plans and validates; a coding agent generates. Foxx 
 status: accepted
 date: 2026-08-23
 feature: document enrichment — the deterministic halves foxx owns, and the generation it refuses to own
-owns: [src/foxx/correct.py@39ce8f91855d, src/foxx/enrich.py@cb6321d091a0, src/foxx/templates/agents/ENRICH-SKILL.md@3c1a9007942d, node/src/correct.mjs@d1a53a7d1f0b, node/test/pins.test.mjs@daebcdb98aac, src/foxx/store/corrections.py@8cb0abe87b99, src/foxx/store/enrichfile.py@ab60d1483237]
+owns: [src/foxx/correct.py@39ce8f91855d, src/foxx/enrich.py@8277288db00d, src/foxx/templates/agents/ENRICH-SKILL.md@3c1a9007942d, node/src/correct.mjs@d1a53a7d1f0b, node/test/pins.test.mjs@daebcdb98aac, src/foxx/store/corrections.py@8cb0abe87b99, src/foxx/store/enrichfile.py@ab60d1483237]
 laws: [L2, L3, L4, L5]
 supersedes: SR-ENRICHED
 timestamp: 2026-08-23T00:00:00Z
-content_sha: de14006faf5176221fcd2f9ed5b6d3a2907643bc2af42e029d8028b3429e4a36
+content_sha: 2cfad1a5b9a0e97e9da8eba2edeada6c8d1f2d25685621fcfe3697a63279c929
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->

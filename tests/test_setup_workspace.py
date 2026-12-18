@@ -7,7 +7,7 @@ opposite, plus **the one removal that is still allowed**: taking out the entry
 an earlier setup added, by the reverse splice, so the consumer's indentation,
 key order, quoting and trailing newline survive the diff a team reviews.
 
-A team that wants the Node reader in its workspace adds `foxx` to its own
+A team that wants the Node reader in its workspace adds `foxx-engine` to its own
 manifest.
 """
 

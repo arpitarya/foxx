@@ -509,7 +509,7 @@ ROWS = {
 def cmd_doctor(args) -> int:
     """`foxx doctor` where the reader is installed and the engine is not."""
     if getattr(args, "fix", False):
-        raise FoxxError("`foxx doctor --fix` writes the missing config keys, and writing is foxx-writer's — install foxx")
+        raise FoxxError("`foxx doctor --fix` writes the missing config keys, and writing is foxx-writer's — install foxx-engine")
     from ..health import provenance_counts, render, run_rows
 
     checks = run_rows(None, ROWS, progress=getattr(args, "progress", None))

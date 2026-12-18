@@ -8,10 +8,10 @@ status: accepted
 amended: 2026-10-24
 date: 2026-08-18
 feature: "the layout of `.foxx/`, the two scaffolding moments, and the invariants that keep both honest"
-owns: [src/foxx/store/foxxdir.py@14205406753c, node/src/store/foxxdir.mjs@1e110937c272, src/foxx/setup.py@c2c4d0f9647c, tests/test_verb_table_agreement.py@40ec5e02cf6a, src/foxx/templates@7968440867b4, src/foxx/configfiles.py@b8fd470f03f4, tests/test_configfiles.py@7ae7c5e48ac6]
+owns: [src/foxx/store/foxxdir.py@14205406753c, node/src/store/foxxdir.mjs@1e110937c272, src/foxx/setup.py@05f763add1fc, tests/test_verb_table_agreement.py@40ec5e02cf6a, src/foxx/templates@9c5ce3e247fd, src/foxx/configfiles.py@b8fd470f03f4, tests/test_configfiles.py@7ae7c5e48ac6]
 laws: [L3, L4, ex-L5]
 timestamp: 2026-08-18T00:00:00Z
-content_sha: 38c27a3cbfb7df68daefcf79f29e41a140e6e4d44ba7a7b77c6e51bc98bd4f2b
+content_sha: dcd5c654108b4b7e2a8d621c5479feb482786921e6297e0c18db155fa5deb114
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->

@@ -80,11 +80,11 @@ valuable judgement, but not the state of play.
 
 ### 🔴 2026-10-18 — W-282 STEP 2: FOUR DISTRIBUTIONS FROM ONE TREE; THE RELEASE WAITS ON ARPIT (W-283)
 
-- **Built:** `foxx-core` / `foxx-reader` / `foxx-writer` under `packages/`, the root as `foxx`; each wheel's files come from [the layer map](../records/README.md) via `packages/layer_hook.py`. `cli.py` is core and runs verbs by layer (`VERBS`); doctor is split by layer with one row order (`health.ROWS`). Step 1 is commit `1cce3ac4`; Step 2 is the commit after it.
-- **Departures, both deliberate:** `foxx` ships in foxx-core and `foxx-merge-index` in foxx-writer (not foxx); the Node bundle rides foxx-writer only. One owning wheel per file, or an uninstall deletes another package's file.
+- **Built:** `foxx-core` / `foxx-reader` / `foxx-writer` under `packages/`, the root as `foxx-engine`; each wheel's files come from [the layer map](../records/README.md) via `packages/layer_hook.py`. `cli.py` is core and runs verbs by layer (`VERBS`); doctor is split by layer with one row order (`health.ROWS`). Step 1 is commit `1cce3ac4`; Step 2 is the commit after it.
+- **Departures, both deliberate:** `foxx` ships in foxx-core and `foxx-merge-index` in foxx-writer (not foxx-engine); the Node bundle rides foxx-writer only. One owning wheel per file, or an uninstall deletes another package's file.
 - **Evidence:** the engine's output is unchanged (worktree comparison, every query and `--help`); each wheel installs and works alone offline (`tests_e2e/test_role_packages.py`); all suites green.
 - 🔴 **Waits on Arpit — W-283 (closed — [SR-WORK-RELEASE](../records/0063_WORK-release.md) d15):** PyPI pending publishers for the three new names, the `@foxx` npm org, the first `@foxx-engine/reader` publish, then *"release 4.0.0"*. **Until a release, the three PyPI names are unreserved** — a pending publisher reserves them.
-- ⚠ **Development install changed:** `pip install -e ".[dev]"` alone no longer resolves (foxx pins the role packages); use `uv sync --extra dev` or the four-package pip line in SR-WORK-RELEASE d15.
+- ⚠ **Development install changed:** `pip install -e ".[dev]"` alone no longer resolves (foxx-engine pins the role packages); use `uv sync --extra dev` or the four-package pip line in SR-WORK-RELEASE d15.
 
 ### 🟢 2026-10-18 — W-282 STEP 1: READER AND WRITER NO LONGER IMPORT EACH OTHER
 
@@ -105,13 +105,13 @@ valuable judgement, but not the state of play.
 
 ### 🔴 2026-10-18 — W-282 FILED: THE READER / WRITER / CORE PACKAGE SPLIT
 
-- **Arpit:** *"Research and put this in work item. We are going to build it out"* — index-stores §8: `foxx-core`, `foxx-reader` (Python + Node), `foxx-writer` (Python only), `foxx` unchanged. Filed as W-282 (closed — [the layer map](../records/README.md), [SR-WORK-RELEASE](../records/0063_WORK-release.md) d15), 🔴; the database store stays B-272.
+- **Arpit:** *"Research and put this in work item. We are going to build it out"* — index-stores §8: `foxx-core`, `foxx-reader` (Python + Node), `foxx-writer` (Python only), `foxx-engine` unchanged. Filed as W-282 (closed — [the layer map](../records/README.md), [SR-WORK-RELEASE](../records/0063_WORK-release.md) d15), 🔴; the database store stays B-272.
 - **Research changed the shape:** §8's *"the split already exists in the module tree"* is wrong — 86 reader→writer and 36 writer→reader imports. `derive/` is the reader's; `answer` needs decoders, fetchers and PII; PEP 420 clashes with `foxx/__init__.py`; `@foxx` on npm is another account's; the three PyPI names are free.
 - **Ruled later the same day:** F1 — SR-LAW-2 amended: *`foxx` is the one install; `foxx-reader` and `foxx-writer` are role packages*; CLAUDE.md regenerated. F4 — npm scope `@foxx`, first package `@foxx-engine/foxx-reader` (the registry shows `@foxx` owned by npm user `foxx`, not `aarya11`: Arpit to confirm before release). F3 parked by him as a blocker, the store kept in B-272.
-- **F2 ruled (a):** the reader's `answer` is exactly today's — refer included, same output, a test compares it with `foxx`.
+- **F2 ruled (a):** the reader's `answer` is exactly today's — refer included, same output, a test compares it with `foxx-engine`.
 - **F4 re-ruled:** `@foxx` is another person's npm user account (checked in his browser); the scope is **`@foxx`**, first package **`@foxx-engine/reader`**.
 - **F3 ruled:** split first; index-stores.md is rewritten after it lands. Package names final: PyPI `foxx`, `foxx-core`, `foxx-reader`, `foxx-writer`; npm `foxx`, `@foxx-engine/reader`.
-- **Next:** 🟢 W-282 Step 1, the untangle behind a layer test (Claude Code, Opus). Arpit creates the `@foxx` npm org before Step 3.
+- **Next:** 🟢 W-282 Step 1, the untangle behind a layer test (Claude Code, Opus). Arpit creates the `@foxx-engine` npm org before Step 3.
 
 ### 🔴 2026-10-13 — W-278 CAPTURED: EVERY GATE PASS, LATENCY +49.5 ms; ARPIT SCORES
 
@@ -1222,7 +1222,7 @@ the old tree on the version difference (`node_modules/` excepted, because in
 shape C that holds the installed reader).
 
 ✅ **Third ruling, same exchange: the monorepo is AUTO-DETECTED and wired up** —
-`.foxx/node` added to the consumer's workspace list, `foxx@<version>`
+`.foxx/node` added to the consumer's workspace list, `foxx-engine@<version>`
 declared in `.foxx/node/package.json`. **Built 2026-09-12** — detection is
 `setup.py::detect_workspace`, and the manifest edit is a format-preserving
 splice that lives in `setup.py` so `ensure_layout` structurally cannot reach it.
@@ -1471,7 +1471,7 @@ much it would cost to rediscover:
    from a clean tree), seven **nested, hardlinked** corpora 100 → 10 000 of
    ~1 000-line documents, a 60-query fixed set **with no answer key**, and
    `bin/bench.py prepare | nullcontrol | latency | rankdiff | file`. **Arm A is
-   `foxx==1.0.0` from PyPI; arm B is the live tree, editable.**
+   `foxx-engine==1.0.0` from PyPI; arm B is the live tree, editable.**
 4. ⚠ **W-140's thirteen record/code disagreements are closed, and the split is
    the lesson: SEVEN were the record's fault and SIX were the code's.** Anyone
    assuming *"the code is right, fix the docs"* would have been wrong half the
@@ -2156,7 +2156,7 @@ reasoning, not a run.
 
 ### Before that: the version benchmark ran, and the ruler was what broke (W-93, 2026-08-28)
 
-**`foxx 1.0.0` vs working-tree `HEAD`, executed end to end.** Filed at
+**`foxx-engine 1.0.0` vs working-tree `HEAD`, executed end to end.** Filed at
 [`regression/2026-08-28-benchmark-v1-vs-head/`](regression/2026-08-28-benchmark-v1-vs-head/report.md),
 classified **`informed`**, seven verdicts.
 
@@ -3493,7 +3493,7 @@ tell the two apart. Both readings are written out in W-77.
   `foxx.toml` sit at the **foxx-lab root**, so `foxx setup` in a fresh
   `<env>/repo/` resolves to the lab root and reports "nothing to do" while
   writing nothing — write `repo/foxx.toml` first. And every environment
-  `new-env.sh` scaffolds pins `foxx==0.33.0` from PyPI, which is neither
+  `new-env.sh` scaffolds pins `foxx-engine==0.33.0` from PyPI, which is neither
   current nor the working tree a tier measurement wants.
 - **R6 no longer rests on a reading.** W-67 re-specified tier 1 to hash-select
   a shared shard and re-ran: **PASS**. SR-MERGE-DRIVER's veto 2 is spent.

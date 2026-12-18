@@ -690,7 +690,7 @@ suspended one, because suspension is silent at query time. See
 capability to foxx — a decoder (`foxx-decoder-pdf`), a fetcher
 (`foxx-fetcher-cdp`) or an extension (`foxx-extension-table`) — named
 `foxx-<kind>-<subject>` and imported by exactly one name,
-`foxx_<kind>_<subject>`. Only `foxx` is mandatory; a repository runs a
+`foxx_<kind>_<subject>`. Only `foxx-engine` is mandatory; a repository runs a
 plugin package only when it is [declared](#declared-a-plugin-package)
 ([SR-PLUGINS](../records/0165_plugins.md), W-289). The fifteen first-party
 ones ship on foxx's own version. **Every decoder foxx ships is in one** since

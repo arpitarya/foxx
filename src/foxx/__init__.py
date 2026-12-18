@@ -19,7 +19,7 @@ def __getattr__(name: str):
     Lazy, and guarded, because this file is the core layer's (W-282): every
     `foxx.*` module runs it, and the writer must import without the reader.
     `from foxx import open` works exactly as before wherever the reader is
-    installed — `foxx` always — and names the package to install where
+    installed — `foxx-engine` always — and names the package to install where
     it is not.
     """
     if name == "open":
@@ -28,7 +28,7 @@ def __getattr__(name: str):
         except ImportError:  # a writer-only install: the read API is foxx-reader's
             raise ImportError(
                 "`foxx.open` is the read API, and it ships in foxx-reader — "
-                "install foxx or foxx-reader"
+                "install foxx-engine or foxx-reader"
             ) from None
         return read_api
     raise AttributeError(f"module 'foxx' has no attribute {name!r}")

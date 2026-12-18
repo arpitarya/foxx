@@ -227,7 +227,7 @@ def build_runtime(root, *, progress=None):
     plane is the reader's, and a machine with only `foxx-writer` installed never
     ranks, so it has no runtime to keep current: the import fails and the
     writer stops once the committed index is written. Wherever the reader is
-    installed — `foxx` always — the accelerator is rebuilt right where
+    installed — `foxx-engine` always — the accelerator is rebuilt right where
     the shards were written, exactly as before the split.
     `tests/test_package_layers.py` permits a cross-layer import only in this
     form: inside `try`, with an `except ImportError` handler.

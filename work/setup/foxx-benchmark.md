@@ -70,7 +70,7 @@ lab run against the golden ladder.
       MANIFEST.json   generator version, seed, per-file sha256, corpus sha256,
                       keyset version and the two key hashes
   arms/
-    A/venv/           pip install 'foxx==<newest 1.x>'
+    A/venv/           pip install 'foxx-engine==<newest 1.x>'
     B/venv/           pip install -e ../foxx    (the current build)
   runs/<date>/
     work/<arm>-<corpus>/    each arm's OWN copy of the corpus and its own .foxx/

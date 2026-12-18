@@ -95,7 +95,7 @@ foxx_native.ingest(root)                         ← Rust, GIL released
 ```
 
 - **Distribution:** a new PyPI name `foxx-native`, platform wheels, depended on by
-  `foxx-core`. `foxx-core`, `foxx-reader`, `foxx-writer` and `foxx` stay
+  `foxx-core`. `foxx-core`, `foxx-reader`, `foxx-writer` and `foxx-engine` stay
   pure-Python wheels; only `foxx-native` carries per-platform binaries.
 - **Determinism (L4):** documents sorted by id before anything is assigned;
   work partitioned by shard; nothing ordered by which thread finished first;

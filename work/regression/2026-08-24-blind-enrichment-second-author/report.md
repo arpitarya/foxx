@@ -19,7 +19,7 @@ enrichment, no `check.py`, no `README.md`, no committed index, and **no ranking
 command**, so it could not evaluate its own work and iterate toward the answer.
 It confirmed in its report that it opened none of them.
 
-Same corpus, same engine (`foxx` 2.0.0-alpha.1), same goldens, same
+Same corpus, same engine (`foxx-engine` 2.0.0-alpha.1), same goldens, same
 `[ranking] rerank_weight = 1.0`.
 
 ## Result

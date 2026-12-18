@@ -1,9 +1,9 @@
-# foxx — the Node read plane
+# foxx-engine — the Node read plane
 
 > **foxx** is pronounced **"fox"**. It is the index for the playbook of how an AI agent should work.
 
 Read a [foxx](https://github.com/arpitarya/foxx) index from Node. **The command
-is `foxx`; the package is `foxx`** — `foxx` was taken on npm in 2016.
+is `foxx`; the package is `foxx-engine`** — `foxx` was taken on npm in 2016.
 
 ## Install it
 
@@ -22,20 +22,20 @@ $ npx foxx answer "retry policy" --json
 The package's `bin` is `foxx`, so `npx foxx …` (or `node_modules/.bin/foxx …`)
 runs it from anywhere inside a repository that has a foxx index — it finds the
 index by walking up from the current directory. **A repository pins it the
-way it pins anything else**: list `foxx` in your own `package.json`, or a
+way it pins anything else**: list `foxx-engine` in your own `package.json`, or a
 workspace member's. Node ≥ 22; one package install, after which it reads the
 index offline.
 
 **Without a repository, or to try it:**
 
 ```console
-$ npx foxx --version
+$ npx foxx-engine --version
 ```
 
 **As a library:**
 
 ```js
-import { open } from 'foxx'
+import { open } from 'foxx-engine'
 const ix = await open('.')
 await ix.find('rollback', { top: 5 })
 ```
@@ -75,7 +75,7 @@ it, and the two are held byte-equal by a differential law.**
 
 ## Two `foxx` commands on one PATH
 
-Python's `foxx` installs a `foxx` too, with a **different verb set**.
+Python's `foxx-engine` installs a `foxx` too, with a **different verb set**.
 `--version` names the runtime, so no bug report is ever ambiguous:
 
 ```console

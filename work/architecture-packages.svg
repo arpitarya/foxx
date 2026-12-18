@@ -11,7 +11,7 @@
 <rect x="60" y="166" width="610" height="498" rx="12" fill="#ffffff" stroke="#e4e4e0" stroke-width="1.2"/>
 <text x="80" y="192" font-size="11" fill="#9aa3af" font-weight="600" letter-spacing="1.1">PYPI -- PYTHON 3.12+</text>
 <rect x="245" y="206" width="240" height="96" rx="10" fill="#eef3fd" stroke="#3d6df2" stroke-width="1.8"/>
-<text x="263" y="234" font-size="14" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">foxx</text>
+<text x="263" y="234" font-size="14" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">foxx-engine</text>
 <text x="263" y="256" font-size="12" fill="#4a5260">everything, exactly as today</text>
 <text x="263" y="274" font-size="12" fill="#4a5260">every verb, plus inspect . serve . identifiers</text>
 <rect x="80" y="352" width="250" height="124" rx="10" fill="#ffffff" stroke="#c9cfd8" stroke-width="1.4"/>
@@ -40,18 +40,18 @@
 <text x="710" y="192" font-size="11" fill="#9aa3af" font-weight="600" letter-spacing="1.1">NPM -- NODE 22+</text>
 <rect x="708" y="206" width="234" height="124" rx="10" fill="#ffffff" stroke="#c9cfd8" stroke-width="1.4"/>
 <text x="726" y="234" font-size="14" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">@foxx-engine/reader</text>
-<text x="726" y="256" font-size="12" fill="#4a5260">new -- the @foxx scope</text>
+<text x="726" y="256" font-size="12" fill="#4a5260">new -- the @foxx-engine scope</text>
 <text x="726" y="274" font-size="12" fill="#4a5260">one file: reader + core inlined</text>
 <text x="726" y="292" font-size="12" fill="#4a5260">ask . find . answer . graph . mcp</text>
 <text x="726" y="310" font-size="12" fill="#4a5260">re-checks sources, as today</text>
 <text x="726" y="328" font-size="12" fill="#4a5260"></text>
 <rect x="708" y="372" width="234" height="96" rx="10" fill="#ffffff" stroke="#c9cfd8" stroke-width="1.4"/>
-<text x="726" y="400" font-size="14" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">foxx</text>
+<text x="726" y="400" font-size="14" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">foxx-engine</text>
 <text x="726" y="422" font-size="12" fill="#4a5260">unchanged -- the same</text>
 <text x="726" y="440" font-size="12" fill="#4a5260">reader bundle as today</text>
 <text x="710" y="500" font-size="12" fill="#4a5260" font-weight="600">Both: one file, no dependencies.</text>
 <text x="710" y="520" font-size="12" fill="#8a93a0">No Node writer, ever (ruled 2026-10-05).</text>
-<text x="710" y="560" font-size="12" fill="#c2410c">Create the @foxx org on npm</text>
+<text x="710" y="560" font-size="12" fill="#c2410c">Create the @foxx-engine org on npm</text>
 <text x="710" y="578" font-size="12" fill="#c2410c">(free) before the first release;</text>
 <text x="710" y="596" font-size="12" fill="#c2410c">@foxx belongs to another npm user.</text>
 <circle cx="58" cy="702" r="11" fill="#3d6df2"/><text x="58" y="706" font-size="12" fill="#ffffff" font-weight="600" text-anchor="middle">2</text>
@@ -60,7 +60,7 @@
 <text x="80" y="742" font-size="11" fill="#9aa3af" font-weight="600" letter-spacing="1.1">YOU RUN</text><text x="330" y="742" font-size="11" fill="#9aa3af" font-weight="600" letter-spacing="1.1">IT INSTALLS</text><text x="850" y="742" font-size="11" fill="#9aa3af" font-weight="600" letter-spacing="1.1">THIRD-PARTY</text>
 <line x1="60" y1="752" x2="960" y2="752" stroke="#eef0f2" stroke-width="1"/>
 <text x="80" y="772" font-size="12" fill="#14181f" font-family="ui-monospace, Menlo, monospace">pip install foxx-engine</text>
-<text x="330" y="772" font-size="12" fill="#4a5260">foxx, foxx-reader, foxx-writer, foxx-core -- 4 packages</text>
+<text x="330" y="772" font-size="12" fill="#4a5260">foxx-engine, foxx-reader, foxx-writer, foxx-core -- 4 packages</text>
 <text x="850" y="772" font-size="12" fill="#1d8a5e" font-weight="600">none</text>
 <line x1="60" y1="782" x2="960" y2="782" stroke="#eef0f2" stroke-width="1"/>
 <text x="80" y="802" font-size="12" fill="#14181f" font-family="ui-monospace, Menlo, monospace">pip install foxx-reader</text>
@@ -80,7 +80,7 @@
 <text x="850" y="892" font-size="12" fill="#1d8a5e" font-weight="600">none</text>
 <line x1="60" y1="902" x2="960" y2="902" stroke="#eef0f2" stroke-width="1"/>
 <text x="80" y="922" font-size="12" fill="#14181f" font-family="ui-monospace, Menlo, monospace">npm install foxx-engine</text>
-<text x="330" y="922" font-size="12" fill="#4a5260">foxx -- 1 package, 1 file (unchanged)</text>
+<text x="330" y="922" font-size="12" fill="#4a5260">foxx-engine -- 1 package, 1 file (unchanged)</text>
 <text x="850" y="922" font-size="12" fill="#1d8a5e" font-weight="600">none</text>
 <circle cx="58" cy="966" r="11" fill="#3d6df2"/><text x="58" y="970" font-size="12" fill="#ffffff" font-weight="600" text-anchor="middle">3</text>
 <text x="78" y="970" font-size="11" fill="#9aa3af" font-weight="600" letter-spacing="1.1">WHY THE TREE STOPS THERE</text>

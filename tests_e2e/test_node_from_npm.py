@@ -77,7 +77,7 @@ def test_npm_install_foxx_engine_then_npx_foxx_answers(tmp_path):
     (dist / "package.json").write_bytes((ROOT / "node" / "package.json").read_bytes())
     packed = _npm("pack", "--offline", "--pack-destination", str(tmp_path), cwd=dist, env=env)
     assert packed.returncode == 0, packed.stderr
-    tarball = next(tmp_path.glob("foxx-*.tgz"))
+    tarball = next(tmp_path.glob("foxx-engine-*.tgz"))
 
     # 3. `npm install foxx-engine` — from the tarball, offline.
     (repo / "package.json").write_text(json.dumps({"name": "consumer", "private": True}) + "\n",

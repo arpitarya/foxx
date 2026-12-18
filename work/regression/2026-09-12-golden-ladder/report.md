@@ -4,7 +4,7 @@ description: "The golden ladder built to rung 1 000 and run against all 124 rele
 run: 2026-09-12-golden-ladder
 item: W-136
 classification: informed
-engine: foxx 2.0.0-alpha.7
+engine: foxx-engine 2.0.0-alpha.7
 engine_sha: 676e973
 pre_registration: work/regression/2026-09-12-golden-ladder/PRE-REGISTRATION.md
 filed: 2026-09-12

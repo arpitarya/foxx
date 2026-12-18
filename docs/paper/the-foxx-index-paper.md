@@ -659,7 +659,7 @@ describes the pre-2026-09-22 semantics.**
 flowchart LR
   I["the committed index<br/>+ tune.toml + output.toml"]
   P["PYTHON — writes and reads<br/>every verb; the only thing that writes a committed byte<br/>scan or T1 accelerator · decoders · fetchers"]
-  N["NODE — reads only, npm foxx<br/>find ask answer explain graph path mcp<br/>zero dependencies · always scan · never fetches<br/>graph rebuilt in memory"]
+  N["NODE — reads only, npm foxx-engine<br/>find ask answer explain graph path mcp<br/>zero dependencies · always scan · never fetches<br/>graph rebuilt in memory"]
   B["served as ONE bundle: .foxx/node/foxx.mjs (L10)<br/>consumer sees build output, never source"]
   D["differential law, third arm:<br/>ordering byte-equal · scores equal after round(9)<br/>six surfaces · 0 of 775 discordant at rung-10000"]
   I --> P
@@ -673,7 +673,7 @@ flowchart LR
 </details>
 
 Python writes and reads — every verb, and the only thing that writes a
-committed byte. Node (`foxx` on npm, invoked as `foxx`) is a second
+committed byte. Node (`foxx-engine` on npm, invoked as `foxx`) is a second
 *reader*: seven read verbs, zero dependencies, always the scan, never fetches,
 rebuilds the graph plane in memory, and declines to refer what it cannot
 decode (SR-NODE-SEARCH d3–d4, d9–d11). It reads `tune.toml` and `output.toml`

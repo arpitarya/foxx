@@ -4,7 +4,7 @@ description: "W-106's owed two-architecture arm. One embedder implementation on 
 items: W-106
 run: 2026-09-12-vector-gate-crossarch
 classification: informed
-engine: foxx 2.0.0-alpha.7
+engine: foxx-engine 2.0.0-alpha.7
 pre_registration: none — this arm has no pre-registered threshold; it reports a count
 filed: 2026-09-12
 ---

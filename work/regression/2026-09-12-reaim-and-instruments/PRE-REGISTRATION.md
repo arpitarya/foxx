@@ -4,7 +4,7 @@ description: "Three instruments built for three items that had none: W-142's re-
 items: W-142, W-144, W-115
 run: 2026-09-12-reaim-and-instruments
 classification: informed
-engine: foxx 2.0.0-alpha.7
+engine: foxx-engine 2.0.0-alpha.7
 filed: 2026-09-12
 ---
 

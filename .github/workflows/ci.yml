@@ -139,7 +139,7 @@ jobs:
         with:
           path: wheels/
           key: ${{ steps.wheel-key.outputs.key }}
-      # W-282: foxx's sdist + wheel, and the three role wheels.
+      # W-282: foxx-engine's sdist + wheel, and the three role wheels.
       # W-289: and the fifteen plugin wheels (SR-PLUGINS P11).
       - run: |
           pip install build twine

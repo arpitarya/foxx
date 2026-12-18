@@ -8,7 +8,7 @@ What is held here, each against the tree rather than a list typed twice:
   nothing at all** (P10);
 - **a fetcher package imports nothing from `foxx`** — SR-FETCHER's isolation,
   which a convenience import would quietly break;
-- **`foxx` depends on none of them**, and only the `dev` extra names
+- **`foxx-engine` depends on none of them**, and only the `dev` extra names
   them, so a test can import them and an install cannot pull them in;
 - **the uv workspace covers every one**.
 """
@@ -101,7 +101,7 @@ def test_a_fetcher_package_imports_nothing_from_foxx(name):
 def test_foxx_engine_depends_on_no_plugin_package():
     deps = " ".join(_root_project()["project"]["dependencies"])
     for name in NAMES:
-        assert name not in deps, f"foxx must not depend on {name} (SR-PLUGINS)"
+        assert name not in deps, f"foxx-engine must not depend on {name} (SR-PLUGINS)"
     for role in ("foxx-core", "foxx-reader", "foxx-writer"):
         text = (ROOT / "packages" / role / "pyproject.toml").read_text(encoding="utf-8")
         assert not any(name in text for name in NAMES), f"{role} names a plugin package"

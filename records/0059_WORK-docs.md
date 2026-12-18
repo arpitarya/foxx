@@ -10,7 +10,7 @@ feature: the documentation contract — form, editing authority, and the sync se
 owns: [tests/test_doc_links.py@8e0d928128cc]
 laws: [L0]
 timestamp: 2026-09-14T00:00:00Z
-content_sha: ae1a71977c068b1f5d90dcad5b36c9f6b154ac10789a0ca35aba3ed0d7fab9f5
+content_sha: 68d3853c1fa30c18c39182ccbc39f802360cc195f7ee52aa5ed709cb44b39016
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -96,7 +96,7 @@ mechanical will flag it.
 
 **One misreading has already cost three sessions.** A rule written for normative
 content was applied to a statement of fact: three sessions read *"there is no
-package on `main` yet"* while `foxx` was on PyPI, because nobody would
+package on `main` yet"* while `foxx-engine` was on PyPI, because nobody would
 "propose a diff" to fix a fact.
 
 ### Decision

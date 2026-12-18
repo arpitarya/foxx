@@ -1,7 +1,7 @@
 """Build one distribution's wheel from its layer of the shared tree (W-282).
 
 Foxx is one source tree, `src/foxx/`, and four distributions: `foxx-core`,
-`foxx-reader`, `foxx-writer` and `foxx`. **Which file ships in which is
+`foxx-reader`, `foxx-writer` and `foxx-engine`. **Which file ships in which is
 not decided here** — it is read from `records/README.md` §The layer map, the
 same table `tests/test_package_layers.py` holds the imports to, so the wheels
 and the layering cannot disagree while both look right (SR-LAW-0 decision 5).

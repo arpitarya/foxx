@@ -76,7 +76,7 @@ python check.py                                                 # expect: 41 pas
 python check.py --index-guard                                   # a fresh ingest reproduces the committed index
 
 # 1.2 the playground grades the working tree, not a wheel
-grep -A2 'tool.uv.sources' pyproject.toml                       # foxx = { path = "../foxx", editable = true }
+grep -A2 'tool.uv.sources' pyproject.toml                       # foxx-engine = { path = "../foxx", editable = true }
 cd ~/my_programs/foxx && git rev-parse HEAD                      # must equal the sha in the pre-registration §1
 
 # 1.3 the harness has the sweep switch and the playground adapter (pre-registration §8)

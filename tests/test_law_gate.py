@@ -24,7 +24,7 @@ assert _spec.loader is not None
 _spec.loader.exec_module(gate)
 
 V = gate.pep440(gate.version())
-NODE_PJ = {"name": "foxx", "version": gate.version(), "license": "MIT",
+NODE_PJ = {"name": "foxx-engine", "version": gate.version(), "license": "MIT",
            "engines": {"node": ">=22"}, "files": ["foxx.mjs", "mcp-tools.json", "README.md"]}
 
 
@@ -45,7 +45,7 @@ def _release(dist: Path, **override) -> None:
     dist.mkdir()
     for name in gate.expected_dists():
         kw = {}
-        if name == "foxx":
+        if name == "foxx-engine":
             kw["deps"] = [f"foxx-core=={V}", f"foxx-reader=={V}", f"foxx-writer=={V}", "pytest>=8; extra == 'dev'"]
         elif name != "foxx-core":
             kw["deps"] = [f"foxx-core=={V}"]

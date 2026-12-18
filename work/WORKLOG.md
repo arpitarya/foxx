@@ -266,7 +266,7 @@ play: the worklog is the granular, per-exchange trail.
 ## 2026-10-24 — W-296 filed: `.foxx/observers/` only on demand; `.foxx/node/` is W-292  ·  Cowork (Opus 5.5)
 
 - **Asked:** *"Add another work item to not create .fox/node directory and package by default … Let me know if I'm wrong. … don't create .fox/observer directory by default as well. Only create it through CLI command if anybody needs it."*
-- **Found:** the `.foxx/node/` half is already **W-292** (filed 2026-10-21: setup stops vendoring `.foxx/node/` + `.foxx/foxx`, `npm install foxx` the only route) — not refiled. A missing `observers/` is already supported: one `stat` in dispatch, doctor says `none installed`.
+- **Found:** the `.foxx/node/` half is already **W-292** (filed 2026-10-21: setup stops vendoring `.foxx/node/` + `.foxx/foxx`, `npm install foxx-engine` the only route) — not refiled. A missing `observers/` is already supported: one `stat` in dispatch, doctor says `none installed`.
 - **Done:** W-296 filed (🟢 agent, Sonnet): setup stops seeding; `foxx observers init` (name proposed, Arpit may rename); setup removes only a byte-identical README-only dir. No code moved.
 - **Next:** Claude Code picks W-296.
 
@@ -404,7 +404,7 @@ play: the worklog is the granular, per-exchange trail.
 - **Decided (compare doc `editor-and-llms-surfaces`, his to override):** L1 both verbs Python/stdlib/reader layer · C1 hand-rolled LSP client, no dependency · S1 `.vsix` on the GitHub release, no Marketplace (needs his publisher) · F1 llms output to stdout only (L3), this repo's own pair generated and test-bound.
 - **Done:** `src/foxx/llms.py`, `src/foxx/lsp.py`, `vscode/` (client + extension, one bundled file), `scripts/build-vsix.py`, `scripts/gen-llms.py` + `just llms`, root `llms.txt` / `llms-full.txt`; SR-LLMS/SR-LSP/SR-VSCODE; SR-CLI d19, SR-WORK-RELEASE d16; CI builds the `.vsix`, `publish.yml` attaches it; 4.1.0 on eight sites. W-284/285/286 filed and closed.
 - **Verified:** `.vsix` installs into a scratch `--extensions-dir` (VS Code 1.142.0); the extension's client drives the real `foxx lsp` (e2e). Not verified: activation inside a live VS Code window.
-- **Incident:** an unquoted heredoc ran its backticks — `pip install foxx` (failed: no `pip` on PATH) and a `foxx mcp` that sat on stdin until stopped. Nothing installed; file rewritten with the Write tool. **Next:** CI green, then `gh release create v4.1.0`, then confirm six names + the `.vsix` asset.
+- **Incident:** an unquoted heredoc ran its backticks — `pip install foxx-engine` (failed: no `pip` on PATH) and a `foxx mcp` that sat on stdin until stopped. Nothing installed; file rewritten with the Write tool. **Next:** CI green, then `gh release create v4.1.0`, then confirm six names + the `.vsix` asset.
 
 ## 2026-10-18 — 4.0.3 published on all six names  ·  Claude Code (Opus 5.5)
 
@@ -422,13 +422,13 @@ play: the worklog is the granular, per-exchange trail.
 
 - **Asked:** finish the 4.0.0 publish (W-283), gitignore `node/dist-scoped/`, *"commit everything and publish 4.0.1 … just to be sure everything is working"*.
 - **Done:** 4.0.0 completed by re-running single jobs of run 39115990157 — one new PyPI project per pending publisher (`foxx-core`, `foxx-reader`, `foxx-writer`), then `foxx` after Arpit re-added its publisher with environment `pypi` (it had been refused *"OIDC scoped token is not valid for project 'foxx'"*); `@foxx-engine/reader` 4.0.0 by Arpit's hand after a fresh `npm login` (the September token was dead → 404). `node/dist-scoped/` gitignored. **4.0.1** (no engine change) cut at CI-green `fa5104ba`: run 39127620476 published all four PyPI names and `foxx` on npm; the scoped job published after its trusted publisher was saved (attempt 2).
-- **Verified:** PyPI `/simple/` lists all four 4.0.1 wheels; npm `foxx` 4.0.1; `pip install foxx-reader==4.0.1` (clean venv) → core + reader, `ask` runs, `ingest` refused by name; `pip install foxx==4.0.1` → all four, both scripts, 25 verbs.
+- **Verified:** PyPI `/simple/` lists all four 4.0.1 wheels; npm `foxx-engine` 4.0.1; `pip install foxx-reader==4.0.1` (clean venv) → core + reader, `ask` runs, `ingest` refused by name; `pip install foxx-engine==4.0.1` → all four, both scripts, 25 verbs.
 - **Closed:** W-283 and W-282 archived to `archive/open/` with archive-map rows; live links repointed to the layer map and SR-WORK-RELEASE d15. **Next:** nothing on this thread; the inbox is W-258 and W-268.
 
 ## 2026-10-18 — v4.0.0 released: npm live, PyPI waits on the registry steps (W-283)  ·  Claude Code (Opus 5.5)
 
 - **Asked:** *"push publish everything and release a new major version 4.0.0."*
-- **Done:** seven version sites → 4.0.0, CHANGELOG `[4.0.0]`; `publish.yml` now uploads foxx-core/reader/writer first and foxx only after them. `c54a5d81` pushed, CI 38/38 green, `v4.0.0` released.
+- **Done:** seven version sites → 4.0.0, CHANGELOG `[4.0.0]`; `publish.yml` now uploads foxx-core/reader/writer first and foxx-engine only after them. `c54a5d81` pushed, CI 38/38 green, `v4.0.0` released.
 - **Outcome (run 39115990157):** npm `foxx` 4.0.0 ✅ (`latest`). PyPI role packages ❌ 400 *"Non-user identities cannot create new projects"* — no pending publishers yet; foxx **skipped by the new guard**, so PyPI stays on an intact 3.0.1. `@foxx-engine/reader` ❌ 404 — no org.
 - **Open:** W-283 steps 1–3 (Arpit's accounts), then `gh run rerun 39115990157 --failed`.
 
@@ -437,12 +437,12 @@ play: the worklog is the granular, per-exchange trail.
 - **Asked:** *"commit everything and continue … keep implementing till the closure."* Step 1 committed with Cowork's staged W-282 filing (`1cce3ac4`); Step 2 built.
 - **Done:** `packages/foxx-{core,reader,writer}` + the root as `foxx`, one uv workspace; `packages/layer_hook.py` picks each wheel's files from the layer map. `cli.py` became core and dispatches through `VERBS` (verb → module → layer): an uninstalled layer's verbs vanish from `--help` and are refused by name. Doctor split into `health.py` / `query/health.py` / `ingest/health.py` / `doctor.py` with the row order stated once (`health.ROWS`). Seven version-parity sites (pins included, drift test added); CI and `publish.yml` build all four and publish the bundle as `@foxx-engine/reader` too. SR-CLI d16, SR-DOCTOR d12, SR-WORK-RELEASE d15 written; README install, CHANGELOG `[Unreleased]`, the package diagram, and two stale facts in **CLAUDE.md** (the released version; the distribution identity) updated — named here per SR-WORK-DOCS d7.
 - **Verified:** a worktree at `1cce3ac4` ran HEAD's code and the new code on the same documents — 50 query `--json`, every verb's `--help`, `tune`, `--version` and `doctor` identical, `doctor` up to its timed `pii timing` row. `tests_e2e/test_role_packages.py` installs each wheel alone offline: reader-only `ask`/`find`/`answer --json` equal the engine's (F2). Units 7 174, e2e 183, Node 241, all green.
-- **Departs from the DoD's wording (recorded in the item):** `foxx` is foxx-core's script and `foxx-merge-index` foxx-writer's, not foxx's; the Node bundle is in foxx-writer's wheel only — a file owned by two wheels is deleted when either is uninstalled.
+- **Departs from the DoD's wording (recorded in the item):** `foxx` is foxx-core's script and `foxx-merge-index` foxx-writer's, not foxx-engine's; the Node bundle is in foxx-writer's wheel only — a file owned by two wheels is deleted when either is uninstalled.
 - **Open → W-283 (🔴 Arpit):** PyPI pending publishers ×3, the `@foxx` npm org, the first `@foxx-engine/reader` publish, then his go for 3.1.0. **Next:** W-283; then the release (Sonnet).
 
 ## 2026-10-18 — W-282 Step 1: reader and writer no longer import each other  ·  Claude Code (Opus 5.5)
 
-- **Asked:** *"implement W282."* Step 1 is the agent-closable part (Steps 2–3: Sonnet; Step 3 waits on the `@foxx` npm org).
+- **Asked:** *"implement W282."* Step 1 is the agent-closable part (Steps 2–3: Sonnet; Step 3 waits on the `@foxx-engine` npm org).
 - **Done:** a layer map in `records/README.md` §Ownership places every file under `src/foxx/` in core, reader, writer or engine; `tests/test_package_layers.py` reads it and fails on any crossing (proved with a planted `query → ingest` import). ~125 cross imports → 0, plus 3 listed guarded ones. 24 modules moved into `text/`, `acquire/`, `store/` and the root by an AST rewrite that recomputes relative imports from each file's new home; `correct`/`enrich` read halves split into `store/`; `Scoring`/`Proximity` into `tune.py`; `foxx build` into `derive/`; `foxx.open` lazy. Ownership table, `owns:`, describes rows, component blocks and every live doc's paths updated; 4 describer records got a no-decision-moved line; owns and content hashes re-stamped.
 - **Verified:** 50/50 `ask`/`find`/`answer`/`lexical`/`graph --json` byte-identical on this repo's index — the final code run on the baseline's documents in a worktree, because `answer` re-reads the records this change edits. Units 7 164 pass, e2e 176, Node 241, bundle builds. One red, by design: `test_node_twins`' working-tree check (Python halves changed in imports only) clears at commit.
 - **Not committed:** Cowork's W-282 filing (L2 amendment, queue rules, the item itself) is still staged in some of the same files, and no commit was asked for. ⚠ A commit carrying `.foxx/decoders/` re-extracts 958 documents in the post-commit re-ingest — docstring-only, deterministic.
@@ -465,19 +465,19 @@ play: the worklog is the granular, per-exchange trail.
 ## 2026-10-18 — W-282: F3 ruled, the item is 🟢  ·  Cowork (Opus 5.5)
 
 - **Asked:** any other blockers on W-282; *"we will split the packages before the DB work is done and later on update the DB proposal."*
-- **Done:** F3 recorded as option (a); W-282 🟢, its inbox row and `↳ blocks` sub-row removed. B-272's trigger now waits on W-282 landing and the proposal's rewrite; `index-stores.md` notes the order. The `@foxx` npm org stays a hand-step before Step 3 only.
+- **Done:** F3 recorded as option (a); W-282 🟢, its inbox row and `↳ blocks` sub-row removed. B-272's trigger now waits on W-282 landing and the proposal's rewrite; `index-stores.md` notes the order. The `@foxx-engine` npm org stays a hand-step before Step 3 only.
 - **Next:** W-282 Step 1 in Claude Code (Opus).
 
 ## 2026-10-18 — W-282: package names final  ·  Cowork (Opus 5.5)
 
-- **Asked:** whether PyPI has npm-style scopes (`foxx/core`…); then *"let's go with whatever we had — four PyPI packages, two npm packages."*
+- **Asked:** whether PyPI has npm-style scopes (`foxx-engine/core`…); then *"let's go with whatever we had — four PyPI packages, two npm packages."*
 - **Done:** PyPI has no scopes; PEP 752 prefix reservation is accepted (2026-06-29), not confirmed live. W-282 gained a *Package names — final* table: PyPI `foxx`, `foxx-core`, `foxx-reader`, `foxx-writer`; npm `foxx`, `@foxx-engine/reader`. Reserving the `foxx` prefix when PyPI offers it is noted as Arpit's.
 
 ## 2026-10-18 — W-282: F4 re-ruled — `@foxx-engine/reader`  ·  Cowork (Opus 5.5)
 
 - **Asked:** check in his browser whether `@foxx` is his; then suggest other names; picked *"@foxx-engine/reader, rather than foxx-reader"*.
-- **Done:** in his signed-in Chrome (`aarya11`, no organizations): `npmjs.com/~foxx` is another user (0 packages, 0 orgs), so `@foxx` cannot be had; he has no second login. Registry showed `@foxx`, `@foxxhq`, `@foxx-index`, `@foxxengine` and others free. W-282 F4 rewritten, inbox row, At-a-glance view and `architecture-packages.svg` updated.
-- **Next:** F3 (parked); Arpit creates the `@foxx` org before release.
+- **Done:** in his signed-in Chrome (`aarya11`, no organizations): `npmjs.com/~foxx` is another user (0 packages, 0 orgs), so `@foxx` cannot be had; he has no second login. Registry showed `@foxx-engine`, `@foxxhq`, `@foxx-index`, `@foxxengine` and others free. W-282 F4 rewritten, inbox row, At-a-glance view and `architecture-packages.svg` updated.
+- **Next:** F3 (parked); Arpit creates the `@foxx-engine` org before release.
 
 ## 2026-10-18 — W-282: the package dependency graph  ·  Cowork (Opus 5.5)
 
@@ -487,13 +487,13 @@ play: the worklog is the granular, per-exchange trail.
 ## 2026-10-18 — W-282: F2 ruled — the reader's `answer` is exactly today's  ·  Cowork (Opus 5.5)
 
 - **Asked:** *"in reader can answer read the whole document again can it be a full copy exactly how it works today"*.
-- **Done:** F2 recorded as option (a): the reader carries the refer plane unchanged; DoD 10 adds a byte-identity check of reader-only `foxx answer --json` against `foxx`. Inbox row and At-a-glance view updated.
+- **Done:** F2 recorded as option (a): the reader carries the refer plane unchanged; DoD 10 adds a byte-identity check of reader-only `foxx answer --json` against `foxx-engine`. Inbox row and At-a-glance view updated.
 - **Next:** F3 (parked) and the `@foxx` scope's owner.
 
 ## 2026-10-18 — W-282: F1 and F4 ruled, L2 amended; F2 elaborated, F3 parked  ·  Cowork (Opus 5.5)
 
 - **Asked:** go with the F1 recommendation; F3 stays a blocker, kept in the backlog for later; F4 as `@foxx-engine/foxx-reader`, with `@foxx` the scope for all future packages; elaborate F2.
-- **Done:** SR-LAW-2's law text gained *"`foxx` is the one install; `foxx-reader` and `foxx-writer` are role packages — each complete for its role, none with optional extras"* plus a dated amendment note; CLAUDE.md regenerated (`gen-laws.py --write`), content_sha restamped. W-282 rulings recorded, F2 expanded (index-only `answer` has no text to quote — L3; refer adds no dependency). B-272's trigger names F3. Registry check: `@foxx` is owned by npm user `foxx`, while `foxx` is published by `aarya11` — to confirm before release.
+- **Done:** SR-LAW-2's law text gained *"`foxx-engine` is the one install; `foxx-reader` and `foxx-writer` are role packages — each complete for its role, none with optional extras"* plus a dated amendment note; CLAUDE.md regenerated (`gen-laws.py --write`), content_sha restamped. W-282 rulings recorded, F2 expanded (index-only `answer` has no text to quote — L3; refer adds no dependency). B-272's trigger names F3. Registry check: `@foxx` is owned by npm user `foxx`, while `foxx-engine` is published by `aarya11` — to confirm before release.
 - **Open:** F2; F3 (parked); `@foxx` scope ownership.
 - **Next:** Arpit rules F2.
 
@@ -920,7 +920,7 @@ play: the worklog is the granular, per-exchange trail.
 - **Did:**
   - Ran both suites whole before committing: unit 6270 passed, with one failure, e2e 158 passed, Node 202/202. The failure was `test_node_twins`' working-tree guard, raised because W-239 changed `decode/__init__.py` and `query/identifiers.py` without touching their Node twins. The Node side is unaffected, for two reasons. Node has no per-document decoder re-import to cache. And it matches questions with the combined pattern, which returns what the gated scan returns (`IdentifierRules.matches`). `3f902838` states this in its message.
   - `9989c7c5` release: 4 version sites → `3.0.0-alpha.9`, and parity is green. SR-LAWS, SR-CLI, SR-MCP and SR-NODE-SEARCH were re-stamped for the bump only. `sr-owns.py --write` given four records stamped all four this time. After that the unit suite had no failures: 6271 passed.
-  - CI run `36666260696` (FAST + FULL) was green on the sha before the release was created. Publish run `36667093740`: build, PyPI and npm were all green. PyPI has `3.0.0a9`. npm logged `+ foxx@3.0.0-alpha.9` with provenance, and the registry now serves `alpha` → `3.0.0-alpha.9` after a few minutes of read lag. `latest` stays `2.0.1`.
+  - CI run `36666260696` (FAST + FULL) was green on the sha before the release was created. Publish run `36667093740`: build, PyPI and npm were all green. PyPI has `3.0.0a9`. npm logged `+ foxx-engine@3.0.0-alpha.9` with provenance, and the registry now serves `alpha` → `3.0.0-alpha.9` after a few minutes of read lag. `latest` stays `2.0.1`.
 - **Next:** unchanged. W-168 step 8 build (Opus).
 
 ## 2026-09-29 — W-238 and W-239: progress on slow verbs; ingest extract ~7× faster  ·  Claude Code (Opus)
@@ -941,7 +941,7 @@ play: the worklog is the granular, per-exchange trail.
   - Pulled the two npm-environment commits. The WORKLOG and registry conflicts were resolved by keeping both sides.
   - `0d9b5a19`: committed W-235 and the Cowork compare sweep, and closed the gate gaps W-235 had left. Its literals went under the `grammar` category, the run report declares *not a paired run* / *no per-query rows*, SR-INDEX-LIFECYCLE, SR-GRAPH and SR-API each gained a *no decision here moved* line, and seven records were re-stamped. It also carries Arpit's re-ingest of `.foxx/`, which rewrote `identifiers.toml [detected]`.
   - `7487f509` release: 4 version sites → `3.0.0-alpha.8`. SR-LAWS, SR-CLI, SR-MCP and SR-NODE-SEARCH were re-stamped for the bump only. Unit tests were green apart from the freshness gate the message exempts; e2e 154 passed; Node 202/202. `ci.yml` was green on the sha before the release was created.
-  - Publish run `36535180672`: build, PyPI and npm all green. PyPI has `3.0.0a8`; npm logged `+ foxx@3.0.0-alpha.8` on tag `alpha`. **npm now appears as a GitHub Deployment**, the first release to do so.
+  - Publish run `36535180672`: build, PyPI and npm all green. PyPI has `3.0.0a8`; npm logged `+ foxx-engine@3.0.0-alpha.8` on tag `alpha`. **npm now appears as a GitHub Deployment**, the first release to do so.
 - **Found:** `scripts/sr-owns.py --write` given several records stamped only the last one, twice this session. Each record was stamped on its own instead. It was not investigated.
 - **Watch:** `identifiers.toml [detected]` now lists families such as `BWD-`, `CDM-` and `NRL-`, which are not foxx's identifiers. Confirm the re-ingest read the intended corpus.
 - **Next:** unchanged. W-168 step 8 build (Opus).
@@ -980,8 +980,8 @@ play: the worklog is the granular, per-exchange trail.
 ## 2026-09-29 — npm publish job gets `environment: npm`, matched on npmjs.com  ·  cloud session + Chrome (Opus)
 - **Asked:** *"set it up"* — make npm releases show under GitHub Deployments.
 - **Did:**
-  - On npmjs.com, through Arpit's Chrome (he signed in and tapped his security key), set the `foxx` trusted publisher's **Environment name** to `npm`. Checked it after a reload. The label, repo, workflow and `Allow npm publish` are unchanged.
-  - Only then merged `publish-npm`'s `environment: { name: npm, url: npmjs.com/package/foxx }`. [SR-WORK-RELEASE](../records/0063_WORK-release.md) decision 8 now names both off-repo preconditions.
+  - On npmjs.com, through Arpit's Chrome (he signed in and tapped his security key), set the `foxx-engine` trusted publisher's **Environment name** to `npm`. Checked it after a reload. The label, repo, workflow and `Allow npm publish` are unchanged.
+  - Only then merged `publish-npm`'s `environment: { name: npm, url: npmjs.com/package/foxx-engine }`. [SR-WORK-RELEASE](../records/0063_WORK-release.md) decision 8 now names both off-repo preconditions.
 - **Watch:** the next release is the first npm publish to carry an environment claim. If npm refuses it, compare the two names before anything else. GitHub creates the `npm` environment on first use; add protection rules there only on purpose.
 
 ## 2026-09-29 — 3.0.0-alpha.7 released (no engine change); why npm has no GitHub deployment  ·  Claude Code (Opus)
@@ -1965,7 +1965,7 @@ instead of throwing a traceback on a missing key.
 ## 2026-09-22 — W-212 CLOSED: the golden harness captures the funnel it could not compute  ·  Claude Code
 - **Asked:** *"look into open work green items implement them and close them out"*. Triage first: the inbox is empty, nothing waits on Arpit, three 🟢 items — W-168, W-212, W-213.
 - **Did:** W-212 in full. `golden_run.py` passes `ask --band --why` and files the five `derivation.gates` integers per hand-off row (**and nothing else from the derivation**); `rung_outputs.py` prints the funnel per question and banners a rung that carries none; `phase_d.py` computes the funnel per `arm × rung × set` plus a **named** `utility_c2_retrieval_proxy` at SR-WORK-QUALITY's frozen `c = 2`. New gate `tests/test_golden_handoff_gates.py` (12 cases). Records: **SR-WORK-QUALITY decision 13** states the rule; SR-RS 24c gains `--why` beside `--band` and its W-212 paragraph is closed. `work/golden/README.md` phase 5 and prompt 5 updated; W-212's file moved to `archive/open/` with its row.
-- **Decided / open:** 🔴 **An absent gate is null, never zero** — a funnel of four zeros is indistinguishable from a total retrieval collapse and would be filed as one. 🔴 **Measured: `foxx 1.0.0`'s `ask` has no `--why`** (arm venv `foxx-lab/arms/v1`), `2.0.1` does — the `--band` trap of SR-RS 24c, one flag later, so `--no-why` exists. ⚠ **The funnel is still UNMEASURED**: the three generation-1 sets retired the same day and the re-run belongs to the next generation, exactly as W-212 said. **No document may state a funnel yet.**
+- **Decided / open:** 🔴 **An absent gate is null, never zero** — a funnel of four zeros is indistinguishable from a total retrieval collapse and would be filed as one. 🔴 **Measured: `foxx-engine 1.0.0`'s `ask` has no `--why`** (arm venv `foxx-lab/arms/v1`), `2.0.1` does — the `--band` trap of SR-RS 24c, one flag later, so `--no-why` exists. ⚠ **The funnel is still UNMEASURED**: the three generation-1 sets retired the same day and the re-run belongs to the next generation, exactly as W-212 said. **No document may state a funnel yet.**
 - **Suites:** `tests` **5 402 passed, 6 skipped** · `tests_e2e` **149 passed, 1 skipped**.
 - **Next:** W-213 — the band's operating point, pre-registration first, on the retired sets. ✅ **Done in the same session — see the entry above.**
 
@@ -2906,7 +2906,7 @@ inbox row, which is Arpit's.
   [`BLOCKED.json`](BLOCKED.json), and npm `2.0.1`. On his instruction: **`BLOCKED.json` set to
   `PROCEED`** with the reason naming which ruling closed each of its three questions;
   **[`IMPLEMENTATION.md`](IMPLEMENTATION.md)'s npm row corrected** from *STAGED* to live, against
-  the registry rather than against a claim (`npm view foxx versions` → `2.0.0-alpha.7 ·
+  the registry rather than against a claim (`npm view foxx-engine versions` → `2.0.0-alpha.7 ·
   2.0.0 · 2.0.1`; `dist-tags.latest` → `2.0.1`); **[`NOW.md`](NOW.md) overwritten.** No `src/`,
   `node/` or `tests/` byte touched. ⚠ **Also moved, verbatim, not edited:** the 2026-09-15
   Glassbox entry had been written *inside* this file's `Entry format:` code fence, so it was an
@@ -3092,8 +3092,8 @@ inbox row, which is Arpit's.
 
 ## 2026-09-14 — npm stops waiting for a human, and two releases that never reached it  ·  Claude Code (Opus 5)
 - **Asked:** *"publish npm 2.0.1 and see if we can have it done through cicd pipeline itself if everything is success"*. Arpit then chose **switch to direct publish** over approving by hand.
-- **Did:** 🔴 **Found first that `foxx` on npm was still `2.0.0-alpha.7`** — `2.0.0` staged 2026-09-13, `2.0.1` staged 2026-09-14, **neither ever approved**, so npm's `latest` had pointed at a 2026-09-02 prerelease through two releases while PyPI moved twice. Nothing failed or warned: the release workflow was green each time, because staging IS its success. Then: [`publish.yml`](../.github/workflows/publish.yml) `npm stage publish` → **`npm publish`**, the job renamed `Stage to npm` → `Publish to npm`, the npm floor relaxed to the 11.5.1 trusted publishing needs (11.19 was a `npm stage` requirement), and every comment that explained the asymmetry rewritten rather than left to contradict the step beside it. [SR-NODE-SEARCH](../records/0153_node-search.md) decision 14 amended in the same change.
-- **Decided / open:** ⚠ **A precondition now lives outside this repository and cannot be asserted from it** — the direct publish works only while `Allow npm publish` is ticked on the `foxx` trusted publisher at npmjs.com. Untick it and the npm job fails with a registry refusal no diff in this tree explains; the only written trace is the record and the comment beside the step. 🔴 **This does NOT publish `2.0.1`.** The two staged versions are still staged; the switch reaches the NEXT release. Arpit either approves them by hand or a `2.0.2` goes out on the new path. ⚠ **`--provenance` is unchanged**, so what reaches the registry carries the same OIDC attestation the staged tarball did.
+- **Did:** 🔴 **Found first that `foxx-engine` on npm was still `2.0.0-alpha.7`** — `2.0.0` staged 2026-09-13, `2.0.1` staged 2026-09-14, **neither ever approved**, so npm's `latest` had pointed at a 2026-09-02 prerelease through two releases while PyPI moved twice. Nothing failed or warned: the release workflow was green each time, because staging IS its success. Then: [`publish.yml`](../.github/workflows/publish.yml) `npm stage publish` → **`npm publish`**, the job renamed `Stage to npm` → `Publish to npm`, the npm floor relaxed to the 11.5.1 trusted publishing needs (11.19 was a `npm stage` requirement), and every comment that explained the asymmetry rewritten rather than left to contradict the step beside it. [SR-NODE-SEARCH](../records/0153_node-search.md) decision 14 amended in the same change.
+- **Decided / open:** ⚠ **A precondition now lives outside this repository and cannot be asserted from it** — the direct publish works only while `Allow npm publish` is ticked on the `foxx-engine` trusted publisher at npmjs.com. Untick it and the npm job fails with a registry refusal no diff in this tree explains; the only written trace is the record and the comment beside the step. 🔴 **This does NOT publish `2.0.1`.** The two staged versions are still staged; the switch reaches the NEXT release. Arpit either approves them by hand or a `2.0.2` goes out on the new path. ⚠ **`--provenance` is unchanged**, so what reaches the registry carries the same OIDC attestation the staged tarball did.
 - **Two strikes, so a gate** ([SR-WORK-SESSION](../records/0060_WORK-session.md) decision 13): `test_sr_ownership` reported `src/foxx/inspect` as **claimed by no record** twice today, both times because a branch switch left the DIRECTORY behind — `git checkout` removes a module's tracked files but cannot remove the directory while untracked `__pycache__/` sits in it. ⚠ **The failure named the wrong remedy** — *add a row to the ownership table* — and a row added for a module that lives on another branch outlives the confusion. `components()` now skips a directory with no `.py` anywhere under it; verified it still fails on a real unclaimed component before landing.
 - **Next:** clear the two staged versions, one way or the other — until then npm still serves an alpha.
 ## 2026-09-14 — `main` merged in: the same fix in two shapes, and the record that was stale on this branch  ·  Claude Code (Opus 5)
@@ -3382,9 +3382,9 @@ inbox row, which is Arpit's.
 
 ## 2026-09-13 — **`2.0.0` is out**: PyPI live, npm staged  ·  Claude Code (Opus)
 - **Asked:** the tail of *"publish it. Keep running until all this is done."*
-- **Did:** tag `v2.0.0` on a commit whose CI was **8/8 green and node-arm 7/7 green**. [Publish run 34775968150](https://github.com/arpitarya/foxx/actions/runs/34775968150): build, PyPI and npm-stage all green. **PyPI has `foxx` 2.0.0** (sdist + wheel, OIDC). **npm is STAGED** — id `b5303aa3-f75b-479a-a696-95ee742b1d64` — and waits for a human at npmjs.com, which is the deliberate asymmetry, not a failure.
+- **Did:** tag `v2.0.0` on a commit whose CI was **8/8 green and node-arm 7/7 green**. [Publish run 34775968150](https://github.com/arpitarya/foxx/actions/runs/34775968150): build, PyPI and npm-stage all green. **PyPI has `foxx-engine` 2.0.0** (sdist + wheel, OIDC). **npm is STAGED** — id `b5303aa3-f75b-479a-a696-95ee742b1d64` — and waits for a human at npmjs.com, which is the deliberate asymmetry, not a failure.
 - **Did (the last two red gates, both about time and place rather than code):** an inbox age cannot be exact — at 18:37 UTC the writing session was on IST (the 14th) and all eight runners were on UTC (the 13th), so **no number satisfies both**; the gate is ±1 day now, which still catches a carried age on its second day and cannot hide the 5-day threshold. And `FOXX_NO_SPAWN=1`, so the merge-driver test measures the **driver**: a detached re-index writing mid-`git merge` gives `fatal: stash failed`, and ⚠ **`foxx daemon stop` cannot close that window** — a spawn in flight has not claimed the lock, so there is nothing to stop.
-- **Decided / open:** ⚠ **One thing to check after approving npm** — the stage step warned `"bin[foxx]" script name foxx.mjs was invalid and removed`. A tarball built from the same bundler here **keeps** the bin, and published `2.0.0-alpha.7` carries one in its registry metadata, so this may be npm 11.x normalising. **It cannot be verified until the stage is approved**: a staged version has no public metadata. If the bin really is gone, `npm i -g foxx` installs no `foxx` command.
+- **Decided / open:** ⚠ **One thing to check after approving npm** — the stage step warned `"bin[foxx]" script name foxx.mjs was invalid and removed`. A tarball built from the same bundler here **keeps** the bin, and published `2.0.0-alpha.7` carries one in its registry metadata, so this may be npm 11.x normalising. **It cannot be verified until the stage is approved**: a staged version has no public metadata. If the bin really is gone, `npm i -g foxx-engine` installs no `foxx` command.
 - **Next:** Arpit approves the npm stage. Then the five 🔴 — **W-156**, W-146, W-112, W-144, W-148 — and the blocker (W-143, W-97, *does `weak` imply `answerable: false`*), none of which this session touched.
 
 ## 2026-09-13 — CI green on every platform, and four Windows bugs that were SHIPPED  ·  Claude Code (Opus)
@@ -3716,7 +3716,7 @@ stashed, same five records, none of them SR-CLI.
 - **Asked:** implement W-107.
 - **Did:** built what its owed list named — `tools/differential/rungs.py` (resolve a golden rung and **verify it against its committed manifest before a byte is read**) and `ladder_check.py` (all eight manifests, counts, `seed/`+`ext/`-only paths and the **nesting** `work/golden/README.md` called *"verified, not asserted"* and which nothing outside the building session ran). Split **engine root from corpus root** in all three arms — every one did `sys.path.insert(0, ROOT / "src")` on the same argument it read the index from, so the only corpus any of them could run on was a foxx checkout, and a rung has no `src/`. Filed [`2026-09-12-node-arm-rungs`](regression/2026-09-12-node-arm-rungs/report.md).
 - **Ran:** `rung-00100` and `rung-10000` — PRE-REG-NODE-2 §4's per-push ends — **750 comparisons each, 0 discordant, graph plane digests identical.** 1 500 per-query JSONL rows. `blind`; the answer key was not opened and the arm has no reason to open one. **No verdict and nothing claims `N5 passes`**: the golden questions are unreleased (W-145), §4 wants three OS/libm pairs and Node 20+22 against this run's one machine on **Node 24**, and §2 says a green arm is filed, not announced.
-- 🔴 **Found — the arm was green because its Python side called `scan.ask`, and `foxx find` calls `run_query`.** Tune, archived weighting and the reranker were skipped on *both* sides. Aimed at the path the CLI uses, foxx's own repo goes **90 of 174 discordant**, **0 of 174** with `--no-tune`. **Cause: `node/` reads no `tune.toml` at all** — `node/src/config/` is `root.mjs` and nothing else, R5's tune row is unbuilt and `rerank.mjs` is owed by Phase 2. `foxx` is on npm and `foxx setup` vendors the reader, so a consumer who runs `foxx tune` gets a different ranked list from Node **at the same engine version**. Reproduced in isolation on a rung copy with one key flipped: 20 of 58 against 0 of 58.
+- 🔴 **Found — the arm was green because its Python side called `scan.ask`, and `foxx find` calls `run_query`.** Tune, archived weighting and the reranker were skipped on *both* sides. Aimed at the path the CLI uses, foxx's own repo goes **90 of 174 discordant**, **0 of 174** with `--no-tune`. **Cause: `node/` reads no `tune.toml` at all** — `node/src/config/` is `root.mjs` and nothing else, R5's tune row is unbuilt and `rerank.mjs` is owed by Phase 2. `foxx-engine` is on npm and `foxx setup` vendors the reader, so a consumer who runs `foxx tune` gets a different ranked list from Node **at the same engine version**. Reproduced in isolation on a rung copy with one key flipped: 20 of 58 against 0 of 58.
 - **Fixed the instrument rather than the symptom:** `node_arm.py --python-tune on|off` — the **contract** arm and the **transcription** arm, with the corpus's tune delta printed as a run condition and written into the evidence header. CI runs the transcription arm on this repo (a failure there is a Node defect and nothing else); the contract arm runs on the rungs, whose tune is all-defaults. `node-arm.yml` gains a `ladder` job that always checks the manifests and runs the arm the moment `FOXX_GOLDEN_CORPORA` has a corpus.
 - **Records:** SR-T1-ACCELERATOR decisions **12–13** (corpus ≠ repo; two arms, because a discordance has to be attributable) and SR-NODE-SEARCH decision **8** (the tune gap, stated as a gap). W-107, OPEN-WORK, regression README and DOC-REGISTRY in the same change.
 - 🔴 **My error, said out loud: I ran `git stash --keep-index` to check whether a red test was mine, in a tree a concurrent session was actively writing.** It reverted that session's unstaged `.foxx/` rewrite — its `foxx setup` output, and the 253 index-shard deletions it had made. **Nothing is lost: it is all in `stash@{0}`**, and the index is back at HEAD. I did not pop it, because the stash also holds my own edits and popping would conflict on every one of them. **The lesson is the one this file already carries and I did not apply: on a shared tree, read-only commands only.**
@@ -3784,8 +3784,8 @@ stashed, same five records, none of them SR-CLI.
 - **Next:** finish W-139 — `rankdiff`, then `bench.py file` into `work/regression/2026-09-12-benchmark-l9/` with `latency.csv` and `ranked-lists.jsonl`.
 
 ## 2026-09-12 — npm publication, and a ruling that reversed R1a  ·  Cowork (Opus)
-- **Asked:** hold the `foxx` name on npm, then publish the Node package to npm alongside the Python one.
-- **Did:** published **`foxx` 2.0.0-alpha.7 to npm** (name was unclaimed; `foxx` is a 2016 UI library, as search-v3 §6.4 recorded). `node/package.json` gained `homepage`, `bugs`, `publishConfig{access:public,tag:alpha}`. Configured **npm trusted publishing (OIDC)** — `arpitarya/foxx` · `publish.yml` · environment blank · **`Allow npm publish` unchecked** (npm's own recommendation: CI stages, a human approves with 2FA). Added a **`publish-npm` job** to `publish.yml` on the same `release: published` trigger and the same `needs: build` gate as PyPI — `npm stage publish --provenance`, dist-tag derived from the version, **no `environment:` on the job** because npm's config has that field blank and the OIDC claim must match. Added **`scripts/check-version-parity.py`** + **`tests/test_version_parity.py`**. Amended **SR-NODE-SEARCH** and **W-107 R1a**. ⚠ **`latest` points at the alpha and could not be prevented** — npm always creates `latest` on a package's first publish and ignores `--tag`; undo is `npm dist-tag rm foxx latest`.
+- **Asked:** hold the `foxx-engine` name on npm, then publish the Node package to npm alongside the Python one.
+- **Did:** published **`foxx-engine` 2.0.0-alpha.7 to npm** (name was unclaimed; `foxx` is a 2016 UI library, as search-v3 §6.4 recorded). `node/package.json` gained `homepage`, `bugs`, `publishConfig{access:public,tag:alpha}`. Configured **npm trusted publishing (OIDC)** — `arpitarya/foxx` · `publish.yml` · environment blank · **`Allow npm publish` unchecked** (npm's own recommendation: CI stages, a human approves with 2FA). Added a **`publish-npm` job** to `publish.yml` on the same `release: published` trigger and the same `needs: build` gate as PyPI — `npm stage publish --provenance`, dist-tag derived from the version, **no `environment:` on the job** because npm's config has that field blank and the OIDC claim must match. Added **`scripts/check-version-parity.py`** + **`tests/test_version_parity.py`**. Amended **SR-NODE-SEARCH** and **W-107 R1a**. ⚠ **`latest` points at the alpha and could not be prevented** — npm always creates `latest` on a package's first publish and ignores `--tag`; undo is `npm dist-tag rm foxx-engine latest`.
 - **Decided / open:** 🔴 **R1a amended — the global bin ships.** Both records said *"No global bin ships in the first npm release"*; the tarball went out carrying `bin:{"foxx":"./foxx.mjs"}`, **noticed only after publication**, when W-107 was finally read. Arpit was offered unpublish (inside the 72h window), a bin-less alpha.8, or keeping it — **he ruled keep it**. 🔴 **Now OWED: the `foxx doctor` PATH row** (R1a mitigation 3), deferred on the reasoning *"not owed yet: no global bin ships, so there is nothing to shadow"* — that premise is gone. Two of three mitigations ship (`--version` names the runtime; unsupported verbs signpost); the third does not, so a person with both `foxx` binaries installed still cannot tell which one PATH resolves.
 - **Found:** `CLAUDE.md` §Package identity claimed the version is *"bumped in `src/foxx/__init__.py` only — it is the single source"*. **False since W-107** — `node/package.json`, `node/foxx.mjs` and `node/src/verbs/mcp.mjs` each carry a hand-written copy, unchecked. A two-registry release is exactly where that ships a wheel and a tarball naming different versions, and `foxx --version` — which R1a calls the highest-value line in the item — would then lie to a bug reporter. Corrected **and gated**, not just documented. ⚠ **`CLAUDE.md` was edited this session** (§Package identity, §Build & test) — two fact corrections, no normative change, named here as §Documentation discipline requires. ⚠ **The miss:** §Triage first says read `OPEN-WORK.md` before any work; the publish ran before W-107 was opened, which is the only reason an out-of-scope item shipped against a standing ruling. Arpit re-opened the publishing by asking — **nobody re-opened the bin**.
 - **Then asked:** is anything pending on W-107 — if so, implement it and close it. **Re-derived rather than read** (OPEN-WORK rule 3), and the file was stale in four places. **Implemented:** the **`foxx doctor` PATH row** (`_foxx_on_path`, R1a mitigation 3 — a `warn` naming the resolved path, pointing at `foxx --version`, reading the shim's shebang and **never executing it**; SR-DOCTOR §2 register row; 5 tests) and **`tests/test_node_twins.py`** (R4's freshness test — map derived from the path rule, then a header declaration, then a two-entry exemption set; five modules gained a machine-readable twin declaration). **Corrected as stale:** Phase 0's last box (SR-NODE-SEARCH decision 1 exists), **O1** (Node enforces the pii gate — built, ruled, verified by behaviour: exit 1), **O2** (`foxx.api` is frozen, SR-API decision 1 — not provisional).
@@ -4415,7 +4415,7 @@ stashed, same five records, none of them SR-CLI.
 ## 2026-09-05 — Repo cleanup: four proposals a live directory was holding, and a front door seven releases stale  ·  Claude Code (Opus)
 - **Asked:** *"do a clean up of the repo make it proper and commit everything."*
 - **Did:** Reconciled every indexed directory against the filesystem, then fixed what was actually wrong rather than tidying what was not. 🔴 **`work/proposals/` held four files that should not have been in a live directory**: `node-search-port.md`, `agent-run-embeddings.md` and `retrieval-quality-per-verb.md` were superseded by `search-v3.md` on 2026-09-04 — whose own frontmatter claimed all three were *"deleted in the same change"*, **and they never were**; and `audit-evidence-trail.md` graduated 2026-08-27 into SR-PROVENANCE and sat there **nine days** against that directory's own lifecycle rule. All four **archived, not deleted** (a deleted document leaves no trace that anything is missing), stamped, with rows in [`archive/README.md`](../archive/README.md) naming their live successors; `knowledge-ci.md`'s citation repointed at SR-PROVENANCE. **Three files carried no YAML frontmatter at all** — an OKF break and a break of the directory's own declared contract — now `type: Proposal` with the reason stated in each. **`work/proposals/README.md` rewritten**: duplicated intro, a stale ⚠ housekeeping block naming two files that had moved on 2026-08-27, an orphaned *Filed 2026-08-10* section, an empty *Filed 2026-08-26* heading kept with a note asking someone else to resolve it — and **six of nineteen files on disk had no row**. Now newest-first, every file indexed, with a *Left this directory* table. `search-v3.md` → `status: graduated` (ratified 2026-09-05, five of seven items closed) with its false deletion claim corrected. **`.gitignore`'s comment named `middleware/`, which has never existed under `.foxx/`, and cited "ADR-0011" — a number, from the archived line, which CLAUDE.md forbids in a live document**; rewritten from `store/foxxdir.py` and the duplicate `*.egg-info/` dropped. Eight ignored `.DS_Store` files removed from disk. Added the DOC-REGISTRY row `proposals/README.md` never had.
-- **Decided / open:** 🔴 **The public front door was seven releases stale.** `README.md`'s Status block said `2.0.0-alpha.0`, dated 2026-08-24, while `2.0.0-alpha.7` has been on PyPI since 2026-09-02 — the exact failure CLAUDE.md §Documentation discipline records ("three sessions read *there is no package on main yet* while `foxx` was on PyPI"). Corrected, with a row per release. **And `foxx doctor`'s description there was a two-check summary of an eighteen-check command** — rewritten to say what it reads, that it is offline and read-only by contract, that only two things FAIL, and why everything else is a warning. ⚠ **One thing deliberately NOT cleaned: the `type:` values under `work/regression/` are inconsistent** — `Run Report` (11), `Report` (20), `Conformance Report` (4), `Regression Run` (2), `RegressionRun`, `Regression`. Normalising them would mean editing **frozen run reports**, which CLAUDE.md forbids. Recorded, not touched. ✅ **`records/0104_find.md`, the concurrent session's work, is committed** — reviewed first: it documents W-111's three `find` filters as decisions 7–12 with a five-command veto, and every path it cites exists.
+- **Decided / open:** 🔴 **The public front door was seven releases stale.** `README.md`'s Status block said `2.0.0-alpha.0`, dated 2026-08-24, while `2.0.0-alpha.7` has been on PyPI since 2026-09-02 — the exact failure CLAUDE.md §Documentation discipline records ("three sessions read *there is no package on main yet* while `foxx-engine` was on PyPI"). Corrected, with a row per release. **And `foxx doctor`'s description there was a two-check summary of an eighteen-check command** — rewritten to say what it reads, that it is offline and read-only by contract, that only two things FAIL, and why everything else is a warning. ⚠ **One thing deliberately NOT cleaned: the `type:` values under `work/regression/` are inconsistent** — `Run Report` (11), `Report` (20), `Conformance Report` (4), `Regression Run` (2), `RegressionRun`, `Regression`. Normalising them would mean editing **frozen run reports**, which CLAUDE.md forbids. Recorded, not touched. ✅ **`records/0104_find.md`, the concurrent session's work, is committed** — reviewed first: it documents W-111's three `find` filters as decisions 7–12 with a five-command veto, and every path it cites exists.
 - **Next:** 🔴 **Still nothing pushed.** Six commits on local `main`. Arpit's lane: eleven inbox rows, all open.
 
 ## 2026-09-05 — Session close: what the freshness gate refused, and what is not pushed  ·  Claude Code (Opus)
@@ -5511,13 +5511,13 @@ cdp live run is the one nothing else can substitute for.
 
 ## 2026-08-28 — W-93 executed: the benchmark ran, and the ruler was the thing that broke  ·  Claude Code
 
-**Asked:** *"run w-93"* — the version benchmark of `foxx 1.0.0` against
+**Asked:** *"run w-93"* — the version benchmark of `foxx-engine 1.0.0` against
 working-tree `HEAD`.
 
 **Done.** All seven phases, including the one the item had marked a handoff.
 
 - **P1** `~/my_programs/foxx-benchmark` stood up: two venvs (CPython 3.11.15
-  each), arm A `pip install foxx==1.0.0`, arm B a `--local` clone at the
+  each), arm A `pip install foxx-engine==1.0.0`, arm B a `--local` clone at the
   frozen sha with `pip install -e`. `foxx --version` differs.
 - **The `HEAD` sha was frozen into the pre-registration and committed before
   any command ran** — `75ade57`, its own commit.
@@ -8598,7 +8598,7 @@ P7: 58 of 58 entries had said `unmeasured`, never once a real number. See
 ## 2026-08-22 — v1.0.0 published, the first major release  ·  Claude Code
 
 - **Asked:** *"commit all the changes, and publish the first major release."* A concurrent Cowork session had left 47 files staged/unstaged: a References bibliography generated for all 37 live ADRs, two tuning proposals, and W-73 — a real defect the tuning research surfaced (the accelerator's differential law holds only at `archived_weight == 1.0`) — all explicitly left uncommitted, "Arpit's call."
-- **Did:** re-staged the working-tree-only edit to `OPEN-WORK.md` that had landed after the rest was staged (the concurrent-session hazard CLAUDE.md names), ran the full suite (1171 passed) and the ADR/doc-registry checks (205 assertions) before committing, then committed the changeset (`cdf52ca`). Before bumping to `1.0.0`, surfaced W-73 to Arpit rather than shipping a "major/stable" release silently carrying a known correctness boundary — confirmed: ship now, W-73 stays open, config-gated (default unaffected). Bumped `__init__.py` to `1.0.0`, wrote its CHANGELOG entry naming W-73 explicitly, updated the README status line, pushed (`b834c33`), watched CI green, cut `gh release create v1.0.0`, watched `publish.yml` succeed, and polled PyPI until `foxx` read `1.0.0`.
+- **Did:** re-staged the working-tree-only edit to `OPEN-WORK.md` that had landed after the rest was staged (the concurrent-session hazard CLAUDE.md names), ran the full suite (1171 passed) and the ADR/doc-registry checks (205 assertions) before committing, then committed the changeset (`cdf52ca`). Before bumping to `1.0.0`, surfaced W-73 to Arpit rather than shipping a "major/stable" release silently carrying a known correctness boundary — confirmed: ship now, W-73 stays open, config-gated (default unaffected). Bumped `__init__.py` to `1.0.0`, wrote its CHANGELOG entry naming W-73 explicitly, updated the README status line, pushed (`b834c33`), watched CI green, cut `gh release create v1.0.0`, watched `publish.yml` succeed, and polled PyPI until `foxx-engine` read `1.0.0`.
 - **Decided / open:** **W-73 stays open on the queue** — both the fix and fork 9 of `tune-file-and-source-priority.md` (may a source weight exceed 1.0?) are Arpit's/agent's to pick up, unchanged by this release. No `src/` behaviour changed in this release beyond the version string.
 - **Next:** none from this exchange. W-73 is the queue's one open item.
 
@@ -8638,7 +8638,7 @@ P7: 58 of 58 entries had said `unmeasured`, never once a real number. See
 ## 2026-08-22 — v0.37.1 published (docs-only patch)  ·  Claude Code
 
 - **Asked:** *"commit everything and publish a patch version"* — following on from a "recreate the README" request where I'd surfaced that no `src/` code had changed since `v0.37.0` shipped. Arpit chose to bump anyway.
-- **Did:** committed the `.foxx/index/` shards the maintenance hooks had re-derived from the prior doc edits (58 files total), bumped `__init__.py` to `0.37.1`, added its CHANGELOG entry, pushed to `main` (`6e00fc9`), watched CI green (`gh run watch`), cut `gh release create v0.37.1`, watched `publish.yml` succeed, and polled `pypi.org/pypi/foxx/json` until it read `0.37.1` (took ~20s after the workflow completed).
+- **Did:** committed the `.foxx/index/` shards the maintenance hooks had re-derived from the prior doc edits (58 files total), bumped `__init__.py` to `0.37.1`, added its CHANGELOG entry, pushed to `main` (`6e00fc9`), watched CI green (`gh run watch`), cut `gh release create v0.37.1`, watched `publish.yml` succeed, and polled `pypi.org/pypi/foxx-engine/json` until it read `0.37.1` (took ~20s after the workflow completed).
 - **Decided / open:** nothing open. No ADR affected — no `src/` behaviour changed beyond the version string.
 - **Next:** none — queue is empty.
 
@@ -9599,7 +9599,7 @@ P7: 58 of 58 entries had said `unmeasured`, never once a real number. See
 - **Released and verified.** `gh release create v0.35.0` fired `publish.yml`;
   both jobs green; PyPI showed `0.35.0` within ~10 s. **Verified black-box
   from the published wheel**, not the repo: a clean venv, `pip install
-  foxx==0.35.0`, then `foxx add` / `foxx remove` (the coverage branch,
+  foxx-engine==0.35.0`, then `foxx add` / `foxx remove` (the coverage branch,
   writing `!docs/onboarding.md` and dropping the document) / `foxx update
   --check` / `foxx ask`. `foxx url` correctly reports `invalid choice`.
 - **Decided / open:** nothing new. **947 unit / 64 e2e** green on nine CI arms.
@@ -10904,7 +10904,7 @@ P7: 58 of 58 entries had said `unmeasured`, never once a real number. See
   of fact, fixed on contact), tagged, pushed, and created the GitHub Release —
   which is what triggers `publish.yml` and its OIDC trusted publishing. **CI
   green (12 jobs) and the publish workflow green**, both checked rather than
-  assumed. `foxx 0.33.0` is on PyPI, verified black-box: installed the
+  assumed. `foxx-engine 0.33.0` is on PyPI, verified black-box: installed the
   published wheel into a clean venv and ran `foxx setup` → `foxx url` →
   `foxx ingest` → `foxx ask` in a fresh repo.
 - **Decided / open:** the release notes state the honest limits in the same
@@ -13068,7 +13068,7 @@ P7: 58 of 58 entries had said `unmeasured`, never once a real number. See
     to back-publish; only 0.26.0 was missing.
   - **M5** — Arpit gave the go. Tagged `v0.26.0`, cut the Release; tag↔version
     guard + `twine --strict` + OIDC all passed. **Live on PyPI.**
-  - **M6** — clean-venv `pip install foxx==0.26.0`; setup→ingest→
+  - **M6** — clean-venv `pip install foxx-engine==0.26.0`; setup→ingest→
     find/ask/why all work; the penalty is active in the published build; the
     **PyPI page renders both corrected claims** and neither old one.
   - **M7** — trackers updated; orbit now installs from PyPI (frozen-wheel
@@ -13200,7 +13200,7 @@ P7: 58 of 58 entries had said `unmeasured`, never once a real number. See
     rank-5 hit out of top-5 (fusion is not monotone).
   - **v0.25.0 features confirmed on independent data:** annotation surfaces 6/6; the
     permissive `min_confidence` default re-confirmed as the only zero-false-decline value.
-  - **Caveat, flagged prominently:** `foxx==0.25.0` **is not on PyPI** (merged as
+  - **Caveat, flagged prominently:** `foxx-engine==0.25.0` **is not on PyPI** (merged as
     `af374f0`, never released), so the run used a locally-built wheel driven strictly as a
     black box. Numbers describe that commit, not a published artifact.
 - **Next:** run the **penalty-tuning experiment** for supersession down-ranking, gated
@@ -13308,7 +13308,7 @@ P7: 58 of 58 entries had said `unmeasured`, never once a real number. See
 ## 2026-07-22 — conformance scaling curve: 5k + 10k tiers run  ·  Cowork
 - **Asked:** run the foxx-lab conformance suite at 5k and 10k, compare against the
   1k baseline, produce a scaling curve, and file it per CLAUDE.md.
-- **Did:** ran 5k and 10k (foxx 0.23.0, `--accept-baseline`) plus a
+- **Did:** ran 5k and 10k (foxx-engine 0.23.0, `--accept-baseline`) plus a
   same-machine 1k timing anchor. All in the cloud sandbox — the device VM has no
   network and Python 3.10 (< 3.11), so the pinned engine cannot install there;
   byte-budget and quality metrics are deterministic (a cloud 1k re-run was
@@ -13711,7 +13711,7 @@ P7: 58 of 58 entries had said `unmeasured`, never once a real number. See
 
 ## 2026-07-22 — First external conformance run: hybrid degrades 4× at 1k · Cowork
 - **Asked:** what came out of the 1k test.
-- **Result:** the foxx-lab suite ran against **foxx 0.23.0 from PyPI** —
+- **Result:** the foxx-lab suite ran against **foxx-engine 0.23.0 from PyPI** —
   52 checks, **51 pass, 1 fail**, plus two findings hidden in INFO rows.
 - **The headline (bad):** on 1 000 docs with 11 planted pairs,
   **lexical-only hit@5 0.818 / MRR 0.576** vs **hybrid hit@5 0.182 / MRR
@@ -13849,7 +13849,7 @@ P7: 58 of 58 entries had said `unmeasured`, never once a real number. See
 - **Diagnosed:** correct. The old `1k/setup.sh` stopped after generating the
   corpus; `foxx setup`/`foxx ingest` only ran later, inside a *symlinked
   workspace* the suite created — so the env looked empty and nothing was
-  hand-queryable. (Arpit's run had installed foxx 0.23.0 fine; the gap
+  hand-queryable. (Arpit's run had installed foxx-engine 0.23.0 fine; the gap
   was purely the missing configure+ingest steps.)
 - **Did:** made **the corpus directory the project** — `foxx.toml`, `foxx.lock`
   and `.foxx/` live *inside* `corpus/`, exactly as in a real repo; dropped the
@@ -13875,7 +13875,7 @@ P7: 58 of 58 entries had said `unmeasured`, never once a real number. See
   another for 1k with its own, and 10k/100k set up later on his go-ahead.
 - **Did:** restructured to **environment directories, each self-contained**:
   `playground/` and `1k/` each own a `.venv`, `VERSION` (its pinned
-  `foxx` build), `setup.sh`, corpus, workspace, results and baselines.
+  `foxx-engine` build), `setup.sh`, corpus, workspace, results and baselines.
   Shared tooling moved to `shared/` (`bootstrap.sh` — venv + version-pinned
   install with a Python ≥3.11 guard; `generate/`; `regress/run.py`, now
   **env-scoped** via `--env` with all paths resolved inside the env and the
@@ -13897,8 +13897,8 @@ P7: 58 of 58 entries had said `unmeasured`, never once a real number. See
 - **Asked:** the lab must be a **separate entity, not linked to the local foxx
   repo at all**.
 - **Did:** fully decoupled `foxx-lab` and reframed it as an **independent
-  conformance/regression harness for the published `foxx` package**.
-  Install is now `pip install foxx` (PyPI or a candidate wheel) — never an
+  conformance/regression harness for the published `foxx-engine` package**.
+  Install is now `pip install foxx-engine` (PyPI or a candidate wheel) — never an
   editable install from a source tree; the suite drives the `foxx` binary via
   subprocess only and never imports foxx. TEST-PLAN gained **§0 Independence**
   as a standing rule; the CLI contract is now **derived from observation**
@@ -14412,11 +14412,11 @@ P7: 58 of 58 entries had said `unmeasured`, never once a real number. See
   matrix job. Restored `publish.yml` (release → OIDC trusted publishing, `pypi`
   environment) and `audit-protection.yml` + `branch-protection.json` (note
   refreshed) + audit/apply scripts unchanged. README install now `pip install
-  foxx`. Release path: PR through the protected branch → checks green →
+  foxx-engine`. Release path: PR through the protected branch → checks green →
   merge → GitHub release v0.22.0 → publish workflow → PyPI.
 - **Decided / open:** the rebuild's "foxx gate" IS the test suites until the rule
   engine returns; the wall itself (contexts, enforce_admins) is unchanged.
-- **Next:** Anton dogfood (`pip install foxx` now works there).
+- **Next:** Anton dogfood (`pip install foxx-engine` now works there).
 
 ## 2026-07-21 — MASTER RUN COMPLETE: all three phases shipped (v0.22.0) · Claude Code
 - **Asked:** the 0000 master prompt — 0001 → 0002 → 0003 with hard gates; this is

@@ -103,7 +103,7 @@ it at `corpora/golden/rung-NNNNN` and say so in the report.
 ## Where it can and cannot run
 
 **Not on the Cowork device VM.** It has **no network** and **Python 3.10**;
-foxx needs ≥ 3.11 and installs from PyPI, so `setup.sh` cannot run there.
+foxx-engine needs ≥ 3.11 and installs from PyPI, so `setup.sh` cannot run there.
 
 **Run the suite in the cloud sandbox** (network + Python 3.11): reconstruct
 `shared/` and the environment directory in the container, run `./setup.sh` then

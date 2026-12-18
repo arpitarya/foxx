@@ -1360,7 +1360,7 @@ NPM_CMD_SHIM = (
     "@ECHO off\r\nSETLOCAL\r\n"
     'CALL :find_dp0\r\n'
     'IF EXIST "%dp0%\\node.exe" (SET "_prog=%dp0%\\node.exe") ELSE (SET "_prog=node")\r\n'
-    'endLocal & "%_prog%" "%dp0%\\node_modules\\foxx\\foxx.mjs" %*\r\n'
+    'endLocal & "%_prog%" "%dp0%\\node_modules\\foxx-engine\\foxx.mjs" %*\r\n'
 )
 
 #: npm's Unix launcher: a symlink to a script that begins with a shebang.

@@ -8,10 +8,10 @@ status: accepted
 date: 2026-10-19
 amended: 2026-10-24
 feature: plugin packages — the declaration, its verification, the loader and the scan that proposes it
-owns: [src/foxx/plugins.py@c6fb5c05f8cf, .foxx/config/plugins.toml@2b34080b6dd7, tests/test_plugins.py@c4f60f6c927c, tests/test_plugin_fence.py@4d9525f3a1d3, tests/test_plugin_packages.py@11963c683711, tests/test_plugin_registry.py@ffb42f855e3a]
+owns: [src/foxx/plugins.py@c6fb5c05f8cf, .foxx/config/plugins.toml@2b34080b6dd7, tests/test_plugins.py@c4f60f6c927c, tests/test_plugin_fence.py@4d9525f3a1d3, tests/test_plugin_packages.py@6780a24dd0a8, tests/test_plugin_registry.py@ffb42f855e3a]
 laws: [L2, L4, L5, L12]
 timestamp: 2026-10-19T00:00:00Z
-content_sha: b28467392f9815fcb50ec2bff007deb8b32253b8f0eee54b95a0125ad602dbea
+content_sha: b366079036f7bc9559d1d4ccac626546c843603cda3efc36ed8e0458520d9e24
 ratifies: "Arpit, 2026-10-19 (Cowork), on W-289: 'maybe we can build out a mechanism of extensions, decoders, plugins, and fetchers as separate packages that can be plugged into Fox' -> 'I want to go with the third option' (C: declared, pinned, committed) -> 'i like the recommendation now create a list what are mandatory and what are optional. because we dont need all' -> 'foxx-decoder-json and config should also be optional only use if needed' -> 'okay file a work item for this', given in reply to confirming the SR-LAW-2 wording"
 ---
 
@@ -32,7 +32,7 @@ ratifies: "Arpit, 2026-10-19 (Cowork), on W-289: 'maybe we can build out a mecha
 
 ## §1 — For humans
 
-**foxx reads Markdown and prose on its own. Everything else is a package your
+**foxx-engine reads Markdown and prose on its own. Everything else is a package your
 repository declares.** A PDF reader, an Office reader, the two URL fetchers — each is
 a separately published package (`foxx-decoder-pdf`, `foxx-fetcher-cdp`, …), and a
 repository runs one only when its committed `.foxx/config/plugins.toml` names it, at exactly
@@ -265,7 +265,7 @@ same way `mail` and `drawio` import `html`. Declared in each `pyproject.toml` an
   runs only at its digest. `foxx doctor` marks the first-party set.
 - **The decoders are packages** (phase 2, 2026-10-20). Every module moved out of
   `src/foxx/decode/` into its package with its output unchanged; foxx-core and
-  foxx ship no decoder. An undeclared format is no longer read, and is counted.
+  foxx-engine ship no decoder. An undeclared format is no longer read, and is counted.
 - **A release re-extracts nothing by itself** (P12, ruling 1): the package version is
   in REGISTER's column, not the reuse key. So REGISTER names the distribution
   installed at the last ingest, which a lockstep bump alone cannot distinguish from
@@ -282,7 +282,7 @@ same way `mail` and `drawio` import `html`. Declared in each `pyproject.toml` an
 - **A — repository-local files only.** Every format a file in `.foxx/decoders/`. Lost:
   the copies an engine fix can never reach are the defect P9 exists to end.
 - **B — discovered entry points.** Lost to L4: what ran would be what the machine had.
-- **Optional extras (`foxx[pdf]`).** Refused twice by SR-LAW-2: the choice lives
+- **Optional extras (`foxx-engine[pdf]`).** Refused twice by SR-LAW-2: the choice lives
   on the machine, not in the repository.
 - **Pinning the `RECORD` file's own hash.** Lost: it lists installer-written files, so
   pip, uv and an editable checkout of one release would never agree.

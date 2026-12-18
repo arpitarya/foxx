@@ -142,7 +142,7 @@ def _edges(modules: dict[str, Path]) -> dict[str, set[str]]:
 
 def _console_scripts() -> set[str]:
     """Every distribution's scripts — since W-282 `foxx` is foxx-core's and
-    `foxx-merge-index` foxx-writer's, and the root (foxx) declares none."""
+    `foxx-merge-index` foxx-writer's, and the root (foxx-engine) declares none."""
     out: set[str] = set()
     for pyproject in [ROOT / "pyproject.toml", *sorted((ROOT / "packages").glob("*/pyproject.toml"))]:
         data = tomllib.loads(pyproject.read_text(encoding="utf-8"))

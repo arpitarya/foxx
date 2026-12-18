@@ -224,7 +224,7 @@ sorted, canonical JSON, no clock. Two consequences:
 - uses: actions/checkout@v4
   with:
     fetch-depth: 0            # full history: mtimes come from git
-# install the foxx package the way this repo installs its other tools
+# install the foxx-engine package the way this repo installs its other tools
 - run: foxx doctor             # exit 1 = some verb will refuse this repo
 - run: foxx ingest --no-accelerator --no-progress
 - run: test -z "$(git status --porcelain -- .foxx/index .foxx/.foxxignore .foxx/enrich)"

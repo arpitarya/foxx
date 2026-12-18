@@ -39,7 +39,7 @@ cd ~/my_programs && ls        # expect: foxx  foxx-lab  foxx-benchmark  foxx-pla
 #    next door, so what you try by hand is the code being edited
 grep -A2 'tool.uv.sources' ~/my_programs/foxx-playground/pyproject.toml
 #   [tool.uv.sources]
-#   foxx = { path = "../foxx", editable = true }
+#   foxx-engine = { path = "../foxx", editable = true }
 ```
 
 **Chrome CDP here listens on port 9299**, not the 9222 shown in this repo's

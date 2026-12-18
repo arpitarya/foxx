@@ -29,7 +29,7 @@ Three arms, same corpus, same engine, same goldens, one variable.
 |---|---|
 | corpus | `foxx-playground`, 10 documents, Calder Group / Helix |
 | goldens | 50 ranked queries, `goldens/queries.jsonl`, unmodified |
-| engine | `foxx` 2.0.0-alpha.1 (this tree) |
+| engine | `foxx-engine` 2.0.0-alpha.1 (this tree) |
 | index | migrated `foxx.index.v1` -> `v2` by `foxx ingest --full` before the first arm |
 | tune | `[ranking] rerank_weight = 1.0`, the playground's own setting, in **all three arms** |
 

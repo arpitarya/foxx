@@ -52,7 +52,7 @@ have perturbed something.
 **It did not, and the reason is proportion.** A `doc_id` is 3–5 tokens against a
 `title` field of 5–10 and a document of hundreds; at `b = 0.15` length
 normalisation is weak by design (W-144), so a shift of a fraction of a token in
-`avg_wlen` moves no ordering. ⚠ **At `b = 0.75` — what `foxx 2.0.1` still
+`avg_wlen` moves no ordering. ⚠ **At `b = 0.75` — what `foxx-engine 2.0.1` still
 ships — this arm might not have been so quiet**, and nothing here measures that.
 
 ## 3 · The inversion is structural, not a tuning accident

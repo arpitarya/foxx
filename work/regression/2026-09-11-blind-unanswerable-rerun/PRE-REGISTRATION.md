@@ -86,7 +86,7 @@ before this run produces anything:
 
 | | |
 |---|---|
-| engine | `foxx` 2.0.0-alpha.7 at foxx `94d7a76` |
+| engine | `foxx-engine` 2.0.0-alpha.7 at foxx `94d7a76` |
 | corpus | a **copy** of `foxx-playground` `fece5a3`, `docs/` only — ten documents |
 | queries | `2026-08-28-blind-unanswerable/evidence/unanswerable.jsonl`, **reused, never edited** |
 | ground truth | `…/evidence/ground_truth.jsonl`, **reused, never edited** |

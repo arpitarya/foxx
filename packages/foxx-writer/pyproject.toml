@@ -1,7 +1,7 @@
 # W-282: one of the four distributions built from the shared tree at ../../src.
 # WHICH files it carries is records/README.md §The layer map's, read by
 # ../layer_hook.py — never listed here. Wheels only: the role packages are
-# built from the repository, and foxx's sdist is the buildable source.
+# built from the repository, and foxx-engine's sdist is the buildable source.
 [build-system]
 requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"

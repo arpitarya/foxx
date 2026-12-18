@@ -126,7 +126,7 @@ export function checkHeader(header, path) {
   if (header._format !== SCHEMA_ID) {
     throw new IndexFormatError(
       `${path}: index format is ${JSON.stringify(header._format)}, this reader speaks ` +
-      `${JSON.stringify(SCHEMA_ID)}. Upgrade foxx, or re-ingest with a matching foxx.`,
+      `${JSON.stringify(SCHEMA_ID)}. Upgrade foxx-engine, or re-ingest with a matching foxx.`,
     );
   }
   if (header.analyzer !== ANALYZER_VERSION) {

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /** `foxx` — the Node read plane. Reads an index Python wrote; writes only the derived plane (`build`).
  *
- * npm package `foxx`, command `foxx`, vendored by `foxx setup` into
+ * npm package `foxx-engine`, command `foxx`, vendored by `foxx setup` into
  * `.foxx/foxx.mjs` so a clone with no Python still answers (W-107 R1/R2).
  */
 import { existsSync, realpathSync, statSync } from "node:fs";
@@ -32,7 +32,7 @@ import { applyOutputDefaults, loadOutput } from "./src/config/output.mjs";
 // 🔴 **The library surface travels with the CLI, and that is what makes ONE
 // bundle possible** (L10, records/0012_LAW-10-bundled-output.md). `exports`
 // and `bin` in `package.json` both name this file, so `import { open } from
-// "foxx"` and `foxx ask` reach the same artefact. The twin of this
+// "foxx-engine"` and `foxx ask` reach the same artefact. The twin of this
 // re-export is `src/foxx/__init__.py`'s, and it is deliberately thin: the
 // shapes are authored in `src/index.mjs`, which stays `api.py`'s twin.
 import { open, Index } from "./src/index.mjs";
@@ -171,7 +171,7 @@ function main(argv) {
   }
   if (verb in WRITE_VERBS) {
     process.stderr.write(
-      `error: \`${verb}\` ${WRITE_VERBS[verb]} — this is foxx (node), which only reads.\n` +
+      `error: \`${verb}\` ${WRITE_VERBS[verb]} — this is foxx-engine (node), which only reads.\n` +
       `       Install Python foxx and run \`foxx ${verb}\`, or see .foxx/README.md.\n`,
     );
     return 1;
@@ -258,7 +258,7 @@ function main(argv) {
  *
  * 🔴 **Unconditional invocation was safe while the library lived in a separate
  * file and became a BUG the moment one bundle served both** — `import
- * "foxx"` would have parsed a caller's `process.argv` and set their exit
+ * "foxx-engine"` would have parsed a caller's `process.argv` and set their exit
  * code. The check is the standard ESM one: compare the resolved entry path
  * with this module's own, through `realpath` so a package manager's `.bin`
  * symlink (npm, pnpm and yarn all make one) resolves to the same file.

@@ -99,7 +99,7 @@ def test_the_check_actually_fails_on_a_mismatch(tmp_path):
 
 
 def test_a_drifted_distribution_pin_is_caught(tmp_path):
-    """W-282: foxx pins the three role packages, and the role packages
+    """W-282: foxx-engine pins the three role packages, and the role packages
     pin foxx-core. A release that bumps the source and forgets one pin would
     install a role package from the previous release — so one drifted pin
     among several in one file must fail, not average out."""

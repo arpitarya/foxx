@@ -81,7 +81,7 @@ That's it. Your teammates, their editors, your CI and their agents now get the s
 
 > **No Python on the machine?** Install the single-file, zero-dependency Node reader from npm: `npm install foxx-engine`, then `npx foxx find rollback` (Node ≥ 22; the package's `bin` is `foxx`). The Node reader ranks and answers; ingest is Python. A repository pins it by listing `foxx` in its own `package.json`.
 
-> **A machine that only reads, or only writes?** foxx ships as four packages on one version. `foxx` is all of them. `foxx-reader` ranks and answers, `foxx-writer` ingests and keeps the index current, and `foxx-core` is what both share. A verb from a package you didn't install is refused by name.
+> **A machine that only reads, or only writes?** foxx ships as four packages on one version. `foxx-engine` is all of them. `foxx-reader` ranks and answers, `foxx-writer` ingests and keeps the index current, and `foxx-core` is what both share. A verb from a package you didn't install is refused by name.
 
 > **Prefer a library?**
 > ```python

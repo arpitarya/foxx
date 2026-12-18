@@ -707,7 +707,7 @@ point of custody. A changed key is still a new `key_version`, never an edit.
   back**. W-204 phase D scored 11 716 rows and could not compute the funnel at
   all. The hand-off records those five integers and **nothing else from the
   derivation** — the per-term rows are large and the metric reads five numbers.
-  ⚠ **An old arm may not have the flag** (`foxx 1.0.0` has neither `--band`
+  ⚠ **An old arm may not have the flag** (`foxx-engine 1.0.0` has neither `--band`
   nor `--why`, and argparse exits `2` on an unknown one): pass `--no-why` for
   that arm, and its `gates` are **null**, never zeros.
 - **`predictions-set-1.jsonl` and `predictions-set-2.jsonl`**, one line per

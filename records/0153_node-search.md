@@ -8,11 +8,11 @@ status: accepted
 amended: 2026-10-25
 date: 2026-09-12
 feature: "`node/` — the zero-dependency Node.js read plane, published as `foxx-engine` and installed by `npm install foxx-engine` alone (W-292), and held byte-equal to Python by the third arm of the differential law"
-owns: [node@290a7e7476ea, src/foxx/store/nodebundle.py@41f021ce38d0]
+owns: [node@0f5184c0d963, src/foxx/store/nodebundle.py@ebb84448b933]
 laws: [L2, L4, L5, L6]
 ratifies: "Arpit, 2026-09-12 — R1-R6 in W-107, which closed the same day (archive/open/W-107-node-read-plane.md); and decisions 13-16, ruled the same day in the exchange recorded in work/open/W-149-the-consumer-gets-no-source.md §1. Arpit, 2026-10-21 (W-292) — the Node reader installs from npm only, superseding 13, 15 and 16 and narrowing 14"
 timestamp: 2026-09-12T00:00:00Z
-content_sha: 40a5c32a34b85245e0df55f99295f164f4382d2ce704cad5fab8d1740e3314cc
+content_sha: 64d52a9a06b22a9058470c9dac74e378af4c0ac3e143a293fd146ee9f8c82a8f
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -39,7 +39,7 @@ content_sha: 40a5c32a34b85245e0df55f99295f164f4382d2ce704cad5fab8d1740e3314cc
 it. Until now Python was also the only thing that could read it, which made
 "clone and ask" a promise foxx could only keep for people who had Python.
 
-`node/` is a second reader. It is published to npm as **`foxx`** and
+`node/` is a second reader. It is published to npm as **`foxx-engine`** and
 invoked as **`foxx`**. 🔴 **`npm install foxx-engine` is the only way to install
 it** (Arpit, 2026-10-21, W-292): *"if somebody wants to install it, they can
 install it using npm … that will be the only way to install the node package
@@ -231,7 +231,7 @@ exactly where the divergence risk concentrates:
 
 This decision was filed as a **gap, not a decision**: Node read neither file,
 so a consumer who ran `foxx tune` got **a different ranked list from the same
-index at the same engine version**, with nothing saying so. `foxx` is on
+index at the same engine version**, with nothing saying so. `foxx-engine` is on
 npm and `foxx setup` vendors the reader into every consumer's `.foxx/`, so the
 blast radius was every repository that had ever been tuned. Decision 2's
 `_format` refusal did not reach it: the versions agreed and the answer still
@@ -431,14 +431,14 @@ Two shapes, both shipping, consuming the same published artefact:
 | | `.foxx/node/` holds | offline | how it runs |
 |---|---|---|---|
 | **A**, the default | `package.json` · the bundled `foxx.mjs` · `mcp-tools.json` · `README.md` | **yes** | the `.foxx/foxx` shim — decision 16 |
-| **C**, a monorepo | `package.json` only, declaring `foxx@<version>` | after install | the shim, which resolves the installed bin |
+| **C**, a monorepo | `package.json` only, declaring `foxx-engine@<version>` | after install | the shim, which resolves the installed bin |
 
 **What shipped.** `foxxdir._packaged_node_files` returns the four-file payload;
 `ensure_node_reader(root, shape=...)` writes the declared shape and
 `_prune_node_reader` deletes everything else under `.foxx/node/`, **`node_modules/`
 excepted** — that directory holds shape C's installed reader, and deleting it
 would leave a manifest pointing at nothing. **The shape is read back OFF the
-directory** (`node_shape`: shape C's manifest declares a `foxx`
+directory** (`node_shape`: shape C's manifest declares a `foxx-engine`
 dependency and shape A's never does), so there is no fifth config file and a
 consumer who switches by hand gets the shape they actually created.
 
@@ -499,7 +499,7 @@ distributions.** RULED by Arpit 2026-09-12 and **BUILT the same day**.
   through does not hold the line, it just hides which side of it you are on.**
   ⚠ **One thing moved out of this repository and cannot be asserted from it.**
   The direct publish works only while `Allow npm publish` is ticked on the
-  `foxx` trusted publisher at npmjs.com. Untick it and the npm job fails
+  `foxx-engine` trusted publisher at npmjs.com. Untick it and the npm job fails
   with a registry refusal that no diff in this tree explains. It is named here
   because it is now a precondition of a release succeeding, and the only
   written trace of it is this paragraph and the comment beside the step.
@@ -551,7 +551,7 @@ distributions.** RULED by Arpit 2026-09-12 and **BUILT the same day**.
   through `realpath` so a package manager's `.bin` symlink resolves to the same
   file. 🔴 **Unconditional invocation was safe while the library lived in a
   separate file and became a bug the moment one bundle served both**: `import
-  "foxx"` would have parsed the caller's `process.argv` and set their exit
+  "foxx-engine"` would have parsed the caller's `process.argv` and set their exit
   code. Asserted directly, because nothing else would notice.
   ✅ **`mcp-tools.json` is now RESOLVED rather than addressed.** It sits two
   directories above `src/verbs/mcp.mjs` in this repo and beside the bundle in a
@@ -570,7 +570,7 @@ deleted; `foxx setup` never writes a consumer's root `package.json` or
 `pnpm-workspace.yaml` **except to take out the `.foxx/node` entry an earlier
 setup added**, by the reverse, format-preserving splice
 (`setup.py::_unwire_workspace`). A team that wants the reader in its workspace
-adds `foxx` to its own manifest. **Constraint 1 survives and binds the
+adds `foxx-engine` to its own manifest. **Constraint 1 survives and binds the
 migration**: the edit is `setup`'s alone, never an ingest's. The two probes stay
 filed as history; nothing cites them as in force.
 
@@ -592,7 +592,7 @@ Detected in this order, first hit wins — `setup.py::detect_workspace`:
 | none of the above | **A** |
 
 Then `.foxx/node` is added to that manifest's workspace list and
-`.foxx/node/package.json` declares `foxx@<version>`.
+`.foxx/node/package.json` declares `foxx-engine@<version>`.
 
 🔴 **THE ORDER ABOVE IS NOT THE ORDER THIS DECISION FIRST CARRIED, AND THE
 FIRST ONE WAS WRONG.** It read *"`workspaces` array → C"* **above** *"Berry →
@@ -682,7 +682,7 @@ installed at all"*) is what the ruling removed. The template
 `templates/foxx-shim.sh.txt` is deleted; `foxx setup` removes a shim whose bytes
 say setup wrote it and keeps any other `.foxx/foxx`, named. The entry point a
 README names is now the package's own `bin`: `npx foxx …` after `npm install
-foxx`.
+foxx-engine`.
 
 **16. 🔴 `.foxx/foxx` RESOLVES the binary in three rungs; it no longer assumes a
 path.** RULED 2026-09-12 and **BUILT the same day**. Measured, same probe.
@@ -1263,7 +1263,7 @@ decision 1's `round(9)` (this fixture's `n = 3` is one of the inputs where
   reports the runtime (`foxx 2.0.0-alpha.7 (node 22.9.0)`), an unsupported verb
   signposts the other, and `foxx doctor` reports a node `foxx` earlier on PATH.
   ⚠ **Amended 2026-09-12 (Arpit): the global bin SHIPS.** This clause read
-  *"No global bin ships in the first npm release"* and `foxx`
+  *"No global bin ships in the first npm release"* and `foxx-engine`
   **2.0.0-alpha.7 was published to npm on 2026-09-12 carrying
   `bin: {"foxx": "./foxx.mjs"}`** — so the rule was already false when it was
   read. Arpit ruled the bin stays rather than burning a version to remove it.

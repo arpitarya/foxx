@@ -32,12 +32,12 @@ A throwaway monorepo per manager per arm. Two arms:
 
 ```json
 {"name":"foxx-workspace-reader","private":true,"version":"0.0.0",
- "dependencies":{"foxx":"2.0.0-alpha.7"}}
+ "dependencies":{"foxx-engine":"2.0.0-alpha.7"}}
 ```
 
 ## 2 · Result
 
-| manager | arm | member linked | `foxx` bin | `foxx` resolved |
+| manager | arm | member linked | `foxx` bin | `foxx-engine` resolved |
 |---|---|---|---|---|
 | npm | explicit | **yes** | **yes** | **yes** |
 | npm | glob | no | no | no |
@@ -51,7 +51,7 @@ A throwaway monorepo per manager per arm. Two arms:
 **All four accept `.foxx/node` as a workspace project when it is declared.**
 pnpm says so in its own output — `Scope: all 3 workspace projects` on the
 explicit arm against `all 2` on the glob arm — and every manager installed
-`foxx` for it.
+`foxx-engine` for it.
 
 **Where the binary lands is what differs:**
 
@@ -105,4 +105,4 @@ what a README should tell a consumer to run. Documenting
 bash work/regression/2026-09-12-workspace-dotpath-probe/evidence/probe.sh
 ```
 
-Needs network (it installs `foxx` from npm) and all four managers on PATH.
+Needs network (it installs `foxx-engine` from npm) and all four managers on PATH.

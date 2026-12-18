@@ -97,7 +97,7 @@ jobs:
           path: node/dist/
 
       - name: The same bundle as @foxx-engine/reader — one artefact, two names
-        # W-282 F4: the Node reader also publishes under the @foxx scope.
+        # W-282 F4: the Node reader also publishes under the @foxx-engine scope.
         # Same bytes; only package.json's `name` (and public access) differ.
         run: python scripts/npm-scoped.py node/dist node/dist-scoped
 
@@ -109,11 +109,11 @@ jobs:
       - name: Install build tooling
         run: pip install build twine
 
-      - name: Build foxx (sdist + wheel), the three role wheels and the fifteen plugin wheels
+      - name: Build foxx-engine (sdist + wheel), the three role wheels and the fifteen plugin wheels
         # W-282: four distributions, one version, one tree. Which file ships in
         # which is records/README.md §The layer map, read by
         # packages/layer_hook.py. The role packages ship as wheels only — they
-        # are built from the repository, and foxx's sdist is the source.
+        # are built from the repository, and foxx-engine's sdist is the source.
         # ⚠ Each PyPI project needs its own trusted publisher bound to this
         # file and the `pypi` environment; a role package without one fails
         # its upload here while the others succeed.
@@ -175,12 +175,12 @@ jobs:
           path: dist/
 
       - name: Only the role wheels
-        # 🔴 W-282: the role packages go FIRST and foxx only after every
-        # one of them is on PyPI. foxx pins all three at this version, so
+        # 🔴 W-282: the role packages go FIRST and foxx-engine only after every
+        # one of them is on PyPI. foxx-engine pins all three at this version, so
         # an engine published beside a role package whose upload failed (a
         # missing trusted publisher, say) would break `pip install foxx-engine`
         # for everyone. In this order, a failure here leaves the previous
-        # foxx as the latest, intact.
+        # foxx-engine as the latest, intact.
         run: |
           mkdir roles
           mv dist/foxx_core-* dist/foxx_reader-* dist/foxx_writer-* roles/
@@ -196,7 +196,7 @@ jobs:
     name: Publish the fifteen plugin packages to PyPI
     runs-on: ubuntu-latest
     # After the role packages, because every decoder package pins foxx-core at
-    # this version. foxx does NOT wait for this job: it depends on no
+    # this version. foxx-engine does NOT wait for this job: it depends on no
     # plugin package (SR-PLUGINS), so a plugin upload that fails — a missing
     # trusted publisher, say — leaves the engine release intact.
     needs: publish-pypi-roles
@@ -225,7 +225,7 @@ jobs:
           skip-existing: true
 
   publish-pypi:
-    name: Publish foxx to PyPI
+    name: Publish foxx-engine to PyPI
     runs-on: ubuntu-latest
     needs: publish-pypi-roles   # never before the three it depends on are live
     permissions:
@@ -240,7 +240,7 @@ jobs:
           name: dist
           path: dist/
 
-      - name: Only foxx
+      - name: Only foxx-engine
         run: |
           rm -f dist/foxx_core-* dist/foxx_reader-* dist/foxx_writer-*
           rm -f dist/foxx_decoder_* dist/foxx_fetcher_* dist/foxx_extension_*
@@ -258,7 +258,7 @@ jobs:
     permissions:
       id-token: write     # OIDC trusted publishing; no NPM_TOKEN exists anywhere
       contents: read
-    # `environment: npm` — and the `foxx` trusted publisher on npmjs.com
+    # `environment: npm` — and the `foxx-engine` trusted publisher on npmjs.com
     # names the SAME environment (Arpit, 2026-09-29). The OIDC token's
     # environment claim has to match what npm has saved, so the two change
     # together or not at all: rename one and the next publish is refused at
@@ -317,7 +317,7 @@ jobs:
         # while PyPI moved twice. A gate nobody walks through is not a gate.
         #
         # ⚠ **This job now REQUIRES `Allow npm publish` ticked on the
-        # `foxx` trusted publisher at npmjs.com.** With it unchecked the
+        # `foxx-engine` trusted publisher at npmjs.com.** With it unchecked the
         # registry refuses a direct publish and this step fails — the setting
         # lives in the npm account, not in this repository, so it cannot be
         # asserted here. That is the one thing to check if this step starts
@@ -336,7 +336,7 @@ jobs:
             *-*) tag=alpha ;;
             *)   tag=latest ;;
           esac
-          echo "publishing foxx@$version with tag $tag"
+          echo "publishing foxx-engine@$version with tag $tag"
           npm publish --tag "$tag" --provenance
 
   publish-npm-scoped:
@@ -347,11 +347,11 @@ jobs:
       id-token: write
       contents: read
     # 🔴 **Needs Arpit's hand once, before the first release** (W-282 Step 3):
-    # the `@foxx` organization on npmjs.com, and — because npm binds a
+    # the `@foxx-engine` organization on npmjs.com, and — because npm binds a
     # trusted publisher to a package that already exists — the first publish
     # of `@foxx-engine/reader` by hand, then a trusted publisher naming this
     # file and the `npm` environment. Until then this job fails; PyPI and the
-    # unscoped `foxx` are unaffected.
+    # unscoped `foxx-engine` are unaffected.
     environment:
       name: npm
       url: https://www.npmjs.com/package/@foxx-engine/reader

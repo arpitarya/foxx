@@ -1,7 +1,7 @@
 ---
 type: PreRegistration
 name: PRE-REG-BENCH-V1-VS-HEAD
-description: "Frozen before any number existed. What is measurably different between foxx 1.0.0 and the working tree, across quality, committed bytes, latency and the answer layer — and what may honestly be claimed from it."
+description: "Frozen before any number existed. What is measurably different between foxx-engine 1.0.0 and the working tree, across quality, committed bytes, latency and the answer layer — and what may honestly be claimed from it."
 timestamp: 2026-08-28T00:00:00Z
 ---
 
@@ -48,7 +48,7 @@ those, it will produce the same unfalsifiable numbers at three times the cost.
 
 | arm | what it is | how it is installed |
 |---|---|---|
-| **A** | `foxx==1.0.0` (2026-08-22), the first major release of the v0.30 rebuild | `pip install foxx-engine==1.0.0` into its own venv |
+| **A** | `foxx-engine==1.0.0` (2026-08-22), the first major release of the v0.30 rebuild | `pip install foxx-engine==1.0.0` into its own venv |
 | **B-core** | working-tree `HEAD`, **shipped defaults only** | `pip install -e .` from a clean checkout at a frozen sha, into its own venv |
 | **B-full** | working-tree `HEAD`, **every optional lane on** — `foxx enrich` applied, `.foxx/tune.toml` tuned | same install as B-core, different run config |
 | **A′** | arm A, run a second time on a second seed of the same corpus | the null control (§4.6) |

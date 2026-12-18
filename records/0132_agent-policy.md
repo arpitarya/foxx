@@ -8,10 +8,10 @@ status: accepted
 amended: 2026-10-20
 date: 2026-08-22
 feature: the agent-facing policy and skill artifacts Foxx ships, and their installer
-owns: [src/foxx/templates/agents@87f97bf18545]
+owns: [src/foxx/templates/agents@21e4399d4490]
 laws: [L2, L6]
 timestamp: 2026-08-22T00:00:00Z
-content_sha: 8ee9ef1de075945814fb4959fe086177313f2dce16568779fc4fe46ad9b4b0af
+content_sha: bff321a28724b9aa5610385dda43659a321d8bf973487882b7b0d3970392550d
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->

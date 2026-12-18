@@ -10,7 +10,7 @@ feature: the rationale, history and reopen-trigger of L2
 owns: []
 laws: [L2]
 timestamp: 2026-10-19T00:00:00Z
-content_sha: 91d46415286ed3cb604c2ca60c9e555d32e819d43bad388f769548abe8534c9a
+content_sha: 44ba57fbf592ac2878135ed1f94ab06605ddb471cba4fc5c6e5b58651d2b3c6c
 ---
 
 # SR-LAW-2 — L2 — $0, FOSS-only
@@ -62,9 +62,9 @@ table. ⚠ **A handle is not the law**; read the law in §2 below.
 
 **Arpit, 2026-10-18, in Cowork, on W-282 (closed — [the layer map](README.md), [SR-WORK-RELEASE](0063_WORK-release.md) d15) F1** — asked whether L2's *one install* permits a reader-only and a writer-only package, and shown the sentence this amendment adds: *"For first one, go with the recommendation."*
 
-- **What it permits:** `foxx-reader` (search and answers) and `foxx-writer` (ingest and maintenance) as separate installs beside `foxx`, which still installs everything.
+- **What it permits:** `foxx-reader` (search and answers) and `foxx-writer` (ingest and maintenance) as separate installs beside `foxx-engine`, which still installs everything.
 - **What it keeps:** inside any one package, nothing is optional. A role package is complete for its role, so no capability inside it depends on what somebody chose at install time.
-- **What it costs, named now:** a reader-only machine cannot `ingest`, and that is now lawful. The "one install" promise holds for `foxx` alone.
+- **What it costs, named now:** a reader-only machine cannot `ingest`, and that is now lawful. The "one install" promise holds for `foxx-engine` alone.
 - ⚠ **Still refused:** an optional extra on any package, such as the `foxx-reader[postgres]` that index-stores §8 sketched.
 
 ### ⚠ The 2026-10-19 amendment — the repository chooses, never the machine
@@ -77,7 +77,7 @@ this"*. Recorded here as that ruling.
 
 | clause | before | after |
 |---|---|---|
-| what ships in every install | everything: all 17 decoders, both fetchers | **the engine only** — `foxx-core`, `foxx-reader`, `foxx-writer`, `foxx`; Markdown and prose need nothing more |
+| what ships in every install | everything: all 17 decoders, both fetchers | **the engine only** — `foxx-core`, `foxx-reader`, `foxx-writer`, `foxx-engine`; Markdown and prose need nothing more |
 | an opt-in capability | refused outright — *"no 'install this for PDFs'"* | **permitted when the COMMITTED repository chooses it** in `.foxx/config/plugins.toml` |
 | a capability that depends on what a machine has installed | refused | **still refused** — an undeclared package never runs, and a declared one that is missing or differs stops foxx |
 | an optional *extra* (`pkg[x]`) | refused | **still refused** |
@@ -162,7 +162,7 @@ Amending a law needs Arpit's ruling, named in this record
   **Dependencies ship packaged, and the repository chooses, never the
   machine.** No optional extras. **A capability may be opt-in only when the
   committed repository chooses it; no capability may depend on what a machine
-  happens to have installed.** **`foxx` is the one mandatory install;
+  happens to have installed.** **`foxx-engine` is the one mandatory install;
   `foxx-reader` and `foxx-writer` are role packages, each complete for its role;
   a decoder, fetcher or extension package runs only when the repository's
   committed `.foxx/config/plugins.toml` declares it, pinned, and one that is missing or
@@ -200,7 +200,7 @@ Two of them are worse than that: **BSL and SSPL convert on a timer or on a use c
 
 **The test is the OSI approved-licence list** — never the price, never a public repository, never the word "open" in a README. **Read the SPDX identifier, not the marketing.**
 
-**2. Dependencies ship packaged, and the repository chooses, never the machine.** No feature extras: an install-time choice is a support surface, not a feature — which is why the opt-in-extras form was put to Arpit and declined. **A capability may be opt-in only when the committed repository chooses it** — a decoder, fetcher or extension package declared in `.foxx/config/plugins.toml`, pinned to a version and digest ([SR-PLUGINS](0165_plugins.md)). **No capability may depend on what a machine happens to have installed**: an undeclared package never runs, and a declared one that is missing or differs is a hard error naming the install line. `foxx` is the one mandatory install; Markdown and prose need nothing else.
+**2. Dependencies ship packaged, and the repository chooses, never the machine.** No feature extras: an install-time choice is a support surface, not a feature — which is why the opt-in-extras form was put to Arpit and declined. **A capability may be opt-in only when the committed repository chooses it** — a decoder, fetcher or extension package declared in `.foxx/config/plugins.toml`, pinned to a version and digest ([SR-PLUGINS](0165_plugins.md)). **No capability may depend on what a machine happens to have installed**: an undeclared package never runs, and a declared one that is missing or differs is a hard error naming the install line. `foxx-engine` is the one mandatory install; Markdown and prose need nothing else.
 
 **3. Permission is not authorization.** The law permits a dependency; a record still decides one. **Every runtime dependency is named by an accepted SR that says what it does and what was measured without it.** A dependency with no record is a defect, exactly like an undeclared `.foxx/` child.
 
@@ -216,7 +216,7 @@ Two of them are worse than that: **BSL and SSPL convert on a timer or on a use c
 
 ### Alternatives considered
 
-- **Keep stdlib-only and add opt-in extras** (`foxx[pdf]`). Put to Arpit 2026-09-06 and **declined** in favour of packaging. Its case was that the default install stays dependency-free, so both the promise and the audit pitch survive while decode unblocks. Its cost, and the stated reason for declining: an install-time choice becomes a support surface whose first question is *"which extras did you install?"*
+- **Keep stdlib-only and add opt-in extras** (`foxx-engine[pdf]`). Put to Arpit 2026-09-06 and **declined** in favour of packaging. Its case was that the default install stays dependency-free, so both the promise and the audit pitch survive while decode unblocks. Its cost, and the stated reason for declining: an install-time choice becomes a support surface whose first question is *"which extras did you install?"*
 - **Retire L2 entirely.** Never on the table — Arpit held the money clause in both rulings.
 - **Keep L2 unchanged and hand-roll everything.** Rejected on measured cost: the image decoder is hand-rolled *because* Pillow was illegal, and the build was paying for the promise in codecs nobody wanted to write.
 

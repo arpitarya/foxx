@@ -122,14 +122,14 @@ def one(tree: Path, rung: str, commit: str, row: dict, repo_head: str = "",
     """`(prediction, handoff)` for one question. Two calls, one question.
 
     🔴 **`band` is per arm, and hardcoding it would have been silent.**
-    `foxx 1.0.0`'s `ask` has no `--band`, and argparse exits **2** on an
+    `foxx-engine 1.0.0`'s `ask` has no `--band`, and argparse exits **2** on an
     unknown flag — so an arm run with it would record an empty result for every
     question and the rows would read as a ranking collapse rather than a flag
     error. On an arm without it, `band` and `answerable` are **null**, never
     `weak`.
 
     🔴 **`why` is the same flag with the same trap, and it is not hypothetical:
-    `foxx 1.0.0`'s `ask` has no `--why` either** — measured 2026-09-22
+    `foxx-engine 1.0.0`'s `ask` has no `--why` either** — measured 2026-09-22
     against the arm venv W-204 phase B actually ran, `~/my_programs/foxx-lab/arms/v1`.
     `2.0.1` has it. So a three-engine re-run that hardcoded `--why` would collapse
     the v1 arm to 2 992 empty rows and the funnel it was added for would arrive
@@ -223,9 +223,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--arm", default="",
                     help="a label stamped on every row, so a row cannot be read as another engine's")
     ap.add_argument("--no-band", action="store_true",
-                    help="omit --band: foxx 1.0.0's ask does not have it")
+                    help="omit --band: foxx-engine 1.0.0's ask does not have it")
     ap.add_argument("--no-why", action="store_true",
-                    help="omit --why: foxx 1.0.0's ask does not have it either, and "
+                    help="omit --why: foxx-engine 1.0.0's ask does not have it either, and "
                          "argparse exits 2 on an unknown flag. The row's `gates` are then null")
     ap.add_argument("--sets", required=True,
                     help="comma-separated question SET NAMES, e.g. 4-claude or 4-claude,5-codex. Each is the "

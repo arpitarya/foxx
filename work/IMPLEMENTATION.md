@@ -167,7 +167,7 @@ Rules:
 | | |
 |---|---|
 | **shipped** | `README.md` rewritten for consumers (plain-words section, real `answer` / stale / `--why` output, is-it-for-you, roadmap, FAQ; the version fact corrected to 4.1.0; plugin packages described as the next release); new `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`; `CLAUDE.md`'s release line corrected |
-| **evidence** | quickstart run on `foxx==4.1.0` from PyPI and `npx foxx@4.1.0` in a clean Linux container; PyPI and npm both serve 4.1.0, no `v4.1.1` tag; every relative link resolves; codelaw `md/recommended` clean on the new docs |
+| **evidence** | quickstart run on `foxx-engine==4.1.0` from PyPI and `npx foxx-engine@4.1.0` in a clean Linux container; PyPI and npm both serve 4.1.0, no `v4.1.1` tag; every relative link resolves; codelaw `md/recommended` clean on the new docs |
 | **outcome** | Landed, uncommitted. 🔴 The five `.github/` templates wait on Arpit (W-290 step 4). |
 
 ---
@@ -197,7 +197,7 @@ Rules:
 | | |
 |---|---|
 | **shipped** | **4.1.0** (tag `v4.1.0` at `0e5a950f`, CI 38/38 run 39215702521) published by the workflow (run 39217050658) to PyPI `foxx-core`, `foxx-reader`, `foxx-writer`, `foxx`, npm `foxx`, `@foxx-engine/reader`; `foxx-4.1.0.vsix` attached to the GitHub release by the new `publish-vsix` job |
-| **evidence** | PyPI `/pypi/<name>/4.1.0/json` 200 for all four; clean-venv `uv pip install --no-cache foxx==4.1.0` → the four packages, `foxx --version` = 4.1.0, `foxx llms` and a whole `foxx lsp` session run; npm `latest` = 4.1.0 on both names; the released `.vsix` installs with `code --install-extension` into a scratch extensions dir |
+| **evidence** | PyPI `/pypi/<name>/4.1.0/json` 200 for all four; clean-venv `uv pip install --no-cache foxx-engine==4.1.0` → the four packages, `foxx --version` = 4.1.0, `foxx llms` and a whole `foxx lsp` session run; npm `latest` = 4.1.0 on both names; the released `.vsix` installs with `code --install-extension` into a scratch extensions dir |
 ---
 
 ## 2026-10-19 — **W-284 · W-285 · W-286: `foxx llms`, `foxx lsp`, the VS Code extension (main)**
@@ -221,14 +221,14 @@ Rules:
 | | |
 |---|---|
 | **shipped** | 4.0.0 completed on PyPI by single-job re-runs (run 39115990157); **4.0.1** (tag at `fa5104ba`, CI green) published by the workflow to PyPI `foxx-core`, `foxx-reader`, `foxx-writer`, `foxx` and npm `foxx`, `@foxx-engine/reader` (run 39127620476) |
-| **evidence** | `/simple/` lists the four 4.0.1 wheels; clean-venv `pip install foxx-reader==4.0.1` and `foxx==4.0.1` behave as SR-CLI d16 states |
+| **evidence** | `/simple/` lists the four 4.0.1 wheels; clean-venv `pip install foxx-reader==4.0.1` and `foxx-engine==4.0.1` behave as SR-CLI d16 states |
 ---
 
 ## 2026-10-18 — **v4.0.0 released — npm only so far**
 
 | | |
 |---|---|
-| **shipped** | npm `foxx@4.0.0` (`latest`). Tag `v4.0.0` at `c54a5d81`, CI 38/38 |
+| **shipped** | npm `foxx-engine@4.0.0` (`latest`). Tag `v4.0.0` at `c54a5d81`, CI 38/38 |
 | **not yet** | PyPI `foxx-core`/`foxx-reader`/`foxx-writer` (400: no pending publishers), PyPI `foxx` 4.0.0 (skipped by design until they land), npm `@foxx-engine/reader` (no org) — W-283 |
 ---
 
@@ -1391,7 +1391,7 @@ item. `reachable: 0` is a claim — *this query reached no document* — so a fu
 filled in by an instrument nobody armed is indistinguishable from a total
 retrieval collapse, and it would have been filed as one.
 
-🔴 **`foxx 1.0.0`'s `ask` has no `--why`, measured against the arm venv
+🔴 **`foxx-engine 1.0.0`'s `ask` has no `--why`, measured against the arm venv
 phase B actually ran** (`~/my_programs/foxx-lab/arms/v1`); `2.0.1` has it. argparse
 exits `2` on an unknown flag, so a three-engine re-run that hardcoded the flag
 would collapse the v1 arm to 2 992 empty rows — the `--band` trap of SR-RS 24c,
@@ -2412,8 +2412,8 @@ reused**, so `3.0.0a1` can now never mean anything else.
 
 | registry | state |
 |---|---|
-| **PyPI** | **`foxx` 3.0.0a1 is live** — wheel + sdist, OIDC, attested |
-| **npm** | **`foxx@3.0.0-alpha.1` under tag `alpha`**; `latest` still `2.0.1` |
+| **PyPI** | **`foxx-engine` 3.0.0a1 is live** — wheel + sdist, OIDC, attested |
+| **npm** | **`foxx-engine@3.0.0-alpha.1` under tag `alpha`**; `latest` still `2.0.1` |
 
 **Verified from the published artefacts:** `foxx --version` → `foxx 3.0.0-alpha.1`
 from PyPI, and `foxx 3.0.0-alpha.1 (node 24.13.0)` from the npm bin.
@@ -2456,8 +2456,8 @@ ancestor. That equality is the check, not the assumption.
 
 | registry | state |
 |---|---|
-| **PyPI** | **`foxx` 3.0.0a0 is live** — `foxx_engine-3.0.0a0-py3-none-any.whl` (954.2 KB) + `.tar.gz` (17.1 MB), OIDC, both with publish attestations. ⚠ **`info.version` still reads `2.0.1`** and that is correct: a pre-release never becomes PyPI's stable pointer, so the JSON API is the wrong place to confirm one — `/simple/` and the per-version endpoint are the right ones |
-| **npm** | **`foxx@3.0.0-alpha.0` is live under tag `alpha`**; `latest` still points at `2.0.1`, which is the intent. 4 files, 101.2 kB packed / 320.3 kB unpacked, provenance signed to [transparency log 2874676898](https://search.sigstore.dev/?logIndex=2874676898) |
+| **PyPI** | **`foxx-engine` 3.0.0a0 is live** — `foxx_engine-3.0.0a0-py3-none-any.whl` (954.2 KB) + `.tar.gz` (17.1 MB), OIDC, both with publish attestations. ⚠ **`info.version` still reads `2.0.1`** and that is correct: a pre-release never becomes PyPI's stable pointer, so the JSON API is the wrong place to confirm one — `/simple/` and the per-version endpoint are the right ones |
+| **npm** | **`foxx-engine@3.0.0-alpha.0` is live under tag `alpha`**; `latest` still points at `2.0.1`, which is the intent. 4 files, 101.2 kB packed / 320.3 kB unpacked, provenance signed to [transparency log 2874676898](https://search.sigstore.dev/?logIndex=2874676898) |
 
 ✅ **The first release on the direct-publish path, and it worked.**
 [SR-WORK-RELEASE](../records/0063_WORK-release.md) decision 8 replaced the
@@ -2890,7 +2890,7 @@ commit before the tag was cut.
 
 | registry | state |
 |---|---|
-| **PyPI** | **`foxx` 2.0.1 is live** — `foxx_engine-2.0.1-py3-none-any.whl` + `.tar.gz`, published by OIDC |
+| **PyPI** | **`foxx-engine` 2.0.1 is live** — `foxx_engine-2.0.1-py3-none-any.whl` + `.tar.gz`, published by OIDC |
 | **npm** | **STAGED with tag `latest`** — 4 files, 80.2 kB, provenance signed; waiting on a human at npmjs.com, which is the deliberate asymmetry [SR-NODE-SEARCH](../records/0153_node-search.md) decision 14 describes |
 
 **Outcome — two shipped defects, both of the silent kind.**
@@ -3316,7 +3316,7 @@ three jobs green.
 
 | registry | state |
 |---|---|
-| **PyPI** | **`foxx` 2.0.0 is live** — sdist + wheel, published by OIDC |
+| **PyPI** | **`foxx-engine` 2.0.0 is live** — sdist + wheel, published by OIDC |
 | **npm** | **STAGED, id `b5303aa3-f75b-479a-a696-95ee742b1d64`** — waiting on a human to approve it at npmjs.com, which is the deliberate asymmetry SR-NODE-SEARCH decision 14 describes |
 
 ⚠ **One thing to check after approving the npm half.** The stage step warned
@@ -3993,7 +3993,7 @@ agent can close. The item stays in `open/`.
 
 ### 2026-09-12, later the same day — npm, the PATH row, and the twin map
 
-- **`foxx` 2.0.0-alpha.7 published to npm.** Tags `alpha` and `latest`;
+- **`foxx-engine` 2.0.0-alpha.7 published to npm.** Tags `alpha` and `latest`;
   **`latest` could not be prevented** — npm always creates it on a package's
   first publish and ignores `--tag`. Trusted publishing (OIDC) configured
   against `arpitarya/foxx` · `publish.yml`, **staged**: CI uploads, a human

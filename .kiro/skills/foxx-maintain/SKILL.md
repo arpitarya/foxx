@@ -248,7 +248,7 @@ git add .foxx/index .foxx/.foxxignore .foxx/enrich   # commit when asked
 - uses: actions/checkout@v4
   with:
     fetch-depth: 0            # record mtimes come from git history
-# install the foxx package the way this repo installs its other tools
+# install the foxx-engine package the way this repo installs its other tools
 - run: foxx ingest --no-accelerator --no-progress
 - run: test -z "$(git status --porcelain -- .foxx/index .foxx/.foxxignore .foxx/enrich)"
 ```

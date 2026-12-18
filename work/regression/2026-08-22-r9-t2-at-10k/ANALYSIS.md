@@ -109,7 +109,7 @@ this repo's — filed here because this repo is where the evidence lives.
 
 ### 3. The lab's `setup.sh` pins a stale published wheel
 
-It installs `foxx==0.33.0` from PyPI; the current release is `0.35.0` and
+It installs `foxx-engine==0.33.0` from PyPI; the current release is `0.35.0` and
 a tier measurement wants the working tree anyway. Every environment scaffolded
 by `new-env.sh` inherits `VERSION=0.33.0`.
 

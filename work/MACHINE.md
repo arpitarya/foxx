@@ -215,7 +215,7 @@ surface where it already does. The gateable part is a **procedure, not an
 assertion** — the `scratchFolder` first move recorded above. Named here rather
 than mechanised, on the same reasoning W-83's gate was.
 
-**It has no network and Python 3.10.** foxx needs ≥3.11 and installs
+**It has no network and Python 3.10.** foxx-engine needs ≥3.11 and installs
 from PyPI, so **the test suite and `foxx-lab`'s `setup.sh` cannot run here.**
 Run them in the cloud container (network + 3.11) or in a local terminal.
 `pytest` is not installed on the VM; a pure-stdlib script can stand in for a
@@ -279,7 +279,7 @@ that one line with any 3.11+ interpreter:
 ```
 
 ⚠ **Do not "fix" it by running the whole harness under foxx's venv.** The arms
-have their own venvs on purpose — `arms/A/venv` is `foxx` 1.0.0 and
+have their own venvs on purpose — `arms/A/venv` is `foxx-engine` 1.0.0 and
 `arms/B/venv` is 2.0.1 — and `bench.py` shells into them. The driver's
 interpreter only has to be new enough to read a TOML file.
 
@@ -401,7 +401,7 @@ them away with the timings unless they were truncated.
 - **There are no required status checks on `main`.** `enforce_admins: true`,
   no force-push, no deletion — history is protected, quality is not. Read
   `gh pr checks <n>` yourself and do not merge on red.
-- Releases publish to PyPI as `foxx`. `v0.31.x` was tagged but never
+- Releases publish to PyPI as `foxx-engine`. `v0.31.x` was tagged but never
   published; its work shipped inside `v0.32.0`.
 - **The foxx merge driver is per clone** (W-250, 2026-10-09). `.gitattributes`
   is committed with the `.foxx/index/` `merge=foxx-index` lines, but git reads the

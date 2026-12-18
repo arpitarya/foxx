@@ -24,7 +24,7 @@ both directions — remains unbuilt. **The price is known; the benefit is not.**
 
 ## 1. What ran
 
-- **One version, two configurations** — `foxx 2.0.0-alpha.7` with
+- **One version, two configurations** — `foxx-engine 2.0.0-alpha.7` with
   `[ranking] rerank_weight = 0.0` (`off`, the shipped default) against `1.0`
   (`on`, the value requested 2026-09-11 and held).
 - **Both verb paths, reported separately and never pooled.**

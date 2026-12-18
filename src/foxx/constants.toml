@@ -330,9 +330,9 @@ min = [3, 12]
 core = "foxx-core"
 reader = "foxx-reader"
 writer = "foxx-writer"
-engine = "foxx"
-# The Node reader's second npm name, under the @foxx scope (W-282 F4);
-# the unscoped `foxx` on npm is the same bundle.
+engine = "foxx-engine"
+# The Node reader's second npm name, under the @foxx-engine scope (W-282 F4);
+# the unscoped `foxx-engine` on npm is the same bundle.
 npm_reader = "@foxx-engine/reader"
 
 # -- Plugin packages (W-289, SR-PLUGINS) --------------------------------------
@@ -1311,7 +1311,7 @@ built = "built.json"
 file_prefix = "file:"
 # A 16-byte blake2b: the cache keys and the index signature (drift detection, not content addressing).
 digest_bytes = 16
-unbuilt = "foxx: {count} edited or deleted file(s) are not in this checkout's overlay and this install cannot build one -- answering from the committed index (any `foxx ask` from the full `foxx` builds it)"
+unbuilt = "foxx: {count} edited or deleted file(s) are not in this checkout's overlay and this install cannot build one -- answering from the committed index (any `foxx ask` from the full `foxx-engine` builds it)"
 
 [pending]
 # W-307 phase 4 (SR-WORKTREES): the pending lane -- what OTHER worktrees have changed, beside this checkout's answer, never inside it.

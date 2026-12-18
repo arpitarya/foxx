@@ -3,7 +3,7 @@ type: Report
 run: 2026-09-21-golden-three-engines
 item: W-204
 classification: informed
-description: "W-204 phase B: foxx 1.0.0, 2.0.1 and the frozen HEAD on the same eight golden rungs and the same three question sets, end to end from ingest. 8 976 rows. Captures 1, 2, 5 and 6 filed; 3, 4 and 7 left empty for phase D, because each needs the key. The null control passed at 0 moved rows of 374."
+description: "W-204 phase B: foxx-engine 1.0.0, 2.0.1 and the frozen HEAD on the same eight golden rungs and the same three question sets, end to end from ingest. 8 976 rows. Captures 1, 2, 5 and 6 filed; 3, 4 and 7 left empty for phase D, because each needs the key. The null control passed at 0 moved rows of 374."
 filed: 2026-09-21
 ---
 

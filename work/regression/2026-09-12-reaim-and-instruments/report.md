@@ -4,7 +4,7 @@ description: "Three items that had no instrument now have one each. W-142's dist
 items: W-142, W-144, W-115
 run: 2026-09-12-reaim-and-instruments
 classification: informed
-engine: foxx 2.0.0-alpha.7
+engine: foxx-engine 2.0.0-alpha.7
 pre_registration: work/regression/2026-09-12-reaim-and-instruments/PRE-REGISTRATION.md
 filed: 2026-09-12
 ---

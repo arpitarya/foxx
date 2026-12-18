@@ -4,7 +4,7 @@ description: "The first benchmark run under L9's shape: two versions, five corpo
 items: W-139
 run: 2026-09-12-benchmark-l9
 classification: informed
-engine: foxx 2.0.0-alpha.7 (arm B) vs foxx 1.0.0 (arm A)
+engine: foxx-engine 2.0.0-alpha.7 (arm B) vs foxx-engine 1.0.0 (arm A)
 pre_registration: none — a benchmark picks no threshold (SETUP-BENCHMARK standing rule 4)
 filed: 2026-09-12
 ---
@@ -27,7 +27,7 @@ a regression is a person reading these rows.
 | artifact | author | could reach the queries? | could reach the answers? |
 |---|---|---|---|
 | `bin/gen_corpus.py`, `bin/queries.py`, `bin/bench.py` | Claude Code, this session | wrote them | **there are none** |
-| the two arms | PyPI (`foxx==1.0.0`) and this working tree | — | — |
+| the two arms | PyPI (`foxx-engine==1.0.0`) and this working tree | — | — |
 | this report | the same session that ran it | yes | **there are none** |
 
 **`informed`, and it is nearly vacuous here.** The query set has **no correct

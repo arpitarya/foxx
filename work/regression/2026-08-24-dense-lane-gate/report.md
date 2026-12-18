@@ -22,7 +22,7 @@ bar rather than to flip the switch.
 |---|---|
 | corpus | `foxx-playground`, 10 documents, 65 committed chunk vectors |
 | goldens | 50 ranked queries, unmodified |
-| engine | `foxx` 2.0.0-alpha.1 |
+| engine | `foxx-engine` 2.0.0-alpha.1 |
 | enrichment | **none**, in every arm — the variable under test is the lane |
 | constant | `[ranking] rerank_weight = 1.0`, the playground's own setting |
 | swept | `mode` × `threshold` × `weight`, 5 settings incl. the `off` control |

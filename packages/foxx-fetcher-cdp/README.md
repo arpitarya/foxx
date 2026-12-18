@@ -4,7 +4,7 @@ Part of [foxx](https://github.com/arpitarya/foxx) (pronounced "fox") — rank yo
 from a small index committed to git; fetch content from the systems that own
 it; verify freshness at answer time.
 
-**`foxx-fetcher-cdp` is a foxx fetcher package: your signed-in Chrome, over the DevTools protocol.** Only `foxx` is mandatory;
+**`foxx-fetcher-cdp` is a foxx fetcher package: your signed-in Chrome, over the DevTools protocol.** Only `foxx-engine` is mandatory;
 everything else is declared per repository in the committed
 `.foxx/config/plugins.toml`, pinned to one version and digest, and refused loudly when
 it is missing or differs, so two machines on one repository never build

@@ -4,7 +4,7 @@ description: "The first benchmark run that files all seven captures SR-WORK-BENC
 run: 2026-09-13-benchmark-captures
 item: W-150
 classification: informed
-engine: foxx 2.0.0-alpha.7 (arm B) against 1.0.0 (arm A)
+engine: foxx-engine 2.0.0-alpha.7 (arm B) against 1.0.0 (arm A)
 filed: 2026-09-13
 ---
 
@@ -29,7 +29,7 @@ deliverable; the numbers below are a by-product and are reported because a run
 that files evidence it will not discuss is worse than one that discusses it.
 
 **Both arms, as [SR-WORK-ENVIRONMENTS](../../../records/0052_WORK-environments.md)
-requires:** `foxx 1.0.0` (arm A, the newest previous major) against
+requires:** `foxx-engine 1.0.0` (arm A, the newest previous major) against
 `2.0.0-alpha.7` (arm B, the current build, editable install).
 
 ⚠ **Arm B is an EDITABLE install of a dirty working tree.** It carries this

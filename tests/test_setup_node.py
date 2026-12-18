@@ -55,7 +55,7 @@ def _vendor_shape_a(root: Path) -> Path:
     (target / "package.json").write_bytes((ROOT / "node" / "package.json").read_bytes())
     (target / "foxx.mjs").write_text("// the Node read plane, bundled\n", encoding="utf-8")
     (target / "mcp-tools.json").write_text("{}\n", encoding="utf-8")
-    (target / "README.md").write_text("# foxx\n", encoding="utf-8")
+    (target / "README.md").write_text("# foxx-engine\n", encoding="utf-8")
     (root / ".foxx" / "foxx").write_text(OLD_SHIM, encoding="ascii")
     return target
 
@@ -65,7 +65,7 @@ def _vendor_shape_c(root: Path) -> Path:
     target.mkdir(parents=True, exist_ok=True)
     (target / "package.json").write_text(
         json.dumps({"name": "foxx-reader", "private": True, "version": "4.1.0",
-                    "dependencies": {"foxx": "4.1.0"}}, indent=2) + "\n",
+                    "dependencies": {"foxx-engine": "4.1.0"}}, indent=2) + "\n",
         encoding="utf-8",
     )
     (root / ".foxx" / "foxx").write_text(OLD_SHIM, encoding="ascii")

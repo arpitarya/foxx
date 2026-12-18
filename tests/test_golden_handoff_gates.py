@@ -109,7 +109,7 @@ def test_the_handoff_does_not_carry_the_rest_of_the_derivation(handoff):
 # --- 2. absent is null, never zero ------------------------------------------
 
 def test_a_run_without_why_files_null_gates_and_not_zeros(monkeypatch):
-    """🔴 `foxx 1.0.0`'s `ask` has no `--why` — measured against the arm
+    """🔴 `foxx-engine 1.0.0`'s `ask` has no `--why` — measured against the arm
     venv W-204 phase B ran — so this is the shape a three-engine re-run files for
     its v1 arm, on every question."""
 

@@ -348,7 +348,7 @@ def bundle(node_dir: Path) -> str:
     order = _order(mods)
     head = [
         *( [mods[ENTRY].shebang] if mods[ENTRY].shebang else [] ),
-        "// foxx " + version(node_dir) + " — the Node read plane, bundled.",
+        "// foxx-engine " + version(node_dir) + " — the Node read plane, bundled.",
         "//",
         "// 🔴 GENERATED. Do not edit: every `foxx setup` at a different engine version",
         "// overwrites this file. The sources are `node/foxx.mjs` and `node/src/**` in",

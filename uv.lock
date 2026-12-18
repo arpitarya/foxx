@@ -17,7 +17,7 @@ members = [
     "foxx-decoder-sheet",
     "foxx-decoder-svg",
     "foxx-decoder-xml",
-    "foxx",
+    "foxx-engine",
     "foxx-extension-table",
     "foxx-fetcher-cdp",
     "foxx-fetcher-http",

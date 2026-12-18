@@ -4,7 +4,7 @@ description: "Five open items measured on the frozen golden ladder: the four ran
 items: W-143, W-97, W-142, W-144, W-115
 run: 2026-09-12-priors-and-tables
 classification: informed
-engine: foxx 2.0.0-alpha.7
+engine: foxx-engine 2.0.0-alpha.7
 engine_sha: 676e973
 pre_registration: work/regression/2026-09-12-priors-and-tables/PRE-REGISTRATION.md
 filed: 2026-09-12

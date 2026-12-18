@@ -118,7 +118,7 @@ SITES |= {f"packages/{n}/pyproject.toml": _plugin(n) for n in PLUGINS}
 #: from a different checkout than the wheel beside it in the same release.
 #: Two places inside it must agree with the source: the generated header and
 #: the `VERSION` constant the CLI prints.
-_BUNDLE_HEADER = re.compile(r"^// foxx (\S+) — the Node read plane, bundled\.", re.M)
+_BUNDLE_HEADER = re.compile(r"^// foxx-engine (\S+) — the Node read plane, bundled\.", re.M)
 _BUNDLE_CONST = re.compile(r'^\s*const VERSION\s*=\s*"([^"]+)"', re.M)
 
 

@@ -123,7 +123,7 @@ def shape() -> RecordShape:
     except (OSError, ValueError) as exc:
         raise FoxxError(
             f"the index-record schema is missing or unreadable ({exc}). "
-            "This is a broken install, not a configuration problem — reinstall foxx"
+            "This is a broken install, not a configuration problem — reinstall foxx-engine"
         ) from exc
     return RecordShape(raw)
 

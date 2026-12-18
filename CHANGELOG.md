@@ -21,11 +21,11 @@ history is archived at [`archive/v0.26/CHANGELOG.md`](archive/v0.26/CHANGELOG.md
 
 ## [5.1.1] - 2026-10-26
 
-**A packaging patch.** No engine change for Python. 5.1.0 reached PyPI without `foxx`'s source distribution: the sdist was 126 MB, over PyPI's 100 MB project limit. 5.1.1 ships it at about 52 MB.
+**A packaging patch.** No engine change for Python. 5.1.0 reached PyPI without `foxx-engine`'s source distribution: the sdist was 126 MB, over PyPI's 100 MB project limit. 5.1.1 ships it at about 52 MB.
 
 ### Fixed
 
-- **`foxx`'s sdist leaves out what is not buildable source**: `work/regression` (the measured runs), `work/golden` and a local `.foxx/runtime/`.
+- **`foxx-engine`'s sdist leaves out what is not buildable source**: `work/regression` (the measured runs), `work/golden` and a local `.foxx/runtime/`.
 - **Node reader: `ask -q` reads each section shard once.** With the section plane on and no inflated runtime, the committed fallback re-read section shards for every `-q` phrasing. It now reads through the call's `Shards` set. Same results, fewer reads.
 
 ## [5.1.0] - 2026-10-25
@@ -91,7 +91,7 @@ the node package for foxx."*
   normal state now) and warns on a leftover `.foxx/node/` or `.foxx/foxx` until
   `foxx setup` runs.
 - **No PyPI wheel carries the Node bundle.** `foxx-writer` stops shipping
-  `foxx/templates/node/`; the bundle ships on npm alone, as `foxx` and
+  `foxx/templates/node/`; the bundle ships on npm alone, as `foxx-engine` and
   `@foxx-engine/reader`, and CI fails a wheel that holds a `.mjs`.
 - The new `.foxx/.gitignore` template drops `node/node_modules/`; an existing
   file is yours and keeps it.
@@ -121,7 +121,7 @@ capability may depend on what a machine happens to have installed.
 - **`foxx setup` installs the git hooks and the `foxx-index` merge driver (W-291).** The same installer `foxx hooks` uses; `foxx setup --no-hooks` skips it. Never fatal: no git repository prints `run foxx hooks after git init` and exits 0, and a hook foxx did not write is kept (`kept (yours)`). `.gitattributes` is announced with the other paths outside `.foxx/`. Hooks still never arrive by clone and still run `--no-fetch`; the daemon is not started ([SR-MAINTENANCE](records/0129_hooks.md) decision 5, amended).
 - **Fifteen plugin packages**, built from this tree on foxx's own version:
   `foxx-decoder-{json,config,html,sheet,office,pdf,xml,svg,drawio,image,mail,rtf}`,
-  `foxx-fetcher-{http,cdp}` and `foxx-extension-table`. `foxx` depends on
+  `foxx-fetcher-{http,cdp}` and `foxx-extension-table`. `foxx-engine` depends on
   none of them.
 - **`.foxx/plugins.toml`** — the committed declaration: one `[[package]]` row per
   package with its `version` and `digest`
@@ -152,7 +152,7 @@ capability may depend on what a machine happens to have installed.
 - ⚠ **The seventeen decoders moved out of foxx into their packages** (phase 2):
   `foxx.decode.json` is `foxx_decoder_json.json`, `foxx.decode.html` is
   `foxx_decoder_html.html`, and so on, and `foxx.decode.ext.table` is
-  `foxx_extension_table.table`. foxx and foxx-core ship no decoder. **A
+  `foxx_extension_table.table`. foxx-engine and foxx-core ship no decoder. **A
   decoder runs only when its package is declared**; a format no declared package
   reads is not indexed — never read as raw text — and is counted on stderr. No
   decoder's output changed. A copy in `.foxx/decoders/` that an older setup
@@ -242,7 +242,7 @@ for, a roadmap from the queue, and an FAQ. It now says what PyPI and npm serve
 ## [4.1.1] - 2026-10-19 — never released, superseded by 5.0.0
 
 **No engine change.** A version bump on all six names — `foxx-core`,
-`foxx-reader`, `foxx-writer` and `foxx` on PyPI, `foxx` and
+`foxx-reader`, `foxx-writer` and `foxx-engine` on PyPI, `foxx-engine` and
 `@foxx-engine/reader` on npm — and on the VS Code extension's `.vsix`, with the
 committed index re-ingested to match the tree it ships from. The extension's
 README names the `.vsix` by `<version>` rather than a fixed release.
@@ -277,20 +277,20 @@ README names the `.vsix` by `<version>` rather than a fixed release.
 ## [4.0.3] - 2026-10-18
 
 **No engine change.** A version bump on all six names — `foxx-core`,
-`foxx-reader`, `foxx-writer` and `foxx` on PyPI, `foxx` and
+`foxx-reader`, `foxx-writer` and `foxx-engine` on PyPI, `foxx-engine` and
 `@foxx-engine/reader` on npm — with the committed index re-ingested to match the
 tree it ships from. 4.0.2 was cut but never published; use 4.0.3.
 
 ## [4.0.1] - 2026-10-18
 
 **No engine change.** The first release published entirely by the workflow to
-all six names — `foxx-core`, `foxx-reader`, `foxx-writer` and `foxx` on
+all six names — `foxx-core`, `foxx-reader`, `foxx-writer` and `foxx-engine` on
 PyPI, `foxx` and `@foxx-engine/reader` on npm — on one version.
 
 ### Fixed
 
-- **`foxx` 4.0.0 never reached PyPI**: the three new role packages had no
-  trusted publishers yet, and the publish workflow held `foxx` back rather
+- **`foxx-engine` 4.0.0 never reached PyPI**: the three new role packages had no
+  trusted publishers yet, and the publish workflow held `foxx-engine` back rather
   than publish an engine pinned to packages PyPI lacked. 4.0.0 is on npm, and
   `foxx-core` and `foxx-reader` 4.0.0 are on PyPI; use 4.0.1 everywhere.
 
@@ -303,7 +303,7 @@ same files as before, now as four packages. Details below.
 
 ### Added
 
-- **foxx ships as four PyPI packages on one version** (W-282). `foxx`
+- **foxx ships as four PyPI packages on one version** (W-282). `foxx-engine`
   is still the one install of everything — same name, same verbs, same
   `--json` — and now depends on **`foxx-core`** (the shared core and the `foxx`
   command), **`foxx-reader`** (`ask`, `find`, `answer` with refer, `lexical`,
@@ -314,7 +314,7 @@ same files as before, now as four packages. Details below.
   installed is refused by name, and `foxx doctor` runs the rows that install
   has. No third-party dependency anywhere in the tree.
 - **The Node reader also publishes as `@foxx-engine/reader`** — the same single
-  file as `foxx` on npm, which is unchanged.
+  file as `foxx-engine` on npm, which is unchanged.
 
 ### Changed (BREAKING)
 
@@ -1644,7 +1644,7 @@ this is what the major carries against `1.0.0`:
 - **Enrichment inside the PII boundary**, `foxx enrich <TARGET>` and a cdp
   fetcher that survives concurrency (alpha.6); one enrichment-report path
   spelling on every platform (alpha.7).
-- **The Node read plane** — `foxx` in both registries under one name,
+- **The Node read plane** — `foxx-engine` in both registries under one name,
   served as **one generated file** rather than 44 source modules
   ([L10](records/0011_LAW-10-bundled-output.md)).
 - **The decision records moved to `records/` at the repo root** and were
@@ -1775,8 +1775,8 @@ release, and it found what no developer machine here could:
     point: a hand-edited ranker in a consumer's repo is a silent fork of the
     engine.
   - ⚠ **npm: `exports` is `./foxx.mjs`** and the tarball no longer carries
-    `src/`. `import { open } from 'foxx'` is unchanged; a **deep import**
-    like `foxx/src/query/rank.mjs` was never supported and now cannot
+    `src/`. `import { open } from 'foxx-engine'` is unchanged; a **deep import**
+    like `foxx-engine/src/query/rank.mjs` was never supported and now cannot
     resolve.
   - **In a monorepo, `foxx setup` detects the workspace and wires `.foxx/node`
     into it** — one line added to your root `package.json` or
@@ -1834,7 +1834,7 @@ release, and it found what no developer machine here could:
   ```console
   $ node .foxx/node/foxx.mjs find rollback
   $ .foxx/foxx find rollback
-  $ npx foxx find rollback
+  $ npx foxx-engine find rollback
   ```
 
   - **It only reads.** `ingest`, `build`, `add`, `remove`, `update`, `enrich`,

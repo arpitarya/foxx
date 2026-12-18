@@ -10,7 +10,7 @@ feature: the quality contract — what a foxx quality number means
 owns: [tools/quality@67862f95e14f]
 laws: [L2, L3, L4, L5, L9]
 timestamp: 2026-08-27T00:00:00Z
-content_sha: e8e61e1afae70345d3ff6943578aacd0f69536085f1112ba8f937e230cbcee93
+content_sha: 0c0d9866c2af133a01e8f0f2dec28528d8a77a1a7bcf2fc00ff2f9f92446b915
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -311,7 +311,7 @@ problem, which is the reason decision 5 is not negotiable.
     `computed: false` and why, or it says nothing.
 
     ⚠ **The flag is per arm, and hardcoding it is the mirror failure.**
-    `foxx 1.0.0`'s `ask` has neither `--band` nor `--why` and argparse
+    `foxx-engine 1.0.0`'s `ask` has neither `--band` nor `--why` and argparse
     exits `2` on an unknown flag, so an old arm asked for gates records an empty
     result for **every** question — a flag error wearing the shape of a ranking
     collapse. Measured 2026-09-22 against the arm venv W-204 phase B ran.

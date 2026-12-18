@@ -19,7 +19,7 @@ foxx reads your documents, commits an index to git and can fetch from the system
 - **a fetcher that leaks a session or credential**, including the signed-in Chrome route;
 - **a sign-in or error page indexed as the page behind it**, past `.foxx/refusals.toml`;
 - **an answer marked `current` when its source has changed**;
-- anything in a published package (`foxx`, `foxx-core`, `foxx-reader`, `foxx-writer`, or the npm package) that differs from this repository.
+- anything in a published package (`foxx-engine`, `foxx-core`, `foxx-reader`, `foxx-writer`, or the npm package) that differs from this repository.
 
 A ranking you disagree with isn't a security issue. Please [open a wrong-answer issue](https://github.com/arpitarya/foxx/issues/new?template=wrong_answer.yml) for those.
 

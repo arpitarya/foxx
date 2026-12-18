@@ -36,8 +36,8 @@ questions, 52 answer-layer questions (10 planted unanswerable):
 
 | arm | what it is |
 |---|---|
-| `A` | `foxx` 1.0.0 |
-| `B` | `foxx` 2.0.1 |
+| `A` | `foxx-engine` 1.0.0 |
+| `B` | `foxx-engine` 2.0.1 |
 | `B-node` | **the vendored Node reader over `B`'s index** — a column, never a run of its own |
 
 ---

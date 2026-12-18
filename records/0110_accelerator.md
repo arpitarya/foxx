@@ -7,10 +7,10 @@ description: A disposable term-major index under .foxx/runtime/ that makes warm 
 status: accepted
 date: 2026-08-18
 feature: "`.foxx/runtime/` — the derived index, `foxx build`, and the block bound that makes skipping provable"
-owns: [src/foxx/derive@830422ac2087, node/src/derive@0d3315c03bac, tools/differential@c68ea1e598f4, src/foxx/schemas/runtime.schema.json@ce7862a86c3f]
+owns: [src/foxx/derive@830422ac2087, node/src/derive@0d3315c03bac, tools/differential@87b5b91afb64, src/foxx/schemas/runtime.schema.json@ce7862a86c3f]
 laws: [L2, L4]
 timestamp: 2026-08-18T00:00:00Z
-content_sha: b07b349c73c7545ecfaddeb3bc5e99613c2577d71281e639713168a2d09796f6
+content_sha: c77f4f19901b063d8439848d96bf8d3e0e900f7b21920aa4057d1d0c5662480a
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->

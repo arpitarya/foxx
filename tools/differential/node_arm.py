@@ -130,7 +130,7 @@ PINS = ("zzqq", "nonascii", "", "   ", "zzzzzznomatch")
 REPO_QUERIES = (
     "rollback", "ranking", "index format", "confidence band", "the",
     "decoder", "pii redaction", "graph plane", "accelerator", "refer",
-    "getUserName", "BM25F", "sha256", "foxx", "archived results",
+    "getUserName", "BM25F", "sha256", "foxx-engine", "archived results",
     "how do we roll back a release", "L1 zero cost", "tune.toml",
     "chunking", "regression evidence", "supersedes", "node read plane",
     "docs/adr", "answer verdict freshness",
@@ -472,7 +472,7 @@ print(json.dumps({
         """The LIBRARY surface through the bundle — `exports` names it now.
 
         `node/package.json`'s `exports` left `./src/index.mjs` for the bundle
-        with W-149, so `import { open } from "foxx"` resolves to this
+        with W-149, so `import { open } from "foxx-engine"` resolves to this
         file for every npm consumer. An arm that only imported the module tree
         would be testing a path nobody's `node_modules` contains.
         """

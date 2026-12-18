@@ -1,7 +1,7 @@
 ---
 type: Proposal
 title: Index stores — the index may live in git or in a database; one store boundary, a writer and a reader
-description: Arpit's ask (2026-10-04, clarified 2026-10-05) — today the index is committed to a repository; in future it may live in a database outside any repository, with foxx's writer and reader as separate modules against it, and both kinds of index existing in parallel. Proposes lifting the existing store/reader + store/writer seam into one store boundary with two implementations (`git` = today's JSONL shards, `sql` = SQLite first, Postgres second), one writer publishing generations, readers syncing a generation into the local derived plane so `foxx ask` stays a local, offline process. Reader and writer ship as separate packages over a shared core — the writer Python only, the reader Python and Node (ruled 2026-10-05) — while `foxx` stays the all-in-one distribution exactly as today, and the generation carries the ranking knobs so a repo-less reader ranks identically. Database research: SQLite is the format (a generation file at a path or on object storage/static HTTPS), PostgreSQL the one hosted server. Nothing committed changes shape. Seven forks are Arpit's; F4 (a Node writer) is ruled no.
+description: Arpit's ask (2026-10-04, clarified 2026-10-05) — today the index is committed to a repository; in future it may live in a database outside any repository, with foxx's writer and reader as separate modules against it, and both kinds of index existing in parallel. Proposes lifting the existing store/reader + store/writer seam into one store boundary with two implementations (`git` = today's JSONL shards, `sql` = SQLite first, Postgres second), one writer publishing generations, readers syncing a generation into the local derived plane so `foxx ask` stays a local, offline process. Reader and writer ship as separate packages over a shared core — the writer Python only, the reader Python and Node (ruled 2026-10-05) — while `foxx-engine` stays the all-in-one distribution exactly as today, and the generation carries the ranking knobs so a repo-less reader ranks identically. Database research: SQLite is the format (a generation file at a path or on object storage/static HTTPS), PostgreSQL the one hosted server. Nothing committed changes shape. Seven forks are Arpit's; F4 (a Node writer) is ruled no.
 status: proposed
 timestamp: 2026-10-05T00:30:00Z
 ---
@@ -84,7 +84,7 @@ below, because one piece of it survives as the bridge between the two stores.)*
 
 7. **Reader and writer ship as separate packages** (`foxx-reader`,
    `foxx-writer`, over a shared `foxx-core`; **the writer is Python only, the
-   reader Python and Node** — ruled 2026-10-05) **and `foxx` stays
+   reader Python and Node** — ruled 2026-10-05) **and `foxx-engine` stays
    everything combined, exactly as today** — same name, same install, same
    verbs on PyPI and npm; the split adds two smaller doors, it closes none — a chat agent's backend installs only the reader, a git hook
    only the writer. The generation **carries the ranking knobs** so a reader
@@ -282,7 +282,7 @@ AGPL, and is the thing shape B would become.
 - **F7 — a reader in the browser.** Not v1; the SPA's backend is the reader.
   Reachable later from a SQLite generation on static HTTPS (§8, §9).
 - **F8 — the package split.** Three distributions (`foxx-core`, `foxx-reader`,
-  `foxx-writer`) beside `foxx`, which stays the combined one, in the same change as the store boundary
+  `foxx-writer`) beside `foxx-engine`, which stays the combined one, in the same change as the store boundary
   or as a second step after it. §8 recommends the same change: the boundary is
   what makes the split cut cleanly.
 - **F6 — the L4 sentence.** Add to SR-INDEX-LIFECYCLE: *byte-identity is a
@@ -311,7 +311,7 @@ AGPL, and is the thing shape B would become.
   (the third fenced path — his word), [SR-MERGE-DRIVER](../../records/0130_merge-driver.md)
   and [SR-HOOKS](../../records/0129_hooks.md) (git-only), [SR-NODE-SEARCH](../../records/0153_node-search.md),
   [SR-DOCTOR](../../records/0152_doctor.md), `.foxx/README.md` (`index/` row; the *What foxx is* paragraph gains *"or in a store you run"*).
-- Packaging (§8, F8): `pyproject.toml` → a `uv` workspace with `foxx-core`, `foxx-reader`, `foxx-writer` and `foxx` (the combined one, unchanged for its users); `node/` → one reader bundle, core inlined (no Node writer — ruled); `hatch_build.py` per distribution; [SR-CLI](../../records/0101_cli-surface.md) and [SR-API](../../records/0154_api.md) name which package owns each verb and the library surface.
+- Packaging (§8, F8): `pyproject.toml` → a `uv` workspace with `foxx-core`, `foxx-reader`, `foxx-writer` and `foxx-engine` (the combined one, unchanged for its users); `node/` → one reader bundle, core inlined (no Node writer — ruled); `hatch_build.py` per distribution; [SR-CLI](../../records/0101_cli-surface.md) and [SR-API](../../records/0154_api.md) name which package owns each verb and the library surface.
 - Tests: the same record set written to `git` and to `sql` yields the same
   root digest and the same `foxx ask --json` on both; a reader with a synced
   generation answers with the network fenced off; a second writer against a
@@ -329,8 +329,8 @@ a writer — you don't need a reader. How can the package be structured?"*
 ⚠ **Corrected 2026-10-18 (W-282 (closed — [the layer map](../../records/README.md), [SR-WORK-RELEASE](../../records/0063_WORK-release.md) d15) §Research):** the sentence below is wrong — 86 reader→writer and 36 writer→reader imports; `derive/` belongs to the reader; `answer` needs decoders, fetchers and PII; `@foxx` on npm is taken; PEP 420 conflicts with `foxx/__init__.py`.
 
 **Finding: the split already exists in the module tree; only the distribution
-hides it.** `src/foxx/` is one wheel (`foxx`, `dependencies = []`) and
-`node/` is one bundle (`foxx`, `foxx.mjs`). Inside, the modules sort
+hides it.** `src/foxx/` is one wheel (`foxx-engine`, `dependencies = []`) and
+`node/` is one bundle (`foxx-engine`, `foxx.mjs`). Inside, the modules sort
 cleanly:
 
 | package | holds today's | verbs | installs for |
@@ -338,11 +338,11 @@ cleanly:
 | **`foxx-core`** · Python + Node | `store/format.py`, `canonical.py`, `recordschema.py`, `schema.py`, `constants.py` + `constants.toml`, `schemas/`, `text/tokenize.py` (the analyzer), `config.py`, `errors.py` — pure functions, **no I/O, no socket** | none | everyone, transitively |
 | **`foxx-reader`** · **Python + Node** | the store boundary's **read** half (`git`, `sqlite`; `[postgres]` extra), `query/`, `graph/`, `refer/`, `serve/`, `mcp.py`, `api.py`, `observe.py`, `doctor`'s read checks | `ask` `find` `answer` `lexical` `explain` `graph` `path` `serve` `mcp` `verify` | the SPA's backend, an MCP server, any agent host — **no decoders, no fetchers, no CDP, no PII engine, no git** |
 | **`foxx-writer`** · **Python only** (ruled) | the store boundary's **write** half, `ingest/`, `decode/`, `derive/` (build), `maintain/` (hooks, daemon, merge driver), `enrich.py`, `correct.py`, `identifiers_cmd.py`, `setup.py` + `templates/`, `sources.py`, `tune.py`, `output_config.py` | `setup` `ingest` `build` `add` `remove` `enrich` `correct` `identifiers` `hooks` `daemon` `tune` `output` | CI, a git hook, the one machine that writes — **no ranking, no serve, no MCP** |
-| **`foxx`** — **everything combined, exactly as today** (Arpit, 2026-10-05) | the CLI; depends on core + reader + writer, or keeps shipping as the single wheel / single bundle it is now | all | what a developer installs today — same name on PyPI and npm, same verbs, same `--json`; nothing changes for them |
+| **`foxx-engine`** — **everything combined, exactly as today** (Arpit, 2026-10-05) | the CLI; depends on core + reader + writer, or keeps shipping as the single wheel / single bundle it is now | all | what a developer installs today — same name on PyPI and npm, same verbs, same `--json`; nothing changes for them |
 
 **Mechanism (Python).** One repository, one `uv` workspace, three
 distributions sharing the `foxx` import namespace as PEP 420 packages
-(`foxx.core`, `foxx.reader`, `foxx.writer`); **`foxx` stays the
+(`foxx.core`, `foxx.reader`, `foxx.writer`); **`foxx-engine` stays the
 all-in-one distribution** — it depends on all three and owns `cli.py`, so
 `pip install foxx-engine` installs what it installs today, and a consumer who
 never hears the words *reader* or *writer* loses nothing. `pip install foxx-reader[postgres]` is the SPA

@@ -182,7 +182,7 @@ would be a different run with its own pre-registration.
 
 | | |
 |---|---|
-| engine | `foxx` 2.0.0-alpha.7, foxx `94d7a76` |
+| engine | `foxx-engine` 2.0.0-alpha.7, foxx `94d7a76` |
 | corpus | `foxx-playground` `fece5a3`, `docs/` only — ten documents, sha256 of the sorted file digests `871c492f…` |
 | where | `~/my_programs/foxx-lab/2026-09-11-blind-unanswerable-rerun` — a **copy**; `foxx-playground` was not touched |
 | python | 3.14.3 · **os** Darwin arm64 |

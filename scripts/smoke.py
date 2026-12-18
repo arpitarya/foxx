@@ -4,7 +4,7 @@ registry, gives the same answers from both readers.
 
     python scripts/smoke.py dist node/dist
 
-- **PyPI half** — a fresh venv installs `foxx` from `dist/` alone
+- **PyPI half** — a fresh venv installs `foxx-engine` from `dist/` alone
   (`--no-index`, so its three role packages must be there too), then sets up,
   ingests and builds a small fixture repository and asks it questions with
   **no Node on PATH**.
@@ -107,7 +107,7 @@ def main(argv: list[str]) -> int:
         # PyPI half — no Node on PATH
         venv.create(work / "venv", with_pip=True)
         vbin = work / "venv" / ("Scripts" if os.name == "nt" else "bin")
-        run([vbin / "python", "-m", "pip", "install", "-q", "--no-index", "--find-links", dist, "foxx"],
+        run([vbin / "python", "-m", "pip", "install", "-q", "--no-index", "--find-links", dist, "foxx-engine"],
             work, [vbin, git_only])
         py_path = [vbin, git_only]
         for verb in (["setup", "--no-agents"], ["ingest"], ["build"]):
