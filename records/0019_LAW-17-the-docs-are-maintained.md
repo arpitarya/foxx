@@ -10,7 +10,7 @@ feature: "the command documentation is always maintained — as a law"
 owns: [scripts/gen-commands.py@bf676abf4b7f, tests/test_commands_doc.py@a0510e2b9c06]
 laws: [L0, L17]
 timestamp: 2026-12-16T00:00:00Z
-content_sha: a746f3e3522dcae22d582e3d583556f2c4249482aaa26543bcfea07bdb36bbe3
+content_sha: 6f1fb2cca8a83398923ca9f9c9e23126aad2128849ea30a45407943d593ff1ab
 ratifies: "Arpit, 2026-12-16 (voice): Here is what I want. I want a doc detailed documentation on how Fox works and what all commands are there. and how they can be used. And it should always be maintained. → Create a law that the document should be maintained."
 ---
 
@@ -108,6 +108,11 @@ every command and flag. The handbook's registry trigger said *"a verb … change
   handbook row — and the test names whichever is missing.
 - The generator imports the CLI, so it runs on the engine's Python (L7), not on
   a bare `python3` older than 3.12.
+- **2026-12-18, recorded late:** W-307 phase 2 (`063d4e27a`, 2026-12-16) added
+  `worktrees` to `scripts/gen-commands.py`'s GROUPS and EXAMPLES — the edit this
+  law requires of a new command — without touching this record in that commit.
+  The change stands; `records/RULE-SINCE`'s eighth entry moves the freshness
+  baseline past it.
 
 ### Alternatives considered
 

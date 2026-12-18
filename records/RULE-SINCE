@@ -166,4 +166,25 @@
 #
 # THE COST: every commit from `999c19761` up to and including `cf2459f28` is
 # no longer re-auditable by this gate. Each passed except `cf2459f28` itself.
-cf2459f2872093cf20b3cf3e8f06c8c4322a0ac8
+#
+# Previous baselines (continued):
+#   cf2459f2872093cf20b3cf3e8f06c8c4322a0ac8
+#
+# 2026-12-18 — THE EIGHTH ENTRY. THE BASELINE MOVES, FOR AN UNTOUCHED OWNER.
+#
+# Ruled by Arpit, 2026-12-18 (voice): "both" — record the change in the owning
+# record AND move the baseline, to release 6.0.0 (the Foxx rename) over a green
+# main.
+#
+# `063d4e27a` (W-307 phase 2) added the `worktrees` command to
+# `scripts/gen-commands.py`'s GROUPS and EXAMPLES — exactly the edit SR-LAW-17
+# requires of a new command — but did not touch
+# records/0019_LAW-17-the-docs-are-maintained.md in the same commit. The record
+# now says so (its Consequences, 2026-12-18).
+#
+# NOT DONE: rewording or amending it — nine commits sit on top of it and two
+# worktree branches contain it.
+#
+# THE COST: every commit from `cf2459f28` up to and including `063d4e27a` is
+# no longer re-auditable by this gate. Each passed except `063d4e27a` itself.
+063d4e27a7b72a4216491a5ed6add516ec15d24e
