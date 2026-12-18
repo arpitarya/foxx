@@ -22,7 +22,7 @@ from pathlib import Path
 
 import pytest
 
-from fux.query import RELATED_HEADING
+from foxx.query import RELATED_HEADING
 from l12_fixtures import write_config, write_tune
 
 EVAL_DIR = Path(__file__).parent / "eval"
@@ -32,7 +32,7 @@ CORPUS = EVAL_DIR / "relational"
 
 def _run(cwd: Path, *args: str) -> subprocess.CompletedProcess:
     return subprocess.run(
-        [sys.executable, "-m", "fux.cli", *args],
+        [sys.executable, "-m", "foxx.cli", *args],
         cwd=cwd, capture_output=True, text=True, encoding="utf-8", check=True,
     )
 
@@ -51,11 +51,11 @@ def load_pairs(kind: str) -> list[dict]:
 def linked(tmp_path_factory) -> Path:
     proj = tmp_path_factory.mktemp("relational")
     shutil.copytree(CORPUS / "docs", proj / "docs")
-    (proj / "fux.toml").write_text("[sources]\n", encoding="utf-8")
-    dirs = proj / ".fux" / "sources" / "dirs"
+    (proj / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
+    dirs = proj / ".foxx" / "sources" / "dirs"
     dirs.parent.mkdir(parents=True, exist_ok=True)
     write_dirs(proj, "docs\n")
-    # SR-PII decision 17: a repo without .fux/config/pii.toml refuses; empty redacts nothing.
+    # SR-PII decision 17: a repo without .foxx/config/pii.toml refuses; empty redacts nothing.
     (config_file(proj, "pii")).write_text("", encoding="utf-8")
     write_config(proj)
     _run(proj, "ingest")
@@ -143,7 +143,7 @@ def test_the_two_candidate_paths_still_agree_with_a_graph_tier(linked):
 def test_ask_is_lexical_when_the_graph_tier_is_off(linked):
     """**Composition test 1** (W-161 DoD 1): `ask`'s lexical stage IS `lexical`.
 
-    With both tier booleans off, `ask` must be `fux lexical` byte for byte —
+    With both tier booleans off, `ask` must be `foxx lexical` byte for byte —
     not approximately, and not only in the ranking. That is what makes
     `lexical` a baseline: every ranking verdict in this repository compares
     something against *the words alone*, and if `ask` minus the tier were not
@@ -166,8 +166,8 @@ def test_ask_is_lexical_when_the_graph_tier_is_off(linked):
 def test_lexical_ignores_a_tune_that_turns_the_tier_on(linked):
     """🔴 **The freeze, tested where it could actually be lost.**
 
-    `fux lexical` is the lexical core and has no graph tier *by definition*.
-    A repository whose `.fux/config/tune.toml` turns the tier on must not be able to
+    `foxx lexical` is the lexical core and has no graph tier *by definition*.
+    A repository whose `.foxx/config/tune.toml` turns the tier on must not be able to
     make the frozen baseline verb stop being a baseline — otherwise every
     verdict that cites `lexical` as its control is measuring whatever that
     repo's config happened to say.
@@ -214,7 +214,7 @@ def test_ask_related_is_the_walk_over_lexical_top_k(linked):
             for n in json.loads(_run(linked, "graph", query, "--json").stdout)["nodes"]
             if n["role"] == "seed"
         ]
-        # ⚠ **The `ask` walk's parameters, passed explicitly.** `fux graph`
+        # ⚠ **The `ask` walk's parameters, passed explicitly.** `foxx graph`
         # keeps its own defaults — all edge kinds, no hub damping, unbounded
         # hops — because orientation and answering want different walks, and
         # the compare doc ruled they may differ. Comparing against the bare
@@ -268,7 +268,7 @@ def test_no_related_omits_the_tier_entirely(linked):
 
 
 def test_a_related_route_only_names_an_edge_kind_the_walk_followed(linked):
-    """🔴 **Found on the first real run, against fux's own corpus.**
+    """🔴 **Found on the first real run, against foxx's own corpus.**
 
     With `ask_kinds = "ref"` the route line read `#2 via code` — naming an edge
     the walk was forbidden to follow and had not followed. The walk had reached
@@ -289,14 +289,14 @@ def test_graph_verbs_ask_for_a_build_rather_than_crashing(linked, tmp_path):
     """A repo with a committed index and no derived plane must say so."""
     proj = tmp_path / "unbuilt"
     shutil.copytree(linked, proj, ignore=shutil.ignore_patterns("runtime"))
-    shutil.rmtree(proj / ".fux" / "runtime", ignore_errors=True)
+    shutil.rmtree(proj / ".foxx" / "runtime", ignore_errors=True)
 
     result = subprocess.run(
-        [sys.executable, "-m", "fux.cli", "explain", "docs/adr-storage.md"],
+        [sys.executable, "-m", "foxx.cli", "explain", "docs/adr-storage.md"],
         cwd=proj, capture_output=True, text=True, encoding="utf-8",
     )
     assert result.returncode == 1
-    assert "fux build" in result.stderr
+    assert "foxx build" in result.stderr
     assert "Traceback" not in result.stderr
 
 
@@ -305,7 +305,7 @@ def test_graph_verbs_ask_for_a_build_rather_than_crashing(linked, tmp_path):
 
 def _run_failing(cwd: Path, *args: str) -> subprocess.CompletedProcess:
     return subprocess.run(
-        [sys.executable, "-m", "fux.cli", *args], cwd=cwd, capture_output=True, text=True, encoding="utf-8"
+        [sys.executable, "-m", "foxx.cli", *args], cwd=cwd, capture_output=True, text=True, encoding="utf-8"
     )
 
 
@@ -505,7 +505,7 @@ def test_kinds_refuses_a_kind_that_does_not_exist(linked):
 
 # -- W-262: the library returns what `--json` prints (Arpit, 2026-10-04, W-251 #4)
 #
-# `fux.api`'s `explain`/`graph`/`path` used to return shapes of their own —
+# `foxx.api`'s `explain`/`graph`/`path` used to return shapes of their own —
 # `{id, community, members, edges}`, a hop-ring walk seeded off the BOOSTED
 # ranking, one breadth-first route with no `truncated`. The CLI's shapes carry
 # the rulings, so the library moved to them; these tests hold the two Python
@@ -514,9 +514,9 @@ def test_kinds_refuses_a_kind_that_does_not_exist(linked):
 
 
 def _lib(linked: Path):
-    import fux
+    import foxx
 
-    return fux.open(linked)
+    return foxx.open(linked)
 
 
 def test_library_explain_is_the_cli_payload(linked):
@@ -545,12 +545,12 @@ def test_library_path_is_the_cli_payload_including_truncated(linked):
 
 
 def test_library_graph_verbs_refuse_what_the_cli_refuses(linked):
-    from fux.errors import FuxError
+    from foxx.errors import FoxxError
 
     ix = _lib(linked)
-    with pytest.raises(FuxError, match="not in the index"):
+    with pytest.raises(FoxxError, match="not in the index"):
         ix.explain("docs/does-not-exist.md")
-    with pytest.raises(FuxError, match="not in the index"):
+    with pytest.raises(FoxxError, match="not in the index"):
         ix.path("docs/does-not-exist.md", load_pairs("path")[0]["to"])
-    with pytest.raises(FuxError, match="not both"):
+    with pytest.raises(FoxxError, match="not both"):
         ix.graph("rollback", seed=[load_pairs("neighbour")[0]["doc"]])

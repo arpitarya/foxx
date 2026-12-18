@@ -18,11 +18,11 @@ from pathlib import Path
 
 import pytest
 
-from fux.errors import FuxError
-from fux.text import identifiers as ids_mod
-from fux.text.analyzer import analyze, analyze_pairs
-from fux.text.identifiers import EMPTY, build, check_regex, parse, parse_template
-from fux.text.stem import stem
+from foxx.errors import FoxxError
+from foxx.text import identifiers as ids_mod
+from foxx.text.analyzer import analyze, analyze_pairs
+from foxx.text.identifiers import EMPTY, build, check_regex, parse, parse_template
+from foxx.text.stem import stem
 
 FIXTURE = json.loads((Path(__file__).parent / "identifiers-fixture.json").read_text("utf-8"))
 FAM = FIXTURE["families"]
@@ -46,7 +46,7 @@ def test_template_accepted(src):
 
 @pytest.mark.parametrize("src", FIXTURE["templates_refused"])
 def test_template_refused(src):
-    with pytest.raises(FuxError):
+    with pytest.raises(FoxxError):
         parse_template(src)
 
 
@@ -57,14 +57,14 @@ def test_regex_accepted_and_normalised(row):
 
 @pytest.mark.parametrize("src", FIXTURE["regex_refused"])
 def test_regex_refused(src):
-    with pytest.raises(FuxError):
+    with pytest.raises(FoxxError):
         check_regex(src)
 
 
 # ---- the design properties ---------------------------------------------------
 
 SAMPLES = [c["text"] for c in FIXTURE["analysis"]] + [
-    "The RF-118 fryer, ADR-0004 and `src/fux/query/bm25f.py` — see v2.3.1.",
+    "The RF-118 fryer, ADR-0004 and `src/foxx/query/bm25f.py` — see v2.3.1.",
     "getUserName HTTPServer snake_case kebab-case 10–12 dates 2026-09-28",
 ]
 
@@ -102,7 +102,7 @@ def test_drop_beats_keep_and_detected():
 
 
 def test_a_drop_entry_must_itself_parse():
-    with pytest.raises(FuxError):
+    with pytest.raises(FoxxError):
         build([], [], ["{X}-{n}"], [])
 
 
@@ -114,12 +114,12 @@ def test_digest_is_of_the_effective_rules():
 
 
 def _write(tmp_path, text):
-    (tmp_path / ".fux" / "config").mkdir(parents=True, exist_ok=True)
+    (tmp_path / ".foxx" / "config").mkdir(parents=True, exist_ok=True)
     (tmp_path / ids_mod.FILE).write_text(text, encoding="utf-8")
 
 
 def test_missing_file_is_a_hard_error(tmp_path):
-    with pytest.raises(FuxError, match="identifiers.toml is missing"):
+    with pytest.raises(FoxxError, match="identifiers.toml is missing"):
         ids_mod.load(tmp_path)
 
 
@@ -144,20 +144,20 @@ def test_a_comment_edit_does_not_move_the_digest(tmp_path):
                                   '[user]\nkeep = "RF-{n}"\n'])
 def test_unknown_or_malformed_keys_are_refused(tmp_path, text):
     _write(tmp_path, text)
-    with pytest.raises(FuxError):
+    with pytest.raises(FoxxError):
         ids_mod.load(tmp_path)
 
 
 def test_correct_normalise_takes_no_families():
     """S4: a stored correction's key must not move when the families do."""
-    from fux.correct import normalise
+    from foxx.correct import normalise
 
     assert normalise("what is RF 118") == normalise("what is RF 118")
     assert "rf-118" not in normalise("what is RF 118")
 
 
 def test_parse_origin_is_named():
-    with pytest.raises(FuxError, match="here.toml"):
+    with pytest.raises(FoxxError, match="here.toml"):
         parse({"bogus": {}}, origin="here.toml")
 
 
@@ -168,7 +168,7 @@ def test_regex_parity_agrees_across_astral_and_unicode_text():
     """Python and V8 find the same spans, offsets compared in UTF-16 units."""
     import shutil
 
-    from fux.inspect.idfamilies import regex_parity
+    from foxx.inspect.idfamilies import regex_parity
 
     if shutil.which("node") is None:
         pytest.skip("node is not installed")
@@ -180,8 +180,8 @@ def test_regex_parity_agrees_across_astral_and_unicode_text():
 
 
 def test_rewrite_replaces_only_detected():
-    from fux.identifiers_cmd import rewrite
-    from fux.inspect.idfamilies import Family
+    from foxx.identifiers_cmd import rewrite
+    from foxx.inspect.idfamilies import Family
 
     fam = [Family(template="RF-{n}", values=4, docs=2, examples=())]
     text = '# head\n[user]\nkeep = ["ADR-{n}"]  # mine\n\n[detected]\nfamilies = ["OLD-{n}"]\n'
@@ -195,9 +195,9 @@ def test_rewrite_replaces_only_detected():
 
 
 def test_the_lens_finds_ids_and_not_file_names_decimals_or_ranges():
-    """S8 rule 1, as tightened on fux's own prose after the run (the ladder's
+    """S8 rule 1, as tightened on foxx's own prose after the run (the ladder's
     families were verified identical under both rules)."""
-    from fux.inspect.idfamilies import detect
+    from foxx.inspect.idfamilies import detect
 
     docs = [
         ("a", "RF-117 and RF-118 · W-104-enrich.md · anchor-0.5 · A.13 · L0-L12 · v2.3.1"),

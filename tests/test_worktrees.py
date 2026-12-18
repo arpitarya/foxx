@@ -11,8 +11,8 @@ from pathlib import Path
 
 import pytest
 
-from fux import worktrees
-from fux.errors import FuxError
+from foxx import worktrees
+from foxx.errors import FoxxError
 
 
 def _git(cwd: Path, *args: str) -> None:
@@ -119,7 +119,7 @@ def test_a_file_with_a_key_missing_or_unknown_or_mistyped_is_a_hard_stop(main):
         ("[worktrees\n", "worktrees.toml"),
     ]:
         path.write_text(text, encoding="utf-8")
-        with pytest.raises(FuxError, match=needle):
+        with pytest.raises(FoxxError, match=needle):
             worktrees.load(main)
 
 
@@ -144,5 +144,5 @@ def test_the_file_is_in_the_common_dir_so_nothing_in_it_can_be_committed(main, t
 
 
 def test_not_a_git_checkout_is_an_error(tmp_path):
-    with pytest.raises(FuxError, match="not inside a git checkout"):
+    with pytest.raises(FoxxError, match="not inside a git checkout"):
         worktrees.common_dir(tmp_path)

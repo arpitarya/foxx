@@ -21,8 +21,8 @@ import pytest
 
 from l12_fixtures import chunk_bounds, scoring, template_tune
 
-from fux.refer._rescore import rescore
-from fux.text.chunk import chunk
+from foxx.refer._rescore import rescore
+from foxx.text.chunk import chunk
 
 ROOT = Path(__file__).resolve().parents[2]
 NODE_SRC = ROOT / "node" / "src"

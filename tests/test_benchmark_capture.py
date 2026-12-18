@@ -14,7 +14,7 @@ with `.html` on the end. The pairing is mechanical, which is the whole reason
 the naming rule is a rule.
 
 **Why a file-existence check and not a content one.** The captures are produced
-by a harness that lives outside this repo (`fux-benchmark`, per
+by a harness that lives outside this repo (`foxx-benchmark`, per
 SR-WORK-ENVIRONMENTS), so what this repo can assert is what was *filed*: that
 every capture arrived, at the path the record names. Whether a row is *correct*
 is the reader's judgement, exactly as SR-LAW-0 leaves coherence.

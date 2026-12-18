@@ -20,7 +20,7 @@ one thing that could turn a row into a finding — a score — is Arpit's.
 across **28 of 125 questions** and **30 distinct documents**. `ranked` carries
 **0** such entries, so the same row names the same document two ways.
 
-**Cause, and it is not a bug in fux.** `fux answer`'s locator grammar for a
+**Cause, and it is not a bug in foxx.** `foxx answer`'s locator grammar for a
 **non-prose decoded** document (`.html`, `.eml`, `.yaml`) is `path#pN` — a
 decoded part — where a prose document gets `path:L30-L46`.
 `golden_run._cite()` splits on the last `:` and keeps the tail only when it
@@ -28,7 +28,7 @@ starts with `L`; for `path#pN` there is no such tail, so the whole locator stays
 in `doc` and `lines` is **correctly** left empty rather than invented.
 
 ```bash
-cd ~/my_programs/fux
+cd ~/my_programs/foxx
 python3 - <<'PY'
 import json, pathlib
 H=[json.loads(l) for l in pathlib.Path(
@@ -48,7 +48,7 @@ available and they are not equivalent:
   carries `p2` or `L30-L46`. A scorer then joins on `doc` with no
   normalisation — and the field `lines` stops meaning *lines*.
 - **(b) leave the row and normalise in the scorer.** The hand-off stays a
-  verbatim record of what fux emitted, and every consumer strips `#pN` itself.
+  verbatim record of what foxx emitted, and every consumer strips `#pN` itself.
 
 🔴 **Not chosen here, and deliberately not patched here**, because changing
 `_cite()` after the pre-registration froze would change the filed rows, and
@@ -64,7 +64,7 @@ every `citations[].doc` in a hand-off resolves to a path in the rung's manifest.
 
 ## 2 · 🔴 The ladder is now heterogeneous, and nothing detects it
 
-**Symptom.** `rung-01000` carries an index written by `fux 3.0.0-alpha.2` at
+**Symptom.** `rung-01000` carries an index written by `foxx 3.0.0-alpha.2` at
 `3f824de0`; the other seven rungs still record `3.0.0-alpha.1` at `3c885386`.
 
 **Cause.** The re-ingest rule is **per rung** and this run measured one rung.
@@ -74,7 +74,7 @@ another's**, so a multi-rung run started tomorrow would query two engines'
 indexes and every check in the repository would stay green.
 
 ```bash
-cd ~/my_programs/fux && grep -H "^engine" work/golden/ladder/rung-*.index
+cd ~/my_programs/foxx && grep -H "^engine" work/golden/ladder/rung-*.index
 # rung-01000 is alpha.2 / 3f824de0; the other seven are alpha.1 / 3c885386
 ```
 
@@ -98,12 +98,12 @@ the first gate discards **nothing** at 1 000 documents: every query reaches ever
 document.
 
 **The specific change owed:** the funnel's written form says which gates are
-caps. A document that prints `1000 → 20 → 10 → 1` as fux's funnel is printing one
+caps. A document that prints `1000 → 20 → 10 → 1` as foxx's funnel is printing one
 engine number, one flag and two constants.
 
 ```bash
-cd ~/my_programs/fux/../fux-lab/corpora/golden/rung-01000 && \
-  <pinned>/fux ask "dock scheduling" --json --why --top 3 | \
+cd ~/my_programs/foxx/../foxx-lab/corpora/golden/rung-01000 && \
+  <pinned>/foxx ask "dock scheduling" --json --why --top 3 | \
   python3 -c "import json,sys; print(json.load(sys.stdin)['derivation']['gates'])"
 # `placed` follows --top; `reachable` does not move
 ```
@@ -123,8 +123,8 @@ lands, the equivalence above is false by construction** and all 24 `weak` rows
 become `answerable: true`.
 
 ```bash
-cd ~/my_programs/fux && git log --oneline -1 -- src/fux/query/confidence.py
-grep -n "return self.band" src/fux/query/confidence.py
+cd ~/my_programs/foxx && git log --oneline -1 -- src/foxx/query/confidence.py
+grep -n "return self.band" src/foxx/query/confidence.py
 ```
 
 **The specific change owed:** nothing in this directory — the rows are correct

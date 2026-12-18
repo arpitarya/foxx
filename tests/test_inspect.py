@@ -1,4 +1,4 @@
-"""`fux inspect`'s parts, on corpora small enough to reason about by hand.
+"""`foxx inspect`'s parts, on corpora small enough to reason about by hand.
 
 The lens-by-lens proof on a **planted** corpus — each lens must name its own
 plant and nothing else — is `tests_e2e/test_inspect.py`, because a plant only
@@ -15,7 +15,7 @@ from pathlib import Path
 import pytest
 from l12_fixtures import inspect_args, inspect_template, write_config
 
-from fux.inspect import _scan, checks as checks_mod, dictionary as dictionary_mod, lenses
+from foxx.inspect import _scan, checks as checks_mod, dictionary as dictionary_mod, lenses
 
 
 # --------------------------------------------------------------------------
@@ -214,14 +214,14 @@ def test_the_three_checks_are_three() -> None:
 
 
 def test_a_repository_with_no_index_says_so_rather_than_tracing_back(tmp_path) -> None:
-    from fux.errors import FuxError
-    from fux.inspect import inspect_index
+    from foxx.errors import FoxxError
+    from foxx.inspect import inspect_index
 
-    (tmp_path / ".fux" / "config").mkdir(parents=True, exist_ok=True)
-    with pytest.raises(FuxError) as excinfo:
+    (tmp_path / ".foxx" / "config").mkdir(parents=True, exist_ok=True)
+    with pytest.raises(FoxxError) as excinfo:
         write_config(tmp_path)
         inspect_index(tmp_path, **inspect_args())
-    assert "fux ingest" in str(excinfo.value)
+    assert "foxx ingest" in str(excinfo.value)
 
 
 def test_a_dictionary_from_another_index_is_refused_rather_than_joined(tmp_path) -> None:
@@ -255,9 +255,9 @@ def test_an_unnamed_hash_prints_as_itself_and_never_as_a_blank() -> None:
 
 def test_the_dictionary_lands_under_runtime_which_is_gitignored(tmp_path) -> None:
     """Decision 3 and 15's whole claim, at the path level: `runtime/` is the
-    one DERIVED child of `.fux/` and carries its own `.gitignore` line."""
-    from fux.store import fuxdir
+    one DERIVED child of `.foxx/` and carries its own `.gitignore` line."""
+    from foxx.store import foxxdir
 
     directory = dictionary_mod.inspect_dir(tmp_path)
-    assert directory == tmp_path / ".fux" / "runtime" / "inspect"
-    assert "runtime" in fuxdir.DERIVED
+    assert directory == tmp_path / ".foxx" / "runtime" / "inspect"
+    assert "runtime" in foxxdir.DERIVED

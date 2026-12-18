@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""fux-lab's UNMODIFIED `make_golden_ext.py`, with the authored documents pair-ordered.
+"""foxx-lab's UNMODIFIED `make_golden_ext.py`, with the authored documents pair-ordered.
 
 The generator emits its 20 hand-authored documents first, in filename order.
 Two of them (a05, a06) declare `supersedes:` on two others (a19, a20) that sort
@@ -24,7 +24,7 @@ import re
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path.home() / "my_programs/fux-lab/shared/generate"))
+sys.path.insert(0, str(Path.home() / "my_programs/foxx-lab/shared/generate"))
 import make_golden_ext as g  # noqa: E402
 
 _authored = g.authored

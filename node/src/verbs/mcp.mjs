@@ -1,5 +1,5 @@
-/** `fux mcp` — the index over the Model Context Protocol, on stdio.
- *  Twin of `src/fux/mcp.py`'s protocol half.
+/** `foxx mcp` — the index over the Model Context Protocol, on stdio.
+ *  Twin of `src/foxx/mcp.py`'s protocol half.
  *
  * Newline-delimited JSON-RPC: `initialize` -> `notifications/initialized`,
  * `tools/list`, `tools/call`, and a notification (no `id`) is never answered.
@@ -9,7 +9,7 @@
  * two hand-maintained copies would drift into two different products wearing
  * one name. This half loads them from `mcp-tools.json`.
  *
- * 🔴 **`src/fux/mcp.py` does NOT read that file — it still carries its own
+ * 🔴 **`src/foxx/mcp.py` does NOT read that file — it still carries its own
  * literal, and the drift was real**: measured 2026-09-12, this side emitted
  * `"default": "5"` (a STRING) where Python emits `5` (an integer), on a
  * property declared `"type": "integer"`. What holds them equal is
@@ -29,7 +29,7 @@ import { runtimeDir, STAMP_NAME } from "../derive/format.mjs";
 import { cmpCodePoints, pyRound } from "../compat/pyfloat.mjs";
 import { loadOutput } from "../config/output.mjs";
 import { Graph, edgesFromRecords } from "../graph/model.mjs";
-import { FuxError } from "../errors.mjs";
+import { FoxxError } from "../errors.mjs";
 import { loadTune } from "../config/tune.mjs";
 import { chunk, cellsOf } from "../refer/chunk.mjs";
 import { fixed } from "../config/constants.mjs";
@@ -57,7 +57,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
  * repository the module sits at `node/src/verbs/` and the descriptions are two
  * directories up; in the published bundle everything is one file at the package
  * root and they are beside it (L10 — the consumer gets build output). Hard-coding
- * either spelling makes `fux mcp` work in one shape and throw `ENOENT` in the
+ * either spelling makes `foxx mcp` work in one shape and throw `ENOENT` in the
  * other, and the bundle is the shape a consumer actually runs.
  *
  * Candidates in order, first hit wins; the list is short and closed on purpose —
@@ -72,7 +72,7 @@ function toolsPath() {
       // not here; try the next shape
     }
   }
-  throw new FuxError("mcp-tools.json is missing from this installation of the Node reader");
+  throw new FoxxError("mcp-tools.json is missing from this installation of the Node reader");
 }
 
 let TOOLS = null;
@@ -98,7 +98,7 @@ const ok = (id, result) => ({ jsonrpc: JSONRPC, id, result });
 const err = (id, code, message) => ({ jsonrpc: JSONRPC, id, error: { code, message } });
 
 /** `store/resident.py::state_key` — the stamp's digest (or `null` with no
- *  `.fux/runtime/`) and every shard's name, size and mtime_ns, as one string.
+ *  `.foxx/runtime/`) and every shard's name, size and mtime_ns, as one string.
  *  Throws when a shard vanishes between the listing and its `stat`. */
 export function stateKey(root) {
   let digest = null;
@@ -178,7 +178,7 @@ function recordsById(root, shards = null, overlay = null) {
     }
   }
   // W-307 phase 3 — `overlay.read_index`'s twin: the records this checkout's
-  // question saw (`fux_search` only; `fux_related` reads the committed graph).
+  // question saw (`foxx_search` only; `foxx_related` reads the committed graph).
   if (overlay !== null) {
     for (const id of overlay.hidden) out.delete(id);
     for (const id of overlay.records.keys()) out.set(id, overlay.copyOf(id));
@@ -200,8 +200,8 @@ function splitLines(text) {
  *  2026-09-12 these three handlers read `args.id` where `mcp-tools.json`
  *  advertises `path`, so every conformant client got an empty answer from a
  *  server that reported success — shipped to npm and caught by comparing the
- *  handlers with `src/fux/mcp.py` rather than by a client complaining. */
-function fuxSearch(root, args, top, maxHeadings, held = null) {
+ *  handlers with `src/foxx/mcp.py` rather than by a client complaining. */
+function foxxSearch(root, args, top, maxHeadings, held = null) {
   const query = args.query ?? "";
   // `[mcp] top` is this surface's default, because a tool call has no flags.
   // An explicit `k` still wins, exactly as a CLI flag does. ⚠ There is no
@@ -211,8 +211,8 @@ function fuxSearch(root, args, top, maxHeadings, held = null) {
   // document matching only expansion terms is dropped in `rank()`.
   const expand = String(args.expand ?? "");
   // W-161 — this surface takes BOTH tiers. An agent is the reader the related
-  // tier was built for: it cannot run `fux graph` as a follow-up the way a
-  // person can, and `next` has been telling it to call `fux_related` for
+  // tier was built for: it cannot run `foxx graph` as a follow-up the way a
+  // person can, and `next` has been telling it to call `foxx_related` for
   // neighbours since the tool existed.
   // W-242 Tier 0 — ONE tool call's read of each shard. Kept past the call
   // only as `Resident`'s set (W-249), which re-keys before every call because
@@ -257,7 +257,7 @@ function fuxSearch(root, args, top, maxHeadings, held = null) {
       // present, `[]` when nothing matches, because an absent key would be
       // indistinguishable from an older server.
       headings: headingsFor(record, query, maxHeadings),
-      // W-301 (SR-MCP d7): `location` is what fux_passage reads, `package` the
+      // W-301 (SR-MCP d7): `location` is what foxx_passage reads, `package` the
       // index package a hit came from (`null` for the repository). A W-300
       // merged hit passes its segment, so its location is `pkg:`.
       ...hitFields(r.id, r.loc, r.package !== undefined ? segs.get(r.package) : null),
@@ -290,10 +290,10 @@ function fuxSearch(root, args, top, maxHeadings, held = null) {
     // ranked list cannot otherwise tell "these documents answer your question"
     // from "these are the closest things in a corpus that never discusses it".
     confidence: confidence ? confidence.asDict() : null,
-    next: "call fux_passage with a path to read a span, or fux_related for neighbours. "
+    next: "call foxx_passage with a path to read a span, or foxx_related for neighbours. "
       + "`related` here is already the neighbourhood of THIS query's answers -- "
       + "documents no query word matched, so never cite one as a match without "
-      + "reading it with fux_passage first",
+      + "reading it with foxx_passage first",
   };
 }
 
@@ -312,7 +312,7 @@ function rowAt(root, text, start, end) {
   return none;
 }
 
-function fuxPassage(root, args) {
+function foxxPassage(root, args) {
   const rel = args.path ?? "";
   let raw;
   let sha;
@@ -325,14 +325,14 @@ function fuxPassage(root, args) {
     sha = got.sha;
   } else {
     if (rel.startsWith("url:")) {
-      throw new FuxError(`'${rel}' is a url: document - fux_passage reads files, never a fetch`);
+      throw new FoxxError(`'${rel}' is a url: document - foxx_passage reads files, never a fetch`);
     }
     const local = rel.startsWith("file:") ? rel.slice("file:".length) : rel;
     // Refuse to escape the repo. `contain` collapses `..` BEFORE the check, so a
     // traversal cannot slip through by being spelled differently — and uses
     // `relative`, never a `/`-prefix test that matched nothing on Windows.
     const target = contain(root, local);
-    if (target === null) throw new FuxError(`'${rel}' resolves outside the repository`);
+    if (target === null) throw new FoxxError(`'${rel}' resolves outside the repository`);
     try {
       if (!statSync(target).isFile()) throw new Error("not a file");
       // W-306 / SR-LAW-15: a document turned off for this asker is answered as
@@ -340,7 +340,7 @@ function fuxPassage(root, args) {
       if (offForRepo(root).isOff(local)) throw new Error("off");
       raw = readFileSync(target);
     } catch {
-      throw new FuxError(`'${rel}' is not a file in this repository`);
+      throw new FoxxError(`'${rel}' is not a file in this repository`);
     }
     sha = contentSha(raw);
   }
@@ -369,12 +369,12 @@ function fuxPassage(root, args) {
  * `Edge`s through `edgesFromRecords` and reads `Graph`'s own adjacency, so
  * *what points at this* has ONE definition rather than a third comprehension
  * beside the plane and the verbs. Twin of `mcp.py::_related`; built in memory,
- * never from `.fux/runtime/graph.json`, because MCP answers in a clone with no
+ * never from `.foxx/runtime/graph.json`, because MCP answers in a clone with no
  * build. */
-function fuxRelated(root, args, held = null) {
+function foxxRelated(root, args, held = null) {
   const rel = args.path ?? "";
   // W-301: refused BY NAME, never read as `file:pkg:…` (twin of `_related`).
-  refusePkg(rel, "fux_related");
+  refusePkg(rel, "foxx_related");
   const docId = rel.startsWith("file:") || rel.startsWith("url:") ? rel : `file:${rel}`;
   let records = recordsById(root, held);
   // W-306 / SR-LAW-15: off documents are not nodes — not the one asked about,
@@ -384,7 +384,7 @@ function fuxRelated(root, args, held = null) {
     records = new Map([...records].filter(([, r]) => !hidden.isOff(r.loc ?? "")));
   }
   const record = records.get(docId);
-  if (record === undefined) throw new FuxError(`'${rel}' is not in the index`);
+  if (record === undefined) throw new FoxxError(`'${rel}' is not in the index`);
 
   const graph = new Graph(edgesFromRecords([...records.values()]));
   const inbound = graph.edges
@@ -418,16 +418,16 @@ export function handle(root, message, top, maxHeadings, resident = null) {
     return ok(id, {
       protocolVersion: PROTOCOL_VERSION,
       capabilities: { tools: {} },
-      serverInfo: { name: "fux", version: "5.1.1" },
+      serverInfo: { name: "foxx", version: "5.1.1" },
     });
   }
   if (method === "tools/list") return ok(id, { tools: tools(top) });
   if (method === "tools/call") {
     const params = message.params || {};
     const handlers = {
-      fux_search: (r, a, held) => fuxSearch(r, a, top, maxHeadings, held),
-      fux_passage: (r, a) => fuxPassage(r, a),
-      fux_related: fuxRelated,
+      foxx_search: (r, a, held) => foxxSearch(r, a, top, maxHeadings, held),
+      foxx_passage: (r, a) => foxxPassage(r, a),
+      foxx_related: foxxRelated,
     };
     const handler = handlers[params.name];
     if (handler === undefined) return err(id, INVALID_PARAMS, `unknown tool ${JSON.stringify(params.name)}`);
@@ -440,7 +440,7 @@ export function handle(root, message, top, maxHeadings, resident = null) {
       // "no", which it can act on, rather than as a transport fault, which it
       // usually cannot. Only an EXPECTED failure — anything else is a bug and
       // must not be dressed up as an answer.
-      if (!(e instanceof FuxError)) throw e;
+      if (!(e instanceof FoxxError)) throw e;
       return ok(id, { content: [{ type: "text", text: String(e.message) }], isError: true });
     }
     return ok(id, {

@@ -1,8 +1,8 @@
 /** The Porter stemmer — analyzer v2's morphology step.
  *
- * Twin of `src/fux/text/stem.py`. **Transcribed, not reimplemented**: Porter
+ * Twin of `src/foxx/text/stem.py`. **Transcribed, not reimplemented**: Porter
  * is a fully specified algorithm with a published test vocabulary, and every
- * departure fux makes from the textbook (see `shouldStem`) is a departure the
+ * departure foxx makes from the textbook (see `shouldStem`) is a departure the
  * Python side already made. A difference here is a silent no-match, not an
  * error — the query hashes a string the index never wrote.
  *
@@ -14,7 +14,7 @@ import { fixed } from "../config/constants.mjs";
 
 const VOWELS = new Set(["a", "e", "i", "o", "u"]);
 
-/** fux's departure from the textbook: shorter tokens are never stemmed. */
+/** foxx's departure from the textbook: shorter tokens are never stemmed. */
 const MIN_CHARS = fixed("stem", "min_chars");
 
 /** Porter's *o condition as a shape: consonant, vowel, consonant. */

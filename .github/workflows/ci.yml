@@ -70,7 +70,7 @@ jobs:
           # test_sr_freshness.py audits every commit since records/RULE-SINCE;
           # a shallow clone gives it zero commits, which is a silent pass.
           fetch-depth: 0
-      - uses: ./.github/actions/setup-fux
+      - uses: ./.github/actions/setup-foxx
         with:
           python: "3.12"
       - run: pytest -q -n auto --durations=10 --junitxml=junit-unit.xml tests
@@ -85,7 +85,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - uses: ./.github/actions/setup-fux
+      - uses: ./.github/actions/setup-foxx
         with:
           python: "3.12"
       - run: pytest -q -n auto --durations=10 --junitxml=junit-e2e.xml tests_e2e
@@ -103,7 +103,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - uses: ./.github/actions/setup-fux
+      - uses: ./.github/actions/setup-foxx
         with:
           python: "3.12"
           node: "22"
@@ -123,7 +123,7 @@ jobs:
           python scripts/build-vsix.py
       - run: python scripts/check-version-parity.py
       # 🔴 THE GOLDEN CORPUS IS NOT FOR CI (Arpit, 2026-09-14, W-148 row 1): it
-      # runs local-only, in fux-lab. This checks the manifests and nothing
+      # runs local-only, in foxx-lab. This checks the manifests and nothing
       # else. Its own job until 2026-09-30; folded here to save a runner (W-243).
       - run: python tools/differential/ladder_check.py
       # W-293 (SR-WORK-RELEASE d17): the nineteen wheels are restored instead
@@ -139,7 +139,7 @@ jobs:
         with:
           path: wheels/
           key: ${{ steps.wheel-key.outputs.key }}
-      # W-282: fux-engine's sdist + wheel, and the three role wheels.
+      # W-282: foxx's sdist + wheel, and the three role wheels.
       # W-289: and the fifteen plugin wheels (SR-PLUGINS P11).
       - run: |
           pip install build twine
@@ -147,8 +147,8 @@ jobs:
             echo "✔ wheels restored for ${{ steps.wheel-key.outputs.key }}"
           else
             python -m build --wheel --outdir wheels
-            for role in core reader writer; do python -m build --wheel --outdir wheels "packages/fux-$role"; done
-            for plugin in packages/fux-decoder-* packages/fux-fetcher-* packages/fux-extension-*; do
+            for role in core reader writer; do python -m build --wheel --outdir wheels "packages/foxx-$role"; done
+            for plugin in packages/foxx-decoder-* packages/foxx-fetcher-* packages/foxx-extension-*; do
               python -m build --wheel --outdir wheels "$plugin"
             done
           fi
@@ -191,7 +191,7 @@ jobs:
       # builds it, then the law gate and the install smoke on what would ship.
       - name: bundle the Node reader, both names
         run: |
-          PYTHONPATH=src python -m fux.store.nodebundle node node/dist
+          PYTHONPATH=src python -m foxx.store.nodebundle node node/dist
           python scripts/npm-scoped.py node/dist node/dist-scoped
       - name: law gate
         run: python scripts/law-gate.py dist --npm node/dist node/dist-scoped
@@ -215,15 +215,15 @@ jobs:
         shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     steps:
       - uses: actions/checkout@v5
-      - uses: ./.github/actions/setup-fux
+      - uses: ./.github/actions/setup-foxx
         with:
           python: "3.12"
           node: "22"
           extras: ""
-      # 🔴 A fresh checkout has no .fux/runtime/, and without it Python has no
+      # 🔴 A fresh checkout has no .foxx/runtime/, and without it Python has no
       # graph tier while Node rebuilds one in memory — 44 of 202 discordant
       # by ratified design (SR-NODE-SEARCH decisions 9 and 16). Build first.
-      - run: fux build
+      - run: foxx build
       # `--python-tune off` is the transcription arm: `--no-tune` on both
       # sides, so a discordance is attributable (node_arm.py's docstring).
       - run: python tools/differential/node_arm.py . --python-tune off --shard ${{ matrix.shard }}/10
@@ -259,7 +259,7 @@ jobs:
           cell: py-${{ matrix.os }}-${{ matrix.python }}
           python: ${{ matrix.python }}
       - if: steps.verdict.outputs.hit != 'true'
-        uses: ./.github/actions/setup-fux
+        uses: ./.github/actions/setup-foxx
         with:
           python: ${{ matrix.python }}
       # `--durations=30`: W-243 step 3's profile — the Windows cells are ~3x
@@ -308,7 +308,7 @@ jobs:
           python: "3.13"
           node: ${{ matrix.node }}
       - if: steps.verdict.outputs.hit != 'true'
-        uses: ./.github/actions/setup-fux
+        uses: ./.github/actions/setup-foxx
         with:
           python: "3.13"
           node: ${{ matrix.node }}
@@ -322,7 +322,7 @@ jobs:
       # 🔴 Build the derived plane first — without it Python has no graph tier
       # and Node does, and the two disagree by ratified design.
       - if: steps.verdict.outputs.hit != 'true'
-        run: fux build
+        run: foxx build
 
       - name: the differential arm — TRANSCRIPTION (this repo)
         if: steps.verdict.outputs.hit != 'true'
@@ -330,13 +330,13 @@ jobs:
 
       - name: the adversarial corpus, then the arm again
         # W-107 H1/H2 are invisible on ordinary data: H1 needs tied scores whose
-        # ids straddle U+FFFF. `adversarial_corpus.py` REWRITES .fux/index/, so
-        # the plane built above goes stale — hence `fux build` again.
+        # ids straddle U+FFFF. `adversarial_corpus.py` REWRITES .foxx/index/, so
+        # the plane built above goes stale — hence `foxx build` again.
         if: steps.verdict.outputs.hit != 'true'
         shell: bash
         run: |
           python tools/differential/adversarial_corpus.py .
-          fux build
+          foxx build
           python tools/differential/node_arm.py . --python-tune off --shard ${{ matrix.shard }}/3
 
       - name: N2 — the graph plane digest (adversarial index)

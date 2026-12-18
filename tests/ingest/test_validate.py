@@ -15,7 +15,7 @@ from __future__ import annotations
 import hashlib
 import types
 
-from fux.acquire.urlsrc import validate_group
+from foxx.acquire.urlsrc import validate_group
 
 
 def sha(token: str) -> str:
@@ -94,7 +94,7 @@ def test_no_known_token_means_fetch():
 def test_the_token_is_hashed_never_stored(tmp_path):
     """W-87 P4 fork 4: `sha256(token)`, never the token.
 
-    An `ETag` is opaque to fux but not necessarily to everyone — it can be a
+    An `ETag` is opaque to foxx but not necessarily to everyone — it can be a
     content hash, a version counter or an internal object id — and
     `url-state.json`, while gitignored, is the kind of local state that ends up
     in a support bundle. **ex-L5 is untouched by construction, not by policy.**
@@ -116,7 +116,7 @@ def test_the_shipped_fetcher_implements_it():
 
     template = (
         Path(__file__).resolve().parents[2]
-        / "packages" / "fux-fetcher-http" / "src" / "fux_fetcher_http" / "__init__.py"
+        / "packages" / "foxx-fetcher-http" / "src" / "foxx_fetcher_http" / "__init__.py"
     )
     source = template.read_text(encoding="utf-8")
     assert "def validate(url: str) -> str | None:" in source

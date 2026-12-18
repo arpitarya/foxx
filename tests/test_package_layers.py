@@ -1,6 +1,6 @@
 """The layer map holds: reader and writer never import each other (W-282).
 
-`records/README.md` §"The layer map" places every file under `src/fux/` in
+`records/README.md` §"The layer map" places every file under `src/foxx/` in
 one of four layers — core, reader, writer, engine — and lists the few
 cross-layer imports that are permitted, each guarded so the importing package
 still works where the other layer is not installed. **This test reads both
@@ -9,7 +9,7 @@ check cannot disagree while both look right (SR-LAW-0 decision 5).
 
 What it fails on:
 
-1. a file under `src/fux/` that no row places;
+1. a file under `src/foxx/` that no row places;
 2. a sub-package whose files do not all share the package directory's layer
    — the packaging step ships a directory whole;
 3. an import, anywhere in a module (inside a function too), that crosses
@@ -19,7 +19,7 @@ What it fails on:
 5. a row of the second table that no longer matches any import.
 
 ⚠ **An import walk sees imports.** A subprocess relaunch (`python -m
-fux.cli`) and a data file read by path are not imports; the record names the
+foxx.cli`) and a data file read by path are not imports; the record names the
 ones it knows about.
 """
 
@@ -31,7 +31,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
-PKG = SRC / "fux"
+PKG = SRC / "foxx"
 README = ROOT / "records" / "README.md"
 
 ALLOWED = {
@@ -64,7 +64,7 @@ def guarded_rows() -> set[tuple[str, str]]:
     out: set[tuple[str, str]] = set()
     for line in _block().splitlines():
         m = _ROW.match(line)
-        if m and m.group(2).strip().startswith("fux."):
+        if m and m.group(2).strip().startswith("foxx."):
             out.add((m.group(1), m.group(2).strip()))
     return out
 
@@ -120,7 +120,7 @@ def _guarded(node: ast.AST, parents: dict[int, ast.AST]) -> bool:
 
 
 def edges() -> list[tuple[str, str, int, bool]]:
-    """`(importer file, target module, line, guarded)` for every fux import."""
+    """`(importer file, target module, line, guarded)` for every foxx import."""
     mods = _modules()
     out = []
     for mod, path in sorted(mods.items()):
@@ -130,13 +130,13 @@ def edges() -> list[tuple[str, str, int, bool]]:
         for node in ast.walk(tree):
             targets: list[str] = []
             if isinstance(node, ast.Import):
-                targets = [a.name for a in node.names if a.name.split(".")[0] == "fux"]
+                targets = [a.name for a in node.names if a.name.split(".")[0] == "foxx"]
             elif isinstance(node, ast.ImportFrom):
                 if node.level:
                     pkg = mod.split(".") if is_pkg else mod.split(".")[:-1]
                     pkg = pkg[: len(pkg) - (node.level - 1)]
                     base = ".".join(pkg + ([node.module] if node.module else []))
-                elif node.module and node.module.split(".")[0] == "fux":
+                elif node.module and node.module.split(".")[0] == "foxx":
                     base = node.module
                 else:
                     continue
@@ -148,7 +148,7 @@ def edges() -> list[tuple[str, str, int, bool]]:
                 if target == mod:
                     continue
                 guarded = _guarded(node, parents)
-                # importing fux.a.b runs fux/a/__init__.py too
+                # importing foxx.a.b runs foxx/a/__init__.py too
                 parts = target.split(".")
                 for i in range(1, len(parts) + 1):
                     hop = ".".join(parts[:i])
@@ -172,7 +172,7 @@ def test_every_file_is_placed():
     rows = layer_rows()
     missing = [_rel(p) for p in _files() if layer_of(_rel(p), rows) is None]
     assert not missing, (
-        "files under src/fux/ that no row of the layer map places — add a row to "
+        "files under src/foxx/ that no row of the layer map places — add a row to "
         "records/README.md §The layer map:\n  " + "\n  ".join(missing)
     )
 
@@ -184,7 +184,7 @@ def test_a_sub_package_is_one_layer():
         rel_parts = p.relative_to(PKG).parts
         if len(rel_parts) < 2:
             continue  # root-level modules are placed one by one
-        package = f"src/fux/{rel_parts[0]}/"
+        package = f"src/foxx/{rel_parts[0]}/"
         if layer_of(_rel(p), rows) != layer_of(package, rows):
             mixed.append(f"{_rel(p)} is {layer_of(_rel(p), rows)}, {package} is {layer_of(package, rows)}")
     assert not mixed, (
@@ -236,9 +236,9 @@ def test_every_doctor_row_lives_in_the_layer_it_claims():
     A row tagged core but defined in the reader would be skipped by every
     install — including the engine, whose `installed` map would not offer it.
     """
-    from fux import doctor, health
-    from fux.ingest import health as writer_health
-    from fux.query import health as reader_health
+    from foxx import doctor, health
+    from foxx.ingest import health as writer_health
+    from foxx.query import health as reader_health
 
     homes = {"core": vars(health), "reader": reader_health.ROWS,
              "writer": writer_health.ROWS, "engine": {"_identifiers": doctor._identifiers}}
@@ -251,7 +251,7 @@ def test_every_verb_runs_from_the_layer_it_claims():
     """`cli.VERBS` imports by NAME, which the import walk cannot see — so each
     row is held to the map here: the module exists, is placed in the layer the
     row claims, and defines the function the row calls."""
-    from fux import cli
+    from foxx import cli
 
     rows = layer_rows()
     mods = _modules()

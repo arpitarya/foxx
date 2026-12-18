@@ -18,7 +18,7 @@ reproducible because the paths it ran against no longer exist.
 - **Pre-registration:** [`tools/archived-signal-eval/PRE-REGISTRATION.md`](../../../tools/archived-signal-eval/PRE-REGISTRATION.md),
   committed **before** any number existed, with the query set frozen beside it.
 - **Corpus:** this repository. **409 documents, 253 declared archived (61.9 %)**,
-  read from the `archive` line in `.fux/sources/dirs`.
+  read from the `archive` line in `.foxx/sources/dirs`.
 - **Engine:** the working tree at the time of the run — the marker and
   disclaimer build (W-44), on top of `fa3ba30`.
 - **Reproduce:** `python3 tools/archived-signal-eval/run.py --json`
@@ -67,9 +67,9 @@ Only `L04`, `L06` and `L12` came back clean.
 
 | query | contamination | gold rank | note |
 |---|---|---|---|
-| `L05` *what commands does the fux command line have* | **100 %** | **absent** | the worst case in the set, and the sharpest argument for the item |
+| `L05` *what commands does the foxx command line have* | **100 %** | **absent** | the worst case in the set, and the sharpest argument for the item |
 | `L10` *how do the git hooks keep the index in step* | 60 % | 2 | |
-| `L13` *how does fux install agent policy files* | 60 % | 1 | gold wins, and three retired documents ride along beneath it |
+| `L13` *how does foxx install agent policy files* | 60 % | 1 | gold wins, and three retired documents ride along beneath it |
 | `L19` *what is the directory list file and its grammar* | 60 % | 1 | |
 
 **`L05` is the finding in one row.** A question about the *current* CLI returns
@@ -78,7 +78,7 @@ change every one of those five arrived with nothing but a path prefix to say it
 described a command surface that no longer exists.
 
 **Historical slice — 14 of 15 found their gold archived document.** The single
-miss is `H10` (*what did `fux why` do*). The guard's purpose was to catch a
+miss is `H10` (*what did `foxx why` do*). The guard's purpose was to catch a
 corpus whose archived half is unreachable noise; at 93.33 % that is decisively
 not this corpus, so option C — narrowing the indexed source — is not what the
 numbers point at.
@@ -105,6 +105,6 @@ pass rule — a metric with one possible value cannot discriminate.
   surfacing compare docs and a regression analysis instead. That is live-vs-live
   ranking, not currency, and this instrument has nothing to say about it. Filed
   here as an observation, not a finding.
-- **One corpus.** Fux's own documentation is unusually dense in near-synonymous
+- **One corpus.** Foxx's own documentation is unusually dense in near-synonymous
   retired/live pairs, which is the worst case for this confusion. Declared in
   §8 before the run, and it bounds generalisation.

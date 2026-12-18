@@ -1,4 +1,4 @@
-"""Every `fux doctor` row has a register entry, and every entry names a live row.
+"""Every `foxx doctor` row has a register entry, and every entry names a live row.
 
 **[SR-DOCTOR](../records/0152_doctor.md)'s register is §2's table**, and it is a
 hand-maintained list of what a command produces. Nothing compared them, so a row
@@ -8,7 +8,7 @@ whose check was renamed or deleted went on reading as authority.
 ## The code is the fact, in both directions
 
 A row that exists and is unregistered is an undocumented surface. A row that is
-registered and does not exist is worse: the record says `fux doctor` reports
+registered and does not exist is worse: the record says `foxx doctor` reports
 something it does not, which is a promise a reader cannot check without running
 the command and counting.
 
@@ -32,7 +32,7 @@ import re
 import tempfile
 from pathlib import Path
 
-from fux import doctor
+from foxx import doctor
 
 ROOT = Path(__file__).resolve().parents[1]
 RECORD = ROOT / "records" / "0152_doctor.md"
@@ -49,7 +49,7 @@ CONDITIONAL = {
     # W-299: both rows exist only when a `kind = "index"` package is pinned.
     "index packages": "`_index_packages` reports only when an index package is pinned",
     "merged corpus": "`_merged_corpus` reports only when an index package is pinned",
-    # W-306: reported only when `.fux/sources.yaml` has an `off:` rule.
+    # W-306: reported only when `.foxx/sources.yaml` has an `off:` rule.
     "documents off": "`_documents_off` reports only when a document is turned off",
     "url daemon": "`_daemon` returns None unless a refresh daemon is configured",
     # W-233: the three rows about an INDEX need one; the parity row needs a [user] regex.
@@ -60,7 +60,7 @@ CONDITIONAL = {
 
 
 def _live_rows() -> set[str]:
-    """Every row name `fux doctor` produces on a bare git checkout."""
+    """Every row name `foxx doctor` produces on a bare git checkout."""
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         (root / ".git").mkdir()
@@ -93,7 +93,7 @@ def test_every_live_row_is_registered():
     """A row in code and not in the register is an undocumented surface."""
     unregistered = sorted(_live_rows() - _registered_rows())
     assert not unregistered, (
-        "these `fux doctor` rows have no entry in SR-DOCTOR's register:\n  "
+        "these `foxx doctor` rows have no entry in SR-DOCTOR's register:\n  "
         + "\n  ".join(unregistered)
         + "\n\nAdd a row to the register naming what it fires on, its level, and "
         "the record that decided it — in the same change that adds the check."
@@ -105,7 +105,7 @@ def test_every_registered_row_still_exists():
     live = _live_rows()
     phantom = sorted(name for name in _registered_rows() - live if name not in CONDITIONAL)
     assert not phantom, (
-        "SR-DOCTOR's register names rows `fux doctor` does not produce:\n  "
+        "SR-DOCTOR's register names rows `foxx doctor` does not produce:\n  "
         + "\n  ".join(phantom)
         + "\n\nIf the check was renamed, rename the register row. If it was removed, "
         "delete the row and say in the record what replaced it. If it fires only "

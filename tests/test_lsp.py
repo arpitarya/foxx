@@ -19,9 +19,9 @@ import json
 
 import pytest
 
-from fux.lsp import Server, links, read_message, rel_of, serve, target_id, uri_of, write_message
-from fux.output_config import OUTPUT_NAME, specimen
-from fux.store import TF_FIELDS, term_hash, write_index
+from foxx.lsp import Server, links, read_message, rel_of, serve, target_id, uri_of, write_message
+from foxx.output_config import OUTPUT_NAME, specimen
+from foxx.store import TF_FIELDS, term_hash, write_index
 from l12_fixtures import write_config
 
 BODY = TF_FIELDS.index("body")
@@ -48,7 +48,7 @@ def _rec(doc_id, title, word, *, edges=(), superseded=False, archived=False, phr
 
 @pytest.fixture
 def repo(tmp_path):
-    (tmp_path / ".fux" / "config").mkdir(parents=True, exist_ok=True)
+    (tmp_path / ".foxx" / "config").mkdir(parents=True, exist_ok=True)
     (tmp_path / OUTPUT_NAME).write_text(specimen(), encoding="utf-8")
     docs = tmp_path / "docs"
     docs.mkdir()
@@ -118,7 +118,7 @@ def test_initialize_announces_the_four_features(repo):
     assert caps["hoverProvider"] and caps["referencesProvider"] and caps["workspaceSymbolProvider"]
     assert caps["textDocumentSync"]["change"] == 1
     assert caps["positionEncoding"] == "utf-16"
-    assert replies[0]["result"]["serverInfo"]["name"] == "fux"
+    assert replies[0]["result"]["serverInfo"]["name"] == "foxx"
     assert code == 0
 
 

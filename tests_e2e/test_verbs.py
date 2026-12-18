@@ -3,7 +3,7 @@
 The unit suite proves the differential law over synthetic corpora in-process.
 This suite proves the *shipped commands* behave: that `ask` (the scan, by
 default) and `ask --fast` (the accelerator) agree byte-for-byte on their
-`--json` payloads, that `fux build` rebuilds a deleted derived plane, and that
+`--json` payloads, that `foxx build` rebuilds a deleted derived plane, and that
 the derived plane stays out of git.
 
 Both suites are maintained; a feature is not done until both cover it
@@ -23,12 +23,12 @@ from l12_fixtures import write_config
 def _write_fetcher(root, text, name="mw.py", encoding="utf-8"):
     """Write a fixture fetcher where the resolver looks for it.
 
-    ⚠ **`.fux/fetchers/` is the only place now.** Until 2026-09-20 a fixture
+    ⚠ **`.foxx/fetchers/` is the only place now.** Until 2026-09-20 a fixture
     could put a fetcher anywhere and point `[sources.url] fetcher` at it; that
     key is deleted (W-199 D2) and the directory is fixed, so the fixture creates
-    it rather than relying on `fux setup` having run.
+    it rather than relying on `foxx setup` having run.
     """
-    path = root / ".fux" / "fetchers" / name
+    path = root / ".foxx" / "fetchers" / name
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
     return path
@@ -37,14 +37,14 @@ def _write_fetcher(root, text, name="mw.py", encoding="utf-8"):
 
 def _run(cwd: Path, *args: str, check: bool = True) -> subprocess.CompletedProcess:
     return subprocess.run(
-        [sys.executable, "-m", "fux.cli", *args], cwd=cwd, capture_output=True, text=True, encoding="utf-8", check=check
+        [sys.executable, "-m", "foxx.cli", *args], cwd=cwd, capture_output=True, text=True, encoding="utf-8", check=check
     )
 
 
 def _write_fixture(root: Path) -> None:
-    (root / "fux.toml").write_text("[sources]\n", encoding="utf-8")
+    (root / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
     write_dirs(root, "docs\n")
-    # SR-PII decision 17: a repo without .fux/config/pii.toml refuses; empty redacts nothing.
+    # SR-PII decision 17: a repo without .foxx/config/pii.toml refuses; empty redacts nothing.
     (config_file(root, "pii")).write_text("", encoding="utf-8")
     write_config(root)
     docs = root / "docs"
@@ -68,7 +68,7 @@ def test_ask_scans_by_default_and_fast_uses_the_accelerator(tmp_path):
     _write_fixture(tmp_path)
     out = _run(tmp_path, "ingest").stdout
     assert "accelerator:" in out
-    assert (tmp_path / ".fux" / "runtime" / "stats.json").exists()
+    assert (tmp_path / ".foxx" / "runtime" / "stats.json").exists()
 
     by_default = _run(tmp_path, "ask", "why did pruning fail", "--explain").stdout
     assert "[scan]" in by_default
@@ -101,7 +101,7 @@ def test_build_rebuilds_a_deleted_derived_plane(tmp_path):
     _run(tmp_path, "ingest")
     before = _run(tmp_path, "ask", "pruning", "--json", "--fast").stdout
 
-    shutil.rmtree(tmp_path / ".fux" / "runtime")
+    shutil.rmtree(tmp_path / ".foxx" / "runtime")
     # With no accelerator, `ask` must still answer — from the reference scan,
     # which is the default now regardless.
     assert _run(tmp_path, "ask", "pruning", "--json").stdout == before
@@ -132,14 +132,14 @@ def test_retirement_marks_and_never_demotes(tmp_path):
 
     🔴 **REVERSED 2026-09-13.** `archived_weight` let a consumer demote retired
     documents and was removed (SR-TUNE decision 15a, W-152): retirement is a
-    fact, and fux does not scale a score by a fact. So this asserts three things
+    fact, and foxx does not scale a score by a fact. So this asserts three things
     that are now structural rather than default-dependent — the archived
     document still wins on its text, it is still **marked**, and a committed
     `archived_weight` is **refused by name** rather than read.
     """
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
     write_dirs(tmp_path, "docs\nold archived=true\n")
-    # SR-PII decision 17: a repo without .fux/config/pii.toml refuses; empty redacts nothing.
+    # SR-PII decision 17: a repo without .foxx/config/pii.toml refuses; empty redacts nothing.
     (config_file(tmp_path, "pii")).write_text("", encoding="utf-8")
     write_config(tmp_path)
     (tmp_path / "docs").mkdir()
@@ -227,7 +227,7 @@ def test_find_precision_controls(tmp_path):
 
 def test_ask_marks_a_tie_and_json_always_carries_the_flag(tmp_path):
     """W-111. `tie` is `required: always`: `false` is a claim a caller needs,
-    and an absent key is indistinguishable from an older fux."""
+    and an absent key is indistinguishable from an older foxx."""
     _write_fixture(tmp_path)
     _run(tmp_path, "ingest")
 
@@ -320,7 +320,7 @@ def test_answer_sha_changes_when_the_source_file_changes(tmp_path):
         encoding="utf-8",
     )
     # Deliberately NOT re-ingested — refer fetches the working tree directly,
-    # so this must see the edit before the next `fux ingest` ever would.
+    # so this must see the edit before the next `foxx ingest` ever would.
     after = json.loads(_run(tmp_path, "answer", "why did pruning fail", "--json").stdout)
 
     assert after["source"] == "refer"
@@ -374,7 +374,7 @@ def test_every_json_hit_carries_mtime_through_the_shipped_cli(tmp_path):
     git commit times, so every document here has none. That is the exact shape a
     corpus copied out of its repository has, and the assertion is that the key is
     **present and `null`** rather than missing — an absent key cannot be told
-    from an older fux (the W-48 trap).
+    from an older foxx (the W-48 trap).
 
     Both paths are checked, because the field is read in `rank()` off a record
     dict the scan and the accelerator both supply.
@@ -386,7 +386,7 @@ def test_every_json_hit_carries_mtime_through_the_shipped_cli(tmp_path):
         hits = json.loads(_run(tmp_path, "ask", "pruning", "--json", *extra).stdout)["results"]
         assert hits
         for hit in hits:
-            assert "mtime" in hit, "an absent key is indistinguishable from an older fux"
+            assert "mtime" in hit, "an absent key is indistinguishable from an older foxx"
             assert hit["mtime"] is None, "no git history here, so no committed date"
 
     found = json.loads(_run(tmp_path, "find", "pruning", "--json").stdout)["results"]
@@ -397,9 +397,9 @@ def test_every_json_hit_carries_mtime_through_the_shipped_cli(tmp_path):
 
 
 def _journal(root: Path) -> Path:
-    from fux.query.provenance import JOURNAL_NAME
+    from foxx.query.provenance import JOURNAL_NAME
 
-    return root / ".fux" / "runtime" / JOURNAL_NAME
+    return root / ".foxx" / "runtime" / JOURNAL_NAME
 
 
 def test_both_journal_consent_surfaces_write_and_neither_alone_is_removable(tmp_path):
@@ -407,7 +407,7 @@ def test_both_journal_consent_surfaces_write_and_neither_alone_is_removable(tmp_
     TOML configuration."* **Both are explicit consent and both stay.**
 
     This test exists so neither can be tidied away by a later session reading
-    `.fux/config/output.toml` as a pure *rendering* config. It is not — `journal` is a
+    `.foxx/config/output.toml` as a pure *rendering* config. It is not — `journal` is a
     **declared exception** to SR-OUTPUT decision 2's boundary rule: it leaves the
     result set byte-identical and still **writes a durable file**, which is
     exactly why the boundary rule alone was never going to catch it.
@@ -434,11 +434,11 @@ def test_both_journal_consent_surfaces_write_and_neither_alone_is_removable(tmp_
     #     consent in a way that watching somebody's terminal is not.
     #
     # ⚠ The file is the SPECIMEN with one line flipped, not a two-line snippet.
-    # `.fux/config/output.toml` is a COMPLETE declaration: once it exists every gated
+    # `.foxx/config/output.toml` is a COMPLETE declaration: once it exists every gated
     # key must be set, and a sparse file is refused by name. That is the shape a
-    # consumer actually has — `fux setup` writes the specimen and they edit a
+    # consumer actually has — `foxx setup` writes the specimen and they edit a
     # line — so testing the snippet would test a file nobody has.
-    from fux.output_config import specimen
+    from foxx.output_config import specimen
 
     _journal(tmp_path).unlink()
     body = specimen().replace("journal = false", "journal = true")
@@ -535,32 +535,32 @@ def test_the_no_match_json_never_carried_the_prose(tmp_path):
 
 
 def test_derived_plane_is_gitignored(tmp_path):
-    """SR-DOTFUX's ignore rule, checked end to end rather than assumed."""
+    """SR-DOTFOXX's ignore rule, checked end to end rather than assumed."""
     subprocess.run(["git", "init", "-q"], cwd=tmp_path, capture_output=True)
     _write_fixture(tmp_path)
     _run(tmp_path, "ingest")
 
     ignored = subprocess.run(
-        ["git", "check-ignore", "-q", "--", ".fux/runtime"], cwd=tmp_path, capture_output=True
+        ["git", "check-ignore", "-q", "--", ".foxx/runtime"], cwd=tmp_path, capture_output=True
     )
-    assert ignored.returncode == 0, ".fux/runtime must be ignored — it is a derived plane"
+    assert ignored.returncode == 0, ".foxx/runtime must be ignored — it is a derived plane"
 
     tracked = subprocess.run(
-        ["git", "check-ignore", "-q", "--", ".fux/index"], cwd=tmp_path, capture_output=True
+        ["git", "check-ignore", "-q", "--", ".foxx/index"], cwd=tmp_path, capture_output=True
     )
-    assert tracked.returncode == 1, ".fux/index is committed and must NOT be ignored"
+    assert tracked.returncode == 1, ".foxx/index is committed and must NOT be ignored"
 
 
 def test_setup_writes_the_consumer_owned_files_and_never_rewrites_them(tmp_path):
-    """`fux setup` as a user runs it — and the second run must change nothing."""
+    """`foxx setup` as a user runs it — and the second run must change nothing."""
     (tmp_path / "docs").mkdir()
     first = _run(tmp_path, "setup")
     # W-289 (SR-PLUGINS P6, P9): the declaration is written; no fetcher is seeded.
-    assert "wrote .fux/config/plugins.toml" in first.stdout
-    assert not (tmp_path / ".fux" / "fetchers").exists()
+    assert "wrote .foxx/config/plugins.toml" in first.stdout
+    assert not (tmp_path / ".foxx" / "fetchers").exists()
 
     # A fetcher the consumer writes is theirs, and overrides the package.
-    edited = tmp_path / ".fux" / "fetchers" / "http.py"
+    edited = tmp_path / ".foxx" / "fetchers" / "http.py"
     edited.parent.mkdir(parents=True)
     edited.write_text("# my proxy lives here\n", encoding="utf-8")
     second = _run(tmp_path, "setup")
@@ -620,8 +620,8 @@ def test_a_types_file_replaces_the_default(tmp_path):
     _write_fixture(tmp_path)
     (tmp_path / "docs" / "note.rst").write_text("Pruning notes\n=============\n", encoding="utf-8")
     (config_file(tmp_path, "formats")).write_text('include = ["*.rst"]\n', encoding="utf-8")
-    # The rewrite dropped the `[limits.*]` caps `fux ingest` requires (W-225
-    # stage 4a); refill them the way `fux doctor --fix` would, list untouched.
+    # The rewrite dropped the `[limits.*]` caps `foxx ingest` requires (W-225
+    # stage 4a); refill them the way `foxx doctor --fix` would, list untouched.
     write_config(tmp_path)
 
     _run(tmp_path, "ingest")
@@ -638,17 +638,17 @@ def test_an_exclusion_line_removes_a_tree_from_the_walk(tmp_path):
     (evidence / "dump.md").write_text(
         "# Why pruning failed\n\nraw output: why did pruning fail\n", encoding="utf-8"
     )
-    # W-294: the exclusion's one home is `.fux/.fuxignore`; the helper moves
+    # W-294: the exclusion's one home is `.foxx/.foxxignore`; the helper moves
     # the old-grammar `!` line there as the anchored pattern setup writes.
     write_dirs(tmp_path, "docs\n!docs/runs/*/evidence\n")
-    assert "/docs/runs/*/evidence" in (tmp_path / ".fux" / ".fuxignore").read_text(encoding="utf-8")
+    assert "/docs/runs/*/evidence" in (tmp_path / ".foxx" / ".foxxignore").read_text(encoding="utf-8")
 
     _run(tmp_path, "ingest")
     assert "dump.md" not in _run(tmp_path, "find", "pruning", "--json").stdout
 
 
 def test_setup_writes_the_types_file_with_the_default_spelled_out(tmp_path):
-    """A consumer should not have to read fux's source to learn what a document is."""
+    """A consumer should not have to read foxx's source to learn what a document is."""
     (tmp_path / "docs").mkdir()
     _run(tmp_path, "setup")
     types = (config_file(tmp_path, "formats")).read_text(encoding="utf-8")
@@ -681,20 +681,20 @@ def test_setup_converts_a_leftover_types_file_and_ingest_refuses_until_it_is_gon
     """SR-TYPES decision 12, end to end: refused, converted, then deleted by hand."""
     _write_fixture(tmp_path)
     (tmp_path / "docs" / "note.rst").write_text("Pruning notes\n=============\n", encoding="utf-8")
-    # The fixture writes `.fux/config/formats.toml` (required since W-225 stage 4a);
+    # The fixture writes `.foxx/config/formats.toml` (required since W-225 stage 4a);
     # the pre-migration repo held the old file ALONE, so remove the new one.
     (config_file(tmp_path, "formats")).unlink()
-    legacy = tmp_path / ".fux" / "sources" / "types"
+    legacy = tmp_path / ".foxx" / "sources" / "types"
     legacy.parent.mkdir(parents=True, exist_ok=True)
     legacy.write_text("*.rst\n", encoding="utf-8")
 
-    refused = subprocess.run([sys.executable, "-m", "fux.cli", "ingest"], cwd=tmp_path,
+    refused = subprocess.run([sys.executable, "-m", "foxx.cli", "ingest"], cwd=tmp_path,
                              capture_output=True, text=True, encoding="utf-8")
-    assert refused.returncode == 1 and "fux setup" in refused.stderr
+    assert refused.returncode == 1 and "foxx setup" in refused.stderr
 
     out = _run(tmp_path, "setup").stdout
     assert (config_file(tmp_path, "formats")).is_file()
-    assert "now delete .fux/sources/types" in out and legacy.is_file()
+    assert "now delete .foxx/sources/types" in out and legacy.is_file()
     legacy.unlink()
     _run(tmp_path, "ingest")
     found = _run(tmp_path, "find", "pruning", "--json").stdout
@@ -702,16 +702,16 @@ def test_setup_converts_a_leftover_types_file_and_ingest_refuses_until_it_is_gon
 
 
 def test_ingest_puts_no_fetcher_in_a_repo_that_only_wanted_an_index(tmp_path):
-    """ensure_layout writes the layout; only `fux setup` writes code."""
+    """ensure_layout writes the layout; only `foxx setup` writes code."""
     _write_fixture(tmp_path)
     _run(tmp_path, "ingest")
-    assert not (tmp_path / ".fux" / "fetchers").exists()
+    assert not (tmp_path / ".foxx" / "fetchers").exists()
 
 
 def test_add_records_a_url_line_and_no_fetch_keeps_it_offline(tmp_path):
-    """Successor to the `fux url` surface test, which W-63 retired.
+    """Successor to the `foxx url` surface test, which W-63 retired.
 
-    `fux url` recorded and never fetched. `fux add <URL>` records **and**
+    `foxx url` recorded and never fetched. `foxx add <URL>` records **and**
     fetches that one URL — so the offline half of the old assertion now needs
     `--no-fetch`, which is exactly the flag that exists to ask for it.
 
@@ -734,8 +734,8 @@ def test_add_records_a_url_line_and_no_fetch_keeps_it_offline(tmp_path):
     found = _run(tmp_path, "find", "handbook", "--json")
     assert "example.invalid" not in found.stdout
 
-    # W-294: the entry is a block under `urls:` in `.fux/sources.yaml`, beside
-    # the `paths:` the fixture listed — and `fux remove` deletes that block alone.
+    # W-294: the entry is a block under `urls:` in `.foxx/sources.yaml`, beside
+    # the `paths:` the fixture listed — and `foxx remove` deletes that block alone.
     text = sources_path(tmp_path).read_text(encoding="utf-8")
     assert "  - url: https://example.invalid/handbook#oncall\n    fetch: cdp\n" in text
     assert listed_urls(tmp_path) == ["https://example.invalid/handbook#oncall"]
@@ -761,7 +761,7 @@ def test_no_fetch_without_a_decoder_is_refused_and_writes_nothing(tmp_path):
     assert "--decoder" in refused.stderr
     listing = sources_path(tmp_path)
     # Absent is the strongest form of "no line": the refusal happens before the
-    # file is even created, so `fux add` left no trace at all.
+    # file is even created, so `foxx add` left no trace at all.
     urls = listing.read_text(encoding="utf-8") if listing.is_file() else ""
     assert "example.invalid/handbook" not in urls, "a refused add must write no line"
 
@@ -776,9 +776,9 @@ def test_url_is_gone(tmp_path):
 def test_refresh_urls_is_gone_now_that_it_names_the_default(tmp_path):
     """Its one release ran out, and W-177 is what made keeping it wrong.
 
-    W-63 kept `--refresh-urls` hidden rather than deleting it the way `fux url`
+    W-63 kept `--refresh-urls` hidden rather than deleting it the way `foxx url`
     went: it was a flag rather than a verb, older, and likelier to be in
-    somebody's CI. **`fux ingest` absorbed `fux update` on 2026-09-15**
+    somebody's CI. **`foxx ingest` absorbed `foxx update` on 2026-09-15**
     ([SR-CLI](../records/0101_cli-surface.md) decision 16e), so the flag would
     now silently name *what already happens* — a hidden flag that means
     nothing is worse than none.
@@ -793,7 +793,7 @@ def test_refresh_urls_is_gone_now_that_it_names_the_default(tmp_path):
 
 
 def _shards(root: Path) -> dict[str, bytes]:
-    return {p.name: p.read_bytes() for p in sorted((root / ".fux" / "index").glob("*.jsonl"))}
+    return {p.name: p.read_bytes() for p in sorted((root / ".foxx" / "index").glob("*.jsonl"))}
 
 
 def test_add_ingests_by_default(tmp_path):
@@ -816,7 +816,7 @@ def test_add_then_ingest_produces_the_same_bytes(tmp_path):
     """The L4 assertion that matters most here.
 
     `add` must not be a second write path into the index. If it were, the
-    bytes it produced and the bytes a plain `fux ingest` produces from the
+    bytes it produced and the bytes a plain `foxx ingest` produces from the
     same list would differ — and nothing else in the suite would notice,
     because both would be internally consistent.
     """
@@ -841,7 +841,7 @@ def test_remove_takes_the_document_out_of_the_index_and_the_graph(tmp_path):
     assert "pruning.md" in _run(tmp_path, "find", "pruning").stdout
 
     out = _run(tmp_path, "remove", "docs/pruning.md").stdout
-    # W-165 fix 1: the exclusion is a `.fuxignore` line now, anchored with a
+    # W-165 fix 1: the exclusion is a `.foxxignore` line now, anchored with a
     # leading `/` so it cannot also drop an `archive/docs/pruning.md`.
     assert "excluded  /docs/pruning.md" in out  # covered by `docs`, so an exclusion
     assert "dropped file:docs/pruning.md from the index" in out
@@ -861,7 +861,7 @@ def test_remove_of_a_listed_entry_deletes_the_line(tmp_path):
     _run(tmp_path, "add", "handbook")
 
     out = _run(tmp_path, "remove", "handbook").stdout
-    assert "removed   handbook\n  in .fux/sources.yaml" in out
+    assert "removed   handbook\n  in .foxx/sources.yaml" in out
     assert "handbook" not in listed_paths(tmp_path)
     assert "dropped file:handbook/oncall.md from the index" in out
 
@@ -881,7 +881,7 @@ def test_the_differential_law_survives_an_add_and_a_remove(tmp_path):
 
 
 def test_ingest_reingests_and_check_is_read_only(tmp_path):
-    """⚠ **This was `fux update` until W-177** — same behaviour, one verb."""
+    """⚠ **This was `foxx update` until W-177** — same behaviour, one verb."""
     _write_fixture(tmp_path)
     _run(tmp_path, "ingest")
 
@@ -911,10 +911,10 @@ def test_ingest_refuses_to_create_a_line(tmp_path):
 
 
 def test_update_is_gone_with_no_alias(tmp_path):
-    """Deleted outright, on `fux url`'s precedent — three weeks old (W-177).
+    """Deleted outright, on `foxx url`'s precedent — three weeks old (W-177).
 
     🔴 **Exit 2 is argparse's, and [SR-CLI](../records/0101_cli-surface.md)
-    decision 5 says fux never produces a 2.** Asserted as it behaves, not as
+    decision 5 says foxx never produces a 2.** Asserted as it behaves, not as
     the record wishes; the contradiction is filed as W-193 and is not this
     test's to resolve.
     """
@@ -972,7 +972,7 @@ def test_an_added_file_that_no_decoder_can_read_is_queued_not_fatal(tmp_path):
     assert "architecture" not in _run(tmp_path, "find", "architecture").stdout
 
     # Dropped, not forgotten.
-    queue = list((tmp_path / ".fux").rglob("*queue*"))
+    queue = list((tmp_path / ".foxx").rglob("*queue*"))
     assert queue, "the unreadable document was not written down anywhere"
     assert "docs/architecture.pdf" in queue[0].read_text(encoding="utf-8")
 
@@ -1012,24 +1012,24 @@ def close():
 
 def fetch(url):
     _log("fetch:" + url)
-    return ("# Runbook\\n\\nRestart the indexer with `fux build --force`.\\n".encode(), "text/markdown")
+    return ("# Runbook\\n\\nRestart the indexer with `foxx build --force`.\\n".encode(), "text/markdown")
 '''
 
 
 def _url_repo(tmp_path: Path, *, extra: str = "") -> None:
-    (tmp_path / "fux.toml").write_text(
+    (tmp_path / "foxx.toml").write_text(
         "[sources]\n"
         "[sources.url]\n"
         "max_parallel = 4\n" + extra,
         encoding="utf-8",
     )
     _write_fetcher(tmp_path, _LOGGING_FETCHER)
-    fux = tmp_path / ".fux"
-    (fux / "sources").mkdir(parents=True, exist_ok=True)
-    write_dirs(fux.parent, "")
-    write_urls(fux.parent, "https://x.test/runbook fetch=mw decoder=prose\n")
-    (config_file(fux.parent, "pii")).write_text("", encoding="utf-8")
-    write_config((fux).parent)
+    foxx = tmp_path / ".foxx"
+    (foxx / "sources").mkdir(parents=True, exist_ok=True)
+    write_dirs(foxx.parent, "")
+    write_urls(foxx.parent, "https://x.test/runbook fetch=mw decoder=prose\n")
+    (config_file(foxx.parent, "pii")).write_text("", encoding="utf-8")
+    write_config((foxx).parent)
 
 
 def test_fetch_at_answer_false_answers_from_acquired_and_opens_no_socket(tmp_path):
@@ -1040,15 +1040,15 @@ def test_fetch_at_answer_false_answers_from_acquired_and_opens_no_socket(tmp_pat
     being loaded, configured, connected or called.
     """
     _url_repo(tmp_path)
-    # ⚠ **A bare `fux ingest` is what fetches now** (W-177). It used to need
+    # ⚠ **A bare `foxx ingest` is what fetches now** (W-177). It used to need
     # `--refresh-urls`, because a plain ingest never opened a socket; the flag
     # is gone and the default verb does it. Without a fetch the URL is listed
     # and not in the index, and this test would pass for the wrong reason.
     _run(tmp_path, "ingest")
-    assert (tmp_path / ".fux" / "acquired" / "manifest.json").exists()
+    assert (tmp_path / ".foxx" / "acquired" / "manifest.json").exists()
 
     # Everything up to here was allowed to fetch; only what follows is on trial.
-    (tmp_path / ".fux" / "fetchers" / "calls.log").unlink()
+    (tmp_path / ".foxx" / "fetchers" / "calls.log").unlink()
     _url_repo(tmp_path, extra="fetch_at_answer = false\n")
 
     out = _run(tmp_path, "answer", "how do I restart the indexer", "--json").stdout
@@ -1056,17 +1056,17 @@ def test_fetch_at_answer_false_answers_from_acquired_and_opens_no_socket(tmp_pat
 
     assert payload["source"] == "refer"
     assert payload["citation"]["freshness"] == "as-ingested"
-    assert not (tmp_path / ".fux" / "fetchers" / "calls.log").exists(), "the fetcher was touched under `never`"
+    assert not (tmp_path / ".foxx" / "fetchers" / "calls.log").exists(), "the fetcher was touched under `never`"
 
 
 def test_the_default_still_fetches_so_no_repo_changes_meaning(tmp_path):
     """The other half of the same claim: silence is today's behaviour."""
     _url_repo(tmp_path)
     _run(tmp_path, "ingest")
-    (tmp_path / ".fux" / "fetchers" / "calls.log").unlink()
+    (tmp_path / ".foxx" / "fetchers" / "calls.log").unlink()
 
     _run(tmp_path, "answer", "how do I restart the indexer", "--json")
-    log = (tmp_path / ".fux" / "fetchers" / "calls.log").read_text(encoding="utf-8")
+    log = (tmp_path / ".foxx" / "fetchers" / "calls.log").read_text(encoding="utf-8")
     assert "fetch:https://x.test/runbook" in log
 
 
@@ -1076,7 +1076,7 @@ def test_a_misspelled_flag_is_refused_rather_than_silently_ignored(tmp_path):
     _url_repo(tmp_path, extra="fetch_at_anwser = false\n")
     done = _run(tmp_path, "doctor", check=False)
     assert done.returncode != 0
-    assert "not a fux.toml key" in (done.stdout + done.stderr)
+    assert "not a foxx.toml key" in (done.stdout + done.stderr)
 
 
 # -- W-178: a consumer's own fetcher, through the real CLI -------------------
@@ -1085,9 +1085,9 @@ def test_a_misspelled_flag_is_refused_rather_than_silently_ignored(tmp_path):
 def test_a_consumer_drops_a_fetcher_in_and_names_it_on_a_line(tmp_path):
     """🔴 **W-178's definition of done, as a user: no engine change, no release.**
 
-    A consumer writes `.fux/fetchers/glassbox.py`, puts `fetch=glassbox` on a
+    A consumer writes `.foxx/fetchers/glassbox.py`, puts `fetch=glassbox` on a
     URL line, and ingests. Before 2026-09-15 the grammar rejected that value
-    before anything read the file — `fetch` was an enum of the two fetchers fux
+    before anything read the file — `fetch` was an enum of the two fetchers foxx
     happens to ship, while `urlsrc._fetcher_path()` and its own docstring both
     already described the open behaviour as fact.
 
@@ -1095,19 +1095,19 @@ def test_a_consumer_drops_a_fetcher_in_and_names_it_on_a_line(tmp_path):
     fetch and exited 0 is the failure this is aimed at: the document has to be
     findable, with the bytes the consumer's own module returned.
     """
-    (tmp_path / "fux.toml").write_text(
+    (tmp_path / "foxx.toml").write_text(
         "[sources]\n"
         "[sources.url]\n"
         "max_parallel = 4\n",
         encoding="utf-8",
     )
-    fux = tmp_path / ".fux"
-    (fux / "sources").mkdir(parents=True, exist_ok=True)
-    write_dirs(fux.parent, "")
-    write_urls(fux.parent, "https://wiki.test/rota fetch=glassbox decoder=prose keep=true\n")
-    (config_file(fux.parent, "pii")).write_text("", encoding="utf-8")
-    write_config((fux).parent)
-    fetchers = fux / "fetchers"
+    foxx = tmp_path / ".foxx"
+    (foxx / "sources").mkdir(parents=True, exist_ok=True)
+    write_dirs(foxx.parent, "")
+    write_urls(foxx.parent, "https://wiki.test/rota fetch=glassbox decoder=prose keep=true\n")
+    (config_file(foxx.parent, "pii")).write_text("", encoding="utf-8")
+    write_config((foxx).parent)
+    fetchers = foxx / "fetchers"
     fetchers.mkdir(parents=True, exist_ok=True)
     # The shipped default has to exist too: `[sources.url] fetcher` names it,
     # and its PARENT is the directory `fetch=` resolves names against.
@@ -1127,23 +1127,23 @@ def test_a_fetcher_name_with_no_file_is_a_doctor_finding_not_a_parse_error(tmp_p
     """The price of an open set, and where it is paid.
 
     `fetch=glasbox` used to be a grammar error at read time. It parses now — so
-    `fux doctor` has to be the thing that says the file is missing, or the
+    `foxx doctor` has to be the thing that says the file is missing, or the
     typo surfaces as the next person's ingest dying mid-run.
     """
-    (tmp_path / "fux.toml").write_text(
+    (tmp_path / "foxx.toml").write_text(
         "[sources]\n"
         "[sources.url]\n"
         "max_parallel = 4\n",
         encoding="utf-8",
     )
-    fux = tmp_path / ".fux"
-    (fux / "sources").mkdir(parents=True, exist_ok=True)
-    write_dirs(fux.parent, "")
-    write_urls(fux.parent, "https://wiki.test/rota fetch=glasbox decoder=prose\n")
-    (config_file(fux.parent, "pii")).write_text("", encoding="utf-8")
-    write_config((fux).parent)
-    (fux / "fetchers").mkdir(parents=True, exist_ok=True)
-    (fux / "fetchers" / "http.py").write_text("def fetch(url):\n    return ''\n", encoding="utf-8")
+    foxx = tmp_path / ".foxx"
+    (foxx / "sources").mkdir(parents=True, exist_ok=True)
+    write_dirs(foxx.parent, "")
+    write_urls(foxx.parent, "https://wiki.test/rota fetch=glasbox decoder=prose\n")
+    (config_file(foxx.parent, "pii")).write_text("", encoding="utf-8")
+    write_config((foxx).parent)
+    (foxx / "fetchers").mkdir(parents=True, exist_ok=True)
+    (foxx / "fetchers" / "http.py").write_text("def fetch(url):\n    return ''\n", encoding="utf-8")
 
     done = _run(tmp_path, "doctor", check=False)
     assert "fetcher bindings" in done.stdout

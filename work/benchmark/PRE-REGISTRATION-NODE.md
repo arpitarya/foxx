@@ -41,7 +41,7 @@ kills option (b) and supersedes this document.
 
 ## 1 · The claim under test
 
-> `npx fux-search ask|find|answer|explain|graph|path|mcp`, run on a repo whose
+> `npx foxx-search ask|find|answer|explain|graph|path|mcp`, run on a repo whose
 > index **Python** committed, with **no Python on the host**, produces what
 > Python produces.
 
@@ -58,7 +58,7 @@ until this document says otherwise.
 |---|---|---|
 | `id`, `loc`, `order` of results | **byte-equal** | this is the answer; a different order is a different product |
 | `heading`, `title`, `phrases`, `locators` (`path:L<a>-L<b>`) | **byte-equal** | a citation a reader opens; an off-by-one line is a wrong quote |
-| `band`, `missing`, `answerable` | **byte-equal** | a claim fux makes out loud |
+| `band`, `missing`, `answerable` | **byte-equal** | a claim foxx makes out loud |
 | `source`, `freshness` | **byte-equal** | the claim-strength vocabulary ([SR-URL-FRESHNESS](../../records/0147_url-freshness.md)) |
 | `graph.json` plane digest | **byte-equal** | one digest or the arm proves nothing |
 | **`score`** | ✅ **(b) — equal after `round(9)`.** Arpit, 2026-09-06. `round(9)` is `rank.py`'s own sort-key resolution, not a tolerance invented to pass a test; **(a)** (byte-equal on one portable `log`) was declined | **his call, per §0** |
@@ -112,7 +112,7 @@ fence tighter than the thing it measures is a fence that gets moved.**
 
 | | |
 |---|---|
-| corpora | `fux-playground` (10 documents, 50 goldens) **and** `fux-benchmark` `t10000` (**10 000 documents**, 240 pairs) |
+| corpora | `foxx-playground` (10 documents, 50 goldens) **and** `foxx-benchmark` `t10000` (**10 000 documents**, 240 pairs) |
 | Python | the version CI runs, ≥ 3.11 (L7) |
 | Node | **20 and 22** — the LTS pair the CI matrix names. ⚠ **24 is what Phase 0 was measured on**, because it is what the development machine has; 24 is reported, never substituted for 20 or 22 |
 | OS / libm | **ubuntu (glibc)**, **macOS arm64 (Apple libm)**, **windows** — all three, because Phase 0 measured one and W-107's hazard cites another |

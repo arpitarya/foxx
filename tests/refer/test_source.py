@@ -1,4 +1,4 @@
-"""Where bytes come from — and the fence that says fux still does not fetch."""
+"""Where bytes come from — and the fence that says foxx still does not fetch."""
 
 from __future__ import annotations
 
@@ -8,13 +8,13 @@ import sys
 
 import pytest
 
-from fux.errors import FuxError
-from fux.acquire.source import GIT, URL, fetch_document, resolve
+from foxx.errors import FoxxError
+from foxx.acquire.source import GIT, URL, fetch_document, resolve
 from l12_fixtures import write_config, write_urls
 
-import fux.acquire.source  # for the registry lookup below
+import foxx.acquire.source  # for the registry lookup below
 
-source_mod = sys.modules["fux.acquire.source"]
+source_mod = sys.modules["foxx.acquire.source"]
 
 
 def _listed(root, url, decoder="prose"):
@@ -27,9 +27,9 @@ def _listed(root, url, decoder="prose"):
     construction* — the hazard this module's own docstring is about. A URL that
     is not listed has no line to read, so every case below lists one.
     """
-    (root / "fux.toml").write_text("[sources]\n[sources.url]\n", encoding="utf-8")
+    (root / "foxx.toml").write_text("[sources]\n[sources.url]\n", encoding="utf-8")
     write_config(root)  # every other key from the template (SR-LAW-12)
-    listing = root / ".fux" / "sources" / "urls"
+    listing = root / ".foxx" / "sources" / "urls"
     listing.parent.mkdir(parents=True, exist_ok=True)
     write_urls(root, f"{url} fetch=http decoder={decoder}\n")
     return root
@@ -41,7 +41,7 @@ def test_the_scheme_picks_the_strategy():
 
 
 def test_an_unknown_scheme_is_refused_rather_than_guessed():
-    with pytest.raises(FuxError, match="unknown id scheme"):
+    with pytest.raises(FoxxError, match="unknown id scheme"):
         resolve("ftp:whatever")
 
 
@@ -52,21 +52,21 @@ def test_a_git_document_is_read_from_the_checkout(tmp_path):
 
 
 def test_a_missing_git_document_is_a_dead_citation(tmp_path):
-    with pytest.raises(FuxError, match="no longer in the working tree"):
+    with pytest.raises(FoxxError, match="no longer in the working tree"):
         fetch_document(tmp_path, "file:gone.md", "gone.md")
 
 
 def test_a_url_document_needs_a_fetcher_and_says_so(tmp_path):
-    with pytest.raises(FuxError, match="no fetcher loaded"):
+    with pytest.raises(FoxxError, match="no fetcher loaded"):
         fetch_document(tmp_path, "url:https://x.test/p", "https://x.test/p")
 
 
-def test_a_fetcher_that_raises_becomes_a_fux_error_not_a_crash(tmp_path):
+def test_a_fetcher_that_raises_becomes_a_foxx_error_not_a_crash(tmp_path):
     """Consumer code runs here. It must never take the query down with it."""
     def boom(url):
         raise ZeroDivisionError("consumer bug")
 
-    with pytest.raises(FuxError, match="ZeroDivisionError"):
+    with pytest.raises(FoxxError, match="ZeroDivisionError"):
         fetch_document(tmp_path, "url:https://x.test/p", "https://x.test/p", fetcher=boom)
 
 
@@ -76,13 +76,13 @@ def test_an_undecodable_line_is_refused_with_the_reason_not_a_type_complaint(tmp
     ⚠ **The undecodable case moved with the pipe ruling.** It used to be *a
     content type nothing claims* (`application/octet-stream`), which a server
     could produce on any run; it is now *a `decoder=` naming no module*, which
-    only a committed line can say — and `fux add` refuses to write one. Either
+    only a committed line can say — and `foxx add` refuses to write one. Either
     way the caller is told which of the two happened, in the same sentence
     ingest would have recorded as a skip.
     """
     _listed(tmp_path, "https://x.test/p", decoder="octets")
     response = (b"\x00\x01binary", "application/octet-stream")
-    with pytest.raises(FuxError, match="no decoder module named 'octets'"):
+    with pytest.raises(FoxxError, match="no decoder module named 'octets'"):
         fetch_document(tmp_path, "url:https://x.test/p", "https://x.test/p", fetcher=lambda u: response)
 
 
@@ -94,7 +94,7 @@ def test_a_url_the_list_no_longer_declares_is_refused_rather_than_guessed(tmp_pa
     `reproduced` or `drifted` about them would be an answer invented at verify
     time.
     """
-    with pytest.raises(FuxError, match="no line in the URL list declares a `decoder=`"):
+    with pytest.raises(FoxxError, match="no line in the URL list declares a `decoder=`"):
         fetch_document(
             tmp_path, "url:https://x.test/gone", "https://x.test/gone",
             fetcher=lambda u: (b"<html>x</html>", "text/html"),
@@ -102,10 +102,10 @@ def test_a_url_the_list_no_longer_declares_is_refused_rather_than_guessed(tmp_pa
 
 
 def test_a_fetcher_returning_a_str_is_refused_by_name(tmp_path):
-    """The bare-`str` ramp was removed in 3.0 (W-253): a `str` is a `FuxError`
+    """The bare-`str` ramp was removed in 3.0 (W-253): a `str` is a `FoxxError`
     naming the contract, never a crash and never silently read as prose."""
     _listed(tmp_path, "https://x.test/p")
-    with pytest.raises(FuxError, match=r"tuple\[bytes, str\]"):
+    with pytest.raises(FoxxError, match=r"tuple\[bytes, str\]"):
         fetch_document(
             tmp_path, "url:https://x.test/p", "https://x.test/p", fetcher=lambda u: "# Heading\n"
         )
@@ -124,7 +124,7 @@ def test_a_tuple_returning_fetcher_is_decoded_exactly_as_ingest_decoded_it(tmp_p
     response. Anything less and a verified document reports `drifted` against
     itself.
     """
-    from fux.acquire import urlsrc
+    from foxx.acquire import urlsrc
 
     _listed(tmp_path, "https://x.test/p", decoder="html")
     html = b"<html><body><h1>Title</h1><p>Body text here.</p></body></html>"
@@ -147,7 +147,7 @@ def test_the_decode_step_travels_with_the_normalization(tmp_path):
     `sanitize` was already shared and asserted; `_decode_fetched` was not, and
     that is exactly the half that fell behind the contract.
     """
-    from fux.acquire import urlsrc
+    from foxx.acquire import urlsrc
 
     assert source_mod._decode_fetched is urlsrc._decode_fetched
     assert source_mod._unpack is urlsrc._unpack
@@ -160,7 +160,7 @@ def test_verify_time_normalization_is_the_same_function_ingest_uses(tmp_path):
     normalizations diverged by one character, every URL document would report
     as permanently stale — a defect that presents as a working feature.
     """
-    from fux.acquire import urlsrc
+    from foxx.acquire import urlsrc
 
     assert source_mod.sanitize is urlsrc.sanitize
 
@@ -181,7 +181,7 @@ def test_this_module_imports_no_network_library():
 
 
 def test_the_fetcher_is_injected_never_imported():
-    """`src/fux/` must hold no path that reaches transport on its own."""
+    """`src/foxx/` must hold no path that reaches transport on its own."""
     tree = ast.parse(inspect.getsource(source_mod))
     calls = {ast.unparse(n.func) for n in ast.walk(tree) if isinstance(n, ast.Call)}
     assert not any("import_module" in c or "spec_from_file" in c for c in calls), calls
@@ -194,26 +194,26 @@ def test_a_hanging_fetcher_is_abandoned_at_the_policy_timeout(tmp_path):
     """🔴 `timeout_seconds` travelled in every answer bundle and bounded nothing.
 
     `--audit` printed it, the policy was stamped into the receipt, and a
-    consumer fetcher that blocked forever hung `fux answer` with no bound at
+    consumer fetcher that blocked forever hung `foxx answer` with no bound at
     all — a number that read as a guarantee.
     """
     import time
 
-    from fux.refer import _fetch_within
+    from foxx.refer import _fetch_within
 
     def hangs(url):
         time.sleep(30)
         raise AssertionError("this fetch should have been abandoned")
 
     started = time.monotonic()
-    with pytest.raises(FuxError, match="did not finish within 1s"):
+    with pytest.raises(FoxxError, match="did not finish within 1s"):
         _fetch_within(1, tmp_path, "url:https://x.test/p", "https://x.test/p", hangs)
     assert time.monotonic() - started < 10, "the query waited for the fetch anyway"
 
 
 def test_a_fetch_that_finishes_in_time_is_unaffected(tmp_path):
     """The bound is on waiting, not on the work — a normal fetch is untouched."""
-    from fux.refer import _fetch_within
+    from foxx.refer import _fetch_within
 
     _listed(tmp_path, "https://x.test/p")
     fetched = _fetch_within(
@@ -223,12 +223,12 @@ def test_a_fetch_that_finishes_in_time_is_unaffected(tmp_path):
 
 
 def test_the_timeout_degrades_like_any_other_failed_fetch(tmp_path):
-    """It raises FuxError, which is what `_obtain` already handles — so a
+    """It raises FoxxError, which is what `_obtain` already handles — so a
     timeout becomes `as-ingested` against retained bytes and `unverified`
     without them, rather than a new failure mode nobody handles."""
     import time
 
-    from fux.refer import _fetch_within
+    from foxx.refer import _fetch_within
 
-    with pytest.raises(FuxError):
+    with pytest.raises(FoxxError):
         _fetch_within(1, tmp_path, "url:https://x.test/p", "https://x.test/p", lambda u: time.sleep(5))

@@ -1,4 +1,4 @@
-/** The graph's shape. Twin of `src/fux/graph/model.py`.
+/** The graph's shape. Twin of `src/foxx/graph/model.py`.
  *
  * **Every accessor returns SORTED lists, and that is L4, not tidiness.**
  * Community assignment and PPR both accumulate over neighbours, and float

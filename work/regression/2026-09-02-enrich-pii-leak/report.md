@@ -2,7 +2,7 @@
 type: Report
 name: enrich-pii-leak-2026-09-02
 title: "W-102 — an address in enrichment prose became a committed index term, reproduced and closed"
-description: "Two arms of the real CLI on one scratch repo. Before W-102, `fux find` returns the document for an email address that appears only in its enrichment body — a document whose own body was redacted. After, it does not, and enrichment vocabulary still ranks. One flipping query and three controls that hold."
+description: "Two arms of the real CLI on one scratch repo. Before W-102, `foxx find` returns the document for an email address that appears only in its enrichment body — a document whose own body was redacted. After, it does not, and enrichment vocabulary still ranks. One flipping query and three controls that hold."
 classification: informed
 timestamp: 2026-09-02T00:00:00Z
 ---
@@ -18,12 +18,12 @@ was redacted.
 **Why it needed a run.** The unit tests added for this change assert the code
 does the right thing; they cannot show that the *old* code did the wrong thing
 through the real CLI, and "a leak that was never demonstrated" is a repair
-nobody can check. Both arms below are `python -m fux`, end to end.
+nobody can check. Both arms below are `python -m foxx`, end to end.
 
 ## Method
 
 - **A scratch repo, 3 documents**, `docs/` declared `enrich=true`, `notes/` not.
-- **`.fux/pii.toml` with one `email` rule.**
+- **`.foxx/pii.toml` with one `email` rule.**
 - **Two enrichment files.** `docs/a.md`'s carries `ops-oncall@corp.example` in
   its **body**; `docs/b.md`'s carries `reviewer@audit.invalid` in its
   **frontmatter** only — a deliberately different domain, so the two cannot
@@ -53,7 +53,7 @@ address's tokens.
 
 Three things this settles:
 
-- **The leak was real, and `fux find` was the whole surface.** q1 is the defect
+- **The leak was real, and `foxx find` was the whole surface.** q1 is the defect
   as W-102 described it — the document comes back, nothing says why, and the
   document's own body had been redacted one phase earlier.
 - **The feature is not broken by the fix.** q2 is the positive control: a phrase
@@ -64,7 +64,7 @@ Three things this settles:
   decision 8) — which is why the new pass deliberately does not run rules over
   it, and why `--check` draws the same line.
 
-`fux enrich --check` on the same fixture refuses `a.md`'s file by name, reports
+`foxx enrich --check` on the same fixture refuses `a.md`'s file by name, reports
 `1/2  1 carrying PII`, exits **1**, and **rewrites nothing** — and does not
 refuse `b.md`, whose address is frontmatter.
 

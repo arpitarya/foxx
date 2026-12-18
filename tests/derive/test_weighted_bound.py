@@ -24,7 +24,7 @@ Both directions are tested because both diverge, for different reasons:
 
 ⚠ **The VEHICLE changed on 2026-09-13 and the law did not.** These tests drove
 the weight through `archived_weight`, which was removed with the other two
-document priors (W-152). `.fux/config/tune.toml`'s `[priority]` is the one multiplier
+document priors (W-152). `.foxx/config/tune.toml`'s `[priority]` is the one multiplier
 left, so it carries the law now — same corpus, same weights, same assertions.
 **The vehicle is incidental; `SR-T1-ACCELERATOR` veto 5 is what is under test,
 and it binds whatever multiplier arrives next.**
@@ -35,10 +35,10 @@ from __future__ import annotations
 from l12_fixtures import scoring, write_config
 import pytest
 
-from fux.derive import accel, build
-from fux.query import scan
-from fux.query.rank import Weighting
-from fux.store import term_hash, write_index
+from foxx.derive import accel, build
+from foxx.query import scan
+from foxx.query.rank import Weighting
+from foxx.store import term_hash, write_index
 
 
 def _rec(doc_id, title, flen, terms, *, archived=False) -> dict:
@@ -172,8 +172,8 @@ def test_skipping_is_still_load_bearing_at_a_weight(built):
     silently converts the accelerator into the scan. Asserts the skip path is
     actually taken by checking it reads fewer blocks than the no-skip path.
     """
-    from fux.derive.accel import Runtime, accel_candidates
-    from fux.query.scan import query_term_hashes
+    from foxx.derive.accel import Runtime, accel_candidates
+    from foxx.query.scan import query_term_hashes
 
     runtime = Runtime(built)
     hashes = query_term_hashes("alpha beta")

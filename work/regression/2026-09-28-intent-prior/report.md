@@ -45,13 +45,13 @@ captured the arms, so it may not run it (§What this run may NOT do, item 5).
 | | |
 |---|---|
 | sequence | pre-registration `21b5143e` → build `b3898441` → capture at `a113b727` (build + docs), 2026-09-28 |
-| engine | a detached worktree at `a113b727` with its own venv, passed to the harness as `--fux`. **Not the main tree**, which carried another session's uncommitted engine edits |
-| source rung | `fux-lab/corpora/golden/rung-01000` at `b73348d5`, as the bar names. **Not written to** |
-| the copy | `~/my_programs/fux-lab/arms/runs/ip-base/rung-01000`. **No re-ingest**: the engine reads the rung's index as it stands |
+| engine | a detached worktree at `a113b727` with its own venv, passed to the harness as `--foxx`. **Not the main tree**, which carried another session's uncommitted engine edits |
+| source rung | `foxx-lab/corpora/golden/rung-01000` at `b73348d5`, as the bar names. **Not written to** |
+| the copy | `~/my_programs/foxx-lab/arms/runs/ip-base/rung-01000`. **No re-ingest**: the engine reads the rung's index as it stands |
 | `doctor --fix` on the copy | wrote the `tune.toml` keys W-225 made required: `rerank_depth`, `rerank_coverage_power`, `rerank_base`, `rerank_span`, `rerank_adjacency`, `intent_weight`, `path_limit`, `citation_overhead`, `table_rows_per_passage`, `[enrich] self_retrieval_k`. It also filled `formats.toml`, `output.toml` and `refusals.toml`, and created `inspect.toml`. Every value is the template's. Full diff: [`evidence/doctor-fix.diff`](evidence/doctor-fix.diff) |
 | `[doctype]` | then appended, exactly the bar's three lines: `"*-procedure-*"`, `"*-decision-*"`, `"*-reference-*"` |
 | arm copies | `arms/runs/ip-<w>/rung-01000`, each `cp -a` of the base. `diff -r` shows **only `tune.toml`** differing, and only on the `intent_weight` line |
-| harness | `golden_run.py --sets 4-claude --arm ip-<w> --engine-commit a113b727 --fux <pinned>`, unchanged |
+| harness | `golden_run.py --sets 4-claude --arm ip-<w> --engine-commit a113b727 --foxx <pinned>`, unchanged |
 | questions | 125 per arm; funnel gates on all 125 in every arm |
 
 ## 2 · The build check — `ip-0.0` equals the capture the pool was counted on
@@ -99,15 +99,15 @@ should repeat. That is a prediction, not a figure this report claims.
 
 ```bash
 git worktree add --detach <eng> a113b727 && (cd <eng> && uv sync --extra dev)
-cp -a ~/my_programs/fux-lab/corpora/golden/rung-01000 ~/my_programs/fux-lab/arms/runs/ip-base/rung-01000
-(cd ~/my_programs/fux-lab/arms/runs/ip-base/rung-01000 && <eng>/.venv/bin/fux doctor --fix)
+cp -a ~/my_programs/foxx-lab/corpora/golden/rung-01000 ~/my_programs/foxx-lab/arms/runs/ip-base/rung-01000
+(cd ~/my_programs/foxx-lab/arms/runs/ip-base/rung-01000 && <eng>/.venv/bin/foxx doctor --fix)
 printf '\n[doctype]\n"*-procedure-*" = "procedure"\n"*-decision-*" = "decision"\n"*-reference-*" = "reference"\n' \
-    >> ~/my_programs/fux-lab/arms/runs/ip-base/rung-01000/.fux/tune.toml
+    >> ~/my_programs/foxx-lab/arms/runs/ip-base/rung-01000/.foxx/tune.toml
 # each arm: cp -a the base, set `intent_weight = <w>`, then, from <eng>:
 python tools/quality-controls/golden_run.py --rung rung-01000 \
-    --tree ~/my_programs/fux-lab/arms/runs/ip-<w>/rung-01000 \
+    --tree ~/my_programs/foxx-lab/arms/runs/ip-<w>/rung-01000 \
     --evidence work/regression/2026-09-28-intent-prior/evidence/ip-<w>/rung-01000 \
-    --sets 4-claude --arm ip-<w> --engine-commit a113b727 --fux <eng>/.venv/bin/fux
+    --sets 4-claude --arm ip-<w> --engine-commit a113b727 --foxx <eng>/.venv/bin/foxx
 python3 work/regression/2026-09-28-intent-prior/evidence/describe.py
 ```
 

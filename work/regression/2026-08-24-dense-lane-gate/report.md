@@ -20,14 +20,14 @@ bar rather than to flip the switch.
 
 | | |
 |---|---|
-| corpus | `fux-playground`, 10 documents, 65 committed chunk vectors |
+| corpus | `foxx-playground`, 10 documents, 65 committed chunk vectors |
 | goldens | 50 ranked queries, unmodified |
-| engine | `fux-engine` 2.0.0-alpha.1 |
+| engine | `foxx` 2.0.0-alpha.1 |
 | enrichment | **none**, in every arm — the variable under test is the lane |
 | constant | `[ranking] rerank_weight = 1.0`, the playground's own setting |
 | swept | `mode` × `threshold` × `weight`, 5 settings incl. the `off` control |
 
-Each arm is a full `fux ingest --full` + `fux build` + `check.py`, so no arm
+Each arm is a full `foxx ingest --full` + `foxx build` + `check.py`, so no arm
 inherits another's derived plane.
 
 ## Surface capture
@@ -57,7 +57,7 @@ code" was already being written down when it turned out not to be dead.
 ## Reproduce
 
 ```bash
-# fux-playground, fux 2.0.0-alpha.1 installed editable, .fux/enrich empty
-printf '[ranking]\nrerank_weight = 1.0\n[dense]\nmode = "always"\nweight = 0.25\n' > .fux/tune.toml
-fux ingest --full && fux build && python check.py
+# foxx-playground, foxx 2.0.0-alpha.1 installed editable, .foxx/enrich empty
+printf '[ranking]\nrerank_weight = 1.0\n[dense]\nmode = "always"\nweight = 0.25\n' > .foxx/tune.toml
+foxx ingest --full && foxx build && python check.py
 ```

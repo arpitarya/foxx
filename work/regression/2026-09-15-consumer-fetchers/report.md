@@ -1,7 +1,7 @@
 ---
 type: Regression Run
 name: consumer-fetchers-capture
-description: "`fetch=<name>` resolving to a fetcher fux never shipped, captured verbatim — the answer it produces, the `fetcher bindings` doctor row that passes, and the one-letter typo that now parses and is caught by that row instead of by the grammar."
+description: "`fetch=<name>` resolving to a fetcher foxx never shipped, captured verbatim — the answer it produces, the `fetcher bindings` doctor row that passes, and the one-letter typo that now parses and is caught by that row instead of by the grammar."
 status: complete
 timestamp: 2026-09-15T00:00:00Z
 ---
@@ -28,7 +28,7 @@ the fixture. Both fetchers are local; nothing touched a network. Raw
 transcript: [`evidence/capture.txt`](evidence/capture.txt).
 
 🔴 **Before 2026-09-15 this fixture could not be ingested at all.** `fetch=` was
-a closed tuple of the two fetchers fux ships, so `fetch=glassbox` was refused by
+a closed tuple of the two fetchers foxx ships, so `fetch=glassbox` was refused by
 the grammar before anything looked at the directory.
 
 ---
@@ -36,15 +36,15 @@ the grammar before anything looked at the directory.
 ## It ingests, and the answer comes from the consumer's module
 
 ```console
-$ fux ingest
+$ foxx ingest
 fetching  2 listed URL(s) (network) — no dirty list yet, so nothing is known to be stale
 ingested 3 docs (3 changed, 0 carried forward), 0 not indexed, 0 skipped, 3 shards written
 # exit 0
 
-$ fux answer "pager rota"
+$ foxx answer "pager rota"
 # The pager rota
 
-glassbox carried this one, and fux ships no such module
+glassbox carried this one, and foxx ships no such module
 
   -- https://wiki.test/rota:L1-L3 (sha 0ade98fe262f, current)
 # exit 0
@@ -57,7 +57,7 @@ fetch and exited 0 is the failure this is aimed at — the bytes have to be
 ## The doctor row passes when the file is there
 
 ```console
-$ fux doctor | grep fetcher
+$ foxx doctor | grep fetcher
 [OK] fetcher bindings: 2 fetcher name(s) in use, each resolving to a file in fetchers/
 ```
 
@@ -66,30 +66,30 @@ $ fux doctor | grep fetcher
 One letter removed — `fetch=glasbox` — and the line is still **perfectly legal**:
 
 ```console
-$ fux doctor | grep fetcher
+$ foxx doctor | grep fetcher
 [FAIL] fetcher bindings: 1 URL line(s) name a fetcher with no file: glasbox.
-       /tmp/demo/.fux/fetchers/ has ['glassbox', 'http']. Every fetch through one of
+       /tmp/demo/.foxx/fetchers/ has ['glassbox', 'http']. Every fetch through one of
        these fails at ingest time - write the module, or fix the `fetch=` name
 
-$ fux ingest
+$ foxx ingest
 fetching  2 listed URL(s) (network) — no dirty list yet, so nothing is known to be stale
-error: fetcher not found: .fux/fetchers/glasbox.py (looked in /tmp/demo/.fux/fetchers/glasbox.py)
+error: fetcher not found: .foxx/fetchers/glasbox.py (looked in /tmp/demo/.foxx/fetchers/glasbox.py)
        — fetchers/ has ['glassbox', 'http'], so check the `fetch=` name on the line, or point
-       [sources.url] fetcher at your own file. `fux doctor` reports this before a run
+       [sources.url] fetcher at your own file. `foxx doctor` reports this before a run
 # exit 1
 ```
 
 **This is the whole argument for the doctor row, measured rather than
-asserted.** The typo does not degrade the run — `fux ingest` **exits 1 and
+asserted.** The typo does not degrade the run — `foxx ingest` **exits 1 and
 indexes nothing**, so one wrong character on one line takes the entire corpus
 down until somebody reads the error. The grammar used to catch that at read
 time; `doctor` catches it now, before a run, and the run's own message is the
 backstop.
 
 ⚠ **The ingest message was wrong for exactly this case and is fixed here.** It
-said *"run `fux setup` to write the shipped fetchers into `.fux/fetchers/`"* and
+said *"run `foxx setup` to write the shipped fetchers into `.foxx/fetchers/`"* and
 nothing else — correct advice while `fetch=` was an enum, and actively
-misleading for `glasbox`, where `fux setup` writes two files and neither is the
+misleading for `glasbox`, where `foxx setup` writes two files and neither is the
 one the line names. It lists the sibling stems now, which is what turns a typo
 into a one-character fix.
 
@@ -100,6 +100,6 @@ into a one-character fix.
   consumer-fetcher boundary ([SR-FETCHER](../../../records/0117_fetcher.md)
   decision 1), not a shortcut — a capture that made a real request would not
   reproduce.
-- **Nothing about `fux add`.** There is deliberately no `--fetch <name>` flag;
-  the custom-name route is `fux add <URL> --no-ingest`, edit the value, then
-  `fux ingest <URL>`. That is a surface decision, not a gap this run found.
+- **Nothing about `foxx add`.** There is deliberately no `--fetch <name>` flag;
+  the custom-name route is `foxx add <URL> --no-ingest`, edit the value, then
+  `foxx ingest <URL>`. That is a surface decision, not a gap this run found.

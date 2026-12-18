@@ -11,13 +11,13 @@ did NOT cover, and answers each from the engine rather than from reading code:
   — and classify every pair `WHOLE` (a whole-form term is shared), `PARTS` (only
   parts overlap) or `NONE`, plus Python/Node parity.
 - **Q7** ingests a small scratch corpus with the real CLI and asks the real
-  `fux ask --json`, so *"an exact ID loses to a shared-parts neighbour"* is a
+  `foxx ask --json`, so *"an exact ID loses to a shared-parts neighbour"* is a
   rank, not an inference.
 - **Q8** analyzes a frozen rung's text (read-only) and counts what each candidate
   would add or shed in distinct terms and postings — no ingest, no arm.
 
 It reads nothing under `work/golden/` — the fixture is authored here, the rung is
-`fux-lab/corpora/golden/rung-*` (read, never written), and the Q7 corpus lives in
+`foxx-lab/corpora/golden/rung-*` (read, never written), and the Q7 corpus lives in
 a temp directory that is deleted on exit.
 
     .venv/bin/python tools/quality-controls/identifier_fixture.py \\
@@ -39,10 +39,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
-from fux.text.analyzer import analyze, split_identifier  # noqa: E402
-from fux.text.stem import stem  # noqa: E402
+from foxx.text.analyzer import analyze, split_identifier  # noqa: E402
+from foxx.text.stem import stem  # noqa: E402
 
-LAB_RUNGS = Path.home() / "my_programs" / "fux-lab" / "corpora" / "golden"
+LAB_RUNGS = Path.home() / "my_programs" / "foxx-lab" / "corpora" / "golden"
 
 # (question, identifier as the document writes it, the query a person types)
 CASES: list[tuple[str, str, str]] = [
@@ -80,7 +80,7 @@ CASES: list[tuple[str, str, str]] = [
     ("Q4", "ops@example", "ops@example"),
     ("Q4", "C++", "C++"),
     ("Q4", "v2.3.1+build.5", "v2.3.1+build.5"),
-    ("Q4", "~/.fux", "~/.fux"),
+    ("Q4", "~/.foxx", "~/.foxx"),
     ("Q4", "run(fast)", "run(fast)"),
     ("Q4", "v2.3.1-rc.1", "v2.3.1-rc.1"),
     ("Q4", "v2.3.1-rc.1", "2.3.1-rc.1"),
@@ -94,10 +94,10 @@ CASES: list[tuple[str, str, str]] = [
     ("Q5", "550e8400-e29b-41d4-a716-446655440000", "550E8400-E29B-41D4-A716-446655440000"),
     ("Q5", "550e8400-e29b-41d4-a716-446655440000", "550e8400"),
     # Q6 · paths and URLs
-    ("Q6", "src/fux/query/bm25f.py", "src/fux/query/bm25f.py"),
-    ("Q6", "src/fux/query/bm25f.py", "bm25f.py"),
-    ("Q6", "src/fux/query/bm25f.py", "query/bm25f.py"),
-    ("Q6", "src/fux/query/bm25f.py", "bm25f"),
+    ("Q6", "src/foxx/query/bm25f.py", "src/foxx/query/bm25f.py"),
+    ("Q6", "src/foxx/query/bm25f.py", "bm25f.py"),
+    ("Q6", "src/foxx/query/bm25f.py", "query/bm25f.py"),
+    ("Q6", "src/foxx/query/bm25f.py", "bm25f"),
     ("Q6", "https://example.com/wiki/RF-118?rev=2", "https://example.com/wiki/RF-118?rev=2"),
     ("Q6", "https://example.com/wiki/RF-118?rev=2", "RF-118"),
 ]
@@ -154,7 +154,7 @@ def run_cases() -> list[dict]:
 
 
 def _raw(text: str) -> list[str]:
-    from fux.text.analyzer import _WORD_RE
+    from foxx.text.analyzer import _WORD_RE
 
     return _WORD_RE.findall(text)
 
@@ -178,9 +178,9 @@ Q7_DOCS: dict[str, str] = {
                "version 2.3 is current. {fill}",
     "sha.md": "# Rollback\n\nRolled back to d3139fdb8e4a2c1f0b9a7e6d5c4b3a2918f7e6d5 "
               "after the audit. {fill}",
-    "bm25f.md": "# Scorer\n\nThe scorer lives in src/fux/query/bm25f.py. {fill}",
-    "bm25.md": "# Old scorer\n\nsrc/fux/query/bm25.py and src/fux/query/rank.py "
-               "hold the query code; fux query bm25 is the old path. {fill}",
+    "bm25f.md": "# Scorer\n\nThe scorer lives in src/foxx/query/bm25f.py. {fill}",
+    "bm25.md": "# Old scorer\n\nsrc/foxx/query/bm25.py and src/foxx/query/rank.py "
+               "hold the query code; foxx query bm25 is the old path. {fill}",
 }
 Q7_QUERIES: list[tuple[str, str]] = [
     ("RF-118", "rf-118.md"), ("RF 118", "rf-118.md"), ("rf118", "rf-118.md"),
@@ -188,7 +188,7 @@ Q7_QUERIES: list[tuple[str, str]] = [
     ("ADR-0004", "adr-0004.md"), ("ADR-4", "adr-0004.md"), ("ADR 4", "adr-0004.md"),
     ("v2.3.1", "v231.md"), ("2.3.1", "v231.md"),
     ("d3139fdb", "sha.md"), ("d3139fdb8e4a2c1f0b9a7e6d5c4b3a2918f7e6d5", "sha.md"),
-    ("bm25f.py", "bm25f.md"), ("src/fux/query/bm25f.py", "bm25f.md"),
+    ("bm25f.py", "bm25f.md"), ("src/foxx/query/bm25f.py", "bm25f.md"),
 ]
 
 
@@ -197,7 +197,7 @@ def _fill(seed: int, n: int = 40) -> str:
     return " ".join(FILLER[(seed * 7 + i * 3) % len(FILLER)] for i in range(n)) + "."
 
 
-def run_ranking(fux: list[str]) -> list[dict]:
+def run_ranking(foxx: list[str]) -> list[dict]:
     tmp = Path(tempfile.mkdtemp(prefix="w233-q7-"))
     try:
         subprocess.run(["git", "init", "-q"], cwd=tmp, check=True)
@@ -212,12 +212,12 @@ def run_ranking(fux: list[str]) -> list[dict]:
         subprocess.run(["git", "-c", "user.name=w233", "-c", "user.email=w233@example.invalid",
                         "commit", "-qm", "fixture"], cwd=tmp, check=True)
         for verb in (["setup"], ["ingest"]):
-            r = subprocess.run([*fux, *verb], cwd=tmp, capture_output=True, text=True, encoding="utf-8")
+            r = subprocess.run([*foxx, *verb], cwd=tmp, capture_output=True, text=True, encoding="utf-8")
             if r.returncode:
-                raise SystemExit(f"fux {verb[0]} failed:\n{r.stderr}")
+                raise SystemExit(f"foxx {verb[0]} failed:\n{r.stderr}")
         rows = []
         for query, target in Q7_QUERIES:
-            r = subprocess.run([*fux, "ask", "--json", "--top", "10", "--no-related", query],
+            r = subprocess.run([*foxx, "ask", "--json", "--top", "10", "--no-related", query],
                                cwd=tmp, capture_output=True, text=True, encoding="utf-8")
             hits = [Path(h["loc"]).name for h in _hits(r.stdout)]
             rank = hits.index(target) + 1 if target in hits else None
@@ -327,7 +327,7 @@ def run_cost(rung: Path) -> dict:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--rung", default="rung-10000")
-    ap.add_argument("--fux", default=str(ROOT / ".venv" / "bin" / "fux"))
+    ap.add_argument("--foxx", default=str(ROOT / ".venv" / "bin" / "foxx"))
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--skip-cost", action="store_true")
     args = ap.parse_args(argv)
@@ -351,7 +351,7 @@ def main(argv: list[str] | None = None) -> int:
     for r in rows:
         print(f"  {r['question']} {r['outcome']:<5} {r['doc']!r:<48} <- {r['query']!r}")
 
-    ranking = run_ranking([args.fux])
+    ranking = run_ranking([args.foxx])
     with (args.out / "ranking-rows.jsonl").open("w", encoding="utf-8") as fh:
         for r in ranking:
             fh.write(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n")

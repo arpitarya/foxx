@@ -1,4 +1,4 @@
-"""`.fux/observers/` — W-170, the observe-only hook.
+"""`.foxx/observers/` — W-170, the observe-only hook.
 
 The load-bearing test in this file is
 `test_output_is_byte_identical_with_a_misbehaving_observer`. Everything else
@@ -17,7 +17,7 @@ from pathlib import Path
 
 import pytest
 
-from fux import observe
+from foxx import observe
 from l12_fixtures import write_config
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -64,8 +64,8 @@ def test_args_hash_separates_verbs_and_flag_values():
 def test_a_quoted_command_line_hashes_the_same_as_a_bare_one():
     """The fixture SR-OBSERVE decision 4 requires, on the Python side.
 
-    By the time fux sees `argv` the shell has removed quoting, so
-    `fux ask "a b"` and `fux ask a b` arrive as different argv — and hash the
+    By the time foxx sees `argv` the shell has removed quoting, so
+    `foxx ask "a b"` and `foxx ask a b` arrive as different argv — and hash the
     same, because both drop their positionals. **A subscriber's classifier
     reconstructing argv from a transcript will see the quoted form**, and this
     is what says the two sides still meet.
@@ -79,7 +79,7 @@ def test_a_quoted_command_line_hashes_the_same_as_a_bare_one():
 def test_a_bare_flag_never_swallows_the_token_after_it():
     """⚠ **The ambiguity that could have leaked the question.**
 
-    `fux ask --band rollback` is a value-less flag followed by the question.
+    `foxx ask --band rollback` is a value-less flag followed by the question.
     Treating the next token as the flag's value would fold question text into
     the hash — the one thing this function may not do. So a bare flag consumes
     nothing, and the token after it is dropped as the positional it is.
@@ -107,12 +107,12 @@ def test_the_record_schema_carries_no_content_bearing_field():
     record = observe.Record(
         verb="ask", args_hash="deadbeefdeadbeef", band="grounded", answerable=True,
         n_results=5, n_related=2, refer_verdicts={"current": 1}, ms=12,
-        expand_used=False, q_arms=1, fux_version="0.0.0",
+        expand_used=False, q_arms=1, foxx_version="0.0.0",
     )
     assert set(record.as_dict()) & FORBIDDEN_KEYS == set()
     assert set(record.as_dict()) == {
         "verb", "args_hash", "band", "answerable", "n_results", "n_related",
-        "refer_verdicts", "ms", "expand_used", "q_arms", "fux_version",
+        "refer_verdicts", "ms", "expand_used", "q_arms", "foxx_version",
     }
 
 
@@ -126,12 +126,12 @@ def test_every_value_in_the_record_is_a_count_a_name_a_flag_or_a_hash():
     record = observe.Record(
         verb="ask", args_hash="deadbeefdeadbeef", band="grounded", answerable=True,
         n_results=5, n_related=2, refer_verdicts={"current": 1}, ms=12,
-        expand_used=False, q_arms=1, fux_version="0.0.0",
+        expand_used=False, q_arms=1, foxx_version="0.0.0",
     )
     for key, value in record.as_dict().items():
         assert isinstance(value, (str, bool, int, dict, type(None))), key
         if isinstance(value, str):
-            assert key in {"verb", "args_hash", "band", "fux_version"}, key
+            assert key in {"verb", "args_hash", "band", "foxx_version"}, key
 
 
 # ---------------------------------------------------------------------------
@@ -140,12 +140,12 @@ def test_every_value_in_the_record_is_a_count_a_name_a_flag_or_a_hash():
 
 
 def _repo(tmp_path: Path) -> Path:
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
-    fux = tmp_path / ".fux"
-    (fux / "sources").mkdir(parents=True, exist_ok=True)
-    write_dirs(fux.parent, "docs\n")
-    (config_file(fux.parent, "pii")).write_text("", encoding="utf-8")
-    write_config((fux).parent)
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
+    foxx = tmp_path / ".foxx"
+    (foxx / "sources").mkdir(parents=True, exist_ok=True)
+    write_dirs(foxx.parent, "docs\n")
+    (config_file(foxx.parent, "pii")).write_text("", encoding="utf-8")
+    write_config((foxx).parent)
     # The template's `[observe] max_ms = 50` is a latency budget, and a loaded
     # runner blows it: on Windows under `pytest -n auto` (2026-09-29, the CI
     # rewrite) three observers could not even be imported inside 50 ms, were
@@ -153,7 +153,7 @@ def _repo(tmp_path: Path) -> Path:
     # half-written file. These tests are about order, isolation and fail-open,
     # not about the budget, so they get one a busy machine cannot miss — still
     # shorter than the hostile observer's 5 s sleep, which must stay abandoned.
-    cfg = tmp_path / "fux.toml"
+    cfg = tmp_path / "foxx.toml"
     text, n = re.subn(r"(?m)^max_ms = 50$", "max_ms = 3000", cfg.read_text(encoding="utf-8"))
     assert n == 1, "the template's [observe] budget moved; re-check this override"
     cfg.write_text(text, encoding="utf-8")
@@ -169,7 +169,7 @@ def _repo(tmp_path: Path) -> Path:
 
 
 def _observer(root: Path, name: str, body: str) -> Path:
-    directory = root / ".fux" / "observers"
+    directory = root / ".foxx" / "observers"
     directory.mkdir(parents=True, exist_ok=True)
     path = directory / name
     path.write_text(body, encoding="utf-8")
@@ -178,7 +178,7 @@ def _observer(root: Path, name: str, body: str) -> Path:
 
 def _run(cwd: Path, *args: str) -> subprocess.CompletedProcess:
     return subprocess.run(
-        [sys.executable, "-m", "fux.cli", *args],
+        [sys.executable, "-m", "foxx.cli", *args],
         cwd=cwd, capture_output=True, text=True, encoding="utf-8",
     )
 
@@ -279,7 +279,7 @@ def observe(record):
 
 def test_a_repo_with_no_observers_directory_is_unaffected(repo):
     """The common path: one `stat` and nothing else."""
-    assert not (repo / ".fux" / "observers").exists()
+    assert not (repo / ".foxx" / "observers").exists()
     assert _run(repo, "ask", "rollback").returncode == 0
 
 
@@ -300,7 +300,7 @@ def observe(record):
 
 def test_the_doctor_row_names_an_observer_that_never_fires(repo):
     """A present-but-never-firing observer is silent by construction — the
-    dispatcher is fail-open — so `fux doctor` is the only place it surfaces."""
+    dispatcher is fail-open — so `foxx doctor` is the only place it surfaces."""
     _observer(repo, "broken.py", """
 def observe(record):
     raise RuntimeError("always")
@@ -311,15 +311,15 @@ def observe(record):
     assert "broken.py" in out
 
 
-def test_fux_carries_no_knowledge_of_any_subscriber():
+def test_foxx_carries_no_knowledge_of_any_subscriber():
     """SR-OBSERVE decision 8, as a grep over the shipped package.
 
-    🔴 **fux must not learn a consumer's name.** The whole reason the emit
+    🔴 **foxx must not learn a consumer's name.** The whole reason the emit
     design was rejected is that it would have put a cage-shaped path into this
     tree; a mention here would be that decision arriving by drift.
     """
     offenders = []
-    for path in (ROOT / "src" / "fux").rglob("*.py"):
+    for path in (ROOT / "src" / "foxx").rglob("*.py"):
         text = path.read_text(encoding="utf-8", errors="replace").lower()
         for name in ("cage", "langfuse", "helicone", "langsmith"):
             # `cage` as a whole word only — `package`, `cages` in prose and
@@ -329,32 +329,32 @@ def test_fux_carries_no_knowledge_of_any_subscriber():
             if re.search(rf"\b{name}\b", text):
                 offenders.append(f"{path.relative_to(ROOT)}: {name}")
     assert not offenders, (
-        "src/fux/ names a subscriber — SR-OBSERVE decision 8. fux exposes the "
+        "src/foxx/ names a subscriber — SR-OBSERVE decision 8. foxx exposes the "
         "seam and knows nothing about who subscribes:\n  " + "\n  ".join(offenders)
     )
 
 
 # ---------------------------------------------------------------------------
-# W-296 -- `.fux/observers/` exists on demand, never by `fux setup`
+# W-296 -- `.foxx/observers/` exists on demand, never by `foxx setup`
 # ---------------------------------------------------------------------------
 
 
 def test_setup_leaves_no_observers_directory(tmp_path):
-    from fux import setup as setup_mod
+    from foxx import setup as setup_mod
 
     setup_mod.run(tmp_path)
-    assert not (tmp_path / ".fux" / "observers").exists()
+    assert not (tmp_path / ".foxx" / "observers").exists()
 
 
 def test_observers_init_creates_the_directory_and_twice_is_a_no_op(tmp_path):
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
-    (tmp_path / ".fux" / "config").mkdir(parents=True)
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
+    (tmp_path / ".foxx" / "config").mkdir(parents=True)
     config_file(tmp_path, "pii").write_text("", encoding="utf-8")
     first = _run(tmp_path, "observers", "init")
     assert first.returncode == 0, first.stderr
-    readme = tmp_path / ".fux" / "observers" / "README.md"
+    readme = tmp_path / ".foxx" / "observers" / "README.md"
     assert readme.read_bytes() == observe.readme_bytes()
-    assert ".fux/observers/" in first.stdout and "observe(record" in first.stdout
+    assert ".foxx/observers/" in first.stdout and "observe(record" in first.stdout
     readme.write_text("mine\n", encoding="utf-8")
     second = _run(tmp_path, "observers", "init")
     assert second.returncode == 0 and "already present" in second.stdout
@@ -364,15 +364,15 @@ def test_observers_init_creates_the_directory_and_twice_is_a_no_op(tmp_path):
 
 def test_the_shipped_readme_digest_is_registered():
     import hashlib
-    from fux.constants import fixed
+    from foxx.constants import fixed
 
     assert hashlib.sha256(observe.readme_bytes()).hexdigest() in fixed("observe", "shipped_readme_sha256")
 
 
 def test_setup_removes_a_byte_identical_readme_only_scaffold(tmp_path):
-    from fux import setup as setup_mod
+    from foxx import setup as setup_mod
 
-    directory = tmp_path / ".fux" / "observers"
+    directory = tmp_path / ".foxx" / "observers"
     directory.mkdir(parents=True)
     (directory / "README.md").write_bytes(observe.readme_bytes())
     setup_mod.run(tmp_path)
@@ -380,15 +380,15 @@ def test_setup_removes_a_byte_identical_readme_only_scaffold(tmp_path):
 
 
 def test_setup_leaves_an_edited_readme_or_an_observer_alone(tmp_path):
-    from fux import setup as setup_mod
+    from foxx import setup as setup_mod
 
-    edited = tmp_path / "a" / ".fux" / "observers"
+    edited = tmp_path / "a" / ".foxx" / "observers"
     edited.mkdir(parents=True)
     (edited / "README.md").write_bytes(observe.readme_bytes() + b"\nmine\n")
     setup_mod.run(tmp_path / "a")
     assert (edited / "README.md").read_bytes().endswith(b"mine\n")
 
-    withcode = tmp_path / "b" / ".fux" / "observers"
+    withcode = tmp_path / "b" / ".foxx" / "observers"
     withcode.mkdir(parents=True)
     (withcode / "README.md").write_bytes(observe.readme_bytes())
     (withcode / "probe.py").write_text("def observe(r): pass\n", encoding="utf-8")
@@ -397,9 +397,9 @@ def test_setup_leaves_an_edited_readme_or_an_observer_alone(tmp_path):
 
 
 def test_the_doctor_row_points_at_init_when_none_is_installed(tmp_path):
-    from fux import health
+    from foxx import health
 
-    assert "fux observers init" in health._observers(tmp_path).detail
+    assert "foxx observers init" in health._observers(tmp_path).detail
 
 
 def test_an_observer_dropped_into_an_init_created_dir_still_fires(repo):

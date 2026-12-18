@@ -2,7 +2,7 @@
 
 [SR-WORK-ENVIRONMENTS](../records/0052_WORK-environments.md) gives each sibling
 environment one job and states veto condition 1 as *"a tool, test, script or
-filed run reads `fux-playground` after 2026-09-11"*. Its own check is a
+filed run reads `foxx-playground` after 2026-09-11"*. Its own check is a
 `grep -rn` over `src tools tests scripts`, which cannot tell **naming** the
 environment from **reading** it — and both exist here: forty-odd artifacts used
 it as an instrument (now reconciled by W-138) and a dozen genuinely record what
@@ -20,7 +20,7 @@ was measured there before the law.
   blanket permission.
 
 ⚠ **What this does NOT prove, stated rather than discovered.** It reads the name
-`fux-playground`, so `Path.home() / "my_programs" / ("fux-" + "playground")`
+`foxx-playground`, so `Path.home() / "my_programs" / ("foxx-" + "playground")`
 passes, and so does a hard-coded `/Users/…` path that never spells it. It also
 says nothing about **prose** — a README under `tools/` telling a human to run
 something there is caught by Rule B (the file must be named) but its
@@ -35,7 +35,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-NEEDLE = "fux-playground"
+NEEDLE = "foxx-playground"
 ROOTS = ("src", "tools", "tests", "scripts")
 
 _SKIP_DIRS = {"__pycache__", ".venv", "node_modules", ".pytest_cache", ".mypy_cache"}
@@ -46,7 +46,7 @@ _SELF = "tests/test_work_environments.py"
 # reading it. Each one is an argument someone has to make in writing.
 _LITERAL_OK = {
     "tests/test_doc_links.py": (
-        "a link-checker exemption, not a path: `../fux-playground/` is a link "
+        "a link-checker exemption, not a path: `../foxx-playground/` is a link "
         "target the checker must not try to resolve, and README.md points there "
         "deliberately. It opens nothing."
     ),
@@ -56,7 +56,7 @@ _LITERAL_OK = {
 # Rule B: every file under ROOTS that mentions the environment, and why it may.
 _NAMED = {
     # --- history: a measurement that was taken there, recorded where it matters
-    "src/fux/store/reader.py": "a comment recording where the v1-shard trip was measured",
+    "src/foxx/store/reader.py": "a comment recording where the v1-shard trip was measured",
     "tests/store/test_writer_reader.py": "the same measurement, in the test's docstring",
     "tests/test_regression_runs.py": "a docstring naming a past run's corpus",
     "tools/archived-signal-eval/run.py": "a comment attributing a rule to the retired harness",

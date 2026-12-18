@@ -1,7 +1,7 @@
 ---
 type: Compare Doc
 title: "Abstention — which gates decide `answerable`, and how the signals combine"
-description: "Graduates option C of the abstention-gate proposal. fux says `answerable: true` on all 20 blind-authored unanswerable questions because the boolean is false only when nothing scores. Nine candidate mechanisms in two gates — a retrieval gate (IDF-weighted coverage, QPP, graph coherence, identifier hard-fail) and an answer gate (passage co-occurrence, answer-type check, verification floor) — plus C2 and consumer steering. Ruled by Arpit 2026-09-13: the verdict is a GATE CHAIN, never a blended number, and every independent signal is RETURNED as its own field, visibility set in output.toml. Which gates ship, and their floors, is proposed, not accepted."
+description: "Graduates option C of the abstention-gate proposal. foxx says `answerable: true` on all 20 blind-authored unanswerable questions because the boolean is false only when nothing scores. Nine candidate mechanisms in two gates — a retrieval gate (IDF-weighted coverage, QPP, graph coherence, identifier hard-fail) and an answer gate (passage co-occurrence, answer-type check, verification floor) — plus C2 and consumer steering. Ruled by Arpit 2026-09-13: the verdict is a GATE CHAIN, never a blended number, and every independent signal is RETURNED as its own field, visibility set in output.toml. Which gates ship, and their floors, is proposed, not accepted."
 status: decided (Arpit, 2026-09-14, option a)
 timestamp: 2026-09-13T00:00:00Z
 filed: 2026-09-13
@@ -14,7 +14,7 @@ by construction; a floor fitted to the wrong 20 questions is the
 moving-threshold failure in its purest form.
 
 **Graduates:** `proposals/abstention-gate.md` — archived 2026-09-14 in full: C became this doc and W-176; A is gate 9; B is W-176's *abstains k of N* beside every quality number
-option **C** (build abstention, measure in fux-lab). Options **A** and **B**
+option **C** (build abstention, measure in foxx-lab). Options **A** and **B**
 there are untouched by this doc and still owed a ruling.
 **Owning records:** [SR-CONFIDENCE](../../records/0141_confidence.md),
 [SR-REFER-PLANE](../../records/0127_refer-plane.md),
@@ -30,7 +30,7 @@ there are untouched by this doc and still owed a ruling.
 |---|---|
 | **status** | **DECIDED — Arpit ruled option (a) on 2026-09-14: all nine gates, in the order §5 gives, each behind its own flag (default off), each kept or removed on its own §6b row.** Promoted as [W-176 → W-204](../regression/2026-09-22-golden-final-score/FINAL-SCORE.md). The floors stay provisional until the golden key carries enough unanswerable questions (Codex, **2026-09-30**) |
 | **ruled 1** | **the verdict is a gate chain — weakest link — never a blended number.** `answerable` = every gate passed; `band` = how comfortably. One failed gate ⇒ `answerable: false`, and the output names *which* gate and why |
-| **ruled 2** | **every independent signal is returned as its own field** — NQC, clarity, coherence, IDF-coverage, co-occurrence, answer-type — with visibility configured in **`.fux/output.toml`**, the surface the band uses today |
+| **ruled 2** | **every independent signal is returned as its own field** — NQC, clarity, coherence, IDF-coverage, co-occurrence, answer-type — with visibility configured in **`.foxx/output.toml`**, the surface the band uses today |
 | **the order (ruled)** | **1 + 9 now** — no measurement; then **4 + 3** (the u017 class); then **2, 7, 8**; then **5**; **6 after W-161**. One gate per arm, never two |
 | **confidence** | high on the shape; the floors are **unmeasured** and stay provisional until the golden key carries enough unanswerable questions to clear a net of 6 |
 
@@ -187,5 +187,5 @@ measurement. One gate per arm; a gate is kept or removed on its own row.
   engines*, TREC-9 2000 (answer-type matching).
 - Jardine & van Rijsbergen — the cluster hypothesis, 1971.
 - Metzler & Croft — SDM, SIGIR 2005 (the co-occurrence window).
-- Live: [`src/fux/query/confidence.py`](../../src/fux/query/confidence.py);
+- Live: [`src/foxx/query/confidence.py`](../../src/foxx/query/confidence.py);
   the two blind runs above.

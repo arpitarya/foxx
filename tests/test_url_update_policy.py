@@ -1,12 +1,12 @@
-"""`update = auto|never` — whether `fux update` goes out for a URL at all.
+"""`update = auto|never` — whether `foxx update` goes out for a URL at all.
 
 W-113, from Arpit's ruling R-1 (2026-09-05). A URL line could already say
 `fetch=`, `keep=`, `ttl=`, `enrich=` and `archived=` and **could not
 say whether it should be re-fetched**.
 
 🔴 **The boundary these tests exist to hold.** `ttl=` is **ask-time** — it
-bounds how long `fux answer` may cite a document without re-checking it.
-`update=` is **update-time** — whether fux ever goes and looks again. They are
+bounds how long `foxx answer` may cite a document without re-checking it.
+`update=` is **update-time** — whether foxx ever goes and looks again. They are
 different clocks, and `update=` is deliberately not a clock at all.
 
 🔴 **And the saving is not the ETag saving.** `update=never` buys bandwidth by
@@ -20,21 +20,21 @@ from __future__ import annotations
 from l12_fixtures import config_file
 import pytest
 
-from fux.config import UrlSource
-from fux.errors import FuxError
-from fux.acquire import sourcelist, urlsrc
+from foxx.config import UrlSource
+from foxx.errors import FoxxError
+from foxx.acquire import sourcelist, urlsrc
 from l12_fixtures import url_limits, write_config, write_dirs, write_urls
 
 
 def _write_fetcher(root, text, name="mw.py", encoding="utf-8"):
     """Write a fixture fetcher where the resolver looks for it.
 
-    ⚠ **`.fux/fetchers/` is the only place now.** Until 2026-09-20 a fixture
+    ⚠ **`.foxx/fetchers/` is the only place now.** Until 2026-09-20 a fixture
     could put a fetcher anywhere and point `[sources.url] fetcher` at it; that
     key is deleted (W-199 D2) and the directory is fixed, so the fixture creates
-    it rather than relying on `fux setup` having run.
+    it rather than relying on `foxx setup` having run.
     """
-    path = root / ".fux" / "fetchers" / name
+    path = root / ".foxx" / "fetchers" / name
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
     return path
@@ -44,7 +44,7 @@ def _write_fetcher(root, text, name="mw.py", encoding="utf-8"):
 def _source(**overrides):
     """A `UrlSource` as the template's `[sources.url]` states it — every value
     read from the one home (SR-LAW-12), a test's override on top."""
-    from fux import setup as setup_mod
+    from foxx import setup as setup_mod
 
     shipped = setup_mod.template_config()["sources"]
     base = {k: v for k, v in shipped["url"].items() if not isinstance(v, dict)}
@@ -83,16 +83,16 @@ def test_a_line_that_declared_it_beats_the_source_wide_value():
 
 
 def test_an_unknown_value_is_refused_by_the_grammar_naming_the_line():
-    with pytest.raises(FuxError, match=r"list:1: update='sometimes' is not one of auto, never"):
+    with pytest.raises(FoxxError, match=r"list:1: update='sometimes' is not one of auto, never"):
         sourcelist.parse("https://x.test/a update=sometimes fetch=mw decoder=prose", sourcelist.URLS, origin="list")
 
 
 def test_an_unknown_source_wide_value_is_refused_by_the_loader(tmp_path):
-    from fux.config import load
+    from foxx.config import load
 
-    (tmp_path / "fux.toml").write_text('[sources.url]\nupdate = "weekly"\n', encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text('[sources.url]\nupdate = "weekly"\n', encoding="utf-8")
     write_config(tmp_path)  # every other key, so the value check is what fires
-    with pytest.raises(FuxError, match=r'update must be "auto" or "never"'):
+    with pytest.raises(FoxxError, match=r'update must be "auto" or "never"'):
         load(tmp_path)
 
 
@@ -103,15 +103,15 @@ def test_an_absent_source_wide_update_is_refused_not_defaulted_to_auto(tmp_path)
     `[sources.url]` that omits the key is refused by name."""
     import re
 
-    from fux import setup as setup_mod
-    from fux.config import load
+    from foxx import setup as setup_mod
+    from foxx.config import load
 
     assert setup_mod.template_config()["sources"]["url"]["update"] == "auto"
-    (tmp_path / "fux.toml").write_text("[sources.url]\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[sources.url]\n", encoding="utf-8")
     write_config(tmp_path)
-    path = tmp_path / "fux.toml"
+    path = tmp_path / "foxx.toml"
     path.write_text(re.sub(r"(?m)^update\s*=.*\n", "", path.read_text(), count=1))
-    with pytest.raises(FuxError, match=r"(?s)\[sources\.url\] update is missing.*fux doctor --fix"):
+    with pytest.raises(FoxxError, match=r"(?s)\[sources\.url\] update is missing.*foxx doctor --fix"):
         load(tmp_path)
 
 
@@ -127,7 +127,7 @@ def test_a_pinned_url_never_reaches_the_fetcher(tmp_path, monkeypatch):
     at its module level** — a fetcher is free to open a session there. A pinned
     URL must not cause that import, so the skip lives above the grouping.
     """
-    from fux.ingest import run as run_mod
+    from foxx.ingest import run as run_mod
 
     exploded = []
 
@@ -149,7 +149,7 @@ def test_a_pinned_url_is_a_policy_skip_not_an_unfetched_one():
     """`POLICY` means *the declaration did its job*. `UNFETCHED` would say the
     bytes failed to arrive, which puts the URL in front of somebody as a problem
     and, through `enrich/queue.tsv`, in front of the whole team."""
-    from fux.acquire.gitdir import POLICY, UNFETCHED
+    from foxx.acquire.gitdir import POLICY, UNFETCHED
 
     assert POLICY != UNFETCHED
 
@@ -165,7 +165,7 @@ def test_never_plus_keep_false_is_legal():
 
 
 def test_never_plus_keep_true_is_the_coherent_pair():
-    """More offline, with the grain of L5: the bytes are in `.fux/acquired/`,
+    """More offline, with the grain of L5: the bytes are in `.foxx/acquired/`,
     so a fetch that fails or is forbidden verifies against them and reports
     `as-ingested` rather than `unverified`.
 
@@ -180,12 +180,12 @@ def test_never_plus_keep_true_is_the_coherent_pair():
 
 
 def test_doctor_counts_pinned_lines_and_names_the_lossy_ones(tmp_path):
-    from fux import doctor
+    from foxx import doctor
 
     (tmp_path / ".git").mkdir()
-    (tmp_path / "fux.toml").write_text("[sources]\n[sources.url]\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[sources]\n[sources.url]\n", encoding="utf-8")
     write_config(tmp_path)  # every other key from the template (SR-LAW-12)
-    urls = tmp_path / ".fux" / "sources" / "urls"
+    urls = tmp_path / ".foxx" / "sources" / "urls"
     urls.parent.mkdir(parents=True)
     write_urls(tmp_path, "https://x.test/pinned update=never fetch=mw decoder=prose\n"
         "https://x.test/lossy update=never keep=false fetch=mw decoder=prose\n"
@@ -199,25 +199,25 @@ def test_doctor_counts_pinned_lines_and_names_the_lossy_ones(tmp_path):
 
 def test_doctor_says_nothing_when_no_line_is_pinned(tmp_path):
     """A row that fires on every repo is a row people stop reading."""
-    from fux import doctor
+    from foxx import doctor
 
     (tmp_path / ".git").mkdir()
-    (tmp_path / "fux.toml").write_text("[sources]\n[sources.url]\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[sources]\n[sources.url]\n", encoding="utf-8")
     write_config(tmp_path)  # every other key from the template (SR-LAW-12)
-    urls = tmp_path / ".fux" / "sources" / "urls"
+    urls = tmp_path / ".foxx" / "sources" / "urls"
     urls.parent.mkdir(parents=True)
     urls.write_text("https://x.test/live fetch=mw decoder=prose\n", encoding="utf-8")
     assert doctor._pinned_note(tmp_path) == []
 
 
-# -- `fux add --no-update` -------------------------------------------------
+# -- `foxx add --no-update` -------------------------------------------------
 
 
 def test_no_update_records_the_word_never_not_a_boolean():
     """`update=false` would be a fourth spelling of a two-word attribute, and
     the grammar would refuse it — but only at read time, in someone else's
     clone."""
-    from fux.sources import _overrides
+    from foxx.sources import _overrides
 
     class Args:
         no_update = True
@@ -228,12 +228,12 @@ def test_no_update_records_the_word_never_not_a_boolean():
 def test_no_update_is_refused_on_the_dirs_list():
     """The attribute set is closed, and a flag naming an attribute a list does
     not have is someone believing something false about the line they wrote."""
-    from fux.sources import _overrides
+    from foxx.sources import _overrides
 
     class Args:
         no_update = True
 
-    with pytest.raises(FuxError, match=r"--no_update sets `update`, which `dirs` does not have"):
+    with pytest.raises(FoxxError, match=r"--no_update sets `update`, which `dirs` does not have"):
         _overrides(Args(), sourcelist.DIRS)
 
 
@@ -249,22 +249,22 @@ EXPLODING = (
 
 def _repo(tmp_path, urls, fetcher=FAKE):
     tmp_path.mkdir(parents=True, exist_ok=True)
-    (tmp_path / "fux.toml").write_text(
+    (tmp_path / "foxx.toml").write_text(
         "[sources]\n[sources.url]\n"
-        # 🔴 `fux add <url>` resolves a fetcher and REFUSES when nothing
+        # 🔴 `foxx add <url>` resolves a fetcher and REFUSES when nothing
         # matches (W-199 D1) — a fixture repo that means to accept a URL has
         # to say which fetcher reaches it.
         '[sources.url.routes]\n"x.test" = "mw"\n',
         encoding="utf-8",
     )
     _write_fetcher(tmp_path, fetcher)
-    fux = tmp_path / ".fux"
-    (fux / "sources").mkdir(parents=True)
-    write_urls(fux.parent, "\n".join(urls) + "\n")
-    write_dirs(fux.parent, "docs\n")
+    foxx = tmp_path / ".foxx"
+    (foxx / "sources").mkdir(parents=True)
+    write_urls(foxx.parent, "\n".join(urls) + "\n")
+    write_dirs(foxx.parent, "docs\n")
     # SR-PII decision 17: a hand-built repo needs this or every verb refuses.
-    (config_file(fux.parent, "pii")).write_text("", encoding="utf-8")
-    write_config((fux).parent)
+    (config_file(foxx.parent, "pii")).write_text("", encoding="utf-8")
+    write_config((foxx).parent)
     docs = tmp_path / "docs"
     docs.mkdir()
     (docs / "a.md").write_text("# Doc A\n\nrepo body\n", encoding="utf-8")
@@ -278,7 +278,7 @@ def test_ingest_skips_a_pinned_url_without_importing_the_fetcher(tmp_path):
     `fetch_all`'s grouping, `load_fetcher` would execute it and the ingest would
     die — which is the whole class of harm a pinned line exists to avoid.
     """
-    from fux.ingest.run import run
+    from foxx.ingest.run import run
 
     _repo(tmp_path, ["https://x.test/pinned update=never fetch=mw decoder=prose"], fetcher=EXPLODING)
     report = run(tmp_path, refresh_urls=True, full=False)
@@ -289,8 +289,8 @@ def test_ingest_skips_a_pinned_url_without_importing_the_fetcher(tmp_path):
 
 
 def test_a_mixed_list_fetches_the_live_line_and_pins_the_other(tmp_path):
-    from fux import store
-    from fux.ingest.run import run
+    from foxx import store
+    from foxx.ingest.run import run
 
     _repo(tmp_path, ["https://x.test/live fetch=mw decoder=prose", "https://x.test/pinned update=never fetch=mw decoder=prose"])
     run(tmp_path, refresh_urls=True, full=False)
@@ -308,8 +308,8 @@ def test_pinning_a_url_AFTER_it_was_indexed_keeps_its_record(tmp_path):
     fetched — so a URL that stops being fetched keeps the record it already has.
     A narrower keying would turn `update=never` into a delayed deletion.
     """
-    from fux import store
-    from fux.ingest.run import run
+    from foxx import store
+    from foxx.ingest.run import run
 
     root = _repo(tmp_path, ["https://x.test/doc fetch=mw decoder=prose"])
     run(root, refresh_urls=True, full=False)
@@ -324,8 +324,8 @@ def test_pinning_a_url_AFTER_it_was_indexed_keeps_its_record(tmp_path):
 def test_a_corpus_that_declares_nothing_is_byte_identical(tmp_path):
     """The committed-file guarantee: silence resolves to today's behaviour, so
     adding this attribute moved no existing repo."""
-    from fux import store
-    from fux.ingest.run import run
+    from foxx import store
+    from foxx.ingest.run import run
 
     a = _repo(tmp_path / "a", ["https://x.test/doc fetch=mw decoder=prose"])
     b = _repo(tmp_path / "b", ["https://x.test/doc update=auto fetch=mw decoder=prose"])
@@ -340,14 +340,14 @@ def test_a_corpus_that_declares_nothing_is_byte_identical(tmp_path):
 def test_the_add_that_writes_a_pinned_line_still_fetches_it_once(tmp_path):
     """SR-SOURCES decision 14, which the code contradicted for six days.
 
-    `fux add <URL> --no-update` wrote the line, fetched nothing and exited 1
+    `foxx add <URL> --no-update` wrote the line, fetched nothing and exited 1
     saying *the fetch failed* — because the pin filter ran above the fetch and
     did not know an add was in progress. `--help` and the CHANGELOG both
     promised the one fetch; a pin freezes a document and cannot freeze one
     that was never fetched.
     """
-    from fux import store
-    from fux.ingest.run import run
+    from foxx import store
+    from foxx.ingest.run import run
 
     _repo(tmp_path, ["https://x.test/pinned update=never fetch=mw decoder=prose"])
     report = run(tmp_path, refresh_urls=True, first_fetch={"https://x.test/pinned"}, full=False)
@@ -358,8 +358,8 @@ def test_the_add_that_writes_a_pinned_line_still_fetches_it_once(tmp_path):
 
 def test_the_exemption_is_that_url_and_no_other(tmp_path):
     """One add, one fetch. A second pinned line in the same list stays frozen."""
-    from fux import store
-    from fux.ingest.run import run
+    from foxx import store
+    from foxx.ingest.run import run
 
     _repo(
         tmp_path,
@@ -374,7 +374,7 @@ def test_the_exemption_is_that_url_and_no_other(tmp_path):
 
 def test_a_later_run_pins_the_line_the_add_fetched(tmp_path):
     """The flag governs every run after — including `--all` and `--full`."""
-    from fux.ingest.run import run
+    from foxx.ingest.run import run
 
     _repo(tmp_path, ["https://x.test/pinned update=never fetch=mw decoder=prose"])
     run(tmp_path, refresh_urls=True, first_fetch={"https://x.test/pinned"}, full=False)
@@ -389,7 +389,7 @@ def test_cmd_add_passes_the_url_it_just_wrote_and_nothing_else():
     caller passing a wider set would re-open the hole quietly."""
     import inspect
 
-    from fux import sources
+    from foxx import sources
 
     body = inspect.getsource(sources)
     assert body.count("first_fetch=") == 3, (

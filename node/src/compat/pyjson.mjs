@@ -1,6 +1,6 @@
 /** CPython's `json.dumps`, for the bytes the derived plane is made of.
  *
- * W-242 Tier 2: a Node-built `.fux/runtime/` must equal a Python-built one byte
+ * W-242 Tier 2: a Node-built `.foxx/runtime/` must equal a Python-built one byte
  * for byte, and `JSON.stringify` differs from `json.dumps` in three ways that
  * matter here:
  *

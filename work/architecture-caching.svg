@@ -10,8 +10,8 @@
 <path d="M0,0 L10,5 L0,10" fill="none" stroke="#c2410c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
 </defs>
 <rect width="1180" height="1930" fill="#fcfcfb"/>
-<text x="46" y="52" font-size="23" fill="#14181f" font-weight="600">Caching in fux -- one plane, two writers, two readers</text>
-<text x="46" y="76" font-size="13" fill="#626b78">No new cache. Python's .fux/runtime/ IS the shared cache; Node reads it and builds it</text>
+<text x="46" y="52" font-size="23" fill="#14181f" font-weight="600">Caching in foxx -- one plane, two writers, two readers</text>
+<text x="46" y="76" font-size="13" fill="#626b78">No new cache. Python's .foxx/runtime/ IS the shared cache; Node reads it and builds it</text>
 <text x="46" y="94" font-size="13" fill="#626b78">byte for byte. W-242: all three tiers BUILT and closed 2026-10-03.</text>
 <rect x="800" y="34" width="340" height="74" rx="8" fill="#ffffff" stroke="#c9cfd8" stroke-width="1.4"/>
 <rect x="812" y="44" width="11" height="11" rx="2.5" fill="#eef3fd" stroke="#3d6df2" stroke-width="1.4"/>
@@ -22,23 +22,23 @@
 <text x="830" y="83" font-size="10.5" fill="#626b78">deliberate asymmetry, not a gap</text>
 <rect x="812" y="89" width="11" height="11" rx="2.5" fill="#f3f4f6" stroke="#8a93a0" stroke-width="1.4"/>
 <text x="830" y="98" font-size="10.5" fill="#626b78">refused, not built, or removed</text>
-<text x="46" y="130" font-size="11" fill="#9aa3af" font-weight="600" letter-spacing="1.1">0 - THE ONLY INPUT: THE COMMITTED INDEX. NOTHING IN .fux/runtime/ FEEDS ANYTHING BUT A QUERY.</text>
+<text x="46" y="130" font-size="11" fill="#9aa3af" font-weight="600" letter-spacing="1.1">0 - THE ONLY INPUT: THE COMMITTED INDEX. NOTHING IN .foxx/runtime/ FEEDS ANYTHING BUT A QUERY.</text>
 <line x1="46" y1="140" x2="1136" y2="140" stroke="#e4e4e0" stroke-width="1"/>
 <rect x="46" y="150" width="700" height="82" rx="10" fill="#eef3fd" stroke="#3d6df2" stroke-width="1.8"/>
-<text x="62" y="172" font-size="12" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">.fux/index/*.jsonl  --  doc-major, COMMITTED  (fux.index.v7)</text>
+<text x="62" y="172" font-size="12" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">.foxx/index/*.jsonl  --  doc-major, COMMITTED  (foxx.index.v7)</text>
 <text x="62" y="190" font-size="10.5" fill="#4a5260">256 shard buckets (constants.toml [index] shards). One line per document: right for git, wrong for querying.</text>
-<text x="62" y="205" font-size="10.5" fill="#4a5260">The build reads these and nothing else (SR-T1-ACCELERATOR d1), so rm -rf .fux/runtime is always safe.</text>
-<text x="62" y="220" font-size="10.5" fill="#8a93a0">Statistics about documents, never the documents (L3). Written by Python's `fux ingest` only.</text>
+<text x="62" y="205" font-size="10.5" fill="#4a5260">The build reads these and nothing else (SR-T1-ACCELERATOR d1), so rm -rf .foxx/runtime is always safe.</text>
+<text x="62" y="220" font-size="10.5" fill="#8a93a0">Statistics about documents, never the documents (L3). Written by Python's `foxx ingest` only.</text>
 <text x="46" y="268" font-size="11" fill="#9aa3af" font-weight="600" letter-spacing="1.1">1 - TWO WRITERS, ONE LOCK, ONE OUTPUT</text>
 <line x1="46" y1="278" x2="1136" y2="278" stroke="#e4e4e0" stroke-width="1"/>
 <rect x="46" y="290" width="520" height="96" rx="10" fill="#eaf7f0" stroke="#1d8a5e" stroke-width="1.8"/>
-<text x="62" y="312" font-size="12" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">Python  fux build  /  fux ingest</text>
+<text x="62" y="312" font-size="12" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">Python  foxx build  /  foxx ingest</text>
 <text x="62" y="330" font-size="10.5" fill="#4a5260">derive/_build.py (511 lines) -- the reference writer. Asserts both raw-byte</text>
 <text x="62" y="345" font-size="10.5" fill="#4a5260">invariants per record (d7) and refuses to build rather than write a plane the</text>
 <text x="62" y="360" font-size="10.5" fill="#4a5260">scan could disagree with. ingest builds it too; --no-accelerator leaves it alone.</text>
 <text x="62" y="377" font-size="10.5" fill="#8a93a0">The stamp is written LAST, after every other file.</text>
 <rect x="616" y="290" width="520" height="96" rx="10" fill="#eef3fd" stroke="#3d6df2" stroke-width="1.8"/>
-<text x="632" y="312" font-size="12" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">Node  fux build          (W-242 Tier 2, built 2026-10-03)</text>
+<text x="632" y="312" font-size="12" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">Node  foxx build          (W-242 Tier 2, built 2026-10-03)</text>
 <text x="632" y="330" font-size="10.5" fill="#4a5260">node/src/derive/build.mjs (330 lines) -- _build.py's twin; every serializer is</text>
 <text x="632" y="345" font-size="10.5" fill="#4a5260">json.dumps reproduced in compat/pyjson.mjs. Same input, same invariants, same</text>
 <text x="632" y="360" font-size="10.5" fill="#4a5260">refusals, same write order. Node's first and only write verb. No read verb builds.</text>
@@ -46,7 +46,7 @@
 <path d="M396,230 L396,288" fill="none" stroke="#8a93a0" stroke-width="1.8" marker-end="url(#m)" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M746,189 L880,189 L880,288" fill="none" stroke="#8a93a0" stroke-width="1.8" marker-end="url(#m)" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="330" y="416" width="520" height="80" rx="10" fill="#eef3fd" stroke="#3d6df2" stroke-width="1.8"/>
-<text x="346" y="438" font-size="12" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">.fux/runtime/write.lock</text>
+<text x="346" y="438" font-size="12" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">.foxx/runtime/write.lock</text>
 <text x="346" y="456" font-size="10.5" fill="#4a5260">O_CREAT|O_EXCL, body {"pid": N} (SR-LOCKS). maintain/runner.py and runner.mjs (narrowed to</text>
 <text x="346" y="471" font-size="10.5" fill="#4a5260">acquire). One writer at a time, whichever runtime: a Python ingest and a Node build exclude</text>
 <text x="346" y="486" font-size="10.5" fill="#4a5260">each other. A malformed lock reads as HELD; nothing breaks a lock automatically.</text>
@@ -56,7 +56,7 @@
 <text x="876" y="467" font-size="10.5" fill="#1d8a5e" font-weight="600">every file except stamp.json -- this repo,</text>
 <text x="876" y="482" font-size="10.5" fill="#1d8a5e" font-weight="600">rung-01000, rung-10000, the adversarial index.</text>
 <path d="M590,496 L590,526" fill="none" stroke="#3d6df2" stroke-width="1.8" marker-end="url(#a)" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="46" y="546" font-size="11" fill="#9aa3af" font-weight="600" letter-spacing="1.1">2 - THE PLANE: .fux/runtime/  --  GITIGNORED, DISPOSABLE. PYTHON'S LAYOUT IS THE CONTRACT; W-242 MOVED NO FILE  (fux.runtime.v9)</text>
+<text x="46" y="546" font-size="11" fill="#9aa3af" font-weight="600" letter-spacing="1.1">2 - THE PLANE: .foxx/runtime/  --  GITIGNORED, DISPOSABLE. PYTHON'S LAYOUT IS THE CONTRACT; W-242 MOVED NO FILE  (foxx.runtime.v9)</text>
 <line x1="46" y1="556" x2="1136" y2="556" stroke="#e4e4e0" stroke-width="1"/>
 <rect x="46" y="568" width="1090" height="300" rx="10" fill="#fcfdff" stroke="#3d6df2" stroke-width="1.8"/>
 <rect x="62" y="584" width="344" height="64" rx="8" fill="#ffffff" stroke="#3d6df2" stroke-width="1.4"/>
@@ -90,7 +90,7 @@
 <text x="790" y="788" font-size="10.5" fill="#4a5260">[size, mtime_ns] per shard. WRITTEN LAST. The freshness key;</text>
 <text x="790" y="803" font-size="10.5" fill="#4a5260">the one file excluded from byte-identity</text>
 <text x="62" y="840" font-size="10.5" fill="#8a93a0">Candidates and statistics only -- never a score. Both readers hand what they read to the same rank(), so the plane can make a query fast and cannot make it different.</text>
-<text x="62" y="856" font-size="10.5" fill="#8a93a0">Beside the plane under runtime/, not part of it: write.lock, fetch-cache/, ingest-log.jsonl, inspect/, trace/, and CACHEDIR.TAG (SR-CACHEDIR-TAG) -- which Node's store/fuxdir.mjs writes too.</text>
+<text x="62" y="856" font-size="10.5" fill="#8a93a0">Beside the plane under runtime/, not part of it: write.lock, fetch-cache/, ingest-log.jsonl, inspect/, trace/, and CACHEDIR.TAG (SR-CACHEDIR-TAG) -- which Node's store/foxxdir.mjs writes too.</text>
 <text x="46" y="894" font-size="11" fill="#9aa3af" font-weight="600" letter-spacing="1.1">3 - TWO READERS, ONE FRESHNESS TEST  --  the test is also the graph plane's (d19)</text>
 <line x1="46" y1="904" x2="1136" y2="904" stroke="#e4e4e0" stroke-width="1"/>
 <text x="306" y="916" font-size="11.5" fill="#1d8a5e" font-weight="600" text-anchor="middle">PYTHON</text>
@@ -162,14 +162,14 @@
 <text x="338" y="1415" font-size="10.5" fill="#4a5260">refer/fetchcache.py, 183 lines.</text>
 <rect x="598" y="1330" width="262" height="128" rx="10" fill="#eef3fd" stroke="#3d6df2" stroke-width="1.8"/>
 <text x="614" y="1352" font-size="12" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">acquired/objects/</text>
-<text x="614" y="1370" font-size="10.5" fill="#4a5260">Retained URL bytes (.fux/acquired/).</text>
+<text x="614" y="1370" font-size="10.5" fill="#4a5260">Retained URL bytes (.foxx/acquired/).</text>
 <text x="614" y="1385" font-size="10.5" fill="#4a5260">Node reads them for `as-ingested`;</text>
 <text x="614" y="1400" font-size="10.5" fill="#4a5260">nothing re-fetches. Not rebuildable</text>
 <text x="614" y="1415" font-size="10.5" fill="#4a5260">-- only re-acquirable (SR-ACQUIRED).</text>
 <rect x="874" y="1330" width="262" height="128" rx="10" fill="#eef3fd" stroke="#3d6df2" stroke-width="1.8"/>
 <text x="890" y="1352" font-size="12" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">the resident index</text>
-<text x="890" y="1370" font-size="10.5" fill="#4a5260">fux mcp + fux serve (store/resident.py)</text>
-<text x="890" y="1385" font-size="10.5" fill="#4a5260">and Node's fux mcp (Resident) hold the</text>
+<text x="890" y="1370" font-size="10.5" fill="#4a5260">foxx mcp + foxx serve (store/resident.py)</text>
+<text x="890" y="1385" font-size="10.5" fill="#4a5260">and Node's foxx mcp (Resident) hold the</text>
 <text x="890" y="1400" font-size="10.5" fill="#4a5260">loaded INPUT across calls, keyed on the</text>
 <text x="890" y="1415" font-size="10.5" fill="#4a5260">stamp digest + every shard's size and</text>
 <text x="890" y="1430" font-size="10.5" fill="#4a5260">mtime_ns, re-keyed before every call.</text>
@@ -197,7 +197,7 @@
 <text x="614" y="1565" font-size="10.5" fill="#4a5260">verb builds -- a read verb that builds</text>
 <text x="614" y="1580" font-size="10.5" fill="#4a5260">is a writer (SR-LOCKS d2). A missing</text>
 <text x="614" y="1595" font-size="10.5" fill="#4a5260">plane is a scan, not a side effect;</text>
-<text x="614" y="1610" font-size="10.5" fill="#4a5260">`fux doctor` says `fux build`.</text>
+<text x="614" y="1610" font-size="10.5" fill="#4a5260">`foxx doctor` says `foxx build`.</text>
 <rect x="874" y="1510" width="262" height="128" rx="10" fill="#eef3fd" stroke="#3d6df2" stroke-width="1.8"/>
 <text x="890" y="1532" font-size="12" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">Fork A  graph.json in Node</text>
 <text x="890" y="1550" font-size="10.5" fill="#4a5260">RULED YES 2026-10-04, BUILT (W-259).</text>
@@ -214,10 +214,10 @@
 <text x="62" y="1748" font-size="11" fill="#4a5260">build lane:   diff -r  Node-built  vs  Python-built, excluding stamp.json  --  then each runtime answers from the OTHER's plane at 0 discordant</text>
 <text x="62" y="1764" font-size="11" fill="#4a5260">unit binds:   one .idx fixture (tests/derive/idx-fixture.*) read by both suites  ·  a shard-read counter (node/test/shard-reads.test.mjs)  ·  graph.json keeps ensure_ascii +</text>
 <text x="62" y="1780" font-size="11" fill="#4a5260">insertion order, the rest sort keys  ·  node/test/graph-read.test.mjs, read vs rebuild  ·  node/test/resident.test.mjs holds the resident key</text>
-<text x="62" y="1800" font-size="11" fill="#c2410c">The arm NEVER takes Node's graph.json read: FUX_GRAPH_REBUILD=1 on every Node child (tests/test_differential_arm.py fails a spawn without it), and every CI arm job runs `fux build` first.</text>
+<text x="62" y="1800" font-size="11" fill="#c2410c">The arm NEVER takes Node's graph.json read: FOXX_GRAPH_REBUILD=1 on every Node child (tests/test_differential_arm.py fails a spawn without it), and every CI arm job runs `foxx build` first.</text>
 <line x1="46" y1="1844" x2="1136" y2="1844" stroke="#e4e4e0" stroke-width="1"/>
 <text x="46" y="1862" font-size="10.5" fill="#8a93a0">Drawn from the code, 2026-10-05. derive/_build.py, derive/accel.py, derive/format.py, node/src/derive/{build,accel,format}.mjs, node/src/store/reader.mjs, maintain/runner.{py,mjs}, graph/plane.{py,mjs},</text>
-<text x="46" y="1878" font-size="10.5" fill="#8a93a0">store/resident.py, src/fux/constants.toml [runtime], CHANGELOG.md (3.0.0-alpha.10 + Unreleased). Authority: SR-T1-ACCELERATOR (records/0110_accelerator.md) d18-19 · SR-NODE-SEARCH (0153) d9, d24 ·</text>
+<text x="46" y="1878" font-size="10.5" fill="#8a93a0">store/resident.py, src/foxx/constants.toml [runtime], CHANGELOG.md (3.0.0-alpha.10 + Unreleased). Authority: SR-T1-ACCELERATOR (records/0110_accelerator.md) d18-19 · SR-NODE-SEARCH (0153) d9, d24 ·</text>
 <text x="46" y="1894" font-size="10.5" fill="#8a93a0">SR-CACHE (0131) d13 · SR-LOCKS (0140) · SR-RUNTIME-MANIFEST (0123) · SR-RUNTIME-STAMP (0124) · SR-RUNTIME-STATS (0125) · SR-CACHEDIR-TAG (0121) · SR-MCP (0136) d13.</text>
 <text x="46" y="1910" font-size="10.5" fill="#8a93a0">Sibling: architecture-two-readers.svg (search in Python vs Node, component for component).</text>
 </svg>

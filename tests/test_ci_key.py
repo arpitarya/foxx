@@ -31,18 +31,18 @@ WORKFLOWS = ROOT / ".github" / "workflows"
 @pytest.mark.parametrize("path", [
     "work/WORKLOG.md", "work/regression/x/evidence/rows.jsonl", "docs/index.md",
     "CHANGELOG.md", "README.md", "CLAUDE.md", "records/0063_WORK-release.md",
-    ".claude/skills/fux-usage/SKILL.md",
+    ".claude/skills/foxx-usage/SKILL.md",
 ])
 def test_inert_paths(path: str) -> None:
     assert ci_key.inert(path)
 
 
 @pytest.mark.parametrize("path", [
-    # Markdown a test or `fux setup` reads byte-for-byte is code.
-    "src/fux/templates/agents/INSPECT-SKILL.md", "node/README.md",
+    # Markdown a test or `foxx setup` reads byte-for-byte is code.
+    "src/foxx/templates/agents/INSPECT-SKILL.md", "node/README.md",
     "tests/fixtures/doc.md", "tests_e2e/fixtures/a.md",
     # The committed index is the arm's corpus.
-    ".fux/index/00.jsonl", ".fux/config/tune.toml",
+    ".foxx/index/00.jsonl", ".foxx/config/tune.toml",
     # Not Markdown, so not inert, even beside Markdown.
     "records/RULE-SINCE", ".github/workflows/ci.yml", "scripts/ci-key.py",
     # 🔴 The exclude-list promise: a folder nobody has heard of is code.
@@ -122,7 +122,7 @@ def test_every_full_job_goes_through_the_verdict_and_saves_only_its_own_key() ->
         # Every `run:` step after the lookup must be guarded by the hit.
         steps = body.split("id: verdict", 1)[1].split("\n      - ")
         for step in steps[1:]:
-            if "run:" in step or "setup-fux" in step:
+            if "run:" in step or "setup-foxx" in step:
                 assert "steps.verdict.outputs.hit != 'true'" in step, f"{job}: unguarded step\n{step}"
 
 
@@ -160,8 +160,8 @@ def test_wheel_inert_paths(path: str) -> None:
 
 
 @pytest.mark.parametrize("path", [
-    "src/fux/cli.py", "src/fux/templates/agents/x.md", "node/src/index.mjs",
-    "packages/fux-decoder-pdf/pyproject.toml", "packages/fux-core/README.md",
+    "src/foxx/cli.py", "src/foxx/templates/agents/x.md", "node/src/index.mjs",
+    "packages/foxx-decoder-pdf/pyproject.toml", "packages/foxx-core/README.md",
     "pyproject.toml", "README.md", "LICENSE", "records/README.md", "newdir/x.txt",
 ])
 def test_wheel_input_paths(path: str) -> None:

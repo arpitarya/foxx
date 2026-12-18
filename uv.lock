@@ -4,25 +4,25 @@ requires-python = ">=3.12"
 
 [manifest]
 members = [
-    "fux-core",
-    "fux-decoder-config",
-    "fux-decoder-drawio",
-    "fux-decoder-html",
-    "fux-decoder-image",
-    "fux-decoder-json",
-    "fux-decoder-mail",
-    "fux-decoder-office",
-    "fux-decoder-pdf",
-    "fux-decoder-rtf",
-    "fux-decoder-sheet",
-    "fux-decoder-svg",
-    "fux-decoder-xml",
-    "fux-engine",
-    "fux-extension-table",
-    "fux-fetcher-cdp",
-    "fux-fetcher-http",
-    "fux-reader",
-    "fux-writer",
+    "foxx-core",
+    "foxx-decoder-config",
+    "foxx-decoder-drawio",
+    "foxx-decoder-html",
+    "foxx-decoder-image",
+    "foxx-decoder-json",
+    "foxx-decoder-mail",
+    "foxx-decoder-office",
+    "foxx-decoder-pdf",
+    "foxx-decoder-rtf",
+    "foxx-decoder-sheet",
+    "foxx-decoder-svg",
+    "foxx-decoder-xml",
+    "foxx",
+    "foxx-extension-table",
+    "foxx-fetcher-cdp",
+    "foxx-fetcher-http",
+    "foxx-reader",
+    "foxx-writer",
 ]
 
 [[package]]
@@ -44,195 +44,195 @@ wheels = [
 ]
 
 [[package]]
-name = "fux-core"
-source = { editable = "packages/fux-core" }
+name = "foxx-core"
+source = { editable = "packages/foxx-core" }
 
 [[package]]
-name = "fux-decoder-config"
+name = "foxx-decoder-config"
 version = "5.1.1"
-source = { editable = "packages/fux-decoder-config" }
+source = { editable = "packages/foxx-decoder-config" }
 dependencies = [
-    { name = "fux-core" },
-    { name = "fux-decoder-json" },
+    { name = "foxx-core" },
+    { name = "foxx-decoder-json" },
 ]
 
 [package.metadata]
 requires-dist = [
-    { name = "fux-core", editable = "packages/fux-core" },
-    { name = "fux-decoder-json", editable = "packages/fux-decoder-json" },
+    { name = "foxx-core", editable = "packages/foxx-core" },
+    { name = "foxx-decoder-json", editable = "packages/foxx-decoder-json" },
 ]
 
 [[package]]
-name = "fux-decoder-drawio"
+name = "foxx-decoder-drawio"
 version = "5.1.1"
-source = { editable = "packages/fux-decoder-drawio" }
+source = { editable = "packages/foxx-decoder-drawio" }
 dependencies = [
-    { name = "fux-core" },
-    { name = "fux-decoder-html" },
+    { name = "foxx-core" },
+    { name = "foxx-decoder-html" },
 ]
 
 [package.metadata]
 requires-dist = [
-    { name = "fux-core", editable = "packages/fux-core" },
-    { name = "fux-decoder-html", editable = "packages/fux-decoder-html" },
+    { name = "foxx-core", editable = "packages/foxx-core" },
+    { name = "foxx-decoder-html", editable = "packages/foxx-decoder-html" },
 ]
 
 [[package]]
-name = "fux-decoder-html"
+name = "foxx-decoder-html"
 version = "5.1.1"
-source = { editable = "packages/fux-decoder-html" }
+source = { editable = "packages/foxx-decoder-html" }
 dependencies = [
-    { name = "fux-core" },
-    { name = "fux-extension-table" },
+    { name = "foxx-core" },
+    { name = "foxx-extension-table" },
 ]
 
 [package.metadata]
 requires-dist = [
-    { name = "fux-core", editable = "packages/fux-core" },
-    { name = "fux-extension-table", editable = "packages/fux-extension-table" },
+    { name = "foxx-core", editable = "packages/foxx-core" },
+    { name = "foxx-extension-table", editable = "packages/foxx-extension-table" },
 ]
 
 [[package]]
-name = "fux-decoder-image"
+name = "foxx-decoder-image"
 version = "5.1.1"
-source = { editable = "packages/fux-decoder-image" }
+source = { editable = "packages/foxx-decoder-image" }
 dependencies = [
-    { name = "fux-core" },
+    { name = "foxx-core" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "fux-core", editable = "packages/fux-core" }]
+requires-dist = [{ name = "foxx-core", editable = "packages/foxx-core" }]
 
 [[package]]
-name = "fux-decoder-json"
+name = "foxx-decoder-json"
 version = "5.1.1"
-source = { editable = "packages/fux-decoder-json" }
+source = { editable = "packages/foxx-decoder-json" }
 dependencies = [
-    { name = "fux-core" },
+    { name = "foxx-core" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "fux-core", editable = "packages/fux-core" }]
+requires-dist = [{ name = "foxx-core", editable = "packages/foxx-core" }]
 
 [[package]]
-name = "fux-decoder-mail"
+name = "foxx-decoder-mail"
 version = "5.1.1"
-source = { editable = "packages/fux-decoder-mail" }
+source = { editable = "packages/foxx-decoder-mail" }
 dependencies = [
-    { name = "fux-core" },
-    { name = "fux-decoder-html" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "fux-core", editable = "packages/fux-core" },
-    { name = "fux-decoder-html", editable = "packages/fux-decoder-html" },
-]
-
-[[package]]
-name = "fux-decoder-office"
-version = "5.1.1"
-source = { editable = "packages/fux-decoder-office" }
-dependencies = [
-    { name = "fux-core" },
-    { name = "fux-extension-table" },
+    { name = "foxx-core" },
+    { name = "foxx-decoder-html" },
 ]
 
 [package.metadata]
 requires-dist = [
-    { name = "fux-core", editable = "packages/fux-core" },
-    { name = "fux-extension-table", editable = "packages/fux-extension-table" },
+    { name = "foxx-core", editable = "packages/foxx-core" },
+    { name = "foxx-decoder-html", editable = "packages/foxx-decoder-html" },
 ]
 
 [[package]]
-name = "fux-decoder-pdf"
+name = "foxx-decoder-office"
 version = "5.1.1"
-source = { editable = "packages/fux-decoder-pdf" }
+source = { editable = "packages/foxx-decoder-office" }
 dependencies = [
-    { name = "fux-core" },
-]
-
-[package.metadata]
-requires-dist = [{ name = "fux-core", editable = "packages/fux-core" }]
-
-[[package]]
-name = "fux-decoder-rtf"
-version = "5.1.1"
-source = { editable = "packages/fux-decoder-rtf" }
-dependencies = [
-    { name = "fux-core" },
-]
-
-[package.metadata]
-requires-dist = [{ name = "fux-core", editable = "packages/fux-core" }]
-
-[[package]]
-name = "fux-decoder-sheet"
-version = "5.1.1"
-source = { editable = "packages/fux-decoder-sheet" }
-dependencies = [
-    { name = "fux-core" },
-    { name = "fux-extension-table" },
+    { name = "foxx-core" },
+    { name = "foxx-extension-table" },
 ]
 
 [package.metadata]
 requires-dist = [
-    { name = "fux-core", editable = "packages/fux-core" },
-    { name = "fux-extension-table", editable = "packages/fux-extension-table" },
+    { name = "foxx-core", editable = "packages/foxx-core" },
+    { name = "foxx-extension-table", editable = "packages/foxx-extension-table" },
 ]
 
 [[package]]
-name = "fux-decoder-svg"
+name = "foxx-decoder-pdf"
 version = "5.1.1"
-source = { editable = "packages/fux-decoder-svg" }
+source = { editable = "packages/foxx-decoder-pdf" }
 dependencies = [
-    { name = "fux-core" },
+    { name = "foxx-core" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "fux-core", editable = "packages/fux-core" }]
+requires-dist = [{ name = "foxx-core", editable = "packages/foxx-core" }]
 
 [[package]]
-name = "fux-decoder-xml"
+name = "foxx-decoder-rtf"
 version = "5.1.1"
-source = { editable = "packages/fux-decoder-xml" }
+source = { editable = "packages/foxx-decoder-rtf" }
 dependencies = [
-    { name = "fux-core" },
-    { name = "fux-decoder-json" },
+    { name = "foxx-core" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "foxx-core", editable = "packages/foxx-core" }]
+
+[[package]]
+name = "foxx-decoder-sheet"
+version = "5.1.1"
+source = { editable = "packages/foxx-decoder-sheet" }
+dependencies = [
+    { name = "foxx-core" },
+    { name = "foxx-extension-table" },
 ]
 
 [package.metadata]
 requires-dist = [
-    { name = "fux-core", editable = "packages/fux-core" },
-    { name = "fux-decoder-json", editable = "packages/fux-decoder-json" },
+    { name = "foxx-core", editable = "packages/foxx-core" },
+    { name = "foxx-extension-table", editable = "packages/foxx-extension-table" },
 ]
 
 [[package]]
-name = "fux-engine"
+name = "foxx-decoder-svg"
+version = "5.1.1"
+source = { editable = "packages/foxx-decoder-svg" }
+dependencies = [
+    { name = "foxx-core" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "foxx-core", editable = "packages/foxx-core" }]
+
+[[package]]
+name = "foxx-decoder-xml"
+version = "5.1.1"
+source = { editable = "packages/foxx-decoder-xml" }
+dependencies = [
+    { name = "foxx-core" },
+    { name = "foxx-decoder-json" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "foxx-core", editable = "packages/foxx-core" },
+    { name = "foxx-decoder-json", editable = "packages/foxx-decoder-json" },
+]
+
+[[package]]
+name = "foxx"
 source = { editable = "." }
 dependencies = [
-    { name = "fux-core" },
-    { name = "fux-reader" },
-    { name = "fux-writer" },
+    { name = "foxx-core" },
+    { name = "foxx-reader" },
+    { name = "foxx-writer" },
 ]
 
 [package.optional-dependencies]
 dev = [
-    { name = "fux-decoder-config" },
-    { name = "fux-decoder-drawio" },
-    { name = "fux-decoder-html" },
-    { name = "fux-decoder-image" },
-    { name = "fux-decoder-json" },
-    { name = "fux-decoder-mail" },
-    { name = "fux-decoder-office" },
-    { name = "fux-decoder-pdf" },
-    { name = "fux-decoder-rtf" },
-    { name = "fux-decoder-sheet" },
-    { name = "fux-decoder-svg" },
-    { name = "fux-decoder-xml" },
-    { name = "fux-extension-table" },
-    { name = "fux-fetcher-cdp" },
-    { name = "fux-fetcher-http" },
+    { name = "foxx-decoder-config" },
+    { name = "foxx-decoder-drawio" },
+    { name = "foxx-decoder-html" },
+    { name = "foxx-decoder-image" },
+    { name = "foxx-decoder-json" },
+    { name = "foxx-decoder-mail" },
+    { name = "foxx-decoder-office" },
+    { name = "foxx-decoder-pdf" },
+    { name = "foxx-decoder-rtf" },
+    { name = "foxx-decoder-sheet" },
+    { name = "foxx-decoder-svg" },
+    { name = "foxx-decoder-xml" },
+    { name = "foxx-extension-table" },
+    { name = "foxx-fetcher-cdp" },
+    { name = "foxx-fetcher-http" },
     { name = "hatchling" },
     { name = "pytest" },
     { name = "pytest-xdist" },
@@ -240,24 +240,24 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "fux-core", editable = "packages/fux-core" },
-    { name = "fux-decoder-config", marker = "extra == 'dev'", editable = "packages/fux-decoder-config" },
-    { name = "fux-decoder-drawio", marker = "extra == 'dev'", editable = "packages/fux-decoder-drawio" },
-    { name = "fux-decoder-html", marker = "extra == 'dev'", editable = "packages/fux-decoder-html" },
-    { name = "fux-decoder-image", marker = "extra == 'dev'", editable = "packages/fux-decoder-image" },
-    { name = "fux-decoder-json", marker = "extra == 'dev'", editable = "packages/fux-decoder-json" },
-    { name = "fux-decoder-mail", marker = "extra == 'dev'", editable = "packages/fux-decoder-mail" },
-    { name = "fux-decoder-office", marker = "extra == 'dev'", editable = "packages/fux-decoder-office" },
-    { name = "fux-decoder-pdf", marker = "extra == 'dev'", editable = "packages/fux-decoder-pdf" },
-    { name = "fux-decoder-rtf", marker = "extra == 'dev'", editable = "packages/fux-decoder-rtf" },
-    { name = "fux-decoder-sheet", marker = "extra == 'dev'", editable = "packages/fux-decoder-sheet" },
-    { name = "fux-decoder-svg", marker = "extra == 'dev'", editable = "packages/fux-decoder-svg" },
-    { name = "fux-decoder-xml", marker = "extra == 'dev'", editable = "packages/fux-decoder-xml" },
-    { name = "fux-extension-table", marker = "extra == 'dev'", editable = "packages/fux-extension-table" },
-    { name = "fux-fetcher-cdp", marker = "extra == 'dev'", editable = "packages/fux-fetcher-cdp" },
-    { name = "fux-fetcher-http", marker = "extra == 'dev'", editable = "packages/fux-fetcher-http" },
-    { name = "fux-reader", editable = "packages/fux-reader" },
-    { name = "fux-writer", editable = "packages/fux-writer" },
+    { name = "foxx-core", editable = "packages/foxx-core" },
+    { name = "foxx-decoder-config", marker = "extra == 'dev'", editable = "packages/foxx-decoder-config" },
+    { name = "foxx-decoder-drawio", marker = "extra == 'dev'", editable = "packages/foxx-decoder-drawio" },
+    { name = "foxx-decoder-html", marker = "extra == 'dev'", editable = "packages/foxx-decoder-html" },
+    { name = "foxx-decoder-image", marker = "extra == 'dev'", editable = "packages/foxx-decoder-image" },
+    { name = "foxx-decoder-json", marker = "extra == 'dev'", editable = "packages/foxx-decoder-json" },
+    { name = "foxx-decoder-mail", marker = "extra == 'dev'", editable = "packages/foxx-decoder-mail" },
+    { name = "foxx-decoder-office", marker = "extra == 'dev'", editable = "packages/foxx-decoder-office" },
+    { name = "foxx-decoder-pdf", marker = "extra == 'dev'", editable = "packages/foxx-decoder-pdf" },
+    { name = "foxx-decoder-rtf", marker = "extra == 'dev'", editable = "packages/foxx-decoder-rtf" },
+    { name = "foxx-decoder-sheet", marker = "extra == 'dev'", editable = "packages/foxx-decoder-sheet" },
+    { name = "foxx-decoder-svg", marker = "extra == 'dev'", editable = "packages/foxx-decoder-svg" },
+    { name = "foxx-decoder-xml", marker = "extra == 'dev'", editable = "packages/foxx-decoder-xml" },
+    { name = "foxx-extension-table", marker = "extra == 'dev'", editable = "packages/foxx-extension-table" },
+    { name = "foxx-fetcher-cdp", marker = "extra == 'dev'", editable = "packages/foxx-fetcher-cdp" },
+    { name = "foxx-fetcher-http", marker = "extra == 'dev'", editable = "packages/foxx-fetcher-http" },
+    { name = "foxx-reader", editable = "packages/foxx-reader" },
+    { name = "foxx-writer", editable = "packages/foxx-writer" },
     { name = "hatchling", marker = "extra == 'dev'", specifier = ">=1.27" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8" },
     { name = "pytest-xdist", marker = "extra == 'dev'", specifier = ">=3" },
@@ -265,45 +265,45 @@ requires-dist = [
 provides-extras = ["dev"]
 
 [[package]]
-name = "fux-extension-table"
+name = "foxx-extension-table"
 version = "5.1.1"
-source = { editable = "packages/fux-extension-table" }
+source = { editable = "packages/foxx-extension-table" }
 dependencies = [
-    { name = "fux-core" },
+    { name = "foxx-core" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "fux-core", editable = "packages/fux-core" }]
+requires-dist = [{ name = "foxx-core", editable = "packages/foxx-core" }]
 
 [[package]]
-name = "fux-fetcher-cdp"
+name = "foxx-fetcher-cdp"
 version = "5.1.1"
-source = { editable = "packages/fux-fetcher-cdp" }
+source = { editable = "packages/foxx-fetcher-cdp" }
 
 [[package]]
-name = "fux-fetcher-http"
+name = "foxx-fetcher-http"
 version = "5.1.1"
-source = { editable = "packages/fux-fetcher-http" }
+source = { editable = "packages/foxx-fetcher-http" }
 
 [[package]]
-name = "fux-reader"
-source = { editable = "packages/fux-reader" }
+name = "foxx-reader"
+source = { editable = "packages/foxx-reader" }
 dependencies = [
-    { name = "fux-core" },
+    { name = "foxx-core" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "fux-core", editable = "packages/fux-core" }]
+requires-dist = [{ name = "foxx-core", editable = "packages/foxx-core" }]
 
 [[package]]
-name = "fux-writer"
-source = { editable = "packages/fux-writer" }
+name = "foxx-writer"
+source = { editable = "packages/foxx-writer" }
 dependencies = [
-    { name = "fux-core" },
+    { name = "foxx-core" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "fux-core", editable = "packages/fux-core" }]
+requires-dist = [{ name = "foxx-core", editable = "packages/foxx-core" }]
 
 [[package]]
 name = "hatchling"

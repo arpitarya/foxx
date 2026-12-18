@@ -26,11 +26,11 @@ none. Below, *changed* means **the ranking moved**, never that it *improved*.
 |---|---|
 | sequence | pre-registration (frozen, sha256 `33a9f3ab…3eca3`) → build → both suites green → capture, 2026-09-30 |
 | engine | worktree at `ee00d0cd` **plus the uncommitted W-237 build**; its code diff is [`evidence/engine.diff`](evidence/engine.diff) (`src/` + `node/src/`, sha256 `82f0014c…fc52d2`), and the hand-offs carry `engine_commit = ee00d0cd+82f0014c`. ⚠ The build commit does not exist yet; whoever commits it records the sha here |
-| source rung | `fux-lab/corpora/golden/rung-01000`. **Not written to** |
-| the copy | `~/my_programs/fux-lab/arms/runs/rg-base/rung-01000`. **No re-ingest** |
-| config repair | `[cli] progress_threshold = 200` added by hand to the copy's `output.toml` (the template's value): since W-239 `fux doctor` reads that key and **cannot start** to write it on a pre-W-239 rung. Then `fux doctor --fix` with the build's engine wrote every other missing key from the templates, `rm3_weight = 0.0` among them, and created `identifiers.toml` and `inspect.toml`. No `[doctype]` table. Diff: [`evidence/doctor-fix.diff`](evidence/doctor-fix.diff) |
+| source rung | `foxx-lab/corpora/golden/rung-01000`. **Not written to** |
+| the copy | `~/my_programs/foxx-lab/arms/runs/rg-base/rung-01000`. **No re-ingest** |
+| config repair | `[cli] progress_threshold = 200` added by hand to the copy's `output.toml` (the template's value): since W-239 `foxx doctor` reads that key and **cannot start** to write it on a pre-W-239 rung. Then `foxx doctor --fix` with the build's engine wrote every other missing key from the templates, `rm3_weight = 0.0` among them, and created `identifiers.toml` and `inspect.toml`. No `[doctype]` table. Diff: [`evidence/doctor-fix.diff`](evidence/doctor-fix.diff) |
 | arm copies | `arms/runs/rg-<w>/rung-01000`, each `cp -a` of the base. `diff -r` (excluding `runtime/`) shows **only `tune.toml`**, and only its `rm3_weight` line |
-| harness | `golden_run.py --sets 4-claude --arm rg-<w> --engine-commit ee00d0cd+82f0014c --fux <worktree>/.venv/bin/fux`, sequential, unchanged |
+| harness | `golden_run.py --sets 4-claude --arm rg-<w> --engine-commit ee00d0cd+82f0014c --foxx <worktree>/.venv/bin/foxx`, sequential, unchanged |
 | questions | 125 per arm; funnel gates on all 125 in every arm |
 
 ## 2 · The build check — `rg-0.0` equals the capture the pool was counted on
@@ -91,14 +91,14 @@ prediction, not a figure this report claims.
 ## 6 · Reproduce
 
 ```bash
-cp -a ~/my_programs/fux-lab/corpora/golden/rung-01000 ~/my_programs/fux-lab/arms/runs/rg-base/rung-01000
-# add `progress_threshold = 200` under [cli] in its .fux/output.toml, then:
-(cd ~/my_programs/fux-lab/arms/runs/rg-base/rung-01000 && <eng>/.venv/bin/fux doctor --fix)
+cp -a ~/my_programs/foxx-lab/corpora/golden/rung-01000 ~/my_programs/foxx-lab/arms/runs/rg-base/rung-01000
+# add `progress_threshold = 200` under [cli] in its .foxx/output.toml, then:
+(cd ~/my_programs/foxx-lab/arms/runs/rg-base/rung-01000 && <eng>/.venv/bin/foxx doctor --fix)
 # each arm: cp -a the base to rg-<w>, set `rm3_weight = <w>`, then:
 python tools/quality-controls/golden_run.py --rung rung-01000 \
-    --tree ~/my_programs/fux-lab/arms/runs/rg-<w>/rung-01000 \
+    --tree ~/my_programs/foxx-lab/arms/runs/rg-<w>/rung-01000 \
     --evidence work/regression/2026-09-30-rm3-grounded/evidence/rg-<w>/rung-01000 \
-    --sets 4-claude --arm rg-<w> --engine-commit <build> --fux <eng>/.venv/bin/fux
+    --sets 4-claude --arm rg-<w> --engine-commit <build> --foxx <eng>/.venv/bin/foxx
 python3 work/regression/2026-09-30-rm3-grounded/evidence/same_ranking.py \
     work/regression/2026-09-30-rm3-grounded/evidence/rg-0.0/rung-01000/handoff-set-4-claude.jsonl
 python3 work/regression/2026-09-30-rm3-grounded/evidence/describe.py

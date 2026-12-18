@@ -1,6 +1,6 @@
 ---
 type: Pre-registration
-description: "The frozen bar for W-144's `b` sweep, ruled (d) by Arpit 2026-09-14. `b ∈ {0.75, 0.6, 0.5, 0.4}` over the three measured families — dump · content · main — with both controls, on the golden ladder and on fux's own tree. Decision rule: the FIRST value netting positive on all three with controls holding, tried in descending order. Written and committed before any number exists."
+description: "The frozen bar for W-144's `b` sweep, ruled (d) by Arpit 2026-09-14. `b ∈ {0.75, 0.6, 0.5, 0.4}` over the three measured families — dump · content · main — with both controls, on the golden ladder and on foxx's own tree. Decision rule: the FIRST value netting positive on all three with controls holding, tried in descending order. Written and committed before any number exists."
 run: 2026-09-15-b-sweep
 item: W-144
 filed: 2026-09-15
@@ -82,10 +82,10 @@ continuation of this one.
 
 | corpus | may it produce the verdict? |
 |---|---|
-| **the golden ladder**, in `fux-lab` | ✅ **yes** — this is the verdict |
-| **fux's own `records/` + `work/` + `docs/`** | ❌ **no.** Reopen-trigger evidence only. This repository is where the hypothesis came from, so it cannot also judge it |
+| **the golden ladder**, in `foxx-lab` | ✅ **yes** — this is the verdict |
+| **foxx's own `records/` + `work/` + `docs/`** | ❌ **no.** Reopen-trigger evidence only. This repository is where the hypothesis came from, so it cannot also judge it |
 
-⚠ **Golden runs local-only** (Arpit, 2026-09-14, W-148 row 1): in `fux-lab`, by
+⚠ **Golden runs local-only** (Arpit, 2026-09-14, W-148 row 1): in `foxx-lab`, by
 hand. Not CI, and there is no corpus on a runner to change that.
 
 ## What this run may NOT do
@@ -113,7 +113,7 @@ The winning `b` ships as the `tune.toml [bm25f]` default, with
 an L3 byte-identity check on the committed index, and two-reader byte equality.
 
 ⚠ **`b` is a `[bm25f]` key, so changing the default changes every consumer's
-ranking on upgrade** unless their `tune.toml` pins it — and `fux setup` writes
+ranking on upgrade** unless their `tune.toml` pins it — and `foxx setup` writes
 the value out in full, so a repo that has run setup keeps `0.75` and a fresh
 clone gets the new one. **That divergence is the thing to state in the
 CHANGELOG**, and it is not a reason to skip the change.

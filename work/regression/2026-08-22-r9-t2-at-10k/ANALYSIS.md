@@ -87,12 +87,12 @@ follows Heaps' law and R3 measured 47 per document.
 **Not done here**, deliberately: changing the generator mid-item would have
 changed the instrument after seeing its output.
 
-### 2. The stray `.fux/` at the fux-lab root is a live trap
+### 2. The stray `.foxx/` at the foxx-lab root is a live trap
 
-`fux setup` in a fresh `2026-08-22-r9-t2/repo/` reported **"nothing to do —
+`foxx setup` in a fresh `2026-08-22-r9-t2/repo/` reported **"nothing to do —
 every consumer-owned file is already here"** and wrote nothing. `find_root()`
-walks up for `fux.toml` **or** `.git`, and the lab root has both — plus a
-`.fux/` left by an earlier session run from the wrong directory. So setup
+walks up for `foxx.toml` **or** `.git`, and the lab root has both — plus a
+`.foxx/` left by an earlier session run from the wrong directory. So setup
 resolved to the lab root, found files there, and correctly did nothing, while
 the environment stayed empty.
 
@@ -101,26 +101,26 @@ the environment stayed empty.
 environment nested inside a git repository is indistinguishable from a
 subdirectory of that repository.
 
-**Repro:** `cd ~/my_programs/fux-lab/<env>/repo && fux setup` with no
-`repo/fux.toml` present. **Workaround used:** write `repo/fux.toml` first.
-**Fix owed:** either `shared/new-env.sh` writes `repo/fux.toml`, or the stray
-`.fux/` and `fux.toml` are removed from the lab root. Both are fux-lab's, not
+**Repro:** `cd ~/my_programs/foxx-lab/<env>/repo && foxx setup` with no
+`repo/foxx.toml` present. **Workaround used:** write `repo/foxx.toml` first.
+**Fix owed:** either `shared/new-env.sh` writes `repo/foxx.toml`, or the stray
+`.foxx/` and `foxx.toml` are removed from the lab root. Both are foxx-lab's, not
 this repo's — filed here because this repo is where the evidence lives.
 
 ### 3. The lab's `setup.sh` pins a stale published wheel
 
-It installs `fux-engine==0.33.0` from PyPI; the current release is `0.35.0` and
+It installs `foxx==0.33.0` from PyPI; the current release is `0.35.0` and
 a tier measurement wants the working tree anyway. Every environment scaffolded
 by `new-env.sh` inherits `VERSION=0.33.0`.
 
-**Repro:** `cat ~/my_programs/fux-lab/<any-env>/VERSION`.
+**Repro:** `cat ~/my_programs/foxx-lab/<any-env>/VERSION`.
 
 ## Unresolved, stated as unresolved
 
 - **Whether a real 10 000-document corpus changes the answer.** Argued above to
   be unlikely (2.5× density correction against a 12× margin), not measured.
 - **What the accelerator's rebuild cost does at a third tier.** W-26 warns that
-  47.6 % of R5's failing 44 s was `fux build`, and that any tier's rebuild cost
+  47.6 % of R5's failing 44 s was `foxx build`, and that any tier's rebuild cost
   must be measured before its default is chosen. **Moot for now** — the PASS
   means no third tier is built — but the warning stands the day one is
   proposed.

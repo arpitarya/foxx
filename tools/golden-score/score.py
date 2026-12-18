@@ -146,7 +146,7 @@ def score_one(row: dict, key: dict) -> dict:
     hits = {f"hit@{k}": bool(relevant & set(ranked[:k])) for k in KS}
     primary_rank = ranked.index(primary) + 1 if primary and primary in ranked else None
 
-    # The band is fux's abstention signal. Phase A measured `band: weak` and
+    # The band is foxx's abstention signal. Phase A measured `band: weak` and
     # `answerable: false` coinciding on 2 992 of 2 992 rows, so either field
     # reads the same; `answerable` is used because it is the explicit one.
     said_unanswerable = row.get("answerable") is False

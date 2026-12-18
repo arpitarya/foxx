@@ -55,19 +55,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
-from fux.acquire import pii as pii_mod  # noqa: E402
-from fux.ingest.extract import _headings_and_body  # noqa: E402
-from fux.ingest.parse import parse_document  # noqa: E402
-from fux.query.bm25f import derive_wlen  # noqa: E402
-from fux.tune import load as _load_tune  # noqa: E402
+from foxx.acquire import pii as pii_mod  # noqa: E402
+from foxx.ingest.extract import _headings_and_body  # noqa: E402
+from foxx.ingest.parse import parse_document  # noqa: E402
+from foxx.query.bm25f import derive_wlen  # noqa: E402
+from foxx.tune import load as _load_tune  # noqa: E402
 
 #: The template's scoring — L12 left no copy in code (W-225).
 DEFAULT_SCORING = _load_tune(Path('.'), enabled=False).scoring
 FIELD_WEIGHTS = DEFAULT_SCORING.weights
-from fux.text.tokenize import tokenize  # noqa: E402
-from fux.store import TF_FIELDS, reader  # noqa: E402
+from foxx.text.tokenize import tokenize  # noqa: E402
+from foxx.store import TF_FIELDS, reader  # noqa: E402
 
-LAB = Path.home() / "my_programs" / "fux-lab" / "corpora" / "golden"
+LAB = Path.home() / "my_programs" / "foxx-lab" / "corpora" / "golden"
 
 #: A markdown table row. The separator row (`|---|---:|`) is a row too — it
 #: carries no words, so it contributes no tokens, and including it costs
@@ -150,8 +150,8 @@ def rank_arms(rung_dir: Path, rows: list[dict], queries: list[dict], k: int = 10
     final order. That is deliberate: the proposal's claim is about length
     normalisation, and folding three other priors in would measure their sum.
     """
-    from fux.query.bm25f import score_record
-    from fux.query.scan import query_term_hashes
+    from foxx.query.bm25f import score_record
+    from foxx.query.scan import query_term_hashes
 
     records = [r for r in reader.read_index(rung_dir).values() if r.get("loc")]
     cf_by_loc = {r["loc"]: r["table_tokens"] for r in rows}
@@ -234,8 +234,8 @@ def prose_probes(rung_dir: Path, rows: list[dict], threshold: float,
     judgement this endpoint exists to avoid. Terms are taken in sorted order so
     the probe set is byte-identical on every run.
     """
-    from fux.query.bm25f import score_record
-    from fux.query.scan import query_term_hashes
+    from foxx.query.bm25f import score_record
+    from foxx.query.scan import query_term_hashes
 
     records = [r for r in reader.read_index(rung_dir).values() if r.get("loc")]
     by_loc = {r["loc"]: r for r in records}
@@ -290,8 +290,8 @@ def prose_probes(rung_dir: Path, rows: list[dict], threshold: float,
 
 
 def run_prose_probes(rung_dir: Path, rows: list[dict], threshold: float, dilute: int = 0):
-    from fux.query.bm25f import score_record
-    from fux.query.scan import query_term_hashes
+    from foxx.query.bm25f import score_record
+    from foxx.query.scan import query_term_hashes
 
     probes, records, _df_all = prose_probes(rung_dir, rows, threshold, dilute=dilute)
     cf_by_loc = {r["loc"]: r["table_tokens"] for r in rows}

@@ -1,4 +1,4 @@
-/** W-249 — `fux mcp` holds its `Shards` across tool calls, keyed on the stamp.
+/** W-249 — `foxx mcp` holds its `Shards` across tool calls, keyed on the stamp.
  *
  * Twin of `tests/test_resident.py`'s key tests, against `verbs/mcp.mjs::Resident`
  * directly: two real shards copied out of this repository's committed index
@@ -19,7 +19,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
 /** A root holding two of this repo's shards and a stamp. */
 function fixture() {
-  const root = mkdtempSync(join(tmpdir(), "fux-resident-"));
+  const root = mkdtempSync(join(tmpdir(), "foxx-resident-"));
   mkdirSync(indexDir(root), { recursive: true });
   for (const path of iterShardPaths(ROOT).slice(0, 2)) {
     copyFileSync(path, join(indexDir(root), basename(path)));
@@ -29,7 +29,7 @@ function fixture() {
   return root;
 }
 
-/** One call that reads every shard, as `fux_search`'s scan does. */
+/** One call that reads every shard, as `foxx_search`'s scan does. */
 const readAll = (shards) => shards.paths().map((p) => shards.lines(p).length);
 
 test("a second call reads nothing from disk", () => {
@@ -80,7 +80,7 @@ test("a shard rewritten without a new stamp reloads — the stamp alone is not t
   }
 });
 
-test("no .fux/runtime/ is a key, not an error, and the shards are still held", () => {
+test("no .foxx/runtime/ is a key, not an error, and the shards are still held", () => {
   const root = fixture();
   try {
     rmSync(runtimeDir(root), { recursive: true, force: true });

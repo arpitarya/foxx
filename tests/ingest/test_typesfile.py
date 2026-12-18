@@ -1,19 +1,19 @@
-"""`.fux/config/formats.toml`'s reader and one-line editors — SR-TYPES decision 12.
+"""`.foxx/config/formats.toml`'s reader and one-line editors — SR-TYPES decision 12.
 
 The resolution half (does a binding name a real module, does it redirect a
 claimed extension) is `tests/decode/test_binding.py`. This file holds what the
 file itself promises: the canonical layout round-trips, an edit changes one
-line and nothing else, and a layout fux did not write is refused, not rewritten.
+line and nothing else, and a layout foxx did not write is refused, not rewritten.
 """
 
 from __future__ import annotations
 
 import pytest
 
-from fux.errors import FuxError
-from fux.acquire import typesfile
+from foxx.errors import FoxxError
+from foxx.acquire import typesfile
 
-ORIGIN = ".fux/config/formats.toml"
+ORIGIN = ".foxx/config/formats.toml"
 
 
 def test_render_then_parse_is_the_identity_on_the_model():
@@ -102,7 +102,7 @@ def test_remove_deletes_exactly_one_line_from_either_key():
     ],
 )
 def test_an_editor_refuses_a_layout_it_did_not_write(text, edit):
-    with pytest.raises(FuxError, match="will not edit it"):
+    with pytest.raises(FoxxError, match="will not edit it"):
         edit(text)
 
 
@@ -114,13 +114,13 @@ def test_the_reader_accepts_every_layout_the_editor_refuses():
 
 def test_an_edit_that_would_produce_an_invalid_file_writes_nothing():
     """Every edit re-parses its own result, so `!` cannot sneak in through a verb."""
-    with pytest.raises(FuxError, match="does not subtract"):
+    with pytest.raises(FoxxError, match="does not subtract"):
         typesfile.add_include('include = [\n  "*.md",\n]\n', "!*.min.md", origin=ORIGIN)
 
 
 def test_convert_legacy_splits_bindings_globs_and_exclusions():
     include, decoders, exclusions = typesfile.convert_legacy(
-        "*.md\n*.csv decoder=csv\ndocs/*.txt\n!*.min.md\n", origin=".fux/sources/types"
+        "*.md\n*.csv decoder=csv\ndocs/*.txt\n!*.min.md\n", origin=".foxx/sources/types"
     )
     assert include == ["*.md", "docs/*.txt"]
     assert decoders == {"csv": "csv"}
@@ -128,5 +128,5 @@ def test_convert_legacy_splits_bindings_globs_and_exclusions():
 
 
 def test_convert_legacy_refuses_what_the_old_grammar_refused():
-    with pytest.raises(FuxError, match="per extension"):
-        typesfile.convert_legacy("docs/*.json decoder=json\n", origin=".fux/sources/types")
+    with pytest.raises(FoxxError, match="per extension"):
+        typesfile.convert_legacy("docs/*.json decoder=json\n", origin=".foxx/sources/types")

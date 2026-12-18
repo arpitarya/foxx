@@ -1,7 +1,7 @@
 """`rung_outputs.py` — the per-rung document, on two synthetic rows.
 
-**Two rows, and they are the two shapes that exist**: a question fux answered
-with a citation, and a question fux declined with an empty ranked list. Every
+**Two rows, and they are the two shapes that exist**: a question foxx answered
+with a citation, and a question foxx declined with an empty ranked list. Every
 branch in the generator is one of those two, which is why two rows is a test and
 not a token.
 
@@ -56,7 +56,7 @@ DECLINED = {
 
 @pytest.fixture
 def rendered() -> str:
-    return ro.render("rung-seed", {1: [ANSWERED], 2: [DECLINED]}, fmt="fux.index.v4")
+    return ro.render("rung-seed", {1: [ANSWERED], 2: [DECLINED]}, fmt="foxx.index.v4")
 
 
 # --- the negative property, first -------------------------------------------
@@ -90,14 +90,14 @@ def test_the_header_states_the_prohibition_rather_than_leaving_it_implicit(rende
 def test_the_header_carries_commit_rung_and_index_version(rendered: str) -> None:
     assert "| rung | `rung-seed` |" in rendered
     assert "| engine commit | `538f3497` |" in rendered
-    assert "| index version | `fux.index.v4` |" in rendered
+    assert "| index version | `foxx.index.v4` |" in rendered
 
 
 def test_disagreeing_commits_are_shouted_not_smoothed() -> None:
     """Two engines in one rung's rows is not a rendering detail — it means the
     rung was not produced at one frozen engine, and the document says so first."""
     other = {**DECLINED, "engine_commit": "deadbeef"}
-    out = ro.render("rung-seed", {1: [ANSWERED], 2: [other]}, fmt="fux.index.v4")
+    out = ro.render("rung-seed", {1: [ANSWERED], 2: [other]}, fmt="foxx.index.v4")
     assert out.startswith("🔴 **THE HAND-OFFS DISAGREE ABOUT THE ENGINE.**")
     assert "538f3497, deadbeef" in out
 
@@ -145,7 +145,7 @@ def test_band_and_answerable_are_reported_verbatim(rendered: str) -> None:
 # --- the declined row --------------------------------------------------------
 
 def test_a_declined_row_says_declined_and_an_empty_list_says_empty(rendered: str) -> None:
-    assert "**`fux answer` — DECLINED.** No answer and no citation." in rendered
+    assert "**`foxx answer` — DECLINED.** No answer and no citation." in rendered
     assert "🔴 EMPTY ranked list" in rendered
 
 
@@ -221,10 +221,10 @@ def test_a_missing_corpus_says_so_rather_than_naming_a_version(tmp_path: Path) -
 
 
 def test_the_version_is_read_from_the_shard_header(tmp_path: Path) -> None:
-    index = tmp_path / "rung-seed" / ".fux" / "index"
+    index = tmp_path / "rung-seed" / ".foxx" / "index"
     index.mkdir(parents=True)
-    (index / "02.jsonl").write_text('{"_format":"fux.index.v4","analyzer":"v2"}\n{}\n', encoding="utf-8")
-    assert ro.index_version("rung-seed", corpora=tmp_path) == "fux.index.v4"
+    (index / "02.jsonl").write_text('{"_format":"foxx.index.v4","analyzer":"v2"}\n{}\n', encoding="utf-8")
+    assert ro.index_version("rung-seed", corpora=tmp_path) == "foxx.index.v4"
 
 
 def test_main_writes_the_document(tmp_path: Path) -> None:
@@ -232,7 +232,7 @@ def test_main_writes_the_document(tmp_path: Path) -> None:
     for n, row in ((1, ANSWERED), (2, DECLINED)):
         (tmp_path / f"handoff-set-{n}.jsonl").write_text(json.dumps(row) + "\n", encoding="utf-8")
     assert ro.main(["--rung", "rung-seed", "--evidence", str(tmp_path), "--sets", "1,2",
-                    "--index-version", "fux.index.v4"]) == 0
+                    "--index-version", "foxx.index.v4"]) == 0
     text = (tmp_path / "RUNG-SEED.md").read_text(encoding="utf-8")
     assert "## Set 1 — Codex" in text and "## Set 2" in text
 
@@ -245,7 +245,7 @@ def test_three_sets_render_in_order_and_each_names_its_author(tmp_path: Path) ->
     for n, row in rows.items():
         (tmp_path / f"handoff-set-{n}.jsonl").write_text(json.dumps(row) + "\n", encoding="utf-8")
     assert ro.main(["--rung", "rung-seed", "--evidence", str(tmp_path),
-                    "--index-version", "fux.index.v4"]) == 0
+                    "--index-version", "foxx.index.v4"]) == 0
     text = (tmp_path / "RUNG-SEED.md").read_text(encoding="utf-8")
     assert text.index("## Set 1") < text.index("## Set 2") < text.index("## Set 3")
     assert "| set 3 |" in text

@@ -7,8 +7,8 @@ and no readable text, so `ask`/`find`/`answer` showed the real title only while
 the materialise-first display cache was warm, and a *labelled* hash — never a
 bare one — when it had gone cold. Six scenarios, three verbs, warm and cold.
 
-`meta`, `title_h` and `.fux/runtime/display-cache/` are deleted, `_format` is
-`fux.index.v4`, and law ex-L5 is retired. **The cold path cannot be reached**, so
+`meta`, `title_h` and `.foxx/runtime/display-cache/` are deleted, `_format` is
+`foxx.index.v4`, and law ex-L5 is retired. **The cold path cannot be reached**, so
 the tests that exercised it are gone rather than reworded into something that
 passes trivially.
 
@@ -29,10 +29,10 @@ from __future__ import annotations
 import argparse
 import json as json_mod
 
-from fux.query import cmd_answer, cmd_ask
-from fux.query.find import cmd_find
-from fux.text.tokenize import tokenize
-from fux.store import content_sha, term_hash, write_index
+from foxx.query import cmd_answer, cmd_ask
+from foxx.query.find import cmd_find
+from foxx.text.tokenize import tokenize
+from foxx.store import content_sha, term_hash, write_index
 from l12_fixtures import cli_args, write_config
 
 DOC_ID = "url:https://x.test/handbook"
@@ -79,7 +79,7 @@ def _ask_args(**overrides) -> argparse.Namespace:
 
 
 def test_ask_shows_the_real_title(tmp_path, monkeypatch, capsys):
-    monkeypatch.setattr("fux.query.find_root", lambda: _corpus(tmp_path))
+    monkeypatch.setattr("foxx.query.find_root", lambda: _corpus(tmp_path))
     assert cmd_ask(_ask_args()) == 0
     out = capsys.readouterr().out
     assert TITLE in out
@@ -87,14 +87,14 @@ def test_ask_shows_the_real_title(tmp_path, monkeypatch, capsys):
 
 
 def test_ask_json_carries_the_real_title(tmp_path, monkeypatch, capsys):
-    monkeypatch.setattr("fux.query.find_root", lambda: _corpus(tmp_path))
+    monkeypatch.setattr("foxx.query.find_root", lambda: _corpus(tmp_path))
     assert cmd_ask(_ask_args(json=True)) == 0
     payload = json_mod.loads(capsys.readouterr().out)
     assert payload["results"][0]["title"] == TITLE
 
 
 def test_answer_shows_the_real_title(tmp_path, monkeypatch, capsys):
-    monkeypatch.setattr("fux.query.find_root", lambda: _corpus(tmp_path))
+    monkeypatch.setattr("foxx.query.find_root", lambda: _corpus(tmp_path))
     args = cli_args(query="oncall", json=False, scan=True)
     assert cmd_answer(args) == 0
     assert capsys.readouterr().out.startswith(TITLE)
@@ -104,7 +104,7 @@ def test_find_carries_the_real_title_in_its_json(tmp_path, monkeypatch, capsys):
     """⚠ `find`'s TEXT output prints the `loc` and no title, which is why the
     assertion is on the JSON. Checked against the verb rather than assumed —
     a text assertion here would pass on the URL and prove nothing."""
-    monkeypatch.setattr("fux.query.find_root", lambda: _corpus(tmp_path))
+    monkeypatch.setattr("foxx.query.find_root", lambda: _corpus(tmp_path))
     assert cmd_find(cli_args(query="oncall", top=5, json=True)) == 0
     payload = json_mod.loads(capsys.readouterr().out)
     assert payload["results"][0]["title"] == TITLE
@@ -120,11 +120,11 @@ def test_the_scan_and_accelerator_paths_agree_on_the_title(tmp_path, monkeypatch
     kept because `display_title` is still a shared function with two callers
     and SR-ASK's P5 consequence still turns on them not drifting.
     """
-    from fux.derive import build as build_fn
+    from foxx.derive import build as build_fn
 
     root = _corpus(tmp_path)
     build_fn(root)
-    monkeypatch.setattr("fux.query.find_root", lambda: root)
+    monkeypatch.setattr("foxx.query.find_root", lambda: root)
 
     assert cmd_ask(_ask_args(scan=True, json=True)) == 0
     scan_out = capsys.readouterr().out
@@ -148,7 +148,7 @@ def test_a_url_record_needs_no_display_field_a_git_record_does_not(tmp_path):
     write_config(tmp_path)
     records = [
         json_mod.loads(line)
-        for path in sorted((tmp_path / ".fux" / "index").glob("*.jsonl"))
+        for path in sorted((tmp_path / ".foxx" / "index").glob("*.jsonl"))
         for line in path.read_text(encoding="utf-8").splitlines()[1:]
     ]
     assert len(records) == 1
@@ -165,6 +165,6 @@ def test_the_index_header_pins_the_current_format(tmp_path):
     refusal is the same."""
     write_index(tmp_path, [_record()])
     write_config(tmp_path)
-    shard = next((tmp_path / ".fux" / "index").glob("*.jsonl"))
+    shard = next((tmp_path / ".foxx" / "index").glob("*.jsonl"))
     header = json_mod.loads(shard.read_text(encoding="utf-8").splitlines()[0])
-    assert header["_format"] == "fux.index.v8"
+    assert header["_format"] == "foxx.index.v8"

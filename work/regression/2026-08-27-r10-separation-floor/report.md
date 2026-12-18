@@ -22,15 +22,15 @@ timestamp: 2026-08-27T17:05:00Z
 
 | condition | met |
 |---|---|
-| corpus `fux-playground`, committed 50 goldens, unmodified | ✅ |
-| every arm **unenriched** (`.fux/enrich` absent) | ✅ moved aside for the run, restored after |
-| `.fux/tune.toml` at defaults | ✅ moved aside, restored after |
-| `fux ingest --full && fux build` once; one index, no arm changes a byte | ✅ |
+| corpus `foxx-playground`, committed 50 goldens, unmodified | ✅ |
+| every arm **unenriched** (`.foxx/enrich` absent) | ✅ moved aside for the run, restored after |
+| `.foxx/tune.toml` at defaults | ✅ moved aside, restored after |
+| `foxx ingest --full && foxx build` once; one index, no arm changes a byte | ✅ |
 | ten equal bins of 0.1, fixed before the data existed | ✅ not re-binned |
 | classification **`informed`** | ✅ — see §Authorship |
 
 ⚠ **The playground's committed index could not be read at all when this
-started.** It was `fux.index.v1`; the engine writes `fux.index.v2`. All 50
+started.** It was `foxx.index.v1`; the engine writes `foxx.index.v2`. All 50
 goldens returned `shard missing/mismatched _format header`. A full re-ingest was
 required before any measurement could run — see [`ANALYSIS.md`](ANALYSIS.md) §2.
 
@@ -122,12 +122,12 @@ condition of the curve, not as a comparison.
 ## Reproduce
 
 ```bash
-cd ~/my_programs/fux-playground
-mv .fux/enrich /tmp/ && mv .fux/tune.toml /tmp/      # the frozen conditions
-.venv/bin/python -m fux.cli ingest --full && .venv/bin/python -m fux.cli build
-.venv/bin/python <fux>/work/regression/2026-08-27-r10-separation-floor/evidence/harness.py
-mv /tmp/enrich .fux/enrich && mv /tmp/tune.toml .fux/tune.toml && \
-  .venv/bin/python -m fux.cli ingest --full        # restore
+cd ~/my_programs/foxx-playground
+mv .foxx/enrich /tmp/ && mv .foxx/tune.toml /tmp/      # the frozen conditions
+.venv/bin/python -m foxx.cli ingest --full && .venv/bin/python -m foxx.cli build
+.venv/bin/python <foxx>/work/regression/2026-08-27-r10-separation-floor/evidence/harness.py
+mv /tmp/enrich .foxx/enrich && mv /tmp/tune.toml .foxx/tune.toml && \
+  .venv/bin/python -m foxx.cli ingest --full        # restore
 ```
 
 `evidence/render.py per-query.json` re-renders the table from the saved data

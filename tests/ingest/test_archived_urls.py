@@ -2,7 +2,7 @@
 
 A retired page behind a URL could not be declared retired at all: `dirs` lines
 have carried `archived` since 2026-08-22 and `urls` lines did not. That was
-never a decision, just the order the two lists were built in, and it left fux
+never a decision, just the order the two lists were built in, and it left foxx
 worst at exactly the document it most needs the declaration for — BM25F cannot
 see negation, so a page that honestly says "no longer current" hands the query
 the token `current`.
@@ -14,16 +14,16 @@ from types import SimpleNamespace
 
 import pytest
 
-from fux.ingest.run import _archived_url_ids, _with_archived
-from fux.acquire.sourcelist import URLS, parse
-from fux.acquire.urlsrc import resolve_urls
+from foxx.ingest.run import _archived_url_ids, _with_archived
+from foxx.acquire.sourcelist import URLS, parse
+from foxx.acquire.urlsrc import resolve_urls
 from l12_fixtures import write_urls
 
 
 def _repo(tmp_path, body):
-    (tmp_path / ".fux").mkdir(parents=True, exist_ok=True)
+    (tmp_path / ".foxx").mkdir(parents=True, exist_ok=True)
     write_urls(tmp_path, body)
-    return SimpleNamespace(url=None, sources_file=".fux/sources.yaml")
+    return SimpleNamespace(url=None, sources_file=".foxx/sources.yaml")
 
 
 # -- the declaration reaches the ingest ------------------------------------
@@ -38,7 +38,7 @@ def test_only_the_lines_that_declare_it_are_archived(tmp_path):
 
 
 def test_archived_false_is_not_archived(tmp_path):
-    """Stated-at-the-default is how every fux-written line looks."""
+    """Stated-at-the-default is how every foxx-written line looks."""
     config = _repo(tmp_path, "https://x.test/a fetch=http decoder=prose archived=false\n")
     assert _archived_url_ids(tmp_path, config) == set()
 
@@ -47,8 +47,8 @@ def test_an_absent_list_is_empty_and_never_raises(tmp_path):
     """The caller only asks when `url:` records exist, and a missing list with
     surviving records is already `urlingest.listed_url_ids`' loud error — this must not
     be a second, worse copy of it."""
-    (tmp_path / ".fux").mkdir(parents=True)
-    assert _archived_url_ids(tmp_path, SimpleNamespace(url=None, sources_file=".fux/sources.yaml")) == set()
+    (tmp_path / ".foxx").mkdir(parents=True)
+    assert _archived_url_ids(tmp_path, SimpleNamespace(url=None, sources_file=".foxx/sources.yaml")) == set()
 
 
 def test_it_reads_the_list_without_a_sources_url_block(tmp_path):
@@ -56,7 +56,7 @@ def test_it_reads_the_list_without_a_sources_url_block(tmp_path):
 
     That is what lets the OFFLINE ingest path resolve the flag as completely as
     the fetching one — a repo can retire a page and have it take effect on the
-    next plain `fux ingest`, with no network.
+    next plain `foxx ingest`, with no network.
     """
     config = _repo(tmp_path, "https://x.test/old archived=true fetch=mw decoder=prose\n")
     assert config.url is None
@@ -68,10 +68,10 @@ def test_it_reads_the_list_without_a_sources_url_block(tmp_path):
 
 def _url_source():
     """A `UrlSource` as the template's `[sources.url]` states it (SR-LAW-12)."""
-    from fux.config import UrlSource
-    from l12_fixtures import template_fux_toml
+    from foxx.config import UrlSource
+    from l12_fixtures import template_foxx_toml
 
-    shipped = template_fux_toml()["sources"]
+    shipped = template_foxx_toml()["sources"]
     base = {k: v for k, v in shipped["url"].items() if not isinstance(v, dict)}
     base.update(routes={}, config={}, sources_file=shipped["sources_file"])
     return UrlSource(**base)

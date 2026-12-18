@@ -1,4 +1,4 @@
-"""W-242 Tier 2 — `node fux.mjs build` writes the plane Python writes, byte for byte.
+"""W-242 Tier 2 — `node foxx.mjs build` writes the plane Python writes, byte for byte.
 
 The corpus is built to reach every serializer difference between the two
 runtimes: non-ASCII and astral characters in ids and titles (`graph.json` keeps
@@ -28,14 +28,14 @@ from pathlib import Path
 
 import pytest
 
-from fux.derive import accel, build
-from fux.derive import format as fmt
-from fux.ingest.run import run
-from fux.maintain import runner
+from foxx.derive import accel, build
+from foxx.derive import format as fmt
+from foxx.ingest.run import run
+from foxx.maintain import runner
 from l12_fixtures import write_config, write_dirs
 
 ENGINE = Path(__file__).resolve().parents[2]
-NODE_ENTRY = ENGINE / "node" / "fux.mjs"
+NODE_ENTRY = ENGINE / "node" / "foxx.mjs"
 
 pytestmark = pytest.mark.skipif(shutil.which("node") is None, reason="node is not on PATH")
 
@@ -43,10 +43,10 @@ pytestmark = pytest.mark.skipif(shutil.which("node") is None, reason="node is no
 @pytest.fixture(scope="module")
 def corpus(tmp_path_factory) -> Path:
     root = tmp_path_factory.mktemp("node-build")
-    listing = root / ".fux" / "sources" / "dirs"
+    listing = root / ".foxx" / "sources" / "dirs"
     listing.parent.mkdir(parents=True, exist_ok=True)
     write_dirs(root, "docs\n")
-    (root / "fux.toml").write_text("[sources]\n", encoding="utf-8")
+    (root / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
     (config_file(root, "pii")).write_text("", encoding="utf-8")
     write_config(root)
     files = {
@@ -68,8 +68,8 @@ def corpus(tmp_path_factory) -> Path:
 
 def _clone(src: Path, dst: Path) -> Path:
     dst.mkdir()
-    shutil.copy2(src / "fux.toml", dst / "fux.toml")
-    shutil.copytree(src / ".fux", dst / ".fux", ignore=lambda d, n: ["runtime"] if Path(d) == src / ".fux" else [])
+    shutil.copy2(src / "foxx.toml", dst / "foxx.toml")
+    shutil.copytree(src / ".foxx", dst / ".foxx", ignore=lambda d, n: ["runtime"] if Path(d) == src / ".foxx" else [])
     return dst
 
 
@@ -121,7 +121,7 @@ def test_a_lock_python_holds_stops_a_node_build(corpus, tmp_path):
     finally:
         runner.release(root)
     assert proc.returncode == 1
-    assert "another fux process is writing this index" in proc.stderr
+    assert "another foxx process is writing this index" in proc.stderr
     assert not (fmt.runtime_dir(root) / fmt.STAMP_NAME).exists(), "a refused build wrote a plane"
 
 
@@ -135,7 +135,7 @@ def test_a_lock_node_writes_is_one_python_reads(corpus, tmp_path):
     assert proc.returncode == 0, proc.stderr
     assert runner.holder(root) == int(proc.stdout.strip())
     assert runner.lock_path(root).read_text(encoding="utf-8") == json.dumps({"pid": int(proc.stdout.strip())})
-    with pytest.raises(Exception, match="another fux process"):
+    with pytest.raises(Exception, match="another foxx process"):
         runner.acquire(root, required=True)
     runner.release(root)
 
@@ -146,12 +146,12 @@ def test_a_malformed_lock_reads_as_held(corpus, tmp_path):
     runner.lock_path(root).write_text("not json", encoding="utf-8")
     proc = _node_build(root)
     assert proc.returncode == 1
-    assert "another fux process is writing this index" in proc.stderr
+    assert "another foxx process is writing this index" in proc.stderr
 
 
 def test_a_stray_quoted_hash_stops_the_node_build_too(corpus, tmp_path):
     root = _clone(corpus, tmp_path / "c")
-    shard = sorted((root / ".fux" / "index").glob("*.jsonl"))[0]
+    shard = sorted((root / ".foxx" / "index").glob("*.jsonl"))[0]
     lines = shard.read_bytes().split(b"\n")
     record = json.loads(lines[1])
     record["title"] = "deadbeefdeadbeef"

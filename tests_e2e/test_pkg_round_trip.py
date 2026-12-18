@@ -1,10 +1,10 @@
 """W-302 step 5 — the index-package round trip, as a user, through the real CLI.
 
-An author ingests a docs repository and runs `fux pack`; the segment is installed
+An author ingests a docs repository and runs `foxx pack`; the segment is installed
 as the index package `acme-docs-index` and the docs as `acme-docs` (the package
 the manifest's `content` names); a consumer pins the segment in
-`.fux/config/plugins.toml` (W-299), finds a package document with `fux ask`
-(W-300's merged query), and reads its passage with `fux_passage` at the hit's
+`.foxx/config/plugins.toml` (W-299), finds a package document with `foxx ask`
+(W-300's merged query), and reads its passage with `foxx_passage` at the hit's
 `pkg:` location (W-301) — read in place, inside the installed docs package.
 """
 
@@ -19,7 +19,7 @@ from pathlib import Path
 
 from l12_fixtures import config_file, write_config, write_dirs
 
-from fux.plugins import segment_digest
+from foxx.plugins import segment_digest
 
 VERSION = "1.2.0"
 DOCS = {
@@ -31,16 +31,16 @@ DOCS = {
 def _env(site: Path | None) -> dict:
     env = dict(os.environ)
     # The engine under test first, absolute: a relative entry would resolve
-    # against the consumer's cwd and fall through to whatever fux is installed.
-    engine = str(Path(__import__("fux").__file__).resolve().parents[1])
+    # against the consumer's cwd and fall through to whatever foxx is installed.
+    engine = str(Path(__import__("foxx").__file__).resolve().parents[1])
     inherited = [str(Path(p).resolve()) for p in env.get("PYTHONPATH", "").split(os.pathsep) if p]
     env["PYTHONPATH"] = os.pathsep.join([*([str(site)] if site else []), engine, *inherited])
     return env
 
 
-def _fux(root: Path, *argv: str, env: dict | None = None, stdin: str | None = None) -> subprocess.CompletedProcess:
+def _foxx(root: Path, *argv: str, env: dict | None = None, stdin: str | None = None) -> subprocess.CompletedProcess:
     return subprocess.run(
-        [sys.executable, "-m", "fux.cli", *argv], capture_output=True, text=True, encoding="utf-8",
+        [sys.executable, "-m", "foxx.cli", *argv], capture_output=True, text=True, encoding="utf-8",
         cwd=root, env=env if env is not None else _env(None), input=stdin,
     )
 
@@ -52,7 +52,7 @@ def _git(root: Path, *argv: str) -> None:
 def _repo(root: Path, docs: dict[str, str]) -> Path:
     root.mkdir(parents=True)
     _git(root, "init", "-q")
-    (root / "fux.toml").write_text("[sources]\n", encoding="utf-8")
+    (root / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
     write_dirs(root, "docs\n")
     config_file(root, "pii").write_text("", encoding="utf-8")
     write_config(root)
@@ -73,12 +73,12 @@ def _install(site: Path, name: str, version: str, files: Path, *, under: str = "
 def test_pack_pin_search_and_read_a_passage_in_place(tmp_path):
     # The author: ingest, commit, pack.
     author = _repo(tmp_path / "author", DOCS)
-    done = _fux(author, "ingest", "--no-accelerator", "--no-progress")
+    done = _foxx(author, "ingest", "--no-accelerator", "--no-progress")
     assert done.returncode == 0, done.stderr
     _git(author, "add", "-A")
     _git(author, "commit", "-q", "-m", "docs and index")
     out = tmp_path / "segment"
-    done = _fux(author, "pack", str(out), "--content", f"acme-docs@{VERSION}")
+    done = _foxx(author, "pack", str(out), "--content", f"acme-docs@{VERSION}")
     assert done.returncode == 0, done.stderr
 
     # Both packages installed where the consumer's interpreter resolves them.
@@ -96,33 +96,33 @@ def test_pack_pin_search_and_read_a_passage_in_place(tmp_path):
         + f'digest = "{segment_digest(out)}"\npypi = "acme-docs-index"\nnpm = "acme-docs-index"\n',
         encoding="utf-8",
     )
-    done = _fux(consumer, "ingest", "--no-accelerator", "--no-progress", env=env)
+    done = _foxx(consumer, "ingest", "--no-accelerator", "--no-progress", env=env)
     assert done.returncode == 0, done.stderr
 
     # Search: one ranking over the repository and the package (W-300).
-    done = _fux(consumer, "ask", "restart the queue worker", "--json", env=env)
+    done = _foxx(consumer, "ask", "restart the queue worker", "--json", env=env)
     assert done.returncode == 0, done.stderr
     hits = json.loads(done.stdout)["results"]
     assert hits, done.stderr
     assert hits[0]["id"] == "file:docs/runbook.md" and hits[0]["package"] == "acme-docs-index"
-    repo_only = json.loads(_fux(consumer, "ask", "restart the queue worker", "--json", "--scope", "repo", env=env).stdout)
+    repo_only = json.loads(_foxx(consumer, "ask", "restart the queue worker", "--json", "--scope", "repo", env=env).stdout)
     assert all("package" not in h for h in repo_only["results"])
 
     # The passage, at the hit's `pkg:` location, over MCP (W-301).
     calls = [
         {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}},
         {"jsonrpc": "2.0", "id": 2, "method": "tools/call",
-         "params": {"name": "fux_search", "arguments": {"query": "restart the queue worker"}}},
+         "params": {"name": "foxx_search", "arguments": {"query": "restart the queue worker"}}},
     ]
-    done = _fux(consumer, "mcp", env=env, stdin="".join(json.dumps(c) + "\n" for c in calls))
+    done = _foxx(consumer, "mcp", env=env, stdin="".join(json.dumps(c) + "\n" for c in calls))
     assert done.returncode == 0, done.stderr
     assert len(done.stdout.splitlines()) == 2, (done.stdout, done.stderr)
     search = json.loads(done.stdout.splitlines()[1])["result"]["structuredContent"]
     location = search["results"][0]["location"]
     assert location == f"pkg:acme-docs@{VERSION}#docs/runbook.md"
     passage_call = {"jsonrpc": "2.0", "id": 3, "method": "tools/call",
-                    "params": {"name": "fux_passage", "arguments": {"path": location}}}
-    done = _fux(consumer, "mcp", env=env, stdin=json.dumps(passage_call) + "\n")
+                    "params": {"name": "foxx_passage", "arguments": {"path": location}}}
+    done = _foxx(consumer, "mcp", env=env, stdin=json.dumps(passage_call) + "\n")
     assert done.returncode == 0, done.stderr
     passage = json.loads(done.stdout.splitlines()[0])["result"]["structuredContent"]
     assert "restart the queue worker" in passage["text"]

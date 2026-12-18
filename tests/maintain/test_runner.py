@@ -1,7 +1,7 @@
 """The deferred runner — W-66 Phase 2: the lock, the cooperative stop, takeover.
 
 Every failure this module guards is silent and rare: two writers in
-`.fux/index/`, a stop that leaves a partial shard, a rebase that spawns fifty
+`.foxx/index/`, a stop that leaves a partial shard, a rebase that spawns fifty
 runners. None of them raises on the machine that writes them, which is why
 they are asserted here rather than trusted.
 """
@@ -17,18 +17,18 @@ from pathlib import Path
 
 import pytest
 
-from fux.errors import FuxError
-from fux.store import dirty
-from fux.maintain import runner
+from foxx.errors import FoxxError
+from foxx.store import dirty
+from foxx.maintain import runner
 from l12_fixtures import write_config, write_dirs
 
 
 def _corpus(root: Path, docs: int = 3) -> None:
-    listing = root / ".fux" / "sources" / "dirs"
+    listing = root / ".foxx" / "sources" / "dirs"
     listing.parent.mkdir(parents=True, exist_ok=True)
     write_dirs(root, "docs\n")
-    (root / "fux.toml").write_text("[sources]\n", encoding="utf-8")
-    # SR-PII decision 17: a repo without .fux/config/pii.toml refuses; empty redacts nothing.
+    (root / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
+    # SR-PII decision 17: a repo without .foxx/config/pii.toml refuses; empty redacts nothing.
     (config_file(root, "pii")).write_text("", encoding="utf-8")
     write_config(root)
     (root / "docs").mkdir(exist_ok=True)
@@ -58,7 +58,7 @@ def test_no_lock_reads_as_nobody_holding_it(tmp_path):
 def test_an_unparseable_lock_reads_as_held_not_free(tmp_path):
     """Treating a lock we cannot parse as "nothing is running" is how two
     runners end up in the index. It reads as held-by-unknown instead."""
-    path = tmp_path / ".fux" / "runtime" / runner.LOCK_NAME
+    path = tmp_path / ".foxx" / "runtime" / runner.LOCK_NAME
     path.parent.mkdir(parents=True)
     path.write_text("not json at all", encoding="utf-8")
     assert runner.holder(tmp_path) == -1
@@ -106,7 +106,7 @@ def test_liveness_never_uses_os_kill_on_windows():
 def test_stop_is_only_honoured_by_the_pid_it_names(tmp_path):
     """A stop aimed at a runner that already exited must not kill the next
     one — otherwise a 50-commit rebase indexes nothing."""
-    runtime = tmp_path / ".fux" / "runtime"
+    runtime = tmp_path / ".foxx" / "runtime"
     runtime.mkdir(parents=True)
     (runtime / "runner.stop").write_text(json.dumps({"pid": 4242}), encoding="utf-8")
     assert runner.stop_requested(tmp_path, 4242) is True
@@ -125,7 +125,7 @@ def test_request_stop_breaks_a_lock_whose_holder_is_gone(tmp_path):
     dead = subprocess.Popen([sys.executable, "-c", "pass"])
     dead.wait()
     write_config(tmp_path)
-    runtime = tmp_path / ".fux" / "runtime"
+    runtime = tmp_path / ".foxx" / "runtime"
     runtime.mkdir(parents=True)
     (runtime / runner.LOCK_NAME).write_text(json.dumps({"pid": dead.pid}), encoding="utf-8")
 
@@ -137,7 +137,7 @@ def test_a_live_holder_that_ignores_the_stop_is_wedged_not_broken(tmp_path):
     """The lock is NOT broken here. Breaking a lock whose owner is provably
     alive is the two-writers failure the lock exists to prevent."""
     write_config(tmp_path)
-    runtime = tmp_path / ".fux" / "runtime"
+    runtime = tmp_path / ".foxx" / "runtime"
     runtime.mkdir(parents=True)
     # This process is alive and will never poll the stop file.
     (runtime / runner.LOCK_NAME).write_text(json.dumps({"pid": os.getpid()}), encoding="utf-8")
@@ -151,7 +151,7 @@ def test_request_stop_clears_its_own_stop_file(tmp_path):
     dead = subprocess.Popen([sys.executable, "-c", "pass"])
     dead.wait()
     write_config(tmp_path)
-    runtime = tmp_path / ".fux" / "runtime"
+    runtime = tmp_path / ".foxx" / "runtime"
     runtime.mkdir(parents=True)
     (runtime / runner.LOCK_NAME).write_text(json.dumps({"pid": dead.pid}), encoding="utf-8")
     runner.request_stop(tmp_path, timeout=0.5)
@@ -165,7 +165,7 @@ def test_run_once_indexes_and_releases(tmp_path):
     _corpus(tmp_path)
     assert runner.run_once(tmp_path) == "ok"
     assert runner.holder(tmp_path) is None, "the lock must not outlive the run"
-    assert (tmp_path / ".fux" / "index").exists()
+    assert (tmp_path / ".foxx" / "index").exists()
 
 
 def test_run_once_exits_quietly_when_another_runner_holds_the_lock(tmp_path):
@@ -182,7 +182,7 @@ def test_run_once_records_its_outcome(tmp_path):
 
 def test_run_once_clears_a_stop_aimed_at_a_previous_runner(tmp_path):
     _corpus(tmp_path)
-    runtime = tmp_path / ".fux" / "runtime"
+    runtime = tmp_path / ".foxx" / "runtime"
     runtime.mkdir(parents=True, exist_ok=True)
     (runtime / "runner.stop").write_text(json.dumps({"pid": 4242}), encoding="utf-8")
     assert runner.run_once(tmp_path) == "ok", "a stale stop must not halt a fresh runner"
@@ -202,7 +202,7 @@ def test_work_recorded_while_the_lock_was_held_is_not_stranded(tmp_path, monkeyp
     race exists on all three, and the slower runner simply lost it more often.
     """
     _corpus(tmp_path)
-    real_run = sys.modules["fux.ingest.run"].run
+    real_run = sys.modules["foxx.ingest.run"].run
     landed = []
 
     def run_then_a_commit_lands(root, **kwargs):
@@ -212,7 +212,7 @@ def test_work_recorded_while_the_lock_was_held_is_not_stranded(tmp_path, monkeyp
             dirty.record(root, ["file:docs/late.md"])
         return report
 
-    monkeypatch.setattr(sys.modules["fux.ingest.run"], "run", run_then_a_commit_lands)
+    monkeypatch.setattr(sys.modules["foxx.ingest.run"], "run", run_then_a_commit_lands)
     assert runner.run_once(tmp_path) == "ok"
     assert dirty.read(tmp_path) == [], (
         "a runner exited leaving recorded work behind and nobody to do it"
@@ -223,7 +223,7 @@ def test_the_redrain_loop_is_bounded(tmp_path, monkeypatch):
     """Veto condition 6: the runner must terminate. A repository committing
     faster than it re-indexes must not keep one process alive forever."""
     _corpus(tmp_path)
-    real_run = sys.modules["fux.ingest.run"].run
+    real_run = sys.modules["foxx.ingest.run"].run
     passes = []
 
     def run_and_always_dirty(root, **kwargs):
@@ -232,7 +232,7 @@ def test_the_redrain_loop_is_bounded(tmp_path, monkeypatch):
         dirty.record(root, [f"file:docs/never-ending-{len(passes)}.md"])
         return report
 
-    monkeypatch.setattr(sys.modules["fux.ingest.run"], "run", run_and_always_dirty)
+    monkeypatch.setattr(sys.modules["foxx.ingest.run"], "run", run_and_always_dirty)
     assert runner.run_once(tmp_path) == "ok"
     assert len(passes) == runner.MAX_PASSES, "the loop did not stop at MAX_PASSES"
     assert dirty.read(tmp_path), "the leftovers must stay pending for the next spawn to find"
@@ -246,10 +246,10 @@ def test_a_failed_run_is_recorded_and_still_raises(tmp_path, monkeypatch):
     def boom(*a, **k):
         raise RuntimeError("disk on fire")
 
-    # Via `sys.modules`, not the dotted string: `fux.ingest.run` resolves to
-    # the re-exported *function* in `fux/ingest/__init__.py`, which shadows
+    # Via `sys.modules`, not the dotted string: `foxx.ingest.run` resolves to
+    # the re-exported *function* in `foxx/ingest/__init__.py`, which shadows
     # the module of the same name.
-    monkeypatch.setattr(sys.modules["fux.ingest.run"], "run", boom)
+    monkeypatch.setattr(sys.modules["foxx.ingest.run"], "run", boom)
     with pytest.raises(RuntimeError):
         runner.run_once(tmp_path)
     assert runner.last_run(tmp_path)["outcome"] == "failed"
@@ -262,22 +262,22 @@ def test_a_failed_run_is_recorded_and_still_raises(tmp_path, monkeypatch):
 
 def test_a_stopped_run_writes_no_index_and_keeps_the_dirty_list(tmp_path):
     """Veto 8, and the test that says the stop was cooperative, not a kill."""
-    from fux.ingest.run import run
+    from foxx.ingest.run import run
 
     _corpus(tmp_path)
     dirty.record(tmp_path, ["file:docs/d0.md"])
 
     report = run(tmp_path, should_stop=lambda: True, refresh_urls=False, full=False)
     assert report is None
-    assert not list((tmp_path / ".fux" / "index").glob("*.jsonl")) if (
-        tmp_path / ".fux" / "index"
+    assert not list((tmp_path / ".foxx" / "index").glob("*.jsonl")) if (
+        tmp_path / ".foxx" / "index"
     ).exists() else True
     assert dirty.read(tmp_path) == ["file:docs/d0.md"], "a stopped run subtracts nothing"
 
 
 def test_a_completed_run_subtracts_only_its_start_time_snapshot(tmp_path):
     """A commit landing mid-run must survive the run that was already flying."""
-    from fux.ingest.run import run
+    from foxx.ingest.run import run
 
     _corpus(tmp_path)
     dirty.record(tmp_path, ["file:docs/d0.md"])
@@ -295,7 +295,7 @@ def test_a_completed_run_subtracts_only_its_start_time_snapshot(tmp_path):
 
 
 def test_run_without_should_stop_can_never_return_none(tmp_path):
-    from fux.ingest.run import run
+    from foxx.ingest.run import run
 
     _corpus(tmp_path)
     assert run(tmp_path, refresh_urls=False, full=False) is not None
@@ -324,8 +324,8 @@ def test_record_head_captures_the_first_commit(tmp_path):
     assert "file:docs/d0.md" in dirty.read(tmp_path)
 
 
-def test_record_head_ignores_fuxs_own_output(tmp_path):
-    """Recording `.fux/` would make every re-index dirty the list it drains."""
+def test_record_head_ignores_foxxs_own_output(tmp_path):
+    """Recording `.foxx/` would make every re-index dirty the list it drains."""
     _corpus(tmp_path)
     _git(tmp_path, "init", "-q")
     runner.run_once(tmp_path)
@@ -333,7 +333,7 @@ def test_record_head_ignores_fuxs_own_output(tmp_path):
     _git(tmp_path, "commit", "-qm", "with an index")
 
     runner.record_head(tmp_path)
-    assert not [i for i in dirty.read(tmp_path) if i.startswith("file:.fux/")]
+    assert not [i for i in dirty.read(tmp_path) if i.startswith("file:.foxx/")]
 
 
 def test_record_head_outside_a_repo_does_not_raise(tmp_path):
@@ -346,7 +346,7 @@ def test_record_head_outside_a_repo_does_not_raise(tmp_path):
 def test_stop_with_nothing_running_exits_zero(tmp_path, monkeypatch, capsys):
     """A verb whose job is "make sure it is not running" has succeeded when
     it was not running (SR-CLI, 2026-08-22)."""
-    from fux.cli import main
+    from foxx.cli import main
 
     _corpus(tmp_path)
     monkeypatch.chdir(tmp_path)
@@ -355,21 +355,21 @@ def test_stop_with_nothing_running_exits_zero(tmp_path, monkeypatch, capsys):
 
 
 def test_a_wedged_runner_refuses_the_write_rather_than_racing_it(tmp_path, monkeypatch):
-    from fux.ingest import ingest_and_report
+    from foxx.ingest import ingest_and_report
 
     _corpus(tmp_path)
-    runtime = tmp_path / ".fux" / "runtime"
+    runtime = tmp_path / ".foxx" / "runtime"
     runtime.mkdir(parents=True, exist_ok=True)
     (runtime / runner.LOCK_NAME).write_text(json.dumps({"pid": os.getpid()}), encoding="utf-8")
     # `[maintain] stop_timeout_s`, shortened: this holder never lets go.
-    toml = tmp_path / "fux.toml"
+    toml = tmp_path / "foxx.toml"
     toml.write_text(toml.read_text(encoding="utf-8").replace("stop_timeout_s  = 30.0", "stop_timeout_s  = 0.1"), encoding="utf-8")
     assert "stop_timeout_s  = 0.1" in toml.read_text(encoding="utf-8")
 
     class Args:
         progress = None
 
-    with pytest.raises(FuxError, match="did not stop when asked"):
+    with pytest.raises(FoxxError, match="did not stop when asked"):
         ingest_and_report(tmp_path, Args(), refresh_urls=False)
 
 
@@ -385,7 +385,7 @@ def test_a_background_pass_rebuilds_the_accelerator(tmp_path):
     whose whole purpose is keeping a repo current left the one derived plane
     behind and handed the cost to the next query.
     """
-    from fux.derive import accel
+    from foxx.derive import accel
 
     _corpus(tmp_path)
     assert runner.run_once(tmp_path) == "ok"
@@ -397,18 +397,18 @@ def test_a_background_pass_rebuilds_the_accelerator(tmp_path):
 def test_a_failed_accelerator_build_does_not_fail_the_re_index(tmp_path, monkeypatch):
     """The shards are already written and correct.
 
-    The accelerator is disposable by design — `fux build` recreates it from the
+    The accelerator is disposable by design — `foxx build` recreates it from the
     committed index — so a build failure must be recorded, never turned into a
     reported failure of a re-index that succeeded.
     """
-    import fux.derive
+    import foxx.derive
 
     _corpus(tmp_path)
 
     def explode(root, **kwargs):
         raise RuntimeError("no space left")
 
-    monkeypatch.setattr(fux.derive, "build", explode)
+    monkeypatch.setattr(foxx.derive, "build", explode)
     assert runner.run_once(tmp_path) == "ok"
     status = runner.last_run(tmp_path)
     assert status["outcome"] == "ok"
@@ -494,7 +494,7 @@ def test_a_run_that_never_read_the_list_hands_off_to_nobody(tmp_path, monkeypatc
 
 
 def test_a_pending_stop_cancels_the_handoff(tmp_path, monkeypatch):
-    """`fux daemon stop` means stop, not *stop and start another one*."""
+    """`foxx daemon stop` means stop, not *stop and start another one*."""
     _corpus(tmp_path)
     dirty.record(tmp_path, ["file:docs/d0.md"])
     runner._stop_path(tmp_path).parent.mkdir(parents=True, exist_ok=True)
@@ -519,7 +519,7 @@ def test_a_handoff_never_raises(tmp_path, monkeypatch):
 
 
 def test_a_handoff_runner_defers_to_a_stop_instead_of_clearing_it(tmp_path, monkeypatch):
-    """🔴 `fux daemon stop` must not be undone by a successor.
+    """🔴 `foxx daemon stop` must not be undone by a successor.
 
     `run_once` clears a stop it decides was aimed at an earlier runner. For a
     spawn a commit made that is right. For a HANDOFF it is wrong: `daemon stop`
@@ -562,7 +562,7 @@ def test_a_successor_is_spawned_with_the_marker(tmp_path, monkeypatch):
 
 
 def test_no_spawn_makes_every_spawn_a_no_op(tmp_path, monkeypatch):
-    """`FUX_NO_SPAWN=1` — the switch a harness uses to measure something other
+    """`FOXX_NO_SPAWN=1` — the switch a harness uses to measure something other
     than the scheduler. Nothing detaches; the dirty list is untouched, which is
     where the work waits for the next foreground verb either way."""
     _corpus(tmp_path)

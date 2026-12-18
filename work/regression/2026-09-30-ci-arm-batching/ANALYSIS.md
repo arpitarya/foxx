@@ -16,7 +16,7 @@ timestamp: 2026-09-30T00:00:00Z
 module load (~100 ms). Everything else is the reader's own work per call, and
 `node/src/` caches nothing across calls: each call reads the committed index
 again. That is the cost W-242 exists to cut (T0 reads each shard once, T1
-reads `.fux/runtime/`).
+reads `.foxx/runtime/`).
 
 **Change: none.** The item's own rule stops the step below ~5x, and 1.1–1.4x
 is well below it. The FAST `arm` stays at 10 shards and FULL `node-arm` at 3
@@ -41,7 +41,7 @@ which is exactly where W-107's defect lived.
 
 Measured by `python scripts/ci-key.py skips 40` on 2026-09-30. The five
 commits the ruling's estimate counted as documentation-only re-ingest the
-committed `.fux/index/`. That index is the arm's own corpus, so by the
+committed `.foxx/index/`. That index is the arm's own corpus, so by the
 exclude-list rule it is code. **No exclusion was widened to recover them.** A
 re-ingested index can change an arm verdict, and an index change that skipped
 FULL would be exactly the silent pass the key must never produce.
@@ -59,7 +59,7 @@ were checked identical against the old code on 166 commits and 1 165
 (commit, file) pairs. Locally that test went from 23.7 s to 5.9 s.
 
 **Also changed, not yet measured:** `TMP`/`TEMP` point at `$RUNNER_TEMP` on
-Windows (`setup-fux`), and FULL's Python cells print `--durations=30`, so the
+Windows (`setup-foxx`), and FULL's Python cells print `--durations=30`, so the
 next `main` run is the profile the next cut comes from.
 
 **Not done, and why:** running CLI tests in-process (item 3.3) and a second

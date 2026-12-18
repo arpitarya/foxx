@@ -1,9 +1,9 @@
-// The LSP client the extension speaks to `fux lsp` with (W-286, SR-VSCODE).
+// The LSP client the extension speaks to `foxx lsp` with (W-286, SR-VSCODE).
 //
 // Hand-rolled, dependency-free, and free of any `vscode` import so it can be
 // unit-tested under plain Node. It is SR-MCP decision 1's reasoning one
 // protocol over: LSP's base protocol is a `Content-Length` header and a JSON
-// body, and `fux lsp` serves four features — a library would bring every
+// body, and `foxx lsp` serves four features — a library would bring every
 // feature LSP has to map four of them (work/compare/editor-and-llms-surfaces).
 "use strict";
 
@@ -59,14 +59,14 @@ class LspClient extends EventEmitter {
       try {
         messages = this.framer.push(chunk);
       } catch (err) {
-        this.emit("log", `fux lsp: ${err.message}`);
+        this.emit("log", `foxx lsp: ${err.message}`);
         return;
       }
       for (const message of messages) this.dispatch(message);
     });
     transport.onExit((code) => {
       this.exited = true;
-      for (const { reject } of this.pending.values()) reject(new Error(`fux lsp exited (${code})`));
+      for (const { reject } of this.pending.values()) reject(new Error(`foxx lsp exited (${code})`));
       this.pending.clear();
       this.emit("exit", code);
     });
@@ -98,7 +98,7 @@ class LspClient extends EventEmitter {
       return;
     }
     if (message.id !== undefined) {
-      // A request FROM the server. fux sends none today; answer rather than
+      // A request FROM the server. foxx sends none today; answer rather than
       // stay silent, because a server waiting on a reply would hang.
       this.write({ jsonrpc: "2.0", id: message.id, error: { code: METHOD_NOT_FOUND, message: "unsupported" } });
       return;
@@ -111,7 +111,7 @@ class LspClient extends EventEmitter {
   }
 
   request(method, params) {
-    if (this.exited) return Promise.reject(new Error("fux lsp is not running"));
+    if (this.exited) return Promise.reject(new Error("foxx lsp is not running"));
     const id = this.nextId++;
     return new Promise((resolve, reject) => {
       this.pending.set(id, { resolve, reject });

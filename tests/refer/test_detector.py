@@ -10,18 +10,18 @@ from __future__ import annotations
 
 import pytest
 
-from fux import refer as refer_mod
-from fux.store import dirty
-from fux.refer import Cited
-from fux.acquire.freshness import Policy, verify
-from l12_fixtures import template_fux_toml
+from foxx import refer as refer_mod
+from foxx.store import dirty
+from foxx.refer import Cited
+from foxx.acquire.freshness import Policy, verify
+from l12_fixtures import template_foxx_toml
 
-_TIMEOUT = template_fux_toml()["refer"]["timeout_seconds"]
+_TIMEOUT = template_foxx_toml()["refer"]["timeout_seconds"]
 
 
 @pytest.fixture
 def root(tmp_path):
-    (tmp_path / "fux.toml").write_text("", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("", encoding="utf-8")
     return tmp_path
 
 
@@ -70,10 +70,10 @@ def test_recording_is_a_union_not_a_replacement(root):
 
 
 def test_nothing_changed_writes_no_file_at_all(root):
-    """A read command must not materialise `.fux/runtime/` just to write nothing
+    """A read command must not materialise `.foxx/runtime/` just to write nothing
     into it — that is how a query surface starts leaving droppings."""
     refer_mod._mark_changed_urls_dirty(root, [_cited("url:https://a", indexed="s", fetched="s")])
-    assert not (root / ".fux" / "runtime").exists()
+    assert not (root / ".foxx" / "runtime").exists()
 
 
 def test_an_unwritable_runtime_dir_does_not_break_the_answer(root, monkeypatch):
@@ -109,7 +109,7 @@ def test_a_cached_verdict_that_is_definitively_stale_still_counts(root):
     dirty list is advisory and the refresh re-fetches anyway, so acting on it
     costs a fetch at worst and recovers recall at best.
     """
-    from fux.acquire.freshness import cached
+    from foxx.acquire.freshness import cached
 
     documents = [Cited("url:https://a", "https://a", cached("old", "new", 10, 300), "http")]
     refer_mod._mark_changed_urls_dirty(root, documents)

@@ -51,7 +51,7 @@ loop with a known total, so a count bar fits W-64's rules without a spinner.
 - **Node:** it ships only the read verbs, and all of those are fast. The one
   Node change is the `CLI_VERBS` table, for config parity.
 - **Making `doctor` itself faster.** Its identifier check costs as much as
-  `fux identifiers`, because it *is* `fux identifiers` without the printing.
+  `foxx identifiers`, because it *is* `foxx identifiers` without the printing.
   Faster detection (`_is_candidate`: 25 million calls on this repo) would be a
   separate item. Nobody has asked for it, so it is not filed.
 - **Making `enrich --check` faster.** Each question is a whole

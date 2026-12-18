@@ -15,18 +15,18 @@ import json
 
 import pytest
 
-from fux import store as store_mod
-from fux.errors import FuxError
-from fux.refer import Policy, refer
-from fux.refer.arc import ARC
-from fux.refer.fetchcache import FetchCache
-from fux.acquire.freshness import ALWAYS, NEVER, cached, verify
-from l12_fixtures import template_fux_toml, template_tune, write_config, write_urls
+from foxx import store as store_mod
+from foxx.errors import FoxxError
+from foxx.refer import Policy, refer
+from foxx.refer.arc import ARC
+from foxx.refer.fetchcache import FetchCache
+from foxx.acquire.freshness import ALWAYS, NEVER, cached, verify
+from l12_fixtures import template_foxx_toml, template_tune, write_config, write_urls
 
-_TIMEOUT = template_fux_toml()["refer"]["timeout_seconds"]
+_TIMEOUT = template_foxx_toml()["refer"]["timeout_seconds"]
 
 #: The template's `[refer] fetch_cache_max_bytes` (W-225 stage 5e).
-_MAX = template_fux_toml()["refer"]["fetch_cache_max_bytes"]
+_MAX = template_foxx_toml()["refer"]["fetch_cache_max_bytes"]
 
 PAGE = "# Handbook\n\nThe on-call rota hands over on Monday and telemetry is checked hourly.\n"
 
@@ -187,8 +187,8 @@ def test_the_cache_lives_under_the_gitignored_runtime_plane(tmp_path):
     derived, per-machine, and it never reaches a committed record."""
     cache = FetchCache(tmp_path, clock=Clock(), max_bytes=_MAX)
     cache.put("https://x.test/p", "sha1", b"bytes")
-    assert cache.directory.is_relative_to(tmp_path / ".fux" / "runtime")
-    assert not (tmp_path / ".fux" / "index").exists()
+    assert cache.directory.is_relative_to(tmp_path / ".foxx" / "runtime")
+    assert not (tmp_path / ".foxx" / "index").exists()
 
 
 # -- the policy ------------------------------------------------------------
@@ -204,7 +204,7 @@ def test_no_cache_beats_a_ttl():
 
 
 def test_a_negative_ttl_is_refused():
-    with pytest.raises(FuxError, match="cache_ttl_seconds"):
+    with pytest.raises(FoxxError, match="cache_ttl_seconds"):
         Policy(cache_ttl_seconds=-1, timeout_seconds=_TIMEOUT)
 
 
@@ -249,9 +249,9 @@ def _list_url(root, url, decoder="prose"):
     by the response header (`urlsrc.declared_decoder`), so a fixture that cites
     a URL has to list it.
     """
-    (root / "fux.toml").write_text("[sources]\n[sources.url]\n", encoding="utf-8")
+    (root / "foxx.toml").write_text("[sources]\n[sources.url]\n", encoding="utf-8")
     write_config(root)  # every other key from the template (SR-LAW-12)
-    listing = root / ".fux" / "sources" / "urls"
+    listing = root / ".foxx" / "sources" / "urls"
     listing.parent.mkdir(parents=True, exist_ok=True)
     write_urls(root, f"{url} fetch=http decoder={decoder}\n")
 

@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """W-106 — dump what gets embedded: the corpus's chunks, and the queries.
 
-**This is the only file here that imports fux, and it imports the CHUNKER.**
-`fux.text.chunk.chunk` is what `answer` cites and what `rerank.boost` scores,
-so a dense lane that chunked differently would be measuring a corpus fux does
+**This is the only file here that imports foxx, and it imports the CHUNKER.**
+`foxx.text.chunk.chunk` is what `answer` cites and what `rerank.boost` scores,
+so a dense lane that chunked differently would be measuring a corpus foxx does
 not have. One chunker, the same argument `refer/_rescore.py` makes for one
 scorer.
 
-⚠ **Nothing under `tools/` is ever imported by `src/fux/`.** The import fence
+⚠ **Nothing under `tools/` is ever imported by `src/foxx/`.** The import fence
 (`tests/test_import_fence.py`) runs the other way and stays green: this reads
-fux, fux never reads this. No embedder is installed by the runtime, and the two
+foxx, foxx never reads this. No embedder is installed by the runtime, and the two
 that are installed here live in the scratch environment, never in CI.
 """
 from __future__ import annotations
@@ -20,7 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-from fux.text.chunk import chunk  # noqa: E402
+from foxx.text.chunk import chunk  # noqa: E402
 
 
 def main() -> int:
@@ -40,7 +40,7 @@ def main() -> int:
                 "heading": passage.heading,
                 # The heading is prepended because it is the passage's own
                 # field in `_rescore._terms_of` too -- dropping it here would
-                # embed less than fux scores.
+                # embed less than foxx scores.
                 "text": (f"{passage.heading}\n\n{passage.text}" if passage.heading else passage.text),
             })
 

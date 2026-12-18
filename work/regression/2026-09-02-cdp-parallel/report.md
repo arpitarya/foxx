@@ -64,7 +64,7 @@ told a reader was safe for the wrong reason.
 
 ### 🔴 Seven of the failures are SILENT
 
-An error is loud: fux skips the URL and keeps the previous record. A **mismatch**
+An error is loud: foxx skips the URL and keeps the previous record. A **mismatch**
 is not — a real page, decoded, indexed, attributed to a URL it did not come from.
 
 | arm · parallel | URL asked for | got |
@@ -76,7 +76,7 @@ is not — a real page, decoded, indexed, attributed to a URL it did not come fr
 `validate()` fails the same way and is worse, because its output is an opaque
 token nobody eyeballs: at parallel 4 the pre-fix arm returned `"etag-p6"` for
 `/p4`, `"etag-p8"` for `/p6` and `/p7`, and `"etag-p12"` for `/p9`. **A wrong
-ETag that happens to match makes fux skip a document that did change.**
+ETag that happens to match makes foxx skip a document that did change.**
 
 ### The errors are the same bug, wearing a louder coat
 

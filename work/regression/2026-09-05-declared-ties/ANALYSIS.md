@@ -16,14 +16,14 @@ That is not a failure of the change — it is a fact about the two corpora this
 repo can reach, and the structural reasons are worth writing down because they
 will bite the next measurement too:
 
-- **`fux-playground` has one commit**, so every document shares an `mtime` and
+- **`foxx-playground` has one commit**, so every document shares an `mtime` and
   the recency signal is constant. It also has no supersession.
 - **`t10000` is not a git repository**, so **no document has an `mtime` at
   all** — `git_commit_times` walks git and there is no git to walk.
 
 🔴 **Read that second one again before trusting any future recency
 measurement.** A corpus copied out of its repository silently loses the entire
-recency prior, and nothing reports it. `fux doctor` does not check it; this run
+recency prior, and nothing reports it. `foxx doctor` does not check it; this run
 found it by printing the field.
 
 ## 2 · The 4.38 % is not comparable, and saying so is the point
@@ -44,7 +44,7 @@ supersession.
 ```bash
 # what would make this run informative
 git -C <corpus> log --oneline | wc -l      # > 1 commit, or recency is constant
-python -c "import sys;sys.path.insert(0,'src');from fux.store import read_index;from pathlib import Path;\
+python -c "import sys;sys.path.insert(0,'src');from foxx.store import read_index;from pathlib import Path;\
 rs=list(read_index(Path('<corpus>')).values());print(len({r.get('mtime') for r in rs}),'distinct mtimes')"
 ```
 

@@ -9,7 +9,7 @@ straddle U+FFFF, and no real corpus has been written to contain one.
     python tools/differential/adversarial_corpus.py <corpus-root>
 
 **The root is required, and a live tree is refused** (SR-T1-ACCELERATOR
-Consequences, W-246 B-077): the script REWRITES `.fux/index/`, so it refuses a
+Consequences, W-246 B-077): the script REWRITES `.foxx/index/`, so it refuses a
 root that is the engine checkout or that holds a `.git`, unless `CI` is set --
 CI's checkout is disposable, a developer's is not.
 """
@@ -26,11 +26,11 @@ import sys
 ENGINE = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ENGINE / "src"))
 
-from fux.store.canonical import canonical_dumps  # noqa: E402
-from fux.store.format import shard_for, term_hash  # noqa: E402
+from foxx.store.canonical import canonical_dumps  # noqa: E402
+from foxx.store.format import shard_for, term_hash  # noqa: E402
 
 HEADER = (
-    b'{"_format":"fux.index.v3","analyzer":"v2",'
+    b'{"_format":"foxx.index.v3","analyzer":"v2",'
     b'"tf_fields":["body","heading","title","path","ctx"]}\n'
 )
 
@@ -71,7 +71,7 @@ def install(root: pathlib.Path) -> int:
     for d in documents():
         by_shard.setdefault(shard_for(d["id"]), []).append(d)
     for shard, records in by_shard.items():
-        path = root / ".fux" / "index" / f"{shard}.jsonl"
+        path = root / ".foxx" / "index" / f"{shard}.jsonl"
         data = path.read_bytes() if path.exists() else HEADER
         for record in records:
             data += canonical_dumps(record)
@@ -100,7 +100,7 @@ def main(argv: list[str] | None = None) -> int:
     if why:
         print(f"refused: {why}. Run it in a throwaway copy, or set CI.", file=sys.stderr)
         return 1
-    print(f"installed {install(root)} adversarial documents into {root}/.fux/index/")
+    print(f"installed {install(root)} adversarial documents into {root}/.foxx/index/")
     return 0
 
 

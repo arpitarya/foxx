@@ -29,7 +29,7 @@ of what protects this phase.
 
 | check | result |
 |---|---|
-| all eight rungs present in `fux-lab` | ✅ |
+| all eight rungs present in `foxx-lab` | ✅ |
 | `rungs.verify`: every document re-hashed | ✅ 0 problems on all eight |
 | nesting | ✅ all seven steps |
 | 🔴 **the manifest's `seed/` half against `work/golden/seed/`** | 🔴 **14 documents absent on all eight rungs** (`23-…` to `36-…`); the other 28 unchanged |
@@ -46,8 +46,8 @@ node-arm job "golden ladder manifests" failed too. Both turned `main` red.
   rung's repo directly:
   1. commit the 14 seeds at their `seed-dates.tsv` dates;
   2. `git rm` the ext stream's last 14 documents;
-  3. run `fux setup` and re-declare the four sources;
-  4. check the skip list, then run `fux ingest --full` and commit;
+  3. run `foxx setup` and re-declare the four sources;
+  4. check the skip list, then run `foxx ingest --full` and commit;
   5. write `.sha256`, `.index` and `.coverage`.
 
   The builder and generator are unmodified.

@@ -1,7 +1,7 @@
 ---
 type: Report
 title: "2026-08-19 — W-54: the URL path, exercised offline end to end"
-description: "A surface capture of the sources rewrite: fux setup writes the fetchers, the one grammar parses both lists, a fragment survives, and a corpus holding hashed records builds — exit 0."
+description: "A surface capture of the sources rewrite: foxx setup writes the fetchers, the one grammar parses both lists, a fragment survives, and a corpus holding hashed records builds — exit 0."
 timestamp: 2026-08-19T00:00:00Z
 ---
 
@@ -14,7 +14,7 @@ test suite could not have caught, and it exists because of the reason W-54
 states plainly:
 
 > **This repo does not exercise the URL path** — there is no
-> `.fux/sources/urls` and `[sources.url]` is commented out in `fux.toml`.
+> `.foxx/sources/urls` and `[sources.url]` is commented out in `foxx.toml`.
 > Every defect here is therefore latent: shipped, real, and with no current
 > victim.
 
@@ -25,9 +25,9 @@ something.
 ## Reproduce
 
 ```bash
-FUX=/path/to/fux work/regression/2026-08-19-w54/evidence/fixture.sh /tmp/fux-w54-demo
-cd /tmp/fux-w54-demo
-fux url && fux ingest && fux ingest --refresh-urls && fux build && fux doctor
+FOXX=/path/to/foxx work/regression/2026-08-19-w54/evidence/fixture.sh /tmp/foxx-w54-demo
+cd /tmp/foxx-w54-demo
+foxx url && foxx ingest && foxx ingest --refresh-urls && foxx build && foxx doctor
 ```
 
 Offline throughout: the fixture replaces both shipped fetchers with a
@@ -49,16 +49,16 @@ The defect W-54 §3 closes: `DEFAULT_FETCHER` named a file that did not exist,
 and there was no supported way to obtain one.
 
 ```console
-$ fux setup
-  wrote .fux/README.md
-  wrote .fux/.gitignore
-  wrote .fux/fetchers/http.py
-  wrote .fux/fetchers/cdp.py
-  wrote .fux/sources/dirs
-  wrote .fux/sources/urls
-  wrote fux.toml
-setup: 7 file(s) written. They are yours: commit them, edit them, fux will not rewrite them.
-next: add entries to .fux/sources/dirs, then `fux ingest`
+$ foxx setup
+  wrote .foxx/README.md
+  wrote .foxx/.gitignore
+  wrote .foxx/fetchers/http.py
+  wrote .foxx/fetchers/cdp.py
+  wrote .foxx/sources/dirs
+  wrote .foxx/sources/urls
+  wrote foxx.toml
+setup: 7 file(s) written. They are yours: commit them, edit them, foxx will not rewrite them.
+next: add entries to .foxx/sources/dirs, then `foxx ingest`
 ```
 
 Nothing was copied in from this repo. Both fetchers came out of the installed
@@ -67,11 +67,11 @@ wheel as package data, and the fixture asserts both exist before continuing.
 ## §2 — The managing verb, and a list it did not fully write
 
 ```console
-$ fux url https://example.invalid/handbook/deploys --cdp
+$ foxx url https://example.invalid/handbook/deploys --cdp
 added     https://example.invalid/handbook/deploys fetch=cdp meta=hashed
-  in .fux/sources/urls — commit it; `fux ingest --refresh-urls` fetches
+  in .foxx/sources/urls — commit it; `foxx ingest --refresh-urls` fetches
 
-$ fux url
+$ foxx url
 * https://example.invalid/gone fetch=http meta=hashed
   https://example.invalid/handbook#deploys fetch=http meta=hashed
   https://example.invalid/handbook#oncall fetch=http meta=hashed
@@ -79,7 +79,7 @@ $ fux url
 * https://example.invalid/handbook/oncall fetch=http meta=hashed
   https://example.invalid/public/api fetch=http meta=plain
 
-* 2 line(s) do not state every attribute, so fux did not write them. They load fine (the reader is lenient); `fux url <URL>` rewrites one in full.
+* 2 line(s) do not state every attribute, so foxx did not write them. They load fine (the reader is lenient); `foxx url <URL>` rewrites one in full.
 ```
 
 The `*` is ADR-URL-LIST decision 13 working: the fixture wrote some lines by
@@ -89,11 +89,11 @@ than refusing them.
 ## §3 — Offline by default, then the one networked path
 
 ```console
-$ fux ingest
+$ foxx ingest
 ingested 2 docs (2 changed), 0 skipped, 2 shards written
 accelerator: 33 terms, 33 blocks, 35 postings (derived, not committed)
 
-$ fux ingest --refresh-urls
+$ foxx ingest --refresh-urls
   [fetcher] configure({'greeting': 'hello'})
   [fetcher] connect()
   [fetcher] close()
@@ -115,21 +115,21 @@ A failed fetch is a skip that keeps the prior record, not a deletion.
 ## §4 — The defect with a measured cost: hashed meta now builds
 
 W-54 §4. `meta = "hashed"` is the default and an L5 default; under it,
-`--refresh-urls` used to write an index that no `fux build` would ever accept.
+`--refresh-urls` used to write an index that no `foxx build` would ever accept.
 
 ```console
-$ fux build
+$ foxx build
 accelerator rebuilt from the committed index: 7 docs, 57 terms, 57 blocks, 69 postings
 # exit 0
 ```
 
 ```console
-$ ls .fux/runtime/manifest.json
-.fux/runtime/manifest.json
-{'docs': 7, 'terms': 57, 'blocks': 57, 'analyzer': 'v1', 'index_schema': 'fux.index.v1'}
+$ ls .foxx/runtime/manifest.json
+.foxx/runtime/manifest.json
+{'docs': 7, 'terms': 57, 'blocks': 57, 'analyzer': 'v1', 'index_schema': 'foxx.index.v1'}
 ```
 
-**`analyzer` is `v1` and `index_schema` is `fux.index.v1` — unchanged.** That
+**`analyzer` is `v1` and `index_schema` is `foxx.index.v1` — unchanged.** That
 is ADR-INDEX-LIFECYCLE decision 9 visible in the artefact: the `title_h` shape
 changed and neither version moved, because the property set did not change,
 `title_h` is not a term, and the old shape is already refused per record with
@@ -162,13 +162,13 @@ Four things to read here, and each is one of W-54's defects:
 
 ## §6 — The differential, over a corpus the harness had never seen
 
-`fux ask` and `fux ask --scan` must return byte-identical `--json` payloads.
+`foxx ask` and `foxx ask --scan` must return byte-identical `--json` payloads.
 The harness had never run against a corpus containing a hashed record — which
 is precisely why it never saw W-47.
 
 ```console
 $ for q in "oncall pager" "deploys frozen" "handbook" "public api" "refer plane"; do
-    diff <(fux ask "$q" --json --top 20) <(fux ask "$q" --json --top 20 --scan) >/dev/null \
+    diff <(foxx ask "$q" --json --top 20) <(foxx ask "$q" --json --top 20 --scan) >/dev/null \
       && echo "IDENTICAL  $q" || echo "DIVERGED   $q"
   done
 IDENTICAL  oncall pager
@@ -182,7 +182,7 @@ And a hashed record still answers, opaquely, which is the mode working as
 designed and a real usability cost:
 
 ```console
-$ fux ask "pager" --explain
+$ foxx ask "pager" --explain
 1.8967  30aef0c52cf11116  (https://example.invalid/handbook/oncall)
 
 [accelerator]
@@ -195,13 +195,13 @@ is exactly why the change did not need an `_format` bump.
 ## §7 — Doctor, on the finished tree
 
 ```console
-$ fux doctor
-[OK] python version: 3.14, fux 0.32.0
-[OK] repo root: /private/tmp/fux-w54-cap
-[OK] .fux/ writable: /private/tmp/fux-w54-cap/.fux
+$ foxx doctor
+[OK] python version: 3.14, foxx 0.32.0
+[OK] repo root: /private/tmp/foxx-w54-cap
+[OK] .foxx/ writable: /private/tmp/foxx-w54-cap/.foxx
 [OK] index not gitignored: the committed index is tracked
-[OK] .fux/ layout declared: every entry is declared
-[OK] accelerator: fresh, derived, untracked (/private/tmp/fux-w54-cap/.fux)
+[OK] .foxx/ layout declared: every entry is declared
+[OK] accelerator: fresh, derived, untracked (/private/tmp/foxx-w54-cap/.foxx)
 ```
 
 ## What this run does not show

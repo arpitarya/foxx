@@ -18,19 +18,19 @@ says, and pins the engine W-270 measures.
 
 | | |
 |---|---|
-| engine | a detached worktree at **`b4d961cd`** with its own venv (`fux 3.0.0-alpha.11`). Against W-269's `03fbf782`, `src/`, `node/` and `tools/` differ in three files only: `constants.toml`, `ingest/extract.py`, `templates/tune.toml.txt` |
+| engine | a detached worktree at **`b4d961cd`** with its own venv (`foxx 3.0.0-alpha.11`). Against W-269's `03fbf782`, `src/`, `node/` and `tools/` differ in three files only: `constants.toml`, `ingest/extract.py`, `templates/tune.toml.txt` |
 | scripts | W-269's [`g0.py`](../2026-10-10-section-gain-only/evidence/g0.py) and [`g3.py`](../2026-10-10-section-gain-only/evidence/g3.py), W-236's [`g1.py`](../2026-10-10-section-records/evidence/g1.py), all unchanged; the drivers are [`evidence/gates.sh`](evidence/gates.sh) and [`evidence/g1own.sh`](evidence/g1own.sh) |
-| the base | `fux-lab/arms/runs/w273-base/rung-01000`, a `cp -a` of W-269's `gain-base` (gen-4 `rung-01000`, `section_weight = 0.0` already written), then `fux ingest --full` with `b4d961cd` |
-| arm copies | `fux-lab/arms/runs/w273-gates/sw-<λ>/rung-01000` for λ ∈ {0.0, 0.25, 0.5, 1.0, 2.0}, each a `cp -a` of the base with only the `section_weight` line changed |
-| G1 copy | `fux-lab/arms/runs/w273-g1/rung-10000`, a `cp -a` of W-269's `gain-g1`, then `fux ingest --full` |
-| own repository | a second detached worktree at `b4d961cd`, `fux ingest --full --no-fetch` |
+| the base | `foxx-lab/arms/runs/w273-base/rung-01000`, a `cp -a` of W-269's `gain-base` (gen-4 `rung-01000`, `section_weight = 0.0` already written), then `foxx ingest --full` with `b4d961cd` |
+| arm copies | `foxx-lab/arms/runs/w273-gates/sw-<λ>/rung-01000` for λ ∈ {0.0, 0.25, 0.5, 1.0, 2.0}, each a `cp -a` of the base with only the `section_weight` line changed |
+| G1 copy | `foxx-lab/arms/runs/w273-g1/rung-10000`, a `cp -a` of W-269's `gain-g1`, then `foxx ingest --full` |
+| own repository | a second detached worktree at `b4d961cd`, `foxx ingest --full --no-fetch` |
 | machine | shared: load average 10.1 at 03:51, other sessions' processes running. The base re-ingest took 588 s of wall time against 6 s of CPU (W-269 measured 4.2 s). No number here is a timing |
 
 ## 2 · The gates
 
 | gate | bar | measured | |
 |---|---|---|---|
-| **index identity** | the base's `.fux/index/` after `ingest --full` equals W-269's `gain-base` | `diff -r` empty: **byte-identical**. Gen-4 `rung-01000` holds no `.csv`, `.json` or `.jsonl` document (`.md` 775, `.yaml` 134, `.html` 52, `.txt` 35, `.eml` 4, `.toml` 1), so option (b) moves nothing there | ✅ |
+| **index identity** | the base's `.foxx/index/` after `ingest --full` equals W-269's `gain-base` | `diff -r` empty: **byte-identical**. Gen-4 `rung-01000` holds no `.csv`, `.json` or `.jsonl` document (`.md` 775, `.yaml` 134, `.html` 52, `.txt` 35, `.eml` 4, `.toml` 1), so option (b) moves nothing there | ✅ |
 | **G0** byte identity at `0.0` | 90 hand-off and prediction rows of `set-5-claude` at `sw-0.0` equal W-269's `sw-0.0`, latencies and stamps aside | **0 of 90** and **0 of 90** ([`evidence/g0.json`](evidence/g0.json)) | ✅ PASS |
 | **G1** size at `rung-10000` | W-236's bars | `g1.json` **byte-identical** to W-269's: ratio 0.9789, 51 398 926 B, largest 899 003 B (`REGISTER`), 0 totality misses, 0 `nsec` disagreements ([`evidence/g1.json`](evidence/g1.json)) | ✅ PASS |
 | **G3** sectionless documents unmoved | W-269's three conditions at every λ | **0 failures**, 1 481 comparisons per arm, 40 sectionless documents, 90 questions; the JSON equals W-269's `g3.json` key for key ([`evidence/g3.json`](evidence/g3.json)) | ✅ PASS |

@@ -4,17 +4,17 @@ Two machines on one repository must never build different indexes because of
 what each happened to have installed. Asserted the way a consumer meets it:
 wheels built from this tree, installed with no network into fresh venvs.
 
-- **env A** has `fux-engine` and the one package the repository declares
-  (`fux-decoder-json`);
-- **env B** has the same, plus `fux-decoder-pdf` — installed, NOT declared.
+- **env A** has `foxx` and the one package the repository declares
+  (`foxx-decoder-json`);
+- **env B** has the same, plus `foxx-decoder-pdf` — installed, NOT declared.
 
 The repository holds Markdown, JSON and a PDF. Both environments must write a
-**byte-identical** `.fux/index/`, and neither may read the PDF (P3) — while
+**byte-identical** `.foxx/index/`, and neither may read the PDF (P3) — while
 both say so on stderr, naming the package (P5).
 
 Then the drift half: a declared package whose installed bytes differ from the
-pin (env B's `fux_decoder_json` edited in place), and one pinned at a version
-that is not fux's, are each a **hard error with no index written** (P4).
+pin (env B's `foxx_decoder_json` edited in place), and one pinned at a version
+that is not foxx's, are each a **hard error with no index written** (P4).
 
 Built offline with `python -m hatchling build` and installed with
 `pip --no-index`, as `test_role_packages.py` does, so no network is needed (L5).
@@ -35,12 +35,12 @@ from l12_fixtures import write_config, write_plugins
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECTS = (
-    ROOT / "packages" / "fux-core",
-    ROOT / "packages" / "fux-reader",
-    ROOT / "packages" / "fux-writer",
+    ROOT / "packages" / "foxx-core",
+    ROOT / "packages" / "foxx-reader",
+    ROOT / "packages" / "foxx-writer",
     ROOT,
-    ROOT / "packages" / "fux-decoder-json",
-    ROOT / "packages" / "fux-decoder-pdf",
+    ROOT / "packages" / "foxx-decoder-json",
+    ROOT / "packages" / "foxx-decoder-pdf",
 )
 #: A one-page PDF whose content stream shows one line of text.
 PDF = (
@@ -89,25 +89,25 @@ def _env(wheels: Path, where: Path, *dists: str) -> Path:
 @pytest.fixture(scope="module")
 def envs(wheels, tmp_path_factory) -> dict[str, Path]:
     return {
-        "A": _env(wheels, tmp_path_factory.mktemp("env-a"), "fux-engine", "fux-decoder-json"),
+        "A": _env(wheels, tmp_path_factory.mktemp("env-a"), "foxx", "foxx-decoder-json"),
         "B": _env(wheels, tmp_path_factory.mktemp("env-b"),
-                  "fux-engine", "fux-decoder-json", "fux-decoder-pdf"),
+                  "foxx", "foxx-decoder-json", "foxx-decoder-pdf"),
     }
 
 
 @pytest.fixture(scope="module")
 def corpus(tmp_path_factory) -> Path:
-    """Markdown, JSON and a PDF; `.fux/config/plugins.toml` declares JSON alone."""
+    """Markdown, JSON and a PDF; `.foxx/config/plugins.toml` declares JSON alone."""
     root = tmp_path_factory.mktemp("plugin-corpus")
     subprocess.run(["git", "init", "-q"], cwd=root, check=True)
-    (root / "fux.toml").write_text("[sources]\n", encoding="utf-8")
-    dirs = root / ".fux" / "sources" / "dirs"
+    (root / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
+    dirs = root / ".foxx" / "sources" / "dirs"
     dirs.parent.mkdir(parents=True, exist_ok=True)
     write_dirs(root, "docs\n")
     (config_file(root, "pii")).write_text("", encoding="utf-8")
     write_config(root)
     # The pin is the dev tree's digest, which is the wheel's: the same files.
-    write_plugins(root, ["fux-decoder-json"], force=True)
+    write_plugins(root, ["foxx-decoder-json"], force=True)
     docs = root / "docs"
     docs.mkdir()
     (docs / "a.md").write_text("# Alpha\n\nrollback the broker\n", encoding="utf-8")
@@ -123,13 +123,13 @@ def _copy(corpus: Path, where: Path) -> Path:
 
 def _ingest(env: Path, root: Path) -> subprocess.CompletedProcess:
     return subprocess.run(
-        [str(_bin(env, "fux")), "ingest", "--no-fetch"], cwd=root, capture_output=True,
+        [str(_bin(env, "foxx")), "ingest", "--no-fetch"], cwd=root, capture_output=True,
         text=True, encoding="utf-8", env=_clean_env(),
     )
 
 
 def _index_bytes(root: Path) -> dict[str, bytes]:
-    index = root / ".fux" / "index"
+    index = root / ".foxx" / "index"
     return {
         p.relative_to(index).as_posix(): p.read_bytes()
         for p in sorted(index.rglob("*"))
@@ -147,18 +147,18 @@ def test_an_extra_undeclared_package_changes_no_index_byte(envs, corpus, tmp_pat
     assert index_a == index_b, sorted(k for k in index_a.keys() | index_b.keys()
                                       if index_a.get(k) != index_b.get(k))
     register = index_a["REGISTER"].decode("utf-8")
-    assert "docs/b.json" in register and "pkg:fux-decoder-json@" in register
+    assert "docs/b.json" in register and "pkg:foxx-decoder-json@" in register
     assert "docs/c.pdf" not in register, "an undeclared package read the PDF"
     # P5: never silent, on both machines.
     for ran in (ran_a, ran_b):
-        assert "1 .pdf file(s) not read" in ran.stderr and "fux-decoder-pdf" in ran.stderr
+        assert "1 .pdf file(s) not read" in ran.stderr and "foxx-decoder-pdf" in ran.stderr
 
 
 def test_a_drifted_declared_package_is_a_hard_error_and_writes_no_index(envs, corpus, tmp_path):
-    """Env B's installed `fux_decoder_json` edited in place: the digest differs."""
+    """Env B's installed `foxx_decoder_json` edited in place: the digest differs."""
     probe = subprocess.run(
         [str(_bin(envs["B"], "python")), "-c",
-         "import importlib.util as u; print(list(u.find_spec('fux_decoder_json').submodule_search_locations)[0])"],
+         "import importlib.util as u; print(list(u.find_spec('foxx_decoder_json').submodule_search_locations)[0])"],
         check=True, capture_output=True, text=True, env=_clean_env(),
     )
     target = Path(probe.stdout.strip()) / "json.py"
@@ -168,8 +168,8 @@ def test_a_drifted_declared_package_is_a_hard_error_and_writes_no_index(envs, co
         root = _copy(corpus, tmp_path / "drift")
         ran = _ingest(envs["B"], root)
         assert ran.returncode != 0
-        assert "fux-decoder-json" in ran.stderr and "drifted" in ran.stderr
-        assert not (root / ".fux" / "index").exists(), "an index was written past P4"
+        assert "foxx-decoder-json" in ran.stderr and "drifted" in ran.stderr
+        assert not (root / ".foxx" / "index").exists(), "an index was written past P4"
     finally:
         target.write_bytes(original)
 
@@ -183,5 +183,5 @@ def test_a_declared_package_at_another_version_is_a_hard_error(envs, corpus, tmp
     declared.write_text(re.sub(r'version = "[^"]+"', 'version = "0.0.1"', text), encoding="utf-8")
     ran = _ingest(envs["A"], root)
     assert ran.returncode != 0
-    assert "fux-decoder-json" in ran.stderr and "0.0.1" in ran.stderr
-    assert not (root / ".fux" / "index").exists(), "an index was written past P4"
+    assert "foxx-decoder-json" in ran.stderr and "0.0.1" in ran.stderr
+    assert not (root / ".foxx" / "index").exists(), "an index was written past P4"

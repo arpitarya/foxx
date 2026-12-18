@@ -2,16 +2,16 @@
 type: Standing Record
 kind: component
 name: SR-PKG-INDEX
-title: "SR-PKG-INDEX (0166) — a package that ships a fux index: the segment, its pin, its runtime"
-description: "A package may ship a built fux index — a segment of shards, its identifiers.toml and a fux-index.json manifest, data and never code. A consumer pins it with one `kind = \"index\"` row in `.fux/config/plugins.toml` (name, version, segment digest, npm and PyPI names); both runtimes locate it by module resolution from the repository root, verify the digest and the header, refuse loudly when it is missing, other or drifted, and inflate it into the gitignored `.fux/runtime/pkg/<name>@<version>/` with the builder the repository's own runtime uses."
+title: "SR-PKG-INDEX (0166) — a package that ships a foxx index: the segment, its pin, its runtime"
+description: "A package may ship a built foxx index — a segment of shards, its identifiers.toml and a foxx-index.json manifest, data and never code. A consumer pins it with one `kind = \"index\"` row in `.foxx/config/plugins.toml` (name, version, segment digest, npm and PyPI names); both runtimes locate it by module resolution from the repository root, verify the digest and the header, refuse loudly when it is missing, other or drifted, and inflate it into the gitignored `.foxx/runtime/pkg/<name>@<version>/` with the builder the repository's own runtime uses."
 status: accepted
 date: 2026-10-25
 amended: 2026-10-25
-feature: index packages — a shipped fux index segment, pinned, verified and inflated in both runtimes
-owns: [src/fux/derive/segments.py@f3f39601279a, src/fux/acquire/pkgsrc.py@75d20a3e93b4, node/src/refer/pkgsrc.mjs@c71f169dcae1, src/fux/schemas/fux-index.schema.json@281aee116429, node/src/derive/segments.mjs@9cf5f4542b9b, node/src/config/plugins.mjs@16c05b6509e4, node/test/plugins-index.test.mjs@10cf624c880c, tests/test_pkg_index.py@495426ce6af8, tests/fixtures/pkg-index@2a4c96efba2c, tests/test_pkg_merged_query.py@87fe59d9a171]
+feature: index packages — a shipped foxx index segment, pinned, verified and inflated in both runtimes
+owns: [src/foxx/derive/segments.py@910d90370043, src/foxx/acquire/pkgsrc.py@e9b2b08c4ab4, node/src/refer/pkgsrc.mjs@0bcfcbb0f208, src/foxx/schemas/foxx-index.schema.json@40d363de218d, node/src/derive/segments.mjs@493576ee6241, node/src/config/plugins.mjs@1b84b77c3cc3, node/test/plugins-index.test.mjs@8ea5d9a7fac6, tests/test_pkg_index.py@86800b571491, tests/fixtures/pkg-index@c3371f7488b9, tests/test_pkg_merged_query.py@60fba1974860]
 laws: [L2, L3, L4, L5, L12]
 timestamp: 2026-10-25T00:00:00Z
-content_sha: 54f7cfabe11f6e26f32b6739bbc8cc663cd2556e55dc9c5e79752eb0e0893ce9
+content_sha: eb9b334d445778bb8d5c709ea7daebfb3cc6a2408fcb128dafb5658934798724
 ratifies: "Arpit, 2026-10-25 (Cowork), on W-298's forks: 'plugins.toml, kind = \"index\"' for the pin's home; the three open questions accepted as a set — scope = repo|packages|all, default all · wire compat = lockstep · 10k ceiling counts the merged corpus — 'Yes, all three as recommended.' Then: 'file the work items for all.' (W-299, W-300, W-301, W-302)"
 ---
 
@@ -23,64 +23,64 @@ ratifies: "Arpit, 2026-10-25 (Cowork), on W-298's forks: 'plugins.toml, kind = \
 - [`node/src/derive/segments.mjs`](../node/src/derive/segments.mjs) · file
 - [`node/src/refer/pkgsrc.mjs`](../node/src/refer/pkgsrc.mjs) · file
 - [`node/test/plugins-index.test.mjs`](../node/test/plugins-index.test.mjs) · file
-- [`src/fux/acquire/pkgsrc.py`](../src/fux/acquire/pkgsrc.py) · file
-- [`src/fux/derive/segments.py`](../src/fux/derive/segments.py) · file
-- [`src/fux/schemas/fux-index.schema.json`](../src/fux/schemas/fux-index.schema.json) · file
+- [`src/foxx/acquire/pkgsrc.py`](../src/foxx/acquire/pkgsrc.py) · file
+- [`src/foxx/derive/segments.py`](../src/foxx/derive/segments.py) · file
+- [`src/foxx/schemas/foxx-index.schema.json`](../src/foxx/schemas/foxx-index.schema.json) · file
 - [`tests/fixtures/pkg-index/`](../tests/fixtures/pkg-index) · dir
 - [`tests/test_pkg_index.py`](../tests/test_pkg_index.py) · file
 - [`tests/test_pkg_merged_query.py`](../tests/test_pkg_merged_query.py) · file
 
 <!-- COMPONENTS-END -->
 
-# SR-PKG-INDEX — a package that ships a fux index
+# SR-PKG-INDEX — a package that ships a foxx index
 
 ## §1 — For humans
 
 **A library can ship its documentation already indexed.** The library's author runs
-`fux ingest` on the docs and packs the result — a few shard files, the
+`foxx ingest` on the docs and packs the result — a few shard files, the
 `identifiers.toml` they were built under and a small manifest — into a package
 published on npm, on PyPI, or both. A consumer who wants those docs searchable
 beside their own declares the package once, in the committed
-`.fux/config/plugins.toml`, at one version and one digest. There is no ingest on
+`.foxx/config/plugins.toml`, at one version and one digest. There is no ingest on
 the consumer's side, so an npm-only machine with no Python gets the package's docs
 too.
 
-**The package is data, never code.** fux reads its files and runs nothing from it.
+**The package is data, never code.** foxx reads its files and runs nothing from it.
 **And it is pinned exactly like a decoder package** ([SR-PLUGINS](0165_plugins.md)
 P4): a pinned index that is not installed, is installed at another version, or
-whose shard bytes differ from the pin stops fux with the one line that fixes it —
+whose shard bytes differ from the pin stops foxx with the one line that fixes it —
 in Python and in Node alike, so two machines on one repository can never search
 different things.
 
-**Once verified, the segment is inflated** into `.fux/runtime/pkg/<name>@<version>/`
+**Once verified, the segment is inflated** into `.foxx/runtime/pkg/<name>@<version>/`
 — gitignored and rebuilt only when the pin changes — by the same builder that
-fills `.fux/runtime/` for the repository itself.
+fills `.foxx/runtime/` for the repository itself.
 
 ```mermaid
 flowchart LR
-    A["author: fux ingest → fux pack"] --> P["npm tarball / wheel<br/>index/*.jsonl · identifiers.toml · fux-index.json"]
-    T[".fux/config/plugins.toml<br/>kind = &quot;index&quot; · name · version · digest · npm · pypi"] --> R{"resolved from the repo root,<br/>version, digest, header equal?"}
+    A["author: foxx ingest → foxx pack"] --> P["npm tarball / wheel<br/>index/*.jsonl · identifiers.toml · foxx-index.json"]
+    T[".foxx/config/plugins.toml<br/>kind = &quot;index&quot; · name · version · digest · npm · pypi"] --> R{"resolved from the repo root,<br/>version, digest, header equal?"}
     P --> R
-    R -->|no| E["FuxError<br/>+ the install line"]
-    R -->|yes| I[".fux/runtime/pkg/&lt;name&gt;@&lt;version&gt;/<br/>(derived, gitignored)"]
+    R -->|no| E["FoxxError<br/>+ the install line"]
+    R -->|yes| I[".foxx/runtime/pkg/&lt;name&gt;@&lt;version&gt;/<br/>(derived, gitignored)"]
 ```
 
 <details>
 <summary><b>ASCII twin</b> — the same diagram, for terminals, diffs, and any reader without a Mermaid renderer</summary>
 
 ```text
-  author: fux ingest -> fux pack
+  author: foxx ingest -> foxx pack
         |
         v
-  npm tarball / wheel: index/*.jsonl, identifiers.toml, fux-index.json
+  npm tarball / wheel: index/*.jsonl, identifiers.toml, foxx-index.json
         |
         v
-  resolved from the repo root; version, digest, header equal?  <-- .fux/config/plugins.toml
+  resolved from the repo root; version, digest, header equal?  <-- .foxx/config/plugins.toml
         |                                                            kind = "index", name, version,
-        | no --> FuxError + the install line                         digest, npm, pypi
+        | no --> FoxxError + the install line                         digest, npm, pypi
         | yes
         v
-  .fux/runtime/pkg/<name>@<version>/   (derived, gitignored)
+  .foxx/runtime/pkg/<name>@<version>/   (derived, gitignored)
 ```
 
 </details>
@@ -98,7 +98,7 @@ shipped index is one more declared, pinned, refused-loudly thing rather than a
 second mechanism. W-298 step 1 measured the shape before it was built (19 of 20
 against a bar of 16, 2026-10-25), which opened the gate for the four items this
 record serves: W-299 (the pin and the runtime), W-300 (the merged query), W-301
-(`pkg:` locations) and W-302 (`fux pack`).
+(`pkg:` locations) and W-302 (`foxx pack`).
 
 ### Decision
 
@@ -107,20 +107,20 @@ directory holding exactly:
 
 | file | what it is |
 |---|---|
-| `index/*.jsonl` | the document shards, byte for byte what `fux ingest` committed |
+| `index/*.jsonl` | the document shards, byte for byte what `foxx ingest` committed |
 | `identifiers.toml` | the identifier rules the shards were built under |
-| `fux-index.json` | the manifest — decision 3 |
+| `foxx-index.json` | the manifest — decision 3 |
 
 An index row loads no module and runs nothing, which is why it is not an entry
 point and why SR-PLUGINS P10's isolation is moot for it. **Where the segment sits in
 a distribution:** on npm, at the package root (beside `package.json`); on PyPI, as
 the import package named by the distribution's normalised name (`acme-docs-index` →
 `acme_docs_index/`), which needs no `__init__.py` — a namespace package resolves.
-The file names and the segment-file set are `src/fux/constants.toml
+The file names and the segment-file set are `src/foxx/constants.toml
 [plugins.index]` (L12).
 
 **2. The pin is one `[[package]]` row with `kind = "index"` in
-`.fux/config/plugins.toml`** (Arpit, 2026-10-25: *"plugins.toml, kind = \"index\""*,
+`.foxx/config/plugins.toml`** (Arpit, 2026-10-25: *"plugins.toml, kind = \"index\""*,
 over a `packages:` section in `sources.yaml`). Its keys are exactly `name`,
 `version`, `digest`, `kind`, `npm`, `pypi` (`[plugins.index] keys`):
 
@@ -132,17 +132,17 @@ over a `packages:` section in `sources.yaml`). Its keys are exactly `name`,
 
 **Refused by name**: an unknown key, a `suffixes` key (an index reads no format),
 a name declared twice — across decoder and index rows alike — and a row with
-neither `npm` nor `pypi`. **`fux setup` never proposes an index row on its own**
+neither `npm` nor `pypi`. **`foxx setup` never proposes an index row on its own**
 (SR-PLUGINS P6): it scans sources, and no source names an index nobody declared.
-`fux setup --index <pypi name> [--index-npm <npm name>]` writes one when told,
-from what is installed; `fux setup --pin` re-pins every index row whose PyPI
+`foxx setup --index <pypi name> [--index-npm <npm name>]` writes one when told,
+from what is installed; `foxx setup --pin` re-pins every index row whose PyPI
 distribution is installed, and leaves an npm-only row as written.
 
-**3. The manifest `fux-index.json`** carries `fux_version` (the engine that packed
+**3. The manifest `foxx-index.json`** carries `foxx_version` (the engine that packed
 it), `index_header` (the shards' header line, parsed), `content` (`npm`, `pypi`,
 `version` — the **docs** package the index describes, which W-301 reads), `docs`
 (the document count) and `digest` (decision 4). Its declared shape is
-[`src/fux/schemas/fux-index.schema.json`](../src/fux/schemas/fux-index.schema.json),
+[`src/foxx/schemas/foxx-index.schema.json`](../src/foxx/schemas/foxx-index.schema.json),
 owned here; W-302 writes it and validates against it. **The pin never trusts the
 manifest's numbers**: the reader checks the manifest's `digest` against the digest
 it computes, refuses on disagreement, and reads the header off the shards
@@ -155,11 +155,11 @@ b64>`, sorted, CRLF read as LF). **Never the wheel or the tarball**: those diffe
 between pip, uv and npm for identical segments — P4's `RECORD` lesson applied.
 One digest therefore covers both registries, and anyone reproduces it from the
 same docs (L4). `plugins.segment_digest` is the one Python implementation and
-`node/src/config/plugins.mjs::segmentDigest` its twin; `fux pack` imports the
+`node/src/config/plugins.mjs::segmentDigest` its twin; `foxx pack` imports the
 Python one.
 
 > ⚠ **A deviation from W-299's step 2, flagged for Arpit's ratification — NOT yet
-> ratified.** The item names `fux-index.json` among the files the digest covers.
+> ratified.** The item names `foxx-index.json` among the files the digest covers.
 > It cannot be: the manifest *carries* the digest, and a file cannot contain its
 > own hash. The manifest is therefore outside the digest, and what it could vouch
 > for is checked independently — its `digest` against the computed one, the
@@ -172,8 +172,8 @@ distribution's version from `importlib.metadata`, its segment from
 `importlib.util.find_spec(<import name>)`, which must resolve to exactly one
 directory holding the manifest. Node: `createRequire(<repo root>/package.json)`,
 then the first `<dir>/<npm>/package.json` along `require.resolve.paths(<npm>)` —
-**from the repository root, never from fux's own install**, so two consumers
-sharing one global fux resolve their own packages. Neither imports or executes
+**from the repository root, never from foxx's own install**, so two consumers
+sharing one global foxx resolve their own packages. Neither imports or executes
 anything.
 
 **6. Lockstep header compatibility** (Arpit, 2026-10-25, *"wire compat =
@@ -184,7 +184,7 @@ skipped. **The `identifiers` digest MAY differ** — a package built under other
 identifier rules is legal, and W-300 hashes the query once per distinct digest.
 
 **7. Missing or drifted is a hard error, verb-wide** — SR-PLUGINS P4 extended to
-index rows. In this order, each a `FuxError` naming the package and the install
+index rows. In this order, each a `FoxxError` naming the package and the install
 line (`pip install <pypi>==<version>` or `npm install <npm>@<version>`, printed
 and never run, L5):
 
@@ -201,22 +201,22 @@ verb outside `PLUGINS_EXEMPT`); Node runs `requireIndexPackages` before every ve
 beside the PII gate. **The texts are one set of words in both runtimes**, held by a
 differential test.
 
-**8. The runtime: `.fux/runtime/pkg/<name>@<version>/`** — a derived, gitignored
-child of `.fux/runtime/` ([SR-DOTFUX](0102_fux-directory.md)), named by
+**8. The runtime: `.foxx/runtime/pkg/<name>@<version>/`** — a derived, gitignored
+child of `.foxx/runtime/` ([SR-DOTFOXX](0102_foxx-directory.md)), named by
 `[plugins.index] runtime_child`. It is laid out as a repository: the verified shards
-in `.fux/index/`, the segment's `identifiers.toml` in `.fux/config/`, and
-`.fux/runtime/` built from them by the repository's own builder (`derive.build` in
+in `.foxx/index/`, the segment's `identifiers.toml` in `.foxx/config/`, and
+`.foxx/runtime/` built from them by the repository's own builder (`derive.build` in
 Python, `derive/build.mjs` in Node — byte-identical output, the W-242 law), so
 every root-keyed reader opens a pinned package as it opens a repository. A
 `[plugins.index] pin_stamp` file holds the pin digest it was built from, written
 last: **rebuilt when the pin digest changes, untouched when it does not**, and a
-directory no pin names is removed. `fux build` and every runtime rebuild do it, in
+directory no pin names is removed. `foxx build` and every runtime rebuild do it, in
 both runtimes, after verification — so a drifted segment is refused before a byte
 of it is read for the build.
 
 **9. The scale ceiling counts the merged corpus** (Arpit, 2026-10-25, *"10k
 ceiling counts the merged corpus"*; [SR-WORK-SCALE](0057_WORK-scale.md)): the
-repository's documents plus every pinned segment's. `fux doctor` prints one `index
+repository's documents plus every pinned segment's. `foxx doctor` prints one `index
 packages` row per pin and one `merged corpus` row with the total, which warns above
 10 000 ([SR-DOCTOR](0152_doctor.md)).
 
@@ -255,8 +255,8 @@ summed, with `scope` choosing the segments. **Built by W-300**, in both runtimes
   The proximity reranker **declines** a package hit (its bytes are not in the
   repository, W-301 reads them in place) and its score passes through. Display
   reads a package hit's own record from its segment (`segments.root_for`).
-- **Who merges.** `fux ask` (`--scope`, default `all`), `fux_search` (`scope`,
-  default `all`) and `fux answer` (at `[scope] default`, no flag): a package
+- **Who merges.** `foxx ask` (`--scope`, default `all`), `foxx_search` (`scope`,
+  default `all`) and `foxx answer` (at `[scope] default`, no flag): a package
   winner is referred at its decision-11 `pkg:` location — the refer plane's
   candidate `doc_id` is `pkgsrc.location(seg, loc)`, with the sha the segment
   indexed — and read inside the installed docs package. **Every other verb ranks
@@ -266,7 +266,7 @@ summed, with `scope` choosing the segments. **Built by W-300**, in both runtimes
   to the engine before W-300 — the L13 run's gates G0a–c
   ([`work/regression/2026-10-25-w300-merged-query/`](../work/regression/2026-10-25-w300-merged-query/VERDICT.md)).
 - **A hit names its segment by `package`** — on `ask --json` only on a package
-  hit (a repository-only payload is byte-equal); on `fux_search`, decision 11's
+  hit (a repository-only payload is byte-equal); on `foxx_search`, decision 11's
   `location` and `package` on every hit (`pkgsrc.hit_fields` with the hit's
   segment, `pkgsrc.segments(root)` read once per call). Its `id` stays the
   segment's record id; an id a package shares with the repository is a known
@@ -287,7 +287,7 @@ designed to measure (W-303, research); if it fails, the remedy is
 **11. `pkg:` locations — a hit in a segment names the DOCS package, and its
 passage is read inside the installed package** (Arpit, 2026-10-25: *"This looks
 good to me."*; built by W-301). The mechanism is
-[`src/fux/acquire/pkgsrc.py`](../src/fux/acquire/pkgsrc.py), twinned by
+[`src/foxx/acquire/pkgsrc.py`](../src/foxx/acquire/pkgsrc.py), twinned by
 [`node/src/refer/pkgsrc.mjs`](../node/src/refer/pkgsrc.mjs):
 
 - **The manifest's `content` is required** (`npm` and/or `pypi`, and `version` —
@@ -308,7 +308,7 @@ good to me."*; built by W-301). The mechanism is
   (Python: `importlib.metadata` for the version of `content.pypi` and
   `find_spec(<normalised name>)` for its one directory, located never imported;
   Node: `content.npm` through `createRequire(<repo>/package.json)`) → 🔴 **an
-  installed docs version other than `content.version` is a `FuxError` naming
+  installed docs version other than `content.version` is a `FoxxError` naming
   both and the install line** (`pip install <pypi>==<version>` / `npm install
   <npm>@<version>`, printed, never run) — so a lying `content.version`
   (decision 4's open door) and a hoisted second copy of the docs package are
@@ -326,14 +326,14 @@ good to me."*; built by W-301). The mechanism is
   of the installed bytes **and** the segment record's `sha`.
 - **Every verb that reads only the repository's own documents refuses a `pkg:`
   id by name** (`[pkg_location_refusals] refused`) rather than reading it as
-  `file:pkg:…`: `fux correct`, `fux explain`/`graph`/`path`, `fux inspect`'s
-  document X-ray, and `fux_related`. `fux_passage` and the refer plane accept it
+  `file:pkg:…`: `foxx correct`, `foxx explain`/`graph`/`path`, `foxx inspect`'s
+  document X-ray, and `foxx_related`. `foxx_passage` and the refer plane accept it
   ([SR-MCP](0136_mcp.md) decisions 7 and 7a, [SR-REFER](0127_refer-plane.md)
   decision 29). The refusal texts are one set of words in both runtimes; only
   the install line and the registry key differ.
 - **Where a merged ranking calls it** (W-300): for a hit whose record came from a
   segment, `pkgsrc.hit_fields(record_id, loc, seg)` where the hit is rendered
-  (`mcp.py::_search`, `verbs/mcp.mjs::fuxSearch` — both pass `None` today), and
+  (`mcp.py::_search`, `verbs/mcp.mjs::foxxSearch` — both pass `None` today), and
   `pkgsrc.location(seg, loc)` as the `doc_id` it hands the refer plane
   (`refer()`'s candidates, Node `answer.mjs::obtain`), with `pkgsrc.segments(root)`
   computed once per call.
@@ -357,7 +357,7 @@ good to me."*; built by W-301). The mechanism is
 
 ### Alternatives considered
 
-- **A `packages:` section in `.fux/sources.yaml`** — lost to Arpit's ruling: the
+- **A `packages:` section in `.foxx/sources.yaml`** — lost to Arpit's ruling: the
   pin is a dependency of the index, and `plugins.toml` is where dependencies are
   declared, pinned and refused.
 - **A digest over the whole distribution** — differs between pip, uv and npm for
@@ -375,11 +375,11 @@ good to me."*; built by W-301). The mechanism is
 - [`work/regression/2026-10-25-w300-merged-query/VERDICT.md`](../work/regression/2026-10-25-w300-merged-query/VERDICT.md)
 - [`archive/open/W-299-index-package-pin.md`](../archive/open/W-299-index-package-pin.md) (closed 2026-10-25)
   — the ruling quoted above and the steps this record states.
-- [`src/fux/plugins.py`](../src/fux/plugins.py) — the row, the digest, the checks.
-- [`src/fux/derive/segments.py`](../src/fux/derive/segments.py) — the inflation.
+- [`src/foxx/plugins.py`](../src/foxx/plugins.py) — the row, the digest, the checks.
+- [`src/foxx/derive/segments.py`](../src/foxx/derive/segments.py) — the inflation.
 - [`archive/open/W-301-pkg-locations-read-in-place.md`](../archive/open/W-301-pkg-locations-read-in-place.md) (closed 2026-10-25)
   — decision 11's ruling and steps.
-- [`src/fux/acquire/pkgsrc.py`](../src/fux/acquire/pkgsrc.py) — the `pkg:` location, its reader and its refusals.
+- [`src/foxx/acquire/pkgsrc.py`](../src/foxx/acquire/pkgsrc.py) — the `pkg:` location, its reader and its refusals.
 
 ### Veto condition
 
@@ -409,22 +409,22 @@ tests/test_pkg_merged_query.py` and `node --test node/test/plugins-index.test.mj
 document is never listed here — the body may name one, but archive is not
 evidence.*
 
-**Records** — [SR-PLUGINS](0165_plugins.md) · [SR-DOTFUX](0102_fux-directory.md) · [SR-WORK-SCALE](0057_WORK-scale.md) · [SR-DOCTOR](0152_doctor.md) · [SR-RECORD](0109_index-record.md) · [SR-MCP](0136_mcp.md) · [SR-REFER](0127_refer-plane.md)
+**Records** — [SR-PLUGINS](0165_plugins.md) · [SR-DOTFOXX](0102_foxx-directory.md) · [SR-WORK-SCALE](0057_WORK-scale.md) · [SR-DOCTOR](0152_doctor.md) · [SR-RECORD](0109_index-record.md) · [SR-MCP](0136_mcp.md) · [SR-REFER](0127_refer-plane.md)
 
 **Code**
 
-- [`src/fux/plugins.py`](../src/fux/plugins.py)
-- [`src/fux/derive/segments.py`](../src/fux/derive/segments.py)
-- [`src/fux/schemas/fux-index.schema.json`](../src/fux/schemas/fux-index.schema.json)
-- [`src/fux/constants.toml`](../src/fux/constants.toml)
+- [`src/foxx/plugins.py`](../src/foxx/plugins.py)
+- [`src/foxx/derive/segments.py`](../src/foxx/derive/segments.py)
+- [`src/foxx/schemas/foxx-index.schema.json`](../src/foxx/schemas/foxx-index.schema.json)
+- [`src/foxx/constants.toml`](../src/foxx/constants.toml)
 - [`node/src/config/plugins.mjs`](../node/src/config/plugins.mjs)
 - [`node/src/derive/segments.mjs`](../node/src/derive/segments.mjs)
 - [`tests/test_pkg_index.py`](../tests/test_pkg_index.py)
 - [`node/test/plugins-index.test.mjs`](../node/test/plugins-index.test.mjs)
-- [`src/fux/query/scan.py`](../src/fux/query/scan.py)
+- [`src/foxx/query/scan.py`](../src/foxx/query/scan.py)
 - [`node/src/query/run.mjs`](../node/src/query/run.mjs)
 - [`tests/test_pkg_merged_query.py`](../tests/test_pkg_merged_query.py)
-- [`src/fux/acquire/pkgsrc.py`](../src/fux/acquire/pkgsrc.py)
+- [`src/foxx/acquire/pkgsrc.py`](../src/foxx/acquire/pkgsrc.py)
 - [`node/src/refer/pkgsrc.mjs`](../node/src/refer/pkgsrc.mjs)
 
 **Project docs**

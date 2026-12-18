@@ -12,7 +12,7 @@ segments as the escape hatch for a JSONL parse tax worse than modelled. At
 8,870 documents the tax is 27 ms. The tripwire did not fire, so the escape
 stays unbuilt — and M6 should re-measure at 100k before assuming it will.
 
-**Repro:** `python tools/differential/bench_r3.py --root ~/my_programs/fux-lab/2026-08-12-m2-r3`
+**Repro:** `python tools/differential/bench_r3.py --root ~/my_programs/foxx-lab/2026-08-12-m2-r3`
 
 ## 2 · The corpus decides whether a safety test is a test
 

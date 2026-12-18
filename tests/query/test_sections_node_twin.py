@@ -5,7 +5,7 @@ The differential law's Node arm for section records. The corpus is the one
 section, beside short sectionless documents and two-section fillers — so both
 branches of `_best_section` (a sectioned document, and a sectionless one scored
 as its own single section) are reached, and `[ranking] section_weight` is set
-in `.fux/config/tune.toml`, the file a consumer edits, so both readers resolve it.
+in `.foxx/config/tune.toml`, the file a consumer edits, so both readers resolve it.
 
 Held here:
 
@@ -14,9 +14,9 @@ Held here:
   `Math.log` and `math.log` differ in the last ulp, which is the only thing a
   byte comparison would add) and `section` compared exactly.
 - **Node `--fast` prints exactly what Node's scan prints**, byte for byte.
-- **At 0.0 the key does not exist** on either reader, and `fux lexical` and
+- **At 0.0 the key does not exist** on either reader, and `foxx lexical` and
   `find` never carry it.
-- **`node fux.mjs build` writes Python's section plane byte for byte**:
+- **`node foxx.mjs build` writes Python's section plane byte for byte**:
   `sections.json`, `sections/<prefix>.json`, `stats.json`, `docs.jsonl` and the
   manifest, whose shard names carry `sections/`.
 """
@@ -33,13 +33,13 @@ from pathlib import Path
 
 import pytest
 
-from fux.derive import build
-from fux.derive import format as fmt
-from fux.ingest.run import run
+from foxx.derive import build
+from foxx.derive import format as fmt
+from foxx.ingest.run import run
 from l12_fixtures import write_config, write_dirs
 
 ENGINE = Path(__file__).resolve().parents[2]
-NODE_ENTRY = ENGINE / "node" / "fux.mjs"
+NODE_ENTRY = ENGINE / "node" / "foxx.mjs"
 
 pytestmark = pytest.mark.skipif(shutil.which("node") is None, reason="node is not on PATH")
 
@@ -58,10 +58,10 @@ def _long_doc() -> str:
 @pytest.fixture(scope="module")
 def corpus(tmp_path_factory) -> Path:
     root = tmp_path_factory.mktemp("sections-node")
-    listing = root / ".fux" / "sources" / "dirs"
+    listing = root / ".foxx" / "sources" / "dirs"
     listing.parent.mkdir(parents=True, exist_ok=True)
     write_dirs(root, "docs\n")
-    (root / "fux.toml").write_text("[sources]\n\n[index]\nsection_records = true\n", encoding="utf-8")
+    (root / "foxx.toml").write_text("[sources]\n\n[index]\nsection_records = true\n", encoding="utf-8")
     (config_file(root, "pii")).write_text("", encoding="utf-8")
     write_config(root)
     files = {
@@ -103,7 +103,7 @@ def _node(root: Path, *argv: str) -> str:
 def _python(root: Path, *argv: str) -> str:
     env = dict(os.environ, PYTHONPATH=str(ENGINE / "src"))
     proc = subprocess.run(
-        [sys.executable, "-m", "fux", *argv], capture_output=True, text=True, encoding="utf-8",
+        [sys.executable, "-m", "foxx", *argv], capture_output=True, text=True, encoding="utf-8",
         cwd=root, env=env,
     )
     assert proc.returncode == 0, proc.stderr
@@ -164,10 +164,10 @@ def test_lexical_and_find_never_carry_the_key(corpus):
 def test_node_build_writes_pythons_section_plane(corpus, tmp_path):
     clone = tmp_path / "clone"
     clone.mkdir()
-    shutil.copy2(corpus / "fux.toml", clone / "fux.toml")
+    shutil.copy2(corpus / "foxx.toml", clone / "foxx.toml")
     shutil.copytree(
-        corpus / ".fux", clone / ".fux",
-        ignore=lambda d, n: ["runtime"] if Path(d) == corpus / ".fux" else [],
+        corpus / ".foxx", clone / ".foxx",
+        ignore=lambda d, n: ["runtime"] if Path(d) == corpus / ".foxx" else [],
     )
     proc = subprocess.run(
         ["node", str(NODE_ENTRY), "build"], capture_output=True, text=True, encoding="utf-8", cwd=clone,
@@ -194,7 +194,7 @@ def test_node_reads_the_committed_section_plane_as_python_does(corpus, tmp_path,
     by pattern, and they still agree, byte for byte."""
     stale = tmp_path / "stale"
     shutil.copytree(corpus, stale)
-    shutil.rmtree(stale / ".fux" / "runtime")
+    shutil.rmtree(stale / ".foxx" / "runtime")
     _set_weight(stale, weight)
     for query in QUERIES:
         argv = ("ask", query, "--json", "--top", "10")

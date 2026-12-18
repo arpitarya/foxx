@@ -106,18 +106,18 @@ hidden.
    2026-10-05 driver adapted for generation 5, in a session whose context holds
    no `set-6-claude` question (A23). Its own run directory files it.
 2. **The base:** a `cp -a` of generation 5's `rung-01000` to
-   `fux-lab/arms/runs/s6-base/rung-01000`; `fux doctor --fix` with `b4d961cd`
-   (every key it writes is recorded); `fux ingest --full`.
-3. **The arms:** `fux-lab/arms/runs/s6/sw-<λ>/rung-01000` for λ ∈ {0.0, 2.0,
+   `foxx-lab/arms/runs/s6-base/rung-01000`; `foxx doctor --fix` with `b4d961cd`
+   (every key it writes is recorded); `foxx ingest --full`.
+3. **The arms:** `foxx-lab/arms/runs/s6/sw-<λ>/rung-01000` for λ ∈ {0.0, 2.0,
    4.0}, each a `cp -a` of the base; `diff -r` shows only the `section_weight`
    line.
 4. **G0's before-capture:** a `cp -a` of the same generation-5 `rung-01000`
-   to `fux-lab/arms/runs/s6-pre/rung-01000`, `fux ingest --full` with the
+   to `foxx-lab/arms/runs/s6-pre/rung-01000`, `foxx ingest --full` with the
    pre-section engine (`main` at `dca6aaa4`, in its own worktree and venv).
 5. **Capture:** `tools/quality-controls/golden_run.py --rung rung-01000
-   --tree <copy> --sets 6-claude --arm sw-<λ> --engine-commit b4d961cd --fux
+   --tree <copy> --sets 6-claude --arm sw-<λ> --engine-commit b4d961cd --foxx
    <pinned>` per arm, unchanged; and once on the before-copy with
-   `--engine-commit dca6aaa4 --fux <main's fux>`.
+   `--engine-commit dca6aaa4 --foxx <main's foxx>`.
 6. **Gates**, before any score: `g0.py` on the two `sw-0.0`-weight captures,
    `g3.py` over the three arms, and W-236's `g1.py` on a `--full` copy of
    generation 5's **`rung-10000`** ingested by `b4d961cd`.

@@ -1,5 +1,5 @@
 /** `docs.jsonl` — the docidx-ordered doc table.
- *  Twin of `src/fux/derive/docstable.py` (W-261).
+ *  Twin of `src/foxx/derive/docstable.py` (W-261).
  *
  * **Owned by [SR-DOCS-TABLE](../../../records/0122_docs-table.md)** with its Python twin: a pure
  * move out of `build.mjs`, which still decides when this file is written.

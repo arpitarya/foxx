@@ -5,7 +5,7 @@ run: 2026-09-11-third-annotator
 
 # Analysis
 
-1. **Apply:** in `fux-playground/goldens/queries.jsonl`, set `relevance` to `complete`
+1. **Apply:** in `foxx-playground/goldens/queries.jsonl`, set `relevance` to `complete`
    for q020, q021, q027, q032, q039, q042, q050. `relevant` arrays unchanged.
    Repro: `python3 -c "import csv;r=list(csv.DictReader(open('evidence/per-query.csv')));print(sum(x['in_dispute']=='yes' and x['resolved']=='relevant' for x in r))"` → `10`.
 2. **Consequence:** `recall@k`'s denominator grows from 43 to 50 queries. Any

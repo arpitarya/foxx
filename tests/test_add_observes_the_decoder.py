@@ -1,11 +1,11 @@
-"""`fux add <url>` observes the response's type once and writes `decoder=`.
+"""`foxx add <url>` observes the response's type once and writes `decoder=`.
 
 W-199 DoD 10, the pipe ruling. **The add is where a URL's type is OBSERVED;
 every run after it is DECLARED** — which is what takes the header-then-extension
 ladder out of the maintenance path and puts its answer in a committed line.
 
 🔴 **The fetcher here is a fixture file, so nothing opens a socket.**
-`_observed_decoder` loads `.fux/fetchers/<stem>.py` by path and calls its
+`_observed_decoder` loads `.foxx/fetchers/<stem>.py` by path and calls its
 `fetch(url)`, exactly as ingest does; a fixture that returns
 `(bytes, content_type)` is the whole network for this file.
 """
@@ -17,8 +17,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from fux import sources
-from fux.errors import FuxError
+from foxx import sources
+from foxx.errors import FoxxError
 from l12_fixtures import refusals_scan_text, write_config
 
 
@@ -34,25 +34,25 @@ def _args(entry, **flags):
 
 @pytest.fixture
 def repo(tmp_path, monkeypatch):
-    (tmp_path / "fux.toml").write_text(
+    (tmp_path / "foxx.toml").write_text(
         '[sources]\n[sources.url]\nmax_parallel = 4\n'
         '[sources.url.routes]\n"x.test" = "probe"\n',
         encoding="utf-8",
     )
-    (tmp_path / ".fux").mkdir(parents=True)
+    (tmp_path / ".foxx").mkdir(parents=True)
     write_urls(tmp_path, "")
     write_dirs(tmp_path, "docs\n")
     (config_file(tmp_path, "pii")).write_text("", encoding="utf-8")
     write_config(tmp_path)
     (tmp_path / "docs").mkdir()
     (tmp_path / "docs" / "a.md").write_text("# A\n\nbody\n", encoding="utf-8")
-    monkeypatch.setattr("fux.sources.find_root", lambda: tmp_path)
+    monkeypatch.setattr("foxx.sources.find_root", lambda: tmp_path)
     return tmp_path
 
 
 def _fetcher(repo, returns):
-    """Write `.fux/fetchers/probe.py`, returning `returns` verbatim."""
-    d = repo / ".fux" / "fetchers"
+    """Write `.foxx/fetchers/probe.py`, returning `returns` verbatim."""
+    d = repo / ".foxx" / "fetchers"
     d.mkdir(parents=True, exist_ok=True)
     (d / "probe.py").write_text(f"def fetch(url):\n    return {returns}\n", encoding="utf-8")
 
@@ -60,10 +60,10 @@ def _fetcher(repo, returns):
 def _urls(repo):
     """Every listed URL entry, spelled `url key=value …` from what it declares.
 
-    W-294: the entries live in `.fux/sources.yaml` now. Reading them back
+    W-294: the entries live in `.foxx/sources.yaml` now. Reading them back
     through the reader, and spelling each in the old one-line form, keeps the
     assertions below about WHAT was declared rather than about YAML layout."""
-    from fux.acquire import sourcesfile
+    from foxx.acquire import sourcesfile
 
     text = sourcesfile.read_or_empty(repo, sourcesfile.FILE)
     return "".join(
@@ -129,7 +129,7 @@ def test_a_re_add_keeps_what_the_line_already_declared(repo):
 def test_nothing_maps_is_refused_naming_the_type_and_the_stems(repo):
     """§2 item 4: it never guesses and never writes a line it cannot ingest."""
     _fetcher(repo, '(b"RIFF....WEBP", "image/webp")')
-    with pytest.raises(FuxError) as excinfo:
+    with pytest.raises(FoxxError) as excinfo:
         sources.cmd_add(_args("https://x.test/y.webp"))
     message = str(excinfo.value)
     assert "image/webp" in message and "--decoder" in message
@@ -139,7 +139,7 @@ def test_nothing_maps_is_refused_naming_the_type_and_the_stems(repo):
 
 def test_a_refusal_fires_BEFORE_the_proposal(repo):
     """Edge case 6. A sign-in shell is valid HTML and would propose
-    `decoder=html` perfectly happily — pinning the page fux could not read as
+    `decoder=html` perfectly happily — pinning the page foxx could not read as
     the page it reads from now on."""
     (config_file(repo, "refusals")).write_text(
         '[[rule]]\nname = "sso"\nreason = "sign in wall"\nbody_contains = ["loginfmt"]\n'
@@ -147,7 +147,7 @@ def test_a_refusal_fires_BEFORE_the_proposal(repo):
         encoding="utf-8",
     )
     _fetcher(repo, '(b\'<html><input name="loginfmt"></html>\', "text/html")')
-    with pytest.raises(FuxError) as excinfo:
+    with pytest.raises(FoxxError) as excinfo:
         sources.cmd_add(_args("https://x.test/p"))
     assert "sign in wall" in str(excinfo.value)
     assert "x.test" not in _urls(repo)
@@ -156,12 +156,12 @@ def test_a_refusal_fires_BEFORE_the_proposal(repo):
 def test_a_failed_observing_fetch_writes_no_line_and_says_what_to_do(repo):
     """🔴 **A changed outcome, and the one a consumer will notice.**
 
-    `fux add` against a URL that was down used to write the line and exit 1
+    `foxx add` against a URL that was down used to write the line and exit 1
     (*"the line is written; the fetch failed"*). There is no line to write now:
     the attribute that makes it loadable is the one the fetch was for.
     """
     _fetcher(repo, '(_ for _ in ()).throw(OSError("connection refused"))')
-    with pytest.raises(FuxError) as excinfo:
+    with pytest.raises(FoxxError) as excinfo:
         sources.cmd_add(_args("https://x.test/p"))
     message = str(excinfo.value)
     assert "connection refused" in message
@@ -171,7 +171,7 @@ def test_a_failed_observing_fetch_writes_no_line_and_says_what_to_do(repo):
 
 def test_a_fetcher_returning_no_bytes_is_refused_too(repo):
     _fetcher(repo, '(b"", "text/html")')
-    with pytest.raises(FuxError, match="returned no bytes"):
+    with pytest.raises(FoxxError, match="returned no bytes"):
         sources.cmd_add(_args("https://x.test/p"))
     assert "x.test" not in _urls(repo)
 
@@ -180,7 +180,7 @@ def test_no_fetch_makes_the_flag_mandatory(repo):
     """§3 edge case 7. `--no-fetch` forbids the one thing that observes a type,
     and there is no default to fall back on."""
     _fetcher(repo, '(b"<html><p>hi</p></html>", "text/html")')
-    with pytest.raises(FuxError) as excinfo:
+    with pytest.raises(FoxxError) as excinfo:
         sources.cmd_add(_args("https://x.test/p", no_fetch=True))
     assert "--decoder" in str(excinfo.value)
     assert "x.test" not in _urls(repo)
@@ -210,6 +210,6 @@ def test_dry_run_opens_nothing_and_says_what_fills_the_placeholder(repo, capsys)
 def test_the_placeholder_is_not_a_legal_stem():
     """So a copy-pasted preview fails loudly rather than loading as a decoder
     nobody has."""
-    from fux.acquire import sourcelist
+    from foxx.acquire import sourcelist
 
     assert sourcelist.URLS.attribute("decoder").reject(sources._OBSERVED_AT_ADD) is not None

@@ -5,7 +5,7 @@ Consequences -- `graph_arm.py`, `goldens_grade.py` and `adversarial_corpus.py` w
 not exercised by any suite, so a rename in the engine broke them silently until CI
 reached them. Importing each is the cheapest proof they still resolve their
 engine imports. (A required check on `main` is Arpit's, W-251 §3 #22; this is only
-the test.) And B-077: `adversarial_corpus.py` REWRITES `.fux/index/`, so its root
+the test.) And B-077: `adversarial_corpus.py` REWRITES `.foxx/index/`, so its root
 argument is required and it refuses the engine tree, or any root holding a `.git`,
 unless `CI` is set. W-246 (B-076, B-077).
 """
@@ -63,8 +63,8 @@ def test_it_writes_into_a_plain_copy_and_not_a_live_tree(tmp_path, monkeypatch) 
     """B-077: a throwaway root is written; the engine tree is left untouched on refusal."""
     mod = _load("adversarial_corpus")
     monkeypatch.delenv("CI", raising=False)
-    (tmp_path / ".fux" / "index").mkdir(parents=True)
+    (tmp_path / ".foxx" / "index").mkdir(parents=True)
     assert mod.refusal(tmp_path, {}) is None
     assert mod.main([str(tmp_path)]) == 0
-    assert any((tmp_path / ".fux" / "index").iterdir())
+    assert any((tmp_path / ".foxx" / "index").iterdir())
     assert mod.main([str(ROOT)]) == 1

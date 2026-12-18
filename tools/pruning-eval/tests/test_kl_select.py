@@ -1,6 +1,6 @@
 """Unit tests for the KL selector.
 
-These travel with the selector when it is ported into `src/fux/ingest/` at M2 —
+These travel with the selector when it is ported into `src/foxx/ingest/` at M2 —
 they are the selector's contract, not the harness's.
 """
 

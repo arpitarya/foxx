@@ -32,10 +32,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-from fux.derive import accel, build  # noqa: E402
-from fux.derive.accel import Runtime  # noqa: E402
-from fux.query import scan  # noqa: E402
-from fux.query.scan import query_term_hashes  # noqa: E402
+from foxx.derive import accel, build  # noqa: E402
+from foxx.derive.accel import Runtime  # noqa: E402
+from foxx.query import scan  # noqa: E402
+from foxx.query.scan import query_term_hashes  # noqa: E402
 
 VOCAB = [
     "retry", "backoff", "jitter", "payments", "storage", "engine", "index",
@@ -54,8 +54,8 @@ def make_corpus(root: Path, n_docs: int, seed: int = 20260823) -> None:
     rng = random.Random(seed)
     docs = root / "docs"
     docs.mkdir(parents=True, exist_ok=True)
-    (root / "fux.toml").write_text("[sources]\n", encoding="utf-8")
-    sources = root / ".fux" / "sources"
+    (root / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
+    sources = root / ".foxx" / "sources"
     sources.mkdir(parents=True, exist_ok=True)
     (sources / "dirs").write_text("docs\n", encoding="utf-8")
 
@@ -116,8 +116,8 @@ def blocks_read_with_tight_bound(runtime: Runtime, query: str, top: int) -> int:
 
     The difference between the two counts is fork 3's real price.
     """
-    from fux.query.bm25f import idf, weighted_tf, derive_wlen
-    from fux.tune import load as _load_tune
+    from foxx.query.bm25f import idf, weighted_tf, derive_wlen
+    from foxx.tune import load as _load_tune
 
     _t = _load_tune(Path('.'), enabled=False)  # the template's (L12)
     FIELD_WEIGHTS, K1, B = _t.field_weights, _t.k1, _t.b
@@ -165,10 +165,10 @@ def main() -> int:
     n_docs = int(sys.argv[1]) if len(sys.argv) > 1 else 10_000
     root = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("/tmp/fork3corpus")
 
-    if not (root / ".fux" / "index").exists():
+    if not (root / ".foxx" / "index").exists():
         print(f"building a {n_docs}-document corpus at {root} ...", flush=True)
         make_corpus(root, n_docs)
-        from fux.ingest.run import run as ingest
+        from foxx.ingest.run import run as ingest
 
         t0 = time.perf_counter()
         ingest(root)

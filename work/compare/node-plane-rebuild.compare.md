@@ -37,7 +37,7 @@ description: "W-235 — how the Node reader stops paying ~80 % of every query to
 | **O0** | leave it | none | **0.49 s** median |
 | **O1** | **parse only `id` and `edges`**; split shards with native `indexOf` | none — the output is equal to a full parse by construction; a line the skim cannot read falls back to one | **0.14 s** median |
 | **O2** | build the plane lazily, only when a query reaches the tier | none | the tier runs whenever the window is non-empty, which is every query that returns anything. After O1 the build is ~20 ms, so O2 saves at most that on a query with results and ~0 overall |
-| **O3** | read Python's `.fux/runtime/graph.json` when fresh | **yes** — SR-NODE-SEARCH decision 9, Arpit's | not measured. Its ceiling is the ~20 ms O1 leaves, bought with a freshness check and the loss of N2's independence (plane.mjs's docstring) |
+| **O3** | read Python's `.foxx/runtime/graph.json` when fresh | **yes** — SR-NODE-SEARCH decision 9, Arpit's | not measured. Its ceiling is the ~20 ms O1 leaves, bought with a freshness check and the loss of N2's independence (plane.mjs's docstring) |
 
 ## Matrix — what O1 does to the differential law
 

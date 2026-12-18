@@ -14,13 +14,13 @@ from pathlib import Path
 
 import pytest
 
-from fux import doctor
-from fux.errors import FuxError
-from fux.acquire import pii
+from foxx import doctor
+from foxx.errors import FoxxError
+from foxx.acquire import pii
 from l12_fixtures import write_config
 
 ROOT = Path(__file__).resolve().parents[1]
-SRC = ROOT / "src" / "fux"
+SRC = ROOT / "src" / "foxx"
 
 CANONICAL = {
     "nested-plus": r"(a+)+$",
@@ -52,7 +52,7 @@ def _rules(tmp_path: Path, pattern: str, name: str = "r") -> Path:
 @pytest.mark.parametrize("shape", sorted(CANONICAL))
 def test_the_canonical_redos_shapes_are_refused_at_load(tmp_path, shape):
     _rules(tmp_path, CANONICAL[shape], name="evil")
-    with pytest.raises(FuxError) as exc:
+    with pytest.raises(FoxxError) as exc:
         pii.load(tmp_path)
     text = str(exc.value)
     assert "'evil'" in text
@@ -97,8 +97,8 @@ def test_a_planted_quadratic_rule_warns_in_doctor(tmp_path):
     write_config(tmp_path)
     # Quadratic, not exponential, so the linter admits it: the run has no `!`.
     _rules(tmp_path, r"[a-z]+!", name="quad")
-    (tmp_path / "fux.toml").write_text(
-        (tmp_path / "fux.toml").read_text(encoding="utf-8").replace(
+    (tmp_path / "foxx.toml").write_text(
+        (tmp_path / "foxx.toml").read_text(encoding="utf-8").replace(
             "pii_rule_budget_ms     = 100.0", "pii_rule_budget_ms     = 0.001"
         ),
         encoding="utf-8",
@@ -111,8 +111,8 @@ def test_a_planted_quadratic_rule_warns_in_doctor(tmp_path):
 def test_a_generous_budget_does_not_warn(tmp_path):
     write_config(tmp_path)
     _rules(tmp_path, r"[a-z]+!", name="quad")
-    (tmp_path / "fux.toml").write_text(
-        (tmp_path / "fux.toml").read_text(encoding="utf-8").replace(
+    (tmp_path / "foxx.toml").write_text(
+        (tmp_path / "foxx.toml").read_text(encoding="utf-8").replace(
             "pii_rule_budget_ms     = 100.0", "pii_rule_budget_ms     = 1000000.0"
         ),
         encoding="utf-8",
@@ -145,7 +145,7 @@ def test_overlap_above_the_compared_alphabet_still_counts():
     """Two negated classes share every code point above `[pii] lint_alphabet`,
     so alternating them under a repeat is refused even though no character
     below the limit is common to both (review of W-255)."""
-    from fux.acquire.pii import _lint
+    from foxx.acquire.pii import _lint
 
     assert _lint(r"(?:[^\x00-\x7f]|[^\x80-˿])*", 0) is not None
     assert _lint("(?:一|丁x)*", 0) is not None

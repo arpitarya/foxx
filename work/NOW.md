@@ -18,4 +18,4 @@ Rule: [SR-WORK-NOW](../records/0069_WORK-now.md).
 
 | kind | where | host | session | created |
 |---|---|---|---|---|
-| worktree | `/Users/arpitarya/my_programs/fux/.claude/worktrees/W-307-p5` | Arpits-MacBook | 8a8e6fb3-0776-41b1-8aac-947d2cfe5ed2 | 2026-12-18 |
+| worktree | `/Users/arpitarya/my_programs/foxx/.claude/worktrees/W-307-p5` | Arpits-MacBook | 8a8e6fb3-0776-41b1-8aac-947d2cfe5ed2 | 2026-12-18 |

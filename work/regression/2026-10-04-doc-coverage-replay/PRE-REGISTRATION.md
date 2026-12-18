@@ -20,7 +20,7 @@ directory holds this file and nothing else until the measurement lands. It is
 overlap"* - measured in 2026-08 on the retired playground's 50 goldens and 15
 decoys, an instrument [SR-WORK-ENVIRONMENTS](../../../records/0052_WORK-environments.md)
 retired, and the record itself says turning the gate on *"needs a new
-measurement on a golden rung in `fux-lab`"*. This is that measurement, on data
+measurement on a golden rung in `foxx-lab`"*. This is that measurement, on data
 already in hand. It is gate 2 of B-261's eight; W-251 section 4 item 11
 (*`separation` stays the label's quantity; this is the next lever*) waits on the
 number.
@@ -32,7 +32,7 @@ number.
 
 This is the W-213 criterion that removed gate 1
 ([W-213 report](../2026-09-22-band-operating-point/report.md), Result 2). PASS
--> `doc_coverage_floor` moves in `.fux/tune.toml` (L12) and SR-CONFIDENCE
+-> `doc_coverage_floor` moves in `.foxx/tune.toml` (L12) and SR-CONFIDENCE
 decision 12 is amended; FAIL / INCONCLUSIVE -> filed, decision 12's *off*
 stands with a measured reason. **Then** gates 4 and 3 (the ruled u017 pair)
 become replayable on `answer_text` the same way - **a successor item, not this
@@ -92,7 +92,7 @@ path under `work/golden/` is `retired/` (as `band_sweep.py`'s).
   correct count and the coin's expectation), and the run says so rather than
   claiming one.
 - **Band at a floor `f`:** the engine's **own** band rule, by constructing
-  `fux.query.confidence.Confidence` from the stored fields with
+  `foxx.query.confidence.Confidence` from the stored fields with
   `doc_coverage_floor = f` and the stored `separation_floor` (the shipped
   0.10) - reconstructed, never reimplemented, exactly as W-213's replay did.
   **Self-check:** at `f = 0.0` the reconstructed band must equal the stored

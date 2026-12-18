@@ -1,7 +1,7 @@
 // The extension's LSP client (W-286, SR-VSCODE): framing across chunk
 // boundaries, request/response routing, notifications, a server-sent request,
 // and what an exited server does to pending requests. A fake transport, so
-// no `fux` and no VS Code are needed.
+// no `foxx` and no VS Code are needed.
 "use strict";
 
 const test = require("node:test");

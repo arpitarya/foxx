@@ -11,12 +11,12 @@ filed: 2026-10-03
 
 > ✅ **B-147 RULED 2026-10-04 (Arpit): library → CLI shape** for `explain` / `graph` / `path` `--json`; SR-API d1's freeze reopens for these three only — W-262 (closed 2026-10-05) §2. The whole fork is now ruled.
 >
-> ✅ **B-147 BUILT 2026-10-05 (W-262).** Python's `fux.api.Index` and Node's
+> ✅ **B-147 BUILT 2026-10-05 (W-262).** Python's `foxx.api.Index` and Node's
 > `index.mjs` now return exactly the CLI's `--json` payloads for `explain`
 > (`{doc, edges, community}`), `graph` (`{nodes}`, lexical seeds per SR-GRAPH
 > d13, `seed`/`kinds`/`link_idf`/`max_hops` as the CLI flags) and `path`
 > (`{from, to, paths, truncated}`), computed by the CLI's own builders
-> (`fux.graph.*_payload`, `verbs/graph.mjs::*Payload`). Both CLIs' bytes are
+> (`foxx.graph.*_payload`, `verbs/graph.mjs::*Payload`). Both CLIs' bytes are
 > unchanged. Held by `tests_e2e/test_relational.py` (Python library = CLI),
 > `node/test/api-graph-parity.test.mjs` (Node library = CLI) and the arm's `api`
 > lane (Python = Node). SR-API d1 records the reopening; B-147 deleted.
@@ -65,7 +65,7 @@ backlog carried them as four rows for three weeks.
 | B-148 | the changed-since line is **stderr** on the CLI; promoting it to a `--json` field *"would be additive but would move a documented surface"* | [SR-ANSWER](../../records/0105_answer.md) d10 |
 | B-151 | `find` emits `fused` before `confidence`; `ask` the reverse — *"not a decision anybody took"* | SR-FIND Consequences |
 
-3.0 is already a breaking release by ruling (`fetch=` mandatory, `fux update`
+3.0 is already a breaking release by ruling (`fetch=` mandatory, `foxx update`
 deleted, Python 3.12 / Node 22 floors, L12's hard errors). A parity change that
 would need a deprecation cycle in 3.1 is free in 3.0.
 

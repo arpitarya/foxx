@@ -1,4 +1,4 @@
-"""W-242 Tier 1 — the Node reader answers from `.fux/runtime/`, and it changes nothing.
+"""W-242 Tier 1 — the Node reader answers from `.foxx/runtime/`, and it changes nothing.
 
 A plane Python built is read by `node/src/derive/accel.mjs` under `--fast`.
 Three things must hold, and each is asserted against a corpus built to reach
@@ -29,13 +29,13 @@ from pathlib import Path
 
 import pytest
 
-from fux.derive import build
-from fux.derive import format as fmt
-from fux.ingest.run import run
+from foxx.derive import build
+from foxx.derive import format as fmt
+from foxx.ingest.run import run
 from l12_fixtures import write_config, write_dirs
 
 ENGINE = Path(__file__).resolve().parents[2]
-NODE_ENTRY = ENGINE / "node" / "fux.mjs"
+NODE_ENTRY = ENGINE / "node" / "foxx.mjs"
 ACCEL = (ENGINE / "node" / "src" / "derive" / "accel.mjs").as_uri()
 RUN = (ENGINE / "node" / "src" / "query" / "run.mjs").as_uri()
 
@@ -57,10 +57,10 @@ QUERIES = (
 @pytest.fixture(scope="module")
 def corpus(tmp_path_factory) -> Path:
     root = tmp_path_factory.mktemp("node-accel")
-    listing = root / ".fux" / "sources" / "dirs"
+    listing = root / ".foxx" / "sources" / "dirs"
     listing.parent.mkdir(parents=True, exist_ok=True)
     write_dirs(root, "docs\n")
-    (root / "fux.toml").write_text("[sources]\n", encoding="utf-8")
+    (root / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
     (config_file(root, "pii")).write_text("", encoding="utf-8")
     write_config(root)
     files = {
@@ -103,7 +103,7 @@ def _node_cli(root: Path, *argv: str) -> str:
 def _python_cli(root: Path, *argv: str) -> str:
     env = dict(os.environ, PYTHONPATH=str(ENGINE / "src"))
     proc = subprocess.run(
-        [sys.executable, "-m", "fux", *argv], capture_output=True, text=True, encoding="utf-8",
+        [sys.executable, "-m", "foxx", *argv], capture_output=True, text=True, encoding="utf-8",
         cwd=root, env=env,
     )
     assert proc.returncode == 0, proc.stderr
@@ -228,7 +228,7 @@ def test_a_stamp_a_few_nanoseconds_off_is_stale(corpus, tmp_path):
 
 def test_a_touched_shard_falls_back_to_the_scan(corpus, tmp_path):
     root = _copy(corpus, tmp_path)
-    shard = sorted((root / ".fux" / "index").glob("*.jsonl"))[0]
+    shard = sorted((root / ".foxx" / "index").glob("*.jsonl"))[0]
     os.utime(shard, ns=(shard.stat().st_atime_ns, shard.stat().st_mtime_ns + 1_000))
     assert not _usable(root)
     assert _node_path(root, "zarquon protocol", fast=True) == "scan"
@@ -238,7 +238,7 @@ def test_an_unknown_schema_falls_back_to_the_scan(corpus, tmp_path):
     root = _copy(corpus, tmp_path)
     manifest_path = fmt.runtime_dir(root) / fmt.MANIFEST_NAME
     manifest = json.loads(manifest_path.read_bytes())
-    manifest["schema"] = "fux.runtime.v0"
+    manifest["schema"] = "foxx.runtime.v0"
     manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
     assert not _usable(root)
     out = _node_cli(root, "ask", "zarquon protocol", "--json", "--fast")

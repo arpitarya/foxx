@@ -25,8 +25,8 @@ would then have shipped. The hazard was the explanation, not the number.
 **3. `validate()` is the sharper edge, and it is the one a reader skips.**
 `fetch` corruption puts a wrong body in the index, which a person may eventually
 notice reading an answer. `validate` corruption returns a wrong opaque token,
-and a wrong token that happens to match makes fux **skip a document that
-changed** — a staleness that no surface reports, because from fux's side nothing
+and a wrong token that happens to match makes foxx **skip a document that
+changed** — a staleness that no surface reports, because from foxx's side nothing
 happened. It shares the session, so it inherited the same bug and the same fix.
 
 **4. Tab hygiene holds.** `close()` returned the browser to its starting tab set

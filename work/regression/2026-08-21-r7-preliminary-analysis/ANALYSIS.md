@@ -5,7 +5,7 @@
 **R7 was closed on Arpit's explicit call**, not adjudicated by a run: the
 preliminary evidence (`report.md`) put the odds of a formal FAIL at roughly
 70–80 %, and running the real pre-registered bench (~1–2 hours: pre-
-registration, a fresh 100k-doc `fux-lab` environment, 30 re-ingest cycles) was
+registration, a fresh 100k-doc `foxx-lab` environment, 30 re-ingest cycles) was
 judged not worth spending against those odds. This file records *why* the
 odds were judged that way, so the call is auditable even though no VERDICT.md
 exists to cite.
@@ -19,7 +19,7 @@ the 250 MB budget.** That is real signal, not a guess.
 next.** The 250 MB threshold was sized against `ADR-POSTINGS`'s designed
 encoding (BIC postings, 4-bit impacts, MPH dictionary, front-coding) —
 `docs/adr/0013_postings.md`, status **⏳ proposed, not built**. What actually
-sits in `.fux/index/` today is plain JSON: a term hash is stored as a
+sits in `.foxx/index/` today is plain JSON: a term hash is stored as a
 **16-character hex string** (the ASCII rendering of an 8-byte binary hash) as
 a dict key, inside standard JSON's quote/colon/comma/bracket overhead. That
 alone is close to a 2× blow-up over a raw 8-byte binary key before any

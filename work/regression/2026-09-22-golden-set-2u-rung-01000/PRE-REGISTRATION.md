@@ -73,12 +73,12 @@ nothing about W-215's other five items.**
 | | |
 |---|---|
 | engine commit | 🔴 **`3f824de03a944a0d2e9cffb7a8ba09b439c17d02`** |
-| engine version | **`fux 3.0.0-alpha.2`** |
+| engine version | **`foxx 3.0.0-alpha.2`** |
 | how it is pinned | a detached `git worktree` at that sha, with **its own venv**, outside the repository |
 | reader | Python only. The Node reader is not an arm of this run |
 
 🔴 **The live working tree carries an UNCOMMITTED change and this run does not
-contain it.** `src/fux/query/confidence.py` and `node/src/query/confidence.mjs`
+contain it.** `src/foxx/query/confidence.py` and `node/src/query/confidence.mjs`
 are modified in the repository right now — a concurrent session building
 **W-214** (`weak` demoted from a refusal to a signal; `answerable` back to
 `band != none`). The repository's own venv is an **editable** install pointing at
@@ -88,7 +88,7 @@ with no nameable sha.
 ⚠ **Consequence, declared before any row exists:** every `answerable` value in
 this run carries the **OLD, pre-W-214 semantics** — `band not in (none, weak)`,
 verified in the pinned worktree at
-[`src/fux/query/confidence.py:293`](../../../src/fux/query/confidence.py). When
+[`src/foxx/query/confidence.py:293`](../../../src/foxx/query/confidence.py). When
 W-214 lands, **this capture's `answerable` column describes a behaviour the
 engine no longer has**, and any later comparison against it is comparing two
 instruments. The `band` column is unaffected.
@@ -101,12 +101,12 @@ instruments. The `band` column is unaffected.
 
 | | `ladder/rung-01000.index` | this run |
 |---|---|---|
-| engine | `fux 3.0.0-alpha.1` | **`fux 3.0.0-alpha.2`** |
+| engine | `foxx 3.0.0-alpha.1` | **`foxx 3.0.0-alpha.2`** |
 | engine_commit | `3c885386d1dd83ef40018f99047b5d308b3d9b78` | **`3f824de03a944a0d2e9cffb7a8ba09b439c17d02`** |
 
 **And the mismatch is not cosmetic.** `git diff --stat 3c885386..3f824de0 -- src node`
 touches `query/analyzer.py`, `ingest/extract.py` and `ingest/parse.py` — the
-analyzer decides what the postings contain — and `fux doctor` at the pinned
+analyzer decides what the postings contain — and `foxx doctor` at the pinned
 engine already reports **`url sources: skipped (no readable index)`** and
 **`register: skipped (no readable index)`** against the committed alpha.1 index.
 Querying it with an alpha.2 analyzer would file 125 rows from two engines.
@@ -118,8 +118,8 @@ Querying it with an alpha.2 analyzer would file 125 rows from two engines.
    of freezing: **0 problems, 1 000 documents.**
 2. `ladder_check.py`, all four checks including `seed_drift` — already run:
    **8 rungs, manifests consistent, nesting verified.**
-3. **One** `fux ingest --full` in the rung, with the pinned engine, with
-   `.fux/tune.toml` **unedited**.
+3. **One** `foxx ingest --full` in the rung, with the pinned engine, with
+   `.foxx/tune.toml` **unedited**.
 4. `rungs.verify(...)` again — the documents must be byte-identical afterwards.
    **A re-ingest that moves a document byte stops this run.**
 5. `work/golden/ladder/rung-01000.index` is updated to the new engine, commit and
@@ -136,7 +136,7 @@ index root that no longer exists.**
 
 🔴 **`[bm25f] b = 0.15`** · 🔴 **`[bm25f] anchor = 0.0`** · 🔴
 **`[confidence] separation_floor = 0.1`** — read from the rung's committed
-`.fux/tune.toml` at the time of freezing and **not edited by this run**.
+`.foxx/tune.toml` at the time of freezing and **not edited by this run**.
 `anchor` stays off: W-168 step 1's weight moves only on its own passing
 pre-registered run, and turning a ranking feature on inside a single-arm capture
 would make every row here a measurement of an unratified default.
@@ -144,8 +144,8 @@ would make every row here a measurement of an unratified default.
 ## 6 · The calls — both verbs, per question, from inside the rung directory
 
 ```
-fux ask    "<question>" --json --band --why --top 10
-fux answer "<question>" --json
+foxx ask    "<question>" --json --band --why --top 10
+foxx answer "<question>" --json
 ```
 
 **125 questions × 2 verbs × 1 rung = 250 calls.**
@@ -167,7 +167,7 @@ different measurement from one whose retrieval was capped at 5.
 
 | # | claim | how it is computed | `k` |
 |---|---|---|---|
-| S1 | **decline rate** — how many questions `fux answer` declined | the answer JSON's payload being empty | n/a |
+| S1 | **decline rate** — how many questions `foxx answer` declined | the answer JSON's payload being empty | n/a |
 | S2 | **band distribution** — `grounded` / `partial` / `weak` / `none` | `confidence.band` from `ask --band` | n/a |
 | S3 | **empty ranked lists** | `len(ranked) == 0` | **10** |
 | S4 | **funnel-gate capture rate** — how many of 125 rows carry all five integers | `derivation.gates` present and a dict | n/a |
@@ -232,10 +232,10 @@ and the word *blind*.
 ```bash
 git worktree add <tmp>/engine-pin 3f824de03a944a0d2e9cffb7a8ba09b439c17d02 --detach
 cd <tmp>/engine-pin && uv venv .venv && uv pip install --python .venv/bin/python -e .
-cd ~/my_programs/fux-lab/corpora/golden/rung-01000 && <tmp>/engine-pin/.venv/bin/fux ingest --full
-cd ~/my_programs/fux
+cd ~/my_programs/foxx-lab/corpora/golden/rung-01000 && <tmp>/engine-pin/.venv/bin/foxx ingest --full
+cd ~/my_programs/foxx
 python3 tools/quality-controls/golden_run.py --rung rung-01000 --sets 2-u \
-    --fux <tmp>/engine-pin/.venv/bin/fux \
+    --foxx <tmp>/engine-pin/.venv/bin/foxx \
     --engine-commit 3f824de03a944a0d2e9cffb7a8ba09b439c17d02 \
     --evidence work/regression/2026-09-22-golden-set-2u-rung-01000/evidence
 ```

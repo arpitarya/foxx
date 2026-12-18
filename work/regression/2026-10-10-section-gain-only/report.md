@@ -45,12 +45,12 @@ Below, *changed* means **the ranking moved**, never that it *improved*.
 | | |
 |---|---|
 | sequence | pre-registration `4f5504d7` → build `03fbf782` on branch `claude/gracious-galileo-aqrg8b` → gates and capture, 2026-10-10 |
-| engine | a detached worktree at **`03fbf782`** with its own venv (`fux 3.0.0-alpha.11`), every arm. `src/` and `node/` are identical at the branch head `f29d338e` |
+| engine | a detached worktree at **`03fbf782`** with its own venv (`foxx 3.0.0-alpha.11`), every arm. `src/` and `node/` are identical at the branch head `f29d338e` |
 | frozen hashes | the question set, `decide.py`, `g0.py`, `g3.py` and W-236's `g1.py` all re-hashed equal to §Freeze before the first arm |
-| source rung | `fux-lab/corpora/golden/rung-01000` at `e776146f`. **Not written to** |
-| the base | `fux-lab/arms/runs/gain-base/rung-01000`, a `cp -a`. `doctor --fix` wrote **one key**, `section_weight = 0.0` ([`evidence/doctor-fix.diff`](evidence/doctor-fix.diff)), the same key W-236's base got; then `fux ingest --full` (1 000 documents, 4.2 s). The resulting `.fux/index/` is **byte-identical** to W-236's `sw-base` (`diff -r` empty), as expected: W-269 changed no ingest code |
+| source rung | `foxx-lab/corpora/golden/rung-01000` at `e776146f`. **Not written to** |
+| the base | `foxx-lab/arms/runs/gain-base/rung-01000`, a `cp -a`. `doctor --fix` wrote **one key**, `section_weight = 0.0` ([`evidence/doctor-fix.diff`](evidence/doctor-fix.diff)), the same key W-236's base got; then `foxx ingest --full` (1 000 documents, 4.2 s). The resulting `.foxx/index/` is **byte-identical** to W-236's `sw-base` (`diff -r` empty), as expected: W-269 changed no ingest code |
 | arm copies | `arms/runs/gain-sw-<λ>/rung-01000`, each `cp -a` of the base; `diff -r` shows **only** the `section_weight` line. W-236's `sw-*` copies were not read by any arm and not written to |
-| harness | `golden_run.py --sets 5-claude --arm sw-<λ> --engine-commit 03fbf782 --fux <pinned build>`, unchanged; 90 questions per arm, funnel gates on all 90 |
+| harness | `golden_run.py --sets 5-claude --arm sw-<λ> --engine-commit 03fbf782 --foxx <pinned build>`, unchanged; 90 questions per arm, funnel gates on all 90 |
 
 ⚠ The `section_weight` comment `doctor --fix` writes still describes W-236's
 form (*"gains this times the score of its best-matching heading section"*), not

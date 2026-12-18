@@ -35,7 +35,7 @@ builder reads a question.
 | artifact | author | could reach |
 |---|---|---|
 | `seed/` 89–112, `set-6-claude` | the designated prompt-14 chat (W-272) | its own questions |
-| `build_golden_rung.py`, `make_golden_ext.py` (unmodified in fux-lab) | earlier sessions | none |
+| `build_golden_rung.py`, `make_golden_ext.py` (unmodified in foxx-lab) | earlier sessions | none |
 | [`evidence/build_from_worktree.py`](evidence/build_from_worktree.py) (gen 4's, body unchanged), [`evidence/make_golden_ext_gen4.py`](evidence/make_golden_ext_gen4.py) (copied unchanged), [`evidence/new_seed_name_leaks.py`](evidence/new_seed_name_leaks.py) (range changed to 89–112) | this session | none |
 
 ## What the check found
@@ -46,10 +46,10 @@ rung lacked seeds 89–112.
 ## What was done
 
 - **From scratch.** The gen-4 rungs were moved to
-  `fux-lab/corpora/golden-gen4/` first. Corpora are kept (Arpit, 2026-09-12).
+  `foxx-lab/corpora/golden-gen4/` first. Corpora are kept (Arpit, 2026-09-12).
 - **From a clean worktree at `9ab19fc6`** (branch `claude/gracious-galileo-aqrg8b`,
   W-270's bar commit). Its `src/` and `node/` equal `b4d961cd`, the engine W-270
-  pins, so each rung's committed index is `fux.index.v8` with a section plane.
+  pins, so each rung's committed index is `foxx.index.v8` with a section plane.
   ⚠ `main`'s engine (v7) reads these rungs only after `ingest --full`, which
   every arm does on its copy anyway.
 - 🔴 **`rung-00100` is 118 documents** — the seed alone, no generated document.

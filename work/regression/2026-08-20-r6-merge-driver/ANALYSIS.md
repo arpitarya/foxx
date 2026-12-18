@@ -78,4 +78,4 @@ uv run pytest -q tests/maintain/test_mergedriver.py
   itself is new on both branches remains the limitation ADR-MAINTENANCE
   records.
 - **One writer at a time is assumed and unmeasured.** Nothing here says what
-  happens when two `fux ingest` processes race in one working tree.
+  happens when two `foxx ingest` processes race in one working tree.

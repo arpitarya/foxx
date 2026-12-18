@@ -8,7 +8,7 @@ both planes used to count as a heading.
 
 from __future__ import annotations
 
-from fux.decode.ext.markdown import headings, strip_headings
+from foxx.decode.ext.markdown import headings, strip_headings
 
 FENCED = """# Real Heading
 

@@ -24,5 +24,5 @@ git rev-parse --git-dir >/dev/null 2>&1 || exit 0
 REASON=$(python3 scripts/check-open-work-inbox.py 2>/dev/null)
 [ -z "$REASON" ] && exit 0
 
-echo "[fux] $REASON — fix before ending the turn." >&2
+echo "[foxx] $REASON — fix before ending the turn." >&2
 exit 0

@@ -52,7 +52,7 @@ ulp would have to be caught by the ordering assertion rather than the score one.
 
 🔴 **The `idf` argument population in this run is 13 distinct values.** That is
 a property of a 10-document corpus and a synthetic 10 000-document one whose
-query terms are near-unique — not a property of fux. A corpus with a wide `df`
+query terms are near-unique — not a property of foxx. A corpus with a wide `df`
 spread samples far more of `log`'s domain, and on the wide sample **0.655 % of
 arguments do diverge**.
 
@@ -64,7 +64,7 @@ divergence larger than ~`1e-9` relative is ever measured on any platform pair,
 
 **Improvement, with its repro:** widen the `idf` population before Phase 1 by
 probing `log` over every `(df, n)` a real corpus produces — this repo's own
-`.fux/index/` is the obvious one and is not synthetic.
+`.foxx/index/` is the obvious one and is not synthetic.
 
 ```bash
 E=work/regression/2026-09-05-node-log-divergence/evidence
@@ -89,7 +89,7 @@ platform pair is exactly how one ends up moved later.
 ## 5 · What this run cannot support
 
 - Any claim about glibc, musl, Node 20/22, or x86-64.
-- Any claim that fux's scores are byte-identical across runtimes **in general**
+- Any claim that foxx's scores are byte-identical across runtimes **in general**
   — only that they were, on these two corpora, whose `idf` arguments take 13
   distinct values.
 - Any statement above 10 000 documents.

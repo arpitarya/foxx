@@ -68,7 +68,7 @@ things, and this run delivers all three:
 1. **A corpus that can be pruned.** 8 872 RFCs, median 967 distinct terms per
    document (p90 1 850, p99 3 236) — the regime the paper's §5 size model
    assumes. A 6 % budget keeps 58 terms and discards **94 %**.
-2. **The right metric.** The index is a *candidate generator*: Fux ranks,
+2. **The right metric.** The index is a *candidate generator*: Foxx ranks,
    fetches the top-k, then re-scores passages on the fetched bytes. A document
    falling from rank 1 to rank 8 costs nothing, so the gate is **recall@20**,
    not the index's own hit@5.

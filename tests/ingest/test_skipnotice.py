@@ -1,4 +1,4 @@
-"""The skip record — W-88 (report once) and W-93 (it lives in `.fuxignore`).
+"""The skip record — W-88 (report once) and W-93 (it lives in `.foxxignore`).
 
 Two properties under test, and they pull against each other, which is why both
 are here:
@@ -6,9 +6,9 @@ are here:
 - **Suppression without loss** — every skip reaches the console the first time
   it is seen, a skip whose reason changes reaches it again, and nothing about
   the committed index moves either way.
-- **The record is `.fux/.fuxignore`, and it DECIDES.** Arpit ruled on
+- **The record is `.foxx/.foxxignore`, and it DECIDES.** Arpit ruled on
   2026-08-27 that the list belongs in a committed file rather than
-  `.fux/runtime/skipped`. A line there is a real ignore, so the tests pin the
+  `.foxx/runtime/skipped`. A line there is a real ignore, so the tests pin the
   cost of that as carefully as the benefit: the escape hatches, the freeze, and
   the warning that makes a frozen-and-now-wrong line loud.
 """
@@ -21,17 +21,17 @@ from types import SimpleNamespace
 
 import pytest
 
-from fux.ingest import cmd_ingest, ingest_and_report, skipnotice
-from fux.acquire import fuxignore
-from fux.acquire.gitdir import Skipped, read_types
-from fux.store import iter_shard_paths
+from foxx.ingest import cmd_ingest, ingest_and_report, skipnotice
+from foxx.acquire import foxxignore
+from foxx.acquire.gitdir import Skipped, read_types
+from foxx.store import iter_shard_paths
 from l12_fixtures import write_config, write_dirs
 
 
 def _init(tmp_path) -> None:
     write_dirs(tmp_path, "docs\n")
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
-    # SR-PII decision 17: a repo without .fux/config/pii.toml refuses; empty redacts nothing.
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
+    # SR-PII decision 17: a repo without .foxx/config/pii.toml refuses; empty redacts nothing.
     (config_file(tmp_path, "pii")).write_text("", encoding="utf-8")
     write_config(tmp_path)
     (tmp_path / "docs").mkdir(exist_ok=True)
@@ -68,7 +68,7 @@ def _digest(root) -> dict[str, str]:
 def _typed(root) -> None:
     """Narrow the allowlist to `*.md` so a `.py` file is a POLICY skip. The
     rewrite drops the decoder caps `_init` seeded, so they are filled back —
-    `fux ingest` refuses a formats.toml without them (W-225 stage 4a)."""
+    `foxx ingest` refuses a formats.toml without them (W-225 stage 4a)."""
     types = config_file(root, "formats")
     types.parent.mkdir(parents=True, exist_ok=True)
     types.write_text('include = ["*.md"]\n', encoding="utf-8")
@@ -135,18 +135,18 @@ def test_suppression_never_moves_a_committed_index_byte(corpus):
     assert _digest(corpus) == before
 
 
-# -- W-93: the record is .fuxignore, it is committed, and it decides -------
+# -- W-93: the record is .foxxignore, it is committed, and it decides -------
 
 
-def test_the_record_is_fuxignore_and_nothing_lands_under_runtime(corpus):
+def test_the_record_is_foxxignore_and_nothing_lands_under_runtime(corpus):
     ingest_and_report(corpus, _args(), refresh_urls=False)
-    assert skipnotice.path(corpus) == corpus / fuxignore.IGNORE_FILE
+    assert skipnotice.path(corpus) == corpus / foxxignore.IGNORE_FILE
     assert skipnotice.path(corpus).is_file()
     assert not skipnotice.legacy_path(corpus).exists()
 
 
 def test_a_legacy_runtime_notice_is_deleted_on_the_next_run(corpus):
-    """A repo carrying `.fux/runtime/skipped` from an older fux loses it.
+    """A repo carrying `.foxx/runtime/skipped` from an older foxx loses it.
 
     Two files answering one question is what this change removed; leaving the
     old one behind would keep a second, stale answer on disk forever.
@@ -163,16 +163,16 @@ def test_the_two_blocks_carry_the_class_structurally(corpus):
     _typed(corpus)
     (corpus / "docs" / "tool.py").write_text("x = 1\n", encoding="utf-8")
     ingest_and_report(corpus, _args(), refresh_urls=False)
-    generated = fuxignore.read(corpus).generated
-    assert generated["docs/tool.py"].block == fuxignore.BLOCK_NOT_INDEXED
-    assert generated["docs/empty.md"].block == fuxignore.BLOCK_SKIPPED
+    generated = foxxignore.read(corpus).generated
+    assert generated["docs/tool.py"].block == foxxignore.BLOCK_NOT_INDEXED
+    assert generated["docs/empty.md"].block == foxxignore.BLOCK_SKIPPED
 
 
 def test_the_counts_survive_the_round_trip(corpus, capsys):
     """Run 2 reads its own record back and must report what run 1 found.
 
     The line carries the reason that put it there, so the answer never decays
-    into *"because `.fuxignore` says so"* — which is what would happen if the
+    into *"because `.foxxignore` says so"* — which is what would happen if the
     generated verdict reported itself.
     """
     _typed(corpus)
@@ -212,8 +212,8 @@ def test_the_blocks_are_written_above_everything_you_wrote(corpus):
     skipnotice.path(corpus).write_text("# mine\n!docs/empty.md\n", encoding="utf-8")
     ingest_and_report(corpus, _args(), refresh_urls=False)
     text = _ignore_text(corpus)
-    assert text.startswith("# >>> fux")
-    assert text.index("# >>> fux") < text.index("!docs/empty.md")
+    assert text.startswith("# >>> foxx")
+    assert text.index("# >>> foxx") < text.index("!docs/empty.md")
 
 
 def test_a_bang_line_you_wrote_beats_a_generated_line(corpus, capsys):
@@ -242,28 +242,28 @@ def test_deleting_a_line_indexes_the_document_again(corpus, capsys):
 def test_a_hand_written_pattern_collapses_many_generated_lines(corpus):
     """Write `*.md` yourself and three generated lines become none."""
     ingest_and_report(corpus, _args(), refresh_urls=False)
-    assert len(fuxignore.read(corpus).generated) == 3
+    assert len(foxxignore.read(corpus).generated) == 3
     skipnotice.path(corpus).write_text("*.md\n", encoding="utf-8")
     ingest_and_report(corpus, _args(), refresh_urls=False)
-    assert fuxignore.read(corpus).generated == {}
+    assert foxxignore.read(corpus).generated == {}
 
 
 def test_the_last_skip_going_away_empties_the_blocks(corpus):
     ingest_and_report(corpus, _args(), refresh_urls=False)
-    assert fuxignore.read(corpus).generated
+    assert foxxignore.read(corpus).generated
     for name in ("empty.md", "also-empty.md", "third-empty.md"):
         (corpus / "docs" / name).unlink()
     ingest_and_report(corpus, _args(), refresh_urls=False)
-    assert fuxignore.read(corpus).generated == {}
-    assert "# >>> fux" not in _ignore_text(corpus)
+    assert foxxignore.read(corpus).generated == {}
+    assert "# >>> foxx" not in _ignore_text(corpus)
 
 
 def test_a_url_never_reaches_a_block(corpus):
-    """`.fuxignore` matches repo-relative paths; an `https://` line there would
+    """`.foxxignore` matches repo-relative paths; an `https://` line there would
     ignore nothing while reading as though it did.
     """
     skipnotice.write(corpus, [Skipped("https://example.com/a", "fetch failed: timeout")])
-    assert fuxignore.read(corpus).generated == {}
+    assert foxxignore.read(corpus).generated == {}
 
 
 @pytest.mark.parametrize("bad", ["docs/a #b.md", " docs/a.md", "docs/a.md ", "docs/a\nb.md"])
@@ -271,7 +271,7 @@ def test_a_path_that_cannot_round_trip_is_refused_not_mangled(bad):
     """Silently writing a line that parses back as a different path would
     ignore the wrong file. A refused path keeps being reported instead.
     """
-    assert not fuxignore.writable(bad)
+    assert not foxxignore.writable(bad)
 
 
 # -- the freeze, and the warning that keeps it from being silent ----------
@@ -282,7 +282,7 @@ def test_a_frozen_line_that_stopped_being_true_warns_loudly(corpus, capsys):
 
     Arpit's call on 2026-08-27, and not undone here — made loud instead. A
     frozen line that is also wrong is an invisible filter, which is the failure
-    SR-FUXIGNORE exists to abolish.
+    SR-FOXXIGNORE exists to abolish.
     """
     ingest_and_report(corpus, _args(), refresh_urls=False)
     capsys.readouterr()
@@ -311,7 +311,7 @@ def test_nothing_warns_while_every_line_is_still_true(corpus, capsys):
 
 
 def test_a_line_your_own_pattern_also_covers_never_warns(corpus, capsys):
-    """The generated line is not what holds the file out, so it is not fux's
+    """The generated line is not what holds the file out, so it is not foxx's
     claim to be wrong about.
     """
     ingest_and_report(corpus, _args(), refresh_urls=False)

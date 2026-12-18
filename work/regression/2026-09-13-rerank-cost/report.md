@@ -24,7 +24,7 @@ both directions — remains unbuilt. **The price is known; the benefit is not.**
 
 ## 1. What ran
 
-- **One version, two configurations** — `fux-engine 2.0.0-alpha.7` with
+- **One version, two configurations** — `foxx 2.0.0-alpha.7` with
   `[ranking] rerank_weight = 0.0` (`off`, the shipped default) against `1.0`
   (`on`, the value requested 2026-09-11 and held).
 - **Both verb paths, reported separately and never pooled.**
@@ -39,13 +39,13 @@ both directions — remains unbuilt. **The price is known; the benefit is not.**
 
 ## 2. 🔴 The environment, and this run corrects W-154's own sentence
 
-W-154 says *"`fux-benchmark` is the environment whose job that is."* **It is
+W-154 says *"`foxx-benchmark` is the environment whose job that is."* **It is
 not.** [SR-WORK-ENVIRONMENTS](../../../records/0052_WORK-environments.md) **veto
 3 fires on a one-version run**, and an ablation is one version with two
 configurations; **decision 3** says the benchmark *"captures quality among other
 things; what it does not do is RULE on what it captured — a pre-registered bar
 and its verdict are the lab's."* **Decision 2 puts every measurement in
-`fux-lab`.** Nothing in the record makes speed the benchmark's exclusive
+`foxx-lab`.** Nothing in the record makes speed the benchmark's exclusive
 property; what is exclusively the benchmark's is the **two-version comparison**.
 
 ## 3. The price

@@ -171,8 +171,8 @@ def test_a_replayed_plan_gives_git_the_authors_and_counts(tmp_path):
         ["git", *a], cwd=repo, check=True, capture_output=True, text=True, env=env
     ).stdout
     git("init", "-q", "-b", "main")
-    git("config", "user.name", "fux-lab")
-    git("config", "user.email", "lab@fux.example")
+    git("config", "user.name", "foxx-lab")
+    git("config", "user.email", "lab@foxx.example")
     import os
 
     for commit in replay.plan(dates, history, read_source=source):

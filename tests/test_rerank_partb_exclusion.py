@@ -27,7 +27,7 @@ import rerank_partb  # noqa: E402
 
 
 def _ranked(monkeypatch, locs):
-    """Make `fux ask` return `locs`, in order, without running anything."""
+    """Make `foxx ask` return `locs`, in order, without running anything."""
     monkeypatch.setattr(
         rerank_partb, "run",
         lambda tree, *a: {"results": [{"loc": l} for l in locs]},

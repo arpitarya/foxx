@@ -7,11 +7,11 @@ description: "The live queue's discipline has one home, and this is it. Sixty-fo
 status: accepted
 date: 2026-09-13
 feature: the discipline of the single live work queue — its rules, its markers, and the three tests that enforce them
-owns: [tests/test_open_work_rows_are_short.py@97ef46a311a7, tests/test_open_work_is_not_stale.py@51da5a4571e6, tests/test_no_work_item_is_lost.py@9b0527556e40, scripts/check-open-work-inbox.py@a596da551a97, .claude/hooks/guard-open-work-inbox.sh@2100bea49ebe]
+owns: [tests/test_open_work_rows_are_short.py@51f1ea22fd75, tests/test_open_work_is_not_stale.py@51da5a4571e6, tests/test_no_work_item_is_lost.py@271aaac773a2, scripts/check-open-work-inbox.py@851494192d79, .claude/hooks/guard-open-work-inbox.sh@2100bea49ebe]
 laws: [L0]
 ratifies: W-146 ruling 1 · Arpit 2026-09-13 (archive, never delete)
 timestamp: 2026-09-13T00:00:00Z
-content_sha: d88547f6152419d07c702cf556f08656782cad698ef73cf5ba63a4844406a48e
+content_sha: 7f039ab1206ba59ae4b355f7b715d569a6cc54665ee8415994ab503d3b642f40
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -225,7 +225,7 @@ that is the only thing the file says.
     lane; never across them.
 36. **Priority is damage that accrues with elapsed time**, above damage that is
     merely present-but-static. Only the former gets worse by waiting.
-37. **Grouped by what closing it takes** — `fux build` (code), `testing` (a run
+37. **Grouped by what closing it takes** — `foxx build` (code), `testing` (a run
     or a harness), `adr update` (a ruling or a record, no code and no
     measurement), `research` (a proposal or compare doc reached by reading and
     analysis — no code, no record change, closes on Arpit picking a shape;
@@ -313,7 +313,7 @@ that is the only thing the file says.
 50. **Reconcile before you report.**
 51. **Records are cited by name**, never by number.
 52. **No behaviour change lands without its record updated in the same change.**
-53. **The lab persists.** `~/my_programs/fux-lab` is never deleted or rebuilt.
+53. **The lab persists.** `~/my_programs/foxx-lab` is never deleted or rebuilt.
 
 **H · Closing an item — archive, never delete** *(appended 2026-09-13)*
 
@@ -502,7 +502,7 @@ both `↳ blocks:` checks validating a single row for two days, green throughout
 8. **A 🟡 row names the item it waits on, or says there is none** (Arpit,
    2026-09-15) — rule 23a. The queue already required a 🟡 row to say *what* it
    waits on, and every one of the five live 🟡 rows satisfied that with a noun:
-   *a subscriber*, *a `fux-lab` run*, *one captured failure*. **None of them
+   *a subscriber*, *a `foxx-lab` run*, *one captured failure*. **None of them
    named an id, and none of them could** — which the rule made invisible rather
    than legible. A reader could not tell a row waiting on tracked work from a
    row waiting on something nobody had filed, and those are opposite states:
@@ -543,7 +543,7 @@ both `↳ blocks:` checks validating a single row for two days, green throughout
 11. **A 🟡 row's blocker is shown, not described** (Arpit, 2026-10-25 — rule
     23d). Rule 23a made every 🟡 row name an id, but the id sat mid-sentence
     (*"…Python ≡ Node. Waits on W-299. **Opus.**"*), and a cross-project wait
-    named no id at all (codelaw's *"waiting on Fux item 298"*). A reader
+    named no id at all (codelaw's *"waiting on Foxx item 298"*). A reader
     scanning the balls saw *that* a row waited, not *on what*. The blocker now
     sits beside the id it holds up, in the same bold, and another project's
     blocker carries that project's name. The check lives in

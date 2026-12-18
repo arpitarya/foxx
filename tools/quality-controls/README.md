@@ -19,7 +19,7 @@ the engine.** [`BLIND-AUTHOR-BRIEF.md`](BLIND-AUTHOR-BRIEF.md)'s validation loop
 graded submitted questions by the engine's own `answerable` — **using the system
 under test as the arbiter of the test's validity.** Followed as written it would
 have discarded a perfect 20-question set as 100 % defective. Corrected in place;
-ground truth now comes from a second blind reader, never from `fux`.
+ground truth now comes from a second blind reader, never from `foxx`.
 
 ## Why these exist
 
@@ -27,7 +27,7 @@ ground truth now comes from a second blind reader, never from `fux`.
 establishes **source bias**: retrievers rank LLM-written text higher
 independently of whether it informs, and the effect reaches re-rankers.
 
-Every fux enrichment arm added ~115 words of fluent LLM prose to nine of ten
+Every foxx enrichment arm added ~115 words of fluent LLM prose to nine of ten
 documents **with no matched control**, so **text *presence* and text *content*
 have never been separable in any number this project has filed.**
 
@@ -102,13 +102,13 @@ is attached to.
   measurement swaps it in and restores afterwards.
 
 ```bash
-python3 tools/quality-controls/placebo.py <corpus>/.fux/enrich /tmp/placebo
+python3 tools/quality-controls/placebo.py <corpus>/.foxx/enrich /tmp/placebo
 ```
 
 ### The decoys
 
 Fifteen questions with **no correct answer in the ten documents they were
-authored against** — `fux-playground`'s, retired by
+authored against** — `foxx-playground`'s, retired by
 [SR-WORK-ENVIRONMENTS](../../records/0052_WORK-environments.md) on 2026-09-11. ⚠ **A decoy is
 only unanswerable relative to a corpus**, so this set says nothing about the
 golden ladder and may not be run against it: re-authoring for a new corpus is
@@ -152,7 +152,7 @@ actually answers is not a decoy:
 
 ```bash
 # each decoy should report terms in `missing`, or a band below `grounded`
-fux ask "<decoy>" --json --band
+foxx ask "<decoy>" --json --band
 ```
 
 ### The sealed subset

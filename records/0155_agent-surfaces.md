@@ -7,17 +7,17 @@ description: "The repo shipped agent-facing files in five document kinds — ski
 status: accepted
 date: 2026-09-14
 feature: the agent-surface taxonomy, and the five acting surfaces
-owns: [.claude/hooks/fux-index-hint.sh@cf448bb5774a]
+owns: [.claude/hooks/foxx-index-hint.sh@2b2fe5d8bdba]
 laws: [L2, L4, L5]
 timestamp: 2026-09-14T00:00:00Z
-content_sha: 200dfd55091559e3768378eaa9b32200bd777e5ef774b4f5db64ed3287a8b278
+content_sha: ea9ef1a9acf0ee75b5e1658399b1687aee2ad4eaaaa665363c15ea5ba6d6b510
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
 
 **Owns** — the components this record decides:
 
-- [`.claude/hooks/fux-index-hint.sh`](../.claude/hooks/fux-index-hint.sh) · file
+- [`.claude/hooks/foxx-index-hint.sh`](../.claude/hooks/foxx-index-hint.sh) · file
 
 <!-- COMPONENTS-END -->
 
@@ -25,7 +25,7 @@ content_sha: 200dfd55091559e3768378eaa9b32200bd777e5ef774b4f5db64ed3287a8b278
 
 ## §1 — For humans
 
-**An agent surface is any file fux writes into a consumer's repository that an
+**An agent surface is any file foxx writes into a consumer's repository that an
 AI coding agent reads or runs.** Until today the repo shipped five kinds of
 them and had no word for the set — `CLAUDE.md` said *agent-steering files*,
 [SR-AGENT-POLICY](0132_agent-policy.md) said *vendor surfaces*, and
@@ -83,20 +83,20 @@ more power, and decision 4 is the bound on it.
 
 ### Context
 
-`fux setup` writes 60-odd files into four vendors' directories. Every one of
+`foxx setup` writes 60-odd files into four vendors' directories. Every one of
 them was prose. The roster had grown to five document kinds without anyone
 naming the category, and the two existing names disagreed — the condition
 [SR-LAW-0](0002_LAW-0-authority.md) exists to prevent, one level up from the
 rules it governs.
 
 Separately, three surfaces that *act* rather than instruct were already
-reachable and unshipped, and one surface fux **does** ship was uncounted: the
-MCP tool and parameter descriptions in `src/fux/mcp.py`, which are the entire
+reachable and unshipped, and one surface foxx **does** ship was uncounted: the
+MCP tool and parameter descriptions in `src/foxx/mcp.py`, which are the entire
 instruction when a client connects over MCP and there is no skill file at all.
 
 ### Decision
 
-**1. The word is *agent surface*.** Every artifact fux writes for an agent to
+**1. The word is *agent surface*.** Every artifact foxx writes for an agent to
 read or run. `CLAUDE.md`'s *agent-steering files* and SR-AGENT-POLICY's *vendor
 surfaces* are the same thing and both defer here. `docs/GLOSSARY.md` carries the
 definition once.
@@ -112,17 +112,17 @@ definition once.
 
 ⚠ **The last two rows are the ones nobody counts.** Protocol has no file, so no
 roster test sees it. Emitted output is read *at the moment an agent is stuck*,
-which is when instruction actually lands — and it is the busiest surface fux
+which is when instruction actually lands — and it is the busiest surface foxx
 has.
 
 **3. The five acting surfaces ship, Claude first.** `CLAUDE_SURFACES` in
 `setup.py`: a `PreToolUse` hook, a seeded `settings.json`, three commands
-(`/fux-search`, `/fux-answer`, `/fux-verify`), a `fux-researcher` subagent, and
-an `fux-cited` output style.
+(`/foxx-search`, `/foxx-answer`, `/foxx-verify`), a `foxx-researcher` subagent, and
+an `foxx-cited` output style.
 
 🔴 **3a. CORRECTED 2026-09-14, hours after this record was accepted. Veto
 condition 1 fired immediately, and the claim it killed was mine.** Decision 3
-originally read *"and they are Claude-only… no other vendor fux ships to has an
+originally read *"and they are Claude-only… no other vendor foxx ships to has an
 equivalent"*. **That was asserted from memory and never checked. It is false for
 all three other vendors**, and Arpit caught it by asking for the research the
 claim should have rested on:
@@ -135,7 +135,7 @@ claim should have rested on:
 | **Copilot** | — | **`.github/prompts/*.prompt.md`** (`description`, `argument-hint`, `agent`, `model`, `tools`) | **`.github/agents/*.md`** or `*.agent.md`, versioned by commit SHA, works in IDE + CLI + cloud | yes |
 
 **What actually survives of decision 3:** *output styles* are Claude-only, and
-*Codex slash-prompts cannot be shipped by fux at all* — they live outside the
+*Codex slash-prompts cannot be shipped by foxx at all* — they live outside the
 repository by design, which is a real bound rather than an assumed one.
 Everything else was an **omission**, not a boundary.
 
@@ -144,9 +144,9 @@ Everything else was an **omission**, not a boundary.
 
 | vendor | what ships now |
 |---|---|
-| **Kiro** | `.kiro/hooks/fux-index-hint.json` + its script · `.kiro/agents/fux-researcher.md` |
-| **Codex** | `.codex/hooks.json` (**co-owned**) + its script · `.codex/agents/fux-researcher.md` |
-| **Copilot** | `.github/prompts/fux-{search,answer,verify}.prompt.md` · `.github/agents/fux-researcher.md` |
+| **Kiro** | `.kiro/hooks/foxx-index-hint.json` + its script · `.kiro/agents/foxx-researcher.md` |
+| **Codex** | `.codex/hooks.json` (**co-owned**) + its script · `.codex/agents/foxx-researcher.md` |
+| **Copilot** | `.github/prompts/foxx-{search,answer,verify}.prompt.md` · `.github/agents/foxx-researcher.md` |
 
 **One body, four frontmatters.** The researcher subagent ships to all four
 vendors from one shared body — the policy block included — with vendor-native
@@ -178,7 +178,7 @@ looked.** This one now does.
 **4. 🔴 An acting surface may enforce only where the rule is EXACT.** The hook
 is **advisory and exits 0 always**. Blocking `grep` would break every
 legitimate use of it — reading code, counting matches, checking a log — to
-serve a suggestion. *"You might have wanted fux here"* is a guess, and a guess
+serve a suggestion. *"You might have wanted foxx here"* is a guess, and a guess
 may not hold a veto over somebody's tool call.
 
 **5. A hook is written executable or it does nothing.** `EXECUTABLE_SURFACES`,
@@ -192,12 +192,12 @@ pattern: written when absent, announced as a snippet when present. It is
 **exempt from the template-drift test**, and the exemption is a finding rather
 than a waiver — *this repository's own* `settings.json` carries the deny rules
 that keep the sealed golden answer key out of a model's context, plus five
-hooks with nothing to do with fux. A setup that overwrote it would silently
+hooks with nothing to do with foxx. A setup that overwrote it would silently
 remove that guard. What is asserted instead: the template parses as JSON, and
 an existing file survives untouched.
 
 **7. Rules files carry no search guidance, deliberately.** `rule-*` are
-path-scoped to fux's own committed files (`sources`, `decoder`, `enrich`,
+path-scoped to foxx's own committed files (`sources`, `decoder`, `enrich`,
 `fetcher`, `pii`, `config`, `index`). They fire when an agent edits those
 files, never when it searches, and SR-AGENT-POLICY decision 15b caps them at
 1200 bytes as pointers.
@@ -208,13 +208,13 @@ files, never when it searches, and SR-AGENT-POLICY decision 15b caps them at
   and `install = []` write none of them, and each is named in `setup`'s output
   (SR-AGENT-POLICY veto 1).
 - **The hook's blast radius is one message on stderr.** It self-limits twice:
-  it returns early unless `.fux/index` exists, and it never blocks.
+  it returns early unless `.foxx/index` exists, and it never blocks.
 - ⚠ **Nothing measures whether any instructing surface is ever loaded.** This
-  record names the gap and does not close it. The honest statement is that fux
+  record names the gap and does not close it. The honest statement is that foxx
   ships 60-odd requests and zero observations of compliance.
 - ⚠ **The protocol surface is unpinned.** `mcp.py`'s descriptions duplicate the
   skills' guidance with no test comparing them, so they can drift exactly the
-  way `fux-decoder`'s rendering drifted from its template in `fa47760`. That is
+  way `foxx-decoder`'s rendering drifted from its template in `fa47760`. That is
   strike one in a known shape; a second occurrence is a gate.
 - ⚠ **The emitted surface carries none of this guidance yet.** *"No confident
   matches."* could name the vocabulary gap and the retry; it does not.
@@ -224,8 +224,8 @@ files, never when it searches, and SR-AGENT-POLICY decision 15b caps them at
 | option | why not |
 |---|---|
 | **Call them *steering files*** | "steering" is already one KIND (Kiro's). A category that shares a name with one of its members cannot be reasoned about. |
-| **Merge into the consumer's `settings.json`** | Additive JSON merge is implementable and still wrong: it edits a file whose other keys fux does not understand, and the failure mode is silent. Decision 6's seed-or-announce has a precedent in this repo and no silent branch. |
-| **A blocking `grep` hook** | Rejected under decision 4. It would be fux deciding it knows the caller's intent better than the caller, on a guess, with no way to appeal. |
+| **Merge into the consumer's `settings.json`** | Additive JSON merge is implementable and still wrong: it edits a file whose other keys foxx does not understand, and the failure mode is silent. Decision 6's seed-or-announce has a precedent in this repo and no silent branch. |
+| **A blocking `grep` hook** | Rejected under decision 4. It would be foxx deciding it knows the caller's intent better than the caller, on a guess, with no way to appeal. |
 | ~~**Render the five to every vendor** — "there is nothing to render into"~~ | 🔴 **WITHDRAWN 2026-09-14: the premise was false.** `.kiro/hooks/` is a real directory with a real runner and twelve triggers. So are `.codex/hooks.json`, `.codex/agents/`, `.kiro/agents/`, `.github/prompts/` and `.github/agents/`. The row is kept struck through rather than deleted, because a future session reaching for this argument should see that it was tried and did not survive contact with the documentation. |
 | **Skip the output style** (my recommendation) | Overruled by Arpit, 2026-09-14, who asked for the complete set. Recorded because the dissent is cheap to keep and the file costs nothing. |
 
@@ -257,7 +257,7 @@ files, never when it searches, and SR-AGENT-POLICY decision 15b caps them at
    Kiro and Copilot all ship repo-level acting surfaces (decision 3a's table).
    The Claude-only scope was an omission, exactly as this condition predicted.
    **It is not re-armed as written** — the remaining scope question is narrower:
-   whether fux renders into the eight surfaces now known to exist, which is a
+   whether foxx renders into the eight surfaces now known to exist, which is a
    build item, not a decision. What replaces it: *a vendor ships an acting
    surface kind absent from decision 3a's table.*
 2. The advisory hook is measured to change agent behaviour **not at all** on a

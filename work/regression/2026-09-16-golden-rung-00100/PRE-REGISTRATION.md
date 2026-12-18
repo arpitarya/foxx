@@ -1,6 +1,6 @@
 ---
 type: Pre-Registration
-description: "Phase 5 of W-136 on rung-00100: run both question sets through `fux ask` and `fux answer`, write predictions and a self-contained hand-off Arpit gives Codex. NO scoring — this run cannot say whether an answer is right, and does not try."
+description: "Phase 5 of W-136 on rung-00100: run both question sets through `foxx ask` and `foxx answer`, write predictions and a self-contained hand-off Arpit gives Codex. NO scoring — this run cannot say whether an answer is right, and does not try."
 run: 2026-09-16-golden-rung-00100
 item: W-136
 status: frozen
@@ -16,7 +16,7 @@ filed: 2026-09-16
 
 ## 1 · What this run is, and what it explicitly is NOT
 
-**It is a prediction run.** For every question in both sets it records **what fux
+**It is a prediction run.** For every question in both sets it records **what foxx
 answered, what it ranked, and whether it declined** — and stops there.
 
 🔴 **It files no score, no accuracy, and no verdict, because no Claude session
@@ -36,16 +36,16 @@ prohibition rather than assuming it.
 | | |
 |---|---|
 | rung | **`rung-00100`** — 100 documents, the 20 seed documents plus 80 `ext/` |
-| engine version | `fux 2.0.1`, matching the rung's stamp |
+| engine version | `foxx 2.0.1`, matching the rung's stamp |
 | engine commit | **differs from the stamp** (`e71f27c6` against `bed465f3`) |
 | index | 🔴 **the rung's own, NOT re-ingested** |
 
 **Why no re-ingest.** [Prompt 5](../../golden/prompts/5-claude-run.md) step 2
 re-ingests only when the engine version **and** the commit differ. **The version
 matches**, and nothing between those two commits touches the committed index
-format: W-177 is the CLI surface, W-178 is the `.fux/sources/urls` grammar, and
+format: W-177 is the CLI surface, W-178 is the `.foxx/sources/urls` grammar, and
 W-144 is a **query-time** ranking default. Verified before the run: the shard
-header reads `fux.index.v3` / `analyzer: v2` and the engine accepts it.
+header reads `foxx.index.v3` / `analyzer: v2` and the engine accepts it.
 
 🔴 **`[bm25f] b` CHANGED TODAY, from `0.75` to `0.15`**
 ([W-144](../2026-09-16-b-sweep-2/VERDICT.md)). It needs no re-ingest — `b` is
@@ -73,7 +73,7 @@ Two sets, **kept apart at every step** — one file each, never pooled:
 | `evidence/predictions-set-N.jsonl` | `{id, ranked[], answerable, band}` |
 | `evidence/handoff-set-N.jsonl` | the above **plus** `question`, `answer_text`, `citations[{doc,lines}]`, `rung`, `engine_commit` — self-contained, and **what Arpit gives Codex** |
 
-**Two `fux` calls per question**: `ask --json --band --top 10` and
+**Two `foxx` calls per question**: `ask --json --band --top 10` and
 `answer --json`. 249 questions → **498 calls**.
 
 🔴 **Set 1 and set 2 are NEVER pooled into one figure.** The gap between them is
@@ -93,7 +93,7 @@ none.
 
 **What is disclosed instead**, per set:
 
-- **how many questions fux DECLINED** (`answerable: false`) — the population no
+- **how many questions foxx DECLINED** (`answerable: false`) — the population no
   scoring can reward;
 - **the band distribution** (`grounded` / `partial` / `weak` / `none`);
 - **how many returned an empty ranked list** — a question the corpus cannot

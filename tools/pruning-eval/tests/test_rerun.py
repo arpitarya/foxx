@@ -9,7 +9,7 @@ and the no-op identity that proves 100 % retention changes nothing.
 from __future__ import annotations
 
 import pytest
-from fux.config import BM25FParams
+from foxx.config import BM25FParams
 
 from pruning import rerun
 from pruning.selector import FieldCounts

@@ -1,4 +1,4 @@
-"""`fux setup --agents` — the installer, and the safeguards a default-on install needs.
+"""`foxx setup --agents` — the installer, and the safeguards a default-on install needs.
 
 SR-AGENT-POLICY decision 5 makes this install **by default**, into
 `.claude/`, `.agents/` (shared by Codex and Copilot, decision 16), `.github/`
@@ -22,9 +22,9 @@ from pathlib import Path
 
 import pytest
 
-from fux import setup as setup_mod
-from fux.cli import main
-from fux.errors import FuxError
+from foxx import setup as setup_mod
+from foxx.cli import main
+from foxx.errors import FoxxError
 from l12_fixtures import write_config
 
 # W-82 ruling 16: the repo-root `AGENTS.md` is vendor-NEUTRAL, so it lives
@@ -61,8 +61,8 @@ def test_copilot_gets_both_files_not_one(tmp_path):
     every request. The gap between them — output pasted into a chat the agent
     never saw — is the dangerous case, so they are not alternatives."""
     setup_mod.run(_fresh(tmp_path))
-    assert (tmp_path / ".github" / "agents" / "fux.agent.md").exists()
-    assert (tmp_path / ".github" / "instructions" / "fux-archived-results.instructions.md").exists()
+    assert (tmp_path / ".github" / "agents" / "foxx.agent.md").exists()
+    assert (tmp_path / ".github" / "instructions" / "foxx-archived-results.instructions.md").exists()
 
 
 def test_the_written_files_are_the_shipped_renderings_byte_for_byte(tmp_path):
@@ -72,11 +72,11 @@ def test_the_written_files_are_the_shipped_renderings_byte_for_byte(tmp_path):
             assert (tmp_path / rel).read_bytes() == setup_mod.agent_template_bytes(template), rel
 
 
-def test_fux_toml_spells_the_default_out_in_full(tmp_path):
+def test_foxx_toml_spells_the_default_out_in_full(tmp_path):
     """Decision 5: a default a user can read and edit in a file they own is a
     different thing from a default buried in the engine."""
     setup_mod.run(_fresh(tmp_path))
-    text = (tmp_path / "fux.toml").read_text(encoding="utf-8")
+    text = (tmp_path / "foxx.toml").read_text(encoding="utf-8")
     assert "[agents]" in text
     assert 'install = ["claude", "codex", "copilot", "kiro"]' in text
 
@@ -90,8 +90,8 @@ def test_optout_flag_writes_no_agent_file(tmp_path):
 
 
 def test_optout_flag_leaves_no_vendor_directory_behind(tmp_path):
-    """Not just the files: a bare `.github/` fux created and then did not fill
-    is still fux having written into GitHub's namespace."""
+    """Not just the files: a bare `.github/` foxx created and then did not fill
+    is still foxx having written into GitHub's namespace."""
     setup_mod.run(_fresh(tmp_path), agents=False)
     for vendor_dir in (".agents", ".claude", ".codex", ".github", ".kiro"):
         assert not (tmp_path / vendor_dir).exists(), f"{vendor_dir} was created under --no-agents"
@@ -100,7 +100,7 @@ def test_optout_flag_leaves_no_vendor_directory_behind(tmp_path):
 def test_optout_declaration_writes_no_agent_file(tmp_path):
     """`install = []` is the durable form of the flag."""
     root = _fresh(tmp_path)
-    (root / "fux.toml").write_text("[sources]\n[agents]\ninstall = []\n", encoding="utf-8")
+    (root / "foxx.toml").write_text("[sources]\n[agents]\ninstall = []\n", encoding="utf-8")
     write_config(root)  # every other key from the template (SR-LAW-12)
     setup_mod.run(root)
     assert _agent_files_on_disk(root) == []
@@ -110,7 +110,7 @@ def test_optout_declaration_survives_a_second_setup(tmp_path):
     """The failure this guards: a re-run that ignores the declaration and
     reinstalls what the consumer removed."""
     root = _fresh(tmp_path)
-    (root / "fux.toml").write_text("[sources]\n[agents]\ninstall = []\n", encoding="utf-8")
+    (root / "foxx.toml").write_text("[sources]\n[agents]\ninstall = []\n", encoding="utf-8")
     write_config(root)  # every other key from the template (SR-LAW-12)
     setup_mod.run(root)
     setup_mod.run(root)
@@ -119,7 +119,7 @@ def test_optout_declaration_survives_a_second_setup(tmp_path):
 
 def test_a_partial_declaration_installs_exactly_what_it_names(tmp_path):
     root = _fresh(tmp_path)
-    (root / "fux.toml").write_text('[sources]\n[agents]\ninstall = ["kiro"]\n', encoding="utf-8")
+    (root / "foxx.toml").write_text('[sources]\n[agents]\ninstall = ["kiro"]\n', encoding="utf-8")
     write_config(root)  # every other key from the template (SR-LAW-12)
     setup_mod.run(root)
     guides = [name for name, _tpl in setup_mod.GUIDE_SKILLS]
@@ -128,16 +128,16 @@ def test_a_partial_declaration_installs_exactly_what_it_names(tmp_path):
             # W-86 P7: the committed-write skills ship to the SKILL surface and to
             # neither ambient one. A Kiro skill is progressive-disclosure; only
             # Kiro *steering* enters every interaction.
-            ".kiro/skills/fux-decoder/SKILL.md",
-            ".kiro/skills/fux-enrich/SKILL.md",
-            ".kiro/skills/fux-usage/SKILL.md",
-            ".kiro/steering/fux-archived-results.md",
+            ".kiro/skills/foxx-decoder/SKILL.md",
+            ".kiro/skills/foxx-enrich/SKILL.md",
+            ".kiro/skills/foxx-usage/SKILL.md",
+            ".kiro/steering/foxx-archived-results.md",
         ]
         # SR-AGENT-POLICY decision 15: the operating guides, and Kiro's
         # path-scoped and auto-inclusion steering pointers.
         + [f".kiro/skills/{name}/SKILL.md" for name in guides]
-        + [f".kiro/steering/fux-{t}-files.md" for t in setup_mod.PATH_SCOPED_TOPICS]
-        + [f".kiro/steering/fux-{t}-guide.md" for t in setup_mod.AUTO_GUIDE_TOPICS]
+        + [f".kiro/steering/foxx-{t}-files.md" for t in setup_mod.PATH_SCOPED_TOPICS]
+        + [f".kiro/steering/foxx-{t}-guide.md" for t in setup_mod.AUTO_GUIDE_TOPICS]
         # SR-AGENT-SURFACES decision 3a: Kiro ships repo-level hooks (12
         # triggers, `PreToolUse` among them) and repo-level custom agents.
         # Derived from the roster rather than retyped, so the two cannot drift.
@@ -172,10 +172,10 @@ def test_setup_announces_how_to_turn_them_off(tmp_path, monkeypatch, capsys):
     )
 
 
-def test_setup_announces_that_they_are_outside_fux(tmp_path, monkeypatch, capsys):
+def test_setup_announces_that_they_are_outside_foxx(tmp_path, monkeypatch, capsys):
     monkeypatch.chdir(_fresh(tmp_path))
     main(["setup"])
-    assert "OUTSIDE .fux/" in capsys.readouterr().out
+    assert "OUTSIDE .foxx/" in capsys.readouterr().out
 
 
 def test_the_report_lists_every_outside_path_it_wrote(tmp_path):
@@ -186,10 +186,10 @@ def test_the_report_lists_every_outside_path_it_wrote(tmp_path):
     assert set(report.outside) <= set(report.written)
 
 
-def test_nothing_outside_fux_is_announced_when_nothing_was_written(tmp_path, monkeypatch, capsys):
+def test_nothing_outside_foxx_is_announced_when_nothing_was_written(tmp_path, monkeypatch, capsys):
     monkeypatch.chdir(_fresh(tmp_path))
     main(["setup", "--no-agents"])
-    assert "OUTSIDE .fux/" not in capsys.readouterr().out
+    assert "OUTSIDE .foxx/" not in capsys.readouterr().out
 
 
 def test_a_second_run_announces_nothing_it_did_not_write(tmp_path, monkeypatch, capsys):
@@ -201,7 +201,7 @@ def test_a_second_run_announces_nothing_it_did_not_write(tmp_path, monkeypatch, 
     capsys.readouterr()
     main(["setup"])
     out = capsys.readouterr().out
-    assert "OUTSIDE .fux/" not in out
+    assert "OUTSIDE .foxx/" not in out
     report = setup_mod.run(root)
     assert report.outside == []
 
@@ -212,7 +212,7 @@ def test_a_second_run_announces_nothing_it_did_not_write(tmp_path, monkeypatch, 
 def test_a_consumer_edit_survives_a_later_setup(tmp_path):
     root = _fresh(tmp_path)
     setup_mod.run(root)
-    target = root / ".kiro" / "steering" / "fux-archived-results.md"
+    target = root / ".kiro" / "steering" / "foxx-archived-results.md"
     target.write_text("mine now\n", encoding="utf-8")
     setup_mod.run(root)
     assert target.read_text(encoding="utf-8") == "mine now\n"
@@ -255,7 +255,7 @@ def test_the_installer_never_branches_on_a_vendor_directory_existing(tmp_path):
 
 def test_a_pre_existing_vendor_directory_changes_nothing(tmp_path):
     """The observable half of veto 4: `.github/` already being there must not
-    make fux install more, and its absence must not make it install less."""
+    make foxx install more, and its absence must not make it install less."""
     root = _fresh(tmp_path)
     (root / ".github").mkdir()
     setup_mod.run(root)
@@ -267,22 +267,22 @@ def test_a_pre_existing_vendor_directory_changes_nothing(tmp_path):
 
 def test_an_unknown_agent_name_is_a_loud_error(tmp_path):
     """A typo must not silently install nothing."""
-    from fux.config import load
+    from foxx.config import load
 
     root = _fresh(tmp_path)
-    (root / "fux.toml").write_text('[sources]\n[agents]\ninstall = ["copilto"]\n', encoding="utf-8")
+    (root / "foxx.toml").write_text('[sources]\n[agents]\ninstall = ["copilto"]\n', encoding="utf-8")
     write_config(root)  # every other key from the template (SR-LAW-12)
-    with pytest.raises(FuxError, match="unknown agent"):
+    with pytest.raises(FoxxError, match="unknown agent"):
         load(root)
 
 
 def test_install_must_be_a_list(tmp_path):
-    from fux.config import load
+    from foxx.config import load
 
     root = _fresh(tmp_path)
-    (root / "fux.toml").write_text('[sources]\n[agents]\ninstall = "claude"\n', encoding="utf-8")
+    (root / "foxx.toml").write_text('[sources]\n[agents]\ninstall = "claude"\n', encoding="utf-8")
     write_config(root)  # every other key from the template (SR-LAW-12)
-    with pytest.raises(FuxError, match="must be a list"):
+    with pytest.raises(FoxxError, match="must be a list"):
         load(root)
 
 
@@ -294,27 +294,27 @@ def test_absent_and_empty_are_different(tmp_path):
     `[agents] install` loaded as every known vendor — *a repo that never
     expressed a preference*. There is no preference-free repo now: absent is a
     load error naming the key, and the template writes the full list."""
-    from fux.config import load
+    from foxx.config import load
 
     root = _fresh(tmp_path)
-    (root / "fux.toml").write_text("[sources]\n", encoding="utf-8")
+    (root / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
     write_config(root)
-    path = root / "fux.toml"
+    path = root / "foxx.toml"
     text = path.read_text(encoding="utf-8")
     path.write_text(re.sub(r"(?m)^install\s*=.*\n", "", text, count=1), encoding="utf-8")
-    with pytest.raises(FuxError, match=r"(?s)\[agents\] install is missing.*fux doctor --fix"):
+    with pytest.raises(FoxxError, match=r"(?s)\[agents\] install is missing.*foxx doctor --fix"):
         load(root)
-    (root / "fux.toml").write_text("[sources]\n[agents]\ninstall = []\n", encoding="utf-8")
+    (root / "foxx.toml").write_text("[sources]\n[agents]\ninstall = []\n", encoding="utf-8")
     write_config(root)
     assert load(root).agents == ()
 
 
 def test_the_install_order_does_not_depend_on_the_file(tmp_path):
     """What gets written must not depend on the order someone happened to type."""
-    from fux.config import load
+    from foxx.config import load
 
     root = _fresh(tmp_path)
-    (root / "fux.toml").write_text(
+    (root / "foxx.toml").write_text(
         '[sources]\n[agents]\ninstall = ["kiro", "claude", "kiro"]\n', encoding="utf-8"
     )
     write_config(root)
@@ -326,10 +326,10 @@ def test_the_install_order_does_not_depend_on_the_file(tmp_path):
 
 def test_every_known_agent_has_a_rendering():
     """The two lists are edited in different files. A vendor named in
-    `KNOWN_AGENTS` with no row in `AGENT_FILES` is accepted by `fux.toml`
+    `KNOWN_AGENTS` with no row in `AGENT_FILES` is accepted by `foxx.toml`
     validation and then writes nothing — the silent failure `KNOWN_AGENTS`
     exists to prevent, arriving through the door it guards."""
-    from fux.config import KNOWN_AGENTS
+    from foxx.config import KNOWN_AGENTS
 
     assert sorted(setup_mod.AGENT_FILES) == sorted(KNOWN_AGENTS)
 
@@ -339,24 +339,24 @@ def test_codex_reuses_the_claude_and_kiro_skill_bytes(tmp_path):
     Agent Skills standard, so agreement is BY CONSTRUCTION — one template, three
     destinations — not by a conformance test asserting three files still match."""
     setup_mod.run(_fresh(tmp_path))
-    usage = (tmp_path / ".claude/skills/fux-usage/SKILL.md").read_bytes()
-    decoder = (tmp_path / ".claude/skills/fux-decoder/SKILL.md").read_bytes()
-    assert (tmp_path / ".agents/skills/fux-usage/SKILL.md").read_bytes() == usage
-    assert (tmp_path / ".kiro/skills/fux-usage/SKILL.md").read_bytes() == usage
-    assert (tmp_path / ".agents/skills/fux-decoder/SKILL.md").read_bytes() == decoder
-    enrich = (tmp_path / ".claude/skills/fux-enrich/SKILL.md").read_bytes()
+    usage = (tmp_path / ".claude/skills/foxx-usage/SKILL.md").read_bytes()
+    decoder = (tmp_path / ".claude/skills/foxx-decoder/SKILL.md").read_bytes()
+    assert (tmp_path / ".agents/skills/foxx-usage/SKILL.md").read_bytes() == usage
+    assert (tmp_path / ".kiro/skills/foxx-usage/SKILL.md").read_bytes() == usage
+    assert (tmp_path / ".agents/skills/foxx-decoder/SKILL.md").read_bytes() == decoder
+    enrich = (tmp_path / ".claude/skills/foxx-enrich/SKILL.md").read_bytes()
     for rel in (".agents/skills", ".kiro/skills"):
-        assert (tmp_path / rel / "fux-enrich/SKILL.md").read_bytes() == enrich, rel
+        assert (tmp_path / rel / "foxx-enrich/SKILL.md").read_bytes() == enrich, rel
 
 
 def test_codex_gets_no_archived_results_skill(tmp_path):
-    """Decision 9's test: *does an agent that has never heard of Fux still need
+    """Decision 9's test: *does an agent that has never heard of Foxx still need
     this sentence to avoid being wrong?* Yes — so it must be ambient, and a
     skill has to be LOADED to apply. Codex's only ambient surface is the
     repo-root `AGENTS.md`, which carries the verbatim block."""
     setup_mod.run(_fresh(tmp_path))
-    assert not (tmp_path / ".agents/skills/fux-archived-results").exists()
-    assert "fux:policy:begin" in (tmp_path / "AGENTS.md").read_text(encoding="utf-8")
+    assert not (tmp_path / ".agents/skills/foxx-archived-results").exists()
+    assert "foxx:policy:begin" in (tmp_path / "AGENTS.md").read_text(encoding="utf-8")
 
 
 def test_enrich_ships_to_every_skill_surface_and_no_ambient_one():
@@ -374,10 +374,10 @@ def test_enrich_ships_to_every_skill_surface_and_no_ambient_one():
     ]
     assert sorted(dests) == [
         # twice: one row for Codex, one for Copilot, one shared file (decision 16)
-        ".agents/skills/fux-enrich/SKILL.md",
-        ".agents/skills/fux-enrich/SKILL.md",
-        ".claude/skills/fux-enrich/SKILL.md",
-        ".kiro/skills/fux-enrich/SKILL.md",
+        ".agents/skills/foxx-enrich/SKILL.md",
+        ".agents/skills/foxx-enrich/SKILL.md",
+        ".claude/skills/foxx-enrich/SKILL.md",
+        ".kiro/skills/foxx-enrich/SKILL.md",
     ]
     # the rule, stated mechanically: no ambient surface, on any vendor
     for rel in dests:
@@ -389,7 +389,7 @@ def test_no_committed_write_skill_reaches_an_ambient_surface():
     """The rule both committed-write skills actually live under, asserted once
     over both of them rather than per-roster.
 
-    `fux-decoder` and `fux-enrich` are named in ONE sentence as ONE risk class:
+    `foxx-decoder` and `foxx-enrich` are named in ONE sentence as ONE risk class:
     they write into a committed directory and change ranking, so **neither may
     ever be ambient on any vendor**. A skill folder is progressive-disclosure
     everywhere; `instructions/` (`applyTo: "**"`) and `steering/`
@@ -404,7 +404,7 @@ def test_no_committed_write_skill_reaches_an_ambient_surface():
             assert "/skills/" in rel, f"{template} -> {rel}"
 
 
-#: Every skill surface Fux installs to, **as (vendor, directory) pairs** — four
+#: Every skill surface Foxx installs to, **as (vendor, directory) pairs** — four
 #: vendors, three directories, because Codex and Copilot share `.agents/skills`
 #: (SR-AGENT-POLICY decision 16). **Keyed by vendor on purpose**: a set of bare
 #: directories would still pass with Codex's row deleted, since Copilot writes
@@ -430,13 +430,13 @@ def _surfaces(template):
 
 def test_the_three_rosters_no_longer_differ_at_all():
     """**The exception is GONE, and that is the assertion.** This test was
-    written while `fux-enrich` reached `.github/skills/` and `fux-decoder` did
+    written while `foxx-enrich` reached `.github/skills/` and `foxx-decoder` did
     not — a recorded asymmetry, because Arpit's 2026-09-06 ruling had named only
-    one of them. He ruled the other way on **2026-09-11**: `fux-decoder` and
-    `fux-usage` go to Copilot too.
+    one of them. He ruled the other way on **2026-09-11**: `foxx-decoder` and
+    `foxx-usage` go to Copilot too.
 
     **It exists so a gap cannot go quiet the way the last one did** —
-    `fux-enrich` shipped to one surface while its twin shipped to three, and
+    `foxx-enrich` shipped to one surface while its twin shipped to three, and
     nothing failed. Now any divergence at all fails, in either direction."""
     assert _surfaces("ENRICH-SKILL.md") == _surfaces("DECODER-SKILL.md")
     assert _surfaces("ENRICH-SKILL.md") == _surfaces("USAGE-SKILL.md")
@@ -449,26 +449,26 @@ def test_this_repos_own_agent_files_still_match_the_templates_that_ship():
     repo's own renderings are writable by hand and a hand edit reaches **no
     user**. `fa47760` added the chunking contract, corrected the decoder count
     and renamed the worked example — all three to
-    `.claude/skills/fux-decoder/SKILL.md` and **none of them to the template**.
-    Every `fux setup` between then and 2026-09-11 shipped a decoder guide
+    `.claude/skills/foxx-decoder/SKILL.md` and **none of them to the template**.
+    Every `foxx setup` between then and 2026-09-11 shipped a decoder guide
     missing the section that tells a decoder author how their headings become
     passages. Nothing failed, because nothing compared them.
 
     ⚠ **This is the exact claim `setup.py` makes about itself** — *"agreement by
     construction -- one template, N destinations"* — asserted rather than
-    trusted. Two strikes (CLAUDE.md): the first was `fux-enrich` reaching one
+    trusted. Two strikes (CLAUDE.md): the first was `foxx-enrich` reaching one
     surface while its twin reached three, which
     `test_the_three_rosters_no_longer_differ_at_all` now gates; this is the
     second, in a different shape, so it is gated in the change that records it.
 
     **If this fails: edit the TEMPLATE, delete the rendering, re-run
-    `fux setup`.** Never the other way round.
+    `foxx setup`.** Never the other way round.
 
     🔴 **`setup_mod.CO_OWNED_SURFACES` is exempt, and the exemption is a
     finding, not a waiver** (SR-AGENT-SURFACES decision 6). `.claude/settings.json`
-    is a file the CONSUMER owns and fux only seeds: this repo's own copy carries
+    is a file the CONSUMER owns and foxx only seeds: this repo's own copy carries
     Arpit's golden-answer deny rules and five hooks that have nothing to do with
-    fux. Byte equality is the wrong assertion for a surface somebody else also
+    foxx. Byte equality is the wrong assertion for a surface somebody else also
     writes to — it would fail for every real consumer, and the only way to make
     it pass would be to overwrite their settings, which is precisely what
     decision 6 forbids. What IS asserted for these: the template stays valid
@@ -503,7 +503,7 @@ def test_every_committed_write_skill_reaches_every_skill_surface():
     a vendor from `AGENT_FILES` fails here instead of silently making three
     equally-empty rosters agree.
 
-    ⚠ `fux-archived-results` is **ambient policy, not a committed-write skill**
+    ⚠ `foxx-archived-results` is **ambient policy, not a committed-write skill**
     — Codex gets it through the repo-root `AGENTS.md` and Copilot through
     `instructions/` — so it is deliberately out of this assertion."""
     for template in ("DECODER-SKILL.md", "USAGE-SKILL.md", "ENRICH-SKILL.md"):
@@ -514,18 +514,18 @@ def test_every_operating_guide_reaches_every_skill_surface_and_no_ambient_one():
     """SR-AGENT-POLICY decision 15 (Arpit, 2026-09-11). The operating guides are
     decision 14a's roster rule applied once per guide: one template, all four
     skill surfaces, and never an `instructions/` or `steering/` destination --
-    four of them (`fux-sources`, `fux-config`, `fux-fetcher`, `fux-pii`) write
+    four of them (`foxx-sources`, `foxx-config`, `foxx-fetcher`, `foxx-pii`) write
     committed files, and decision 9a is a predicate on the surface, not on a
     list of names.
 
-    **Twelve since 2026-09-14** — `fux-inspect` (SR-INSPECT) and `fux-correct`
+    **Twelve since 2026-09-14** — `foxx-inspect` (SR-INSPECT) and `foxx-correct`
     (SR-ENRICH decision 19) both joined that day, at the two ends of the
     spectrum this rule covers. `inspect` writes nothing at all; `correct`
     writes committed files and records a claim under somebody's name, and its
     own first section is *propose the command, do not run it* — because the
     moment an agent notices a bad result is exactly when it would be tempted.
 
-    **Thirteen since 2026-09-22** — `fux-serve` ([SR-SERVE](../records/0158_serve.md)),
+    **Thirteen since 2026-09-22** — `foxx-serve` ([SR-SERVE](../records/0158_serve.md)),
     at `inspect`'s end of the spectrum: the verb writes nothing, and the skill
     carries the same *propose the lever, never apply it* rule, because its page
     prints a lever beside every single result and applying one changes what the
@@ -547,19 +547,19 @@ def test_codex_alone_still_gets_the_root_agents_file(tmp_path):
     this file. Without the clause, `install = ["codex"]` writes two skills and
     no archived-results policy, and nothing says so."""
     root = _fresh(tmp_path)
-    (root / "fux.toml").write_text('[sources]\n[agents]\ninstall = ["codex"]\n', encoding="utf-8")
+    (root / "foxx.toml").write_text('[sources]\n[agents]\ninstall = ["codex"]\n', encoding="utf-8")
     write_config(root)  # every other key from the template (SR-LAW-12)
     setup_mod.run(root)
     assert _agent_files_on_disk(root) == sorted(
         [
             # sorted(): "." < "A", so the vendor paths come first
-            ".agents/skills/fux-decoder/SKILL.md",
-            ".agents/skills/fux-enrich/SKILL.md",
-            ".agents/skills/fux-usage/SKILL.md",
+            ".agents/skills/foxx-decoder/SKILL.md",
+            ".agents/skills/foxx-enrich/SKILL.md",
+            ".agents/skills/foxx-usage/SKILL.md",
             # decision 3a: Codex has documented repo-level hooks and subagents
-            ".codex/agents/fux-researcher.md",
+            ".codex/agents/foxx-researcher.md",
             ".codex/hooks.json",
-            ".codex/hooks/fux-index-hint.sh",
+            ".codex/hooks/foxx-index-hint.sh",
             "AGENTS.md",
         ]
         # decision 15: the guides reach Codex as skills; Codex has no
@@ -587,7 +587,7 @@ def test_codex_and_copilot_write_the_one_directory_codex_reads():
     # 🔴 **Narrowed 2026-09-14 from `.codex/` to `.codex/skills/`.** Veto 3 fired
     # on the SKILLS path -- `.codex/skills` is not a path Codex's docs list. It
     # never said anything about `.codex/hooks.json` or `.codex/agents/`, which
-    # ARE documented and which fux now writes (SR-AGENT-SURFACES decision 3a).
+    # ARE documented and which foxx now writes (SR-AGENT-SURFACES decision 3a).
     # A blanket ban on the vendor's whole directory read as a finding when it
     # was only ever a finding about one path inside it.
     assert not [rel for rel in every if rel.startswith((".codex/skills/", ".github/skills/"))]
@@ -617,7 +617,7 @@ def test_a_path_two_vendors_share_maps_to_one_template():
 
 def test_a_shared_path_is_written_and_announced_once(tmp_path):
     """`_write_agents` skips a path an earlier vendor wrote in the same run.
-    Without that, the second pass reports fux's own fresh file as `kept ...
+    Without that, the second pass reports foxx's own fresh file as `kept ...
     (yours; never rewritten)`, and the announcement names it twice."""
     report = setup_mod.run(_fresh(tmp_path))
     assert len(report.outside) == len(set(report.outside))
@@ -629,7 +629,7 @@ def test_copilot_alone_still_gets_every_skill(tmp_path):
     """Decision 14's hole, re-checked after the move: `install = ["copilot"]`
     without `codex` must still write the shared skills."""
     root = _fresh(tmp_path)
-    (root / "fux.toml").write_text('[sources]\n[agents]\ninstall = ["copilot"]\n', encoding="utf-8")
+    (root / "foxx.toml").write_text('[sources]\n[agents]\ninstall = ["copilot"]\n', encoding="utf-8")
     write_config(root)  # every other key from the template (SR-LAW-12)
     setup_mod.run(root)
     for rel, _tpl in setup_mod.SHARED_SKILLS:
@@ -641,51 +641,51 @@ def test_a_partial_declaration_without_codex_writes_no_root_agents_file(tmp_path
     """The other half of the clause: it must widen the gate for Codex only, not
     turn a partial declaration into a full one."""
     root = _fresh(tmp_path)
-    (root / "fux.toml").write_text('[sources]\n[agents]\ninstall = ["claude"]\n', encoding="utf-8")
+    (root / "foxx.toml").write_text('[sources]\n[agents]\ninstall = ["claude"]\n', encoding="utf-8")
     write_config(root)  # every other key from the template (SR-LAW-12)
     setup_mod.run(root)
     assert not (root / setup_mod.AGENTS_FILE).exists()
 
 
 def test_this_repos_own_decoders_still_match_the_package_modules():
-    """🔴 **The same drift, a third time, in `.fux/decoders/`.**
+    """🔴 **The same drift, a third time, in `.foxx/decoders/`.**
 
-    `fux setup` writes the built-in decoders into `.fux/decoders/` **write-if-
-    missing**, and [SR-DOTFUX](../records/0102_fux-directory.md) decision 8
+    `foxx setup` writes the built-in decoders into `.foxx/decoders/` **write-if-
+    missing**, and [SR-DOTFOXX](../records/0102_foxx-directory.md) decision 8
     makes those copies *what actually run* — the package modules are not
-    consulted while a copy exists. So a fix to `src/fux/decode/` reaches **this
+    consulted while a copy exists. So a fix to `src/foxx/decode/` reaches **this
     repository not at all**, silently, exactly as a template fix did not reach
     `.claude/skills/`.
 
     **That is correct for a CONSUMER**, whose overrides must survive an upgrade.
-    It is wrong here: fux's own repo is where these modules come from, so its
+    It is wrong here: foxx's own repo is where these modules come from, so its
     copies are a rendering and must equal their source.
 
     ⚠ **The gate is scoped to THIS repository and asserts nothing about
     anyone else's** — a consumer's divergent decoder is the feature.
 
-    **If this fails: fix `src/fux/decode/<name>.py`, then copy it over.**
+    **If this fails: fix `src/foxx/decode/<name>.py`, then copy it over.**
     Never the other way round."""
     root = Path(__file__).resolve().parents[1]
-    package, committed = root / "src" / "fux" / "decode", root / ".fux" / "decoders"
-    if not committed.is_dir():  # pragma: no cover - a checkout without `fux setup`
-        pytest.skip("no .fux/decoders/ in this checkout")
+    package, committed = root / "src" / "foxx" / "decode", root / ".foxx" / "decoders"
+    if not committed.is_dir():  # pragma: no cover - a checkout without `foxx setup`
+        pytest.skip("no .foxx/decoders/ in this checkout")
     drift = []
     for copy in sorted(committed.glob("*.py")):
         source = package / copy.name
         if not source.is_file():
-            drift.append(f"{copy.name}: no module at src/fux/decode/{copy.name}")
+            drift.append(f"{copy.name}: no module at src/foxx/decode/{copy.name}")
         elif copy.read_bytes() != source.read_bytes():
-            drift.append(f".fux/decoders/{copy.name}  !=  src/fux/decode/{copy.name}")
+            drift.append(f".foxx/decoders/{copy.name}  !=  src/foxx/decode/{copy.name}")
     assert not drift, (
         "this repo's committed decoders have drifted from the package modules they "
-        "were copied from, so a fix in src/fux/decode/ is not what runs here:\n  "
+        "were copied from, so a fix in src/foxx/decode/ is not what runs here:\n  "
         + "\n  ".join(drift)
     )
 
 
 def test_co_owned_surface_is_never_written_over(tmp_path):
-    """Decision 6. A consumer's `settings.json` survives `fux setup` untouched.
+    """Decision 6. A consumer's `settings.json` survives `foxx setup` untouched.
 
     The failure this prevents is not hypothetical: this repository's own
     `.claude/settings.json` carries deny rules protecting the sealed golden

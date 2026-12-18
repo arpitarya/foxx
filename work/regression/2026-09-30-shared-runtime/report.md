@@ -30,9 +30,9 @@ Warm medians of 7 (s), [`evidence/bench.py`](evidence/bench.py), unchanged since
 
 | cell | `base` | `base-rerun` | `base-rerun2` | `t0` | `t0-rerun` |
 |---|---:|---:|---:|---:|---:|
-| fux · find | 0.168 | 0.150 | 0.241 | 0.245 | 0.140 |
-| fux · ask | 0.176 | 0.171 | 0.208 | 0.245 | 0.161 |
-| fux · answer | 0.168 | 0.310 | 0.219 | 0.200 | 0.240 |
+| foxx · find | 0.168 | 0.150 | 0.241 | 0.245 | 0.140 |
+| foxx · ask | 0.176 | 0.171 | 0.208 | 0.245 | 0.161 |
+| foxx · answer | 0.168 | 0.310 | 0.219 | 0.200 | 0.240 |
 | rung-01000 · find | 0.065 | 0.100 | 0.097 | 0.077 | 0.081 |
 | rung-01000 · ask | 0.066 | 0.100 | 0.101 | 0.073 | 0.075 |
 | rung-01000 · answer | 0.072 | 0.089 | 0.114 | 0.075 | 0.081 |
@@ -40,7 +40,7 @@ Warm medians of 7 (s), [`evidence/bench.py`](evidence/bench.py), unchanged since
 | rung-10000 · ask | 0.144 | 0.257 | 0.239 | 0.205 | 0.177 |
 | rung-10000 · answer | 0.147 | 0.227 | 0.225 | 0.220 | 0.236 |
 
-- ⚠ **The same arm moves by up to 1.8× between runs** (base, fux · answer:
+- ⚠ **The same arm moves by up to 1.8× between runs** (base, foxx · answer:
   0.168 → 0.310). That is wider than any difference between the arms, so **no
   speed claim is made for Tier 0.** The profile that motivated it (769 shard
   opens for 257 shards, `rawRecordLines` 207 of 383 ms) came from the Cowork
@@ -53,7 +53,7 @@ Warm medians of 7 (s), [`evidence/bench.py`](evidence/bench.py), unchanged since
 - **Who ran what.** `base` was taken by the building agent before any code
   changed. The four later runs were taken by the parent session: base from the
   bundle committed at `6744cb78`, Tier 0 from the Tier 0 bundle, on
-  `fux-lab/scratch/shared-runtime/rung-{01000,10000}-v6` (the v6 re-ingested
+  `foxx-lab/scratch/shared-runtime/rung-{01000,10000}-v6` (the v6 re-ingested
   copies the bar describes; the un-suffixed folders there are still v5). The
   original `base` rows' sha256s equal the later ones cell for cell, so they read
   the same corpora.
@@ -88,12 +88,12 @@ restamped in the same commit.
 ## ⚠ Deviation, stated before the numbers: the byte-identity base moved
 
 The frozen `base` arm is Node at `5aaf3969`, and the frozen corpora are the
-`fux.index.v6` copies. **Between Tier 0 and Tier 1 the index format moved to
-`fux.index.v7`** (W-168 step 8's removal, Arpit's option (c)). `base` cannot read
+`foxx.index.v6` copies. **Between Tier 0 and Tier 1 the index format moved to
+`foxx.index.v7`** (W-168 step 8's removal, Arpit's option (c)). `base` cannot read
 v7, and this engine refuses v6. So, for Tier 1 only:
 
 - **corpora**: `rung-01000-v7` and `rung-10000-v7`, new copies of the scratch
-  copies, re-ingested at v7 beside them. The v6 copies are untouched. `fux` is
+  copies, re-ingested at v7 beside them. The v6 copies are untouched. `foxx` is
   this repo at its committed v7 index.
 - **base**: `t1-base`, Node at `a62409ed`. That is Tier 0 plus the step-8
   removal, which was itself shown byte-identical, 120/120, before and after on a
@@ -106,9 +106,9 @@ No threshold moved.
 
 | corpus | verb | `t1-base` | `t1-plane` (`--fast`) | `t1-scan` (`--scan`) |
 |---|---|---|---|---|
-| fux | find | `a4d88dac9cdc` | same | same |
-| fux | ask | `6542cb63c8fc` | same | same |
-| fux | answer | `e3a17bf668da` | same | same |
+| foxx | find | `a4d88dac9cdc` | same | same |
+| foxx | ask | `6542cb63c8fc` | same | same |
+| foxx | answer | `e3a17bf668da` | same | same |
 | rung-01000 | find | `446c55c2b034` | same | same |
 | rung-01000 | ask | `fc3ee40552f6` | same | same |
 | rung-01000 | answer | `bff630406c2d` | same | same |
@@ -132,9 +132,9 @@ Rows: `evidence/bench-t1-base.jsonl`, `bench-t1-plane.jsonl`,
 
 | corpus | queries | candidate checks | ranking checks | stdout checks | discordant |
 |---|---|---|---|---|---|
-| fux (record titles; no source walk, W-244) | 98 | 196 | 294 | 120 | **0** |
+| foxx (record titles; no source walk, W-244) | 98 | 196 | 294 | 120 | **0** |
 | rung-10000-v7 (`queryset.generate`) | 134 | 260 | 390 | 90 | **0** |
-| adversarial (this index + `adversarial_corpus.py`, `fux build`) | 98 | 196 | 294 | 60 | **0** |
+| adversarial (this index + `adversarial_corpus.py`, `foxx build`) | 98 | 196 | 294 | 60 | **0** |
 
 `tools/differential/node_arm.py` on `rung-01000-v7` gave **0 of 225**, with
 `ranked_by` now compared rather than excluded.
@@ -149,7 +149,7 @@ Warm medians in seconds, 1-minute load 2.5–2.8:
 | rung-01000 | ask | 0.055 | 0.057 | 0.057 |
 | rung-10000 | find | **0.090** | 0.129 | 0.127 |
 | rung-10000 | ask | **0.090** | 0.133 | 0.126 |
-| fux | find | **0.107** | 0.161 | 0.149 |
+| foxx | find | **0.107** | 0.161 | 0.149 |
 
 The plane is below the scan on both rungs. **On rung-01000 the margin is 2–4 ms
 on a shared machine, which is real by the bar's wording and nothing more.** At
@@ -167,9 +167,9 @@ See the commit message. The new tests are `tests/derive/test_node_accel.py`
 
 ## Decision 5 — byte identity: ✅ every file, four corpora
 
-`evidence/t2_identity.py` copies a corpus's `fux.toml` and `.fux/` (without
-`runtime/`) twice. It builds one copy with Python's `fux build` and the other
-with `node fux.mjs build`, then compares every file the build writes, byte for
+`evidence/t2_identity.py` copies a corpus's `foxx.toml` and `.foxx/` (without
+`runtime/`) twice. It builds one copy with Python's `foxx build` and the other
+with `node foxx.mjs build`, then compares every file the build writes, byte for
 byte: `CACHEDIR.TAG`, every `DETERMINISTIC_FILES` member, every
 `postings/*.jsonl` and `*.idx`, and every `anchors/*.json`. `stamp.json` is
 excluded by the bar, and its shard sets are compared instead. The report line on
@@ -179,7 +179,7 @@ stdout is compared too.
 |---|---|---|---|
 | rung-01000-v7 | 595 | **0** | 1000 docs, 6774 terms, 7085 blocks, 98763 postings |
 | rung-10000-v7 | 595 | **0** | 10000 docs, 30841 terms, 36999 blocks, 902972 postings |
-| fux (this repo's committed index) | 774 | **0** | 2080 docs, 103347 terms, 109444 blocks, 1596473 postings |
+| foxx (this repo's committed index) | 774 | **0** | 2080 docs, 103347 terms, 109444 blocks, 1596473 postings |
 | adversarial (this index + the H1/H2 documents) | 774 | **0** | 2086 docs, 103347 terms, 109444 blocks, 1596480 postings |
 
 Rows: `evidence/t2-identity.jsonl`.
@@ -204,7 +204,7 @@ on 9/9 cells**. The re-run, at load 4.1–4.4, warm medians in seconds:
 
 | corpus | find | ask | answer |
 |---|---|---|---|
-| fux | 0.107 | 0.108 | 0.108 |
+| foxx | 0.107 | 0.108 | 0.108 |
 | rung-01000 | 0.053 | 0.056 | 0.061 |
 | rung-10000 | 0.091 | 0.090 | 0.093 |
 

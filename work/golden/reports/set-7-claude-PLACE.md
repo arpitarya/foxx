@@ -1,6 +1,6 @@
 # PLACE.md — put set-7-claude (generation 6) in place · W-277
 
-**Model: Claude Code, Sonnet.** Run from the fux repository root, after Arpit
+**Model: Claude Code, Sonnet.** Run from the foxx repository root, after Arpit
 has unzipped set-7-claude-release.zip there. Read CLAUDE.md first.
 
 🔴 **L11.** The key is NOT in this folder and you never look for it. Do not

@@ -19,21 +19,21 @@ from pathlib import Path
 
 from importlib import import_module
 
-from fux.ingest.queue import read as read_queue
+from foxx.ingest.queue import read as read_queue
 from l12_fixtures import write_config
 
-# ⚠ `from fux.ingest import run` binds the re-exported FUNCTION, not the module
+# ⚠ `from foxx.ingest import run` binds the re-exported FUNCTION, not the module
 # -- a trap this repo has now hit twice. Import the module by name.
-run_mod = import_module("fux.ingest.run")
-from fux.store import read_index
+run_mod = import_module("foxx.ingest.run")
+from foxx.store import read_index
 
 
 def _corpus(root: Path) -> None:
-    (root / "fux.toml").write_text("[sources]\n", encoding="utf-8")
-    dirs = root / ".fux" / "sources" / "dirs"
+    (root / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
+    dirs = root / ".foxx" / "sources" / "dirs"
     dirs.parent.mkdir(parents=True, exist_ok=True)
     write_dirs(root, "docs\n")
-    # SR-PII decision 17: a repo without .fux/config/pii.toml refuses; empty redacts nothing.
+    # SR-PII decision 17: a repo without .foxx/config/pii.toml refuses; empty redacts nothing.
     (config_file(root, "pii")).write_text("", encoding="utf-8")
     write_config(root)
     docs = root / "docs"

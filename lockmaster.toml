@@ -1,10 +1,10 @@
-# fux's landing rules — lockmaster SR-ARCHITECTURE decision 13 (lockmaster W-09, 2026-10-26).
+# foxx's landing rules — lockmaster SR-ARCHITECTURE decision 13 (lockmaster W-09, 2026-10-26).
 # Read by `lockmaster` from the main checkout. Every landing runs in a fresh worktree
 # with no .venv of its own, so each command borrows the main checkout's: the .venv
 # beside the git common dir. pytest, the e2e suite and Node stay in CI.
 #
 # The committed index is rebuilt in every landing (Arpit, 2026-10-26: "Rebuild on
-# landing"), so main's .fux/index is always the index of main's docs. fux's own
+# landing"), so main's .foxx/index is always the index of main's docs. foxx's own
 # post-commit / post-merge / post-checkout re-index hooks do not run inside
 # lockmaster's git steps (lockmaster SR-ARCHITECTURE decision 18); they still run
 # for a person's own git commands.
@@ -22,7 +22,7 @@ versions = 'PY="$(git rev-parse --path-format=absolute --git-common-dir)/../.ven
 records = 'PY="$(git rev-parse --path-format=absolute --git-common-dir)/../.venv/bin/python" && "$PY" -B scripts/sr-hash.py'
 
 [generated]
-".fux/index" = 'PY="$(git rev-parse --path-format=absolute --git-common-dir)/../.venv/bin/python" && FUX_NO_PROGRESS=1 PYTHONPATH=src "$PY" -m fux.cli ingest --no-fetch'
+".foxx/index" = 'PY="$(git rev-parse --path-format=absolute --git-common-dir)/../.venv/bin/python" && FOXX_NO_PROGRESS=1 PYTHONPATH=src "$PY" -m foxx.cli ingest --no-fetch'
 "llms.txt" = 'PY="$(git rev-parse --path-format=absolute --git-common-dir)/../.venv/bin/python" && PYTHONPATH=src "$PY" -B scripts/gen-llms.py --write'
 "llms-full.txt" = 'PY="$(git rev-parse --path-format=absolute --git-common-dir)/../.venv/bin/python" && PYTHONPATH=src "$PY" -B scripts/gen-llms.py --write'
 # Law L17 (Arpit, 2026-12-16): the command reference is rebuilt from the CLI at every landing.

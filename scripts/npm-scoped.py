@@ -3,9 +3,9 @@
 
     python scripts/npm-scoped.py node/dist node/dist-scoped
 
-The Node reader publishes twice from ONE bundle: as `fux-engine` (unchanged)
-and as `@fux-engine/reader`. The bytes are the bundle's; only `package.json`'s
-`name` changes, read from `src/fux/constants.toml [distributions] npm_reader`
+The Node reader publishes twice from ONE bundle: as `foxx` (unchanged)
+and as `@foxx/reader`. The bytes are the bundle's; only `package.json`'s
+`name` changes, read from `src/foxx/constants.toml [distributions] npm_reader`
 (L12), with public access because a scoped package is private by default.
 Stdlib only: the release workflow runs it before anything is installed.
 """
@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def scoped_name() -> str:
-    data = tomllib.loads((ROOT / "src" / "fux" / "constants.toml").read_text(encoding="utf-8"))
+    data = tomllib.loads((ROOT / "src" / "foxx" / "constants.toml").read_text(encoding="utf-8"))
     return data["distributions"]["npm_reader"]
 
 

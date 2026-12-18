@@ -1,18 +1,18 @@
 from __future__ import annotations
 
 from l12_fixtures import config_file
-from fux import store
-from fux.ingest.run import run
-from fux.store import dirty
+from foxx import store
+from foxx.ingest.run import run
+from foxx.store import dirty
 from l12_fixtures import write_config, write_dirs
 
 
 def _init(tmp_path, files: dict[str, str], toml: str = "[sources]\n", dirs=("docs",)):
-    listing = tmp_path / ".fux" / "sources" / "dirs"
+    listing = tmp_path / ".foxx" / "sources" / "dirs"
     listing.parent.mkdir(parents=True, exist_ok=True)
     write_dirs(tmp_path, "".join(f"{d}\n" for d in dirs))
-    (tmp_path / "fux.toml").write_text(toml, encoding="utf-8")
-    # SR-PII decision 17: a repo without .fux/config/pii.toml refuses; empty redacts nothing.
+    (tmp_path / "foxx.toml").write_text(toml, encoding="utf-8")
+    # SR-PII decision 17: a repo without .foxx/config/pii.toml refuses; empty redacts nothing.
     (config_file(tmp_path, "pii")).write_text("", encoding="utf-8")
     write_config(tmp_path)
     for rel, text in files.items():
@@ -63,7 +63,7 @@ def test_ingest_is_byte_identical_regardless_of_the_dirty_list(tmp_path):
     run(tmp_path, refresh_urls=False, full=False)
     assert {p.name: p.read_bytes() for p in store.iter_shard_paths(tmp_path)} == baseline
 
-    (tmp_path / ".fux" / "runtime" / "dirty").write_bytes(b"\xff\xfe not even lines")  # corrupt
+    (tmp_path / ".foxx" / "runtime" / "dirty").write_bytes(b"\xff\xfe not even lines")  # corrupt
     run(tmp_path, refresh_urls=False, full=False)
     assert {p.name: p.read_bytes() for p in store.iter_shard_paths(tmp_path)} == baseline
 
@@ -110,8 +110,8 @@ def test_skipped_files_reported_not_crashed(tmp_path):
 
 
 def test_terms_are_real_16_hex_hashes(tmp_path):
-    from fux.text.tokenize import tokenize
-    from fux.store.format import term_hash
+    from foxx.text.tokenize import tokenize
+    from foxx.store.format import term_hash
 
     _init(tmp_path, {"docs/a.md": "# A\n\npruning gate\n"})
     run(tmp_path, refresh_urls=False, full=False)

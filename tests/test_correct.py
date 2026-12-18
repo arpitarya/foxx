@@ -1,4 +1,4 @@
-"""`fux correct` — the parts, on repos built by hand.
+"""`foxx correct` — the parts, on repos built by hand.
 
 The verb through the real CLI is `tests_e2e/test_correct_verb.py`. What is here
 is the arithmetic and the refusals: the marker, the pin matching, suspension,
@@ -11,7 +11,7 @@ import types
 
 import pytest
 
-from fux.correct import (
+from foxx.correct import (
     CORRECTIONS_FILE,
     Correction,
     _NEGATIVE,
@@ -26,7 +26,7 @@ from fux.correct import (
     save_corrections,
     suspended_pins,
 )
-from fux.errors import FuxError
+from foxx.errors import FoxxError
 
 
 # --------------------------------------------------------------------------
@@ -39,7 +39,7 @@ source_sha: abc
 chunks: 3
 model: m
 generated: 2026-01-01
-skill: fux-enrich@1
+skill: foxx-enrich@1
 ---
 How does ranking work?
 Why are fields not summed?
@@ -69,7 +69,7 @@ def test_appending_marks_the_line_and_bumps_the_count() -> None:
 def test_the_marker_lives_in_the_frontmatter_which_is_never_indexed() -> None:
     """SR-ENRICH decision 8 strips the frontmatter before indexing, so the
     marker adds no vocabulary. A marker in the body would."""
-    from fux.enrich import match_end
+    from foxx.enrich import match_end
 
     text = _append_human_line(_MODEL_FILE, "how do I roll back?")
     front, body = text[: match_end(text)], text[match_end(text):]
@@ -80,14 +80,14 @@ def test_the_marker_lives_in_the_frontmatter_which_is_never_indexed() -> None:
 
 def test_a_bad_marker_claims_nothing_rather_than_raising() -> None:
     for value in ("", "lots", "-1", "0"):
-        text = _MODEL_FILE.replace("skill: fux-enrich@1", f"skill: fux-enrich@1\ncorrections: {value}")
+        text = _MODEL_FILE.replace("skill: foxx-enrich@1", f"skill: foxx-enrich@1\ncorrections: {value}")
         assert human_lines(text) == [], value
 
 
 def test_a_marker_larger_than_the_body_claims_the_whole_body() -> None:
     """Rather than raising or slicing negatively. An over-claiming marker means
     lines were deleted, and the honest reading is *all of these are human*."""
-    text = _MODEL_FILE.replace("skill: fux-enrich@1", "skill: fux-enrich@1\ncorrections: 99")
+    text = _MODEL_FILE.replace("skill: foxx-enrich@1", "skill: foxx-enrich@1\ncorrections: 99")
     assert len(human_lines(text)) == 2
 
 
@@ -96,7 +96,7 @@ def test_a_new_file_invents_nothing() -> None:
     assert "model: none (human correction)" in text
     assert "generated: 2026-01-01" in text
     assert human_lines(text) == ["how do I roll back?"]
-    from fux.enrich import REQUIRED_KEYS, parse_frontmatter
+    from foxx.enrich import REQUIRED_KEYS, parse_frontmatter
 
     meta = parse_frontmatter(text)
     assert all(meta.get(k) for k in REQUIRED_KEYS), meta
@@ -114,7 +114,7 @@ def test_normalise_uses_the_analyzer_not_lowercase() -> None:
 
 
 def _repo(tmp_path, *, sha="abc", pin=True, question="how do I roll back?"):
-    (tmp_path / ".fux" / "config").mkdir(parents=True, exist_ok=True)
+    (tmp_path / ".foxx" / "config").mkdir(parents=True, exist_ok=True)
     save_corrections(
         tmp_path, [Correction(question, "file:docs/a.md", "docs/a.md", sha, pin)]
     )
@@ -165,7 +165,7 @@ def test_an_empty_query_never_matches_a_pin(tmp_path) -> None:
 
 
 def test_the_file_is_sorted_so_a_review_diff_does_not_depend_on_order(tmp_path) -> None:
-    (tmp_path / ".fux" / "config").mkdir(parents=True, exist_ok=True)
+    (tmp_path / ".foxx" / "config").mkdir(parents=True, exist_ok=True)
     rows = [
         Correction("zeta?", "file:docs/b.md", "docs/b.md", "s2"),
         Correction("alpha?", "file:docs/a.md", "docs/a.md", "s1"),
@@ -177,8 +177,8 @@ def test_the_file_is_sorted_so_a_review_diff_does_not_depend_on_order(tmp_path) 
 
 def test_a_malformed_row_is_skipped_not_raised(tmp_path) -> None:
     """This file is read on the query path. A hand-edited tab must not take out
-    `fux ask` for everyone in the repository."""
-    (tmp_path / ".fux" / "eval").mkdir(parents=True, exist_ok=True)
+    `foxx ask` for everyone in the repository."""
+    (tmp_path / ".foxx" / "eval").mkdir(parents=True, exist_ok=True)
     (tmp_path / CORRECTIONS_FILE).write_text(
         "# a comment\nnot enough columns\nq?\tfile:docs/a.md\tdocs/a.md\tsha\t1\n",
         encoding="utf-8",
@@ -238,6 +238,6 @@ def test_an_ordinary_question_is_not_mistaken_for_a_negative(phrase: str) -> Non
 
 def test_correct_outside_a_repo_says_so(tmp_path, monkeypatch) -> None:
     monkeypatch.chdir(tmp_path)
-    monkeypatch.setattr("fux.config.find_root", lambda *a, **k: None)
-    with pytest.raises(FuxError, match="no fux.toml"):
+    monkeypatch.setattr("foxx.config.find_root", lambda *a, **k: None)
+    with pytest.raises(FoxxError, match="no foxx.toml"):
         cmd_correct(types.SimpleNamespace(question="q?", doc="a.md", list=False))

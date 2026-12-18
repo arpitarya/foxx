@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """W-136 phase 5 — run both question sets on one rung and write the hand-off.
 
-🔴 **It records what fux DID. It never says whether fux was right.**
+🔴 **It records what foxx DID. It never says whether foxx was right.**
 There is no answer key anywhere and none reaches a Claude session by any route
 ([L11](../../records/0013_LAW-11-sealed-answer-key.md)); *correct* first appears
 in prompt 6's output, from Codex, against a key Arpit pastes there. **A report
 that guessed would train the next reader to trust a guess.**
 
-Two `fux` calls per question — `ask --json --band --why --top 10` and
+Two `foxx` calls per question — `ask --json --band --why --top 10` and
 `answer --json` — and two files per set, **never merged**: the gap between a
 Codex-authored set 1 and the Claude-authored sets is the measurement, and a mean
 across them erases it.
@@ -56,7 +56,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 QUESTIONS = ROOT / "work" / "golden" / "questions"
-CORPORA = Path.home() / "my_programs" / "fux-lab" / "corpora" / "golden"
+CORPORA = Path.home() / "my_programs" / "foxx-lab" / "corpora" / "golden"
 
 #: SR-WORK-QUALITY decision 1's four gates plus the cut line, in funnel order.
 #: **Named here once** so the writer, the per-rung document and phase D cannot
@@ -70,14 +70,14 @@ GATE_FIELDS = ("reachable", "in_window", "placed", "answered", "cut_score")
 SET_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]*")
 
 
-def call(tree: Path, *args: str, fux: str | None = None) -> tuple[dict | None, float]:
-    """One `fux` call in `tree`, timed.
+def call(tree: Path, *args: str, foxx: str | None = None) -> tuple[dict | None, float]:
+    """One `foxx` call in `tree`, timed.
 
-    ⚠ **`fux` names the ENGINE BINARY, and it is a parameter because W-204
+    ⚠ **`foxx` names the ENGINE BINARY, and it is a parameter because W-204
     phase B runs three of them.** The default is this tree's own module, which
-    is what every single-arm run wants; an arm passes its own venv's `fux`.
+    is what every single-arm run wants; an arm passes its own venv's `foxx`.
     """
-    cmd = [fux, *args] if fux else [sys.executable, "-m", "fux.cli", *args]
+    cmd = [foxx, *args] if foxx else [sys.executable, "-m", "foxx.cli", *args]
     t0 = time.perf_counter()
     out = subprocess.run(cmd, cwd=tree, capture_output=True, text=True)
     ms = (time.perf_counter() - t0) * 1000.0
@@ -117,20 +117,20 @@ def _gates(asked: dict | None) -> dict | None:
 
 
 def one(tree: Path, rung: str, commit: str, row: dict, repo_head: str = "",
-        *, fux: str | None = None, band: bool = True, why: bool = True,
+        *, foxx: str | None = None, band: bool = True, why: bool = True,
         arm: str = "") -> tuple[dict, dict]:
     """`(prediction, handoff)` for one question. Two calls, one question.
 
     🔴 **`band` is per arm, and hardcoding it would have been silent.**
-    `fux-engine 1.0.0`'s `ask` has no `--band`, and argparse exits **2** on an
+    `foxx 1.0.0`'s `ask` has no `--band`, and argparse exits **2** on an
     unknown flag — so an arm run with it would record an empty result for every
     question and the rows would read as a ranking collapse rather than a flag
     error. On an arm without it, `band` and `answerable` are **null**, never
     `weak`.
 
     🔴 **`why` is the same flag with the same trap, and it is not hypothetical:
-    `fux-engine 1.0.0`'s `ask` has no `--why` either** — measured 2026-09-22
-    against the arm venv W-204 phase B actually ran, `~/my_programs/fux-lab/arms/v1`.
+    `foxx 1.0.0`'s `ask` has no `--why` either** — measured 2026-09-22
+    against the arm venv W-204 phase B actually ran, `~/my_programs/foxx-lab/arms/v1`.
     `2.0.1` has it. So a three-engine re-run that hardcoded `--why` would collapse
     the v1 arm to 2 992 empty rows and the funnel it was added for would arrive
     beside a fabricated regression. Pass `--no-why` for v1, and its `gates` are
@@ -142,8 +142,8 @@ def one(tree: Path, rung: str, commit: str, row: dict, repo_head: str = "",
     if why:
         ask_args.append("--why")
     ask_args += ["--top", "10"]
-    asked, ask_ms = call(tree, *ask_args, fux=fux)
-    answered, ans_ms = call(tree, "answer", row["question"], "--json", fux=fux)
+    asked, ask_ms = call(tree, *ask_args, foxx=foxx)
+    answered, ans_ms = call(tree, "answer", row["question"], "--json", foxx=foxx)
 
     results = (asked or {}).get("results") or []
     ranked = [r.get("loc") for r in results]
@@ -215,17 +215,17 @@ def main(argv: list[str] | None = None) -> int:
                     help="the evidence directory itself — what a multi-rung run uses, "
                          "so each rung gets evidence/<rung>/ rather than eight runs")
     ap.add_argument("--limit", type=int, default=0, help="0 = every question")
-    ap.add_argument("--fux", default=None,
+    ap.add_argument("--foxx", default=None,
                     help="the engine binary for THIS arm; default is this tree's own module")
     ap.add_argument("--tree", type=Path, default=None,
-                    help="the corpus directory; default is the rung under fux-lab/corpora/golden. "
+                    help="the corpus directory; default is the rung under foxx-lab/corpora/golden. "
                          "An arm passes its own arm_corpus.py copy.")
     ap.add_argument("--arm", default="",
                     help="a label stamped on every row, so a row cannot be read as another engine's")
     ap.add_argument("--no-band", action="store_true",
-                    help="omit --band: fux-engine 1.0.0's ask does not have it")
+                    help="omit --band: foxx 1.0.0's ask does not have it")
     ap.add_argument("--no-why", action="store_true",
-                    help="omit --why: fux-engine 1.0.0's ask does not have it either, and "
+                    help="omit --why: foxx 1.0.0's ask does not have it either, and "
                          "argparse exits 2 on an unknown flag. The row's `gates` are then null")
     ap.add_argument("--sets", required=True,
                     help="comma-separated question SET NAMES, e.g. 4-claude or 4-claude,5-codex. Each is the "
@@ -240,7 +240,7 @@ def main(argv: list[str] | None = None) -> int:
         ap.error("give exactly one of --dest and --evidence")
 
     tree = args.tree or (CORPORA / args.rung)
-    if not (tree / ".fux" / "index").is_dir():
+    if not (tree / ".foxx" / "index").is_dir():
         print(f"no index at {tree}", file=sys.stderr)
         return 1
     repo_head = subprocess.run(
@@ -280,7 +280,7 @@ def main(argv: list[str] | None = None) -> int:
         predictions, handoffs = [], []
         for i, row in enumerate(rows, 1):
             p, h = one(tree, args.rung, commit, row, repo_head,
-                       fux=args.fux, band=not args.no_band, why=not args.no_why,
+                       foxx=args.foxx, band=not args.no_band, why=not args.no_why,
                        arm=args.arm)
             predictions.append(p)
             handoffs.append(h)

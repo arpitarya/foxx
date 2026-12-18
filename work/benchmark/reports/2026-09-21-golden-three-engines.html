@@ -295,10 +295,10 @@ th .dir,td .dir{display:inline-block;margin:3px 0 0;font-size:9.5px}
        The report carries no number the filed run does not; where the two
        disagree the report is wrong.
 
-    OR DO NOT COPY IT AT ALL -- `fux-benchmark/bin/report.py <run>` renders
+    OR DO NOT COPY IT AT ALL -- `foxx-benchmark/bin/report.py <run>` renders
     this file for you (W-158). It substitutes the {{TOKENS}} below and replaces
-    every region between a `fux:fill:NAME` marker comment and its
-    `fux:end:NAME` partner with rows computed from `evidence/`.
+    every region between a `foxx:fill:NAME` marker comment and its
+    `foxx:end:NAME` partner with rows computed from `evidence/`.
 
     ⚠ The two marker names are written WITHOUT their comment delimiters in
     this paragraph on purpose: an HTML comment cannot contain the closing
@@ -333,7 +333,7 @@ th .dir,td .dir{display:inline-block;margin:3px 0 0;font-size:9.5px}
     2026-09-21-golden-three-engines          the run id, e.g. 2026-09-13-benchmark-captures
     2026-09-21         yyyy-mm-dd
     Three engines on one ladder — 1.0.0 vs 2.0.1 vs HEAD, and no score        one line, what this run was for
-    fux-engine 1.0.0 fux-engine 2.0.1 &rarr; HEAD 7a88a165   versions, from evidence/ARMS.toml
+    foxx 1.0.0 foxx 2.0.1 &rarr; HEAD 7a88a165   versions, from evidence/ARMS.toml
     the golden ladder, 8 rungs, 28 &rarr; 10 000 documents      the corpus/corpora, with document counts
     informed    blind | informed  (SR-RS)
   ===========================================================================
@@ -348,14 +348,14 @@ th .dir,td .dir{display:inline-block;margin:3px 0 0;font-size:9.5px}
     <h1>Three engines on one ladder — 1.0.0 vs 2.0.1 vs HEAD, and no score</h1>
     <p class="lead" style="max-width:62ch">{{ONE_PARAGRAPH: what this run was for, and what it is not. A benchmark rules no threshold.}}</p>
     <hr class="rule">
-<!-- fux:fill:cover_stats -->
+<!-- foxx:fill:cover_stats -->
     <div class="grid g4">
-      <div><p class="statlabel">Arms</p><p class="stat sm">fux-engine 1.0.0 &rarr; fux-engine 2.0.1 &rarr; HEAD 7a88a165</p><p class="statnote">{{how each was installed}}</p></div>
+      <div><p class="statlabel">Arms</p><p class="stat sm">foxx 1.0.0 &rarr; foxx 2.0.1 &rarr; HEAD 7a88a165</p><p class="statnote">{{how each was installed}}</p></div>
       <div><p class="statlabel">Corpora</p><p class="stat sm">the golden ladder, 8 rungs, 28 &rarr; 10 000 documents</p><p class="statnote">{{tiers run, and tiers not run}}</p></div>
       <div><p class="statlabel">Questions</p><p class="stat sm">374</p><p class="statnote">{{judged / timing / planted unanswerable}}</p></div>
       <div><p class="statlabel">Classification</p><p class="stat sm">informed</p><p class="statnote">no threshold ruled &mdash; SR-WORK-BENCHMARK decision 6</p></div>
     </div>
-<!-- fux:end:cover_stats -->
+<!-- foxx:end:cover_stats -->
   </div>
 </section>
 
@@ -386,12 +386,12 @@ th .dir,td .dir{display:inline-block;margin:3px 0 0;font-size:9.5px}
   <div class="wrap">
     <p class="eyebrow">The arms <span class="dim">/ evidence/ARMS.toml</span></p>
     <h2>Two engines, byte&#8209;checked against one corpus</h2>
-<!-- fux:fill:arms -->
+<!-- foxx:fill:arms -->
     <div class="tblwrap">
       <table>
         <thead><tr><th>&nbsp;</th><th>arm A</th><th>arm B</th></tr></thead>
         <tbody>
-          <tr><td>version</td><td class="k">fux-engine 1.0.0</td><td class="k">fux-engine 2.0.1 &rarr; HEAD 7a88a165</td></tr>
+          <tr><td>version</td><td class="k">foxx 1.0.0</td><td class="k">foxx 2.0.1 &rarr; HEAD 7a88a165</td></tr>
           <tr><td>install</td><td class="k">{{...}}</td><td class="k">{{...}}</td></tr>
           <tr><td>python</td><td class="k">{{...}}</td><td class="k">{{...}}</td></tr>
           <tr class="hi"><td>corpus sha256</td><td class="k">{{...}}</td><td class="k">{{... identical, or the run is void}}</td></tr>
@@ -401,7 +401,7 @@ th .dir,td .dir{display:inline-block;margin:3px 0 0;font-size:9.5px}
       </table>
     </div>
     <div class="callout"><p>{{Anything that makes this run non-reproducible -- an editable install of a dirty tree, an uncommitted change, a machine that was not quiet -- is stated HERE, not discovered later.}}</p></div>
-<!-- fux:end:arms -->
+<!-- foxx:end:arms -->
   </div>
 </section>
 
@@ -412,9 +412,9 @@ th .dir,td .dir{display:inline-block;margin:3px 0 0;font-size:9.5px}
     <p class="eyebrow">The null control <span class="dim">/ run first, as it always is</span></p>
     <h2>Arm A against itself</h2>
     <div class="grid g2">
-<!-- fux:fill:nullcontrol -->
+<!-- foxx:fill:nullcontrol -->
       <p class="finding"><strong>PASS &mdash; 374 rows compared, 0 moved.</strong> v1.0.0 against itself on <code>rung-00500</code>, all three sets, two independent builds and two independent runs. Nothing else in this run was measured until this number existed.</p>
-      <!-- fux:end:nullcontrol -->
+      <!-- foxx:end:nullcontrol -->
       <div class="card">
         <h3>Why it is first</h3>
         <p>Ordering is deterministic. <strong>A difference between two runs of the same arm is a broken harness, not a finding</strong> &mdash; and it would be invisible in every table after this one.</p>
@@ -429,7 +429,7 @@ th .dir,td .dir{display:inline-block;margin:3px 0 0;font-size:9.5px}
     <p class="eyebrow">CAP&#8209;1 <span class="dim">/ the ranked lists each arm returned</span></p>
     <h2>CAP&#8209;1 &mdash; the ranked lists</h2>
     <p>The ordered document ids and scores, <strong>per query, per arm, per corpus</strong>. It is filed whether or not anything moved, because it is the artefact the <em>next</em> run is compared against.</p>
-<!-- fux:fill:ranked -->
+<!-- foxx:fill:ranked -->
     <p class="finding">{{the one-line finding, or: no number exists for this run}}</p>
     <div class="tblwrap">
       <table>
@@ -441,8 +441,8 @@ th .dir,td .dir{display:inline-block;margin:3px 0 0;font-size:9.5px}
           <th class="num">top&#8209;1 score<span class="dir flat">&mdash; neither</span></th>
         </tr></thead>
         <tbody>
-          <tr><td class="k">A</td><td class="k">fux-engine 1.0.0</td><td class="num">{{}}</td><td class="num">{{}}</td><td class="num">{{}}</td><td class="num">{{}}</td></tr>
-          <tr><td class="k">B</td><td class="k">fux-engine 2.0.1 &rarr; HEAD 7a88a165</td><td class="num">{{}}</td><td class="num">{{}}</td><td class="num">{{}}</td><td class="num">{{}}</td></tr>
+          <tr><td class="k">A</td><td class="k">foxx 1.0.0</td><td class="num">{{}}</td><td class="num">{{}}</td><td class="num">{{}}</td><td class="num">{{}}</td></tr>
+          <tr><td class="k">B</td><td class="k">foxx 2.0.1 &rarr; HEAD 7a88a165</td><td class="num">{{}}</td><td class="num">{{}}</td><td class="num">{{}}</td><td class="num">{{}}</td></tr>
         </tbody>
       </table>
     </div>
@@ -450,7 +450,7 @@ th .dir,td .dir{display:inline-block;margin:3px 0 0;font-size:9.5px}
     <!-- when this run retained no lists: replace the table with
     <p class="nonumber"><strong>No number exists for this run.</strong> {{why -- e.g. the lists were not retained. Say which, and do not re-run to fill it.}}</p>
     -->
-<!-- fux:end:ranked -->
+<!-- foxx:end:ranked -->
   </div>
 </section>
 
@@ -459,9 +459,9 @@ th .dir,td .dir{display:inline-block;margin:3px 0 0;font-size:9.5px}
   <div class="wrap">
     <p class="eyebrow">CAP&#8209;2 <span class="dim">/ what moved, arm A &rarr; arm B</span></p>
     <h2>CAP&#8209;2 &mdash; what moved between the arms</h2>
-<!-- fux:fill:rankdiff -->
+<!-- foxx:fill:rankdiff -->
       <p class="finding"><strong>v2 &rarr; HEAD changes the ranked list on 125 of 125 queries at every rung &mdash; and the cause is one measured knob.</strong> v2 ships <code>b = 0.75</code>, HEAD ships <code>b = 0.15</code> (W-144). Length normalisation enters every score, so it reorders everything. <strong>A changed list is not a better list.</strong></p>
-      <!-- fux:end:rankdiff -->
+      <!-- foxx:end:rankdiff -->
   </div>
 </section>
 
@@ -470,9 +470,9 @@ th .dir,td .dir{display:inline-block;margin:3px 0 0;font-size:9.5px}
   <div class="wrap">
     <p class="eyebrow">CAP&#8209;3 <span class="dim">/ hit@k against the planted key</span></p>
     <h2>CAP&#8209;3 &mdash; hit@k at 1, 5, 10, 20, 50</h2>
-<!-- fux:fill:hits -->
+<!-- foxx:fill:hits -->
       <p class="nonumber"><strong>No number exists for this run &mdash; CAP-3 &mdash; <code>hit@k</code> is left EMPTY on purpose.</strong> It needs <code>relevant</code> from the answer key, which is not open. This is W-204 <strong>phase D</strong>&rsquo;s, after Arpit pastes it. The rows it will be computed from are already filed under this run&rsquo;s <code>evidence/</code> &mdash; 8 976 of them &mdash; so nothing is re-run to fill this.</p>
-      <!-- fux:end:hits -->
+      <!-- foxx:end:hits -->
   </div>
 </section>
 
@@ -482,9 +482,9 @@ th .dir,td .dir{display:inline-block;margin:3px 0 0;font-size:9.5px}
     <p class="eyebrow">CAP&#8209;3 <span class="dim">/ headroom, stated in both directions</span></p>
     <h2>How much could have moved at all</h2>
     <p>One score answers neither question. <strong>Improvement headroom</strong> is the questions wrong in <em>both</em> arms &mdash; the most that could have been fixed. <strong>Regression headroom</strong> is the questions right in both &mdash; the most that could have broken.</p>
-<!-- fux:fill:headroom -->
+<!-- foxx:fill:headroom -->
       <p class="nonumber"><strong>No number exists for this run &mdash; Headroom is left EMPTY on purpose.</strong> Headroom is a property of a scored endpoint, and no endpoint here is scored. Capture 2 counts movement; <strong>movement has no direction without a key</strong>.</p>
-      <!-- fux:end:headroom -->
+      <!-- foxx:end:headroom -->
   </div>
 </section>
 
@@ -493,9 +493,9 @@ th .dir,td .dir{display:inline-block;margin:3px 0 0;font-size:9.5px}
   <div class="wrap">
     <p class="eyebrow">CAP&#8209;4 <span class="dim">/ answered, declined, and the planted unanswerables</span></p>
     <h2>CAP&#8209;4 &mdash; the answer layer</h2>
-<!-- fux:fill:answers -->
+<!-- foxx:fill:answers -->
       <p class="nonumber"><strong>No number exists for this run &mdash; CAP-4 &mdash; the answer layer is left EMPTY on purpose.</strong> It needs <code>answerable</code> from the key. Same reason, same phase. &#9888; <strong>0 declines were recorded on any arm</strong>: every call returned text, so an <code>abstain_correct</code> computed from a null answer would be 0 by construction and would look like a measurement.</p>
-      <!-- fux:end:answers -->
+      <!-- foxx:end:answers -->
   </div>
 </section>
 
@@ -504,9 +504,9 @@ th .dir,td .dir{display:inline-block;margin:3px 0 0;font-size:9.5px}
   <div class="wrap">
     <p class="eyebrow">CAP&#8209;5 <span class="dim">/ the committed index</span></p>
     <h2>CAP&#8209;5 &mdash; the committed index size</h2>
-<!-- fux:fill:size -->
+<!-- foxx:fill:size -->
       <p class="finding"><strong>HEAD commits 1.16&times; v1 at 10 000 documents</strong> (21 444 &rarr; 24 876 KB) &mdash; and v1 is indexing <strong>four fewer seed documents</strong>, so part of that is corpus rather than format.</p>
-      <!-- fux:end:size -->
+      <!-- foxx:end:size -->
   </div>
 </section>
 
@@ -515,9 +515,9 @@ th .dir,td .dir{display:inline-block;margin:3px 0 0;font-size:9.5px}
   <div class="wrap">
     <p class="eyebrow">CAP&#8209;6 <span class="dim">/ speed, arms interleaved A B A B</span></p>
     <h2>CAP&#8209;6 &mdash; the speed</h2>
-<!-- fux:fill:latency -->
+<!-- foxx:fill:latency -->
       <p class="finding"><strong>DESCRIPTIVE, not a benchmark measurement: the arms were NOT interleaved.</strong> <code>ask</code> p50 at 10 000 documents is 237 / 322 / 304 ms for v1 / v2 / HEAD. &#9888; v1 is fastest and is doing less &mdash; four fewer documents, no confidence band. <strong>Faster is not better when the arms are not doing the same work.</strong></p>
-      <!-- fux:end:latency -->
+      <!-- foxx:end:latency -->
   </div>
 </section>
 
@@ -527,7 +527,7 @@ th .dir,td .dir{display:inline-block;margin:3px 0 0;font-size:9.5px}
     <p class="eyebrow">Reader parity <span class="dim">/ Node against Python, over ONE index</span></p>
     <h2>Do the two readers agree?</h2>
     <p>🔴 <strong>Read this the opposite way from every other table on this report.</strong> Everywhere else a difference between two arms is the <em>finding</em>. Here the two arms are two <strong>readers of one committed index</strong> claiming identical output &mdash; same ids, same order, same locators, same band &mdash; so <strong>0 discordant is the expected result and anything else is a defect in one of them</strong>. SR&#8209;WORK&#8209;BENCHMARK decision 16.</p>
-<!-- fux:fill:parity -->
+<!-- foxx:fill:parity -->
     <p class="finding">{{the one-line finding, or: no number exists for this run}}</p>
     <div class="tblwrap">
       <table>
@@ -545,7 +545,7 @@ th .dir,td .dir{display:inline-block;margin:3px 0 0;font-size:9.5px}
       </table>
     </div>
     <p style="font-size:13px;color:var(--ink-3);margin-top:8px"><strong>max |&Delta;score| is the number that had never been taken</strong> &mdash; two readers can agree on ORDER while their scores differ in the last places, which is what a <span class="mono">log()</span>/libm divergence looks like <em>before</em> it changes an ordering.</p>
-<!-- fux:end:parity -->
+<!-- foxx:end:parity -->
     <p style="font-size:13px;color:var(--ink-3)">⚠ <strong>CAP&#8209;5 and the ingest/build half of CAP&#8209;6 have no Node column, by construction</strong> &mdash; the Node reader writes no index. <strong>The arms are A &middot; B &middot; B&#8209;node</strong>: a benchmark measures what ships, and the graph tier ships on, so there is no tier&#8209;off column.</p>
   </div>
 </section>
@@ -557,11 +557,11 @@ th .dir,td .dir{display:inline-block;margin:3px 0 0;font-size:9.5px}
     <h2>What this run does <em>not</em> do</h2>
     <div class="grid g4">
       <div class="card"><h3>It rules no threshold</h3><p>SR&#8209;WORK&#8209;BENCHMARK decision 6 &mdash; <strong>no pass/fail anywhere</strong>. A bar is a pre&#8209;registration with its own id space and its own verdict.</p></div>
-<!-- fux:fill:guardrails -->
+<!-- foxx:fill:guardrails -->
       <div class="card"><h3>{{scope limit}}</h3><p>{{tiers not run, paths not run, arms not compared}}</p></div>
       <div class="card"><h3>{{classification limit}}</h3><p>{{what informed costs this run, or what blind buys it}}</p></div>
       <div class="card"><h3>{{captures with no number}}</h3><p>{{named here as well as in their own section, so the gaps are countable from one slide}}</p></div>
-<!-- fux:end:guardrails -->
+<!-- foxx:end:guardrails -->
     </div>
     <hr class="rule">
     <p style="font-size:13px;color:var(--ink-3);margin:18px 0 0"><strong>CAP&#8209;7 has no slide of its own: CAP&#8209;7 <em>is</em> this report</strong> &mdash; SR&#8209;WORK&#8209;BENCHMARK decision 14. Where it came from is on the cover. The run is <span class="mono">work/regression/2026-09-21-golden-three-engines/</span> &mdash; <span class="mono">report.md</span>, <span class="mono">ANALYSIS.md</span>, <span class="mono">evidence/</span>. <strong>This report carries no number that run does not; anything that disagrees with it is this file being wrong.</strong> What must be here at all: <span class="mono">records/0053_WORK-benchmark.md</span>.</p>

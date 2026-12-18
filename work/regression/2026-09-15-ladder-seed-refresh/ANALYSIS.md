@@ -116,7 +116,7 @@ touched anything** — a baseline was taken by reverting this session's two
 - **unit: 4 failed, 4 769 passed, 6 skipped.** `test_open_work_rows_are_short`
   (W-177's and W-144's rows, 319 and 297 characters — another session's),
   `test_sr_content_hash`, `test_sr_freshness`, `test_sr_owns_hash`.
-- **e2e: 7 failed, 135 passed, 1 skipped** — every one of them `fux update`,
+- **e2e: 7 failed, 135 passed, 1 skipped** — every one of them `foxx update`,
   `refresh-urls` or fetch-at-answer, which is another session's **in-flight
   W-177** work deleting the verb.
 
@@ -135,9 +135,9 @@ own is Arpit's.
 
 🔴 **The stamp was written by hand for `tools/differential` alone.**
 `scripts/sr-owns.py --write` has no per-record option and stamps all fifteen,
-which would **bless another session's uncommitted `src/fux/derive` work inside
+which would **bless another session's uncommitted `src/foxx/derive` work inside
 this commit** — precisely the partial-sweep failure the 2026-09-15 worklog
-records as its own two-strikes class. `src/fux/derive@d97158a8fa5b` is therefore
+records as its own two-strikes class. `src/foxx/derive@d97158a8fa5b` is therefore
 left at its stale value on purpose. It is theirs to stamp, in the change that
 lands the code.
 

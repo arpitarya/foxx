@@ -16,7 +16,7 @@ ball: agent
 
 | step | what we do | what it gives us | state |
 |---|---|---|---|
-| 1 | Pick the corpus: a **real** consumer repository (candidate: this repo's `docs/` + `records/`) with a **real, larger** package pinned beside it (candidate: codelaw's `@codelaw/rules-js`, 140 rules, packed with `fux pack`). Merged total ≤ 10 000 (SR-PKG-INDEX d9) | a package that can actually crowd the repository — the case W-300's 3-doc fixture could not show | ⏳ |
+| 1 | Pick the corpus: a **real** consumer repository (candidate: this repo's `docs/` + `records/`) with a **real, larger** package pinned beside it (candidate: codelaw's `@codelaw/rules-js`, 140 rules, packed with `foxx pack`). Merged total ≤ 10 000 (SR-PKG-INDEX d9) | a package that can actually crowd the repository — the case W-300's 3-doc fixture could not show | ⏳ |
 | 2 | Decide who writes the questions — **not Claude** (Arpit or Codex), so the run can be decided by the table (SR-RS d6) | a run that is not filed INCONCLUSIVE by construction | ⏳ |
 | 3 | Name the slices: **repo-answer questions whose words overlap the package's** (the crowding slice — losses here are the risk) and package-answer questions (the gain) | the measurement aims at the risk, not at a win that was certain | ⏳ |
 | 4 | Name the endpoints and the bar under L13: repo-answer `hit@1` losses `scope=all` vs `scope=repo` as C2; package `hit@1` as C1; latency on a package-bearing rung; whether `section@1` applies | every guardrail the W-300 run could not measure has a home | ⏳ |

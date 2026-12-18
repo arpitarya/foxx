@@ -22,7 +22,7 @@ the package is reached and ranked, not that the shared statistics are well tuned
   run.
 
 **A hazard found during the build, not by the run:** a package document and a
-repository document can share an id (`file:docs/x.md`). The display, `fux_search`
+repository document can share an id (`file:docs/x.md`). The display, `foxx_search`
 and `answer` resolve by `package`. The steps after ranking that key on id alone
 (the graph walk's window, `sections_out`) could mix the two up. This is recorded
 in SR-PKG-INDEX d10 for a follow-up.

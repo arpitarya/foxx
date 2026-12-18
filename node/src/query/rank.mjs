@@ -1,6 +1,6 @@
 /** The scorer and the sort — ONE function, both candidate paths.
  *
- * Twin of `src/fux/query/rank.py`. This is why the differential law is
+ * Twin of `src/foxx/query/rank.py`. This is why the differential law is
  * achievable: float addition is not associative, so a second implementation
  * that accumulates its own scores would diverge in the last bit. The
  * accelerator produces candidates and statistics; this does every arithmetic

@@ -24,7 +24,7 @@ evidence and deliberately does not pick.**
 
 | option | what it costs | what it buys |
 |---|---|---|
-| **A. `expect` becomes a list** | every consumer of the goldens re-reads it; `fux-playground/check.py` and `tools/differential/playground_grade.py` both parse it today | one field, honestly plural |
+| **A. `expect` becomes a list** | every consumer of the goldens re-reads it; `foxx-playground/check.py` and `tools/differential/playground_grade.py` both parse it today | one field, honestly plural |
 | **B. Split the two claims** — a rank contract *and* a relevance set as separate fields | two fields to keep in sync; more schema | the fields stop lying about what they mean, which is the actual defect |
 | **C. Leave it, and rename the metric** | `recall@k` never becomes available; the funnel keeps a hole | zero migration |
 

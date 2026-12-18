@@ -15,8 +15,8 @@ from __future__ import annotations
 from l12_fixtures import template_index
 import pytest
 
-from fux.ingest.extract import extract_fields
-from fux.ingest.parse import ParsedDoc
+from foxx.ingest.extract import extract_fields
+from foxx.ingest.parse import ParsedDoc
 
 RST = "Broker Runbook\n==============\n\nDrain the queue.\n\nDraining\n--------\n\nStop consumers.\n"
 ADOC = "= Broker Runbook\n\nDrain the queue.\n\n== Draining\n\nStop consumers.\n"

@@ -28,24 +28,24 @@ failure modes an enterprise URL corpus has and this run cannot see.
 
 ## What was run
 
-A scratch git repository outside this one: `fux setup`, one local Markdown
+A scratch git repository outside this one: `foxx setup`, one local Markdown
 document, and **one URL line** pointing at a local HTTP server.
 `[sources.url] sweep_minutes = 1`, `max_parallel = 2`.
 
 | # | command | result |
 |---|---|---|
-| 1 | `fux ingest` | `ingested 1 docs` — **the URL is not fetched**, which is correct: `ingest` is offline, and only the sweep passes `refresh_urls=True` |
-| 2 | `fux find daemonsweepterm --json` | `{"results": []}` — **the positive control's baseline.** The term exists only in the served page |
-| 3 | `fux daemon start` | `daemon: started — sweeping every 1 min.` |
-| 4 | `fux daemon status --json` | `{"last": null, "pid": 10514, "running": true}` |
-| 5 | `fux daemon status --json`, +1 s | `{"last": {"outcome": "ok"}, "pid": 10514, "running": true}` |
-| 6 | `fux find daemonsweepterm --json` | **1 result**, `id: url:http://127.0.0.1:8731/runbook.html`, title `Oncall runbook` |
+| 1 | `foxx ingest` | `ingested 1 docs` — **the URL is not fetched**, which is correct: `ingest` is offline, and only the sweep passes `refresh_urls=True` |
+| 2 | `foxx find daemonsweepterm --json` | `{"results": []}` — **the positive control's baseline.** The term exists only in the served page |
+| 3 | `foxx daemon start` | `daemon: started — sweeping every 1 min.` |
+| 4 | `foxx daemon status --json` | `{"last": null, "pid": 10514, "running": true}` |
+| 5 | `foxx daemon status --json`, +1 s | `{"last": {"outcome": "ok"}, "pid": 10514, "running": true}` |
+| 6 | `foxx find daemonsweepterm --json` | **1 result**, `id: url:http://127.0.0.1:8731/runbook.html`, title `Oncall runbook` |
 | 7 | *the served page is edited*, `15:11:21Z` | a second term, `secondsweepterm`, added to the HTML |
-| 8 | `fux find secondsweepterm --json`, polled | `hits=0` at `15:11:27` … `15:11:58`; **`hits=1` at `15:12:04`** — one `sweep_minutes` interval later, on the wall clock |
-| 9 | `fux daemon stop` | `daemon: stopped` |
-| 10 | `fux daemon status --json` | `{"last": {"outcome": "stopped"}, "pid": null, "running": false}` |
+| 8 | `foxx find secondsweepterm --json`, polled | `hits=0` at `15:11:27` … `15:11:58`; **`hits=1` at `15:12:04`** — one `sweep_minutes` interval later, on the wall clock |
+| 9 | `foxx daemon stop` | `daemon: stopped` |
+| 10 | `foxx daemon status --json` | `{"last": {"outcome": "stopped"}, "pid": null, "running": false}` |
 | 11 | `ps -p 10514` | **gone** |
-| 12 | `fux doctor --json` → `runner` | `lock: "free"`, `pending: 0`, `running: false` |
+| 12 | `foxx doctor --json` → `runner` | `lock: "free"`, `pending: 0`, `running: false` |
 
 ## What this establishes
 
@@ -55,7 +55,7 @@ document, and **one URL line** pointing at a local HTTP server.
   while doing nothing cannot produce it — which is precisely how the dead sweep
   hid, since it reported `"failed"` into a status file nobody diffed.
 - **The freshness loop closes on a real clock**, unassisted. Step 8 is the
-  URL-tail behaviour W-82 exists for: content changed under fux, and fux noticed
+  URL-tail behaviour W-82 exists for: content changed under foxx, and foxx noticed
   within one declared interval with no human command.
 - **Nothing resident survives the stop** — ADR-MAINTENANCE veto condition 6:
   the pid is reaped, the status file records `stopped`, and the write lock is
@@ -99,16 +99,16 @@ python3 -m http.server 8731 &
 mkdir -p /tmp/daemonrepo && cd /tmp/daemonrepo && git init -q
 git config user.email t@t.test && git config user.name T
 mkdir docs && printf -- '---\ntitle: local\n---\n# local\n\nlocal body\n' > docs/local.md
-fux setup
-echo docs >> .fux/sources/dirs
-printf 'http://127.0.0.1:8731/runbook.html  fetch=http meta=plain\n' >> .fux/sources/urls
+foxx setup
+echo docs >> .foxx/sources/dirs
+printf 'http://127.0.0.1:8731/runbook.html  fetch=http meta=plain\n' >> .foxx/sources/urls
 # add `sweep_minutes = 1` under the EXISTING [sources.url] table -- a second
 # `[sources.url]` header is a TOML duplicate-table error, which is how this run
 # first failed.
-fux ingest
-fux find daemonsweepterm --json     # {"results": []}
-fux daemon start
-sleep 5 && fux daemon status --json # {"last": {"outcome": "ok"}, ...}
-fux find daemonsweepterm --json     # 1 result
-fux daemon stop
+foxx ingest
+foxx find daemonsweepterm --json     # {"results": []}
+foxx daemon start
+sleep 5 && foxx daemon status --json # {"last": {"outcome": "ok"}, ...}
+foxx find daemonsweepterm --json     # 1 result
+foxx daemon stop
 ```

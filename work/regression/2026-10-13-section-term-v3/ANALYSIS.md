@@ -12,7 +12,7 @@ item: W-278
 **Finding.** +49.5 ms at gen-6 `rung-10000`, against +328 ms for W-270's form.
 **Cause:** the scan reads sections from the derived plane when the runtime is
 fresh (SR-SECTIONS decision 7, W-278 DoD 2). **Change:** none here. Repro:
-`python3 evidence/latency.py --fux <08ef6293 fux> --arms ~/my_programs/fux-lab/arms/runs/s7-lat --questions work/golden/questions/set-7-claude.jsonl`.
+`python3 evidence/latency.py --foxx <08ef6293 foxx> --arms ~/my_programs/foxx-lab/arms/runs/s7-lat --questions work/golden/questions/set-7-claude.jsonl`.
 
 ## 2 · The decided arm moves rank 1 on 7 questions
 

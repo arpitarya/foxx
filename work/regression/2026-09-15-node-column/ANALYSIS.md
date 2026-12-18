@@ -14,7 +14,7 @@ structural rather than a quality of either implementation:
 
 | | Python | Node |
 |---|---|---|
-| candidate generation | the **accelerator** — mmap'd runtime segments, built by `fux build` | a **scan** of the committed shards |
+| candidate generation | the **accelerator** — mmap'd runtime segments, built by `foxx build` | a **scan** of the committed shards |
 | graph plane | reads **one derived file** (SR-NODE-SEARCH decision 17a) | **rebuilds it in memory**, parsing every committed record |
 
 At 100 and 1 000 documents the scan is simply cheap, and Node's constant
@@ -88,7 +88,7 @@ parsing every committed record, once per query, looks like from outside.
 - 🔴 **The tier's price on the Python reader.** Different mechanism, different
   run, not owed here.
 - 🔴 **The tier's VALUE, on either reader.** W-161's arms, gated on Codex.
-- ⚠ **The harness is uncommitted.** `fux-benchmark` is scratch by decision 13;
+- ⚠ **The harness is uncommitted.** `foxx-benchmark` is scratch by decision 13;
   the column added for this run exists on one machine, and this analysis is the
   only place that says what it does.
 - ⚠ **`docs-00100`'s absolute numbers are contended** — the unit suite ran

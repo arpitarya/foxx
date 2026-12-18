@@ -113,8 +113,8 @@ the other controls' holding informative.
 
 | corpus | may it produce the verdict? |
 |---|---|
-| the **generated 180-probe corpus** in `fux-lab` | **yes** — it is the instrument the rule was written for |
-| **fux's own docs tree** | **no** — reopen-trigger evidence only |
+| the **generated 180-probe corpus** in `foxx-lab` | **yes** — it is the instrument the rule was written for |
+| **foxx's own docs tree** | **no** — reopen-trigger evidence only |
 
 - **One lever moves.** `[bm25f] b`. `flen` is the **shipped** one in every arm —
   this sweep is not option (b) and does not exclude table tokens.

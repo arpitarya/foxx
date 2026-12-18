@@ -17,10 +17,10 @@ from l12_fixtures import config_file
 from l12_fixtures import template_index
 import pytest
 
-from fux.decode import Decoder
-from fux.ingest.extract import _meta_values, extract_fields
-from fux.ingest.parse import DEFAULT_META_FIELDS, ParsedDoc, meta_fields
-from fux.acquire.typesfile import META_TARGETS
+from foxx.decode import Decoder
+from foxx.ingest.extract import _meta_values, extract_fields
+from foxx.ingest.parse import DEFAULT_META_FIELDS, ParsedDoc, meta_fields
+from foxx.acquire.typesfile import META_TARGETS
 
 
 def doc(**meta) -> ParsedDoc:
@@ -96,9 +96,9 @@ def decoder(name: str, **claim) -> Decoder:
 def test_a_none_binding_silences_a_claim(tmp_path) -> None:
     """⚠ The only way to un-index a person key a consumer decoder claims, and
     worth knowing BEFORE the decoder is installed rather than after."""
-    fux = tmp_path / ".fux"
-    fux.mkdir()
-    (config_file(fux.parent, "formats")).write_text('[meta]\nowner = "none"\n', encoding="utf-8")
+    foxx = tmp_path / ".foxx"
+    foxx.mkdir()
+    (config_file(foxx.parent, "formats")).write_text('[meta]\nowner = "none"\n', encoding="utf-8")
     claimed = decoder("mail", owner="title")
     assert "owner" in meta_fields(claimed, None)
     assert "owner" not in meta_fields(claimed, tmp_path)
@@ -106,9 +106,9 @@ def test_a_none_binding_silences_a_claim(tmp_path) -> None:
 
 def test_a_binding_outranks_a_claim_which_outranks_the_default(tmp_path) -> None:
     """Decision 23a's order, asserted as an order rather than as three cases."""
-    fux = tmp_path / ".fux"
-    fux.mkdir()
-    (config_file(fux.parent, "formats")).write_text('[meta]\ndoc_id = "ctx"\n', encoding="utf-8")
+    foxx = tmp_path / ".foxx"
+    foxx.mkdir()
+    (config_file(foxx.parent, "formats")).write_text('[meta]\ndoc_id = "ctx"\n', encoding="utf-8")
     claimed = decoder("mail", doc_id="heading")
     assert meta_fields(None, None)["doc_id"] == "title"      # 3 · default
     assert meta_fields(claimed, None)["doc_id"] == "heading"  # 2 · claim
@@ -135,7 +135,7 @@ def test_the_resolver_never_returns_none_as_a_target() -> None:
 
 
 def test_every_default_target_is_a_real_index_field() -> None:
-    from fux.store import TF_FIELDS
+    from foxx.store import TF_FIELDS
 
     assert set(DEFAULT_META_FIELDS.values()) <= set(TF_FIELDS)
 
@@ -143,19 +143,19 @@ def test_every_default_target_is_a_real_index_field() -> None:
 def test_meta_targets_agrees_with_the_store_field_list() -> None:
     """`META_TARGETS` is a literal in `typesfile` so config validation does not
     import the store. This is what stops the two drifting."""
-    from fux.store import TF_FIELDS
+    from foxx.store import TF_FIELDS
 
     assert tuple(t for t in META_TARGETS if t != "none") == tuple(TF_FIELDS)
 
 
 def test_a_claim_naming_no_index_field_is_refused() -> None:
-    from fux.decode import _meta_fields_of
-    from fux.errors import FuxError
+    from foxx.decode import _meta_fields_of
+    from foxx.errors import FoxxError
 
     class Mod:
         META_FIELDS = {"doc_id": "nowhere"}
 
-    with pytest.raises(FuxError, match="not an"):
+    with pytest.raises(FoxxError, match="not an"):
         _meta_fields_of(Mod, "mod", "<mod>")
 
 

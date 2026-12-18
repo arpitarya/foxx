@@ -12,10 +12,10 @@ description: "What the W-178 capture grounds, the failure mode it measured rathe
 |---|---|
 | 1 · `fetch` is typed | `fetch=glassbox` parses and ingests |
 | 2 · shape-only validation, enum-shaped error | `Glassbox`, `cdp.py`, `../evil`, `_shared` each refused naming what was wrong (`tests/ingest/test_sourcelist.py`) |
-| 3 · the header stops printing `<duration>` for everything | `fetch=<name>` beside `ttl=<duration>` in the generated `.fux/sources/urls` |
-| 4 · a `fux doctor` row | `fetcher bindings`, both branches captured |
-| 5 · the `Attribute` docstring no longer asserts the enum for `fetch` | `src/fux/ingest/sourcelist.py` |
-| 6 · a consumer drops a file in and it works | `fux answer "pager rota"` returns `glassbox.py`'s bytes, cited |
+| 3 · the header stops printing `<duration>` for everything | `fetch=<name>` beside `ttl=<duration>` in the generated `.foxx/sources/urls` |
+| 4 · a `foxx doctor` row | `fetcher bindings`, both branches captured |
+| 5 · the `Attribute` docstring no longer asserts the enum for `fetch` | `src/foxx/ingest/sourcelist.py` |
+| 6 · a consumer drops a file in and it works | `foxx answer "pager rota"` returns `glassbox.py`'s bytes, cited |
 
 ---
 
@@ -28,8 +28,8 @@ and the capture is what makes the difference visible.
 **A missing fetcher is not a per-line skip. It is a whole-run failure.**
 
 ```console
-$ fux ingest
-error: fetcher not found: .fux/fetchers/glasbox.py …
+$ foxx ingest
+error: fetcher not found: .foxx/fetchers/glasbox.py …
 # exit 1
 ```
 
@@ -53,15 +53,15 @@ covers a fetch that *fails*; it does not cover a fetcher that cannot be
 ## Fixed on the way
 
 **`load_fetcher`'s error named the wrong remedy for a custom name.** It said
-*"run `fux setup` to write the shipped fetchers"*, which is correct when the
+*"run `foxx setup` to write the shipped fetchers"*, which is correct when the
 directory is empty and misleading when it holds `glassbox.py` and the line says
-`glasbox`: `fux setup` writes two files and neither is the one being asked for.
+`glasbox`: `foxx setup` writes two files and neither is the one being asked for.
 It lists the sibling stems now — turning a typo into a one-character fix — and
 falls back to the setup hint only when there is nothing beside it.
 
 ## What this run does NOT claim
 
 - **Nothing about a real fetcher or a real network.** Local four-line modules.
-- **Nothing about `fux add --fetch`.** No such flag exists, deliberately.
+- **Nothing about `foxx add --fetch`.** No such flag exists, deliberately.
 - **Nothing about decoders.** The symmetry claim is recorded in
   [SR-DECODE](../../../records/0139_decode.md); this run exercises one half.

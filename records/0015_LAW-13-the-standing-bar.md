@@ -3,14 +3,14 @@ type: Standing Record
 kind: law
 name: SR-LAW-13
 title: "SR-LAW-13 (0015) — L13 — a ranking change ships only through the standing bar"
-description: "One bar for every change meant to improve what fux ranks. The shape is fixed — gates, the change clearly helps the questions it targets, limited collateral on every other question, a net-positive whole set, and guardrails — and each pre-registration fills in only its parameters. One arm is decided, named before any number; a set already used to decide a mechanism may report another, never decide it. Tightening is free; loosening needs Arpit's ruling."
+description: "One bar for every change meant to improve what foxx ranks. The shape is fixed — gates, the change clearly helps the questions it targets, limited collateral on every other question, a net-positive whole set, and guardrails — and each pre-registration fills in only its parameters. One arm is decided, named before any number; a set already used to decide a mechanism may report another, never decide it. Tightening is free; loosening needs Arpit's ruling."
 status: accepted
 date: 2026-10-10
 feature: the standing ship bar for ranking changes — its shape, its defaults, its outcome table, and what a pre-registration may change
 owns: []
 laws: [L0, L13]
 timestamp: 2026-10-10T00:00:00Z
-content_sha: 97a6b97faa300098647dff66f80a8ab5d76d29cbcef67927af043eca55d33da2
+content_sha: e27072d5153b4b554d51c29821b300f908d53069bf7c360949d9134f8bb49be3
 ratifies: "Arpit, 2026-10-10 (Cowork), after W-236 and W-269 failed a zero-loss clause while W-269 gained net hit@1: asked 'in general for this tool first thing can we set a bar in general … what can be the bar for specific test cases', was shown one general bar with per-feature parameters (helps the target by SR-RS d19, limited collateral with a default margin of 3 % and at least 2, net positive overall, guardrails, one decided arm, fresh data), and ruled: 'Okay, let's go ahead and go with the proposed bar. I like it. Make the necessary changes as well as create one single SR document for these bars. Create it as a law SR.'"
 ---
 
@@ -95,7 +95,7 @@ Amending a law needs Arpit's ruling, named in this record
 ([SR-LAW-0](0002_LAW-0-authority.md) decision 3).
 
 <!-- LAW-TEXT:BEGIN L13 -->
-- **L13** · **A ranking change ships only through the standing bar.** Every pre-registration that decides whether a change meant to improve what fux ranks may ship uses ONE shape and fills in only its parameters: **gates** (identical output when the change is off; the run's own size bar) · **helps** (on the target slice the change exists for, the paired net on the declared endpoint clears [SR-RS](0133_predictions.md) decision 19's floor at the observed flips) · **limited collateral** (on every other question, losses minus wins stay within the margin — by default 3 % of those questions, rounded down, and never below 2) · **net positive** (the whole-set net is above zero) · **guardrails** (the side measures this record names do not fall past their limits). **One arm is decided, and it is named before any number exists**; every other arm is reported only. **A question set on which one mechanism has already been decided may report another, never decide it.** A pre-registration may tighten any parameter; loosening one, or departing from the shape, needs Arpit's ruling named in it. The outcome is PASS, INCONCLUSIVE (handed to Arpit) or FAIL, by this record's table, and a run frozen before 2026-10-10 keeps the bar it froze.
+- **L13** · **A ranking change ships only through the standing bar.** Every pre-registration that decides whether a change meant to improve what foxx ranks may ship uses ONE shape and fills in only its parameters: **gates** (identical output when the change is off; the run's own size bar) · **helps** (on the target slice the change exists for, the paired net on the declared endpoint clears [SR-RS](0133_predictions.md) decision 19's floor at the observed flips) · **limited collateral** (on every other question, losses minus wins stay within the margin — by default 3 % of those questions, rounded down, and never below 2) · **net positive** (the whole-set net is above zero) · **guardrails** (the side measures this record names do not fall past their limits). **One arm is decided, and it is named before any number exists**; every other arm is reported only. **A question set on which one mechanism has already been decided may report another, never decide it.** A pre-registration may tighten any parameter; loosening one, or departing from the shape, needs Arpit's ruling named in it. The outcome is PASS, INCONCLUSIVE (handed to Arpit) or FAIL, by this record's table, and a run frozen before 2026-10-10 keeps the bar it froze.
 <!-- LAW-TEXT:END L13 -->
 
 ### Context
@@ -121,7 +121,7 @@ Amending a law needs Arpit's ruling, named in this record
 ### Decision
 
 **1. What the law binds.** A change whose **purpose** is to improve a ranked
-list fux returns — the documents `ask` and `find` order, or the passages
+list foxx returns — the documents `ask` and `find` order, or the passages
 `answer` orders — and every change to a shipped ranking default.
 
 - **Not bound:** a change that leaves every golden row identical (gate G0 alone
@@ -204,7 +204,7 @@ pre-registration that does neither states *"L13, defaults"* and its parameters.
 **7. What this law does not restate.** How a run is filed, classified `blind` or
 `informed`, authored, controlled and disclosed is [SR-RS](0133_predictions.md)'s
 (decisions 10a, 11–15, 21c, 22–24). Decision 19's floor table is SR-RS's and is
-read there. What *good* means for fux is [SR-WORK-QUALITY](0056_WORK-quality.md)'s.
+read there. What *good* means for foxx is [SR-WORK-QUALITY](0056_WORK-quality.md)'s.
 L13 is the ship bar that sits on top of them.
 
 ### Consequences

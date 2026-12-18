@@ -1,8 +1,8 @@
 """The shipped `cdp.py` fetcher — offline unit tests only.
 
-The fetcher ships as its own distribution, `fux-fetcher-cdp`
-(`packages/fux-fetcher-cdp/src/fux_fetcher_cdp/__init__.py`, W-289), which a
-repository declares in `.fux/config/plugins.toml` and fux loads only when a URL line
+The fetcher ships as its own distribution, `foxx-fetcher-cdp`
+(`packages/foxx-fetcher-cdp/src/foxx_fetcher_cdp/__init__.py`, W-289), which a
+repository declares in `.foxx/config/plugins.toml` and foxx loads only when a URL line
 says `fetch=cdp` (SR-CDP-FETCHER decision 9, SR-PLUGINS P10). These tests load
 the file by path, as a fresh module, so nothing here goes through that gate.
 
@@ -30,7 +30,7 @@ import pytest
 
 _TEMPLATE = (
     Path(__file__).resolve().parents[2]
-    / "packages" / "fux-fetcher-cdp" / "src" / "fux_fetcher_cdp" / "__init__.py"
+    / "packages" / "foxx-fetcher-cdp" / "src" / "foxx_fetcher_cdp" / "__init__.py"
 )
 
 
@@ -49,9 +49,9 @@ def mw():
 
 def test_the_fetcher_ships_outside_the_engine_package():
     """SR-FETCHER's adapter cap, made structural rather than remembered: the
-    WebSocket code lives in its own distribution, never under `src/fux/`."""
+    WebSocket code lives in its own distribution, never under `src/foxx/`."""
     assert _TEMPLATE.is_file()
-    assert "src/fux/" not in _TEMPLATE.as_posix().split("packages/")[-1]
+    assert "src/foxx/" not in _TEMPLATE.as_posix().split("packages/")[-1]
 
 
 def test_contract_surface(mw):
@@ -152,7 +152,7 @@ def test_fragmented_message_reassembles_and_answers_ping(mw):
 
 
 def test_the_conversion_is_no_longer_this_fetcher_s_job(mw):
-    """W-86 P8: `fetch()` returns bytes and a content type; `fux.decode` converts.
+    """W-86 P8: `fetch()` returns bytes and a content type; `foxx.decode` converts.
 
     Asserting the functions are **absent** is the point. A test that they still
     behave correctly would keep passing after someone re-added a private copy,
@@ -369,7 +369,7 @@ def test_fetch_returns_the_servers_bytes_and_the_servers_type(mw, monkeypatch):
 
 def test_fetch_raises_on_an_empty_body_and_names_where_it_landed(mw, monkeypatch):
     """"Landed somewhere else" is the login-page signature, so the message
-    carries the final URL — fux records it as the skip reason verbatim."""
+    carries the final URL — foxx records it as the skip reason verbatim."""
 
     class _Session:
         def fetch_resource(self, url, want_body=True):
@@ -396,7 +396,7 @@ def test_validate_returns_the_etag_and_asks_for_no_body(mw, monkeypatch):
 
 @pytest.mark.parametrize("outcome", ["no-etag", "raises"])
 def test_validate_degrades_to_none_which_means_fetch_it(mw, monkeypatch, outcome):
-    """None is "I cannot tell", never "unchanged". Fux then fetches and still
+    """None is "I cannot tell", never "unchanged". Foxx then fetches and still
     compares the sanitized sha, so `validate` can only ever save work."""
 
     class _Session:
@@ -426,7 +426,7 @@ def test_nothing_here_renders_a_page_any_more(mw):
 #
 # Arpit: *"cdp_port define it in a way that it can pick values from .env file
 # also."* The debugging port a person's signed-in Chrome happens to be on is
-# the most machine-specific value this fetcher has, and `fux.toml` is committed.
+# the most machine-specific value this fetcher has, and `foxx.toml` is committed.
 
 
 def _fresh():
@@ -434,14 +434,14 @@ def _fresh():
     return _load()
 
 
-def test_a_dotenv_value_beats_the_committed_fux_toml(tmp_path, monkeypatch):
-    """The ordering is the whole point. If `fux.toml` won, one number in a
+def test_a_dotenv_value_beats_the_committed_foxx_toml(tmp_path, monkeypatch):
+    """The ordering is the whole point. If `foxx.toml` won, one number in a
     committed file would pin every machine that clones the repo and `.env`
     could never say anything."""
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
-    (tmp_path / ".env").write_text("FUX_CDP_PORT=9333\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
+    (tmp_path / ".env").write_text("FOXX_CDP_PORT=9333\n", encoding="utf-8")
     monkeypatch.chdir(tmp_path)
-    monkeypatch.delenv("FUX_CDP_PORT", raising=False)
+    monkeypatch.delenv("FOXX_CDP_PORT", raising=False)
     module = _fresh()
     module.configure({"cdp_port": 9222})
     assert module.CDP_PORT == 9333
@@ -449,19 +449,19 @@ def test_a_dotenv_value_beats_the_committed_fux_toml(tmp_path, monkeypatch):
 
 def test_the_process_environment_beats_dotenv(tmp_path, monkeypatch):
     """A value typed for one run beats a file somebody wrote last month."""
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
-    (tmp_path / ".env").write_text("FUX_CDP_PORT=9333\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
+    (tmp_path / ".env").write_text("FOXX_CDP_PORT=9333\n", encoding="utf-8")
     monkeypatch.chdir(tmp_path)
-    monkeypatch.setenv("FUX_CDP_PORT", "9444")
+    monkeypatch.setenv("FOXX_CDP_PORT", "9444")
     module = _fresh()
     module.configure({"cdp_port": 9222})
     assert module.CDP_PORT == 9444
 
 
-def test_fux_toml_still_applies_when_nothing_overrides_it(tmp_path, monkeypatch):
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
+def test_foxx_toml_still_applies_when_nothing_overrides_it(tmp_path, monkeypatch):
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
     monkeypatch.chdir(tmp_path)
-    monkeypatch.delenv("FUX_CDP_PORT", raising=False)
+    monkeypatch.delenv("FOXX_CDP_PORT", raising=False)
     module = _fresh()
     module.configure({"cdp_port": 9222})
     assert module.CDP_PORT == 9222
@@ -469,47 +469,47 @@ def test_fux_toml_still_applies_when_nothing_overrides_it(tmp_path, monkeypatch)
 
 def test_a_dotenv_boolean_is_parsed_as_one(tmp_path, monkeypatch):
     """⚠ `bool("false")` is `True`, which is the single worst available answer
-    for `FUX_LAUNCH_CHROME=false` — it would launch a signed-out Chrome and
+    for `FOXX_LAUNCH_CHROME=false` — it would launch a signed-out Chrome and
     return login pages."""
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
-    (tmp_path / ".env").write_text("FUX_LAUNCH_CHROME=false\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
+    (tmp_path / ".env").write_text("FOXX_LAUNCH_CHROME=false\n", encoding="utf-8")
     monkeypatch.chdir(tmp_path)
-    monkeypatch.delenv("FUX_LAUNCH_CHROME", raising=False)
+    monkeypatch.delenv("FOXX_LAUNCH_CHROME", raising=False)
     module = _fresh()
     module.configure({"launch_chrome": True})
     assert module.LAUNCH_CHROME is False
 
 
-def test_only_FUX_prefixed_names_are_read_from_dotenv(tmp_path, monkeypatch):
+def test_only_FOXX_prefixed_names_are_read_from_dotenv(tmp_path, monkeypatch):
     """A `.env` is where people keep secrets. This file has no business seeing
     the rest of it, and the test says so rather than trusting the comment."""
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
     (tmp_path / ".env").write_text(
-        "AWS_SECRET_ACCESS_KEY=hunter2\nexport FUX_CDP_HOST='10.0.0.5'\n# FUX_CDP_PORT=1\n",
+        "AWS_SECRET_ACCESS_KEY=hunter2\nexport FOXX_CDP_HOST='10.0.0.5'\n# FOXX_CDP_PORT=1\n",
         encoding="utf-8",
     )
     monkeypatch.chdir(tmp_path)
     module = _fresh()
     values = module._dotenv_values()
-    assert values == {"FUX_CDP_HOST": "10.0.0.5"}
+    assert values == {"FOXX_CDP_HOST": "10.0.0.5"}
     assert not any("hunter2" in str(v) for v in values.values())
 
 
 def test_the_dotenv_is_found_from_a_subdirectory(tmp_path, monkeypatch):
-    """`fux` is run from anywhere in the repo; the `.env` sits at its root."""
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
-    (tmp_path / ".env").write_text("FUX_CDP_PORT=9555\n", encoding="utf-8")
+    """`foxx` is run from anywhere in the repo; the `.env` sits at its root."""
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
+    (tmp_path / ".env").write_text("FOXX_CDP_PORT=9555\n", encoding="utf-8")
     deep = tmp_path / "docs" / "guides"
     deep.mkdir(parents=True)
     monkeypatch.chdir(deep)
-    monkeypatch.delenv("FUX_CDP_PORT", raising=False)
+    monkeypatch.delenv("FOXX_CDP_PORT", raising=False)
     module = _fresh()
     module.configure({})
     assert module.CDP_PORT == 9555
 
 
 def test_no_dotenv_at_all_is_not_an_error(tmp_path, monkeypatch):
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
     monkeypatch.chdir(tmp_path)
     module = _fresh()
     assert module._dotenv_values() == {}

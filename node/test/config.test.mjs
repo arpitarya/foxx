@@ -1,4 +1,4 @@
-/** The config readers — `.fux/config/tune.toml`, `.fux/config/output.toml`, `.fux/sources.yaml`.
+/** The config readers — `.foxx/config/tune.toml`, `.foxx/config/output.toml`, `.foxx/sources.yaml`.
  *  Run with `node --test` from `node/`.
  *
  * **These run with no Python at all**, which is the point: the differential arm
@@ -21,12 +21,12 @@ import { parseSources } from "../src/ingest/sourcelist.mjs";
 import { parseYamlSubset } from "../src/ingest/yamlsubset.mjs";
 import { sourcesFile, archivedDirSet } from "../src/ingest/gitdir.mjs";
 import { globMatch, isAlreadyText, PROSE_TYPES } from "../src/decode/registry.mjs";
-import { FuxError } from "../src/errors.mjs";
+import { FoxxError } from "../src/errors.mjs";
 
-/** A throwaway repo root with the given `.fux/` files. */
+/** A throwaway repo root with the given `.foxx/` files. */
 function repo(files) {
-  const root = mkdtempSync(join(tmpdir(), "fux-node-"));
-  mkdirSync(join(root, ".fux"), { recursive: true });
+  const root = mkdtempSync(join(tmpdir(), "foxx-node-"));
+  mkdirSync(join(root, ".foxx"), { recursive: true });
   for (const [rel, body] of Object.entries(files)) {
     const path = join(root, rel);
     mkdirSync(join(path, ".."), { recursive: true });
@@ -68,7 +68,7 @@ test("TOML: integer-ness survives, because `tune.py` refuses a float where it wa
 });
 
 test("TOML: a date is refused BY NAME, not mis-parsed as a subtraction", () => {
-  assert.throws(() => parseToml("d = 2026-09-12\n", "<t>"), /dates and times are not a fux value/);
+  assert.throws(() => parseToml("d = 2026-09-12\n", "<t>"), /dates and times are not a foxx value/);
 });
 
 test("TOML: the float-keys record is invisible to every consumer", () => {
@@ -81,8 +81,8 @@ test("TOML: the float-keys record is invisible to every consumer", () => {
 
 test("tune: an absent file is an error naming it, and --no-tune reads the template", () => {
   const root = repo({});
-  assert.throws(() => loadTune(root, { enabled: true }), /\.fux\/config\/tune\.toml is missing/);
-  const tuned = repo({ ".fux/config/tune.toml": tuneText({ ranking: { rerank_weight: 0.3 } }) });
+  assert.throws(() => loadTune(root, { enabled: true }), /\.foxx\/config\/tune\.toml is missing/);
+  const tuned = repo({ ".foxx/config/tune.toml": tuneText({ ranking: { rerank_weight: 0.3 } }) });
   assert.equal(loadTune(tuned, { enabled: true }).rerankWeight, 0.3);
   assert.equal(loadTune(tuned, { enabled: false }).rerankWeight, 0.0);
   rmSync(root, { recursive: true, force: true });
@@ -91,64 +91,64 @@ test("tune: an absent file is an error naming it, and --no-tune reads the templa
 
 test("tune: a missing key names its table and key, in tune.py's words", () => {
   const text = TUNE_TEMPLATE.split("\n").filter((l) => !l.startsWith("mined_weight")).join("\n");
-  const root = repo({ ".fux/config/tune.toml": text });
+  const root = repo({ ".foxx/config/tune.toml": text });
   assert.throws(() => loadTune(root, { enabled: true }), /\[ranking\] mined_weight is missing/);
-  assert.throws(() => loadTune(root, { enabled: true }), /fux doctor --fix/);
+  assert.throws(() => loadTune(root, { enabled: true }), /foxx doctor --fix/);
 });
 
 test("tune: an unknown table and an unknown key are REFUSALS, not shrugs", () => {
-  const a = repo({ ".fux/config/tune.toml": "[nope]\nx = 1\n" });
+  const a = repo({ ".foxx/config/tune.toml": "[nope]\nx = 1\n" });
   assert.throws(() => loadTune(a, { enabled: true }), /unknown table/);
-  const b = repo({ ".fux/config/tune.toml": "[ranking]\nrerank_weightt = 0.3\n" });
+  const b = repo({ ".foxx/config/tune.toml": "[ranking]\nrerank_weightt = 0.3\n" });
   assert.throws(() => loadTune(b, { enabled: true }), /unknown key/);
 });
 
 test("tune: the alpha.1 field spelling names its replacement", () => {
-  const root = repo({ ".fux/config/tune.toml": "[bm25f]\nheading_weight = 3.0\n" });
+  const root = repo({ ".foxx/config/tune.toml": "[bm25f]\nheading_weight = 3.0\n" });
   assert.throws(() => loadTune(root, { enabled: true }), /lost the `_weight` suffix/);
 });
 
 test("tune: [dense] names what happened to it", () => {
-  const root = repo({ ".fux/config/tune.toml": "[dense]\nmode = \"on\"\n" });
+  const root = repo({ ".foxx/config/tune.toml": "[dense]\nmode = \"on\"\n" });
   assert.throws(() => loadTune(root, { enabled: true }), /REMOVED on 2026-08-25/);
 });
 
 test("tune: a REMOVED key is named as removed, not reported as unknown", () => {
-  // All three document priors went on 2026-09-13 (W-151, W-152), and `fux
+  // All three document priors went on 2026-09-13 (W-151, W-152), and `foxx
   // setup` had written every one of them into the consumer's file.
   for (const key of ["superseded_weight", "archived_weight", "recency_half_life_days"]) {
-    const root = repo({ ".fux/config/tune.toml": `[ranking]\n${key} = 0.5\n` });
+    const root = repo({ ".foxx/config/tune.toml": `[ranking]\n${key} = 0.5\n` });
     assert.throws(() => loadTune(root, { enabled: true }), /REMOVED on 2026-09-13/, key);
   }
 });
 
 test("tune: a whole-number key refuses a float, exactly as tune.py does", () => {
-  const root = repo({ ".fux/config/tune.toml": tuneText({ graph: { iterations: "3.0" } }).replace('iterations = "3.0"', "iterations = 3.0") });
+  const root = repo({ ".foxx/config/tune.toml": tuneText({ graph: { iterations: "3.0" } }).replace('iterations = "3.0"', "iterations = 3.0") });
   assert.throws(() => loadTune(root, { enabled: true }), /must be a whole number/);
 });
 
 test("tune: semantic errors are COLLECTED, not reported one at a time", () => {
   const root = repo({
-    ".fux/config/tune.toml": tuneText({ ranking: { rerank_weight: -1, expand_weight: -2 } }),
+    ".foxx/config/tune.toml": tuneText({ ranking: { rerank_weight: -1, expand_weight: -2 } }),
   });
   try {
     loadTune(root, { enabled: true });
     assert.fail("expected a refusal");
   } catch (err) {
-    assert.ok(err instanceof FuxError);
+    assert.ok(err instanceof FoxxError);
     assert.match(err.message, /rerank_weight/);
     assert.match(err.message, /expand_weight/);
   }
 });
 
 test("tune: an unresolved merge conflict is named, not reported as bad TOML", () => {
-  const root = repo({ ".fux/config/tune.toml": "<<<<<<< HEAD\n[ranking]\n=======\n>>>>>>> x\n" });
+  const root = repo({ ".foxx/config/tune.toml": "<<<<<<< HEAD\n[ranking]\n=======\n>>>>>>> x\n" });
   assert.throws(() => loadTune(root, { enabled: true }), /unresolved merge conflict/);
 });
 
 test("tune: [priority] is sorted longest-key-first so the first match wins", () => {
   const root = repo({
-    ".fux/config/tune.toml": tuneText({ priority: { docs: 1.5, "docs/adr": 2.0 } }),
+    ".foxx/config/tune.toml": tuneText({ priority: { docs: 1.5, "docs/adr": 2.0 } }),
   });
   assert.deepEqual(loadTune(root, { enabled: true }).priority, [["docs/adr", 2.0], ["docs", 1.5]]);
 });
@@ -157,21 +157,21 @@ test("tune: [priority] is sorted longest-key-first so the first match wins", () 
 
 test("output: an ABSENT file is an error naming it; --no-output-config reads the template", () => {
   const root = repo({});
-  assert.throws(() => loadOutput(root, { enabled: true }), /\.fux\/config\/output\.toml is missing/);
+  assert.throws(() => loadOutput(root, { enabled: true }), /\.foxx\/config\/output\.toml is missing/);
   assert.equal(loadOutput(root, { enabled: false }).resolve("find", "top", null, { asJson: false }), template().resolve("find", "top", null, { asJson: false }));
 });
 
 test("output: a PRESENT file that omits a key REFUSES — it is the sole source", () => {
-  const root = repo({ ".fux/config/output.toml": "[cli]\nband = false\n" });
+  const root = repo({ ".foxx/config/output.toml": "[cli]\nband = false\n" });
   const cfg = loadOutput(root, { enabled: true });
   assert.equal(cfg.resolve("find", "band", null, { asJson: false }), false);
   assert.throws(() => cfg.resolve("find", "top", null, { asJson: false }), /\[cli\] top is missing/);
-  assert.throws(() => cfg.resolve("find", "top", null, { asJson: false }), /fux doctor --fix/);
+  assert.throws(() => cfg.resolve("find", "top", null, { asJson: false }), /foxx doctor --fix/);
 });
 
 test("output: the precedence chain is flag -> json.verb -> json -> verb -> cli", () => {
   const root = repo({
-    ".fux/config/output.toml":
+    ".foxx/config/output.toml":
       "[cli]\nband = false\ntop = 5\n[cli.find]\ntop = 7\n[cli.json]\nenabled = false\ntop = 9\n",
   });
   const cfg = loadOutput(root, { enabled: true });
@@ -181,26 +181,26 @@ test("output: the precedence chain is flag -> json.verb -> json -> verb -> cli",
 });
 
 test("output: a verb-only key is refused at the SHARED level, by name", () => {
-  const root = repo({ ".fux/config/output.toml": "[cli]\nhops = 3\n" });
+  const root = repo({ ".foxx/config/output.toml": "[cli]\nhops = 3\n" });
   assert.throws(() => loadOutput(root, { enabled: true }), /belongs to one verb only \(path\)/);
 });
 
 test("output: `[mcp]` inherits nothing from `[cli]`", () => {
-  const root = repo({ ".fux/config/output.toml": "[cli]\ntop = 9\n[mcp]\ntop = 3\n" });
+  const root = repo({ ".foxx/config/output.toml": "[cli]\ntop = 9\n[mcp]\ntop = 3\n" });
   assert.equal(loadOutput(root, { enabled: true }).resolveMcp("top"), 3);
 });
 
 test("output: `[mcp] band` is refused by name, with the reason", () => {
-  const root = repo({ ".fux/config/output.toml": "[mcp]\nband = true\n" });
+  const root = repo({ ".foxx/config/output.toml": "[mcp]\nband = true\n" });
   assert.throws(() => loadOutput(root, { enabled: true }), /UNCONDITIONAL, by name/);
 });
 
 test("output: `top = true` is refused — a bool is not a whole number", () => {
-  const root = repo({ ".fux/config/output.toml": "[cli]\ntop = true\n" });
+  const root = repo({ ".foxx/config/output.toml": "[cli]\ntop = true\n" });
   assert.throws(() => loadOutput(root, { enabled: true }), /must be a whole number/);
 });
 
-// -- .fux/sources.yaml (W-294) ------------------------------------------------
+// -- .foxx/sources.yaml (W-294) ------------------------------------------------
 
 test("sources: `#` starts a comment only at line start or after a space", () => {
   const { paths } = parseSources("paths:\n  include:\n    - docs\n    - work#notacomment\n    - a # yes\n", "<s>");
@@ -221,9 +221,9 @@ test("sources: typing is the schema's — `no`, `on`, `null`, `~`, `1.10`, `010`
   assert.deepEqual(paths.map((e) => e.value), ["010", "1.10", "no", "null", "on", "~"]);
 });
 
-test("sources: `!` names .fux/.fuxignore, a URL under paths names `urls:`", () => {
+test("sources: `!` names .foxx/.foxxignore, a URL under paths names `urls:`", () => {
   assert.throws(() => parseSources("paths:\n  include:\n    - '!work/golden'\n", "<s>"),
-    /<s>:3: `!work\/golden` starts with `!`.*\.fux\/\.fuxignore.*`\/work\/golden`/);
+    /<s>:3: `!work\/golden` starts with `!`.*\.foxx\/\.foxxignore.*`\/work\/golden`/);
   assert.throws(() => parseSources("paths:\n  include:\n    - !work\n", "<s>"), /<s>:3: `!` starts a YAML tag/);
   assert.throws(() => parseSources("paths:\n  include:\n    - https://x.org/a\n", "<s>"), /belongs under `urls:`/);
 });
@@ -281,35 +281,35 @@ test("decode: prose is referable and a decoded type is NOT", () => {
   assert.equal(isAlreadyText(root, "data/a.pdf"), false);
 });
 
-test("decode: `.fux/config/formats.toml` REPLACES the default when it is there", () => {
-  const root = repo({ ".fux/config/formats.toml": 'include = ["*.txt"]\n[decoders]\n".csv" = "csv"\n' });
+test("decode: `.foxx/config/formats.toml` REPLACES the default when it is there", () => {
+  const root = repo({ ".foxx/config/formats.toml": 'include = ["*.txt"]\n[decoders]\n".csv" = "csv"\n' });
   assert.equal(isAlreadyText(root, "a.txt"), true);
   assert.equal(isAlreadyText(root, "a.md"), false);   // not declared -> not prose here
   assert.deepEqual(PROSE_TYPES.includes("*.md"), true);
 });
 
 
-// -- fux.toml `[sources] sources_file` (W-294) --------------------------------
+// -- foxx.toml `[sources] sources_file` (W-294) --------------------------------
 
-test("sources_file: no fux.toml is no declaration — null, and nothing is archived", () => {
+test("sources_file: no foxx.toml is no declaration — null, and nothing is archived", () => {
   const root = repo({});
   assert.equal(sourcesFile(root), null);
   assert.equal(archivedDirSet(root).size, 0);
   rmSync(root, { recursive: true });
 });
 
-test("sources_file: a fux.toml without the key throws config.py's missing-key sentence", () => {
-  const root = repo({ "fux.toml": "[sources]\n" });
-  assert.throws(() => sourcesFile(root), (err) => err instanceof FuxError
+test("sources_file: a foxx.toml without the key throws config.py's missing-key sentence", () => {
+  const root = repo({ "foxx.toml": "[sources]\n" });
+  assert.throws(() => sourcesFile(root), (err) => err instanceof FoxxError
     && /\[sources\] sources_file is missing/.test(err.message)
-    && /fux doctor --fix/.test(err.message));
-  assert.throws(() => archivedDirSet(root), FuxError);
+    && /foxx doctor --fix/.test(err.message));
+  assert.throws(() => archivedDirSet(root), FoxxError);
   rmSync(root, { recursive: true });
 });
 
 test("sources_file: the retired `dirs_file` and `urls_file` are refused by name", () => {
   for (const key of ["dirs_file", "urls_file"]) {
-    const root = repo({ "fux.toml": `[sources]\nsources_file = ".fux/sources.yaml"\n${key} = "x"\n` });
+    const root = repo({ "foxx.toml": `[sources]\nsources_file = ".foxx/sources.yaml"\n${key} = "x"\n` });
     assert.throws(() => sourcesFile(root), new RegExp(`\\[sources\\] ${key} was replaced by \\[sources\\] sources_file`));
     rmSync(root, { recursive: true });
   }
@@ -317,7 +317,7 @@ test("sources_file: the retired `dirs_file` and `urls_file` are refused by name"
 
 test("sources_file: the configured manifest is the one read", () => {
   const root = repo({
-    "fux.toml": "[sources]\nsources_file = \"lists/s.yaml\"\n",
+    "foxx.toml": "[sources]\nsources_file = \"lists/s.yaml\"\n",
     "lists/s.yaml": "paths:\n  include:\n    - docs\n  archived:\n    - old\n",
   });
   assert.equal(sourcesFile(root), "lists/s.yaml");
@@ -325,11 +325,11 @@ test("sources_file: the configured manifest is the one read", () => {
   rmSync(root, { recursive: true });
 });
 
-test("sources_file: a leftover .fux/sources/dirs makes the archived set EMPTY, as Python's does", () => {
+test("sources_file: a leftover .foxx/sources/dirs makes the archived set EMPTY, as Python's does", () => {
   const root = repo({
-    "fux.toml": "[sources]\nsources_file = \".fux/sources.yaml\"\n",
-    ".fux/sources.yaml": "paths:\n  archived:\n    - old\n",
-    ".fux/sources/dirs": "old archived=true\n",
+    "foxx.toml": "[sources]\nsources_file = \".foxx/sources.yaml\"\n",
+    ".foxx/sources.yaml": "paths:\n  archived:\n    - old\n",
+    ".foxx/sources/dirs": "old archived=true\n",
   });
   assert.equal(archivedDirSet(root).size, 0);
   rmSync(root, { recursive: true });

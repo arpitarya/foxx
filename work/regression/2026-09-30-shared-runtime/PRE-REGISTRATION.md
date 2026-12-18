@@ -1,7 +1,7 @@
 ---
 type: Pre-registration
 name: shared-runtime
-description: "W-242 step 0 — frozen before any code: Node find/ask/answer wall time on fux, rung-01000 and rung-10000, before and after each of T0 (one read per shard), T1 (Node reads .fux/runtime/) and T2 (Node builds it). Endpoint wall time; stdout byte-identical on every cell; the plane byte-identical across builders."
+description: "W-242 step 0 — frozen before any code: Node find/ask/answer wall time on foxx, rung-01000 and rung-10000, before and after each of T0 (one read per shard), T1 (Node reads .foxx/runtime/) and T2 (Node builds it). Endpoint wall time; stdout byte-identical on every cell; the plane byte-identical across builders."
 run: 2026-09-30-shared-runtime
 item: W-242
 frozen: 2026-09-30
@@ -18,7 +18,7 @@ apply — nothing is scored per query.
 
 | label | what runs | built from |
 |---|---|---|
-| `base` | Node, today | `git archive 5aaf3969 node src/fux/constants.toml` into a scratch dir |
+| `base` | Node, today | `git archive 5aaf3969 node src/foxx/constants.toml` into a scratch dir |
 | `t0` | Node after Tier 0 | the tree at the T0 commit |
 | `t1-plane` | Node after Tier 1, with a fresh Python-built plane present | the tree at the T1 commit |
 | `t1-scan` | the same, with `--scan` (or no plane), so the scan is timed on the same code | same |
@@ -28,8 +28,8 @@ apply — nothing is scored per query.
 
 | corpus | query | where |
 |---|---|---|
-| `fux` | `rollback` | this repo |
-| `rung-01000` | `incident` | `fux-lab/scratch/shared-runtime/rung-01000` — a copy of the kept rung, re-ingested to `fux.index.v6` because the kept one is v5. The kept rung is not touched (L9 — never the playground; never a kept corpus) |
+| `foxx` | `rollback` | this repo |
+| `rung-01000` | `incident` | `foxx-lab/scratch/shared-runtime/rung-01000` — a copy of the kept rung, re-ingested to `foxx.index.v6` because the kept one is v5. The kept rung is not touched (L9 — never the playground; never a kept corpus) |
 | `rung-10000` | `incident` | same, `rung-10000` |
 
 | verb | argv |
@@ -44,7 +44,7 @@ tune off would time the one path this item does not change.
 
 ## The endpoint
 
-**Wall time of one whole `node fux.mjs …` process**, `time.perf_counter()`
+**Wall time of one whole `node foxx.mjs …` process**, `time.perf_counter()`
 around `subprocess.run`, per cell:
 
 - **warm** — the median of 7 runs, taken after the first.
@@ -69,14 +69,14 @@ re-run**, and both timings are kept.
    spies on the reader (item step 3). Not a timing.
 3. **T1 — the differential arm at 0 discordant**: `tools/differential/node_arm.py`
    on this repo, with a fresh plane present, then after `adversarial_corpus.py`
-   and `fux build`. Plus Node-plane = Node-scan = Python-plane on candidates,
+   and `foxx build`. Plus Node-plane = Node-scan = Python-plane on candidates,
    `(n, total_wlen, df)` and order, on this repo and rung-10000.
 4. **T1 — speed** is the compare doc's reopen-trigger (2), and nothing looser:
    if `t1-plane`'s warm median for `find` or `ask` is **not below** `t1-scan`'s
    on rung-01000 **or** rung-10000, the trigger has fired. The tier still
    ships, because its outputs are identical. The finding goes to Arpit and is
    not re-interpreted by whoever ran it.
-5. **T2 — byte-identity.** A Node-built and a Python-built `.fux/runtime/`,
+5. **T2 — byte-identity.** A Node-built and a Python-built `.foxx/runtime/`,
    `diff -r`, are identical on every file the build writes except
    `stamp.json`: every `DETERMINISTIC_FILES` member, every `postings/*.jsonl`
    and `*.idx`, every `anchors/*.json`. On this repo, rung-10000 and the

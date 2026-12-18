@@ -8,18 +8,18 @@ status: accepted
 date: 2026-08-19
 amended: 2026-09-15
 feature: the `extracted` ingest mode — the value in every committed record's `mode` property, and the contract it asserts
-owns: [src/fux/ingest/extract.py@b4e563b31a6f]
+owns: [src/foxx/ingest/extract.py@dd0c864849e3]
 laws: [L2, L3, L4, L5]
 ratifies: W-30
 timestamp: 2026-08-19T00:00:00Z
-content_sha: 77d775ffe78aa6f95af3dd7a0326a7e64a866cc4aedd56a27ca473fef5e90420
+content_sha: 7a4bdcd63d56934516a6afad8de8c3afe5ad961fec4e0415adf71722495a7e8d
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
 
 **Owns** — the components this record decides:
 
-- [`src/fux/ingest/extract.py`](../src/fux/ingest/extract.py) · file
+- [`src/foxx/ingest/extract.py`](../src/foxx/ingest/extract.py) · file
 
 <!-- COMPONENTS-END -->
 
@@ -27,7 +27,7 @@ content_sha: 77d775ffe78aa6f95af3dd7a0326a7e64a866cc4aedd56a27ca473fef5e90420
 
 ## §1 — For humans
 
-Every record Fux commits carries `"mode":"extracted"`. This record says what
+Every record Foxx commits carries `"mode":"extracted"`. This record says what
 that word promises: **everything in the record was taken from the document's own
 bytes, and nothing was invented.** Title, phrases, terms, per-field lengths,
 edges — each is a function of the file, computed by stdlib code, offline, with
@@ -35,7 +35,7 @@ no model anywhere in the path.
 
 That is why the mode is worth naming at all. `mode` is not documentation — it is
 a property in the committed wire format, sitting beside `meta` in every line of
-`.fux/index/*.jsonl`. A reader who sees `extracted` may rely on the whole chain:
+`.foxx/index/*.jsonl`. A reader who sees `extracted` may rely on the whole chain:
 same bytes in, same index out, no network, no model, no drift. **Every guarantee
 stated in the paper is stated for this mode and no other.**
 
@@ -85,7 +85,7 @@ shard itself is one record per line, unindented.
 
 ```json
 {
-  "_format": "fux.index.v2",   // the shard's first line, once per file
+  "_format": "foxx.index.v2",   // the shard's first line, once per file
   "analyzer": "v2",
   "tf_fields": ["body", "heading", "title", "path", "ctx"]
 }
@@ -98,8 +98,8 @@ shard itself is one record per line, unindented.
   "mode":    "extracted",
   "meta":    "plain",
   "mtime":   1787122917,
-  "title":   "Fux docs — knowledge bundle root",
-  "phrases": ["Fux docs — knowledge bundle root",
+  "title":   "Foxx docs — knowledge bundle root",
+  "phrases": ["Foxx docs — knowledge bundle root",
               "Core (read in this order)", "Decisions", "Build"],
   "terms":   {"0097ee914e37dedf": [1],
               "031b0e9051c7d6b4": [1],
@@ -129,15 +129,15 @@ and of nothing else:
   resolved unambiguously and `8` when a backtick path resolved only by basename.
 
 **Grade `6` — `INFERRED` — does not appear here and cannot**:
-[`ingest/edges.py`](../src/fux/ingest/edges.py) reserves it and states it is
+[`ingest/edges.py`](../src/foxx/ingest/edges.py) reserves it and states it is
 unused until the enriched tier. **That absence is the mode, visible in the
 bytes.**
 
 **And the guarantee it asserts** — same sources, same bytes:
 
 ```console
-$ sha1sum .fux/index/*.jsonl > /tmp/a && fux ingest >/dev/null \
-  && sha1sum .fux/index/*.jsonl > /tmp/b && diff /tmp/a /tmp/b && echo IDENTICAL
+$ sha1sum .foxx/index/*.jsonl > /tmp/a && foxx ingest >/dev/null \
+  && sha1sum .foxx/index/*.jsonl > /tmp/b && diff /tmp/a /tmp/b && echo IDENTICAL
 IDENTICAL
 ```
 
@@ -168,7 +168,7 @@ the committed value of the `mode` property.
 **2. `extracted` asserts a contract, not a label.** A record in this mode
 guarantees: every property is a pure function of the document's bytes, its path,
 the corpus's link structure and the two committed extraction limits in
-`.fux/config/tune.toml [index]` (decision 9); no model was consulted at any point; no network
+`.foxx/config/tune.toml [index]` (decision 9); no model was consulted at any point; no network
 was touched (L5's fenced paths fetch *bytes*, and extraction is still
 deterministic over them); the run is byte-reproducible.
 
@@ -271,12 +271,12 @@ pattern**. The golden ladder had the right formats and the wrong content: **1 of
 you a change it never triggers (SR-RS decision 23b).
 
 **9. `phrases` holds a document's first `max_phrases` headings, in document
-order, and the cap is committed configuration** — `.fux/config/tune.toml [index]
+order, and the cap is committed configuration** — `.foxx/config/tune.toml [index]
 max_phrases`, default **32** (Arpit, 2026-09-11; it was a hard-coded `12`).
 
 - **Display only.** `heading` tf and `flen` are built from **every** heading, so
-  the cap never hides a document from search; it bounds what `fux ask` can show
-  as `§` sections and what `fux answer --no-refer` prints. `tests/ingest/
+  the cap never hides a document from search; it bounds what `foxx ask` can show
+  as `§` sections and what `foxx answer --no-refer` prints. `tests/ingest/
   test_extract.py::test_the_cap_truncates_display_never_ranking` holds that.
 - **Why 32, measured on this repository's 563 markdown documents** (median 7
   headings, p95 19, p99 39, max 338). At **12**, 87 documents were truncated and
@@ -322,11 +322,11 @@ ingest produced one index hash.
 
 **Where this record's fixed values live — [L12](0014_LAW-12-values-live-in-config.md), W-225, 2026-09-27.**
 Each name below keeps its spelling in code and holds no literal: it is read from
-[`src/fux/constants.toml`](../src/fux/constants.toml), and a missing key stops the
+[`src/foxx/constants.toml`](../src/foxx/constants.toml), and a missing key stops the
 process naming it ([SR-CONSTANTS](0159_constants.md)). **The values are unchanged** —
 this moved where they are written, not what they are.
 
-- `src/fux/ingest/extract.py` — `RULES_VERSION` ← `[versions] extract_rules`
+- `src/foxx/ingest/extract.py` — `RULES_VERSION` ← `[versions] extract_rules`
 
 <!-- L12-VALUES-END -->
 
@@ -344,7 +344,7 @@ this moved where they are written, not what they are.
   (2026-09-14, W-166). Extracted mode's promise is that every field is *taken
   from* the document — which makes the rules in `extract.py` an input to the
   index exactly as the document's bytes are, and they were not in the key.
-  A changed rule reached an unchanged document only on `fux ingest --full`.
+  A changed rule reached an unchanged document only on `foxx ingest --full`.
   **Bump the constant in the same change as any edit that can move what this
   module returns**; `tests/ingest/test_extract_rules_version.py` fails a changed
   module whose constant did not move.
@@ -366,13 +366,13 @@ this moved where they are written, not what they are.
   intend: text that was body becomes heading. It is a **correctness fix to
   shipped behaviour**, not a new capability.
 - **`extract.py` belongs to this record**, out of SR-INGEST's claim on
-  `src/fux/ingest/`. Most specific wins. SR-INGEST keeps how ingest *runs*;
+  `src/foxx/ingest/`. Most specific wins. SR-INGEST keeps how ingest *runs*;
   this record owns what extraction *promises*.
-- ⚠ **`fux enrich` does not build the enriched mode, and the difference is
+- ⚠ **`foxx enrich` does not build the enriched mode, and the difference is
   easy to get backwards.** It plans and validates enrichment that a coding agent
   generates; the result is pinned text that ingest tokenizes into the `ctx`
   field, and the record it lands on stays `"mode": "extracted"` — correctly,
-  because **a pinned file is bytes fux read, not something fux inferred**.
+  because **a pinned file is bytes foxx read, not something foxx inferred**.
   the `enriched` mode ([SR-ENRICH](0137_enrich.md)) remains unbuilt.
 
 ### Alternatives considered
@@ -409,11 +409,11 @@ with the edge grades rather than sidestepping them.
 ### Reference (required)
 
 - The extractor —
-  [`src/fux/ingest/extract.py`](../src/fux/ingest/extract.py); the property
+  [`src/foxx/ingest/extract.py`](../src/foxx/ingest/extract.py); the property
   is written at both record sites in
-  [`run.py`](../src/fux/ingest/run.py).
+  [`run.py`](../src/foxx/ingest/run.py).
 - The reserved grade that must never appear —
-  [`src/fux/ingest/edges.py`](../src/fux/ingest/edges.py).
+  [`src/foxx/ingest/edges.py`](../src/foxx/ingest/edges.py).
 - Determinism, captured —
   [`work/regression/2026-08-18-ingest-and-index/`](../work/regression/2026-08-18-ingest-and-index/report.md) §4.
 - The fork and its matrix — **folded into this record above.** The compare doc
@@ -431,7 +431,7 @@ byte-identical shards, or if an `edges` entry ever carries grade `6` on an
 of the bytes.
 
 ⚠ **The condition is written against the bytes, not against a module path.** It
-once read *"before `src/fux/enrich/` exists"* — and when a module of that name
+once read *"before `src/foxx/enrich/` exists"* — and when a module of that name
 appeared for an unrelated feature, the condition read as a window that had
 already closed, which is the opposite of the truth. **A trip-wire keyed to a
 filename goes stale when the file is renamed; one keyed to a committed value
@@ -441,16 +441,16 @@ does not.**
 
 ```bash
 # 1. no mode value exists that this record has not ratified
-grep -oh '"mode":"[a-z]*"' .fux/index/*.jsonl | sort -u
+grep -oh '"mode":"[a-z]*"' .foxx/index/*.jsonl | sort -u
 # expect exactly: "mode":"extracted"
 
 # 1b. no inferred-grade edge on a deterministic record
-grep -c '"grade": *6' .fux/index/*.jsonl | grep -v ':0$'
+grep -c '"grade": *6' .foxx/index/*.jsonl | grep -v ':0$'
 # expect: no output
 
 # 2. the byte-reproducibility the name promises
-sha1sum .fux/index/*.jsonl > /tmp/a && fux ingest >/dev/null \
-  && sha1sum .fux/index/*.jsonl > /tmp/b && diff /tmp/a /tmp/b && echo OK
+sha1sum .foxx/index/*.jsonl > /tmp/a && foxx ingest >/dev/null \
+  && sha1sum .foxx/index/*.jsonl > /tmp/b && diff /tmp/a /tmp/b && echo OK
 ```
 
 ---
@@ -468,9 +468,9 @@ evidence.*
 
 **Code**
 
-- [`src/fux/ingest/edges.py`](../src/fux/ingest/edges.py)
-- [`src/fux/ingest/extract.py`](../src/fux/ingest/extract.py)
-- [`src/fux/ingest/run.py`](../src/fux/ingest/run.py)
+- [`src/foxx/ingest/edges.py`](../src/foxx/ingest/edges.py)
+- [`src/foxx/ingest/extract.py`](../src/foxx/ingest/extract.py)
+- [`src/foxx/ingest/run.py`](../src/foxx/ingest/run.py)
 - [`tests/ingest/test_extract.py`](../tests/ingest/test_extract.py)
 
 **Measured evidence**

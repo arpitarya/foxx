@@ -38,8 +38,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
-from fux.errors import FuxError  # noqa: E402
-from fux.acquire import refusals  # noqa: E402
+from foxx.errors import FoxxError  # noqa: E402
+from foxx.acquire import refusals  # noqa: E402
 
 
 def main(argv: list[str]) -> int:
@@ -51,7 +51,7 @@ def main(argv: list[str]) -> int:
     root, case_file = Path(argv[1]), Path(argv[2])
     try:
         rules = refusals.load(root)
-    except FuxError as exc:
+    except FoxxError as exc:
         print(f"rules: {exc}", file=sys.stderr)
         return 2
 

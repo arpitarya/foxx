@@ -10,7 +10,7 @@ timestamp: 2026-09-11T00:00:00Z
 
 # Analysis — the difference between *switched off* and *unreachable*
 
-**The diagnosis:** `fux doctor`'s `ranking priors` row says these knobs are
+**The diagnosis:** `foxx doctor`'s `ranking priors` row says these knobs are
 *"BUILT, WIRED AND SWITCHED OFF"*. For three of them that is the smaller half
 of the truth. **They are switched off AND there is nothing in this corpus for
 them to act on**, and those two facts have completely different remedies —
@@ -32,7 +32,7 @@ away satisfied.
 
 ## Specific improvements
 
-### 1. `fux doctor` should distinguish *off* from *unreachable* — it already has the data
+### 1. `foxx doctor` should distinguish *off* from *unreachable* — it already has the data
 
 The row already counts the documents each prior would act on. **It prints the
 count and draws no conclusion from a zero.**
@@ -40,7 +40,7 @@ count and draws no conclusion from a zero.**
 **Repro:**
 
 ```bash
-cd ~/my_programs/fux-playground && .venv/bin/fux doctor | grep "ranking priors"
+cd ~/my_programs/foxx-playground && .venv/bin/foxx doctor | grep "ranking priors"
 # "superseded_weight=1 (0 document(s) superseded by another document)"
 ```
 
@@ -63,7 +63,7 @@ checkable**, and nothing checks it.
 **Repro:**
 
 ```bash
-cd ~/my_programs/fux-playground
+cd ~/my_programs/foxx-playground
 grep -ril "supersede" docs/ | wc -l      # 3
 grep -rl "^supersedes:" docs/ | wc -l    # 0
 ```

@@ -28,13 +28,13 @@ import json as json_mod
 
 import pytest
 
-from fux.query import cmd_ask, run_query
-from fux.query.find import cmd_find
-from fux.query.confidence import BANDS, GROUNDED, NONE, PARTIAL, WEAK, Confidence, signals
+from foxx.query import cmd_ask, run_query
+from foxx.query.find import cmd_find
+from foxx.query.confidence import BANDS, GROUNDED, NONE, PARTIAL, WEAK, Confidence, signals
 DOC_COVERAGE_FLOOR = template_tune().doc_coverage_floor
 SEPARATION_FLOOR = template_tune().separation_floor
-from fux.text.tokenize import tokenize, tokenize_pairs
-from fux.store import content_sha, term_hash, write_index
+from foxx.text.tokenize import tokenize, tokenize_pairs
+from foxx.store import content_sha, term_hash, write_index
 
 N = 1000
 
@@ -100,7 +100,7 @@ def test_one_result_separates_PERFECTLY_rather_than_not_at_all():
 
     `top2` does not exist, so a naive `(top1 - top2)/top1` reads as `0.0` and
     the single unambiguous answer in the corpus is reported as the *least*
-    confident thing fux can return. Nothing competing with a result is the
+    confident thing foxx can return. Nothing competing with a result is the
     strongest separation there is.
     """
     block = _q("rollback", {"rollback": 3}, [7.5])
@@ -194,7 +194,7 @@ def test_every_band_is_in_BANDS_best_first():
 def test_missing_reports_the_word_the_USER_typed_not_the_stem():
     """`mTLS` analyzes to `mtl`, and reporting `mtl` is worse than silence.
 
-    A reader told *"`mtl` is not in this corpus"* cannot tell whether fux
+    A reader told *"`mtl` is not in this corpus"* cannot tell whether foxx
     misunderstood the question or the corpus really lacks the topic. This is
     why `analyzer.analyze_pairs` exists at all.
     """
@@ -318,7 +318,7 @@ def test_ask_json_carries_the_block_and_find_keeps_stdout_pipeable(
     """
     write_index(tmp_path, [_record()])
     write_config(tmp_path)
-    monkeypatch.setattr("fux.query.find_root", lambda: tmp_path)
+    monkeypatch.setattr("foxx.query.find_root", lambda: tmp_path)
 
     cmd_ask(_args(query="rollback pgbouncer", json=True, band=True))
     payload = json_mod.loads(capsys.readouterr().out)
@@ -346,7 +346,7 @@ def test_the_cli_emits_nothing_without_band_and_still_computes_it(
     """
     write_index(tmp_path, [_record()])
     write_config(tmp_path)
-    monkeypatch.setattr("fux.query.find_root", lambda: tmp_path)
+    monkeypatch.setattr("foxx.query.find_root", lambda: tmp_path)
 
     cmd_ask(_args(query="rollback pgbouncer", json=True, band=False))
     captured = capsys.readouterr()
@@ -374,7 +374,7 @@ def test_band_prints_at_grounded_too_once_it_is_asked_for(
     """
     write_index(tmp_path, [_record()])
     write_config(tmp_path)
-    monkeypatch.setattr("fux.query.find_root", lambda: tmp_path)
+    monkeypatch.setattr("foxx.query.find_root", lambda: tmp_path)
 
     cmd_find(_args(query="rollback", band=True))
     assert "confidence:" in capsys.readouterr().err
@@ -414,7 +414,7 @@ def test_a_question_whose_terms_scatter_across_documents_is_not_grounded():
     measures whether first place is clearly first, and a corpus of near-misses is
     decisive about its best near-miss.
     """
-    from fux.query.confidence import Confidence
+    from foxx.query.confidence import Confidence
 
     scattered = Confidence(
         coverage=1.0, separation=0.58, support=3,
@@ -430,7 +430,7 @@ def test_a_question_whose_terms_scatter_across_documents_is_not_grounded():
 
 def test_a_document_that_carries_the_whole_question_is_still_grounded():
     """The control. The new clause must not demote a real answer."""
-    from fux.query.confidence import Confidence
+    from foxx.query.confidence import Confidence
 
     whole = Confidence(
         coverage=1.0, separation=0.58, support=3,
@@ -446,7 +446,7 @@ def test_doc_coverage_defaults_to_not_demoting():
     signal defaulting to 'suspicious' would turn 'not computed' into 'not
     grounded' — a silent downgrade nobody chose.
     """
-    from fux.query.confidence import Confidence
+    from foxx.query.confidence import Confidence
 
     assert Confidence(1.0, 0.9, 2, "unverified", (), doc_coverage=1.0, separation_floor=template_tune().separation_floor, doc_coverage_floor=template_tune().doc_coverage_floor).doc_coverage == 1.0
     assert Confidence(1.0, 0.9, 2, "unverified", (), doc_coverage=1.0, separation_floor=template_tune().separation_floor, doc_coverage_floor=template_tune().doc_coverage_floor).band == GROUNDED
@@ -497,7 +497,7 @@ def test_a_zero_separation_floor_turns_the_weak_band_off_entirely():
     """Stated as a cost rather than clamped, per the standing rule on knobs.
 
     `separation < 0.0` is never true, so no answer is ever `weak`. That is a
-    legal setting and a loud one — it is the setting that makes fux quiet about
+    legal setting and a loud one — it is the setting that makes foxx quiet about
     not knowing, which is exactly what decision 7 feared.
     """
     block = _q("rollback procedure", {"rollback": 40, "procedure": 12},
@@ -529,12 +529,12 @@ def test_a_tuned_floor_cannot_reach_a_score_or_an_ordering(tmp_path, monkeypatch
 
     Confidence is computed FROM `rank()`'s output and handed to the caller;
     nothing downstream feeds back. Making the floors configurable must not have
-    opened a path from `.fux/config/tune.toml` into the result list.
+    opened a path from `.foxx/config/tune.toml` into the result list.
     """
     write_index(tmp_path, [_record(), _record(id="file:docs/b.md", loc="docs/b.md")])
     write_config(tmp_path)
     monkeypatch.chdir(tmp_path)
-    (tmp_path / ".fux" / "config").mkdir(parents=True, exist_ok=True)
+    (tmp_path / ".foxx" / "config").mkdir(parents=True, exist_ok=True)
 
     out_default: dict = {}
     base, _ = run_query(tmp_path, "rollback", 5, confidence_out=out_default, force_scan=True, use_tune=True)
@@ -559,13 +559,13 @@ def test_no_tune_recomputes_the_band_at_the_ENGINE_defaults():
     reset the floors, a repo could keep a slack `grounded` under the one flag
     that promises the engine's own answer.
     """
-    from fux.tune import load
+    from foxx.tune import load
     DEFAULT_TUNE = template_tune()
 
     import tempfile, pathlib
     with tempfile.TemporaryDirectory() as d:
         root = pathlib.Path(d)
-        (root / ".fux" / "config").mkdir(parents=True, exist_ok=True)
+        (root / ".foxx" / "config").mkdir(parents=True, exist_ok=True)
         (config_file(root, "tune")).write_text(
             "[confidence]\nseparation_floor = 0.9\n", encoding="utf-8"
         )
@@ -599,7 +599,7 @@ def test_weak_is_a_signal_not_a_refusal():
     here. It is `True` now, and the band, the floor it was judged under and
     `failed: ["separation"]` all still say precisely what they said — **a
     consumer that wants the old abstention has every byte it needs to implement
-    it, and fux no longer makes that choice on its behalf.**
+    it, and foxx no longer makes that choice on its behalf.**
     """
     block = _q("rollback procedure", {"rollback": 40, "procedure": 12}, [1.0, 0.98])
     assert block.band == WEAK
@@ -681,7 +681,7 @@ def test_a_zero_floor_silences_the_SIGNAL_and_that_is_now_the_whole_cost():
     **rewritten for W-214 rather than deleted, because its subject changed.**
 
     Between 2026-09-14 and 2026-09-22 this test's claim was that
-    `separation_floor = 0.0` stopped fux abstaining on separation. **That
+    `separation_floor = 0.0` stopped foxx abstaining on separation. **That
     sentence says nothing now**: nothing abstains on separation at any floor.
 
     What a zero floor still costs is real and is now the only thing it costs:
@@ -707,7 +707,7 @@ def test_a_zero_floor_silences_the_SIGNAL_and_that_is_now_the_whole_cost():
 
 def test_failed_names_which_gate_fired():
     """`failed` names the gate. ⚠ **Since W-214 that is not the same as naming
-    a refusal** — `separation` fires and fux answers anyway.
+    a refusal** — `separation` fires and foxx answers anyway.
 
     ⚠ **The shape lands with gate 1, before the gates that fill it.** W-176's
     eight measured gates each append a name here and change nothing else, so a

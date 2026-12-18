@@ -78,7 +78,7 @@ ratified**, so this build implements a spec rather than proposing one:
 
 | | layer | where | wins |
 |---|---|---|---|
-| 1 | **binding** | `.fux/formats.toml [meta]` | **over everything** |
+| 1 | **binding** | `.foxx/formats.toml [meta]` | **over everything** |
 | 2 | **claim** | the decoder's `META_FIELDS` | over the default |
 | 3 | **engine default** | `doc_id` · `id` · `aliases` → `title`; `tags` → `ctx` | — |
 

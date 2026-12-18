@@ -2,24 +2,24 @@
 """Build one ARM's own copy of a golden rung, ingested by that arm's own engine.
 
 **Why an arm gets its own corpus copy.** Two engines that write different index
-formats cannot share `.fux/`, and two analyzers that write different terms must
+formats cannot share `.foxx/`, and two analyzers that write different terms must
 not. The comparison is therefore **end to end** — the same document bytes,
 ingested → indexed → ranked → answered by each arm separately — which is the
 only shape in which *"v1 ranks this worse than v2"* means anything.
 [PRE-REG-BENCH-V1-VS-HEAD §1.1](../../work/benchmark/PRE-REGISTRATION-V1-VS-HEAD.md)
 states it for two arms; it holds for any number.
 
-🔴 **It never writes into `~/my_programs/fux-lab/corpora/golden/rung-*/`.** Those
+🔴 **It never writes into `~/my_programs/foxx-lab/corpora/golden/rung-*/`.** Those
 are the frozen rungs, and **`corpora/` is kept, not scratch** (Arpit,
 2026-09-12 — a 2026-08-20 wipe already cost a filed item its evidence). Copies
-land under `fux-lab/arms/runs/<arm>/<rung>/`, which is disposable by
+land under `foxx-lab/arms/runs/<arm>/<rung>/`, which is disposable by
 construction, and this script deletes and recreates one rather than re-using it:
 a copy that was ingested twice by two engines is not an arm, it is a mixture.
 
 **What it copies, and what it deliberately does not.** `seed/` and `ext/` come
-across byte for byte. `.git/`, `.fux/` and `fux.toml` do **not** — a fresh git
+across byte for byte. `.git/`, `.foxx/` and `foxx.toml` do **not** — a fresh git
 history is created so the arm's own `mtime` derivation runs, and the arm's own
-`fux setup` writes its own config, so **every default in it is that arm's**.
+`foxx setup` writes its own config, so **every default in it is that arm's**.
 `[bm25f] b` differing between arms *is* the arm, never a knob to equalise.
 
 ⚠ **The source declarations ARE held identical across arms** — `seed`,
@@ -35,7 +35,7 @@ mechanism does not read `mtime`, one stamp is both cheaper and more comparable,
 because every arm gets the same one.
 
     python3 tools/quality-controls/arm_corpus.py \\
-        --rung rung-01000 --arm v3 --fux /path/to/venv/bin/fux
+        --rung rung-01000 --arm v3 --foxx /path/to/venv/bin/foxx
 """
 
 from __future__ import annotations
@@ -46,7 +46,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-LAB = Path.home() / "my_programs" / "fux-lab"
+LAB = Path.home() / "my_programs" / "foxx-lab"
 CORPORA = LAB / "corpora" / "golden"
 RUNS = LAB / "arms" / "runs"
 
@@ -72,7 +72,7 @@ def run(cmd: list[str], cwd: Path, check: bool = True) -> subprocess.CompletedPr
     return p
 
 
-def build(rung: str, arm: str, fux: str, *, setup_args: list[str], ingest_args: list[str]) -> Path:
+def build(rung: str, arm: str, foxx: str, *, setup_args: list[str], ingest_args: list[str]) -> Path:
     src = CORPORA / rung
     if not src.is_dir():
         raise SystemExit(f"no rung at {src}")
@@ -87,39 +87,39 @@ def build(rung: str, arm: str, fux: str, *, setup_args: list[str], ingest_args: 
             shutil.copytree(src / part, dest / part)
 
     run(["git", "init", "-q", "-b", "main"], cwd=dest)
-    run(["git", "config", "user.name", "fux-lab"], cwd=dest)
-    run(["git", "config", "user.email", "lab@fux.example"], cwd=dest)
+    run(["git", "config", "user.name", "foxx-lab"], cwd=dest)
+    run(["git", "config", "user.email", "lab@foxx.example"], cwd=dest)
     run(["git", "add", "-A"], cwd=dest)
     run(["git", "commit", "-q", "-m", f"corpus: {rung}"], cwd=dest,
         check=True)
 
-    run([fux, "setup", *setup_args], cwd=dest)
-    (dest / ".fux" / "sources" / "dirs").write_text(
+    run([foxx, "setup", *setup_args], cwd=dest)
+    (dest / ".foxx" / "sources" / "dirs").write_text(
         DIRS if (dest / "ext").is_dir() else DIRS_SEED_ONLY, encoding="utf-8")
-    pii = dest / ".fux" / "config" / "pii.toml"
+    pii = dest / ".foxx" / "config" / "pii.toml"
     if not pii.exists():
         # HEAD refuses to run without one; v1.0.0 has no such concept and
         # ignores it. An empty file is the only value that means the same thing
         # to both, and writing it unconditionally keeps the arms' inputs equal.
         pii.touch()
 
-    skipped = run([fux, "ingest", "--list-skipped"], cwd=dest, check=False)
-    ingested = run([fux, "ingest", *ingest_args], cwd=dest)
+    skipped = run([foxx, "ingest", "--list-skipped"], cwd=dest, check=False)
+    ingested = run([foxx, "ingest", *ingest_args], cwd=dest)
     return dest, skipped.stdout, ingested.stdout + ingested.stderr
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--rung", required=True)
-    ap.add_argument("--arm", required=True, help="a name for this arm's tree under fux-lab/arms/runs/")
-    ap.add_argument("--fux", required=True, help="the engine binary for THIS arm")
+    ap.add_argument("--arm", required=True, help="a name for this arm's tree under foxx-lab/arms/runs/")
+    ap.add_argument("--foxx", required=True, help="the engine binary for THIS arm")
     ap.add_argument("--setup-args", default="--no-agents")
     ap.add_argument("--ingest-args", default="--full --no-progress",
                     help="v1.0.0 has no --no-fetch; HEAD needs --full across a format bump")
     args = ap.parse_args(argv)
 
     dest, skipped, out = build(
-        args.rung, args.arm, args.fux,
+        args.rung, args.arm, args.foxx,
         setup_args=args.setup_args.split(),
         ingest_args=args.ingest_args.split(),
     )

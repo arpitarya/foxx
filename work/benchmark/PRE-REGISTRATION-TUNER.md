@@ -1,11 +1,11 @@
 ---
 type: PreRegistration
 name: PRE-REG-BENCH-TUNER
-description: "Frozen before any number existed. Which shipped defaults in .fux/tune.toml, if any, are defensible — measured as a knob sweep on one engine where a generated suite selects a candidate, the hand-graded playground vetoes it, a latency fence prices it, and the default change itself remains an SR-TUNE amendment Arpit ratifies. Ids T0–T5."
+description: "Frozen before any number existed. Which shipped defaults in .foxx/tune.toml, if any, are defensible — measured as a knob sweep on one engine where a generated suite selects a candidate, the hand-graded playground vetoes it, a latency fence prices it, and the default change itself remains an SR-TUNE amendment Arpit ratifies. Ids T0–T5."
 timestamp: 2026-08-28T00:00:00Z
 ---
 
-# Benchmark — the knob sweep over `.fux/tune.toml`. Frozen before the run.
+# Benchmark — the knob sweep over `.foxx/tune.toml`. Frozen before the run.
 
 **Filed against W-97** ([`../../archive/../archive/open/W-97-tuner-knob-sweep.md`](../../archive/../archive/open/W-97-tuner-knob-sweep.md)).
 Two runs on 2026-08-28 found the same thing from two directions: **every
@@ -46,7 +46,7 @@ playground goldens and **broke two**, every break a query whose correct answer
 | leg | instrument | what it can say | what it cannot say |
 |---|---|---|---|
 | **gain** | the generated suite that *isolates* the knob | the machinery does its job at this value; the dose–response shape | that anyone benefits |
-| **veto** | the hand-graded playground (`fux-playground`, ~50 goldens on rank) | **this value breaks a golden a human wrote** — a deterministic count, bar **0** | that it *improves* anything: at `N = 50` no improvement can clear α (power ≈ 0.14) |
+| **veto** | the hand-graded playground (`foxx-playground`, ~50 goldens on rank) | **this value breaks a golden a human wrote** — a deterministic count, bar **0** | that it *improves* anything: at `N = 50` no improvement can clear α (power ≈ 0.14) |
 | **cost** | wall-clock and the differential law | this value is affordable and keeps `--fast ≡ --scan` | — |
 
 **The generated suite selects, the playground vetoes, the fence prices.** No leg
@@ -67,11 +67,11 @@ defaults (T0), not against those figures.
 
 **One arm: `HEAD` at the frozen sha, `pip install -e` into its own venv.**
 Every pass differs from the baseline in **exactly one key** of
-`.fux/tune.toml`, except T3, which differs in exactly the candidate set. A pass
+`.foxx/tune.toml`, except T3, which differs in exactly the candidate set. A pass
 that differs in two keys where one was declared is **void**.
 
-Defaults, read from [`src/fux/tune.py`](../../src/fux/tune.py) and
-[`src/fux/query/bm25f.py`](../../src/fux/query/bm25f.py):
+Defaults, read from [`src/foxx/tune.py`](../../src/foxx/tune.py) and
+[`src/foxx/query/bm25f.py`](../../src/foxx/query/bm25f.py):
 
 | table | key | default | in scope? |
 |---|---|---:|---|
@@ -86,7 +86,7 @@ Defaults, read from [`src/fux/tune.py`](../../src/fux/tune.py) and
 | `[graph]` `[refer]` `[priority]` | — | — | no — other metric planes / consumer data |
 
 **Why a sweep is cheap here, and the invariant that makes it so:** SR-TUNE's
-rule is that *changing any value in `tune.toml` leaves `.fux/index/`
+rule is that *changing any value in `tune.toml` leaves `.foxx/index/`
 byte-identical*. One ingest per corpus, then one query pass per knob value.
 **T0.b asserts the invariant on every pass** — a knob that moves the index is
 not a tune knob, and its passes are void.
@@ -99,11 +99,11 @@ not a tune knob, and its passes are void.
 - Corpora: the contested `t1200` (seed 12, and **seed 13 as the fresh-seed
   confirmation**) and the v1-vs-HEAD `t1000` (seed 12) — **regenerated
   byte-identical** from the lab's canonical generator, hashes recorded.
-- The playground at its committed state; its `.fux/tune.toml` overwritten per
-  pass and **restored** after; `.fux/index/` hash asserted unchanged per pass.
+- The playground at its committed state; its `.foxx/tune.toml` overwritten per
+  pass and **restored** after; `.foxx/index/` hash asserted unchanged per pass.
 - Scan path for every quality number. `--fast` appears only in T4, after the
   differential law is asserted **at the candidate value**.
-- No `.fux/enrich` anywhere. `archived_weight = 1.0` everywhere.
+- No `.foxx/enrich` anywhere. `archived_weight = 1.0` everywhere.
 - **Grids are fixed here and are not extended after a number exists.** A value
   outside the grid that "looks promising" is a new pre-registration.
 
@@ -119,7 +119,7 @@ are counts, not tests** — a broken hand-graded golden is a fact, not a sample.
 
 - **T0.a same-corpus repeat.** Baseline (all defaults) run twice on `t1200`
   seed 12 → rows **byte-identical**, or halt.
-- **T0.b index invariance.** `sha256` of `.fux/index/` before and after **every**
+- **T0.b index invariance.** `sha256` of `.foxx/index/` before and after **every**
   pass, on every corpus including the playground → identical, or that knob's
   passes are void and the run says the knob is not a tune knob.
 - **T0.c baseline is on record.** Playground per-query rows at defaults
@@ -147,7 +147,7 @@ are counts, not tests** — a broken hand-graded golden is a fact, not a sample.
 - 🔴 **`rerank_weight` moves TWO mechanisms, not one, and this leg is designed
   around the assumption that it moves one.** Since W-108 it also scales the
   refer plane's passage proximity — `refer()` takes it as a parameter and hands
-  it to `rescore()` ([`src/fux/refer/__init__.py`](../../src/fux/refer/__init__.py)) —
+  it to `rescore()` ([`src/foxx/refer/__init__.py`](../../src/foxx/refer/__init__.py)) —
   so a `target_first` gain at a candidate value is **not attributable to
   document reranking alone** on any endpoint that goes through `refer`.
   **What that changes here and what it does not:** T1.a and T1.c read `ask`
@@ -254,7 +254,7 @@ post-hoc, labelled so, and in no verdict.**
 
 ## 6. Out of scope, and what each needs before a `T6+` pre-registration
 
-| knob | why not now | what it needs (owed, generator work in `fux-lab/shared/generate/`) |
+| knob | why not now | what it needs (owed, generator work in `foxx-lab/shared/generate/`) |
 |---|---|---|
 | `k1`, `b` | contested clusters equalise **tf and length by construction** → zero headroom for the two things these knobs act on; the marker suite is saturated | a **`length`** cluster kind: equal tf, unequal length, exactly one target by a declared rule; `--selftest` asserts it |
 | `heading` weight | the control saturated at 100 % / 100 % (C4) | the rebuilt heading control with headroom — distractors also heading-matched |
@@ -277,7 +277,7 @@ pre-registration takes ids `T6+` and this document stays as it is.
 | 1 | Freeze this document; write the `HEAD` sha into §1; record `sha256` | in git before the first pass |
 | 2 | Regenerate `t1200` (seeds 12, 13) and `t1000` (seed 12) byte-identical | hashes match the filed runs, or halt |
 | 3 | **T0.a** same-corpus repeat at defaults | identical rows, or halt |
-| 4 | **T0.c** baselines: playground rows, contested rows, chain rows, `.fux/index/` hashes | rows filed before any knob pass |
+| 4 | **T0.c** baselines: playground rows, contested rows, chain rows, `.foxx/index/` hashes | rows filed before any knob pass |
 | 5 | T1.a grid on seed 12 · **T0.b** after every pass | index hash unchanged, or the knob is void |
 | 6 | T1.b select · T1.c on seed 13 · T1.d playground | rows as the run goes |
 | 7 | T2.a grid · T0.b · T2.b · T2.c · T2.d | as above |
@@ -296,7 +296,7 @@ pre-registration takes ids `T6+` and this document stays as it is.
       `goldens/queries.jsonl` and writes rows.
 - [x] **A `--tune` pass switch in `bench.py`** — **landed 2026-09-05.**
       `bench.py quality --tune TABLE.KEY=VALUE` (repeatable) writes
-      `.fux/tune.toml` into the work directory **before the warm-up**, so no
+      `.foxx/tune.toml` into the work directory **before the warm-up**, so no
       query in a row file was ever asked under a different setting, and
       **refuses to score if the committed index moved** — that is T0.b's
       invariant, enforced per pass rather than checked afterwards. Omitting

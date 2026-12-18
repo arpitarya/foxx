@@ -70,7 +70,7 @@
 <text x="62" y="536.5" font-size="10" fill="#4a5260">test_sr_freshness.py audits every</text>
 <text x="62" y="552.0" font-size="10" fill="#8a93a0">commit since records/RULE-SINCE; a</text>
 <text x="62" y="567.5" font-size="10" fill="#8a93a0">shallow clone gives it zero -- silent pass</text>
-<text x="62" y="591.0" font-size="10.5" fill="#4a5260" font-family="ui-monospace, Menlo, monospace">setup-fux py3.12 · extras dev</text>
+<text x="62" y="591.0" font-size="10.5" fill="#4a5260" font-family="ui-monospace, Menlo, monospace">setup-foxx py3.12 · extras dev</text>
 <text x="62" y="606.5" font-size="10.5" fill="#4a5260" font-family="ui-monospace, Menlo, monospace">pytest -q -n auto tests</text>
 <text x="62" y="622.0" font-size="10.5" fill="#8a93a0" font-family="ui-monospace, Menlo, monospace">--durations=10 --junitxml</text>
 <text x="62" y="645.5" font-size="10.5" fill="#14181f">on failure -&gt; pytest-annotate</text>
@@ -78,7 +78,7 @@
 <text x="338" y="499" font-size="12.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">e2e</text>
 <text x="568" y="499" font-size="10.5" fill="#3d6df2" font-weight="600" text-anchor="end">1 job</text>
 <text x="338" y="521" font-size="10.5" fill="#4a5260">the package as a user sees it</text>
-<text x="338" y="544.5" font-size="10.5" fill="#4a5260" font-family="ui-monospace, Menlo, monospace">setup-fux py3.12 · extras dev</text>
+<text x="338" y="544.5" font-size="10.5" fill="#4a5260" font-family="ui-monospace, Menlo, monospace">setup-foxx py3.12 · extras dev</text>
 <text x="338" y="560.0" font-size="10.5" fill="#4a5260" font-family="ui-monospace, Menlo, monospace">pytest -q -n auto tests_e2e</text>
 <text x="338" y="575.5" font-size="10.5" fill="#8a93a0" font-family="ui-monospace, Menlo, monospace">--durations=10 --junitxml</text>
 <text x="338" y="599.0" font-size="10.5" fill="#14181f">on failure -&gt; pytest-annotate</text>
@@ -86,7 +86,7 @@
 <text x="615" y="499" font-size="12.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">build</text>
 <text x="845" y="499" font-size="10.5" fill="#3d6df2" font-weight="600" text-anchor="end">1 job</text>
 <text x="615" y="517" font-size="10.5" fill="#8a93a0">node units · ladder · packaging</text>
-<text x="615" y="539" font-size="10.5" fill="#4a5260" font-family="ui-monospace, Menlo, monospace">setup-fux 3.12 · node 22 · extras ''</text>
+<text x="615" y="539" font-size="10.5" fill="#4a5260" font-family="ui-monospace, Menlo, monospace">setup-foxx 3.12 · node 22 · extras ''</text>
 <text x="615" y="554" font-size="10.5" fill="#4a5260" font-family="ui-monospace, Menlo, monospace">cd node &amp;&amp; node --test</text>
 <text x="615" y="569" font-size="10" fill="#8a93a0">  the Node pins (never node/test/)</text>
 <text x="615" y="584" font-size="10.5" fill="#4a5260" font-family="ui-monospace, Menlo, monospace">check-version-parity.py</text>
@@ -104,9 +104,9 @@
 <text x="1122" y="499" font-size="10.5" fill="#3d6df2" font-weight="600" text-anchor="end">10 jobs</text>
 <text x="892" y="521" font-size="10.5" fill="#4a5260">the differential arm, W-107 --</text>
 <text x="892" y="536.5" font-size="10.5" fill="#4a5260">Python and Node must rank the same</text>
-<text x="892" y="552.0" font-size="10.5" fill="#4a5260" font-family="ui-monospace, Menlo, monospace">setup-fux 3.12 · node 22 · extras ''</text>
-<text x="892" y="567.5" font-size="10.5" fill="#4a5260" font-family="ui-monospace, Menlo, monospace">fux build</text>
-<text x="892" y="583.0" font-size="10" fill="#8a93a0">  no .fux/runtime/ -&gt; Python has no</text>
+<text x="892" y="552.0" font-size="10.5" fill="#4a5260" font-family="ui-monospace, Menlo, monospace">setup-foxx 3.12 · node 22 · extras ''</text>
+<text x="892" y="567.5" font-size="10.5" fill="#4a5260" font-family="ui-monospace, Menlo, monospace">foxx build</text>
+<text x="892" y="583.0" font-size="10" fill="#8a93a0">  no .foxx/runtime/ -&gt; Python has no</text>
 <text x="892" y="598.5" font-size="10" fill="#8a93a0">  graph tier, Node does: 44/202</text>
 <text x="892" y="614.0" font-size="10" fill="#8a93a0">  discordant (SR-NODE-SEARCH d9)</text>
 <text x="892" y="629.5" font-size="10.5" fill="#4a5260" font-family="ui-monospace, Menlo, monospace">node_arm.py . \</text>
@@ -192,21 +192,21 @@
 <text x="442" y="1115.0" font-size="10.5" fill="#14181f" font-family="ui-monospace, Menlo, monospace">node --test</text>
 <text x="668" y="1115.0" font-size="10" fill="#8a93a0">shard 1 only -- the Node pins</text>
 <text x="428" y="1130.5" font-size="10.5" fill="#1d8a5e" font-weight="600">b</text>
-<text x="442" y="1130.5" font-size="10.5" fill="#14181f" font-family="ui-monospace, Menlo, monospace">fux build</text>
+<text x="442" y="1130.5" font-size="10.5" fill="#14181f" font-family="ui-monospace, Menlo, monospace">foxx build</text>
 <text x="668" y="1130.5" font-size="10" fill="#8a93a0">or Python has no graph tier</text>
 <text x="428" y="1146.0" font-size="10.5" fill="#1d8a5e" font-weight="600">c</text>
 <text x="442" y="1146.0" font-size="10.5" fill="#14181f" font-family="ui-monospace, Menlo, monospace">node_arm.py --shard i/3</text>
 <text x="668" y="1146.0" font-size="10" fill="#8a93a0">TRANSCRIPTION pass -- this repo</text>
 <text x="428" y="1161.5" font-size="10.5" fill="#1d8a5e" font-weight="600">d</text>
-<text x="442" y="1161.5" font-size="10.5" fill="#14181f" font-family="ui-monospace, Menlo, monospace">adversarial_corpus.py -&gt; fux build</text>
-<text x="668" y="1161.5" font-size="10" fill="#8a93a0">rewrites .fux/index/, so rebuild</text>
+<text x="442" y="1161.5" font-size="10.5" fill="#14181f" font-family="ui-monospace, Menlo, monospace">adversarial_corpus.py -&gt; foxx build</text>
+<text x="668" y="1161.5" font-size="10" fill="#8a93a0">rewrites .foxx/index/, so rebuild</text>
 <text x="428" y="1177.0" font-size="10.5" fill="#1d8a5e" font-weight="600">e</text>
 <text x="442" y="1177.0" font-size="10.5" fill="#14181f" font-family="ui-monospace, Menlo, monospace">node_arm.py --shard i/3</text>
 <text x="668" y="1177.0" font-size="10" fill="#8a93a0">again -- ties across U+FFFF</text>
 <text x="428" y="1192.5" font-size="10.5" fill="#1d8a5e" font-weight="600">f</text>
 <text x="442" y="1192.5" font-size="10.5" fill="#14181f" font-family="ui-monospace, Menlo, monospace">graph_arm.py</text>
 <text x="668" y="1192.5" font-size="10" fill="#8a93a0">shard 1 only -- N2, graph plane digest</text>
-<text x="428" y="1210" font-size="10" fill="#8a93a0">harness sets FUX_GRAPH_REBUILD=1: the arm never takes Node's graph.json read (d9)</text>
+<text x="428" y="1210" font-size="10" fill="#8a93a0">harness sets FOXX_GRAPH_REBUILD=1: the arm never takes Node's graph.json read (d9)</text>
 <rect x="898" y="908" width="238" height="320" rx="10" fill="#eaf7f0" stroke="#1d8a5e" stroke-width="1.6"/>
 <text x="914" y="933" font-size="12.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">full-verdict</text>
 <text x="1122" y="933" font-size="10.5" fill="#1d8a5e" font-weight="600" text-anchor="end">per cell</text>
@@ -233,7 +233,7 @@
 <text x="46" y="1378" font-size="11" fill="#9aa3af" font-weight="600" letter-spacing="1.1">4 - SHARED STEPS  --  .github/actions/, three composite actions</text>
 <line x1="46" y1="1388" x2="1136" y2="1388" stroke="#e4e4e0" stroke-width="1"/>
 <rect x="46" y="1398" width="352" height="134" rx="10" fill="#ffffff" stroke="#c9cfd8" stroke-width="1.4"/>
-<text x="62" y="1423" font-size="12.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">setup-fux</text>
+<text x="62" y="1423" font-size="12.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">setup-foxx</text>
 <text x="62" y="1445" font-size="10.5" fill="#4a5260">setup-python (pip cache) -&gt; setup-node if asked</text>
 <text x="62" y="1460" font-size="10.5" fill="#4a5260">-&gt; pip install -e .[extras]   (extras '' = the bare engine)</text>
 <text x="62" y="1475" font-size="10.5" fill="#8a93a0">inputs: python (L7 floor 3.12) · node (L8 floor 22, '' = none)</text>
@@ -293,20 +293,20 @@
 <circle cx="292" cy="1770" r="11" fill="#c9cfd8"/>
 <text x="292" y="1774" font-size="11.5" fill="#4a5260" font-weight="600" text-anchor="middle">2</text>
 <text x="312" y="1774" font-size="11.5" fill="#14181f" font-weight="600">Every version site must agree</text>
-<text x="312" y="1789" font-size="10" fill="#4a5260" font-family="ui-monospace, Menlo, monospace">check-version-parity.py -- src/fux/__init__.py + Node's three copies</text>
+<text x="312" y="1789" font-size="10" fill="#4a5260" font-family="ui-monospace, Menlo, monospace">check-version-parity.py -- src/foxx/__init__.py + Node's three copies</text>
 <rect x="272" y="1798" width="540" height="36" rx="8" fill="#fff4ec" stroke="#c2410c" stroke-width="1.2" stroke-dasharray="3 2"/>
 <circle cx="292" cy="1810" r="11" fill="#c2410c"/>
 <text x="292" y="1814" font-size="11.5" fill="#ffffff" font-weight="600" text-anchor="middle">3</text>
 <text x="312" y="1814" font-size="11.5" fill="#14181f" font-weight="600">Release tag must match the package</text>
-<text x="312" y="1829" font-size="10" fill="#4a5260">v$tag == fux.__version__ -- else skip-existing would "publish" nothing, green</text>
+<text x="312" y="1829" font-size="10" fill="#4a5260">v$tag == foxx.__version__ -- else skip-existing would "publish" nothing, green</text>
 <circle cx="292" cy="1850" r="11" fill="#c9cfd8"/>
 <text x="292" y="1854" font-size="11.5" fill="#4a5260" font-weight="600" text-anchor="middle">4</text>
 <text x="312" y="1854" font-size="11.5" fill="#14181f" font-weight="600">Bundle the Node read plane -- ONCE</text>
-<text x="312" y="1869" font-size="10" fill="#4a5260" font-family="ui-monospace, Menlo, monospace">PYTHONPATH=src python -m fux.store.nodebundle node node/dist</text>
+<text x="312" y="1869" font-size="10" fill="#4a5260" font-family="ui-monospace, Menlo, monospace">PYTHONPATH=src python -m foxx.store.nodebundle node node/dist</text>
 <circle cx="292" cy="1890" r="11" fill="#c9cfd8"/>
 <text x="292" y="1894" font-size="11.5" fill="#4a5260" font-weight="600" text-anchor="middle">5</text>
 <text x="312" y="1894" font-size="11.5" fill="#14181f" font-weight="600">The bundle's version is the engine's</text>
-<text x="312" y="1909" font-size="10" fill="#4a5260" font-family="ui-monospace, Menlo, monospace">check-version-parity.py --with-bundle node/dist/fux.mjs</text>
+<text x="312" y="1909" font-size="10" fill="#4a5260" font-family="ui-monospace, Menlo, monospace">check-version-parity.py --with-bundle node/dist/foxx.mjs</text>
 <circle cx="292" cy="1930" r="11" fill="#c9cfd8"/>
 <text x="292" y="1934" font-size="11.5" fill="#4a5260" font-weight="600" text-anchor="middle">6</text>
 <text x="312" y="1934" font-size="11.5" fill="#14181f" font-weight="600">upload-artifact  node-bundle</text>
@@ -331,7 +331,7 @@
 <text x="862" y="1810.5" font-size="10.5" fill="#8a93a0">npm's trusted publisher names the SAME env</text>
 <text x="862" y="1826.0" font-size="10.5" fill="#4a5260">checkout -&gt; setup-node 22, registry npmjs</text>
 <text x="862" y="1841.5" font-size="10.5" fill="#4a5260">download node-bundle -- never rebuild</text>
-<text x="862" y="1857.0" font-size="10.5" fill="#4a5260">assert fux.mjs, package.json,</text>
+<text x="862" y="1857.0" font-size="10.5" fill="#4a5260">assert foxx.mjs, package.json,</text>
 <text x="862" y="1872.5" font-size="10.5" fill="#4a5260">mcp-tools.json, README; no src/ (L10)</text>
 <text x="862" y="1888.0" font-size="10.5" fill="#4a5260">npm i -g npm@latest  (&gt;= 11.5.1, OIDC floor)</text>
 <text x="862" y="1903.5" font-size="10.5" fill="#4a5260" font-family="ui-monospace, Menlo, monospace">npm publish --provenance</text>
@@ -343,7 +343,7 @@
 <path d="M832,1662 L832,1802 L840,1802" fill="none" stroke="#1d8a5e" stroke-width="1.6" marker-end="url(#g)" stroke-linejoin="round"/>
 <rect x="814.0" y="1724" width="40" height="17" rx="5" fill="#fcfcfb" stroke="none"/>
 <text x="834" y="1736" font-size="10.5" fill="#626b78" text-anchor="middle">needs</text>
-<text x="846" y="2044" font-size="10" fill="#8a93a0">Both publish fux-engine. Both trusted</text>
+<text x="846" y="2044" font-size="10" fill="#8a93a0">Both publish foxx. Both trusted</text>
 <text x="846" y="2058" font-size="10" fill="#8a93a0">publishers are bound to the file NAME</text>
 <text x="846" y="2072" font-size="10" fill="#8a93a0">publish.yml -- rename it and the next</text>
 <text x="846" y="2086" font-size="10" fill="#8a93a0">release fails at the registry (d13).</text>
@@ -365,7 +365,7 @@
 <text x="338" y="2245.0" font-size="10.5" fill="#4a5260">the runner's libm, not a diff.</text>
 <rect x="599" y="2136" width="260" height="126" rx="10" fill="#f3f4f2" stroke="#8a93a0" stroke-width="1.4"/>
 <text x="615" y="2161" font-size="12.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">the golden corpus</text>
-<text x="615" y="2183" font-size="10.5" fill="#4a5260">local-only, in fux-lab.</text>
+<text x="615" y="2183" font-size="10.5" fill="#4a5260">local-only, in foxx-lab.</text>
 <text x="615" y="2198.5" font-size="10.5" fill="#4a5260" font-family="ui-monospace, Menlo, monospace">just golden-score</text>
 <text x="615" y="2214.0" font-size="10.5" fill="#4a5260">Arpit's own shell only --</text>
 <text x="615" y="2229.5" font-size="10.5" fill="#4a5260">no agent, no CI (L11).</text>
@@ -378,6 +378,6 @@
 <text x="892" y="2229.5" font-size="10.5" fill="#4a5260">tree is invisible to every</text>
 <text x="892" y="2245.0" font-size="10.5" fill="#8a93a0">mechanism above (LESSONS.md)</text>
 <line x1="46" y1="2292" x2="1136" y2="2292" stroke="#e4e4e0" stroke-width="1"/>
-<text x="46" y="2308" font-size="10.5" fill="#8a93a0">Drawn from the code, 2026-10-05 (3.0.0-alpha.10). .github/workflows/{ci,publish,log-probe}.yml · .github/actions/{setup-fux,pytest-annotate,full-verdict}/action.yml · .github/branch-protection.json · justfile.</text>
+<text x="46" y="2308" font-size="10.5" fill="#8a93a0">Drawn from the code, 2026-10-05 (3.0.0-alpha.10). .github/workflows/{ci,publish,log-probe}.yml · .github/actions/{setup-foxx,pytest-annotate,full-verdict}/action.yml · .github/branch-protection.json · justfile.</text>
 <text x="46" y="2322" font-size="10.5" fill="#8a93a0">SR-WORK-RELEASE d10, d13, d14 (records/0063_WORK-release.md) · SR-NODE-SEARCH d9, d14 (records/0153_node-search.md). What the arm compares: architecture-two-readers.svg.</text>
 </svg>

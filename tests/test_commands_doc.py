@@ -1,4 +1,4 @@
-"""Law L17 — every fux command is documented, and the documentation is maintained.
+"""Law L17 — every foxx command is documented, and the documentation is maintained.
 
 [SR-LAW-17](../records/0019_LAW-17-the-docs-are-maintained.md). Four checks, each
 the mechanical half of one decision:
@@ -62,7 +62,7 @@ def test_every_verb_has_examples_and_every_example_parses():
         for line in lines:
             command = line.split("#", 1)[0].split(">", 1)[0].strip()
             argv = shlex.split(command)
-            assert argv[:2] == ["fux", verb], f"{line!r} is listed under `{verb}`"
+            assert argv[:2] == ["foxx", verb], f"{line!r} is listed under `{verb}`"
             err = io.StringIO()
             try:
                 with contextlib.redirect_stderr(err):
@@ -81,7 +81,7 @@ def test_every_verb_is_placed_in_a_group():
 
 def test_the_handbook_names_every_verb():
     text = HANDBOOK.read_text(encoding="utf-8")
-    missing = [v for v in _verbs(_gen()) if not re.search(r"<td><code>fux " + re.escape(v) + r"\b", text)]
+    missing = [v for v in _verbs(_gen()) if not re.search(r"<td><code>foxx " + re.escape(v) + r"\b", text)]
     assert not missing, (
         f"docs/handbook.html's command tables have no row for {missing}. Add one in the same "
         "change that added the verb (law L17)."

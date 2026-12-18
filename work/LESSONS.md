@@ -26,7 +26,7 @@ record is the rule and this file is the anecdote that motivated it.
 `3.0.0-alpha.3` shipped while the only red on `main` was a stale golden ladder,
 named as "known red" in the release commit and treated as harmless. Rebuilding
 the ladder let the jobs run further, and that exposed **two real bugs that had
-been red all along**. On macOS, `fux serve` never came up: the stdlib's
+been red all along**. On macOS, `foxx serve` never came up: the stdlib's
 `server_bind` does a reverse-DNS lookup before it listens. On Windows, a test
 imported an ES module by bare `D:\` path. Neither shows on a Mac laptop. **A
 failing step ends its job, so everything after it is unmeasured, not green.**
@@ -293,7 +293,7 @@ through `tail`. `tail` is for a run you expect to pass.
 times, `--tb=long`, redirected to `e2e-1.txt`/`-2`/`-3`. Run 2 failed and said:
 
 ```
-fatal: unable to stat '.fux/index/ad.jsonl.tmp': No such file or directory
+fatal: unable to stat '.foxx/index/ad.jsonl.tmp': No such file or directory
 ```
 
 🔴 **Which is the race W-182 had captured in a throwaway repository an hour
@@ -384,12 +384,12 @@ tree, not a commit.** To know whether HEAD is consistent you have to look at
 HEAD — `git worktree add --detach <tmp> HEAD` and run the gates there.
 
 ⚠ **And that trick has a hole that must be known before it is trusted.** An
-editable install points `import fux` at the **main** tree's `src/`, so a run
+editable install points `import foxx` at the **main** tree's `src/`, so a run
 inside a detached worktree tests HEAD's *documents* and the live tree's *code*:
 
 ```
-$ cd <worktree> && python -c "import fux; print(fux.__file__)"
-/Users/.../fux/src/fux/__init__.py      # the MAIN tree, not this one
+$ cd <worktree> && python -c "import foxx; print(foxx.__file__)"
+/Users/.../foxx/src/foxx/__init__.py      # the MAIN tree, not this one
 ```
 
 **So it isolates the docs, records and registry gates reliably, and the
@@ -421,7 +421,7 @@ which is the honest half.**
   `unverified`*. **Assert the rendered line**, because asserting the fields is
   what let it ship.
 - **A pre-registered rule is worth more when it fires against you.**
-  `fux inspect`'s headline check, self-retrieval, reads **1.000 on every golden
+  `foxx inspect`'s headline check, self-retrieval, reads **1.000 on every golden
   rung and 1.000 on forty copies of one runbook**. The rule said a floor that
   cannot separate a healthy corpus from a bad one is dropped to descriptive, so
   it was — and the alternative was a check that reads `ok` on every corpus
@@ -463,7 +463,7 @@ which is the honest half.**
   it protects the *difference*, never the absolute number.
 - **So: say what you are running, and when, to anyone sharing the machine.** It
   is the only thing that worked. Recorded in
-  [SETUP-BENCHMARK](setup/fux-benchmark.md) standing rule 0a as an
+  [SETUP-BENCHMARK](setup/foxx-benchmark.md) standing rule 0a as an
   **unguarded** gap, because it is one, and as
   [SR-WORK-SESSION](../records/0060_WORK-session.md) decision 12.
 - **Concurrent sessions commit, too.** A peer committed a fix to code this
@@ -480,7 +480,7 @@ which is the honest half.**
   terms**, so top-128 was a **no-op for 97 %+ of documents**. **Always report
   the fraction of the population a treatment actually touched**; an aggregate
   delta of zero over an untreated population is not evidence.
-  ✅ **This one got an instrument on 2026-09-14**: `fux inspect`'s vocabulary
+  ✅ **This one got an instrument on 2026-09-14**: `foxx inspect`'s vocabulary
   percentiles are that fraction, computed for any corpus in one command
   ([SR-INSPECT](../records/0156_inspect.md)).
 - **Recompute statistics over the pruned index, never borrow them.** `df`, `n`

@@ -12,9 +12,9 @@ that counts.
 
 ## 1. The question
 
-`src/fux/refer/assemble.py` packs citations into a byte budget **greedy by
+`src/foxx/refer/assemble.py` packs citations into a byte budget **greedy by
 score-per-byte**, with a floor that seats the single best-scoring passage
-first. SR-REFER's veto condition 2: *"a measured hit-rate on real Fux
+first. SR-REFER's veto condition 2: *"a measured hit-rate on real Foxx
 workloads shows [the assembler] no better than plain top-k with truncation —
 then take the simpler code."* This has never been measured.
 
@@ -45,8 +45,8 @@ rest span from "one short passage" to "generous."
 ## 5. The two conditions
 
 - **SINGLE** — one candidate document per query, because
-  `src/fux/query/refer_answer.py` calls `refer()` with **exactly one**
-  candidate (`[(doc_id, loc, sha)]`) — this is what `fux answer` actually
+  `src/foxx/query/refer_answer.py` calls `refer()` with **exactly one**
+  candidate (`[(doc_id, loc, sha)]`) — this is what `foxx answer` actually
   ships today.
 - **MULTI** — 3 candidate documents per query (the correct one plus 2
   plausible-but-wrong ones from the same team/topic), because the general
@@ -56,7 +56,7 @@ rest span from "one short passage" to "generous."
 
 ## 6. The corpus and queries
 
-The `graph-acceptance` fux-lab corpus (66 documents, committed generator,
+The `graph-acceptance` foxx-lab corpus (66 documents, committed generator,
 seed `20260822`) — the same corpus [W-57](../../work/open/W-57-graph-lane-acceptance.md)
 measured against. 5 queries for SINGLE, 3 for MULTI, chosen for topic
 diversity (a supersession pair, a runbook, a policy area, an onboarding
@@ -94,6 +94,6 @@ stated, defensible line drawn before the data existed.
 ## Reproduce
 
 ```bash
-cd ~/my_programs/fux-lab/graph-acceptance   # the corpus this sweep reuses
+cd ~/my_programs/foxx-lab/graph-acceptance   # the corpus this sweep reuses
 python3 budget_sweep.py out.json            # committed alongside this file
 ```

@@ -21,7 +21,7 @@ work item. Ask me if there are any blockers."*
 > Rust analyzer where a wheel exists, Python's kept for the fallback, a
 > differential test between them (re-recommended after R2 = b) · **R6 = a**
 > `fancy-regex` where needed · **R7 = a** runtime build in Rust, Node's and
-> Python's builders kept and held equal · **R8 = a** a new `fux-native`
+> Python's builders kept and held equal · **R8 = a** a new `foxx-native`
 > distribution. ⚠ **So "Python replaced" means Rust is the ingest engine
 > wherever a wheel exists; Python's ingest is no longer developed for speed but
 > is not deleted.** Where the text below says *deleted at cutover* or *one
@@ -34,8 +34,8 @@ per-phase timings, the language survey, the prototype) and does not repeat it.
 
 ## Recommendation, first
 
-- **Shape:** one Rust crate, `fux-native`, shipped as a PyO3 extension module in
-  pre-built wheels. `fux ingest` stays the same command; its whole pipeline —
+- **Shape:** one Rust crate, `foxx-native`, shipped as a PyO3 extension module in
+  pre-built wheels. `foxx ingest` stays the same command; its whole pipeline —
   walk, stat cache, decode of the built-in text formats, redaction, analysis,
   edges, git priors, records, shards, register, runtime build — runs in Rust.
   Python keeps argument parsing and the call into the module.
@@ -45,9 +45,9 @@ per-phase timings, the language survey, the prototype) and does not repeat it.
 - **Python ingest is deleted at cutover.** Its last output on every rung is
   frozen first as a committed byte oracle, so "Rust ≡ the engine it replaced"
   stays testable after the Python code is gone.
-- **Python decoders stay Python, except JSON.** `.fux/decoders/*.py` and the
+- **Python decoders stay Python, except JSON.** `.foxx/decoders/*.py` and the
   decoder packages (pdf, sheet, office, html…) are called back from Rust through
-  PyO3. JSON is ported, because it is ~39 % of fux's own corpus (§3 hazard 7).
+  PyO3. JSON is ported, because it is ~39 % of foxx's own corpus (§3 hazard 7).
   Porting any other package is a later, per-package choice.
 - **One analyzer for Python.** The query side calls the same Rust analyzer, so
   ingest and query cannot drift; Node keeps its own twin, held by the parity
@@ -59,18 +59,18 @@ per-phase timings, the language survey, the prototype) and does not repeat it.
 
 ## 1 · What "the ingest part" is today
 
-The `fux ingest` command touches far more than `src/fux/ingest/`. Python lines
+The `foxx ingest` command touches far more than `src/foxx/ingest/`. Python lines
 on the path, counted 2026-10-26 (a count of what exists, **not** a port
 estimate):
 
 | area | lines | layer | on the hot path because |
 |---|---:|---|---|
-| `src/fux/ingest/` | 4 350 | writer | the run, extract, edges, priors, register, queue |
-| `src/fux/text/` | 1 842 | core | analyzer, stemmer, tokenizer, identifiers, chunker — **shared with query** |
-| `src/fux/acquire/` (walk, pii, gitdir, sources, fuxignore, types, yaml subset) | ~4 900 | core | what is a document, redaction, git commit times |
-| `src/fux/decode/` (registry + markdown ext) | ~1 300 | core | built-in decoding, the plugin gate |
-| `src/fux/store/` (format, canonical, writer, pack, reader) | ~900 | core | term hash, content sha, canonical JSON, shards |
-| `src/fux/derive/` | 1 825 | reader | the `.fux/runtime/` build — rebuilt in full after every ingest |
+| `src/foxx/ingest/` | 4 350 | writer | the run, extract, edges, priors, register, queue |
+| `src/foxx/text/` | 1 842 | core | analyzer, stemmer, tokenizer, identifiers, chunker — **shared with query** |
+| `src/foxx/acquire/` (walk, pii, gitdir, sources, foxxignore, types, yaml subset) | ~4 900 | core | what is a document, redaction, git commit times |
+| `src/foxx/decode/` (registry + markdown ext) | ~1 300 | core | built-in decoding, the plugin gate |
+| `src/foxx/store/` (format, canonical, writer, pack, reader) | ~900 | core | term hash, content sha, canonical JSON, shards |
+| `src/foxx/derive/` | 1 825 | reader | the `.foxx/runtime/` build — rebuilt in full after every ingest |
 | **total** | **~15 000** | | |
 
 **URL ingest is out of this scope:** fetching (`acquire/urlsrc.py`, the http and
@@ -80,23 +80,23 @@ the Rust pipeline through the acquired plane.
 ## 2 · The shape
 
 ```
-fux ingest (Python: parse args, load nothing else)
+foxx ingest (Python: parse args, load nothing else)
    │
    ▼
-fux_native.ingest(root)                         ← Rust, GIL released
-   ├─ config: fux.toml + .fux/config/*.toml + constants.toml (L12: no defaults in code)
+foxx_native.ingest(root)                         ← Rust, GIL released
+   ├─ config: foxx.toml + .foxx/config/*.toml + constants.toml (L12: no defaults in code)
    ├─ walk + stat cache ── unchanged file? → carry its record, never read it
    ├─ decode ── built-in text formats in Rust
-   │            └─ any other suffix → Python callback (plugin package or .fux/decoders/)
+   │            └─ any other suffix → Python callback (plugin package or .foxx/decoders/)
    ├─ redact (pii.toml) ─ analyze ─ edges ─ priors (git, incremental)
    ├─ records → 256 shards, built in parallel, emitted in shard order (L4)
-   ├─ REGISTER, .fuxignore blocks, enrich queue
-   └─ .fux/runtime/ build
+   ├─ REGISTER, .foxxignore blocks, enrich queue
+   └─ .foxx/runtime/ build
 ```
 
-- **Distribution:** a new PyPI name `fux-native`, platform wheels, depended on by
-  `fux-core`. `fux-core`, `fux-reader`, `fux-writer` and `fux-engine` stay
-  pure-Python wheels; only `fux-native` carries per-platform binaries.
+- **Distribution:** a new PyPI name `foxx-native`, platform wheels, depended on by
+  `foxx-core`. `foxx-core`, `foxx-reader`, `foxx-writer` and `foxx` stay
+  pure-Python wheels; only `foxx-native` carries per-platform binaries.
 - **Determinism (L4):** documents sorted by id before anything is assigned;
   work partitioned by shard; nothing ordered by which thread finished first;
   `BTreeMap`/sorted vectors, never iteration over a hash map. Byte-identical
@@ -110,7 +110,7 @@ fux_native.ingest(root)                         ← Rust, GIL released
 ## 3 · Hazards found while mapping
 
 1. 🔴 **The PII rules are written in Python's regex dialect, and Rust's
-   `regex` crate cannot compile them.** fux's own shipped `pii.toml` template
+   `regex` crate cannot compile them.** foxx's own shipped `pii.toml` template
    uses look-behind, look-ahead and back-references (`(?<![0-9][\s-])`,
    `(?!000|666|9[0-9]{2})`, `\1`). `regex` supports none of those, by design.
    `fancy-regex` does, delegating the easy parts to `regex` — but gives **no
@@ -131,14 +131,14 @@ fux_native.ingest(root)                         ← Rust, GIL released
    `compat/pyfloat.mjs` for exactly this. Rust's shortest-round-trip formatting
    prints exponents differently (`1e-05` vs `1e-5`); a formatter written to
    Python's rules is needed.
-5. **The stemmer is fux's own** (`text/stem.py`, 210 lines), not a library one;
+5. **The stemmer is foxx's own** (`text/stem.py`, 210 lines), not a library one;
    it is ported, not swapped for `rust-stemmers`.
 6. **Free-threaded CPython cannot load abi3 wheels** until `abi3t` (3.15,
    [PyO3](https://docs.rs/crate/pyo3/0.29.2/source/guide/src/building-and-distribution.md));
    3.13t/3.14t need their own version-specific wheels.
 7. **A Python callback re-takes the GIL.** Callback decoders run one at a time;
    a corpus of mostly PDFs gets little from Rust until that decoder is ported.
-   **fux's own corpus is the case:** of ~2 600 files of indexable types under its
+   **foxx's own corpus is the case:** of ~2 600 files of indexable types under its
    source paths (counted 2026-10-26), Markdown and text are ~56 % and **JSON /
    JSON Lines ~39 %** — and JSON is a decoder *package*. So the json decoder is
    ported in step 4, not left as a callback.
@@ -153,11 +153,11 @@ fux_native.ingest(root)                         ← Rust, GIL released
 | R1 | Build incremental in Python first (S1, ruled 2026-10-25)? | (a) **no — straight to Rust, incremental built into the Rust pipeline** · (b) keep S1 | (a) — A in Python would be deleted at cutover |
 | R2 | What happens to the Python ingest? | (a) **deleted at cutover; its output frozen first as a committed byte oracle** · (b) kept as a shipped fallback (P1) · (c) deleted, no oracle | (a) |
 | R3 | A machine with no wheel? | (a) **wheels for macOS x64/arm64, Linux glibc+musl x64/arm64, Windows x64/arm64, plus free-threaded builds; anything else fails at install, loudly** · (b) keep a Python fallback | (a) — needs one L2 sentence: an unsupported *platform* is refused at install, which is loud, not machine-chosen behaviour |
-| R4 | Decoders | (a) **built-in text formats and the json package native; other packages and `.fux/decoders/` called back into Python** · (b) port every first-party decoder package to Rust now · (c) drop the Python decoder seam | (a); (b) later, one package at a time, each measured |
-| R5 | Analyzer | (a) **Rust is Python's only analyzer — query calls it too** (every Python install then carries `fux-native`) · (b) Rust in the writer only; Python query keeps its own, held equal by a test | (a) — one analyzer cannot drift from itself |
-| R6 | Consumer regexes (pii, identifiers, refusals) | (a) **`fancy-regex` for rules that need it, `regex` for the rest; `fux doctor` refuses a rule neither compiles; equality test vs the oracle** · (b) a new linear-time-only dialect — templates rewritten, a breaking change for consumers · (c) redaction stays a Python callback (~1 s — misses the goal) | (a) |
-| R7 | `.fux/runtime/` build (~2.5 s of today's command) | (a) **in Rust, Node's JS builder kept and held equal** · (b) left in Python | (a) |
-| R8 | Packaging | (a) **new `fux-native` distribution, platform wheels; the other four stay pure Python** · (b) `fux-core` itself becomes platform-specific | (a) — needs **your** PyPI trusted publisher for the new name |
+| R4 | Decoders | (a) **built-in text formats and the json package native; other packages and `.foxx/decoders/` called back into Python** · (b) port every first-party decoder package to Rust now · (c) drop the Python decoder seam | (a); (b) later, one package at a time, each measured |
+| R5 | Analyzer | (a) **Rust is Python's only analyzer — query calls it too** (every Python install then carries `foxx-native`) · (b) Rust in the writer only; Python query keeps its own, held equal by a test | (a) — one analyzer cannot drift from itself |
+| R6 | Consumer regexes (pii, identifiers, refusals) | (a) **`fancy-regex` for rules that need it, `regex` for the rest; `foxx doctor` refuses a rule neither compiles; equality test vs the oracle** · (b) a new linear-time-only dialect — templates rewritten, a breaking change for consumers · (c) redaction stays a Python callback (~1 s — misses the goal) | (a) |
+| R7 | `.foxx/runtime/` build (~2.5 s of today's command) | (a) **in Rust, Node's JS builder kept and held equal** · (b) left in Python | (a) |
+| R8 | Packaging | (a) **new `foxx-native` distribution, platform wheels; the other four stay pure Python** · (b) `foxx-core` itself becomes platform-specific | (a) — needs **your** PyPI trusted publisher for the new name |
 
 ## 5 · The staged plan
 
@@ -169,14 +169,14 @@ fux_native.ingest(root)                         ← Rust, GIL released
 | 3 | Crate, workspace, wheel matrix on CI, the crate-set record (L2) | wheels install and import on every listed platform | Opus |
 | 4 | The full pipeline in Rust, incremental, with Python decoder callbacks | every committed and derived byte equal to the oracle on every rung; G1, G2 < 1 s | Opus |
 | 5 | Runtime build in Rust; the query analyzer switched to Rust | `ask`/`answer` results unchanged on the ladder | Opus |
-| 6 | Cutover: Rust becomes the default ingest engine wherever `fux-native` imports; Python stays as fallback; `fux doctor` names the engine; records updated | G3 < 1 s on the Mac at rung-10000; both suites green on both engines | Opus |
+| 6 | Cutover: Rust becomes the default ingest engine wherever `foxx-native` imports; Python stays as fallback; `foxx doctor` names the engine; records updated | G3 < 1 s on the Mac at rung-10000; both suites green on both engines | Opus |
 
-**The clock is W-268's:** wall clock of the `fux ingest` command, start-up and
+**The clock is W-268's:** wall clock of the `foxx ingest` command, start-up and
 runtime build included, rung-10000, Arpit's Mac, warm cache — **G1** nothing
 changed · **G2** one file changed · **G3** full ingest from no index.
 
 **Records it will touch:** SR-INGEST, SR-DECODE, SR-PLUGINS (the callback seam),
-SR-PII (the regex dialect), SR-RANKING (`src/fux/text/`), SR-T1-ACCELERATOR,
+SR-PII (the regex dialect), SR-RANKING (`src/foxx/text/`), SR-T1-ACCELERATOR,
 SR-LAW-2 (crate set), SR-LAW-4 (parallel determinism), SR-WORK-RELEASE (the
 wheel matrix), and the layer map in `records/README.md`.
 

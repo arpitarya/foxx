@@ -295,10 +295,10 @@ th .dir,td .dir{display:inline-block;margin:3px 0 0;font-size:9.5px}
        The report carries no number the filed run does not; where the two
        disagree the report is wrong.
 
-    OR DO NOT COPY IT AT ALL -- `fux-benchmark/bin/report.py <run>` renders
+    OR DO NOT COPY IT AT ALL -- `foxx-benchmark/bin/report.py <run>` renders
     this file for you (W-158). It substitutes the {{TOKENS}} below and replaces
-    every region between a `fux:fill:NAME` marker comment and its
-    `fux:end:NAME` partner with rows computed from `evidence/`.
+    every region between a `foxx:fill:NAME` marker comment and its
+    `foxx:end:NAME` partner with rows computed from `evidence/`.
 
     ⚠ The two marker names are written WITHOUT their comment delimiters in
     this paragraph on purpose: an HTML comment cannot contain the closing
@@ -348,14 +348,14 @@ th .dir,td .dir{display:inline-block;margin:3px 0 0;font-size:9.5px}
     <h1>{{TITLE}}</h1>
     <p class="lead" style="max-width:62ch">{{ONE_PARAGRAPH: what this run was for, and what it is not. A benchmark rules no threshold.}}</p>
     <hr class="rule">
-<!-- fux:fill:cover_stats -->
+<!-- foxx:fill:cover_stats -->
     <div class="grid g4">
       <div><p class="statlabel">Arms</p><p class="stat sm">{{ARM_A}} &rarr; {{ARM_B}}</p><p class="statnote">{{how each was installed}}</p></div>
       <div><p class="statlabel">Corpora</p><p class="stat sm">{{CORPORA}}</p><p class="statnote">{{tiers run, and tiers not run}}</p></div>
       <div><p class="statlabel">Questions</p><p class="stat sm">{{N}}</p><p class="statnote">{{judged / timing / planted unanswerable}}</p></div>
       <div><p class="statlabel">Classification</p><p class="stat sm">{{CLASSIFICATION}}</p><p class="statnote">no threshold ruled &mdash; SR-WORK-BENCHMARK decision 6</p></div>
     </div>
-<!-- fux:end:cover_stats -->
+<!-- foxx:end:cover_stats -->
   </div>
 </section>
 
@@ -386,7 +386,7 @@ th .dir,td .dir{display:inline-block;margin:3px 0 0;font-size:9.5px}
   <div class="wrap">
     <p class="eyebrow">The arms <span class="dim">/ evidence/ARMS.toml</span></p>
     <h2>Two engines, byte&#8209;checked against one corpus</h2>
-<!-- fux:fill:arms -->
+<!-- foxx:fill:arms -->
     <div class="tblwrap">
       <table>
         <thead><tr><th>&nbsp;</th><th>arm A</th><th>arm B</th></tr></thead>
@@ -401,7 +401,7 @@ th .dir,td .dir{display:inline-block;margin:3px 0 0;font-size:9.5px}
       </table>
     </div>
     <div class="callout"><p>{{Anything that makes this run non-reproducible -- an editable install of a dirty tree, an uncommitted change, a machine that was not quiet -- is stated HERE, not discovered later.}}</p></div>
-<!-- fux:end:arms -->
+<!-- foxx:end:arms -->
   </div>
 </section>
 
@@ -412,13 +412,13 @@ th .dir,td .dir{display:inline-block;margin:3px 0 0;font-size:9.5px}
     <p class="eyebrow">The null control <span class="dim">/ run first, as it always is</span></p>
     <h2>Arm A against itself</h2>
     <div class="grid g2">
-<!-- fux:fill:nullcontrol -->
+<!-- foxx:fill:nullcontrol -->
       <div class="card">
         <p class="statlabel">nullcontrol &middot; {{corpus}} &middot; {{path}}</p>
         <p class="stat sm">{{n}} differed<span class="dir down">&darr; lower is better</span></p>
         <p class="statnote">{{Identical ranked lists on every query, or the run stops here.}}</p>
       </div>
-<!-- fux:end:nullcontrol -->
+<!-- foxx:end:nullcontrol -->
       <div class="card">
         <h3>Why it is first</h3>
         <p>Ordering is deterministic. <strong>A difference between two runs of the same arm is a broken harness, not a finding</strong> &mdash; and it would be invisible in every table after this one.</p>
@@ -433,7 +433,7 @@ th .dir,td .dir{display:inline-block;margin:3px 0 0;font-size:9.5px}
     <p class="eyebrow">CAP&#8209;1 <span class="dim">/ the ranked lists each arm returned</span></p>
     <h2>CAP&#8209;1 &mdash; the ranked lists</h2>
     <p>The ordered document ids and scores, <strong>per query, per arm, per corpus</strong>. It is filed whether or not anything moved, because it is the artefact the <em>next</em> run is compared against.</p>
-<!-- fux:fill:ranked -->
+<!-- foxx:fill:ranked -->
     <p class="finding">{{the one-line finding, or: no number exists for this run}}</p>
     <div class="tblwrap">
       <table>
@@ -454,7 +454,7 @@ th .dir,td .dir{display:inline-block;margin:3px 0 0;font-size:9.5px}
     <!-- when this run retained no lists: replace the table with
     <p class="nonumber"><strong>No number exists for this run.</strong> {{why -- e.g. the lists were not retained. Say which, and do not re-run to fill it.}}</p>
     -->
-<!-- fux:end:ranked -->
+<!-- foxx:end:ranked -->
   </div>
 </section>
 
@@ -463,7 +463,7 @@ th .dir,td .dir{display:inline-block;margin:3px 0 0;font-size:9.5px}
   <div class="wrap">
     <p class="eyebrow">CAP&#8209;2 <span class="dim">/ what moved, arm A &rarr; arm B</span></p>
     <h2>CAP&#8209;2 &mdash; what moved between the arms</h2>
-<!-- fux:fill:rankdiff -->
+<!-- foxx:fill:rankdiff -->
     <p class="finding">{{n}} of {{N}} lists differ &mdash; {{and where}}</p>
     <figure class="chartbox">
       {{ INLINE SVG: first-differing-rank histogram, or the chart this run's CAP-2 rows support.
@@ -471,7 +471,7 @@ th .dir,td .dir{display:inline-block;margin:3px 0 0;font-size:9.5px}
       <figcaption>{{what the chart is over}} &middot; <strong>first differing rank <span class="dir flat">&mdash; neither; a change is a signal, not a score</span></strong> &mdash; a difference at rank 1 is a changed top answer, which is worth a look; nothing here says which ordering is better.</figcaption>
     </figure>
     <div class="callout" style="margin-top:16px"><p>{{entered / left counts, and the one sentence a reader should take away}}</p></div>
-<!-- fux:end:rankdiff -->
+<!-- foxx:end:rankdiff -->
   </div>
 </section>
 
@@ -480,7 +480,7 @@ th .dir,td .dir{display:inline-block;margin:3px 0 0;font-size:9.5px}
   <div class="wrap">
     <p class="eyebrow">CAP&#8209;3 <span class="dim">/ hit@k against the planted key</span></p>
     <h2>CAP&#8209;3 &mdash; hit@k at 1, 5, 10, 20, 50</h2>
-<!-- fux:fill:hits -->
+<!-- foxx:fill:hits -->
     <p class="finding">{{the one-line finding, or: no number exists for this run}}</p>
     <div class="tblwrap">
       <table>
@@ -502,7 +502,7 @@ th .dir,td .dir{display:inline-block;margin:3px 0 0;font-size:9.5px}
     <!-- when this run has no key: replace the table with
     <p class="nonumber"><strong>No number exists for this run.</strong> {{why -- e.g. the corpus carried no key, so hit@k could not be computed. Say which, and do not re-run to fill it.}}</p>
     -->
-<!-- fux:end:hits -->
+<!-- foxx:end:hits -->
   </div>
 </section>
 
@@ -512,7 +512,7 @@ th .dir,td .dir{display:inline-block;margin:3px 0 0;font-size:9.5px}
     <p class="eyebrow">CAP&#8209;3 <span class="dim">/ headroom, stated in both directions</span></p>
     <h2>How much could have moved at all</h2>
     <p>One score answers neither question. <strong>Improvement headroom</strong> is the questions wrong in <em>both</em> arms &mdash; the most that could have been fixed. <strong>Regression headroom</strong> is the questions right in both &mdash; the most that could have broken.</p>
-<!-- fux:fill:headroom -->
+<!-- foxx:fill:headroom -->
     <div class="tblwrap">
       <table>
         <thead><tr>
@@ -530,7 +530,7 @@ th .dir,td .dir{display:inline-block;margin:3px 0 0;font-size:9.5px}
       </table>
     </div>
     <div class="callout warn" style="margin-top:16px"><p><strong>Zero headroom is not agreement.</strong> Where the improvement column is 0 no delta is representable, so equal scores there report a <em>ceiling</em>, never a match. Say which rows are ceilings.</p></div>
-<!-- fux:end:headroom -->
+<!-- foxx:end:headroom -->
   </div>
 </section>
 
@@ -539,7 +539,7 @@ th .dir,td .dir{display:inline-block;margin:3px 0 0;font-size:9.5px}
   <div class="wrap">
     <p class="eyebrow">CAP&#8209;4 <span class="dim">/ answered, declined, and the planted unanswerables</span></p>
     <h2>CAP&#8209;4 &mdash; the answer layer</h2>
-<!-- fux:fill:answers -->
+<!-- foxx:fill:answers -->
     <p class="finding">{{the one-line finding}}</p>
     <div class="tblwrap">
       <table>
@@ -557,7 +557,7 @@ th .dir,td .dir{display:inline-block;margin:3px 0 0;font-size:9.5px}
     </div>
     <p style="font-size:13px;color:var(--ink-3);margin-top:8px"><strong>fabricated</strong> = answered a question planted to have no answer. <strong>Higher <span class="mono">declined</span> is better only on the planted unanswerables</strong> &mdash; on the judged set, declining is a miss. Say which set each column is over.</p>
     <div class="callout">{{Any asymmetry between the arms -- a flag one version does not have -- is stated, not smoothed.}}</div>
-<!-- fux:end:answers -->
+<!-- foxx:end:answers -->
   </div>
 </section>
 
@@ -566,7 +566,7 @@ th .dir,td .dir{display:inline-block;margin:3px 0 0;font-size:9.5px}
   <div class="wrap">
     <p class="eyebrow">CAP&#8209;5 <span class="dim">/ the committed index</span></p>
     <h2>CAP&#8209;5 &mdash; the committed index size</h2>
-<!-- fux:fill:size -->
+<!-- foxx:fill:size -->
     <p class="finding">{{one line}}</p>
     <div class="tblwrap">
       <table>
@@ -582,7 +582,7 @@ th .dir,td .dir{display:inline-block;margin:3px 0 0;font-size:9.5px}
       </table>
     </div>
     <p style="font-size:13px;color:var(--ink-3)">Deterministic &mdash; unaffected by what else the machine was doing.</p>
-<!-- fux:end:size -->
+<!-- foxx:end:size -->
   </div>
 </section>
 
@@ -591,7 +591,7 @@ th .dir,td .dir{display:inline-block;margin:3px 0 0;font-size:9.5px}
   <div class="wrap">
     <p class="eyebrow">CAP&#8209;6 <span class="dim">/ speed, arms interleaved A B A B</span></p>
     <h2>CAP&#8209;6 &mdash; the speed</h2>
-<!-- fux:fill:latency -->
+<!-- foxx:fill:latency -->
     <p class="finding">{{one line}} {{<span class="pill fail">do not quote</span> when the machine was not quiet}}</p>
     <div class="tblwrap">
       <table>
@@ -609,7 +609,7 @@ th .dir,td .dir{display:inline-block;margin:3px 0 0;font-size:9.5px}
       </table>
     </div>
     <div class="callout warn" style="margin-top:16px"><p><strong>State whether the machine was quiet.</strong> A loaded machine does not produce noise &mdash; <em>it produces a clean, localised anomaly that reads like a finding.</em> Interleaving <span class="mono">A B A B</span> protects the <strong>difference</strong> and never the absolute number.</p></div>
-<!-- fux:end:latency -->
+<!-- foxx:end:latency -->
   </div>
 </section>
 
@@ -619,7 +619,7 @@ th .dir,td .dir{display:inline-block;margin:3px 0 0;font-size:9.5px}
     <p class="eyebrow">Reader parity <span class="dim">/ Node against Python, over ONE index</span></p>
     <h2>Do the two readers agree?</h2>
     <p>🔴 <strong>Read this the opposite way from every other table on this report.</strong> Everywhere else a difference between two arms is the <em>finding</em>. Here the two arms are two <strong>readers of one committed index</strong> claiming identical output &mdash; same ids, same order, same locators, same band &mdash; so <strong>0 discordant is the expected result and anything else is a defect in one of them</strong>. SR&#8209;WORK&#8209;BENCHMARK decision 16.</p>
-<!-- fux:fill:parity -->
+<!-- foxx:fill:parity -->
     <p class="finding">{{the one-line finding, or: no number exists for this run}}</p>
     <div class="tblwrap">
       <table>
@@ -637,7 +637,7 @@ th .dir,td .dir{display:inline-block;margin:3px 0 0;font-size:9.5px}
       </table>
     </div>
     <p style="font-size:13px;color:var(--ink-3);margin-top:8px"><strong>max |&Delta;score| is the number that had never been taken</strong> &mdash; two readers can agree on ORDER while their scores differ in the last places, which is what a <span class="mono">log()</span>/libm divergence looks like <em>before</em> it changes an ordering.</p>
-<!-- fux:end:parity -->
+<!-- foxx:end:parity -->
     <p style="font-size:13px;color:var(--ink-3)">⚠ <strong>CAP&#8209;5 and the ingest/build half of CAP&#8209;6 have no Node column, by construction</strong> &mdash; the Node reader writes no index. <strong>The arms are A &middot; B &middot; B&#8209;node</strong>: a benchmark measures what ships, and the graph tier ships on, so there is no tier&#8209;off column.</p>
   </div>
 </section>
@@ -649,11 +649,11 @@ th .dir,td .dir{display:inline-block;margin:3px 0 0;font-size:9.5px}
     <h2>What this run does <em>not</em> do</h2>
     <div class="grid g4">
       <div class="card"><h3>It rules no threshold</h3><p>SR&#8209;WORK&#8209;BENCHMARK decision 6 &mdash; <strong>no pass/fail anywhere</strong>. A bar is a pre&#8209;registration with its own id space and its own verdict.</p></div>
-<!-- fux:fill:guardrails -->
+<!-- foxx:fill:guardrails -->
       <div class="card"><h3>{{scope limit}}</h3><p>{{tiers not run, paths not run, arms not compared}}</p></div>
       <div class="card"><h3>{{classification limit}}</h3><p>{{what informed costs this run, or what blind buys it}}</p></div>
       <div class="card"><h3>{{captures with no number}}</h3><p>{{named here as well as in their own section, so the gaps are countable from one slide}}</p></div>
-<!-- fux:end:guardrails -->
+<!-- foxx:end:guardrails -->
     </div>
     <hr class="rule">
     <p style="font-size:13px;color:var(--ink-3);margin:18px 0 0"><strong>CAP&#8209;7 has no slide of its own: CAP&#8209;7 <em>is</em> this report</strong> &mdash; SR&#8209;WORK&#8209;BENCHMARK decision 14. Where it came from is on the cover. The run is <span class="mono">work/regression/{{RUN}}/</span> &mdash; <span class="mono">report.md</span>, <span class="mono">ANALYSIS.md</span>, <span class="mono">evidence/</span>. <strong>This report carries no number that run does not; anything that disagrees with it is this file being wrong.</strong> What must be here at all: <span class="mono">records/0053_WORK-benchmark.md</span>.</p>

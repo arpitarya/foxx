@@ -17,8 +17,8 @@ the answer key.** That is deliberate: it is what lets this analysis say
 something while [W-145](../../open/W-145-codex-regenerates-the-key.md) is open.
 **No item states a delta, and no item is a verdict.**
 
-Repro commands run from `~/my_programs/fux-lab/corpora/golden/<rung>/` with
-`~/my_programs/fux/.venv/bin/fux` on the path.
+Repro commands run from `~/my_programs/foxx-lab/corpora/golden/<rung>/` with
+`~/my_programs/foxx/.venv/bin/foxx` on the path.
 
 ---
 
@@ -32,8 +32,8 @@ producing a signal. Nothing converts that signal into a refusal.
 **Repro:**
 
 ```bash
-cd ~/my_programs/fux-lab/corpora/golden/rung-01000
-fux ask "acknowledging a tessaline alarm — what does that NOT do?" \
+cd ~/my_programs/foxx-lab/corpora/golden/rung-01000
+foxx ask "acknowledging a tessaline alarm — what does that NOT do?" \
   --json --band --top 10 | python3 -c \
   'import json,sys; print(json.load(sys.stdin)["confidence"])'
 # {'band': 'weak', 'answerable': True, 'separation': 0.0,
@@ -72,8 +72,8 @@ and the prior is being applied to something.
 **Repro** — the clearest single pair:
 
 ```bash
-cd ~/my_programs/fux-lab/corpora/golden/rung-seed
-fux ask "what is the diesel surcharge percentage" --json --top 10 \
+cd ~/my_programs/foxx-lab/corpora/golden/rung-seed
+foxx ask "what is the diesel surcharge percentage" --json --top 10 \
   | python3 -c 'import json,sys
 for i,r in enumerate(json.load(sys.stdin)["results"],1): print(i, r["loc"], round(r["score"],3))'
 # 1 seed/07-rate-card-and-surcharges.md  6.257   <- RETIRED
@@ -83,7 +83,7 @@ for i,r in enumerate(json.load(sys.stdin)["results"],1): print(i, r["loc"], roun
 The retired card is first by 0.112 of a score point, and the document that
 declares `supersedes:` on it is second.
 
-⚠ **`fux answer` does not inherit the inversion, and that matters.** On the same
+⚠ **`foxx answer` does not inherit the inversion, and that matters.** On the same
 question it returns `seed/12-rate-card-2026-h2.md:L28-L32` — *"6.25% when HSD
 exceeds Rs. 92/litre"*, the current rule — with the retired card's passage
 second. Passage re-scoring on the fetched bytes puts it right where document
@@ -91,8 +91,8 @@ ranking did not.
 
 So the finding is narrower and more precise than "supersession is broken":
 **the document plane inverts and the passage plane recovers.** Which endpoint a
-caller reads decides whether the inversion is visible at all — `fux find` and
-`fux ask`'s ranked list expose it, `fux answer` here did not. Any sweep of
+caller reads decides whether the inversion is visible at all — `foxx find` and
+`foxx ask`'s ranked list expose it, `foxx answer` here did not. Any sweep of
 `superseded_weight` must therefore name its endpoint before it runs, or it will
 measure two different things and average them.
 
@@ -128,7 +128,7 @@ g123 g124
 **Repro:**
 
 ```bash
-cd ~/my_programs/fux/work/regression/2026-09-12-golden-ladder
+cd ~/my_programs/foxx/work/regression/2026-09-12-golden-ladder
 awk -F'\t' '$2=="rung-01000"' evidence/per-question.tsv \
   | awk -F'\t' '$5 !~ /^seed\// && $6 !~ /^seed\// && $7 !~ /^seed\// \
                 && $8 !~ /^seed\// && $9 !~ /^seed\// {print $1}'
@@ -142,7 +142,7 @@ as exactly that. So a distractor outranking the answer is the control working,
 **and** a possible ranking defect, and this run cannot tell those two apart.
 
 **What would tell them apart, specifically:** re-run these thirty ids on
-`rung-01000` with `ext/` excluded from `.fux/sources/dirs` in a scratch copy. An
+`rung-01000` with `ext/` excluded from `.foxx/sources/dirs` in a scratch copy. An
 id that finds its answer with the distractors removed is a ranking failure; an
 id that does not was never going to be answered and the distractors are
 incidental. **That is a separate run with its own pre-registration**, not a

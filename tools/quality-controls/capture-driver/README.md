@@ -8,7 +8,7 @@ edited. Schedule changes only: no bar, gate or engine moves.
 
 | file | what | W-281 DoD |
 |---|---|---|
-| `build_from_worktree.py` | gen-6's ladder driver + every builder `git commit` runs `-c commit.gpgsign=false` (fux-lab's builder unmodified) | 1 |
+| `build_from_worktree.py` | gen-6's ladder driver + every builder `git commit` runs `-c commit.gpgsign=false` (foxx-lab's builder unmodified) | 1 |
 | `make_golden_ext_gen4.py` | the pair-ordered authored list the driver substitutes (unchanged from gen 6) | - |
 | `capture.sh` | W-278's capture with G1 in the background, G3 per arm in parallel, latency last and alone, per-step wall time in `capture-timing.tsv` | 2, 3, 4, 5 |
 | `g3_one_arm.py` | runs the frozen `g3.py` for one treatment arm (imports it unchanged, narrows `TREATMENTS`) and merges the per-arm reports | 3 |

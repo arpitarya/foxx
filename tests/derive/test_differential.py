@@ -18,9 +18,9 @@ import json
 
 import pytest
 
-from fux.derive import accel, build
-from fux.query import scan
-from fux.store import content_sha, term_hash, write_index
+from foxx.derive import accel, build
+from foxx.query import scan
+from foxx.store import content_sha, term_hash, write_index
 
 TOPS = (1, 5, 20, 50)
 
@@ -40,7 +40,7 @@ def _rec(doc_id, title, flen, terms) -> dict:
 
 
 def _payload(results) -> str:
-    """Exactly what `fux ask --json` prints — the surface under test."""
+    """Exactly what `foxx ask --json` prints — the surface under test."""
     return json.dumps({"results": [r.__dict__ for r in results]}, indent=2)
 
 
@@ -174,7 +174,7 @@ def test_a_corpus_holding_a_url_record_builds_and_agrees(tmp_path):
     16-hex `title_h` is a quoted 16-hex token outside `terms`; the scan counts
     it toward that term's df from the raw bytes and the accelerator counts from
     the postings, so the build refused the index rather than diverge — which
-    meant the ex-L5 default shipped an index no `fux build` would accept, and the
+    meant the ex-L5 default shipped an index no `foxx build` would accept, and the
     only thing between the engine and a fast wrong answer was a stopped run.
     **The tripwire that caught it is untouched** and is exercised directly by
     `test_a_stray_quoted_hash_still_stops_the_build` below.
@@ -206,18 +206,18 @@ def test_a_stray_quoted_hash_still_stops_the_build(tmp_path):
     hex characters is the shape that can still do it — rarer than the old
     default, and not impossible.
     """
-    from fux.errors import FuxError
+    from foxx.errors import FoxxError
 
     record = _url("url:https://x/a", term_hash("Page A"), [10], {term_hash("solo"): [1, 1]})
     write_index(tmp_path, [record])
     write_config(tmp_path)
-    with pytest.raises(FuxError, match="appears outside `terms`"):
+    with pytest.raises(FoxxError, match="appears outside `terms`"):
         build(tmp_path)
 
 
 def test_a_term_spanning_many_blocks(tmp_path):
     """More than `BLOCK_SIZE` postings for one term — the blocking path itself."""
-    from fux.derive.format import BLOCK_SIZE
+    from foxx.derive.format import BLOCK_SIZE
 
     n = BLOCK_SIZE * 3 + 7
     write_index(

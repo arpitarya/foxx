@@ -2,7 +2,7 @@
 
 **The gap:** every failed fetch already prints as a skip with a reason, so a
 URL dead for three weeks reads exactly like one that blipped once. The streak
-that tells them apart was visible only to whoever thought to run `fux doctor`.
+that tells them apart was visible only to whoever thought to run `foxx doctor`.
 """
 
 from __future__ import annotations
@@ -11,22 +11,22 @@ import pytest
 
 from importlib import import_module
 
-from fux.acquire import urlstate
-from l12_fixtures import template_fux_toml, write_config
+from foxx.acquire import urlstate
+from l12_fixtures import template_foxx_toml, write_config
 
 #: `[sources.url] failing_streak` as the template ships it (W-225 stage 5e).
-_STREAK = template_fux_toml()["sources"]["url"]["failing_streak"]
+_STREAK = template_foxx_toml()["sources"]["url"]["failing_streak"]
 
 # The URL branch moved out of `ingest/run.py` into `ingest/urlingest.py`
 # (SR-URL-INGEST, W-261). `import_module` stays: it is unambiguous.
-run_mod = import_module("fux.ingest.urlingest")
+run_mod = import_module("foxx.ingest.urlingest")
 
 URL = "https://wiki.corp/handbook"
 
 
 def _repo(tmp_path):
     # A present [sources.url] is what makes a URL fetchable, and so failable.
-    (tmp_path / "fux.toml").write_text("[sources.url]\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[sources.url]\n", encoding="utf-8")
     write_config(tmp_path)
     return tmp_path
 
@@ -60,7 +60,7 @@ def test_it_says_what_to_do_about_it(tmp_path, capsys):
     root = _repo(tmp_path)
     _fail_n_runs(root, URL, _STREAK)
     run_mod.report_dead_urls(root, [URL])
-    assert f"fux remove {URL}" in capsys.readouterr().err
+    assert f"foxx remove {URL}" in capsys.readouterr().err
 
 
 def test_it_goes_to_stderr_never_stdout(tmp_path, capsys):
@@ -98,7 +98,7 @@ def test_it_never_raises_when_the_state_is_unreadable(tmp_path, capsys):
     to fail an ingest that otherwise succeeded."""
     root = _repo(tmp_path)
     _fail_n_runs(root, URL, _STREAK)
-    (root / ".fux" / "runtime" / urlstate.STATE_NAME).write_text("{ not json", encoding="utf-8")
+    (root / ".foxx" / "runtime" / urlstate.STATE_NAME).write_text("{ not json", encoding="utf-8")
     run_mod.report_dead_urls(root, [URL])  # must not raise
     assert capsys.readouterr().err == ""
 
@@ -107,7 +107,7 @@ def test_sys_is_actually_imported_by_the_module():
     """⚠ **Found by reading, after the import check passed.**
 
     `report_dead_urls` writes to `sys.stderr`, and `run.py` did not import
-    `sys`. `import fux.ingest.run` still succeeded, because the reference is
+    `sys`. `import foxx.ingest.run` still succeeded, because the reference is
     inside a function body — so the module imported cleanly and would have
     raised `NameError` the first time a URL actually went dead. The same shape
     as the `find_root` defect in `cli.py` an hour earlier.

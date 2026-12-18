@@ -74,7 +74,7 @@ Per-query rows: [`evidence/per-query-self-glibc.csv`](evidence/per-query-self-gl
 ## Result 3 — the `idf` argument domain, exhausted
 
 🔴 **Every `idf` count filed so far — 13, then 182, then 84 — is a property of a
-corpus, not of fux.** That is exactly the weakness §3 of `ANALYSIS.md` named,
+corpus, not of foxx.** That is exactly the weakness §3 of `ANALYSIS.md` named,
 and widening the sample only made it a bigger sample.
 
 It does not have to be sampled at all. `bm25f.idf`'s argument is
@@ -90,7 +90,7 @@ documents the argument domain is exactly `n` values and can be enumerated.**
 | **total** | **10 939** | **841 (7.69 %)** | **`2.208e-16`** | **0** |
 
 ✅ **This is not a sample and carries no corpus caveat.** At any corpus size up
-to 10 000 documents, **every argument fux can ever hand `log`** has been checked
+to 10 000 documents, **every argument foxx can ever hand `log`** has been checked
 on glibc/x86_64 against V8/linux. 7.69 % of them disagree — the same fraction the
 darwin widened run found, on a different libm, which is what one expects of two
 independent IEEE-conforming implementations. **None disagrees at `round(9)`.**

@@ -23,8 +23,8 @@ import types
 
 import pytest
 
-from fux.errors import FuxError
-from fux.acquire import urlsrc
+from foxx.errors import FoxxError
+from foxx.acquire import urlsrc
 from l12_fixtures import url_limits
 
 #: `[sources.url] parallel_warn_at` as the template ships it.
@@ -44,7 +44,7 @@ def _fetcher(*, declared=None, fetch=None, name="test_fetcher"):
 
 def test_an_undeclared_fetcher_is_called_one_at_a_time():
     """The default is byte-for-byte the behaviour that shipped before this
-    existed. Opting in is the fetcher author's act, never fux's inference."""
+    existed. Opting in is the fetcher author's act, never foxx's inference."""
     assert urlsrc.resolve_parallel(_fetcher(), 16, _WARN) == 1
 
 
@@ -99,9 +99,9 @@ def test_a_large_policy_value_is_honoured_with_a_warning_never_clamped(capsys):
 
 
 def test_a_value_below_one_is_broken_and_refuses():
-    with pytest.raises(FuxError, match="max_parallel"):
+    with pytest.raises(FoxxError, match="max_parallel"):
         urlsrc.resolve_parallel(_fetcher(declared=8), 0, _WARN)
-    with pytest.raises(FuxError):
+    with pytest.raises(FoxxError):
         urlsrc.resolve_parallel(_fetcher(declared=8), -3, _WARN)
 
 
@@ -217,8 +217,8 @@ def test_the_two_paths_produce_identical_results(workers):
 def _template(name: str) -> str:
     """The shipped fetcher's source — its package since W-289 (SR-PLUGINS P10)."""
     root = Path(__file__).resolve().parents[2]
-    module = f"fux_fetcher_{name}"
-    return (root / "packages" / f"fux-fetcher-{name}" / "src" / module / "__init__.py").read_text(
+    module = f"foxx_fetcher_{name}"
+    return (root / "packages" / f"foxx-fetcher-{name}" / "src" / module / "__init__.py").read_text(
         encoding="utf-8"
     )
 
@@ -290,7 +290,7 @@ def test_cdp_still_ships_declaring_one():
     assert "MAX_PARALLEL = 1" in _template("cdp")
 
 
-# -- W-105: the ceiling is settable from fux.toml ----------------------------
+# -- W-105: the ceiling is settable from foxx.toml ----------------------------
 
 
 @pytest.mark.parametrize("name", ["cdp", "http"])
@@ -317,7 +317,7 @@ def test_the_key_is_not_spelled_max_parallel(name):
 @pytest.mark.parametrize("name", ["cdp", "http"])
 def test_a_ceiling_below_one_is_refused_not_clamped(name):
     """A silent clamp to 1 honours a number the consumer plainly did not mean —
-    the same call `[sources.url] max_parallel` makes in fux's own config."""
+    the same call `[sources.url] max_parallel` makes in foxx's own config."""
     assert "_positive_int" in _template(name)
 
 

@@ -57,7 +57,7 @@ def test_every_literal_the_scanner_finds_is_allow_listed():
         "a literal value in engine code that no category covers (SR-LAW-12):\n  "
         + "\n  ".join(missing[:40])
         + ("\n  …" if len(missing) > 40 else "")
-        + "\n\nMove it to a config file — `src/fux/constants.toml` if it is fixed, the "
+        + "\n\nMove it to a config file — `src/foxx/constants.toml` if it is fixed, the "
         "consumer's TOML if it is tunable — or, if it is code by decision 6, list it "
         "in tests/l12_allow.toml under its category. A new category is a ruling."
     )
@@ -75,15 +75,15 @@ def test_every_allow_listed_site_still_exists():
 def test_both_planes_read_the_same_constants():
     """SR-LAW-12 decision 4: Python and Node read the same key from the same file.
 
-    Both loaders parse `src/fux/constants.toml` whole; the results must be equal.
+    Both loaders parse `src/foxx/constants.toml` whole; the results must be equal.
     """
     import tomllib as _t
 
-    py = _t.loads((ROOT / "src" / "fux" / "constants.toml").read_text(encoding="utf-8"))
+    py = _t.loads((ROOT / "src" / "foxx" / "constants.toml").read_text(encoding="utf-8"))
     script = (
         "import('./node/src/config/toml.mjs').then(m => {"
         " const fs = require('node:fs');"
-        " const t = fs.readFileSync('src/fux/constants.toml', 'utf8');"
+        " const t = fs.readFileSync('src/foxx/constants.toml', 'utf8');"
         " process.stdout.write(JSON.stringify(m.parseToml(t, 'constants.toml')));"
         "})"
     )

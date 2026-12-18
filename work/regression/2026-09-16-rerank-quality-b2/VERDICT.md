@@ -87,7 +87,7 @@ would be the VOID run's mistake in the other direction.
 
 ## What this prices, and what it does not
 
-**Proximity reranking on the `ask` path, on fux's own tree. Nothing else.**
+**Proximity reranking on the `ask` path, on foxx's own tree. Nothing else.**
 
 - 🔴 **W-108's two-mechanism separation is NOT delivered**, as the
   pre-registration said in advance it could not be. `ask` never fetches, so the
@@ -97,7 +97,7 @@ would be the VOID run's mistake in the other direction.
   would pay that for makes results worse here. **Together they close the
   question this item asked** — *does proximity reranking earn its latency?* — on
   the one path that could be measured.
-- ⚠ **`informed`, and the corpus is fux's own tree.** No number here transfers
+- ⚠ **`informed`, and the corpus is foxx's own tree.** No number here transfers
   to another corpus without that corpus being re-screened, and this run may not
   be compared with a blind one.
 

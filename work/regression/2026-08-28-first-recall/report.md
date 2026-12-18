@@ -70,7 +70,7 @@ scores `0.33` here and `1.0` under `hit@k`.
 Decision 12 rule d says the new fields are optional and nothing historical
 breaks. **Checked on the real harnesses after the swap:**
 
-- `fux-playground/check.py` — **41 pass · 9 xfail**, unchanged.
+- `foxx-playground/check.py` — **41 pass · 9 xfail**, unchanged.
 - `tools/differential/playground_grade.py` — **41/0/9 in both modes**,
   `accelerator == scan` still holding.
 
@@ -101,8 +101,8 @@ breaks. **Checked on the real harnesses after the swap:**
 
 ```bash
 # the schema gate, then the number
-python3 tools/quality/goldens.py ~/my_programs/fux-playground/goldens/queries.jsonl
+python3 tools/quality/goldens.py ~/my_programs/foxx-playground/goldens/queries.jsonl
 
 # hit@k must be UNCHANGED by the migration -- 41 pass / 9 xfail
-cd ~/my_programs/fux-playground && .venv/bin/python check.py --top 5
+cd ~/my_programs/foxx-playground && .venv/bin/python check.py --top 5
 ```

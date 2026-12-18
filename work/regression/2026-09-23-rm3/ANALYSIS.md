@@ -20,7 +20,7 @@ reason, not a mechanism, and says so in the record. **If Arpit reads it as
 the mechanism, the build is wrong and the arms are re-run**, since the verdict
 table does not change.
 
-**Repro.** `grep -n ask_boost ~/my_programs/fux-lab/corpora/golden/rung-01000/.fux/tune.toml`.
+**Repro.** `grep -n ask_boost ~/my_programs/foxx-lab/corpora/golden/rung-01000/.foxx/tune.toml`.
 Resolved in the build only if nobody objects. **Unresolved as a question.**
 
 ## 2 · The drift bound is exposed on the whole set, and the capture shows it will be tested

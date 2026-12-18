@@ -1,14 +1,14 @@
 /** The config a hand-built Node test repo needs — L12 (W-225).
  *
  * Twin of `tests/l12_fixtures.py`: the engine holds no value in code, so a test
- * that writes `.fux/config/tune.toml` writes the packaged template with the few keys it
+ * that writes `.foxx/config/tune.toml` writes the packaged template with the few keys it
  * is about changed — never a partial file whose missing keys would be the
  * error the test reports instead of the one it is about.
  */
 import { readFileSync } from "node:fs";
 
 export const TUNE_TEMPLATE = readFileSync(
-  new URL("../../src/fux/templates/tune.toml.txt", import.meta.url), "utf8",
+  new URL("../../src/foxx/templates/tune.toml.txt", import.meta.url), "utf8",
 );
 
 function toml(value) {

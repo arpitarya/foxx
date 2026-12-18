@@ -33,7 +33,7 @@ number exists ([SR-RS](../../../records/0133_predictions.md) d10b).
 
 | fork | ruled | what it means here |
 |---|---|---|
-| type declared | **D2**: a `[doctype]` glob → type table in `.fux/tune.toml`, read at **query time** | no index change and no `_format` bump. The arm's copy carries the table; the rung's files never move |
+| type declared | **D2**: a `[doctype]` glob → type table in `.foxx/tune.toml`, read at **query time** | no index change and no `_format` bump. The arm's copy carries the table; the rung's files never move |
 | intent read | **I1**: a fixed engine cue lexicon, three intents | the same lexicon tags the pool (§The coverage tag) |
 | mechanism | **M1**: `[ranking] intent_weight`, default `0.0` | a multiplicative prior, not a filter and not a term |
 | step 3's intent | **S1**: out | history / current stays with step 3. One mechanism per arm |
@@ -52,18 +52,18 @@ number exists ([SR-RS](../../../records/0133_predictions.md) d10b).
 | | value | why this and not another |
 |---|---|---|
 | the lexicon | exactly `CUES` in [`evidence/tag_intent.py`](evidence/tag_intent.py): *procedure* `^how (do\|should\|can) (i\|we)\b` · `^how to\b` · `\bsteps? to\b` · `^what (do\|should) (i\|we) do\b`; *rationale* `^why\b` · `\bwhat was the (reason\|rationale)\b`; *reference* `^what is\b` · `^what does\b.*\bmean\b` · `^what'?s the\b` · `^define\b` | the list ruled on 2026-09-24, verbatim. **The engine's copy is held equal to this one by a test**, so the tag and the mechanism cannot drift apart |
-| where it lives | `src/fux/constants.toml` (a fixed engine value, [L12](../../../records/0013_LAW-12-values-live-in-config.md)), read by Python and Node from the same key | I1 is an engine lexicon, not a consumer tunable. I2, consumer cues, is left for later |
+| where it lives | `src/foxx/constants.toml` (a fixed engine value, [L12](../../../records/0013_LAW-12-values-live-in-config.md)), read by Python and Node from the same key | I1 is an engine lexicon, not a consumer tunable. I2, consumer cues, is left for later |
 | matching | the lowercased, stripped question; the **first** intent whose pattern matches, in the order procedure → rationale → reference; none → no prior | deterministic, one intent per question |
 | intent → type | procedure → `procedure` · rationale → `decision` · reference → `reference` | the three R6 file-name words |
-| the table | `[doctype]` in `.fux/tune.toml`, glob → type, **empty by default**. A pattern matches the document's location **whole**, with `*` matching any run of characters **including `/`**, `?` exactly one character, and no other metacharacter. Where two patterns match, **the longest pattern wins**, so the result does not depend on file order ([L3](../../../records/0005_LAW-3-deterministic.md)) | ⚠ **`[priority]` matches by path prefix, not glob** ([SR-TUNE](../../../records/0135_tuning.md) 8a), so this is a new matcher. It takes `[priority]`'s longest-wins rule and nothing else. One definition, in Python and Node both |
+| the table | `[doctype]` in `.foxx/tune.toml`, glob → type, **empty by default**. A pattern matches the document's location **whole**, with `*` matching any run of characters **including `/`**, `?` exactly one character, and no other metacharacter. Where two patterns match, **the longest pattern wins**, so the result does not depend on file order ([L3](../../../records/0005_LAW-3-deterministic.md)) | ⚠ **`[priority]` matches by path prefix, not glob** ([SR-TUNE](../../../records/0135_tuning.md) 8a), so this is a new matcher. It takes `[priority]`'s longest-wins rule and nothing else. One definition, in Python and Node both |
 | the arm's table | exactly three lines: `"*-procedure-*" = "procedure"`, `"*-decision-*" = "decision"`, `"*-reference-*" = "reference"` | written from file names alone. **On rung-01000 it types 5 procedure, 7 decision and 5 reference documents in `seed/`**: the 15 triple members, plus `05-` and `11-decision-telematics-vendor-*`. It also types **15 `ext/` documents `decision`**. ⚠ Those are hard negatives that carry the type word, and they are left in, because that is the test R6 asks for |
 | the prior | a document whose type equals the question's intent has its final score multiplied by `1 + intent_weight`, where `[priority]` is applied | M1 as ruled |
 | the key | **`[ranking] intent_weight`**, default **`0.0`**. At `0.0` the lexicon is never consulted, and ranking is **byte-identical** to the engine before the key existed, asserted by a test | the RM3 and `mined_weight` precedent |
-| `fux lexical` | **never applies it** ([SR-CLI](../../../records/0101_cli-surface.md) decision 12) | the frozen baseline is the words the user typed |
+| `foxx lexical` | **never applies it** ([SR-CLI](../../../records/0101_cli-surface.md) decision 12) | the frozen baseline is the words the user typed |
 | `--why` | names the prior when it moves a score, as it names `archived_weight` | the compare doc's consequence |
 | Node | `node/` applies it identically, in the same change | the differential law |
 
-**Held for every arm:** the index, the copy's `.fux/tune.toml` apart from
+**Held for every arm:** the index, the copy's `.foxx/tune.toml` apart from
 `intent_weight` and `[doctype]`, the corpus and the questions. That tune ships
 **`anchor = 1.0`** and **`mined_weight = 0.5`**, the shipped combination, so the
 arms measure step 9 on top of steps 1 and 4.
@@ -77,11 +77,11 @@ arms measure step 9 on top of steps 1 and 4.
 🔴 **Both arms run on a COPY of `rung-01000`**, never the rung itself (corpora
 are kept, never scratch). The copy is taken at the rung's head `b73348d5`
 (`work/golden/ladder/rung-01000.index`). The engine is the build's commit, and
-HEAD's W-225 checks refuse the rung's `tune.toml` until `fux doctor --fix` writes
+HEAD's W-225 checks refuse the rung's `tune.toml` until `foxx doctor --fix` writes
 the missing keys. **`doctor --fix` runs on the copy**, before the `[doctype]`
 table is added, and the report records every key it wrote. No re-ingest is
 needed: D2 is read at query time. If the build's engine refuses the rung's
-index, the copy is re-ingested with `fux ingest --full` and the report says so.
+index, the copy is re-ingested with `foxx ingest --full` and the report says so.
 
 Both arms resolve all 125 questions against **one** index root, at **one**
 engine commit, and the report records both

@@ -39,7 +39,7 @@ in three or more fields would widen the gap between the per-field sum and the
 true maximum, and blocks would start being read that the tight bound skipped.
 
 **The first place that can happen is Phase 8.** `ctx` is currently always
-empty; when `fux enrich` starts filling it, enriched documents gain a third
+empty; when `foxx enrich` starts filling it, enriched documents gain a third
 populated field on every term the enrichment mentions. **Re-run this harness
 after the first real enrichment pass**, before concluding fork 3 is still free.
 

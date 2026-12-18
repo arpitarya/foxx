@@ -195,7 +195,7 @@ _OLD_REGISTER = """\
 
 | component | owner | why |
 |---|---|---|
-| `src/fux/query/rank.py` | **SR-RANKING** | the scorer |
+| `src/foxx/query/rank.py` | **SR-RANKING** | the scorer |
 
 <!-- OWNERSHIP-TABLE-END -->
 """
@@ -205,8 +205,8 @@ _NEW_REGISTER = """\
 
 | component | owner | why |
 |---|---|---|
-| `src/fux/query/rank.py` | **SR-RANKING** | the scorer |
-| `src/fux/brandnew.py` | **SR-LATECOMER** | claimed today |
+| `src/foxx/query/rank.py` | **SR-RANKING** | the scorer |
+| `src/foxx/brandnew.py` | **SR-LATECOMER** | claimed today |
 
 <!-- OWNERSHIP-TABLE-END -->
 
@@ -214,7 +214,7 @@ _NEW_REGISTER = """\
 
 | component | record | why |
 |---|---|---|
-| `src/fux/query/rank.py` | **SR-LATECOMER** | describes, does not own |
+| `src/foxx/query/rank.py` | **SR-LATECOMER** | describes, does not own |
 
 <!-- DESCRIBES-TABLE-END -->
 """
@@ -223,19 +223,19 @@ _NEW_REGISTER = """\
 def test_the_gate_still_bites_a_component_changed_without_its_record() -> None:
     """The narrowing must not have turned the check into a no-op."""
     table = ownership_table(_OLD_REGISTER)
-    owned = owning_records(["src/fux/query/rank.py"], table, register=_OLD_REGISTER)
+    owned = owning_records(["src/foxx/query/rank.py"], table, register=_OLD_REGISTER)
     assert "SR-RANKING" in owned, owned
 
 
 def test_a_row_written_after_a_commit_does_not_convict_it() -> None:
     """The whole fix, stated as a test.
 
-    `SR-LATECOMER` claims `src/fux/brandnew.py` in today's register and did not
+    `SR-LATECOMER` claims `src/foxx/brandnew.py` in today's register and did not
     claim it in the old one. A commit that touched that file back then is judged
     against the old table, where nobody owned it — so it is not an offender.
     """
-    old = owning_records(["src/fux/brandnew.py"], ownership_table(_OLD_REGISTER), register=_OLD_REGISTER)
-    new = owning_records(["src/fux/brandnew.py"], ownership_table(_NEW_REGISTER), register=_NEW_REGISTER)
+    old = owning_records(["src/foxx/brandnew.py"], ownership_table(_OLD_REGISTER), register=_OLD_REGISTER)
+    new = owning_records(["src/foxx/brandnew.py"], ownership_table(_NEW_REGISTER), register=_NEW_REGISTER)
     assert "SR-LATECOMER" not in old, old
     assert "SR-LATECOMER" in new, new
 
@@ -249,8 +249,8 @@ def test_a_register_predating_the_describes_relation_carries_no_describers() -> 
     record under a rule written weeks after they landed.
     """
     assert describes_table(_OLD_REGISTER) == {}
-    assert describers_of("src/fux/query/rank.py", describes_table(_OLD_REGISTER)) == []
-    assert describers_of("src/fux/query/rank.py", describes_table(_NEW_REGISTER)) == ["SR-LATECOMER"]
+    assert describers_of("src/foxx/query/rank.py", describes_table(_OLD_REGISTER)) == []
+    assert describers_of("src/foxx/query/rank.py", describes_table(_NEW_REGISTER)) == ["SR-LATECOMER"]
 
 
 # -- W-140 row 20: a describer may narrow itself to symbols ------------------
@@ -265,20 +265,20 @@ def test_a_bare_row_still_means_the_whole_file():
     """
     from sr_lib import _split_symbols
 
-    assert _split_symbols("`src/fux/cli.py`") == ("src/fux/cli.py", frozenset())
-    assert _split_symbols("`src/fux/query/`") == ("src/fux/query", frozenset())
+    assert _split_symbols("`src/foxx/cli.py`") == ("src/foxx/cli.py", frozenset())
+    assert _split_symbols("`src/foxx/query/`") == ("src/foxx/query", frozenset())
 
 
 def test_a_qualified_row_parses_its_symbols_and_keeps_the_path():
     from sr_lib import _split_symbols, describes_table
 
-    path, symbols = _split_symbols("`src/fux/cli.py::_require_pii_rules,main`")
-    assert path == "src/fux/cli.py"
+    path, symbols = _split_symbols("`src/foxx/cli.py::_require_pii_rules,main`")
+    assert path == "src/foxx/cli.py"
     assert symbols == frozenset({"_require_pii_rules", "main"})
 
     # The ordinary table still keys on the path alone, so every existing
     # consumer of `describes_table` is untouched.
-    assert "SR-PII" in describes_table()["src/fux/cli.py"]
+    assert "SR-PII" in describes_table()["src/foxx/cli.py"]
 
 
 def test_an_undecidable_diff_demands_every_describer():
@@ -289,15 +289,15 @@ def test_an_undecidable_diff_demands_every_describer():
     direction, because the alternative is a gate that quietly stops firing.
     """
     assert changed_symbols("records/README.md") is None
-    assert changed_symbols("src/fux/does-not-exist.py") is None
+    assert changed_symbols("src/foxx/does-not-exist.py") is None
 
 
 def test_the_symbol_reader_finds_the_function_a_change_landed_in(tmp_path):
     """Read against this repo's own history rather than a fixture: the gate
     runs on real commits, and a fixture would prove the parser, not the gate."""
     # The commit that added `_fetch_within` to the refer plane.
-    sha = _git("log", "--format=%H", "-1", "--", "src/fux/refer/__init__.py").strip()
-    touched = changed_symbols("src/fux/refer/__init__.py", sha=sha)
+    sha = _git("log", "--format=%H", "-1", "--", "src/foxx/refer/__init__.py").strip()
+    touched = changed_symbols("src/foxx/refer/__init__.py", sha=sha)
     assert touched is None or isinstance(touched, set)
 
 

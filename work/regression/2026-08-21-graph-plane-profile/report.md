@@ -2,7 +2,7 @@
 type: Profile
 name: GRAPH-PLANE-PROFILE
 title: "Graph-plane cost profile — where the M3 lane spends its time at 10k / 50k / 100k"
-description: "Not a gate. A cost attribution for the derived graph plane, filed so a fork about its format can be argued against numbers. Headline: at 100 000 documents a graph verb spends 9.34 s loading .fux/runtime/graph.json and 0.20 s answering."
+description: "Not a gate. A cost attribution for the derived graph plane, filed so a fork about its format can be argued against numbers. Headline: at 100 000 documents a graph verb spends 9.34 s loading .foxx/runtime/graph.json and 0.20 s answering."
 verdict: N/A — profile, not a gate
 timestamp: 2026-08-21T00:00:00Z
 ---
@@ -20,11 +20,11 @@ timestamp: 2026-08-21T00:00:00Z
 - **Harness:** [`tools/graph-bench/profile.py`](../../../tools/graph-bench/profile.py)
 - **Evidence:** [`evidence/profile-output.txt`](evidence/profile-output.txt) —
   two independent runs; **every number below is RUN 1**
-- **Under test:** `src/fux/graph/{model,community,walk}.py` — the M3 lane
+- **Under test:** `src/foxx/graph/{model,community,walk}.py` — the M3 lane
   ([ADR-GRAPH](../../../docs/adr/0029_graph.md))
 - **Date:** 2026-08-21
 - **What this affects:** ADR-GRAPH **decision 8** (the plane is
-  `.fux/runtime/graph.json`). **Decisions 5 and 7 are untouched** — nothing
+  `.foxx/runtime/graph.json`). **Decisions 5 and 7 are untouched** — nothing
   here bears on unseeded propagation, or on the plane being derived rather
   than committed.
 
@@ -35,8 +35,8 @@ timestamp: 2026-08-21T00:00:00Z
 **At 100 000 documents a graph verb spends 9.34 s loading the plane and 0.20 s
 at most answering the question.** `plane.load()` parses the whole 64.4 MB file
 and rebuilds the full adjacency before `explain` can print one document's
-edges. Fux is a CLI, so every invocation is a cold process: this is the cost of
-`fux explain` twice in a row, not an amortised startup.
+edges. Foxx is a CLI, so every invocation is a cold process: this is the cost of
+`foxx explain` twice in a row, not an amortised startup.
 
 | corpus | edges | plane | **load** | explain | PPR (5 seeds) | path (3 hops) |
 |---|---|---|---|---|---|---|
@@ -72,7 +72,7 @@ one node's adjacency list out of 100 500.
 | **100 000** | **2.27 s** | **1.59 s** | **1.72 s** | **5.57 s** | **64.4 MB** |
 
 This **partially fills a gap [R5-HOOK](../2026-08-20-r5-hook-latency/ANALYSIS.md)
-named against itself** — *"the derived pass was measured as `fux build`, which
+named against itself** — *"the derived pass was measured as `foxx build`, which
 rebuilds T1 and the graph plane together. Nothing here separates them."* R5
 measured `derive` at **19.726 s** at 100 000 documents; this profile puts the
 graph half at roughly **5.6 s of it (~28 %)**.
@@ -105,7 +105,7 @@ copied edges:
 | **100 000** | **2.9 MB** | **0.10 s** | **0.10 s** |
 
 **Edges are 95.5 % of the plane** — 61.5 MB of edges that are already committed
-in `.fux/index/*.jsonl`, against 2.9 MB of communities that are not.
+in `.foxx/index/*.jsonl`, against 2.9 MB of communities that are not.
 
 **Neither alternative is free on the build.** Node-major *writes* faster than
 the monolith serialises (1.75 s vs 1.72 s is a wash at 100k), because the
@@ -144,15 +144,15 @@ The count is also **near-flat in corpus size** — 6 649 → 8 200 → 9 639 acr
    container on CPython 3.11.15. The device VM has only Python 3.10 (no
    `tomllib`) and no network, so the committed harness could not run there.
    `tools/graph-bench/profile.py` imports the real package and **should be
-   re-run in `fux-lab` as a new environment** before any number here is treated
+   re-run in `foxx-lab` as a new environment** before any number here is treated
    as the repo's.
 3. **The modules under test were the repo's, byte-identical.** `model.py`,
    `community.py` and `walk.py` were used verbatim (`cmp` clean). Only
-   `fux/graph/__init__.py` was stubbed (empty — the real one pulls `config` and
-   `errors` the profile does not use) and `fux/ingest/edges.py` (to the single
+   `foxx/graph/__init__.py` was stubbed (empty — the real one pulls `config` and
+   `errors` the profile does not use) and `foxx/ingest/edges.py` (to the single
    constant `walk.py` imports from it, `EXTRACTED_GRADE = 10`). **No engine
    logic was re-implemented.**
-4. **`fux explain` end-to-end was not timed** — process spawn, interpreter
+4. **`foxx explain` end-to-end was not timed** — process spawn, interpreter
    start and `find_root` are excluded. R5 measured spawn at 0.038 s, so the
    omission is small against a 9 s load, but these are the plane's numbers,
    not the command's.

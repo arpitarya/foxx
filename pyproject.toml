@@ -3,9 +3,9 @@ requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
 
 [project]
-name = "fux-engine"
+name = "foxx"
 dynamic = ["version"]
-description = "fux (pronounced \"fox\") — the index for the playbook of how an AI agent should work: your decisions, rules and runbooks, ranked and cited from a small index committed to git, with freshness verified at answer time."
+description = "foxx (pronounced \"fox\") — the index for the playbook of how an AI agent should work: your decisions, rules and runbooks, ranked and cited from a small index committed to git, with freshness verified at answer time."
 readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "MIT" }
@@ -25,49 +25,49 @@ classifiers = [
     "Topic :: Internet :: WWW/HTTP :: Indexing/Search",
 ]
 # L2: OSI-approved licences only, ever — source-available (BSL, SSPL, Elastic
-# v2, Commons Clause) does NOT qualify. Fux ships packaged: no feature-extras tier. Anything on the ingest path is pinned: byte-identity is a
+# v2, Commons Clause) does NOT qualify. Foxx ships packaged: no feature-extras tier. Anything on the ingest path is pinned: byte-identity is a
 # function of what resolves here. See CLAUDE.md and records/0004_LAW-2-zero-cost.md.
-# W-282: fux-engine is the one install of everything — the three role
+# W-282: foxx is the one install of everything — the three role
 # packages, pinned to this release's one version (held equal by
 # scripts/check-version-parity.py), plus the engine's own verbs.
-dependencies = ["fux-core==5.1.1", "fux-reader==5.1.1", "fux-writer==5.1.1"]
+dependencies = ["foxx-core==5.1.1", "foxx-reader==5.1.1", "foxx-writer==5.1.1"]
 
 [project.urls]
-Homepage = "https://github.com/arpitarya/fux"
-Repository = "https://github.com/arpitarya/fux"
-"Bug Tracker" = "https://github.com/arpitarya/fux/issues"
+Homepage = "https://github.com/arpitarya/foxx"
+Repository = "https://github.com/arpitarya/foxx"
+"Bug Tracker" = "https://github.com/arpitarya/foxx/issues"
 
-# No console scripts here since W-282: `fux` ships in fux-core (cli.py is core
-# and dispatches by layer) and `fux-merge-index` in fux-writer — one owning
+# No console scripts here since W-282: `foxx` ships in foxx-core (cli.py is core
+# and dispatches by layer) and `foxx-merge-index` in foxx-writer — one owning
 # distribution per script, and every install that needs one carries it. See
-# packages/fux-core/pyproject.toml and packages/fux-writer/pyproject.toml.
+# packages/foxx-core/pyproject.toml and packages/foxx-writer/pyproject.toml.
 
 [project.optional-dependencies]
 # hatchling: the e2e suite builds the four wheels offline (W-282 DoD 10).
 # W-289: the fifteen plugin packages are DEV tooling here, so the tests can
-# import them from this tree. fux-engine itself depends on none of them — a
-# repository declares the ones it needs in `.fux/plugins.toml` (SR-PLUGINS).
+# import them from this tree. foxx itself depends on none of them — a
+# repository declares the ones it needs in `.foxx/plugins.toml` (SR-PLUGINS).
 dev = [
     "pytest>=8", "pytest-xdist>=3", "hatchling>=1.27",
-    "fux-decoder-config",
-    "fux-decoder-drawio",
-    "fux-decoder-html",
-    "fux-decoder-image",
-    "fux-decoder-json",
-    "fux-decoder-mail",
-    "fux-decoder-office",
-    "fux-decoder-pdf",
-    "fux-decoder-rtf",
-    "fux-decoder-sheet",
-    "fux-decoder-svg",
-    "fux-decoder-xml",
-    "fux-extension-table",
-    "fux-fetcher-cdp",
-    "fux-fetcher-http",
+    "foxx-decoder-config",
+    "foxx-decoder-drawio",
+    "foxx-decoder-html",
+    "foxx-decoder-image",
+    "foxx-decoder-json",
+    "foxx-decoder-mail",
+    "foxx-decoder-office",
+    "foxx-decoder-pdf",
+    "foxx-decoder-rtf",
+    "foxx-decoder-sheet",
+    "foxx-decoder-svg",
+    "foxx-decoder-xml",
+    "foxx-extension-table",
+    "foxx-fetcher-cdp",
+    "foxx-fetcher-http",
 ]
 
 [tool.hatch.version]
-path = "src/fux/__init__.py"
+path = "src/foxx/__init__.py"
 
 [tool.hatch.build.targets.wheel]
 # W-282: the engine's wheel carries the ENGINE layer only (records/README.md
@@ -76,7 +76,7 @@ path = "src/fux/__init__.py"
 # wheel carried before. An editable install puts the whole src/ on the path.
 #
 # No wheel carries the Node read plane's bundle (W-292, Arpit 2026-10-21): it
-# ships on npm alone, as `fux-engine` and `@fux-engine/reader`.
+# ships on npm alone, as `foxx` and `@foxx/reader`.
 bypass-selection = true
 dev-mode-dirs = ["src"]
 
@@ -90,42 +90,42 @@ layer = "engine"
 # golden sets or a local runtime: 5.1.1's sdist crossed PyPI's 100 MB project
 # limit with them in (2026-10-26).
 exclude = ["/archive", "/uv.lock", "/.github", "/scripts", "/.DS_Store", "**/.DS_Store",
-           "/work/regression", "/work/golden", "/.fux/runtime"]
+           "/work/regression", "/work/golden", "/.foxx/runtime"]
 
 [tool.ruff]
 line-length = 100
 # The consumer-copy dotdirs (fetchers, decoders) are Python a hidden path hides
 # from a glob; ruff is not a dev dependency (stdlib-only gate in
 # tests/test_dotdir_hygiene.py), this is for whoever runs it.
-extend-include = [".fux/fetchers/*.py", ".fux/decoders/*.py"]
+extend-include = [".foxx/fetchers/*.py", ".foxx/decoders/*.py"]
 
 # W-282: the four distributions are one uv workspace; W-289 adds fifteen. `uv sync --extra dev`
 # installs all four from this tree; pip needs them on one command line:
-#   pip install -e packages/fux-core -e packages/fux-reader -e packages/fux-writer \
-#       -e packages/fux-<each plugin> ... -e ".[dev]"
+#   pip install -e packages/foxx-core -e packages/foxx-reader -e packages/foxx-writer \
+#       -e packages/foxx-<each plugin> ... -e ".[dev]"
 [tool.uv.workspace]
 members = [
-    "packages/fux-core", "packages/fux-reader", "packages/fux-writer",
+    "packages/foxx-core", "packages/foxx-reader", "packages/foxx-writer",
     # W-289: the fifteen plugin packages (SR-PLUGINS), one directory each.
-    "packages/fux-decoder-*", "packages/fux-fetcher-*", "packages/fux-extension-table",
+    "packages/foxx-decoder-*", "packages/foxx-fetcher-*", "packages/foxx-extension-table",
 ]
 
 [tool.uv.sources]
-fux-core = { workspace = true }
-fux-reader = { workspace = true }
-fux-writer = { workspace = true }
-fux-decoder-config = { workspace = true }
-fux-decoder-drawio = { workspace = true }
-fux-decoder-html = { workspace = true }
-fux-decoder-image = { workspace = true }
-fux-decoder-json = { workspace = true }
-fux-decoder-mail = { workspace = true }
-fux-decoder-office = { workspace = true }
-fux-decoder-pdf = { workspace = true }
-fux-decoder-rtf = { workspace = true }
-fux-decoder-sheet = { workspace = true }
-fux-decoder-svg = { workspace = true }
-fux-decoder-xml = { workspace = true }
-fux-extension-table = { workspace = true }
-fux-fetcher-cdp = { workspace = true }
-fux-fetcher-http = { workspace = true }
+foxx-core = { workspace = true }
+foxx-reader = { workspace = true }
+foxx-writer = { workspace = true }
+foxx-decoder-config = { workspace = true }
+foxx-decoder-drawio = { workspace = true }
+foxx-decoder-html = { workspace = true }
+foxx-decoder-image = { workspace = true }
+foxx-decoder-json = { workspace = true }
+foxx-decoder-mail = { workspace = true }
+foxx-decoder-office = { workspace = true }
+foxx-decoder-pdf = { workspace = true }
+foxx-decoder-rtf = { workspace = true }
+foxx-decoder-sheet = { workspace = true }
+foxx-decoder-svg = { workspace = true }
+foxx-decoder-xml = { workspace = true }
+foxx-extension-table = { workspace = true }
+foxx-fetcher-cdp = { workspace = true }
+foxx-fetcher-http = { workspace = true }

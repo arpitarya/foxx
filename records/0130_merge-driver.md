@@ -3,22 +3,22 @@ type: Standing Record
 kind: component
 name: SR-MERGE-DRIVER
 title: "SR-MERGE-DRIVER (0130) — the committed index merges line by line, last-writer-wins on (ver, sha), and refuses rather than guesses"
-description: "The merge driver for .fux/index/*.jsonl. A shard is a header plus one JSON line per document sorted by id, so the union of two line sets is usually the right answer and a textual merge cannot see it. Higher ver wins; four cases are refused with ordinary conflict markers; the output is sorted so two machines produce the same bytes."
+description: "The merge driver for .foxx/index/*.jsonl. A shard is a header plus one JSON line per document sorted by id, so the union of two line sets is usually the right answer and a textual merge cannot see it. Higher ver wins; four cases are refused with ordinary conflict markers; the output is sorted so two machines produce the same bytes."
 status: accepted
 date: 2026-08-21
 amended: 2026-10-13
 feature: the merge driver for the committed index
-owns: [src/fux/maintain/mergedriver.py@7e0c69741515]
+owns: [src/foxx/maintain/mergedriver.py@230d91567a1e]
 laws: [L2, L4]
 timestamp: 2026-08-21T00:00:00Z
-content_sha: 714d6d00b650e6d062b7353d7a64d310c4c26244fe8932bc52ed7fe9db7404da
+content_sha: 954bc1dc6a9a79db084bba7b4a4c07cee06490c66860421883a331e63ecc5313
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
 
 **Owns** — the components this record decides:
 
-- [`src/fux/maintain/mergedriver.py`](../src/fux/maintain/mergedriver.py) · file
+- [`src/foxx/maintain/mergedriver.py`](../src/foxx/maintain/mergedriver.py) · file
 
 <!-- COMPONENTS-END -->
 
@@ -95,10 +95,10 @@ re-ingested `a.md`. The union is taken, the later `ver` wins, and the output is
 sorted by id.
 
 ```console
-$ fux-merge-index base.jsonl ours.jsonl theirs.jsonl ; echo "exit=$?"
+$ foxx-merge-index base.jsonl ours.jsonl theirs.jsonl ; echo "exit=$?"
 exit=0
 $ cat ours.jsonl
-{"_format":"fux.index.v1","analyzer":"v1","tf_fields":["heading","body"]}
+{"_format":"foxx.index.v1","analyzer":"v1","tf_fields":["heading","body"]}
 {"id":"file:docs/a.md","sha":"aaa2","ver":2}
 {"id":"file:docs/b.md","sha":"bbb1","ver":1}
 {"id":"file:docs/c.md","sha":"ccc1","ver":1}
@@ -108,16 +108,16 @@ The same document, derived differently on both sides at the same `ver` — the o
 case last-writer-wins has no answer for:
 
 ```console
-$ fux-merge-index b_base.jsonl b_ours.jsonl b_theirs.jsonl ; echo "exit=$?"
-fux: cannot merge b_ours.jsonl — 1 document(s) changed on both sides at the same revision: file:docs/a.md
-     Resolve by re-running `fux ingest`, which derives the index from the merged content rather than from either side's copy.
+$ foxx-merge-index b_base.jsonl b_ours.jsonl b_theirs.jsonl ; echo "exit=$?"
+foxx: cannot merge b_ours.jsonl — 1 document(s) changed on both sides at the same revision: file:docs/a.md
+     Resolve by re-running `foxx ingest`, which derives the index from the merged content rather than from either side's copy.
 exit=1
 $ cat b_ours.jsonl
 <<<<<<< ours
-{"_format":"fux.index.v1","analyzer":"v1","tf_fields":["heading","body"]}
+{"_format":"foxx.index.v1","analyzer":"v1","tf_fields":["heading","body"]}
 {"id":"file:docs/a.md","sha":"aaa2","ver":2}
-======= fux could not merge: file:docs/a.md
-{"_format":"fux.index.v1","analyzer":"v1","tf_fields":["heading","body"]}
+======= foxx could not merge: file:docs/a.md
+{"_format":"foxx.index.v1","analyzer":"v1","tf_fields":["heading","body"]}
 {"id":"file:docs/a.md","sha":"aaa3","ver":2}
 >>>>>>> theirs
 ```
@@ -128,11 +128,11 @@ unregistered, the treatment arm with it registered:
 ```console
 # without the driver
 $ git merge x
-CONFLICT (content): Merge conflict in .fux/index/ad.jsonl
+CONFLICT (content): Merge conflict in .foxx/index/ad.jsonl
 
 # with it
 $ git merge x
-Auto-merging .fux/index/ad.jsonl
+Auto-merging .foxx/index/ad.jsonl
 Merge made by the 'ort' strategy.
 ```
 
@@ -213,12 +213,12 @@ collaborative repository.
 
 **6. On refusal: ordinary conflict markers, both sides whole, exit non-zero, and
 name the fix.** The markers are the thing a human already knows how to fix, and
-the message names `fux ingest` — which derives the index from the **merged
+the message names `foxx ingest` — which derives the index from the **merged
 content** rather than from either side's copy, and is therefore **the only
 resolution that cannot publish a record nobody produced.** The driver never
 picks a side.
 
-**7. `fux-merge-index` is its own entry point, not a `fux` subcommand.** Git
+**7. `foxx-merge-index` is its own entry point, not a `foxx` subcommand.** Git
 invokes a merge driver as a bare command with positional arguments
 (`%O %A %B`) and offers no way to pass a verb. `%A` is both *ours* and the file
 git reads the result back from, so the driver writes its output there — on
@@ -226,13 +226,13 @@ success and on refusal alike.
 
 **8. The driver decides behaviour; the installer decides wiring.** Registering
 the driver in the repository's local git config and appending the
-`.gitattributes` line is [SR-MAINTENANCE](0129_hooks.md)'s `fux hooks`. ⚠ **The
+`.gitattributes` line is [SR-MAINTENANCE](0129_hooks.md)'s `foxx hooks`. ⚠ **The
 split matters for a reason a reader will hit: an unregistered driver is
 invisible, not broken** — git merges those shards textually and nothing
 announces it.
 
 **The refusal names a resolution that works** (W-140 row 9, 2026-09-11). It
-said *resolve by re-running `fux ingest`* — and `fux ingest` **cannot read the
+said *resolve by re-running `foxx ingest`* — and `foxx ingest` **cannot read the
 file the refusal just wrote**, because that file now holds both sides with
 conflict markers. So the one instruction in the message was the one thing that
 could not work, and what the reader got instead was a shard-header error that
@@ -242,12 +242,12 @@ reads as corruption.
   and [SR-INDEX-LIFECYCLE](0108_index-lifecycle.md) makes the reader diagnose
   markers as markers.
 - **Either side is correct, and saying so is the point.** A shard is derived
-  statistics, so `--ours` and `--theirs` lose nothing `fux ingest` will not
+  statistics, so `--ours` and `--theirs` lose nothing `foxx ingest` will not
   rebuild from the merged working tree. Without that sentence the reader is
   making a choice between colleagues' indexes that does not exist.
 
 **The register merges too, and by a different rule** (W-199 D4, 2026-09-20).
-`.fux/index/` holds two committed shapes now — the `*.jsonl` shards and the TSV
+`.foxx/index/` holds two committed shapes now — the `*.jsonl` shards and the TSV
 `REGISTER` — and this driver was bound to the shards alone, so **a merge that
 resolved every shard cleanly conflicted on the register**. That is a machine
 plane conflicting on the mere fact that two people worked at once, which is the
@@ -273,16 +273,16 @@ it the day the register landed.
   temporary file git creates for the result, so its basename is
   `.merge_file_XXXXXX` and says nothing about which file is being merged. With
   two shapes under one directory the driver has to be told. ⚠ **A repo whose
-  `merge.fux-index.driver` was registered before 2026-09-20 passes only three
+  `merge.foxx-index.driver` was registered before 2026-09-20 passes only three
   arguments** — the driver then treats a register as a shard and refuses it as
-  unparseable rather than merging it wrongly. `fux hooks` re-registers.
+  unparseable rather than merging it wrongly. `foxx hooks` re-registers.
 - **`.gitattributes` gains a second line**, appended write-if-missing per line
   like the first.
 - **The header is every leading `#` line, kept whole** (W-279, 2026-10-13).
   The v2 register opens with **two** comment lines — the format line carrying
   `rules=`, then the column header ([SR-INGEST](0106_ingest.md) decision 22) —
   and the first form of `_register_rows` kept only the first, so a merged
-  register would have lacked its column header and `fux ingest` would have
+  register would have lacked its column header and `foxx ingest` would have
   rewritten it after every merge for no change in the corpus. Ours wins the
   header block when the two sides were written at different `rules=`: ours is
   the engine that will re-ingest, and the next ingest settles it either way.
@@ -314,7 +314,7 @@ it the day the register landed.
   file is created on both branches with no ancestor. Git resolves that at the
   tree level and reports `CONFLICT (add/add)`. **This is a real limitation and
   it is not worked around**: the fix is the one the driver already prints — run
-  `fux ingest`, which regenerates the shard from merged content. **Observed, not
+  `foxx ingest`, which regenerates the shard from merged content. **Observed, not
   assumed.**
 - **A refusal leaves the shard unloadable until it is resolved**, by design: the
   conflict markers are not valid JSONL. That is the same contract a human merge
@@ -326,15 +326,15 @@ it the day the register landed.
   where one of them did not. **That is the difference between a latent
   correctness bug and a rare one.**
 - **This repository runs the driver on itself** (W-250, 2026-10-09).
-  `.gitattributes` carries both `merge=fux-index` lines; the `.git/config`
-  registration is per clone and never committed, so each clone runs `fux hooks`
+  `.gitattributes` carries both `merge=foxx-index` lines; the `.git/config`
+  registration is per clone and never committed, so each clone runs `foxx hooks`
   once ([`work/MACHINE.md`](../work/MACHINE.md) §Merge and release). The first
   dogfood merge — two branches re-ingesting two documents in one shard — is
   [filed](../work/regression/2026-10-09-merge-driver-dogfood/report.md). It found
   the register defect above. ⚠ **Two things it showed that this record's
   decisions do not control:** git reads the attribute from the branch being
   merged **into**, so a branch forked before `.gitattributes` gained the lines
-  merges textually; and `fux-merge-index` must be on `PATH` when git runs.
+  merges textually; and `foxx-merge-index` must be on `PATH` when git runs.
 - **The gate PASSED on a repaired instrument, and the repair is why.**
   [R6-MERGE](../work/regression/2026-08-20-r6-merge-driver/VERDICT.md) read
   **INCONCLUSIVE**: all three tiers matched, but tier 1 — two documents added on
@@ -357,7 +357,7 @@ it the day the register landed.
 - **git's built-in `merge=union`.** Rejected: a union leaves two records with the
   same `id`, which `write_index` rejects — **the repository would be left in a
   state its own writer refuses to load.**
-- **`merge=ours` on the index, and let `fux ingest` clean up.** Rejected: it
+- **`merge=ours` on the index, and let `foxx ingest` clean up.** Rejected: it
   silently discards the other side's ingest, and **the discard is invisible in
   the diff.** Refusing costs a human thirty seconds; this costs them a document
   they cannot notice is missing.
@@ -369,12 +369,12 @@ it the day the register landed.
   this record exists to remove.
 - **Teaching the driver to merge two records field by field.** Rejected: it
   invents a record neither side derived, from an index whose only correct source
-  is the content. `fux ingest` does that job with the content in hand.
+  is the content. `foxx ingest` does that job with the content in hand.
 
 ### Reference (required)
 
 - The code:
-  [`src/fux/maintain/mergedriver.py`](../src/fux/maintain/mergedriver.py) —
+  [`src/foxx/maintain/mergedriver.py`](../src/foxx/maintain/mergedriver.py) —
   `merge_shards`, `MergeConflict`, `_conflict_text`, `main`.
 - The unit tests, including all four refusal cases:
   [`tests/maintain/test_mergedriver.py`](../tests/maintain/test_mergedriver.py);
@@ -414,7 +414,7 @@ it the day the register landed.
 uv run pytest -q tests/maintain/test_mergedriver.py
 
 # 2 — no writer may change bytes without touching ver
-rg -n '"ver"' src/fux/store/ src/fux/ingest/
+rg -n '"ver"' src/foxx/store/ src/foxx/ingest/
 
 # 4 — re-run and read the verdict word
 .venv/bin/python tools/maintenance-bench/run.py --only r6
@@ -430,14 +430,14 @@ rg -n '"ver"' src/fux/store/ src/fux/ingest/
 document is never listed here — the body may name one, but archive is not
 evidence.*
 
-**Records** — [SR-LAWS](0001_LAWS.md) · [SR-DOTFUX](0102_fux-directory.md) ·
+**Records** — [SR-LAWS](0001_LAWS.md) · [SR-DOTFOXX](0102_foxx-directory.md) ·
 [SR-INDEX-LIFECYCLE](0108_index-lifecycle.md) ·
 [SR-RECORD](0109_index-record.md) · [SR-POSTINGS](0112_postings.md) ·
 [SR-MAINTENANCE](0129_hooks.md)
 
 **Code**
 
-- [`src/fux/maintain/mergedriver.py`](../src/fux/maintain/mergedriver.py)
+- [`src/foxx/maintain/mergedriver.py`](../src/foxx/maintain/mergedriver.py)
 - [`tests/maintain/test_mergedriver.py`](../tests/maintain/test_mergedriver.py)
 - [`tests_e2e/test_maintenance.py`](../tests_e2e/test_maintenance.py)
 

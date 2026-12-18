@@ -1,5 +1,5 @@
 /** `stamp.json` — the cheap size/mtime pre-check, volatile on purpose.
- *  Twin of `src/fux/derive/stamp.py` (W-261).
+ *  Twin of `src/foxx/derive/stamp.py` (W-261).
  *
  * **Owned by [SR-RUNTIME-STAMP](../../../records/0124_runtime-stamp.md)** with its Python twin: a pure
  * move out of `build.mjs`, which still decides when this file is written.

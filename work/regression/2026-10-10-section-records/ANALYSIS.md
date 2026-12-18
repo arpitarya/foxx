@@ -56,8 +56,8 @@ options, none taken:
 | (b) | no section records for decoded record formats (`.jsonl`, `.csv`, `.json`), only for prose | a record amendment and a format-class list. A ranking change for those formats is then never measured |
 | (c) | a size cap per document, past which a document is sectionless | a tunable cannot reach a committed byte (SR-TUNE d6), so it would be a fixed constant, and its value would be a guess |
 
-Repro: build the branch, `fux ingest --full` in a scratch copy of this
-repository, then sum `.fux/index/sections/*.jsonl` by parent extension. The
+Repro: build the branch, `foxx ingest --full` in a scratch copy of this
+repository, then sum `.foxx/index/sections/*.jsonl` by parent extension. The
 numbers above are [`evidence/own-repo-sizes.json`](evidence/own-repo-sizes.json).
 
 ## 3 · What the build settled that the design left open

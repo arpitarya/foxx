@@ -60,7 +60,7 @@ def is_sealed_path(rel: str) -> bool:
 # prose naming an id range cannot trip it.
 ID = r'"(?:id|qid)"\s*:\s*"s[12]-\d{3}"'
 
-# Fields that exist ONLY in a key. `answer_text` and `answerable` are fux's own
+# Fields that exist ONLY in a key. `answer_text` and `answerable` are foxx's own
 # output and live in every committed hand-off row, so the `answer` pattern is
 # anchored to the closing quote to exclude them -- that exclusion is the whole
 # reason this is a regex and not a substring search.
@@ -187,7 +187,7 @@ def test_the_detector_fires_on_a_key_shaped_row(line):
 @pytest.mark.parametrize(
     "line",
     [
-        # A committed hand-off row: a golden id beside fux's OWN output. This is
+        # A committed hand-off row: a golden id beside foxx's OWN output. This is
         # the false positive that would have made the gate unusable.
         '{"id": "s1-007", "answerable": true, "answer_text": "...", "band": "grounded"}',
         '{"id": "s2-113", "ranked": ["seed/01.md"], "answerable": false, "band": "weak"}',

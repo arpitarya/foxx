@@ -51,15 +51,15 @@ bytes unless a leak exists, because the list only refuses.
 ## 4 · The ladder is frozen at `80495b44`, and HEAD has moved past it
 
 W-225 stage 2 (`0cbbc44b`, landed during this build) makes every
-`.fux/tune.toml` key required. That engine refuses these rungs by name: seven
-keys are missing from the `tune.toml` that `fux setup` wrote at `80495b44`.
+`.foxx/tune.toml` key required. That engine refuses these rungs by name: seven
+keys are missing from the `tune.toml` that `foxx setup` wrote at `80495b44`.
 
 A probe rung built at `0cbbc44b` had the **same index root and the same
 manifest** as `rung-seed`, and a different `tune.toml` header. **The frozen
 records therefore hold.** A phase-5 run at a later engine does what phase 5
 already says for a mismatched engine: on the rung, or on a copy, it runs
-`fux doctor --fix` (and re-ingests if the index format moved), then records it.
-Stages 3a and 3b will add `output.toml` and `fux.toml` to that list.
+`foxx doctor --fix` (and re-ingests if the index format moved), then records it.
+Stages 3a and 3b will add `output.toml` and `foxx.toml` to that list.
 
 ## 5 · Commit hashes are not reproducible, and nothing depends on them
 

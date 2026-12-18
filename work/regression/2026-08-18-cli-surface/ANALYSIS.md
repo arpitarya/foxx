@@ -7,11 +7,11 @@ hazard that costs nothing to leave alone and would cost a release to change.
 
 ## Finding 1 — `ask --hybrid` crashes on a source install (defect)
 
-**What happens.** `fux ask <q> --hybrid` raises an unhandled `AttributeError`
+**What happens.** `foxx ask <q> --hybrid` raises an unhandled `AttributeError`
 and prints a traceback when the bundled model is absent:
 
 ```
-File ".../fux/query/hybrid.py", line 97, in _dense_ids
+File ".../foxx/query/hybrid.py", line 97, in _dense_ids
     vec = get_model().embed(query)
 AttributeError: 'NoneType' object has no attribute 'embed'
 ```
@@ -23,7 +23,7 @@ AttributeError: 'NoneType' object has no attribute 'embed'
     try:
         from ..embed import get_model, quantize
         vec = get_model().embed(query)
-    except (FuxError, ImportError, FileNotFoundError):
+    except (FoxxError, ImportError, FileNotFoundError):
         return []  # no bundled model in this install; lexical still answers
 ```
 
@@ -42,7 +42,7 @@ get_model() -> None
 The dense codes are derived from the committed index and build **without** the
 model, so `_dense_ids` gets past its `if not codes: return []` early exit and
 straight into the crash. A source install — `pip install -e .`, a git checkout,
-any environment where `src/fux/embed/data/model.bin` was not packaged — has
+any environment where `src/foxx/embed/data/model.bin` was not packaged — has
 everything it needs to hit this.
 
 **Why it was not caught.** It cannot reproduce on a machine where the bundle is
@@ -76,14 +76,14 @@ own commit with its own test.
 
 ## Finding 2 — exit code 2 is defined and never produced
 
-`FuxError` carries an `exit_code` defaulting to 1, and CLAUDE.md's error
-contract reserves **`2` for blocking (strict)**. Across 48 `raise FuxError`
+`FoxxError` carries an `exit_code` defaulting to 1, and CLAUDE.md's error
+contract reserves **`2` for blocking (strict)**. Across 48 `raise FoxxError`
 sites in `src/`, **not one passes `exit_code=2`**:
 
 ```console
 $ grep -rn 'exit_code' src/ --include='*.py'
-src/fux/cli.py:119:        return exc.exit_code
-src/fux/errors.py:20:        self.exit_code = exit_code
+src/foxx/cli.py:119:        return exc.exit_code
+src/foxx/errors.py:20:        self.exit_code = exit_code
 ```
 
 So the current surface produces only `0`, `1`, and `130`.

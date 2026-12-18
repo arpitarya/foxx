@@ -47,7 +47,7 @@ cannot reach it, and a different generator would.
 `[ranking] rerank_weight`, `0.0` (shipped) against `1.0`. The tune file is
 rewritten between arms and restored at the end; nothing else is touched.
 
-⚠ **Run this on a SCRATCH COPY of the tree.** It writes `.fux/tune.toml`.
+⚠ **Run this on a SCRATCH COPY of the tree.** It writes `.foxx/tune.toml`.
 """
 
 from __future__ import annotations
@@ -68,7 +68,7 @@ LOCATOR = re.compile(r":L(\d+)-L(\d+)$")
 
 def set_weight(tree: Path, value: float) -> str | None:
     """Write `[ranking] rerank_weight`; return the file as it was."""
-    path = tree / ".fux" / "config" / "tune.toml"
+    path = tree / ".foxx" / "config" / "tune.toml"
     original = path.read_text(encoding="utf-8") if path.is_file() else None
     text = original or ""
     if re.search(r"^rerank_weight\s*=", text, re.M):
@@ -83,7 +83,7 @@ def set_weight(tree: Path, value: float) -> str | None:
 
 
 def run(tree: Path, *args: str) -> dict | None:
-    out = subprocess.run([sys.executable, "-m", "fux.cli", *args],
+    out = subprocess.run([sys.executable, "-m", "foxx.cli", *args],
                          cwd=tree, capture_output=True, text=True)
     try:
         return json.loads(out.stdout)
@@ -177,7 +177,7 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"  {i}/{len(rows)}", flush=True)
     finally:
         if original is not None:
-            (tree / ".fux" / "config" / "tune.toml").write_text(original, encoding="utf-8")
+            (tree / ".foxx" / "config" / "tune.toml").write_text(original, encoding="utf-8")
 
     print()
     print(f"{'path':>8}  {'n':>4}  {'off':>5}  {'on':>5}  {'better':>6}  {'worse':>5}  "

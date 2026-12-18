@@ -179,7 +179,7 @@ already-`informed` run. **No claim about ranking quality is made.**
 $ .venv/bin/python tools/quality-controls/ranking_headroom.py \
     --rows work/regression/2026-09-22-band-operating-point/evidence/per-query.jsonl
 $ .venv/bin/python tools/quality-controls/ref_edge_census.py \
-    --corpora ~/my_programs/fux-lab/arms/runs/w213-head
+    --corpora ~/my_programs/foxx-lab/arms/runs/w213-head
 ```
 
 **Evidence:** [`evidence/headroom.json`](evidence/headroom.json) ·

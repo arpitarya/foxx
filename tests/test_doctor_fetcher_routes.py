@@ -1,4 +1,4 @@
-"""`fux doctor`'s three routing rows — W-199 D3/D4, SR-DOCTOR's register.
+"""`foxx doctor`'s three routing rows — W-199 D3/D4, SR-DOCTOR's register.
 
 🔴 **All three are offline and none imports a fetcher.** `doctor` is offline by
 contract, and a fetcher is free to open a session at module level — so the
@@ -14,21 +14,21 @@ import importlib.util
 
 import pytest
 
-from fux import doctor
+from foxx import doctor
 from l12_fixtures import write_config
 
 
 def _repo(tmp_path, *, routes="", urls="", fetchers=("http",)):
     (tmp_path / ".git").mkdir(exist_ok=True)
     table = f"[sources.url.routes]\n{routes}" if routes else ""
-    (tmp_path / "fux.toml").write_text(
+    (tmp_path / "foxx.toml").write_text(
         f'[sources]\n[sources.url]\nmax_parallel = 4\n{table}', encoding="utf-8"
     )
-    d = tmp_path / ".fux" / "fetchers"
+    d = tmp_path / ".foxx" / "fetchers"
     d.mkdir(parents=True, exist_ok=True)
     for stem in fetchers:
         (d / f"{stem}.py").write_text("def fetch(url): ...\n", encoding="utf-8")
-    src = tmp_path / ".fux" / "sources"
+    src = tmp_path / ".foxx" / "sources"
     src.mkdir(parents=True, exist_ok=True)
     write_urls(tmp_path, urls)
     (config_file(tmp_path, "pii")).write_text("", encoding="utf-8")
@@ -90,7 +90,7 @@ def test_the_routes_row_never_imports_a_fetcher(tmp_path, monkeypatch):
     """
     root = _repo(tmp_path, routes='"x.test" = "boom"\n', urls="https://x.test/a fetch=boom decoder=prose\n",
                  fetchers=("http", "boom"))
-    (root / ".fux" / "fetchers" / "boom.py").write_text(
+    (root / ".foxx" / "fetchers" / "boom.py").write_text(
         'raise AssertionError("doctor imported a fetcher")\n'
         'ROUTES = {"x.test": "boom"}\n', encoding="utf-8"
     )
@@ -145,14 +145,14 @@ def test_the_register_row_is_quiet_with_no_index(tmp_path):
 
 
 def _register_repo(tmp_path):
-    from fux.ingest.run import run
+    from foxx.ingest.run import run
 
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
-    fux = tmp_path / ".fux"
-    (fux / "sources").mkdir(parents=True)
-    write_dirs(fux.parent, "docs\n")
-    (config_file(fux.parent, "pii")).write_text("", encoding="utf-8")
-    write_config((fux).parent)
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
+    foxx = tmp_path / ".foxx"
+    (foxx / "sources").mkdir(parents=True)
+    write_dirs(foxx.parent, "docs\n")
+    (config_file(foxx.parent, "pii")).write_text("", encoding="utf-8")
+    write_config((foxx).parent)
     (tmp_path / "docs").mkdir()
     (tmp_path / "docs" / "a.md").write_text("# A\n\nbody\n", encoding="utf-8")
     (tmp_path / ".git").mkdir()
@@ -161,8 +161,8 @@ def _register_repo(tmp_path):
 
 
 def test_the_register_row_reports_drift_against_the_index(tmp_path):
-    from fux.ingest import register
-    from fux.ingest.extract import RULES_VERSION
+    from foxx.ingest import register
+    from foxx.ingest.extract import RULES_VERSION
 
     root = _register_repo(tmp_path)
     assert _row(root, "register").ok
@@ -177,8 +177,8 @@ def test_the_register_row_reports_drift_against_the_index(tmp_path):
 
 
 def test_the_register_row_names_a_sha_that_moved(tmp_path):
-    from fux.ingest import register
-    from fux.ingest.extract import RULES_VERSION
+    from foxx.ingest import register
+    from foxx.ingest.extract import RULES_VERSION
 
     root = _register_repo(tmp_path)
     rows = list(register.read(root).rows.values())
@@ -189,8 +189,8 @@ def test_the_register_row_names_a_sha_that_moved(tmp_path):
 
 
 def test_the_register_row_names_a_rules_version_that_moved(tmp_path):
-    from fux.ingest import register
-    from fux.ingest.extract import RULES_VERSION
+    from foxx.ingest import register
+    from foxx.ingest.extract import RULES_VERSION
 
     root = _register_repo(tmp_path)
     rows = list(register.read(root).rows.values())
@@ -203,7 +203,7 @@ def test_the_register_row_says_OLD_FORMAT_for_a_v1_file_not_missing(tmp_path):
     """SR-INGEST decision 22c: the three states are named. A v1 file used to
     read as *no register beside an index of N documents* — the wrong message
     for a file that is right there."""
-    from fux.ingest import register
+    from foxx.ingest import register
 
     root = _register_repo(tmp_path)
     register.path_for(root).write_text(
@@ -211,12 +211,12 @@ def test_the_register_row_says_OLD_FORMAT_for_a_v1_file_not_missing(tmp_path):
     )
     row = _row(root, "register")
     assert not row.ok and row.level == "warn"
-    assert "old format" in row.detail and "fux.register.v2" in row.detail
+    assert "old format" in row.detail and "foxx.register.v2" in row.detail
     assert "no REGISTER" not in row.detail
 
 
 def test_the_register_row_says_MISSING_without_counting_documents(tmp_path):
-    from fux.ingest import register
+    from foxx.ingest import register
 
     root = _register_repo(tmp_path)
     register.path_for(root).unlink()

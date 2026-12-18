@@ -1,5 +1,5 @@
 /** Fill a byte budget with the highest-value passages that fit.
- *  Twin of `src/fux/refer/_assemble.py`.
+ *  Twin of `src/foxx/refer/_assemble.py`.
  *
  * Greedy by **score per byte** — the question is not "what scores highest" but
  * "what is the most answer per byte of the caller's window".
@@ -7,7 +7,7 @@
 import { cellsOf } from "./chunk.mjs";
 import { cmpCodePoints } from "../compat/pyfloat.mjs";
 
-//: `budget`, `perDocFraction` and `citationOverhead` are `.fux/config/tune.toml
+//: `budget`, `perDocFraction` and `citationOverhead` are `.foxx/config/tune.toml
 //: [refer]`'s and arrive from the caller (L12). The overhead is charged per
 //: citation, so the budget bounds the RENDERED answer and not merely its payload.
 

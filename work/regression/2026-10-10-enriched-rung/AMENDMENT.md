@@ -1,6 +1,6 @@
 ---
 type: Pre-registration
-description: "Amendment 1 to W-257's frozen bar, ruled by Arpit 2026-10-10 ('go with the recommended approach') after the full rung hit the placebo STOP, and committed before any arm was built past the gates or scored. The placebo arm is built with placebo.py --per-line (line count and length matched per file). The rung is accepted as authored without the fux-enrich skill, and every verdict says so. Nothing else in PRE-REGISTRATION.md moves: arms, k, endpoint, tables and gates are unchanged."
+description: "Amendment 1 to W-257's frozen bar, ruled by Arpit 2026-10-10 ('go with the recommended approach') after the full rung hit the placebo STOP, and committed before any arm was built past the gates or scored. The placebo arm is built with placebo.py --per-line (line count and length matched per file). The rung is accepted as authored without the foxx-enrich skill, and every verdict says so. Nothing else in PRE-REGISTRATION.md moves: arms, k, endpoint, tables and gates are unchanged."
 run: 2026-10-10-enriched-rung
 item: W-257
 filed: 2026-10-10
@@ -27,20 +27,20 @@ No number on `set-5-claude` exists at this commit.
    loosened. The default mode of `placebo.py` is byte-for-byte unchanged, so
    earlier placebo arms still reproduce.
 2. **The stamp fix.** `placebo.py` now replaces any `skill:` line, not only
-   `skill: fux-enrich@1`. Frontmatter is stripped before indexing, so this
+   `skill: foxx-enrich@1`. Frontmatter is stripped before indexing, so this
    moves no term.
-3. **The rung is accepted as authored.** The author had no fux-enrich skill,
+3. **The rung is accepted as authored.** The author had no foxx-enrich skill,
    so it wrote one question per chunk (5,620 over 1,000 documents; per file
    min 1, median 5, max 26), template-filled on the near-identical `ext`
    documents. **Every verdict this run files carries this sentence:**
-   *"doc2query as written by a blind author without the fux-enrich skill: one
+   *"doc2query as written by a blind author without the foxx-enrich skill: one
    question per chunk, template-filled on `ext`."* §"What is being asked" said
    *"5–10 questions"*. It was framing, never a gate, and it is not met at the
    median.
 
 ## What is recorded, not changed
 
-- **Engine:** `a07f9329` (`fux 3.0.0-alpha.11`) for every arm. The author's
+- **Engine:** `a07f9329` (`foxx 3.0.0-alpha.11`) for every arm. The author's
   first pass ran on the same `src/` (last change `0fec04d1`).
 - **The first pass is the author's `check.txt`** (837 refused), reproduced line
   for line on an un-ingested copy. The 761 that `--check` gives on the ingested

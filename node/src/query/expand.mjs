@@ -1,6 +1,6 @@
 /** `--expand` — extra vocabulary the CALLER supplies. Twin of `expand.py`.
  *
- * Fux never invents terms: no model sits anywhere on the query path, so an
+ * Foxx never invents terms: no model sits anywhere on the query path, so an
  * expansion arrives from whoever asked. What this module owns is the rule that
  * an expansion is a *supplement* — it may lift a document, never define one.
  *
@@ -31,7 +31,7 @@ export class Expansion {
   /** W-168 step 1: an ANCHOR match is a match. A document reachable only by
    *  what its linkers called it carries none of the query's hashes in its own
    *  `terms`, so this guard would drop it before it was ever scored. It is not
-   *  a hallucination — `--expand` hands fux words a MODEL invented; an anchor
+   *  a hallucination — `--expand` hands foxx words a MODEL invented; an anchor
    *  term is a word a human linker wrote in a committed document. */
   matches(terms, anchorTf = null) {
     for (const h of this.required) if (h in terms) return true;

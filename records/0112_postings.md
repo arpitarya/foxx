@@ -7,10 +7,10 @@ description: The same information in two shapes — doc-major in git for diffs a
 status: accepted
 date: 2026-08-18
 feature: the postings — `terms` in the committed record, `postings/` in the derived plane, and the standing refusal to prune either
-owns: [tools/pruning-eval@f132f4ab7e46]
+owns: [tools/pruning-eval@8606c39cebf3]
 laws: [L3, L4]
 timestamp: 2026-08-18T00:00:00Z
-content_sha: 9c98c7958024043cfd4e774c82b96f4f7a6d573fb2b8b19d1e362e43a2cc58d6
+content_sha: 6e685cd74591a6c43492cadc7c3fcd426b79c21687d76a38eba7f66d51fde784
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -21,7 +21,7 @@ content_sha: 9c98c7958024043cfd4e774c82b96f4f7a6d573fb2b8b19d1e362e43a2cc58d6
 
 **Describes** — reaches into, does not own:
 
-- [`src/fux/store/collisions.py`](../src/fux/store/collisions.py) · owned by [SR-INDEX-LIFECYCLE](0108_index-lifecycle.md)
+- [`src/foxx/store/collisions.py`](../src/foxx/store/collisions.py) · owned by [SR-INDEX-LIFECYCLE](0108_index-lifecycle.md)
 
 <!-- COMPONENTS-END -->
 
@@ -30,7 +30,7 @@ content_sha: 9c98c7958024043cfd4e774c82b96f4f7a6d573fb2b8b19d1e362e43a2cc58d6
 ## §1 — For humans
 
 A posting is the atom of retrieval: *this term occurs in this document, this
-many times, in these fields*. Fux stores the same set of postings **twice, in
+many times, in these fields*. Foxx stores the same set of postings **twice, in
 two shapes**, because the two consumers want opposite things.
 
 **Git wants doc-major.** One document's edit should touch one line. So the
@@ -71,8 +71,8 @@ flowchart LR
         T3["h3: [[B,[2]]]"]
         IX["xx.idx — 62B per entry:<br/>offset · per-field mx · per-field mnw · doc range"]
     end
-    D1 -->|"fux build"| T2
-    D2 -->|"fux build"| T2
+    D1 -->|"foxx build"| T2
+    D2 -->|"foxx build"| T2
     T2 --- IX
 ```
 
@@ -124,7 +124,7 @@ empty trailing field is not written at all.
 **Derived** — one line per block, `[term_hash, [[docidx, [tf…]], …]]`:
 
 ```console
-$ grep -m1 '"0327703c9f10dbf6"' .fux/runtime/postings/03.jsonl
+$ grep -m1 '"0327703c9f10dbf6"' .foxx/runtime/postings/03.jsonl
 ["0327703c9f10dbf6",[[291,[2]],[295,[2]]]]
 ```
 
@@ -133,7 +133,7 @@ alongside the two other things a reader cannot recover from the postings
 themselves:
 
 ```json
-{"_format":"fux.index.v2","analyzer":"v2","tf_fields":["body","heading","title","path","ctx"]}
+{"_format":"foxx.index.v2","analyzer":"v2","tf_fields":["body","heading","title","path","ctx"]}
 ```
 
 `store/reader.py` **refuses** a shard whose header does not match the running
@@ -148,7 +148,7 @@ order silently swaps body for heading.
 ### Context
 
 An inverted index is term-major by default — that is what "inverted" means, and
-every textbook builds it that way. Fux commits its index to git, which changes
+every textbook builds it that way. Foxx commits its index to git, which changes
 the calculation completely.
 
 A term-major committed index means a one-word edit touches every term line that
@@ -164,7 +164,7 @@ Zipfian vocabulary, a common term's posting list still runs to thousands of
 entries, so a one-word edit still produces a diff nobody reads and still
 conflicts with an unrelated branch touching the same word. **The smallest corpus
 at which the argument stops holding has never been measured**, because the
-committed index is doc-major at every size fux ships.
+committed index is doc-major at every size foxx ships.
 
 Doc-major in git solves that and makes querying linear in the corpus. Hence two
 shapes — and the obligation to keep them equal.
@@ -240,7 +240,7 @@ time ([SR-RANKING](0111_ranking.md)).
 - **The committed index carries no readable vocabulary.** A consequence of
   hashing keys, and a real privacy property for a private corpus.
 - **The derived plane is roughly the same information again**, on disk, so
-  `.fux/runtime/` is comparable in size to `.fux/index/`. It is gitignored, so
+  `.foxx/runtime/` is comparable in size to `.foxx/index/`. It is gitignored, so
   this costs disk and not repository size.
 - **A term hash is only meaningful within one analyzer version.** `analyzer` in
   the header is what makes that checkable; change the analyzer and every posting
@@ -273,11 +273,11 @@ time ([SR-RANKING](0111_ranking.md)).
 
 ### Reference (required)
 
-- Committed side — [`src/fux/store/writer.py`](../src/fux/store/writer.py)
-  (`hash_terms`), [`format.py`](../src/fux/store/format.py) (`term_hash`),
-  [`collisions.py`](../src/fux/store/collisions.py).
-- Derived side — [`src/fux/derive/_build.py`](../src/fux/derive/_build.py) and
-  [`format.py`](../src/fux/derive/format.py), whose docstring carries the
+- Committed side — [`src/foxx/store/writer.py`](../src/foxx/store/writer.py)
+  (`hash_terms`), [`format.py`](../src/foxx/store/format.py) (`term_hash`),
+  [`collisions.py`](../src/foxx/store/collisions.py).
+- Derived side — [`src/foxx/derive/_build.py`](../src/foxx/derive/_build.py) and
+  [`format.py`](../src/foxx/derive/format.py), whose docstring carries the
   62-byte entry's `<8sHQI` + `5H` + `5I` + `IIH` breakdown and the reason the
   two extrema are per-field arrays.
 - Both shapes, captured —
@@ -313,10 +313,10 @@ requirement arrives.
 python3 tools/differential/run.py
 
 # 2. no floats have appeared in a committed posting
-grep -oE '"[0-9a-f]{16}":\[[^]]*\]' .fux/index/*.jsonl | grep '\.' && echo "VETO: float in postings"
+grep -oE '"[0-9a-f]{16}":\[[^]]*\]' .foxx/index/*.jsonl | grep '\.' && echo "VETO: float in postings"
 
 # 3. collisions still fail the build rather than merging silently
-grep -n 'term-hash collision' src/fux/store/collisions.py
+grep -n 'term-hash collision' src/foxx/store/collisions.py
 
 # 4. committed index size — informational only, never a gate.
 #    Print the number, watch it over time, and read NO pass or fail off it.
@@ -345,11 +345,11 @@ evidence.*
 
 **Code**
 
-- [`src/fux/derive/_build.py`](../src/fux/derive/_build.py)
-- [`src/fux/derive/format.py`](../src/fux/derive/format.py)
-- [`src/fux/store/collisions.py`](../src/fux/store/collisions.py)
-- [`src/fux/store/format.py`](../src/fux/store/format.py)
-- [`src/fux/store/writer.py`](../src/fux/store/writer.py)
+- [`src/foxx/derive/_build.py`](../src/foxx/derive/_build.py)
+- [`src/foxx/derive/format.py`](../src/foxx/derive/format.py)
+- [`src/foxx/store/collisions.py`](../src/foxx/store/collisions.py)
+- [`src/foxx/store/format.py`](../src/foxx/store/format.py)
+- [`src/foxx/store/writer.py`](../src/foxx/store/writer.py)
 - [`tools/pruning-eval/`](../tools/pruning-eval/)
 
 **Measured evidence**

@@ -1,10 +1,10 @@
-/** `fux find` — ranked document locations, one per line, for pipes.
+/** `foxx find` — ranked document locations, one per line, for pipes.
  *  A projection of `ask`, not a second strategy: same `runQuery`, same `rank()`.
- *  Twin of `src/fux/query/find.py` (SR-FIND owns both, W-261).
+ *  Twin of `src/foxx/query/find.py` (SR-FIND owns both, W-261).
  *
  * 🔴 **It goes through `runQuery`, not `scan.ask`.** That is the whole of
  * [SR-NODE-SEARCH](../../../records/0153_node-search.md) decision 8 at the
- * call site: `scan.ask` skips `.fux/config/tune.toml`, the archived weighting and the
+ * call site: `scan.ask` skips `.foxx/config/tune.toml`, the archived weighting and the
  * reranker, and calling it here is what made a tuned repo answer differently in
  * the two runtimes.
  *
@@ -23,7 +23,7 @@
  * always had here.
  *
  * ⚠ **No observer hook on this reader** — SR-NODE-SEARCH decision 18. Python
- * calls `.fux/observers/` once a verb has fully rendered; Node does not, and it
+ * calls `.foxx/observers/` once a verb has fully rendered; Node does not, and it
  * is declared rather than missing. See `verbs/ask.mjs` for the reason.
  */
 import { runFused } from "../query/run.mjs";
@@ -140,7 +140,7 @@ export function declareConfidence(block, show) {
  *  about the stream and nothing else. Digest-equal with the Python reader's
  *  `_decline`. ASCII only.
  *
- *  `fux graph` still writes it to stdout in both readers; W-165's scope is the
+ *  `foxx graph` still writes it to stdout in both readers; W-165's scope is the
  *  three query verbs and widening it silently would be an unrecorded change. */
 export const NO_MATCHES = "No confident matches.";
 
@@ -148,11 +148,11 @@ export function decline() {
   process.stderr.write(NO_MATCHES + "\n");
 }
 
-/** The one sentence `fux doctor` prints, ported verbatim from
+/** The one sentence `foxx doctor` prints, ported verbatim from
  *  `doctor.FLOOR_OFF_NOTE` (W-164 gate 4). ASCII only — a Windows console's
  *  default codepage must be able to encode it. */
 export const FLOOR_OFF_NOTE =
-  "`[confidence] separation_floor = 0.0` in .fux/config/tune.toml: NO answer in this repo " +
+  "`[confidence] separation_floor = 0.0` in .foxx/config/tune.toml: NO answer in this repo " +
   "can ever be `weak` again. That tunes away the SIGNAL, not the ranking - a " +
   "`grounded` here does not mean what a `grounded` elsewhere means. The band " +
   "publishes the floor it was judged under (`--band`, or the `confidence` block in " +
@@ -164,10 +164,10 @@ export const FLOOR_OFF_NOTE =
 //: reader says it once, which is the difference between a note and a nag.
 let floorNoteSaid = false;
 
-/** Twin of `_declare_floor_off` in `src/fux/query/__init__.py`.
+/** Twin of `_declare_floor_off` in `src/foxx/query/__init__.py`.
  *
  * SR-CONFIDENCE decision 13 says of itself that nothing mechanical catches a
- * floor tuned to zero. Both readers catch it now: Node reads `.fux/config/tune.toml`
+ * floor tuned to zero. Both readers catch it now: Node reads `.foxx/config/tune.toml`
  * through `runQuery` (SR-NODE-SEARCH decision 8), so a repo answering from the
  * Node reader would otherwise be the one place the note went unsaid.
  *
@@ -177,13 +177,13 @@ export function declareFloorOff(tune, quiet) {
   if (quiet || floorNoteSaid) return;
   if (!tune || tune.separationFloor !== 0) return;
   floorNoteSaid = true;
-  process.stderr.write(`fux: ${FLOOR_OFF_NOTE}\n`);
+  process.stderr.write(`foxx: ${FLOOR_OFF_NOTE}\n`);
 }
 
 export function runFind(root, args) {
   const query = args._.join(" ");
   const queries = [query, ...(args.q || [])];
-  const top = args.top; // `.fux/config/output.toml`, resolved before dispatch
+  const top = args.top; // `.foxx/config/output.toml`, resolved before dispatch
   // W-242 Tier 0 — this verb's one read of each shard, shared by the ranking
   // and the display reads below.
   const shards = new Shards(root);

@@ -9,8 +9,8 @@ dependencies"*:
 
 An `anchor` field on the TARGET, built from what everyone else calls it, would
 have been the first thing in the engine to break it. Editing `B` would move
-`A`'s committed bytes while [`maintain/runner.py`](../../src/fux/maintain/runner.py)
-marked only `B` dirty, so a full `fux ingest` and an incremental re-index would
+`A`'s committed bytes while [`maintain/runner.py`](../../src/foxx/maintain/runner.py)
+marked only `B` dirty, so a full `foxx ingest` and an incremental re-index would
 produce **different indexes from the same sources**.
 
 ⚠ **That failure would have been invisible here.** It is
@@ -29,16 +29,16 @@ with `B-002`; it is not this item's, and nothing in W-168 waits on it.
 from __future__ import annotations
 
 from l12_fixtures import config_file
-from fux import store
-from fux.ingest.run import run
+from foxx import store
+from foxx.ingest.run import run
 from l12_fixtures import write_config, write_dirs
 
 
 def _init(tmp_path, files: dict[str, str]) -> None:
-    listing = tmp_path / ".fux" / "sources" / "dirs"
+    listing = tmp_path / ".foxx" / "sources" / "dirs"
     listing.parent.mkdir(parents=True, exist_ok=True)
     write_dirs(tmp_path, "docs\n")
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
     (config_file(tmp_path, "pii")).write_text("", encoding="utf-8")
     write_config(tmp_path)
     for rel, text in files.items():

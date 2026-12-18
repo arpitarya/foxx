@@ -12,7 +12,7 @@ canonical), and the fix afterwards was one line with a measured result. A
 build that had "helpfully" moved the doc set at M1 would have pre-empted a
 decision and made the ruling harder to reverse.
 
-**Repro:** `git show e8035bb:fux.toml` vs the current file — one line.
+**Repro:** `git show e8035bb:foxx.toml` vs the current file — one line.
 
 ## 2 · The real finding: retired content answers current questions
 
@@ -74,7 +74,7 @@ Applied in this change to ADR-0004's R2 paragraph. Cheap, and it removes a
 class of future confusion where someone re-runs a recorded measurement, gets
 a different number, and cannot tell whether the engine regressed.
 
-**Repro:** `.venv/bin/fux ask "what format is the committed index" --json`
+**Repro:** `.venv/bin/foxx ask "what format is the committed index" --json`
 against `baa5b04` (pre-session) and against HEAD — #2 in both.
 
 ## 4 · Unresolved

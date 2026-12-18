@@ -5,7 +5,7 @@
 hash so that we can track if something changed — it should be updated in the SR
 if there is a design/functional change."*
 
-`owns: [src/fux/query/rank.py@a1b2c3d4e5f6]`. The suffix is the first 12 hex of
+`owns: [src/foxx/query/rank.py@a1b2c3d4e5f6]`. The suffix is the first 12 hex of
 a SHA-256 over the component's bytes, so a record and the code it claims can be
 compared without reading either.
 

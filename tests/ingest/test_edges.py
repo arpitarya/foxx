@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from fux.ingest.edges import basename_index, resolve, scan
-from fux.ingest.parse import parse
-from fux.store import term_hash
+from foxx.ingest.edges import basename_index, resolve, scan
+from foxx.ingest.parse import parse
+from foxx.store import term_hash
 
 
 def _bare(edges):

@@ -10,7 +10,7 @@ filed: 2026-09-15
 ## 1 · The diagnosis
 
 **The ladder has no reader but a person.** Every other committed artifact in
-this repository is held by something that runs: the index by `fux doctor` and
+this repository is held by something that runs: the index by `foxx doctor` and
 the merge driver, the records by four ownership tests, the docs by a link gate,
 the harness — since today — by
 `tests/derive/test_differential_harness.py`. **A golden rung is read only when a
@@ -34,16 +34,16 @@ outside the repository that made it**.
 ## 2 · The check that would have caught it, and why it is not in this change
 
 **A ninth row in `tools/differential/ladder_check.py`:** for each rung, if the
-corpus is present, run one `fux ask` and report the exit code.
+corpus is present, run one `foxx ask` and report the exit code.
 
 It is not built here, and the reason is not effort:
 
 - `ladder_check.py`'s stated virtue is that **it reads no corpus**, so it runs
-  on a fresh clone and a GitHub runner. A row that needs `fux-lab` would be
+  on a fresh clone and a GitHub runner. A row that needs `foxx-lab` would be
   skipped everywhere it currently runs and green everywhere it is skipped —
   which is the shape of a check that says nothing.
 - The honest version is a **separate** lab-side script, and where it should live
-  and who should run it is a decision about `fux-lab`, not a line to add while
+  and who should run it is a decision about `foxx-lab`, not a line to add while
   clearing a backlog.
 
 **So it is named as unresolved rather than half-built.** ⚠ Filing this as *fixed*
@@ -55,7 +55,7 @@ would leave the next `_format` bump exactly where this one was.
 |---|---|
 | **preserved** | every document, byte for byte — the manifests are untouched and the per-document check is clean on all eight |
 | **preserved** | the ladder's nesting property, re-verified after the fact |
-| **changed** | `.fux/index/` (derived from those documents, committed by design), `.fux/tune.toml`, `fux.toml` |
+| **changed** | `.foxx/index/` (derived from those documents, committed by design), `.foxx/tune.toml`, `foxx.toml` |
 | 🔴 **not comparable** | **any absolute number measured on the old indexes.** Term hashes and `df` are unchanged, so a *ranking* comparison survives; a *latency* comparison does not, because the shards were rewritten by a different engine |
 
 ⚠ **The second row of that table is the trap.** A session reading a filed ladder
@@ -66,7 +66,7 @@ units. `engine_commit:` in the stamp is what lets them tell the two apart.
 
 | # | change | repro |
 |---|---|---|
-| 1 | eight rungs re-ingested at `fux.index.v3`, configs fixed, rungs committed | `evidence/reingest.py` |
+| 1 | eight rungs re-ingested at `foxx.index.v3`, configs fixed, rungs committed | `evidence/reingest.py` |
 | 2 | eight stamps rewritten, and **`engine_commit:` added** — the version alone was a false match | `cat work/golden/ladder/rung-seed.index` |
 | 3 | `work/golden/README.md` describes the new field where it describes the stamp | — |
 | 4 | **W-180, W-154 Part B and W-175 unblocked** | `work/OPEN-WORK.md` |

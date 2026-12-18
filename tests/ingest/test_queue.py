@@ -1,6 +1,6 @@
 """W-86 P6 — the enrichment queue, and the write lock that guards the index.
 
-Two things fux could not do before this: **say** that a document needs a model
+Two things foxx could not do before this: **say** that a document needs a model
 (scope came only from a declared `dirs` line), and stop **two foreground
 writers** touching the index at once.
 """
@@ -14,18 +14,18 @@ import sys
 
 import pytest
 
-from fux.errors import FuxError
-from fux.ingest import queue as queue_mod
-from fux.maintain import runner
-from fux.store import fuxdir
+from foxx.errors import FoxxError
+from foxx.ingest import queue as queue_mod
+from foxx.maintain import runner
+from foxx.store import foxxdir
 
 
 @pytest.fixture
 def repo(tmp_path):
     (tmp_path / ".git").mkdir()
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
-    fuxdir.ensure_layout(tmp_path)
-    fuxdir.derived_dir(tmp_path, "runtime")
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
+    foxxdir.ensure_layout(tmp_path)
+    foxxdir.derived_dir(tmp_path, "runtime")
     return tmp_path
 
 
@@ -74,9 +74,9 @@ def test_a_reason_distinguishes_a_missing_decoder_from_an_unreadable_document():
     decoder, the other is only a model will help.
 
     `.png` stopped being an example of "no decoder" on 2026-08-29 — `image`
-    is now built in and claims it. `.webp` has no fux decoder.
+    is now built in and claims it. `.webp` has no foxx decoder.
     """
-    from fux.decode import reason
+    from foxx.decode import reason
 
     assert "no decoder" in reason("a.webp")
     assert "pdf" in reason("scan.pdf")
@@ -95,11 +95,11 @@ def test_a_tab_in_a_reason_cannot_break_the_format():
 
 
 def test_the_queue_file_is_invisible_to_the_enrichment_sha_glob(repo):
-    """`.fux/enrich/` is globbed as `<sha>.md` and `enrich.py::prune` deletes
+    """`.foxx/enrich/` is globbed as `<sha>.md` and `enrich.py::prune` deletes
     orphans there. A queue file at the mercy of that glob would vanish.
     """
     queue_mod.write(repo, [E("file:a.png", "s", "r")])
-    assert list((repo / ".fux" / "enrich").glob("*.md")) == []
+    assert list((repo / ".foxx" / "enrich").glob("*.md")) == []
 
 
 # -- progress: local, and therefore different --------------------------------
@@ -116,7 +116,7 @@ def test_progress_lives_under_runtime_so_it_is_gitignored(repo):
     queue_mod.mark_done(repo, "file:a.png")
     assert (repo / queue_mod.PROGRESS_REL).is_file()
     assert "runtime" in queue_mod.PROGRESS_REL
-    assert "runtime/" in (repo / ".fux" / ".gitignore").read_text()
+    assert "runtime/" in (repo / ".foxx" / ".gitignore").read_text()
 
 
 # -- the write lock ---------------------------------------------------------
@@ -127,11 +127,11 @@ def test_the_lock_is_named_for_every_writer_not_for_the_runner():
 
 
 def test_a_second_writer_is_refused_rather_than_allowed_through(repo):
-    """The gap fork C closed: a foreground `fux ingest` evicted the background
+    """The gap fork C closed: a foreground `foxx ingest` evicted the background
     runner and then wrote holding nothing, so two of them raced.
     """
     with runner.write_lock(repo):
-        with pytest.raises(FuxError, match="another fux process is writing"):
+        with pytest.raises(FoxxError, match="another foxx process is writing"):
             runner.acquire(repo, required=True)
 
 
@@ -141,7 +141,7 @@ def test_two_foreground_writers_actually_race_without_it(repo):
     anything was built on the claim: two processes, no lock, both succeed.
     """
     script = (
-        "import sys,pathlib,os;from fux.maintain import runner;"
+        "import sys,pathlib,os;from foxx.maintain import runner;"
         "root=pathlib.Path(sys.argv[1]);"
         "print('GOT' if runner.acquire(root, required=False) else 'REFUSED')"
     )

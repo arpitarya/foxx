@@ -15,13 +15,13 @@ is the record of that, and it stands unmodified.
 ## 1. The question, restated
 
 Can the committed index be small — i.e. does keeping ~6 % of postings preserve
-Fux's ability to **put the right document in front of the re-score stage**?
+Foxx's ability to **put the right document in front of the re-score stage**?
 
 Three changes from v1, each answering a specific defect ADR-0017 named:
 
 | v1 | v2 | why |
 |---|---|---|
-| gate on the index's own **hit@5** | gate on **recall@20** of the candidate set | The index is a *candidate generator*: Fux ranks, fetches top-k, then re-scores passages on the fetched bytes. A document falling from rank 1 to rank 8 costs nothing. Mackenzie et al. (SIGIR '24) measure this directly — pruning's recall reductions produce "no significant differences" once a re-rank stage runs. |
+| gate on the index's own **hit@5** | gate on **recall@20** of the candidate set | The index is a *candidate generator*: Foxx ranks, fetches top-k, then re-scores passages on the fetched bytes. A document falling from rank 1 to rank 8 costs nothing. Mackenzie et al. (SIGIR '24) measure this directly — pruning's recall reductions produce "no significant differences" once a re-rank stage runs. |
 | fixed **k = 128** | matched **term retention** (6/15/30 %) | "Keep the top 128" meant *nothing* on a 32-term document and *everything* on a 2 000-term one. Retention makes the treatment mean the same thing everywhere — and comparing criteria at a fixed k would repeat v1's error one level up. |
 | one criterion (**KL**) | **five arms** | The k=64 failure catalogue implicated the criterion, not pruning: KL rewards terms rare *across the collection*, so in a homogeneous corpus it deleted `webhook` from `webhooks.md`. Re-running KL alone would burn a corpus to re-learn a known defect. |
 

@@ -4,9 +4,9 @@
 two-strikes rule in CLAUDE.md, applied in the change that recorded the second
 occurrence.
 
-1. **v0.30.0** — `fux doctor`'s Unicode checkmarks crashed on Windows' console
+1. **v0.30.0** — `foxx doctor`'s Unicode checkmarks crashed on Windows' console
    codepage. Caught by CI after the release push, fixed in a follow-up.
-2. **v0.35.0** — `fux add <a rejected file type>` printed a `→` (U+2192) in its
+2. **v0.35.0** — `foxx add <a rejected file type>` printed a `→` (U+2192) in its
    explanation. Both Windows arms went red on the release commit; every POSIX
    arm was green, and so was every local run.
 
@@ -27,7 +27,7 @@ repo's prose depends on: `—` (U+2014), `·` (U+00B7), `'` and `"` all encode.
 ## What is checked, and what is deliberately not
 
 **Only string literals that can reach a stream**: the arguments of `print()`,
-`FuxError()`, and `*.write()`. Everything else is skipped, and the skips are
+`FoxxError()`, and `*.write()`. Everything else is skipped, and the skips are
 what make the check usable rather than a nuisance:
 
 - **Docstrings.** A module docstring is never encoded to the console, and this
@@ -37,7 +37,7 @@ what make the check usable rather than a nuisance:
   check, which is how the scope got narrowed — a guard that flags the code
   defending against a character is a guard people learn to switch off.
 
-`src/fux/progress.py` is exempt **by name**: its bar is `█`/`░` on **stderr**,
+`src/foxx/progress.py` is exempt **by name**: its bar is `█`/`░` on **stderr**,
 and it paints only when stderr is a TTY under a codepage it has already
 probed. Exempting a whole file is a blunt instrument, and it is the honest one
 here — the alternative is a per-literal allowlist that would go stale.
@@ -50,7 +50,7 @@ from pathlib import Path
 
 import pytest
 
-SRC = Path(__file__).resolve().parents[1] / "src" / "fux"
+SRC = Path(__file__).resolve().parents[1] / "src" / "foxx"
 
 #: The codepage a Windows console gets by default on a Western install, and the
 #: one both recorded failures were measured against.
@@ -75,7 +75,7 @@ def _offending(text: str) -> set[str]:
 
 
 #: Calls whose string arguments end up on a stream a user reads.
-_STREAMING_CALLS = {"print", "FuxError", "write"}
+_STREAMING_CALLS = {"print", "FoxxError", "write"}
 
 
 def _callee(node: ast.Call) -> str:
@@ -149,5 +149,5 @@ def test_the_check_would_catch_the_two_failures_it_was_written_for() -> None:
     """
     assert _offending("  → the line is listed") == {"→"}
     assert _offending("[✓] python version") == {"✓"}
-    assert _offending("in .fux/sources/dirs — docs still listed") == set()  # em dash is fine
+    assert _offending("in .foxx/sources/dirs — docs still listed") == set()  # em dash is fine
     assert _offending("plain ascii") == set()

@@ -1,6 +1,6 @@
-"""The two `.fux/sources.yaml` readers agree — same outcome, same words (W-294 step 6).
+"""The two `.foxx/sources.yaml` readers agree — same outcome, same words (W-294 step 6).
 
-`src/fux/acquire/sourcesfile.py` (over `yamlsubset.py`) and its Node twin
+`src/foxx/acquire/sourcesfile.py` (over `yamlsubset.py`) and its Node twin
 `node/src/ingest/sourcelist.mjs` (over `yamlsubset.mjs`) are both hand-rolled,
 because L2 forbids a YAML package on either side. Two hand-rolled parsers drift
 the moment nobody feeds them the same bytes, and a drift here is the worst kind:
@@ -21,12 +21,12 @@ from pathlib import Path
 
 import pytest
 
-from fux.acquire import sourcesfile
-from fux.errors import FuxError
+from foxx.acquire import sourcesfile
+from foxx.errors import FoxxError
 
 ROOT = Path(__file__).resolve().parent.parent
 NODE_SOURCELIST = (ROOT / "node" / "src" / "ingest" / "sourcelist.mjs").as_uri()
-ORIGIN = ".fux/sources.yaml"
+ORIGIN = ".foxx/sources.yaml"
 
 pytestmark = pytest.mark.skipif(shutil.which("node") is None, reason="node is not installed")
 
@@ -120,7 +120,7 @@ FIXTURES = {
 def _python(text: str) -> dict:
     try:
         parsed = sourcesfile.parse(text, origin=ORIGIN)
-    except FuxError as exc:
+    except FoxxError as exc:
         return {"error": str(exc)}
     return {
         "paths": [[e.value, {k: v for k, v in sorted(e.attrs.items())}] for e in parsed.paths],
@@ -171,8 +171,8 @@ def test_the_refusals_are_refusals():
 
 
 def test_the_bang_refusal_names_the_ignore_file():
-    """Step 2: a `!` entry is pointed at `.fux/.fuxignore`, the one home of exclusion."""
-    assert ".fux/.fuxignore" in _python(FIXTURES["tag / bang"])["error"]
+    """Step 2: a `!` entry is pointed at `.foxx/.foxxignore`, the one home of exclusion."""
+    assert ".foxx/.foxxignore" in _python(FIXTURES["tag / bang"])["error"]
 
 
 def test_typing_traps_are_read_as_paths():

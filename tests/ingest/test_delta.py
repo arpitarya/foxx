@@ -13,9 +13,9 @@ import hashlib
 
 import pytest
 
-from fux.ingest.run import run
-from fux.store import HEADER, iter_shard_paths, read_index, shard_path
-from fux.store.reader import read_shard
+from foxx.ingest.run import run
+from foxx.store import HEADER, iter_shard_paths, read_index, shard_path
+from foxx.store.reader import read_shard
 from l12_fixtures import write_config, write_dirs
 
 
@@ -28,11 +28,11 @@ def _doc(i: int, revision: int = 0) -> str:
 
 
 def _init(tmp_path) -> None:
-    listing = tmp_path / ".fux" / "sources" / "dirs"
+    listing = tmp_path / ".foxx" / "sources" / "dirs"
     listing.parent.mkdir(parents=True, exist_ok=True)
     write_dirs(tmp_path, "docs\n")
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
-    # SR-PII decision 17: a repo without .fux/config/pii.toml refuses; empty redacts nothing.
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
+    # SR-PII decision 17: a repo without .foxx/config/pii.toml refuses; empty redacts nothing.
     (config_file(tmp_path, "pii")).write_text("", encoding="utf-8")
     write_config(tmp_path)
     (tmp_path / "docs").mkdir(exist_ok=True)
@@ -163,7 +163,7 @@ def test_an_analyzer_bump_can_never_be_silently_carried_forward(corpus):
     """
     import json
 
-    from fux.errors import FuxError
+    from foxx.errors import FoxxError
 
     shard = iter_shard_paths(corpus)[0]
     header, records = read_shard(shard)
@@ -171,7 +171,7 @@ def test_an_analyzer_bump_can_never_be_silently_carried_forward(corpus):
     lines += [json.dumps(r, sort_keys=True, separators=(",", ":")) for r in records]
     shard.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    with pytest.raises(FuxError, match="analyzer"):
+    with pytest.raises(FoxxError, match="analyzer"):
         run(corpus, refresh_urls=False, full=False)
 
 
@@ -179,20 +179,20 @@ def test_reusable_refuses_a_header_that_is_not_the_current_one(corpus, monkeypat
     """The re-check itself, exercised directly."""
     import sys
 
-    # `fux.ingest.run` names the *function* on the package — the module is in
+    # `foxx.ingest.run` names the *function* on the package — the module is in
     # sys.modules under the same dotted path.
-    run_mod = sys.modules["fux.ingest.run"]
+    run_mod = sys.modules["foxx.ingest.run"]
     monkeypatch.setattr(run_mod.store_mod, "HEADER", dict(HEADER, tf_fields=["body"]))
     # W-233: the header ingest EXPECTS is built by `format.header_for`, which
     # reads `format.HEADER` — patch it there too, or the gate never sees it.
-    monkeypatch.setattr(sys.modules["fux.store.format"], "HEADER", dict(HEADER, tf_fields=["body"]))
+    monkeypatch.setattr(sys.modules["foxx.store.format"], "HEADER", dict(HEADER, tf_fields=["body"]))
     assert run(corpus, refresh_urls=False, full=False).reused_count == 0
 
 
 def test_reusable_refuses_an_index_built_under_other_identifier_families(corpus):
-    """W-233: editing `.fux/config/identifiers.toml` re-analyses every document, and
+    """W-233: editing `.foxx/config/identifiers.toml` re-analyses every document, and
     reverting it does the same — the digest in the header is the gate."""
-    from fux.text import identifiers as ids_mod
+    from foxx.text import identifiers as ids_mod
 
     assert run(corpus, refresh_urls=False, full=False).reused_count > 0
     path = ids_mod.path(corpus)

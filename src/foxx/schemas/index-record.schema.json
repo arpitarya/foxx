@@ -1,0 +1,144 @@
+{
+  "_comment": [
+    "THE COMMITTED INDEX RECORD, declared once. Package data, not consumer data.",
+    "",
+    "Before this file the record shape existed in four places and agreed with",
+    "itself only by habit: assembled inline twice in ingest/run.py (once for git",
+    "documents, once for url), policed by a DISPLAY_FIELDS tuple in",
+    "store/writer.py, carried forward by an EXTRACTED_FIELDS tuple in",
+    "ingest/run.py, and described in prose by SR-RECORD. Nothing compared them.",
+    "",
+    "KEY ORDER HERE IS PRESENTATION ONLY. canonical_dumps sorts keys, so the",
+    "order in this file cannot reach a committed byte. What CAN reach one is the",
+    "field set, the defaults and omit_when -- which is why `schema` below must",
+    "match store/format.py's SCHEMA_ID: two foxx versions with different shapes",
+    "must never both call their output foxx.index.v5.",
+    "",
+    "omit_when: a field equal to this value is LEFT OUT of the record rather",
+    "than written as false. That is SR-ARCHIVED-CONTENT decision 1 -- a live",
+    "record's shape is unchanged, so no existing consumer's parse breaks.",
+    "",
+    "display: true marks text a human can read. ex-L5 forbade these on a hashed",
+    "record; since W-194 (2026-09-20) there is no hashed record and no rule",
+    "reads this flag. It is kept as the one place that says which fields are",
+    "human-readable, so a future rule finds it instead of inventing a list.",
+    "",
+    "carried: true marks a pure function of bytes that have not changed, so a",
+    "delta ingest may reuse the prior value instead of re-extracting. `edges` is",
+    "deliberately NOT carried: it is the one field the rest of the corpus can",
+    "change without this document changing.",
+    "",
+    "EDGES, W-168 step 1 (2026-09-15, _format v3). Each entry is an object:",
+    "{kind, dst, grade}, and a `ref` edge also carries `at` (anchor term hash",
+    "-> count, from the LINK TEXT this document wrote) and `al` (the token",
+    "total, == sum of at's values; derive/_build.py asserts it). The words ride",
+    "the SOURCE document's edge, never the target's record -- that is the whole",
+    "of Arpit's 2026-09-15 ruling, option (c). An `anchor` field on the TARGET,",
+    "built from what everyone else calls it, would make a committed",
+    "per-document byte a function of other documents; editing B would move A's",
+    "bytes while the dirty list marked only B, and a full ingest and an",
+    "incremental re-index would produce different indexes from the same",
+    "sources. Terms, not text: link text is content, and L3 keeps content out",
+    "of the index.",
+    "",
+    "ABBR, W-168 step 4 (2026-09-27, _format v5). A sorted, de-duplicated list",
+    "of [short_hashes, long_hashes]: every `Long Form (ABBR)` this document",
+    "declares in its own text, analyzed and hashed like `terms`. Absent when",
+    "there is none (omit_when). It is a function of THIS document's bytes, so",
+    "it is carried; the corpus-wide table is a read-time fold of every record's",
+    "pairs (text/mined.py) and is committed nowhere. Hashes, not text (L3).",
+    "",
+    "NSEC, W-236 (2026-10-10, _format v8). The number of this document's",
+    "section records in `.foxx/index/sections/` (SR-SECTIONS d3). Absent when",
+    "the document has one section or none, so absent means SECTIONLESS, and a",
+    "v8 reader can tell that from an index that predates section records. It",
+    "is written by `store.write_index` from the sections it is handed, never",
+    "carried, so it cannot disagree with the plane it counts."
+  ],
+
+  "schema": "foxx.index.v8",
+
+  "fields": {
+    "id":         { "type": "str",  "required": "always" },
+    "src":        { "type": "str",  "required": "always", "enum": ["git", "url"] },
+    "loc":        { "type": "str",  "required": "always" },
+    "sha":        { "type": "str",  "required": "always" },
+    "ver":        { "type": "int",  "required": "always", "default": 0 },
+    "mode":       { "type": "str",  "required": "always", "default": "extracted",
+                    "enum": ["extracted", "enriched"] },
+
+    "title":      { "type": "str",  "required": "never", "display": true, "carried": true },
+    "phrases":    { "type": "list", "required": "never", "display": true, "carried": true },
+
+    "terms":      { "type": "dict", "required": "never", "carried": true },
+    "flen":       { "type": "list", "required": "never", "carried": true },
+    "abbr":       { "type": "list", "required": "never", "carried": true, "omit_when": [] },
+    "edges":      { "type": "list", "required": "never" },
+
+    "archived":   { "type": "bool", "required": "never", "omit_when": false },
+    "superseded": { "type": "bool", "required": "never", "omit_when": false },
+    "mtime":      { "type": "int",  "required": "never" },
+    "nsec":       { "type": "int",  "required": "never" }
+  },
+
+  "_examples_doc": [
+    "Two, one per source kind -- and since W-194 (2026-09-20) they differ only",
+    "in `src`, `loc` and the shape of the id. THE PRIVACY FORK IS GONE: `meta`",
+    "and `title_h` are deleted, law ex-L5 is retired, and a url record carries a",
+    "plain `title` and `phrases` exactly as a git record does.",
+    "",
+    "The leak ex-L5 closed is ACCEPTED, not solved: a title alone tells a reader",
+    "that a document they cannot open exists. archive/records/0007_LAW-5-hashed-meta.md",
+    "keeps the argument and the reopen trigger.",
+    "",
+    "Both are shown as the DICT, not the committed line. The committed line is",
+    "`canonical_dumps` of this -- sorted keys, no spaces, one trailing newline."
+  ],
+
+  "examples": {
+    "git": {
+      "id": "file:docs/mesh.md",
+      "src": "git",
+      "loc": "docs/mesh.md",
+      "sha": "516bef06781262a0a64b10027316c18d668eeccb",
+      "ver": 3,
+      "mode": "extracted",
+      "title": "Service mesh",
+      "phrases": ["Why we chose Helix", "Rollback procedure"],
+      "terms": { "000219ac0fa26dbb": [5, 2, 1], "8f1c2d3e4a5b6071": [1] },
+      "flen": [412, 9, 2, 3],
+      "edges": [
+        { "al": 2, "at": { "000219ac0fa26dbb": 1, "8f1c2d3e4a5b6071": 1 },
+          "dst": "file:docs/adr-storage.md", "grade": 10, "kind": "ref" }
+      ],
+      "mtime": 1787688862
+    },
+
+    "url": {
+      "_note": "Since W-194 a url record is shaped exactly like a git one.",
+      "id": "url:https://wiki.corp/handbook",
+      "src": "url",
+      "loc": "https://wiki.corp/handbook",
+      "sha": "9a3f1c07b2e84d5566aa01ff3c2b7e9d40e15c8b",
+      "ver": 1,
+      "mode": "extracted",
+      "title": "Engineering handbook",
+      "phrases": ["Oncall rotation", "Escalation path"],
+      "terms": { "000219ac0fa26dbb": [2] },
+      "flen": [1180],
+      "edges": [],
+      "archived": true
+    }
+  },
+
+  "_absent_from_the_examples_on_purpose": [
+    "`archived: false` and `superseded: false` appear in NEITHER example, and",
+    "that is the point of `omit_when`: absent, not false. A live record's shape",
+    "stays unchanged, so no existing consumer's parse breaks. The git example",
+    "omits both; the url example carries `archived: true` because it is true.",
+    "",
+    "`meta` and `title_h` are absent from BOTH examples because they no longer",
+    "exist (W-194). A v3 index carrying them is refused by `store/reader.py`",
+    "with a rebuild instruction rather than read and silently half-understood."
+  ]
+}

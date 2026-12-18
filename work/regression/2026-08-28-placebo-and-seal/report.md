@@ -45,7 +45,7 @@ the third number a comparison rather than a different experiment.
 | `placebo` — matched length, content-free, one shared pool | **33/50** | 786 |
 | `real` — the committed enrichment | **41/50** | 827 |
 
-Every arm was ingested from a **wiped** `.fux/index` and `.fux/runtime`. ⚠ The
+Every arm was ingested from a **wiped** `.foxx/index` and `.foxx/runtime`. ⚠ The
 first attempt did not: ingest reported *"0 changed, 10 carried forward"* and all
 three arms produced an identical 827-term index, because a copied index is
 carried forward on unchanged source shas. **Three arms with identical term
@@ -103,7 +103,7 @@ The queue has carried this since the resolution-floor ruling:
 > impossible to re-run (the corpora went in the 2026-08-20 wipe)**.
 
 **Both impossibility claims are false.** The wipe took `acme` and `orbit`; the
-`+9` was measured on **`fux-playground`**, which is on the machine. Re-running
+`+9` was measured on **`foxx-playground`**, which is on the machine. Re-running
 it reproduced `32 → 41` exactly, and its discordant count is now filed:
 
 **`n_d = 9`, `b = 0`, `c = 9`, two-sided exact `p = 0.0039`.**
@@ -170,17 +170,17 @@ authored **after** the seal existed, by an author who never saw the sealed half.
 
 ```bash
 # three arms in a scratch copy; the playground itself is never mutated
-cp -R ~/my_programs/fux-playground /tmp/base && rm -rf /tmp/base/.git /tmp/base/.venv
-cp -R /tmp/base /tmp/arm_none    && rm -rf /tmp/arm_none/.fux/enrich
-cp -R /tmp/base /tmp/arm_placebo && rm -rf /tmp/arm_placebo/.fux/enrich
-python3 tools/quality-controls/placebo.py /tmp/base/.fux/enrich /tmp/arm_placebo/.fux/enrich
+cp -R ~/my_programs/foxx-playground /tmp/base && rm -rf /tmp/base/.git /tmp/base/.venv
+cp -R /tmp/base /tmp/arm_none    && rm -rf /tmp/arm_none/.foxx/enrich
+cp -R /tmp/base /tmp/arm_placebo && rm -rf /tmp/arm_placebo/.foxx/enrich
+python3 tools/quality-controls/placebo.py /tmp/base/.foxx/enrich /tmp/arm_placebo/.foxx/enrich
 
 # ⚠ wipe the derived state per arm, or ingest carries the copied index forward
 for a in arm_none arm_placebo base; do
-  rm -rf /tmp/$a/.fux/index /tmp/$a/.fux/runtime
-  (cd /tmp/$a && python -m fux.cli ingest | tail -2)   # term counts must DIFFER
+  rm -rf /tmp/$a/.foxx/index /tmp/$a/.foxx/runtime
+  (cd /tmp/$a && python -m foxx.cli ingest | tail -2)   # term counts must DIFFER
 done
 
-python3 tools/quality-controls/seal.py ~/my_programs/fux-playground/goldens/queries.jsonl
+python3 tools/quality-controls/seal.py ~/my_programs/foxx-playground/goldens/queries.jsonl
 python3 tools/quality-controls/resolution.py 0.05
 ```

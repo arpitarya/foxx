@@ -16,8 +16,8 @@ d19's floor of a net of 6. Step 7 STOPs before build.**
 | | |
 |---|---|
 | hand-off | `2026-09-28-intent-prior/evidence/ip-0.1/rung-01000/handoff-set-4-claude.jsonl` (sha256 `6207c88e…`), the arm whose `intent_weight = 0.1` shipped, stacked on `anchor 1.0` and `mined_weight 0.5` |
-| index | that arm's own copy, `fux-lab/arms/runs/ip-0.1/rung-01000` (gen-3 `rung-01000` at `b73348d5`), read only |
-| engine | `0e4e18ef` (this repo's HEAD), `fux.api` graph plane: label propagation over committed edges |
+| index | that arm's own copy, `foxx-lab/arms/runs/ip-0.1/rung-01000` (gen-3 `rung-01000` at `b73348d5`), read only |
+| engine | `0e4e18ef` (this repo's HEAD), `foxx.api` graph plane: label propagation over committed edges |
 | script | [`evidence/trigger.py`](evidence/trigger.py) → [`evidence/trigger.txt`](evidence/trigger.txt), and one row per question in [`evidence/per-query.jsonl`](evidence/per-query.jsonl) |
 
 ```

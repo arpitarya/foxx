@@ -31,4 +31,4 @@ body:
     id: notes
     attributes:
       label: Anything else
-      description: Fux stays $0, open source and offline by default; a proposal that needs a paid API or a hosted model can't land.
+      description: Foxx stays $0, open source and offline by default; a proposal that needs a paid API or a hosted model can't land.

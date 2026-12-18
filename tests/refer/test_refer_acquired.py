@@ -1,4 +1,4 @@
-"""Phase 4 wiring — `refer` falls back to `.fux/acquired/` instead of shrugging.
+"""Phase 4 wiring — `refer` falls back to `.foxx/acquired/` instead of shrugging.
 
 No network. The fetcher is injected, which is how the whole refer suite avoids
 opening a socket.
@@ -10,9 +10,9 @@ import json
 
 import pytest
 
-from fux.errors import FuxError
-from fux.acquire import source as source_mod
-from fux.store import acquired
+from foxx.errors import FoxxError
+from foxx.acquire import source as source_mod
+from foxx.store import acquired
 from l12_fixtures import write_config, write_urls
 
 DOC = "url:https://x/share/TOKEN"
@@ -36,9 +36,9 @@ def _retain(root, raw=PAGE, ctype=HTML, loc=LOC, decoder="html"):
     blob = acquired.save(root, loc, raw, ctype, ".html", run_seq=1)
     acquired.write_manifest(root, {loc: blob})
     if loc.startswith("http"):
-        (root / "fux.toml").write_text("[sources]\n[sources.url]\n", encoding="utf-8")
+        (root / "foxx.toml").write_text("[sources]\n[sources.url]\n", encoding="utf-8")
         write_config(root)  # every other key from the template (SR-LAW-12)
-        listing = root / ".fux" / "sources" / "urls"
+        listing = root / ".foxx" / "sources" / "urls"
         listing.parent.mkdir(parents=True, exist_ok=True)
         write_urls(root, f"{loc} fetch=http decoder={decoder}\n")
     return blob
@@ -47,7 +47,7 @@ def _retain(root, raw=PAGE, ctype=HTML, loc=LOC, decoder="html"):
 def test_retained_bytes_for_an_unlisted_url_read_as_nothing(tmp_path):
     """The pipe ruling's new `unverified`: bytes with no line to read them by.
 
-    A blob survives `fux remove` only when somebody deleted the line by hand,
+    A blob survives `foxx remove` only when somebody deleted the line by hand,
     and at that point nothing records how ingest decoded it. Guessing `prose`
     would produce a sha, and a sha produces a verdict about bytes nobody can
     say the shape of.
@@ -80,8 +80,8 @@ def test_the_sha_matches_what_ingest_would_have_recorded(tmp_path):
     forever -- a defect that presents as a working feature. This asserts the
     blob path produces the identical sha to the fetch path for identical bytes.
     """
-    from fux.acquire.urlsrc import _decode_fetched, sanitize
-    from fux import store as store_mod
+    from foxx.acquire.urlsrc import _decode_fetched, sanitize
+    from foxx import store as store_mod
 
     _retain(tmp_path)
     markdown, _ = _decode_fetched(PAGE, "html", LOC, tmp_path)
@@ -118,7 +118,7 @@ def test_a_file_document_is_never_served_from_the_plane(tmp_path):
 
 
 def test_matching_retained_bytes_are_as_ingested_not_current(tmp_path):
-    from fux.acquire import freshness
+    from foxx.acquire import freshness
 
     _retain(tmp_path)
     got = source_mod.from_acquired(tmp_path, DOC, LOC)
@@ -130,11 +130,11 @@ def test_matching_retained_bytes_are_as_ingested_not_current(tmp_path):
 
 
 def test_the_output_schema_carries_the_sixth_verdict():
-    from fux import schema as schema_mod
+    from foxx import schema as schema_mod
     import importlib.resources as resources
 
     raw = json.loads(
-        (resources.files("fux.schemas") / "output.schema.json").read_text(encoding="utf-8")
+        (resources.files("foxx.schemas") / "output.schema.json").read_text(encoding="utf-8")
     )
     text = json.dumps(raw)
     assert "as-ingested" in text

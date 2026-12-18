@@ -42,7 +42,7 @@ Three kinds of document, and the kind decides whether it may ever be edited:
 | [`PRE-REGISTRATION-V1-VS-HEAD.md`](PRE-REGISTRATION-V1-VS-HEAD.md) | the frozen thresholds for `1.0.0` vs working-tree `HEAD`. ⚠ **It defines B1, B2, B3, B5, B6, B7 and B9** — *"B1–B9"* is prose, and **B4 and B8 were never written**. ⚠ Its §7 *"owed before this can run"* is **discharged** — everything on it was built on 2026-08-28 — and its **B-full ceiling table (§1, §6 step 11) was never produced**: the filed run carries arms A and B-core only. Both stand as written because the document is frozen; the runbook is where the correction lives. Executed as [`../regression/2026-08-28-benchmark-v1-vs-head/`](../regression/2026-08-28-benchmark-v1-vs-head/report.md) |
 | [`PRE-REGISTRATION-V1-V2-HEAD.md`](PRE-REGISTRATION-V1-V2-HEAD.md) | the frozen thresholds for **`1.0.0` vs `2.0.1` vs frozen `HEAD`** on the golden ladder (W-204 phase B), ids **`P1`–`P8`** — a **new id space**, because the 2026-08-28 document froze one sha, two arms and a generated corpus, and all three have moved. It cites that document and does not edit it. 🔴 **Descriptive per set, never pooled**: 125 + 124 + 125 questions put each set at power 0.23–0.67, so a pair that does not clear [SR-RS](../../records/0133_predictions.md) decision 19's net of 6 is reported as *not distinguishable at this N* and never as *no difference*. 🔴 **It files no correctness number** — the key is not open, and captures 3, 4 and 7 of [SR-WORK-BENCHMARK](../../records/0053_WORK-benchmark.md) stay empty until phase D. ⚠ **Two asymmetries are frozen into it BEFORE the run, both measured on a smoke arm rather than predicted:** `v1.0.0` has no `formats.toml` and indexes `.md`/`.txt` only, so it **cannot see 4 of the 28 seed documents** and that is part of the arm, not a defect to patch; and `v1.0.0`'s `ask` has **no `--band`**, so the confidence band is a `v2 → HEAD` statement only. **The null control (`v1` against itself) runs first and nothing else runs until it reports zero moved rows.** Not yet executed |
 | [`PRE-REGISTRATION-CONTESTED.md`](PRE-REGISTRATION-CONTESTED.md) | the frozen thresholds for the **contested-answer suite** (W-95), `sha256 e8417b33…`. ⚠ It defines **`C1`–`C6`** — a **new id space**, because the `B` ids belong to the frozen v1-vs-HEAD document and may never be reused or renumbered. Its arms are **deliberately identical** to that run's, so only the instrument differs. Executed as [`../regression/2026-08-28-benchmark-contested/`](../regression/2026-08-28-benchmark-contested/report.md). ⚠ Its `heading` control **saturated** (C4 Inconclusive) and must be rebuilt before it is cited as a control again |
-| [`PRE-REGISTRATION-TUNER.md`](PRE-REGISTRATION-TUNER.md) | the frozen thresholds for the **knob sweep** over `.fux/tune.toml` (W-97), ids **`T0`–`T5`** — a third id space. **One engine, many knob values**; the arms of a version benchmark do not appear. It answers *"which shipped default, if any, is defensible?"* and is built so that it **cannot** answer it alone: a generated suite selects, a hand-graded set vetoes, and the default change itself is an SR-TUNE amendment Arpit ratifies. 🔴 **Never executed, and now void in part** — the veto leg's corpus was `fux-playground`, closed by [SR-WORK-ENVIRONMENTS](../../records/0052_WORK-environments.md); the two in-scope knobs were instead measured by [the priors run](../regression/2026-09-12-priors-and-tables/PRE-REGISTRATION.md) §3, which supersedes this file rather than editing it |
+| [`PRE-REGISTRATION-TUNER.md`](PRE-REGISTRATION-TUNER.md) | the frozen thresholds for the **knob sweep** over `.foxx/tune.toml` (W-97), ids **`T0`–`T5`** — a third id space. **One engine, many knob values**; the arms of a version benchmark do not appear. It answers *"which shipped default, if any, is defensible?"* and is built so that it **cannot** answer it alone: a generated suite selects, a hand-graded set vetoes, and the default change itself is an SR-TUNE amendment Arpit ratifies. 🔴 **Never executed, and now void in part** — the veto leg's corpus was `foxx-playground`, closed by [SR-WORK-ENVIRONMENTS](../../records/0052_WORK-environments.md); the two in-scope knobs were instead measured by [the priors run](../regression/2026-09-12-priors-and-tables/PRE-REGISTRATION.md) §3, which supersedes this file rather than editing it |
 | [`PRE-REGISTRATION-NODE.md`](PRE-REGISTRATION-NODE.md) | the frozen bar for the **Node read plane** (W-107), ids **`N0`–`N4`** — a **fourth id space**. **One index, two readers**; not a version comparison. 🔴 **ONE CELL IS DELIBERATELY UNFROZEN** — §2's score-comparison mode is Arpit's `log()` decision, which the 2026-09-05 ratification left unstruck, and **the document is not frozen until he fills it in**. Everything else is: the byte-equal field table, ids `N0`–`N4`, `N4`'s **p95 ≤ 150 ms at 10 000 documents** (3× Python's measured 50.2 ms — a fence against an algorithmic divergence, not a constant factor), the corpora, and **all three OS/libm pairs**. Grounded in [`../regression/2026-09-05-node-log-divergence/`](../regression/2026-09-05-node-log-divergence/report.md). **Not yet executed; Phase 1 does not start before §0 is filled.** |
 | [`RUNBOOK-BENCHMARK.md`](RUNBOOK-BENCHMARK.md) | the agent-executable procedure for a **version** benchmark against either frozen pre-registration above — stand-up, gates, machine split, the two-session `blind` protocol, filing. Written 2026-08-28 from what the two executed runs learned |
 | [`RUNBOOK-TUNER.md`](RUNBOOK-TUNER.md) | the agent-executable procedure for the **knob sweep** — one index per corpus, many query passes, a veto leg, the candidate table. 🔴 **Void in part**: the veto leg has no instrument since SR-WORK-ENVIRONMENTS |
@@ -61,17 +61,17 @@ engine?"* — two installs or two configurations, two indexes or one, one corpus
 The instrument is different enough that its plan is worth reading on its own,
 and it is cited by more than one dated run.
 
-## Why this is not `fux-lab`
+## Why this is not `foxx-lab`
 
 The lab measures **one** engine against its own baselines, and its environments
 pin **one** `VERSION`. A version comparison needs two engines resident at once,
 in two venvs, over byte-identical corpora. That is a different harness, and it
-lives in a sibling working directory — [SETUP-BENCHMARK](../setup/fux-benchmark.md),
-`~/my_programs/fux-benchmark`. The tuner uses the same harness with one arm.
+lives in a sibling working directory — [SETUP-BENCHMARK](../setup/foxx-benchmark.md),
+`~/my_programs/foxx-benchmark`. The tuner uses the same harness with one arm.
 
-⚠ **This does not license deleting or bypassing `fux-lab`.** SETUP-LAB's
+⚠ **This does not license deleting or bypassing `foxx-lab`.** SETUP-LAB's
 standing rule — *never delete it, never start a parallel harness* — exists
-because losing it once cost every baseline. `fux-benchmark` is additive: it
+because losing it once cost every baseline. `foxx-benchmark` is additive: it
 answers a question the lab's one-version-per-environment shape cannot express,
 and it borrows the lab's `shared/generate/make_corpus.py` rather than
 reimplementing corpus generation. If the two ever diverge on how a corpus is
@@ -89,7 +89,7 @@ generated, the lab is canonical.
    generator and the query set must not have seen either arm's output. **One
    session cannot produce a `blind` run** — both 2026-08-28 runs say so. The
    two-session protocol is in
-   [SETUP-BENCHMARK](../setup/fux-benchmark.md#the-two-session-blind-protocol)
+   [SETUP-BENCHMARK](../setup/foxx-benchmark.md#the-two-session-blind-protocol)
    and [RUNBOOK-BENCHMARK §6](RUNBOOK-BENCHMARK.md).
 3. **A delta below the set's resolution is `no detected change`.** The
    resolution is the **discordant count**, never the set size — see

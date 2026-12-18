@@ -9,8 +9,8 @@
 # first commit written under (and enforcing) the stricter rule.
 #
 # Moved forward again 2026-08-21, for the same reason in a new shape: the
-# SR-CACHE carve-out reassigned `src/fux/refer/arc.py` and
-# `src/fux/refer/fetchcache.py` from SR-REFER to a record that did not exist
+# SR-CACHE carve-out reassigned `src/foxx/refer/arc.py` and
+# `src/foxx/refer/fetchcache.py` from SR-REFER to a record that did not exist
 # when `0264510` (the P4 fetch-cache size cap) landed. That commit touched
 # SR-REFER, which was the owning record at the time, so it was compliant when
 # it was written; only the reassignment makes it look otherwise. Every commit
@@ -70,7 +70,7 @@
 # What convicts `94231b2` is a different cause and is not retroactive at all.
 # The `describes` relation is FILE-SCOPED; the descriptions are KEY-SCOPED. That
 # commit added the single string "codex" to `[agents] install` in
-# `src/fux/config.py`. SR-ACQUIRED, SR-PII and SR-URL-FRESHNESS each describe
+# `src/foxx/config.py`. SR-ACQUIRED, SR-PII and SR-URL-FRESHNESS each describe
 # `config.py` because each owns keys in it — and none of them owns that key. The
 # register was correct at the commit, is correct now, and the gate is reading it
 # correctly. It is the SCOPE of `describes` that over-fires, not its history.
@@ -86,7 +86,7 @@
 # the entire history before 2026-09-11.
 #
 # ⚠ THIS DOES NOT FIX THE OVER-FIRING. The next commit that touches
-# `src/fux/config.py` for any reason will again be required to touch every
+# `src/foxx/config.py` for any reason will again be required to touch every
 # record describing that file, whichever key it actually changed. This entry
 # buys one red commit, not the defect. SR-WORK-OWNERSHIP veto condition 6 has
 # FIRED, by ruling, and that record says so.
@@ -94,10 +94,10 @@
 # 2026-09-21 — THE BASELINE DID NOT MOVE, AND THAT IS THE ENTRY (W-208).
 #
 # Three carve-outs reassigned components that had existed for weeks:
-#   src/fux/templates/http.py.txt     SR-FETCHER          -> SR-HTTP-FETCHER
-#   src/fux/templates/cdp.py.txt      SR-FETCHER          -> SR-CDP-FETCHER
-#   src/fux/query/refer_answer.py     SR-ASK              -> SR-ANSWER
-#   src/fux/store/index-record.schema.json
+#   src/foxx/templates/http.py.txt     SR-FETCHER          -> SR-HTTP-FETCHER
+#   src/foxx/templates/cdp.py.txt      SR-FETCHER          -> SR-CDP-FETCHER
+#   src/foxx/query/refer_answer.py     SR-ASK              -> SR-ANSWER
+#   src/foxx/store/index-record.schema.json
 #                                     SR-INDEX-LIFECYCLE  -> SR-RECORD
 # and thirty-odd previously unowned paths gained an owner for the first time.
 #
@@ -116,7 +116,7 @@
 # because nothing else would have noticed that it did.
 #
 # ONE SCOPE MOVE IS NOT A REASSIGNMENT AND IS NOTED SEPARATELY: SR-ANSWER's
-# `src/fux/query/refer_answer.py` row left the DESCRIBES table on the same day
+# `src/foxx/query/refer_answer.py` row left the DESCRIBES table on the same day
 # it entered the ownership table. A record may not describe what it owns
 # (SR-WORK-OWNERSHIP veto condition 2), and the describes relation is read from
 # the historical register too, so the removal is not retroactive either.
@@ -156,7 +156,7 @@
 # green main.
 #
 # `cf2459f28` (W-304, landed through lockmaster) restored
-# `.fux/config/identifiers.toml` and `.fux/config/plugins.toml` byte-for-byte
+# `.foxx/config/identifiers.toml` and `.foxx/config/plugins.toml` byte-for-byte
 # to the content their owning records' `owns:` hashes already recorded, so
 # SR-IDENTIFIERS and SR-PLUGINS were genuinely unaffected. The submit carrying
 # `no SR affected` was refused at main's fast-forward, and the resubmit landed

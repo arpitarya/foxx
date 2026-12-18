@@ -1,16 +1,16 @@
-"""`fux doctor` reports the plane; `fux remove` forgets it."""
+"""`foxx doctor` reports the plane; `foxx remove` forgets it."""
 from __future__ import annotations
 import types
-from fux import doctor, sources
-from fux.acquire import sourcelist
-from fux.store import acquired
+from foxx import doctor, sources
+from foxx.acquire import sourcelist
+from foxx.store import acquired
 
 XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 
 
 def _repo(tmp_path):
-    (tmp_path / ".fux" / "config").mkdir(parents=True, exist_ok=True)
-    (tmp_path / "fux.toml").write_text("[sources]\n")
+    (tmp_path / ".foxx" / "config").mkdir(parents=True, exist_ok=True)
+    (tmp_path / "foxx.toml").write_text("[sources]\n")
     return tmp_path
 
 
@@ -42,7 +42,7 @@ def test_an_unignored_plane_is_an_ERROR_not_a_warning(tmp_path, monkeypatch):
     acquired.write_manifest(root, {"https://x/a": b})
     # This plane holds SOURCE BYTES. Git being able to see them is the one
     # failing case, not a housekeeping note.
-    from fux import health  # W-282: the row runs from `health`
+    from foxx import health  # W-282: the row runs from `health`
 
     monkeypatch.setattr(health, "_is_git_ignored", lambda r, p: False)
     c = doctor._acquired_health(root)

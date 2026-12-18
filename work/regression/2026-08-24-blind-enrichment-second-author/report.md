@@ -19,7 +19,7 @@ enrichment, no `check.py`, no `README.md`, no committed index, and **no ranking
 command**, so it could not evaluate its own work and iterate toward the answer.
 It confirmed in its report that it opened none of them.
 
-Same corpus, same engine (`fux-engine` 2.0.0-alpha.1), same goldens, same
+Same corpus, same engine (`foxx` 2.0.0-alpha.1), same goldens, same
 `[ranking] rerank_weight = 1.0`.
 
 ## Result
@@ -77,7 +77,7 @@ a superseded document hands the superseded document the query's own word.
 
 ## 4 · A diagnostic that was attempted and is NOT reported as a measurement
 
-Fux has a mechanism aimed at exactly this: `[ranking] superseded_weight`, a
+Foxx has a mechanism aimed at exactly this: `[ranking] superseded_weight`, a
 tune key that demotes a document another document declares it supersedes.
 **It is inert on this fixture.** `ingest/priors.py::superseded_ids` resolves the
 flag from a frontmatter `supersedes:` key — *declared, never inferred*, and

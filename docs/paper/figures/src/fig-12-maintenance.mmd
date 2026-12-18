@@ -6,12 +6,12 @@ flowchart LR
   PC["post-commit hook — DEFERS<br/>writes a dirty list, spawns a detached runner, returns<br/>(R5 measured 44 s at 100k inline; now git's cost only)"]:::act
   RN["one-shot runner<br/>delta ingest under write.lock"]:::act
   PM["post-merge → re-ingest<br/>post-checkout → rebuild derived"]:::act
-  MD["fux-merge-index driver<br/>line-by-line last-writer-wins on (ver, sha)<br/>refuses in four cases, both sides intact"]:::act
-  DA["fux daemon (human-started only)<br/>sweeps url: sources every 60 min"]:::act
+  MD["foxx-merge-index driver<br/>line-by-line last-writer-wins on (ver, sha)<br/>refuses in four cases, both sides intact"]:::act
+  DA["foxx daemon (human-started only)<br/>sweeps url: sources every 60 min"]:::act
   L["never blocks · never touches the network · best-effort (L5)"]:::law
   C --> PC --> RN
   C --> PM
-  C -. "merge conflict on .fux/index" .-> MD
+  C -. "merge conflict on .foxx/index" .-> MD
   DA -.-> RN
   PC --- L
   PM --- L

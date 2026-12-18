@@ -3,7 +3,7 @@
 The probe is the instrument W-205 part 2 measures with, and an instrument that
 is wrong in the same direction on both arms hides a real effect while looking
 healthy. What is checked here is the arithmetic and the refusals, never a
-ranking: no `fux` process is started in this file.
+ranking: no `foxx` process is started in this file.
 """
 
 from __future__ import annotations
@@ -106,8 +106,8 @@ def test_band_is_omitted_only_when_asked(monkeypatch) -> None:
 
     monkeypatch.setattr(ip.subprocess, "run",
                         lambda cmd, **kw: seen.append(cmd) or Done())
-    ip.ask("fux", Path("."), "RF-119", 20, True)
-    ip.ask("fux", Path("."), "RF-119", 20, False)
+    ip.ask("foxx", Path("."), "RF-119", 20, True)
+    ip.ask("foxx", Path("."), "RF-119", 20, False)
     assert "--band" in seen[0] and "--band" not in seen[1]
 
 
@@ -116,7 +116,7 @@ def test_unparseable_output_is_an_empty_ranking_not_a_crash(monkeypatch) -> None
         stdout = "Traceback (most recent call last):"
 
     monkeypatch.setattr(ip.subprocess, "run", lambda cmd, **kw: Broken())
-    assert ip.ask("fux", Path("."), "RF-119", 20, True) == []
+    assert ip.ask("foxx", Path("."), "RF-119", 20, True) == []
 
 
 # --- the query set itself ---------------------------------------------------

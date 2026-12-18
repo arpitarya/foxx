@@ -11,7 +11,7 @@ timestamp: 2026-08-28T00:00:00Z
 > 🔴 **VOID IN PART since 2026-09-11 — read this before any step below.**
 >
 > **The veto leg has no instrument.** Every step that says *playground* graded
-> the fifty hand-written goldens in `fux-playground`, and
+> the fifty hand-written goldens in `foxx-playground`, and
 > [SR-WORK-ENVIRONMENTS](../../records/0052_WORK-environments.md) made that environment Arpit's
 > hands alone. Under [L0](../../records/0002_LAW-0-authority.md) those steps
 > are **void in that part** — not a trade-off to weigh, and not something to
@@ -25,7 +25,7 @@ timestamp: 2026-08-28T00:00:00Z
 >   inventing one here would be authoring an instrument inside the run that
 >   uses it.**
 > - **Nothing was lost in practice.** `bin/bench.py`'s sweep switch and its
->   playground adapter were never built — [SETUP-BENCHMARK](../setup/fux-benchmark.md)
+>   playground adapter were never built — [SETUP-BENCHMARK](../setup/foxx-benchmark.md)
 >   says so — so this runbook has never been executed end to end. What replaced
 >   the sweep for the two in-scope knobs is
 >   [the priors run](../regression/2026-09-12-priors-and-tables/PRE-REGISTRATION.md) §3,
@@ -56,7 +56,7 @@ judgement, and the wrong model returns a confident, plausible, wrong one.
 | version benchmark | knob sweep |
 |---|---|
 | two engines, two indexes | **one engine, one index per corpus** |
-| the arm is the variable | **one key in `.fux/tune.toml` is the variable**; the index must not move (T0.b) |
+| the arm is the variable | **one key in `.foxx/tune.toml` is the variable**; the index must not move (T0.b) |
 | a null is a finding | a null on a generated suite is *expected*; the **veto** is the finding |
 | `informed` is a limitation | `informed` is the **nature** of a tuner — selection reads scores. It is filed so, and it states no default |
 | the output is a delta | the output is a **candidate table** with three legs per knob, handed over **without a recommendation** |
@@ -71,24 +71,24 @@ candidate with two green legs is not a candidate.
 
 ```bash
 # 1.1 the playground is at its committed state, and green at defaults
-cd ~/my_programs/fux-playground && git status --short          # expect: empty
+cd ~/my_programs/foxx-playground && git status --short          # expect: empty
 python check.py                                                 # expect: 41 pass · 9 xfail · 0 unexplained (or the current committed state)
 python check.py --index-guard                                   # a fresh ingest reproduces the committed index
 
 # 1.2 the playground grades the working tree, not a wheel
-grep -A2 'tool.uv.sources' pyproject.toml                       # fux-engine = { path = "../fux", editable = true }
-cd ~/my_programs/fux && git rev-parse HEAD                      # must equal the sha in the pre-registration §1
+grep -A2 'tool.uv.sources' pyproject.toml                       # foxx = { path = "../foxx", editable = true }
+cd ~/my_programs/foxx && git rev-parse HEAD                      # must equal the sha in the pre-registration §1
 
 # 1.3 the harness has the sweep switch and the playground adapter (pre-registration §8)
-cd ~/my_programs/fux-benchmark && python3 bin/bench.py --help | grep -E 'tune|playground'
+cd ~/my_programs/foxx-benchmark && python3 bin/bench.py --help | grep -E 'tune|playground'
 ```
 
 | gate | on failure |
 |---|---|
 | playground dirty, or red at defaults | stop. A sweep against a red baseline attributes the wrong thing to the knob |
-| playground grades a wheel, not `../fux` | fix `pyproject.toml`; the candidate must be measured on the sha the pre-registration froze |
+| playground grades a wheel, not `../foxx` | fix `pyproject.toml`; the candidate must be measured on the sha the pre-registration froze |
 | `bench.py` lacks `--tune` / the playground adapter | **build them first** (Sonnet, specified in the pre-registration §8). ⚠ The playground harness emits totals only; without rows the run cannot be filed |
-| `fux tune` prints a value that differs from `tune.py`'s default | the file and the constant have drifted — W-83's class of defect. Halt, fix at the source |
+| `foxx tune` prints a value that differs from `tune.py`'s default | the file and the constant have drifted — W-83's class of defect. Halt, fix at the source |
 
 **Where it runs:** §2–§5 in the cloud or on the laptop (deterministic). **§6 on
 the laptop only.** ⚠ The playground repo lives on the laptop; if §4 runs in the
@@ -101,11 +101,11 @@ says so.
 
 ```bash
 # 2.1 freeze — the sha goes into the pre-registration §1, committed, before anything below
-cd ~/my_programs/fux && git rev-parse HEAD
+cd ~/my_programs/foxx && git rev-parse HEAD
 shasum -a 256 work/benchmark/PRE-REGISTRATION-TUNER.md
 
 # 2.2 regenerate the three corpora BYTE-IDENTICAL to the filed runs
-cd ~/my_programs/fux-benchmark && python3 shared/generate/make_corpus.py --selftest
+cd ~/my_programs/foxx-benchmark && python3 shared/generate/make_corpus.py --selftest
 python3 shared/generate/make_corpus.py --out corpora/t1200  --docs 1200 --seed 12 --bench \
         --pairs 120 --chains 20 --decoys 30 --unanswerable 20 --contested 120 --heading 40 --path 60 --cluster 4
 python3 shared/generate/make_corpus.py --out corpora/t1200b --docs 1200 --seed 13 --bench \
@@ -126,7 +126,7 @@ for t in t1200 t1200b t1000; do (cd corpora/$t && find . -type f | sort | xargs 
 ```bash
 # 3.1 one index per corpus, built ONCE at defaults — the sweep never re-ingests
 for t in t1200 t1200b t1000; do python3 bin/bench.py prepare --run T --arm B --tier $t; done
-for t in t1200 t1200b t1000; do (cd work/B-$t/.fux/index && find . -type f | sort | xargs shasum -a 256 | shasum -a 256) | tee runs/T/index-$t.sha; done
+for t in t1200 t1200b t1000; do (cd work/B-$t/.foxx/index && find . -type f | sort | xargs shasum -a 256 | shasum -a 256) | tee runs/T/index-$t.sha; done
 
 # 3.2 T0.a — same-corpus repeat at defaults
 python3 bin/bench.py quality --run T --arm B --tier t1200 --label base-rep1
@@ -137,7 +137,7 @@ diff runs/T/rows/base-rep1-t1200.jsonl runs/T/rows/base-rep2-t1200.jsonl && echo
 python3 bin/bench.py quality --run T --arm B --tier t1200b --label base
 python3 bin/bench.py quality --run T --arm B --tier t1000  --label base
 python3 bin/bench.py playground --run T --label base            # per-golden rows: pass | xfail | XPASS
-(cd ~/my_programs/fux-playground/.fux/index && find . -type f | sort | xargs shasum -a 256 | shasum -a 256) | tee runs/T/index-playground.sha
+(cd ~/my_programs/foxx-playground/.foxx/index && find . -type f | sort | xargs shasum -a 256 | shasum -a 256) | tee runs/T/index-playground.sha
 ```
 
 | gate | on failure |
@@ -153,7 +153,7 @@ reason a later "no change" can be read.
 
 ## 4. T1 and T2 — the grids (rule against T1, T2)
 
-The sweep switch writes one key into the work directory's `.fux/tune.toml`,
+The sweep switch writes one key into the work directory's `.foxx/tune.toml`,
 runs the pass, restores the file, and **hashes the index before and after**.
 
 ```bash
@@ -161,7 +161,7 @@ runs the pass, restores the file, and **hashes the index before and after**.
 for v in 0.1 0.25 0.5 1.0 2.0; do
   python3 bin/bench.py quality --run T --arm B --tier t1200 --label rerank-$v \
           --tune 'ranking.rerank_weight' --value $v
-  (cd work/B-t1200/.fux/index && find . -type f | sort | xargs shasum -a 256 | shasum -a 256) | diff - runs/T/index-t1200.sha || echo "T0.b VIOLATED at rerank=$v"
+  (cd work/B-t1200/.foxx/index && find . -type f | sort | xargs shasum -a 256 | shasum -a 256) | diff - runs/T/index-t1200.sha || echo "T0.b VIOLATED at rerank=$v"
 done
 
 # 4.2 T1.b — select the candidate by the FROZEN rule (smallest value ≥ 0.95 × max target_first)
@@ -174,7 +174,7 @@ python3 bin/bench.py mcnemar --a runs/T/rows/base-t1200b.jsonl --b runs/T/rows/r
 
 # 4.4 T1.d — the veto: playground at the candidate, rows per golden, restore the file, check the index
 python3 bin/bench.py playground --run T --label rerank-cand --tune 'ranking.rerank_weight' --value <cand>
-(cd ~/my_programs/fux-playground && git status --short)        # expect: empty — tune.toml restored
+(cd ~/my_programs/foxx-playground && git status --short)        # expect: empty — tune.toml restored
 python3 bin/bench.py veto --run T --base playground-base.jsonl --cand playground-rerank-cand.jsonl   # prints broken / fixed / XPASS by qid
 ```
 
@@ -182,7 +182,7 @@ python3 bin/bench.py veto --run T --base playground-base.jsonl --cand playground
 # 4.5 T2 — superseded_weight, same shape; G_s FROZEN; selection is LARGEST value ≥ 0.95 × max fixed
 for v in 0.9 0.75 0.5 0.25; do
   python3 bin/bench.py quality --run T --arm B --tier t1000 --label sup-$v --tune 'ranking.superseded_weight' --value $v
-  (cd work/B-t1000/.fux/index && find . -type f | sort | xargs shasum -a 256 | shasum -a 256) | diff - runs/T/index-t1000.sha || echo "T0.b VIOLATED at sup=$v"
+  (cd work/B-t1000/.foxx/index && find . -type f | sort | xargs shasum -a 256 | shasum -a 256) | diff - runs/T/index-t1000.sha || echo "T0.b VIOLATED at sup=$v"
 done
 python3 bin/bench.py select --run T --knob sup --rule 'largest>=0.95max' --suite chains --key current_first
 python3 bin/bench.py quality --run T --arm B --tier t1200b --label sup-cand --tune 'ranking.superseded_weight' --value <cand>
@@ -197,10 +197,10 @@ python3 bin/bench.py veto --run T --base playground-base.jsonl --cand playground
 | no value beats baseline by more than net 6 on the isolating suite | no candidate; the knob's verdict is `INCONCLUSIVE` |
 | the veto prints `broken > 0` | the knob's verdict is **`FAIL`** at that candidate. 🔴 **Do not try the next grid value to find one that passes** — the candidate is selected once, by the frozen rule. If Arpit wants the mildest value that passes the veto measured, that is a new pre-registration |
 | `q022` / `q033` break at the T2 candidate | as predicted; file it. If they **do not**, hand the result to Arpit unadjudicated — the pre-registration says this is its one real question |
-| the playground `git status` is not empty after a pass | the restore failed; `git checkout -- .fux/tune.toml` and re-run T0.b on the playground index |
+| the playground `git status` is not empty after a pass | the restore failed; `git checkout -- .foxx/tune.toml` and re-run T0.b on the playground index |
 
-⚠ **Never edit `src/fux/tune.py` or `bm25f.py` during the run.** The sweep is
-entirely through `.fux/tune.toml`; a constant changed in source would move the
+⚠ **Never edit `src/foxx/tune.py` or `bm25f.py` during the run.** The sweep is
+entirely through `.foxx/tune.toml`; a constant changed in source would move the
 baseline under every pass.
 
 ---
@@ -273,7 +273,7 @@ python3 bin/latency.py --run T --tier t10000 --queries 240 --repeats 5 --arms ba
 | grid extended after seeing numbers | "we also tried 0.35" | the grid is frozen; anything else is post-hoc and in no verdict |
 | a knob that moves the index | quality changes that survive `--no-tune` | T0.b hash per pass |
 | tune.toml left in the playground | a later playground run grades a tuned engine | `git status --short` empty after every pass |
-| source constant edited mid-run | baseline shifts between passes | `git -C ~/my_programs/fux status --short` empty; sha unchanged |
+| source constant edited mid-run | baseline shifts between passes | `git -C ~/my_programs/foxx status --short` empty; sha unchanged |
 | selecting the veto's survivor | trying values until `q022` stops breaking | selection happens once, by the frozen rule, before the veto runs |
 | `fixed` on the playground reported as a win | "+3 goldens" | `N = 50`: reported, never tested, never claimed |
 | a recommendation in the report | "we suggest shipping 0.25" | the table has no recommendation column; the change is Arpit's SR-TUNE amendment |

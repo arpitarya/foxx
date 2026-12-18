@@ -3,7 +3,7 @@
 ## The headline, stated once, plainly
 
 **The greedy assembler is not "flat" against plain top-k — it is measurably
-worse on the path `fux answer` actually ships**, at realistic budgets, and
+worse on the path `foxx answer` actually ships**, at realistic budgets, and
 the cause is identified: the per-document cap binds against the *only*
 candidate document when there is exactly one, which is every real call
 today.
@@ -50,7 +50,7 @@ no code changed as part of this measurement.
 
 ## Answering ADR-REFER's veto condition 2, honestly
 
-The condition as written: *"a measured hit-rate on real Fux workloads shows
+The condition as written: *"a measured hit-rate on real Foxx workloads shows
 [the assembler] no better than plain top-k... then take the simpler code."*
 **This run's answer is neither of the two outcomes the condition
 anticipated.** It found the assembler's packing logic to be a wash
@@ -66,7 +66,7 @@ measurement.
 ## Reproduce
 
 ```bash
-cd fux/tools/refer-budget-sweep
+cd foxx/tools/refer-budget-sweep
 python3 budget_sweep.py out.json
 ```
 

@@ -32,7 +32,7 @@ const LINES = [
 ];
 
 function withIndex(lines, fn) {
-  const root = mkdtempSync(join(tmpdir(), "fux-graph-records-"));
+  const root = mkdtempSync(join(tmpdir(), "foxx-graph-records-"));
   try {
     mkdirSync(join(root, INDEX_DIR), { recursive: true });
     writeFileSync(join(root, INDEX_DIR, "00.jsonl"), [HEADER, ...lines].join("\n") + "\n");

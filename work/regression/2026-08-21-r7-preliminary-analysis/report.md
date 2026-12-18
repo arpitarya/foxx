@@ -2,7 +2,7 @@
 
 **This is not a VERDICT.** No pre-registration was written or committed for
 R7, and the run PRIORITY.md's P3 item describes (a real 100 000-document
-corpus built fresh in `fux-lab`, 30 re-ingest cycles) never happened. What
+corpus built fresh in `foxx-lab`, 30 re-ingest cycles) never happened. What
 follows is Arpit's call, made on the strength of a smaller, honest analysis,
 to close R7 out now rather than spend the ~1–2 hours a full pre-registered
 run would cost. The reasoning is filed here so the call is auditable, exactly
@@ -21,7 +21,7 @@ concern.)
 ## What was actually done
 
 Two measurements, both against **this repo's own already-committed
-`.fux/index/`** — 345 real documents, real prose and code docs, not a
+`.foxx/index/`** — 345 real documents, real prose and code docs, not a
 synthetic corpus — because it was available for free and required no new
 environment:
 
@@ -29,7 +29,7 @@ environment:
    before guessing —
    [`evidence/byte_breakdown.py`](evidence/byte_breakdown.py) /
    [`evidence/byte_breakdown.out`](evidence/byte_breakdown.out).
-2. **Real git-pack compression**, not an assumed ratio — copy `.fux/index/`
+2. **Real git-pack compression**, not an assumed ratio — copy `.foxx/index/`
    into an isolated scratch repo (so the number is about the index alone, not
    the source corpus it indexes), commit, `git gc --aggressive`, measure the
    actual pack file —
@@ -54,7 +54,7 @@ environment:
 
 ## The finding that changes the question
 
-The 250 MB threshold comes from `work/paper/the-fux-index-paper.md`'s §5 size
+The 250 MB threshold comes from `work/paper/the-foxx-index-paper.md`'s §5 size
 model, which assumes **BIC-encoded postings, a minimal-perfect-hash
 dictionary, and front-coding** — the format `ADR-POSTINGS`
 (`docs/adr/0013_postings.md`) specifies and whose status is **⏳ proposed —

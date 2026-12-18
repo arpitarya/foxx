@@ -1,14 +1,14 @@
 ---
 type: Report
-description: "Every one of the 124 golden questions with the answer fux gave at each of the five built rungs — the artifact a reviewer with the answer key grades."
+description: "Every one of the 124 golden questions with the answer foxx gave at each of the five built rungs — the artifact a reviewer with the answer key grades."
 run: 2026-09-12-golden-ladder
 item: W-136
 classification: informed
-engine: fux-engine 2.0.0-alpha.7
+engine: foxx 2.0.0-alpha.7
 filed: 2026-09-12
 ---
 
-# The answers fux gave — 124 questions × 5 rungs
+# The answers foxx gave — 124 questions × 5 rungs
 
 **This is the file to grade.** It is generated from
 `evidence/<rung>/answers.jsonl` and adds nothing to it.
@@ -20,11 +20,11 @@ per-rung scores are fine. "Better than", "worse than" and "unchanged" are not.
 
 ## How to read one entry
 
-- **Ranked** is `fux ask --top 10`, in order. Grade `hit@1` against the first
+- **Ranked** is `foxx ask --top 10`, in order. Grade `hit@1` against the first
   path and `hit@5` against the first five.
-- **Answerable / band** is `fux ask --band`. Abstention is graded from
+- **Answerable / band** is `foxx ask --band`. Abstention is graded from
   `answerable` alone.
-- **Answer passage** is `fux answer` — the single best passage with its exact
+- **Answer passage** is `foxx answer` — the single best passage with its exact
   line range. This is the *answer*, as against the ranked list of places.
 - The passage shown is from **rung-01000**, the largest built rung. The ranked
   lists are shown for all five.

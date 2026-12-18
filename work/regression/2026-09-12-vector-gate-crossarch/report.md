@@ -4,7 +4,7 @@ description: "W-106's owed two-architecture arm. One embedder implementation on 
 items: W-106
 run: 2026-09-12-vector-gate-crossarch
 classification: informed
-engine: fux-engine 2.0.0-alpha.7
+engine: foxx 2.0.0-alpha.7
 pre_registration: none — this arm has no pre-registered threshold; it reports a count
 filed: 2026-09-12
 ---
@@ -49,10 +49,10 @@ constraint that set the rest: it is the last release with macOS **x86-64**
 wheels, and it needs `numpy<2`.
 
 **Corpus:** the golden ladder's `rung-seed`, 11 markdown documents → **119
-chunks** through `fux.refer._chunk.chunk`. **Queries:** all **124** of
+chunks** through `foxx.refer._chunk.chunk`. **Queries:** all **124** of
 `work/golden/questions/questions.jsonl`. Per
 [L9](../../../docs/adr/0011_LAW-9-environments.md), a measurement runs on the
-lab's golden data; the 2026-09-05 run's corpus was `fux-playground`, which the
+lab's golden data; the 2026-09-05 run's corpus was `foxx-playground`, which the
 same law retired.
 
 ---
@@ -121,7 +121,7 @@ select different vectorised reduction paths. **A zero here does not license a
 zero there**, and W-112 may not quote this as one.
 
 ⚠ **No delta is stated against 2026-09-05.** Different corpus, different query
-set, and one is `fux-playground`. The two runs are read side by side as two
+set, and one is `foxx-playground`. The two runs are read side by side as two
 different measurements, which is what
 [ADR-RS](../../../docs/adr/0133_predictions.md) decision 12 requires.
 
@@ -142,7 +142,7 @@ for V in /tmp/vecgate-arm /tmp/vecgate-x86; do
 done
 
 mkdir -p /tmp/vecgate/corpus/docs
-cp ~/my_programs/fux-lab/corpora/golden/rung-seed/seed/*.md /tmp/vecgate/corpus/docs/
+cp ~/my_programs/foxx-lab/corpora/golden/rung-seed/seed/*.md /tmp/vecgate/corpus/docs/
 python3 -c "import json;[print(json.dumps({'id':r['id'],'q':r['question']})) for r in \
   (json.loads(l) for l in open('work/golden/questions/questions.jsonl') if l.strip())]" \
   > /tmp/vecgate/queries.jsonl

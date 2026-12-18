@@ -10,7 +10,7 @@
 <path d="M0,0 L10,5 L0,10" fill="none" stroke="#c2410c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
 </defs>
 <rect width="1340" height="2660" fill="#fcfcfb"/>
-<text x="46" y="52" font-size="23" font-weight="600" fill="#14181f">Fux, in detail</text>
+<text x="46" y="52" font-size="23" font-weight="600" fill="#14181f">Foxx, in detail</text>
 <text x="46" y="76" font-size="13" fill="#626b78">Every plane, what is committed and what is not, the two query paths, and the two readers.</text>
 <rect x="920" y="32" width="340" height="86" rx="8" fill="#ffffff" stroke="#c9cfd8" stroke-width="1.2"/>
 <rect x="934" y="46" width="10" height="10" rx="2.5" fill="#eef3fd" stroke="#3d6df2" stroke-width="1.4"/>
@@ -25,7 +25,7 @@
 <text x="46" y="146" font-size="11" fill="#9aa3af" font-weight="600" letter-spacing="1.1">1 - SOURCES  --  WHAT COUNTS AS A DOCUMENT</text>
 <line x1="46" y1="156" x2="1216" y2="156" stroke="#e4e4e0" stroke-width="1"/>
 <rect x="46" y="166" width="270" height="112" rx="10" fill="#eef3fd" stroke="#3d6df2" stroke-width="1.8"/>
-<text x="62" y="192" font-size="12.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">.fuxignore</text>
+<text x="62" y="192" font-size="12.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">.foxxignore</text>
 <text x="62" y="214" font-size="10.5" fill="#4a5260">Read FIRST and outranks the lists.</text>
 <text x="62" y="231" font-size="10.5" fill="#4a5260">.gitignore grammar; last match wins.</text>
 <text x="62" y="248" font-size="10.5" fill="#4a5260">Nothing in formats.toml subtracts.</text>
@@ -56,7 +56,7 @@
 <rect x="215" y="332" width="154" height="116" rx="10" fill="#ffffff" stroke="#c9cfd8" stroke-width="1.4"/>
 <text x="229" y="358" font-size="12" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">decode</text>
 <text x="229" y="380" font-size="10" fill="#4a5260">17 built-ins; your</text>
-<text x="229" y="396" font-size="10" fill="#4a5260">.fux/decoders/ copies</text>
+<text x="229" y="396" font-size="10" fill="#4a5260">.foxx/decoders/ copies</text>
 <text x="229" y="412" font-size="10" fill="#4a5260">are what run. Nothing</text>
 <text x="229" y="428" font-size="10" fill="#4a5260">readable -&gt; the queue</text>
 <rect x="384" y="332" width="154" height="116" rx="10" fill="#eaf7f0" stroke="#1d8a5e" stroke-width="1.8"/>
@@ -88,7 +88,7 @@
 <text x="1074" y="380" font-size="10" fill="#4a5260">superseded + mtime</text>
 <text x="1074" y="396" font-size="10" fill="#4a5260">stamped as facts;</text>
 <text x="1074" y="412" font-size="10" fill="#4a5260">shards + REGISTER;</text>
-<text x="1074" y="428" font-size="10" fill="#4a5260">then fux build runs</text>
+<text x="1074" y="428" font-size="10" fill="#4a5260">then foxx build runs</text>
 <path d="M202,390 L212,390" fill="none" stroke="#3d6df2" stroke-width="1.6" marker-end="url(#a)"/>
 <path d="M371,390 L381,390" fill="none" stroke="#3d6df2" stroke-width="1.6" marker-end="url(#a)"/>
 <path d="M540,390 L550,390" fill="none" stroke="#3d6df2" stroke-width="1.6" marker-end="url(#a)"/>
@@ -96,7 +96,7 @@
 <path d="M878,390 L888,390" fill="none" stroke="#3d6df2" stroke-width="1.6" marker-end="url(#a)"/>
 <path d="M1047,390 L1057,390" fill="none" stroke="#3d6df2" stroke-width="1.6" marker-end="url(#a)"/>
 <rect x="46" y="462" width="1170" height="40" rx="8" fill="#fff4ec" stroke="#c2410c" stroke-width="1.8" stroke-dasharray="5 4"/>
-<text x="66" y="487" font-size="11" fill="#c2410c">decode() returned nothing  -&gt;  a row in .fux/enrich/queue.tsv with the reason. Queued, never dropped -- "no decoder for X" becomes a doctor row; "nothing readable" is fux enrich's worklist (W-248).</text>
+<text x="66" y="487" font-size="11" fill="#c2410c">decode() returned nothing  -&gt;  a row in .foxx/enrich/queue.tsv with the reason. Queued, never dropped -- "no decoder for X" becomes a doctor row; "nothing readable" is foxx enrich's worklist (W-248).</text>
 <rect x="46" y="512" width="1170" height="54" rx="8" fill="#ffffff" stroke="#c9cfd8" stroke-width="1.4"/>
 <text x="66" y="533" font-size="11" fill="#4a5260"><tspan font-weight="600">Delta ingest:</tspan> an unchanged sha reuses its extraction verbatim, byte-identical to --full. The reuse key also watches pii.toml, the [index] caps, identifiers.toml, each decoder and each enrichment file --</text>
 <text x="66" y="551" font-size="11" fill="#4a5260">any of them moving re-extracts what it touched. Edges are never reused. Bytes reach a shard through ONE call, write_index; a stopped run never leaves a partial shard.</text>
@@ -104,10 +104,10 @@
 <text x="46" y="600" font-size="11" fill="#9aa3af" font-weight="600" letter-spacing="1.1">3 - THE COMMITTED PLANE  --  THIS IS THE PRODUCT</text>
 <line x1="46" y1="610" x2="1216" y2="610" stroke="#e4e4e0" stroke-width="1"/>
 <rect x="46" y="620" width="1170" height="268" rx="12" fill="#eef3fd" stroke="#3d6df2" stroke-width="1.8"/>
-<text x="70" y="648" font-size="15" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">.fux/index/</text>
+<text x="70" y="648" font-size="15" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">.foxx/index/</text>
 <text x="196" y="648" font-size="11.5" fill="#4a5260">256 shards, {00..ff}.jsonl, one canonical JSON line per document. Doc-major, sorted keys, so it diffs like code. Shard = blake2b(doc id, 1 byte).</text>
-<text x="70" y="672" font-size="11" fill="#8a93a0">Line 1 of every shard is a header: _format fux.index.v7 - analyzer v3 - tf_fields - the identifiers digest, only when families exist. REGISTER sits beside the shards:</text>
-<text x="70" y="688" font-size="11" fill="#8a93a0">loc kind sha decoder fetcher, one line per document, sorted, no clock (W-199). A bundled git merge driver (fux-merge-index) handles two branches touching the index.</text>
+<text x="70" y="672" font-size="11" fill="#8a93a0">Line 1 of every shard is a header: _format foxx.index.v7 - analyzer v3 - tf_fields - the identifiers digest, only when families exist. REGISTER sits beside the shards:</text>
+<text x="70" y="688" font-size="11" fill="#8a93a0">loc kind sha decoder fetcher, one line per document, sorted, no clock (W-199). A bundled git merge driver (foxx-merge-index) handles two branches touching the index.</text>
 <text x="70" y="718" font-size="11.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">id / src / loc</text>
 <text x="70" y="736" font-size="10.5" fill="#4a5260">file:docs/x.md or url:https://...; src is git or url</text>
 <text x="330" y="718" font-size="11.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">terms</text>
@@ -149,17 +149,17 @@
 <text x="66" y="1034" font-size="10" fill="#8a93a0">THE INDEX; its digest is in every shard header</text>
 <text x="446" y="1004" font-size="11" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">refusals.toml</text>
 <text x="446" y="1020" font-size="10" fill="#8a93a0">what a sign-in wall or paywall looks like here.</text>
-<text x="446" y="1034" font-size="10" fill="#8a93a0">Consumer-owned; fux ships no vendor knowledge</text>
+<text x="446" y="1034" font-size="10" fill="#8a93a0">Consumer-owned; foxx ships no vendor knowledge</text>
 <text x="826" y="1004" font-size="11" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">inspect.toml</text>
-<text x="826" y="1020" font-size="10" fill="#8a93a0">the knobs of fux inspect's lenses and floors --</text>
+<text x="826" y="1020" font-size="10" fill="#8a93a0">the knobs of foxx inspect's lenses and floors --</text>
 <text x="826" y="1034" font-size="10" fill="#8a93a0">what the report flags, never what is ranked</text>
-<text x="66" y="1052" font-size="10" fill="#8a93a0">also committed: sources/  fetchers/  decoders/  observers/  enrich/  node/  fux (the shim)  formats.toml  .fuxignore  README.md  .gitignore  --  every entry is declared in store/fuxdir.py; fux doctor warns on anything else.</text>
+<text x="66" y="1052" font-size="10" fill="#8a93a0">also committed: sources/  fetchers/  decoders/  observers/  enrich/  node/  foxx (the shim)  formats.toml  .foxxignore  README.md  .gitignore  --  every entry is declared in store/foxxdir.py; foxx doctor warns on anything else.</text>
 
 <text x="46" y="1096" font-size="11" fill="#9aa3af" font-weight="600" letter-spacing="1.1">4 - THE TWO GITIGNORED PLANES  --  AND THEY ARE NOT THE SAME KIND OF THING</text>
 <line x1="46" y1="1106" x2="1216" y2="1106" stroke="#e4e4e0" stroke-width="1"/>
 <rect x="46" y="1116" width="570" height="196" rx="10" fill="#ffffff" stroke="#c9cfd8" stroke-width="1.4"/>
-<text x="66" y="1142" font-size="13" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">.fux/runtime/   --  DERIVED</text>
-<text x="66" y="1166" font-size="11" fill="#4a5260">fux build -- Python's, or Node's since 2026-10-03 -- rebuilds the accelerator from the shards alone:</text>
+<text x="66" y="1142" font-size="13" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">.foxx/runtime/   --  DERIVED</text>
+<text x="66" y="1166" font-size="11" fill="#4a5260">foxx build -- Python's, or Node's since 2026-10-03 -- rebuilds the accelerator from the shards alone:</text>
 <text x="66" y="1186" font-size="10.5" fill="#626b78" font-family="ui-monospace, Menlo, monospace">postings/ anchors/ docs.jsonl stats.json mined.json graph.json</text>
 <text x="66" y="1202" font-size="10.5" fill="#626b78" font-family="ui-monospace, Menlo, monospace">manifest.json stamp.json</text>
 <text x="66" y="1226" font-size="11" fill="#4a5260">Per-machine state lives beside it, local and gitignored, and no build rewrites it:</text>
@@ -167,7 +167,7 @@
 <text x="66" y="1262" font-size="10.5" fill="#626b78" font-family="ui-monospace, Menlo, monospace">ingest-log.jsonl provenance.jsonl (--journal) inspect/ trace/ enrich-progress.tsv</text>
 <text x="66" y="1290" font-size="10.5" fill="#8a93a0">Safe to delete, any time. Carries CACHEDIR.TAG, so backup tools skip it unasked. ingest rebuilds it.</text>
 <rect x="646" y="1116" width="570" height="196" rx="10" fill="#eaf7f0" stroke="#1d8a5e" stroke-width="1.8"/>
-<text x="666" y="1142" font-size="13" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">.fux/acquired/   --  ACQUIRED</text>
+<text x="666" y="1142" font-size="13" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">.foxx/acquired/   --  ACQUIRED</text>
 <text x="666" y="1166" font-size="11" fill="#4a5260">The bytes a fetch actually returned, for URLs whose line says keep=true -- the</text>
 <text x="666" y="1184" font-size="11" fill="#4a5260">DEFAULT; keep=false opts out. Bounded by [sources.url] acquired_max_bytes.</text>
 <text x="666" y="1202" font-size="11" fill="#4a5260">objects/&lt;sha256&gt; plus a manifest.json that lives HERE, never on the record.</text>
@@ -176,8 +176,8 @@
 <text x="666" y="1264" font-size="11" fill="#1d8a5e">a source that must still exist and a session that must still hold.</text>
 <text x="666" y="1290" font-size="10.5" fill="#8a93a0">A third kind, not a subdivision of derived. It turns an unreachable URL's unverified into as-ingested.</text>
 <rect x="46" y="1326" width="1170" height="58" rx="8" fill="#ffffff" stroke="#c9cfd8" stroke-width="1.4"/>
-<text x="66" y="1348" font-size="11" fill="#4a5260" font-weight="600">.fux/.gitignore lists the ignored directories BY NAME and never a wildcard: runtime/ acquired/ __pycache__/ node/node_modules/ index/*.jsonl.tmp.</text>
-<text x="66" y="1366" font-size="11" fill="#4a5260">One .fux/* line would quietly drop the committed index from git with no error -- so fux doctor asserts this against git check-ignore itself.</text>
+<text x="66" y="1348" font-size="11" fill="#4a5260" font-weight="600">.foxx/.gitignore lists the ignored directories BY NAME and never a wildcard: runtime/ acquired/ __pycache__/ node/node_modules/ index/*.jsonl.tmp.</text>
+<text x="66" y="1366" font-size="11" fill="#4a5260">One .foxx/* line would quietly drop the committed index from git with no error -- so foxx doctor asserts this against git check-ignore itself.</text>
 
 <text x="46" y="1418" font-size="11" fill="#9aa3af" font-weight="600" letter-spacing="1.1">5 - QUERY  --  EVERY CALL, AND THE LAW THAT LETS THERE BE TWO PATHS</text>
 <line x1="46" y1="1428" x2="1216" y2="1428" stroke="#e4e4e0" stroke-width="1"/>
@@ -199,14 +199,14 @@
 <text x="66" y="1636" font-size="12.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">rank()</text>
 <text x="136" y="1636" font-size="11" fill="#4a5260">expansion guard -&gt; BM25F over 5 committed fields + anchor, folded in at read time -&gt; x [priority] x intent prior -&gt; the declared 5-key sort -&gt; ties marked before truncation</text>
 <text x="66" y="1660" font-size="10.5" fill="#626b78" font-family="ui-monospace, Menlo, monospace">body 1.0  heading 3.0  title 2.0  path 1.5  ctx 1.0  anchor 1.0     k1 1.2   b 0.15 (measured, W-144)     sort: (-round(score,9), superseded, -mtime, -priority, id)</text>
-<text x="66" y="1684" font-size="10.5" fill="#8a93a0">Inside the core: mined expansion 0.5 (abbreviations the corpus declares) and the intent prior 0.1 (needs a [doctype] table). After it: proximity rerank (OFF) - a human pin (fux correct) - the graph tier,</text>
+<text x="66" y="1684" font-size="10.5" fill="#8a93a0">Inside the core: mined expansion 0.5 (abbreviations the corpus declares) and the intent prior 0.1 (needs a [doctype] table). After it: proximity rerank (OFF) - a human pin (foxx correct) - the graph tier,</text>
 <text x="66" y="1702" font-size="10.5" fill="#8a93a0">RRF of lexical and PPR (ON) - the band. -q arms are fused by RRF at k=60. archived_weight, superseded_weight, recency and RM3 are gone; superseded and mtime reach the order only as tie-breaks.</text>
 
 <text x="46" y="1752" font-size="11" fill="#9aa3af" font-weight="600" letter-spacing="1.1">6 - REFER  --  THE ONLY PART THAT LEAVES THE MACHINE</text>
 <line x1="46" y1="1762" x2="1216" y2="1762" stroke="#e4e4e0" stroke-width="1"/>
 <rect x="46" y="1772" width="1170" height="128" rx="10" fill="#eaf7f0" stroke="#1d8a5e" stroke-width="1.8"/>
-<text x="66" y="1798" font-size="12.5" fill="#14181f" font-weight="600">fux answer ranks top-3 (constants.toml [answer] candidates), then goes and reads the source before it quotes.</text>
-<text x="66" y="1820" font-size="11" fill="#4a5260">file: reads the checkout, decoded by the same decoders  -  url: the TTL fetch cache, else your fetcher under a hard timeout, else .fux/acquired/, else it says it did not look.</text>
+<text x="66" y="1798" font-size="12.5" fill="#14181f" font-weight="600">foxx answer ranks top-3 (constants.toml [answer] candidates), then goes and reads the source before it quotes.</text>
+<text x="66" y="1820" font-size="11" fill="#4a5260">file: reads the checkout, decoded by the same decoders  -  url: the TTL fetch cache, else your fetcher under a hard timeout, else .foxx/acquired/, else it says it did not look.</text>
 <text x="66" y="1842" font-size="12" fill="#1d8a5e" font-weight="600" font-family="ui-monospace, Menlo, monospace">current  -  stale  -  cached  -  as-ingested  -  unverified</text>
 <text x="66" y="1864" font-size="11" fill="#4a5260">Then: chunk on headings (frontmatter is passage 0; transient, never written) -&gt; rescore with the same BM25F over the passage set -&gt; assemble under 8000 bytes -&gt; cite a line range and a fresh sha.</text>
 <text x="66" y="1886" font-size="10.5" fill="#8a93a0">A url: whose sha differs is marked dirty, and the next ingest re-fetches only those lines. fetch_at_answer = true by default; ttl= on the line (24h) bounds how long a citation goes unchecked.</text>
@@ -224,23 +224,23 @@
 <text x="46" y="1934" font-size="11" fill="#9aa3af" font-weight="600" letter-spacing="1.1">7 - THE TWO READERS  --  ONE INDEX, ONE CONTRACT, AND A THIRD ARM OF THE LAW</text>
 <line x1="46" y1="1944" x2="1216" y2="1944" stroke="#e4e4e0" stroke-width="1"/>
 <rect x="46" y="1954" width="570" height="140" rx="10" fill="#ffffff" stroke="#c9cfd8" stroke-width="1.4"/>
-<text x="66" y="1980" font-size="13" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">python  --  fux-engine 3.0.0-alpha.10 on PyPI</text>
+<text x="66" y="1980" font-size="13" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">python  --  foxx 3.0.0-alpha.10 on PyPI</text>
 <text x="66" y="2000" font-size="11" fill="#4a5260">Every verb (24), and the only thing that ingests: setup doctor inspect identifiers - ingest build -</text>
 <text x="66" y="2016" font-size="11" fill="#4a5260">add remove enrich correct - ask find answer lexical - explain graph path - serve mcp daemon -</text>
 <text x="66" y="2032" font-size="11" fill="#4a5260">hooks tune output verify. Reference scan by default; the accelerator with --fast.</text>
-<text x="66" y="2054" font-size="10.5" fill="#626b78" font-family="ui-monospace, Menlo, monospace">from fux import open  -&gt;  ix.find / ask / answer / explain / graph / path</text>
+<text x="66" y="2054" font-size="10.5" fill="#626b78" font-family="ui-monospace, Menlo, monospace">from foxx import open  -&gt;  ix.find / ask / answer / explain / graph / path</text>
 <text x="66" y="2074" font-size="10.5" fill="#8a93a0">dependencies = [] (L2). Python &gt;= 3.12 (L7). Library and CLI render one payload (W-247).</text>
 <rect x="646" y="1954" width="570" height="140" rx="10" fill="#eef3fd" stroke="#3d6df2" stroke-width="1.8"/>
-<text x="666" y="1980" font-size="13" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">node  --  fux-engine on npm, vendored to .fux/node/</text>
-<text x="666" y="2002" font-size="11" fill="#4a5260">ONE bundled fux.mjs (53 authored modules) + package.json, mcp-tools.json, README.md -- no build</text>
+<text x="666" y="1980" font-size="13" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">node  --  foxx on npm, vendored to .foxx/node/</text>
+<text x="666" y="2002" font-size="11" fill="#4a5260">ONE bundled foxx.mjs (53 authored modules) + package.json, mcp-tools.json, README.md -- no build</text>
 <text x="666" y="2020" font-size="11" fill="#4a5260">step FOR YOU (L10). COMMITTED, rewritten at the head of every ingest when the engine version differs.</text>
-<text x="666" y="2042" font-size="10.5" fill="#626b78" font-family="ui-monospace, Menlo, monospace">.fux/fux -&gt; the bundle, else node_modules/.bin, else an ancestor's bin</text>
+<text x="666" y="2042" font-size="10.5" fill="#626b78" font-family="ui-monospace, Menlo, monospace">.foxx/foxx -&gt; the bundle, else node_modules/.bin, else an ancestor's bin</text>
 <text x="666" y="2058" font-size="10.5" fill="#626b78" font-family="ui-monospace, Menlo, monospace">find ask answer explain graph path mcp build   (--fast / --scan)</text>
-<text x="666" y="2080" font-size="10.5" fill="#8a93a0">Reads runtime/ under --fast and on mcp; fux build is its ONE write (W-242, 2026-10-03). Node &gt;= 22 (L8).</text>
+<text x="666" y="2080" font-size="10.5" fill="#8a93a0">Reads runtime/ under --fast and on mcp; foxx build is its ONE write (W-242, 2026-10-03). Node &gt;= 22 (L8).</text>
 <rect x="46" y="2108" width="1170" height="80" rx="8" fill="#eef3fd" stroke="#3d6df2" stroke-width="1.8"/>
 <text x="66" y="2130" font-size="11.5" fill="#14181f" font-weight="600">The differential law, third arm:  python == node  --  same ids, same order, same locators and band. The printed score is equal after round(9); the ORDER has no tolerance at all.</text>
-<text x="66" y="2152" font-size="10.5" fill="#4a5260">Four asymmetries are decisions, not gaps: Node never fetches, so url: is never current or cached (it reads .fux/acquired/, or declines)  -  it reads a fresh graph.json and rebuilds in memory</text>
-<text x="66" y="2170" font-size="10.5" fill="#4a5260">otherwise (W-259), so it never requires fux build  -  markdown is its only decoder, so it declines what it cannot decode  -  verify, --why, --receipt and --journal are out of scope on this reader.</text>
+<text x="66" y="2152" font-size="10.5" fill="#4a5260">Four asymmetries are decisions, not gaps: Node never fetches, so url: is never current or cached (it reads .foxx/acquired/, or declines)  -  it reads a fresh graph.json and rebuilds in memory</text>
+<text x="66" y="2170" font-size="10.5" fill="#4a5260">otherwise (W-259), so it never requires foxx build  -  markdown is its only decoder, so it declines what it cannot decode  -  verify, --why, --receipt and --journal are out of scope on this reader.</text>
 
 <text x="46" y="2222" font-size="11" fill="#9aa3af" font-weight="600" letter-spacing="1.1">8 - THE LAWS THIS SHAPE EXISTS TO SATISFY  (HANDLES AS RENUMBERED 2026-09-28)</text>
 <line x1="46" y1="2232" x2="1216" y2="2232" stroke="#e4e4e0" stroke-width="1"/>
@@ -261,10 +261,10 @@
 <text x="306" y="2376" font-size="10.5" fill="#8a93a0">The --journal log, the dirty list and every trace of a question live under gitignored runtime/. REGISTER names documents, never a reader.</text>
 <text x="46" y="2406" font-size="11.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">L10</text>
 <text x="86" y="2406" font-size="11.5" fill="#4a5260" font-weight="600">build output, never source</text>
-<text x="306" y="2406" font-size="10.5" fill="#8a93a0">The consumer gets ONE bundled fux.mjs; the only readable source in their tree is their own .fux/decoders/ and .fux/fetchers/.</text>
+<text x="306" y="2406" font-size="10.5" fill="#8a93a0">The consumer gets ONE bundled foxx.mjs; the only readable source in their tree is their own .foxx/decoders/ and .foxx/fetchers/.</text>
 <text x="46" y="2436" font-size="11.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">L12</text>
 <text x="86" y="2436" font-size="11.5" fill="#4a5260" font-weight="600">every value lives in config</text>
-<text x="306" y="2436" font-size="10.5" fill="#8a93a0">Tunables in .fux/*.toml and fux.toml; fixed values in src/fux/constants.toml, read by both planes. A missing key is a hard error naming it.</text>
+<text x="306" y="2436" font-size="10.5" fill="#8a93a0">Tunables in .foxx/*.toml and foxx.toml; fixed values in src/foxx/constants.toml, read by both planes. A missing key is a hard error naming it.</text>
 <text x="46" y="2466" font-size="11.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">ex-L5</text>
 <text x="86" y="2466" font-size="11.5" fill="#4a5260" font-weight="600">hashed meta (retired)</text>
 <text x="306" y="2466" font-size="10.5" fill="#8a93a0">Deleted 2026-09-20 (W-194) with meta and title_h; the ACL-mismatch leak it closed is an accepted exposure. Was L5 before the renumber.</text>
@@ -272,9 +272,9 @@
 <rect x="46" y="2516" width="1170" height="94" rx="8" fill="#fff4ec" stroke="#c2410c" stroke-width="1.8" stroke-dasharray="5 4"/>
 <text x="66" y="2539" font-size="11.5" fill="#c2410c" font-weight="600">Not built, and named here so no one reads it off a diagram as shipped:</text>
 <text x="66" y="2557" font-size="10.5" fill="#4a5260">the paper's single content-addressed MST keyspace (L/ P/ D/ V/ E/ M/) -- what shipped is flat sharded JSONL.   The dense / vector lane -- deleted 2026-08-25, and the V/ plane with it.</text>
-<text x="66" y="2575" font-size="10.5" fill="#4a5260">The ARC cache (refer/arc.py) is implemented and tested but never constructed on any CLI path -- the cache that actually runs is the TTL fetch cache under .fux/runtime/.</text>
+<text x="66" y="2575" font-size="10.5" fill="#4a5260">The ARC cache (refer/arc.py) is implemented and tested but never constructed on any CLI path -- the cache that actually runs is the TTL fetch cache under .foxx/runtime/.</text>
 <text x="66" y="2593" font-size="10.5" fill="#4a5260">The enriched ingest MODE: SR-ENRICH ratifies the name and the record shape, not the build (W-263 researches it).   Sections as records: SR-SECTIONS is proposed, not in the index (W-236).</text>
 <line x1="46" y1="2626" x2="1216" y2="2626" stroke="#e4e4e0" stroke-width="1"/>
-<text x="46" y="2640" font-size="10.5" fill="#8a93a0">Drawn from the code, 2026-10-05. src/fux/store/, src/fux/ingest/, src/fux/derive/, src/fux/query/, src/fux/refer/, src/fux/constants.toml, src/fux/templates/tune.toml.txt, node/src/, CHANGELOG.md.</text>
-<text x="46" y="2654" font-size="10.5" fill="#8a93a0">SR-DOTFUX (0102) - SR-RECORD (0109) - SR-INGEST (0106) - SR-REFER (0127) - SR-ACQUIRED (0145) - SR-NODE-SEARCH (0153) - SR-LAWS (0001). Overview: architecture-high-level.svg. Readers: architecture-two-readers.svg.</text>
+<text x="46" y="2640" font-size="10.5" fill="#8a93a0">Drawn from the code, 2026-10-05. src/foxx/store/, src/foxx/ingest/, src/foxx/derive/, src/foxx/query/, src/foxx/refer/, src/foxx/constants.toml, src/foxx/templates/tune.toml.txt, node/src/, CHANGELOG.md.</text>
+<text x="46" y="2654" font-size="10.5" fill="#8a93a0">SR-DOTFOXX (0102) - SR-RECORD (0109) - SR-INGEST (0106) - SR-REFER (0127) - SR-ACQUIRED (0145) - SR-NODE-SEARCH (0153) - SR-LAWS (0001). Overview: architecture-high-level.svg. Readers: architecture-two-readers.svg.</text>
 </svg>

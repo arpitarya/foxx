@@ -7,9 +7,9 @@ at release time.
 
 **Why it exists.** `CLAUDE.md` §Package identity claimed one source of truth
 for the version. W-107's Node read plane added three more hand-written copies
-— `node/package.json`, `node/fux.mjs`, `node/src/verbs/mcp.mjs` — and a bump
+— `node/package.json`, `node/foxx.mjs`, `node/src/verbs/mcp.mjs` — and a bump
 that missed one would publish a PyPI wheel and an npm tarball naming different
-releases, with `fux --version` (the one line R1a calls the highest-value in the
+releases, with `foxx --version` (the one line R1a calls the highest-value in the
 whole item) telling a bug reporter the wrong thing.
 """
 
@@ -39,27 +39,27 @@ def test_the_built_bundle_carries_the_engines_version(tmp_path):
 
     So what is checked is the derivation: build it here, and assert both places
     the version appears inside it — the generated header and the `VERSION`
-    constant `fux --version` prints — say what `src/fux/__init__.py` says.
+    constant `foxx --version` prints — say what `src/foxx/__init__.py` says.
     The release workflow runs the same check with `--with-bundle`, on the very
     bundle it is about to ship.
     """
     sys.path.insert(0, str(ROOT / "src"))
-    from fux import __version__
-    from fux.store import nodebundle
+    from foxx import __version__
+    from foxx.store import nodebundle
 
     nodebundle.write(ROOT / "node", tmp_path)
-    problems = _mod.bundle_problems(tmp_path / "fux.mjs", __version__)
+    problems = _mod.bundle_problems(tmp_path / "foxx.mjs", __version__)
     assert not problems, "the bundle disagrees with the engine:\n  " + "\n  ".join(problems)
 
 
 def test_the_bundle_check_fails_on_a_doctored_bundle(tmp_path):
     """A check that cannot fail is not a check — the same argument as below."""
     sys.path.insert(0, str(ROOT / "src"))
-    from fux import __version__
-    from fux.store import nodebundle
+    from foxx import __version__
+    from foxx.store import nodebundle
 
     nodebundle.write(ROOT / "node", tmp_path)
-    bundle = tmp_path / "fux.mjs"
+    bundle = tmp_path / "foxx.mjs"
     bundle.write_text(
         bundle.read_text(encoding="utf-8").replace(
             f'const VERSION = "{__version__}"', 'const VERSION = "0.0.0-doctored"', 1
@@ -71,7 +71,7 @@ def test_the_bundle_check_fails_on_a_doctored_bundle(tmp_path):
 
 
 def test_the_bundle_check_says_so_when_there_is_no_bundle(tmp_path):
-    problems = _mod.bundle_problems(tmp_path / "fux.mjs", "1.2.3")
+    problems = _mod.bundle_problems(tmp_path / "foxx.mjs", "1.2.3")
     assert problems and "no bundle there" in problems[0]
 
 
@@ -99,8 +99,8 @@ def test_the_check_actually_fails_on_a_mismatch(tmp_path):
 
 
 def test_a_drifted_distribution_pin_is_caught(tmp_path):
-    """W-282: fux-engine pins the three role packages, and the role packages
-    pin fux-core. A release that bumps the source and forgets one pin would
+    """W-282: foxx pins the three role packages, and the role packages
+    pin foxx-core. A release that bumps the source and forgets one pin would
     install a role package from the previous release — so one drifted pin
     among several in one file must fail, not average out."""
     for name in _mod.SITES:
@@ -109,6 +109,6 @@ def test_a_drifted_distribution_pin_is_caught(tmp_path):
         dst.write_text((ROOT / name).read_text(encoding="utf-8"), encoding="utf-8")
     pyproject = tmp_path / "pyproject.toml"
     text = pyproject.read_text(encoding="utf-8")
-    pyproject.write_text(text.replace('"fux-reader==', '"fux-reader==9.9.9-not-', 1), encoding="utf-8")
+    pyproject.write_text(text.replace('"foxx-reader==', '"foxx-reader==9.9.9-not-', 1), encoding="utf-8")
     problems = _mod.check(tmp_path)
-    assert any("pyproject.toml" in p and "fux-reader" in p for p in problems), problems
+    assert any("pyproject.toml" in p and "foxx-reader" in p for p in problems), problems

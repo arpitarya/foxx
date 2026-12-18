@@ -5,7 +5,7 @@ What is pinned here, in the record's order:
 1. **The index section rule** (decision 2): heading depth, a bodiless section
    folding forward into a deeper one, one section or none → sectionless.
 2. **The plane** (decisions 1, 3, 4): `doc#s<k>` lines in the parent's shard
-   under `.fux/index/sections/`, `nsec` on the document, totality.
+   under `.foxx/index/sections/`, `nsec` on the document, totality.
 3. **Off is off** (decision 7): at `section_weight = 0.0` the ranking and the
    `--json` hit are what they were without section records.
 4. **The differential law at λ > 0**: the scan and the accelerator — skipping
@@ -15,7 +15,7 @@ What is pinned here, in the record's order:
    on the document yardstick — and `λ = 1` is pure max. A sectionless
    document scores at every λ exactly what it scores at 0.0; a document whose
    words are spread, or that matches only in its title, gains nothing.
-5. **The two planes are held together** (decision 9): `fux build` refuses a
+5. **The two planes are held together** (decision 9): `foxx build` refuses a
    disagreement rather than diverging.
 6. **Carried with the document** (decision 8): an unchanged document keeps its
    section lines byte for byte; a deleted one takes them with it.
@@ -30,12 +30,12 @@ import json
 import pytest
 from l12_fixtures import scoring, write_config, write_dirs
 
-from fux import store
-from fux.derive import accel, build
-from fux.errors import FuxError
-from fux.ingest.run import run
-from fux.query import scan
-from fux.text.chunk import index_sections
+from foxx import store
+from foxx.derive import accel, build
+from foxx.errors import FoxxError
+from foxx.ingest.run import run
+from foxx.query import scan
+from foxx.text.chunk import index_sections
 
 OFF = dataclasses.replace(scoring(), section=0.0)
 TOPS = (1, 3, 10)
@@ -46,10 +46,10 @@ def on(weight: float = 1.0):
 
 
 def _init(tmp_path, files: dict[str, str]) -> None:
-    listing = tmp_path / ".fux" / "sources" / "dirs"
+    listing = tmp_path / ".foxx" / "sources" / "dirs"
     listing.parent.mkdir(parents=True, exist_ok=True)
     write_dirs(tmp_path, "docs\n")
-    (tmp_path / "fux.toml").write_text("[sources]\n\n[index]\nsection_records = true\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[sources]\n\n[index]\nsection_records = true\n", encoding="utf-8")
     (config_file(tmp_path, "pii")).write_text("", encoding="utf-8")
     write_config(tmp_path)
     for rel, text in files.items():
@@ -273,7 +273,7 @@ def test_a_document_whose_words_are_spread_gains_nothing(corpus):
 def _section_as_document(root, doc_id: str, k: int, query: str) -> float:
     """`S_sec*`, by hand: the section's own body and heading slots, the
     parent's title, path and ctx slots, on the DOCUMENT statistics."""
-    from fux.query.bm25f import score_record
+    from foxx.query.bm25f import score_record
 
     hashes = scan.query_term_hashes(query)
     candidates, df, corpus_stats = scan.scan_candidates(root, hashes, scoring=on(1.0))
@@ -351,7 +351,7 @@ def test_the_scan_reads_the_same_sections_from_the_runtime_and_the_committed_pla
     want = scan.ask(corpus, query, 50, scoring=on(weight), stats_out=fresh)
     stale = tmp_path / "stale"
     shutil.copytree(corpus, stale)
-    shutil.rmtree(stale / ".fux" / "runtime")
+    shutil.rmtree(stale / ".foxx" / "runtime")
     assert not accel.is_fresh(stale)
     committed: dict = {}
     got = scan.ask(stale, query, 50, scoring=on(weight), stats_out=committed)
@@ -361,7 +361,7 @@ def test_the_scan_reads_the_same_sections_from_the_runtime_and_the_committed_pla
 
 def test_the_runtime_stats_carry_no_section_average(corpus):
     """SR-RUNTIME-STATS, W-278: one yardstick, so nothing reads a section mean."""
-    stats = json.loads((corpus / ".fux" / "runtime" / "stats.json").read_text(encoding="utf-8"))
+    stats = json.loads((corpus / ".foxx" / "runtime" / "stats.json").read_text(encoding="utf-8"))
     assert not {"sec_units", "sec_total_flen"} & set(stats)
 
 
@@ -387,7 +387,7 @@ def test_the_why_seam_carries_the_section_contribution(corpus):
 def test_build_refuses_a_document_whose_nsec_disagrees(corpus):
     path = store.shard_path(corpus, store.shard_for("file:docs/runbook.md"))
     path.write_bytes(path.read_bytes().replace(b'"nsec":3', b'"nsec":4'))
-    with pytest.raises(FuxError, match="nsec=4"):
+    with pytest.raises(FoxxError, match="nsec=4"):
         build(corpus)
 
 
@@ -400,7 +400,7 @@ def test_build_refuses_an_orphan_section(corpus):
     ghost.parent.mkdir(parents=True, exist_ok=True)
     head = path.read_bytes().split(b"\n", 1)[0] + b"\n"
     ghost.write_bytes((ghost.read_bytes() if ghost.exists() else head) + orphan)
-    with pytest.raises(FuxError, match="not in the index"):
+    with pytest.raises(FoxxError, match="not in the index"):
         build(corpus)
 
 
@@ -424,7 +424,7 @@ def test_a_deleted_document_takes_its_sections_with_it(corpus):
 
 # -- 7. the merge driver: a parent's sections are one unit (decision 9) --------
 
-from fux.maintain.mergedriver import MergeConflict, merge_sections  # noqa: E402
+from foxx.maintain.mergedriver import MergeConflict, merge_sections  # noqa: E402
 
 _HEAD = '{"_format":"x"}'
 

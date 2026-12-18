@@ -2,15 +2,15 @@
 {
   "results": [
     {
-      "id": "file:docs/archive/v0.31.0-fux-dir-layout-handoff.md",
-      "title": "v0.31.0 \u2014 the .fux directory defined + URL source moves in",
-      "loc": "docs/archive/v0.31.0-fux-dir-layout-handoff.md",
+      "id": "file:docs/archive/v0.31.0-foxx-dir-layout-handoff.md",
+      "title": "v0.31.0 \u2014 the .foxx directory defined + URL source moves in",
+      "loc": "docs/archive/v0.31.0-foxx-dir-layout-handoff.md",
       "score": 8.278104985710605
     },
     {
-      "id": "file:docs/archive/v0.31.0-fux-dir-layout-prompt.md",
-      "title": "v0.31.0 \u2014 Claude Code prompt (.fux layout + URL source move)",
-      "loc": "docs/archive/v0.31.0-fux-dir-layout-prompt.md",
+      "id": "file:docs/archive/v0.31.0-foxx-dir-layout-prompt.md",
+      "title": "v0.31.0 \u2014 Claude Code prompt (.foxx layout + URL source move)",
+      "loc": "docs/archive/v0.31.0-foxx-dir-layout-prompt.md",
       "score": 7.774694411302166
     },
     {
@@ -26,20 +26,20 @@
       "score": 5.283795818956678
     },
     {
-      "id": "file:docs/adr/0011-fux-dir-layout.md",
-      "title": "ADR-0011: the .fux directory \u2014 declared layout, committed vs derived",
-      "loc": "docs/adr/0011-fux-dir-layout.md",
+      "id": "file:docs/adr/0011-foxx-dir-layout.md",
+      "title": "ADR-0011: the .foxx directory \u2014 declared layout, committed vs derived",
+      "loc": "docs/adr/0011-foxx-dir-layout.md",
       "score": 4.541803087646203
     }
   ]
 }
 
-### Q: what does fux doctor check
+### Q: what does foxx doctor check
 {
   "results": [
     {
       "id": "file:archive/v0.26-docs/adr/0012-debug-observability.md",
-      "title": "ADR-0012 \u2014 Debug & observability ([debug], fux doctor, fux why, fux-debug skill)",
+      "title": "ADR-0012 \u2014 Debug & observability ([debug], foxx doctor, foxx why, foxx-debug skill)",
       "loc": "archive/v0.26-docs/adr/0012-debug-observability.md",
       "score": 6.724966925932192
     },
@@ -62,9 +62,9 @@
       "score": 5.631088017033616
     },
     {
-      "id": "file:docs/archive/v0.31.0-fux-dir-layout-handoff.md",
-      "title": "v0.31.0 \u2014 the .fux directory defined + URL source moves in",
-      "loc": "docs/archive/v0.31.0-fux-dir-layout-handoff.md",
+      "id": "file:docs/archive/v0.31.0-foxx-dir-layout-handoff.md",
+      "title": "v0.31.0 \u2014 the .foxx directory defined + URL source moves in",
+      "loc": "docs/archive/v0.31.0-foxx-dir-layout-handoff.md",
       "score": 5.6200004567642985
     }
   ]
@@ -75,7 +75,7 @@
   "results": [
     {
       "id": "file:archive/v0.26-docs/adr/0008-substrate-store-lock-state.md",
-      "title": "ADR-0008 \u2014 SQLite substrate, fux.lock, and the committed state plane",
+      "title": "ADR-0008 \u2014 SQLite substrate, foxx.lock, and the committed state plane",
       "loc": "archive/v0.26-docs/adr/0008-substrate-store-lock-state.md",
       "score": 7.881680506594707
     },
@@ -86,9 +86,9 @@
       "score": 6.62633549012555
     },
     {
-      "id": "file:docs/archive/v0.31.0-fux-playground-extraction-handoff.md",
-      "title": "v0.31.0 \u2014 extract the playground into a sibling repo (fux-playground)",
-      "loc": "docs/archive/v0.31.0-fux-playground-extraction-handoff.md",
+      "id": "file:docs/archive/v0.31.0-foxx-playground-extraction-handoff.md",
+      "title": "v0.31.0 \u2014 extract the playground into a sibling repo (foxx-playground)",
+      "loc": "docs/archive/v0.31.0-foxx-playground-extraction-handoff.md",
       "score": 5.710785228870213
     },
     {
@@ -110,15 +110,15 @@
 {
   "results": [
     {
-      "id": "file:docs/adr/0011-fux-dir-layout.md",
-      "title": "ADR-0011: the .fux directory \u2014 declared layout, committed vs derived",
-      "loc": "docs/adr/0011-fux-dir-layout.md",
+      "id": "file:docs/adr/0011-foxx-dir-layout.md",
+      "title": "ADR-0011: the .foxx directory \u2014 declared layout, committed vs derived",
+      "loc": "docs/adr/0011-foxx-dir-layout.md",
       "score": 4.764001610219742
     },
     {
-      "id": "file:docs/archive/v0.31.0-fux-dir-layout-handoff.md",
-      "title": "v0.31.0 \u2014 the .fux directory defined + URL source moves in",
-      "loc": "docs/archive/v0.31.0-fux-dir-layout-handoff.md",
+      "id": "file:docs/archive/v0.31.0-foxx-dir-layout-handoff.md",
+      "title": "v0.31.0 \u2014 the .foxx directory defined + URL source moves in",
+      "loc": "docs/archive/v0.31.0-foxx-dir-layout-handoff.md",
       "score": 4.648165237191894
     },
     {

@@ -3,15 +3,15 @@ type: Standing Record
 kind: component
 name: SR-SECTIONS
 title: "SR-SECTIONS (0161) — section records: a doc#section plane beside the document plane, folded back to one result per document"
-description: "The design of W-168 step 10 as ruled U2 · B2 · E1: each heading section of a multi-section document becomes a committed `doc#s<k>` record in its own plane, `.fux/index/sections/`, cut by a tunable-free section rule. Its best section, scored as a short document on the document yardstick, lifts the document toward that score by `section_weight` ≤ 1 (the third form, W-278). At 0.0 the plane is never opened, so ranking is byte-identical. Built; measured INCONCLUSIVE and ruled ship by Arpit (2026-10-13): section_weight = 1.0 together with section_records = true, both off by default."
+description: "The design of W-168 step 10 as ruled U2 · B2 · E1: each heading section of a multi-section document becomes a committed `doc#s<k>` record in its own plane, `.foxx/index/sections/`, cut by a tunable-free section rule. Its best section, scored as a short document on the document yardstick, lifts the document toward that score by `section_weight` ≤ 1 (the third form, W-278). At 0.0 the plane is never opened, so ranking is byte-identical. Built; measured INCONCLUSIVE and ruled ship by Arpit (2026-10-13): section_weight = 1.0 together with section_records = true, both off by default."
 status: accepted
 date: 2026-09-30
 amended: 2026-10-13
 feature: section records — the committed section plane, the index section rule, and the B2 best-section term
-owns: [node/src/query/sections.mjs@73ca719e4a70, src/fux/query/sections.py@498f8520a03a]
+owns: [node/src/query/sections.mjs@4fc63e24e2fa, src/foxx/query/sections.py@498f8520a03a]
 laws: [L3, L4, L5, L12]
 timestamp: 2026-09-30T00:00:00Z
-content_sha: 2d80a30e739b104976136beb5de6f5aa62e8185b5ff7a299e31e187618dc8354
+content_sha: 222af84f8f41572be78f57a7cd3c99adc3607d933628c8a4dfaff52896c82762
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -19,13 +19,13 @@ content_sha: 2d80a30e739b104976136beb5de6f5aa62e8185b5ff7a299e31e187618dc8354
 **Owns** — the components this record decides:
 
 - [`node/src/query/sections.mjs`](../node/src/query/sections.mjs) · file
-- [`src/fux/query/sections.py`](../src/fux/query/sections.py) · file
+- [`src/foxx/query/sections.py`](../src/foxx/query/sections.py) · file
 
 **Describes** — reaches into, does not own:
 
-- [`src/fux/maintain/mergedriver.py::merge_sections`](../src/fux/maintain/mergedriver.py) · owned by [SR-MERGE-DRIVER](0130_merge-driver.md)
-- [`src/fux/query/rank.py::_section_gain`](../src/fux/query/rank.py) · owned by [SR-RANKING](0111_ranking.md)
-- [`src/fux/text/chunk.py::_sections,_title_index,index_sections`](../src/fux/text/chunk.py) · owned by [SR-CHUNKING](0151_chunking.md)
+- [`src/foxx/maintain/mergedriver.py::merge_sections`](../src/foxx/maintain/mergedriver.py) · owned by [SR-MERGE-DRIVER](0130_merge-driver.md)
+- [`src/foxx/query/rank.py::_section_gain`](../src/foxx/query/rank.py) · owned by [SR-RANKING](0111_ranking.md)
+- [`src/foxx/text/chunk.py::_sections,_title_index,index_sections`](../src/foxx/text/chunk.py) · owned by [SR-CHUNKING](0151_chunking.md)
 
 <!-- COMPONENTS-END -->
 
@@ -49,7 +49,7 @@ section becomes its own record in the committed index, so a section is scored
 with its own length.
 
 **What this record fixes.** Section records live in **their own plane**,
-`.fux/index/sections/`, beside the document shards and sharded like them. A
+`.foxx/index/sections/`, beside the document shards and sharded like them. A
 section is cut by **heading depth alone, with no tunable**. A document keeps
 **one result**: its score gains `section_weight` × what its best section
 scores **beyond the document scored as one unit** (B2's gain-only variant,
@@ -80,9 +80,9 @@ and still in the top ten), scored by Arpit
 ```mermaid
 flowchart LR
     D["document body<br/>(decoded, redacted)"] --> R["index section rule<br/>heading depth · bodiless folds · no tunable"]
-    R -->|"2 or more sections"| S[".fux/index/sections/xx.jsonl<br/>doc#s1 … doc#sN · flen · terms"]
+    R -->|"2 or more sections"| S[".foxx/index/sections/xx.jsonl<br/>doc#s1 … doc#sN · flen · terms"]
     R -->|"0 or 1"| N["no section records"]
-    D --> P[".fux/index/xx.jsonl<br/>the document record (+ nsec)"]
+    D --> P[".foxx/index/xx.jsonl<br/>the document record (+ nsec)"]
     P --> Q{"section_weight"}
     S --> Q
     Q -->|"0.0"| O["plane never opened<br/>ranking byte-identical"]
@@ -95,13 +95,13 @@ flowchart LR
 ```text
   document body (decoded, redacted)
       |
-      +--> the document record ---------------> .fux/index/xx.jsonl  (+ nsec)
+      +--> the document record ---------------> .foxx/index/xx.jsonl  (+ nsec)
       |                                                  |
       +--> index section rule                            |
            (heading depth, bodiless folds, no tunable)   |
               |                                          |
               +-- 0 or 1 section  -> no section records  |
-              +-- 2 or more       -> .fux/index/sections/xx.jsonl
+              +-- 2 or more       -> .foxx/index/sections/xx.jsonl
                                      doc#s1 ... doc#sN : flen, terms
                                                          |
                                section_weight ----------+
@@ -133,7 +133,7 @@ flowchart LR
   and 9) are unchanged.
 - **U1 stays refused**: no section index built from content fetched at query
   time ([SR-POSTINGS](0112_postings.md), and the compare doc's own reason).
-  Everything here is written by `fux ingest` from the bytes ingest already
+  Everything here is written by `foxx ingest` from the bytes ingest already
   reads, so the committed plane stays enough to answer a query.
 - **What already cuts sections.** [SR-CHUNKING](0151_chunking.md) derives
   passages from heading depth in `text/chunk.py`, at answer time, over
@@ -142,7 +142,7 @@ flowchart LR
 ### Decision
 
 **1. Section records live in their own committed plane,
-`.fux/index/sections/xx.jsonl`.** Each file starts with the same header line as
+`.foxx/index/sections/xx.jsonl`.** Each file starts with the same header line as
 a document shard, and each record is one canonical line.
 
 - **Why a separate plane rather than extra lines in the document shards.**
@@ -335,7 +335,7 @@ derivation document carries `section: {"id", "contribution"}`, where `contributi
 absent**, because the output has to be byte-identical (decision 7).
 
 **7. `0.0` is OFF, not "weight zero"** (the anchor field's rule,
-SR-RANKING decision 12c). At `0.0` neither reader opens `.fux/index/sections/`,
+SR-RANKING decision 12c). At `0.0` neither reader opens `.foxx/index/sections/`,
 no section statistic is computed, and no arithmetic runs. **A v8 index at
 `0.0` must rank byte-identically to the pre-section engine on the same
 corpus**, and that is Part B's first gate. When `λ > 0`:
@@ -360,7 +360,7 @@ corpus**, and that is Part B's first gate. When `λ > 0`:
     differential law no longer checks the section plane's derivation on the
     default path. The committed-plane route is still the scan's whenever the
     runtime is stale, and the route test compares the two.
-- **The accelerator** derives a per-document section table at `fux build`, from
+- **The accelerator** derives a per-document section table at `foxx build`, from
   the committed section plane, and pins those shard shas in the runtime
   manifest. It never reads committed shards at query time. Its skip ceiling
   adds `λ · idf(h) · (k1 + 1) · weight(h)` per deferred term before
@@ -371,17 +371,17 @@ corpus**, and that is Part B's first gate. When `λ > 0`:
   and the differential law).
 
 **8. `_format` bumps by [SR-INDEX-LIFECYCLE](0108_index-lifecycle.md)
-decision 9.1, and `fux ingest --full` is the migration.**
+decision 9.1, and `foxx ingest --full` is the migration.**
 
 - A plane and a property appear, and an older index could not say *no
   multi-section documents* versus *predates section records*. That is the
-  W-48 trap. So `_format` moves to the next version (`fux.index.v8` if nothing
+  W-48 trap. So `_format` moves to the next version (`foxx.index.v8` if nothing
   else bumps first; v6 and v7 were spent by W-168 step 8 and its removal). `analyzer` and `tf_fields` are untouched.
 - The migration is decision 10a's `--full` through the foreign-index seam.
   Section records are `carried` with their document when the document's sha is
   unchanged, and `extract.RULES_VERSION` bumps with the rule.
 - **`url:` records need their bytes again** to be split. `--full` already
-  refuses a foreign index that holds `url:` records and points at `fux ingest`,
+  refuses a foreign index that holds `url:` records and points at `foxx ingest`,
   which refetches. A URL whose fetch fails keeps its document record with no
   `nsec`, so it is sectionless, which is a correct, degraded state.
 - ⚠ **Every consumer re-ingests, so the bump ships only with a PASS**
@@ -389,7 +389,7 @@ decision 9.1, and `fux ingest --full` is the migration.**
 
 **9. The two planes are held together.**
 
-- `fux build` refuses an index where a document's `nsec` differs from the
+- `foxx build` refuses an index where a document's `nsec` differs from the
   number of section lines under its id, or where a section line has no parent.
   That is the same *refuse rather than diverge* rule as decision 6 there.
 - The merge driver ([SR-MERGE-DRIVER](0130_merge-driver.md)) merges a
@@ -405,8 +405,8 @@ decision 9.1, and `fux ingest --full` is the migration.**
   line would be worse: `#s1` from one side and `#s2` from the other match
   neither side's document, and `nsec` can still count right, so totality would
   break with nothing to see. Refusing costs one `git checkout --ours` and one
-  `fux ingest` on a derived file. The `nsec` check above refuses anything a
-  merge leaves inconsistent at the next `fux build`.
+  `foxx ingest` on a derived file. The `nsec` check above refuses anything a
+  merge leaves inconsistent at the next `foxx build`.
 
 **10. The size, measured on the ladder** (fixed before the build, as the
 ruling required): at rung-10000, 9 663 of 10 000 documents split into
@@ -420,13 +420,13 @@ a pass.
 
 **No decision here moved** (W-254, 2026-10-04): the refer chunker gained the frontmatter unit ([SR-CHUNKING](0151_chunking.md) decision 7); section decisions are untouched.
 
-**11. The section plane is OPT-IN: `fux.toml [index] section_records`,
+**11. The section plane is OPT-IN: `foxx.toml [index] section_records`,
 off by default** (Arpit, 2026-10-11, Cowork, W-274: *"by default it should just
 be documents. Only if explicitly turned on should it be documents as well as
-sections"*; the key lives in `fux.toml [index]`, not in `.fux/config/tune.toml`).
+sections"*; the key lives in `foxx.toml [index]`, not in `.foxx/config/tune.toml`).
 
 - **`false`, which the template writes:** ingest builds no section record, so
-  no document carries `nsec` and `.fux/index/sections/` does not exist. **The
+  no document carries `nsec` and `.foxx/index/sections/` does not exist. **The
   index is byte-identical to one written without section code**, which is
   decision 7's base index.
 - **`true`:** decisions 1–10 as written. The index is byte-identical to the one
@@ -435,7 +435,7 @@ sections"*; the key lives in `fux.toml [index]`, not in `.fux/config/tune.toml`)
   decide a committed byte ([SR-TUNE](0135_tuning.md) decision 6). It sits beside
   `shards`, the other `[index]` key that decides committed bytes. It is not
   named `sections`, because `output.toml`'s `sections` is a display flag.
-- **A flip refuses a delta ingest and names `fux ingest --full`.** A delta run
+- **A flip refuses a delta ingest and names `foxx ingest --full`.** A delta run
   would carry the old mode forward for every unchanged document, and that is
   how a half-migrated index reaches git. **No committed byte carries the mode**,
   because both states are pinned byte for byte. So the mode is read off the
@@ -446,7 +446,7 @@ sections"*; the key lives in `fux.toml [index]`, not in `.fux/config/tune.toml`)
 - **`section_weight > 0` with the key `false` is a hard error naming both
   keys**, in `tune.load` and in Node's `loadTune`. A weight with nothing to read
   would otherwise rank exactly as `0.0` while claiming not to: a silent zero.
-- **`fux doctor`'s `section records` row** reports the mode. It is an error on
+- **`foxx doctor`'s `section records` row** reports the mode. It is an error on
   the mismatch above, and a warning when the key is off and a plane is still
   committed.
 - *What this does not decide:* how a section is cut (decision 2) or how one
@@ -455,7 +455,7 @@ sections"*; the key lives in `fux.toml [index]`, not in `.fux/config/tune.toml`)
   measured value to set beside `section_records = true` (Arpit, 2026-10-13). With the key off, ranking is
   unchanged, so this is not a ranking change and L13's bar does not apply.
 
-**No decision here moved** (W-287, 2026-10-19): `src/fux/text/chunk.py` changed outside the section rule — `_table_bands`, `_pieces`, `Passage` — and `_sections`, `_title_index` and `index_sections` are byte-identical, so no section record moves.
+**No decision here moved** (W-287, 2026-10-19): `src/foxx/text/chunk.py` changed outside the section rule — `_table_bands`, `_pieces`, `Passage` — and `_sections`, `_title_index` and `index_sections` are byte-identical, so no section record moves.
 
 **Documents turned off (W-306, [SR-LAW-15](0017_LAW-15-off-means-off.md)).** Section passages are read from the ranked results, so an off document contributes none; nothing in this record moved.
 
@@ -464,7 +464,7 @@ sections"*; the key lives in `fux.toml [index]`, not in `.fux/config/tune.toml`)
 - **Landed with the ruling (W-273 phase 2, 2026-10-13):** `[ranking]
   section_weight` in [SR-TUNE](0135_tuning.md) and the template; `nsec` in
   `schemas/index-record.schema.json`; the `section` hit key; the plane in
-  [SR-DOTFUX](0102_fux-directory.md); the merge driver's parent rule; both
+  [SR-DOTFOXX](0102_foxx-directory.md); the merge driver's parent rule; both
   readers; the build invariant; and this record's `owns`
   (`query/sections.py`, `node/src/query/sections.mjs`).
 - **The index about doubles on prose.** Formats that emit one sibling heading
@@ -512,12 +512,12 @@ sections"*; the key lives in `fux.toml [index]`, not in `.fux/config/tune.toml`)
 - The ruling: [`work/compare/section-units.compare.md`](../work/compare/section-units.compare.md).
 - The size: [`work/regression/2026-09-30-section-size/`](../work/regression/2026-09-30-section-size/report.md),
   from [`tools/section-size/measure.py`](../tools/section-size/measure.py).
-- The code this design reuses: [`src/fux/text/chunk.py`](../src/fux/text/chunk.py)
-  (`_sections`, `_title_index`), [`src/fux/ingest/extract.py`](../src/fux/ingest/extract.py),
-  [`src/fux/query/rank.py`](../src/fux/query/rank.py),
-  [`src/fux/query/scan.py`](../src/fux/query/scan.py),
-  [`src/fux/derive/accel.py`](../src/fux/derive/accel.py),
-  [`src/fux/store/format.py`](../src/fux/store/format.py).
+- The code this design reuses: [`src/foxx/text/chunk.py`](../src/foxx/text/chunk.py)
+  (`_sections`, `_title_index`), [`src/foxx/ingest/extract.py`](../src/foxx/ingest/extract.py),
+  [`src/foxx/query/rank.py`](../src/foxx/query/rank.py),
+  [`src/foxx/query/scan.py`](../src/foxx/query/scan.py),
+  [`src/foxx/derive/accel.py`](../src/foxx/derive/accel.py),
+  [`src/foxx/store/format.py`](../src/foxx/store/format.py).
 
 ### Veto condition
 
@@ -532,7 +532,7 @@ sections"*; the key lives in `fux.toml [index]`, not in `.fux/config/tune.toml`)
   at any `λ` from what it scores at `λ = 0` (W-269's G3).
 
 **How to check it:**
-`.venv/bin/python tools/section-size/measure.py --ladder ~/my_programs/fux-lab/corpora/golden --rungs rung-10000 --out /tmp/s.json`.
+`.venv/bin/python tools/section-size/measure.py --ladder ~/my_programs/foxx-lab/corpora/golden --rungs rung-10000 --out /tmp/s.json`.
 Then read `largest_file_bytes`, `projected_total_bytes` and `totality_misses`.
 On 2026-09-30 they were 168 451, 50 351 784 and 0: not fired.
 
@@ -548,17 +548,17 @@ evidence.*
 **Records** — [SR-CHUNKING](0151_chunking.md) · [SR-INDEX-LIFECYCLE](0108_index-lifecycle.md) ·
 [SR-RANKING](0111_ranking.md) · [SR-POSTINGS](0112_postings.md) ·
 [SR-TUNE](0135_tuning.md) · [SR-RECORD](0109_index-record.md) ·
-[SR-API](0154_api.md) · [SR-DOTFUX](0102_fux-directory.md) ·
+[SR-API](0154_api.md) · [SR-DOTFOXX](0102_foxx-directory.md) ·
 [SR-MERGE-DRIVER](0130_merge-driver.md) · [SR-NODE-SEARCH](0153_node-search.md)
 
 **Code**
 
-- [`src/fux/text/chunk.py`](../src/fux/text/chunk.py)
-- [`src/fux/ingest/extract.py`](../src/fux/ingest/extract.py)
-- [`src/fux/query/rank.py`](../src/fux/query/rank.py)
-- [`src/fux/query/scan.py`](../src/fux/query/scan.py)
-- [`src/fux/derive/accel.py`](../src/fux/derive/accel.py)
-- [`src/fux/store/format.py`](../src/fux/store/format.py)
+- [`src/foxx/text/chunk.py`](../src/foxx/text/chunk.py)
+- [`src/foxx/ingest/extract.py`](../src/foxx/ingest/extract.py)
+- [`src/foxx/query/rank.py`](../src/foxx/query/rank.py)
+- [`src/foxx/query/scan.py`](../src/foxx/query/scan.py)
+- [`src/foxx/derive/accel.py`](../src/foxx/derive/accel.py)
+- [`src/foxx/store/format.py`](../src/foxx/store/format.py)
 - [`tools/section-size/measure.py`](../tools/section-size/measure.py)
 
 **Measured evidence**

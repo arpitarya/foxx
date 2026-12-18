@@ -3,7 +3,7 @@ type: Report
 run: 2026-09-21-golden-three-engines
 item: W-204
 classification: informed
-description: "W-204 phase B: fux-engine 1.0.0, 2.0.1 and the frozen HEAD on the same eight golden rungs and the same three question sets, end to end from ingest. 8 976 rows. Captures 1, 2, 5 and 6 filed; 3, 4 and 7 left empty for phase D, because each needs the key. The null control passed at 0 moved rows of 374."
+description: "W-204 phase B: foxx 1.0.0, 2.0.1 and the frozen HEAD on the same eight golden rungs and the same three question sets, end to end from ingest. 8 976 rows. Captures 1, 2, 5 and 6 filed; 3, 4 and 7 left empty for phase D, because each needs the key. The null control passed at 0 moved rows of 374."
 filed: 2026-09-21
 ---
 
@@ -36,8 +36,8 @@ one would have been attributed to the version bump.
 
 | | v1 | v2 | HEAD |
 |---|---|---|---|
-| version | `fux 1.0.0` | `fux 2.0.1` | `fux 3.0.0-alpha.1` @ `7a88a165` |
-| index format | `fux.index.v1` | `fux.index.v2` | `fux.index.v4` |
+| version | `foxx 1.0.0` | `foxx 2.0.1` | `foxx 3.0.0-alpha.1` @ `7a88a165` |
+| index format | `foxx.index.v1` | `foxx.index.v2` | `foxx.index.v4` |
 | interpreter | CPython 3.11.15 | 3.11.15 | 3.14.3 |
 | `[bm25f] b` | **no `tune.toml` at all** | 🔴 **0.75** | 🔴 **0.15** |
 | `ask --band` | 🔴 **does not exist** | yes | yes |

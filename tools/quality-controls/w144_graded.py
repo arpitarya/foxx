@@ -83,7 +83,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PY = ROOT / ".venv" / "bin" / "python"
-FUX = ROOT / ".venv" / "bin" / "fux"
+FOXX = ROOT / ".venv" / "bin" / "foxx"
 sys.path.insert(0, str(ROOT / "tools" / "quality-controls"))
 
 from verdict import FLOOR_OF_ALL_FLOORS, line as vline, rule as vrule  # noqa: E402
@@ -239,28 +239,28 @@ def _doc(title: str, prose: str, table: str | None) -> str:
 
 
 def scaffold(dest: Path, types: list[str]) -> None:
-    """Let `fux setup` write the repo, then declare the corpus.
+    """Let `foxx setup` write the repo, then declare the corpus.
 
-    ⚠ **Hand-writing `fux.toml` was wrong and failed loudly, which is the point.**
+    ⚠ **Hand-writing `foxx.toml` was wrong and failed loudly, which is the point.**
     `[sources] dirs` stopped being a TOML key when SR-DIR-LIST landed, and a
     generator carrying its own copy of the config shape is a second source of
-    truth that drifts silently. `fux setup` is the one that cannot.
+    truth that drifts silently. `foxx setup` is the one that cannot.
     """
     # 🔴 `git init` FIRST, and it is not optional. The repo root is resolved by
-    # walking up, and `~/my_programs/fux-lab/` carries its own `fux.toml` — so
-    # without a root here `fux setup` silently adopts the LAB as the repo and
+    # walking up, and `~/my_programs/foxx-lab/` carries its own `foxx.toml` — so
+    # without a root here `foxx setup` silently adopts the LAB as the repo and
     # writes nothing in the corpus. It exits 0 while doing it.
     subprocess.run(["git", "init", "-q"], cwd=str(dest), check=True)
-    r = subprocess.run([str(FUX), "setup", "--no-agents"], cwd=str(dest),
+    r = subprocess.run([str(FOXX), "setup", "--no-agents"], cwd=str(dest),
                        text=True, capture_output=True, check=False)
     if r.returncode != 0:
         sys.stderr.write(r.stdout + r.stderr)
-        raise SystemExit("fux setup failed")
-    (dest / ".fux" / "sources" / "dirs").write_text(
+        raise SystemExit("foxx setup failed")
+    (dest / ".foxx" / "sources" / "dirs").write_text(
         "# The generated corpus. Declared, never derived (SR-DIR-LIST).\ndocs\n",
         encoding="utf-8")
     # ⚠ **No types file is written, and the argument is kept only to document
-    # that.** The list moved to `.fux/formats.toml` (SR-TYPES decision 12) and
+    # that.** The list moved to `.foxx/formats.toml` (SR-TYPES decision 12) and
     # `setup` writes the built-in default there — which already admits every
     # format these corpora use. A second list here is refused by name, which is
     # how this was found rather than guessed at.
@@ -426,9 +426,9 @@ def cmd_gen(a) -> int:
 def _score(corpus: Path, probes: list[dict], quiet: bool = False):
     """Ingest, build, and rank every probe in both arms. Returns per-probe rows."""
     r = subprocess.run([str(PY), "-c",
-                        "import sys;from fux.cli import main;"
-                        "sys.argv=['fux','ingest','--full'];rc=main();"
-                        "sys.argv=['fux','build'];raise SystemExit(rc or main())"],
+                        "import sys;from foxx.cli import main;"
+                        "sys.argv=['foxx','ingest','--full'];rc=main();"
+                        "sys.argv=['foxx','build'];raise SystemExit(rc or main())"],
                        cwd=str(corpus), text=True, encoding="utf-8", capture_output=True, check=False)
     if r.returncode != 0:
         sys.stderr.write(r.stdout + r.stderr)
@@ -445,9 +445,9 @@ def _score(corpus: Path, probes: list[dict], quiet: bool = False):
             f"GATE FAILED on {len(bad)} documents - this tool is not measuring the "
             f"shipped pipeline. First few: {bad[:5]}")
 
-    from fux.query.bm25f import DEFAULT_SCORING, derive_wlen, score_record
-    from fux.query.scan import query_term_hashes
-    from fux.store import TF_FIELDS, reader
+    from foxx.query.bm25f import DEFAULT_SCORING, derive_wlen, score_record
+    from foxx.query.scan import query_term_hashes
+    from foxx.store import TF_FIELDS, reader
     BODY = TF_FIELDS.index("body")
 
     records = [rec for rec in reader.read_index(corpus).values() if rec.get("loc")]
@@ -678,17 +678,17 @@ def _score_at_b(corpus: Path, probes: list[dict], values: tuple[float, ...]) -> 
     this a clean ablation rather than four corpora.
     """
     r = subprocess.run([str(PY), "-c",
-                        "import sys;from fux.cli import main;"
-                        "sys.argv=['fux','ingest','--full'];rc=main();"
-                        "sys.argv=['fux','build'];raise SystemExit(rc or main())"],
+                        "import sys;from foxx.cli import main;"
+                        "sys.argv=['foxx','ingest','--full'];rc=main();"
+                        "sys.argv=['foxx','build'];raise SystemExit(rc or main())"],
                        cwd=str(corpus), text=True, encoding="utf-8", capture_output=True, check=False)
     if r.returncode != 0:
         sys.stderr.write(r.stdout + r.stderr)
         raise SystemExit("ingest/build failed")
 
-    from fux.query.bm25f import DEFAULT_SCORING, Scoring, derive_wlen, score_record
-    from fux.query.scan import query_term_hashes
-    from fux.store import TF_FIELDS, reader
+    from foxx.query.bm25f import DEFAULT_SCORING, Scoring, derive_wlen, score_record
+    from foxx.query.scan import query_term_hashes
+    from foxx.store import TF_FIELDS, reader
 
     records = [rec for rec in reader.read_index(corpus).values() if rec.get("loc")]
     n = len(records)

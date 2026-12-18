@@ -9,8 +9,8 @@ from __future__ import annotations
 
 import pytest
 
-from fux.errors import FuxError
-from fux.acquire import sourcelist
+from foxx.errors import FoxxError
+from foxx.acquire import sourcelist
 
 
 def _fill_fetch(text, spec):
@@ -155,8 +155,8 @@ def test_the_url_attribute_set_is_exactly_these_seven():
 def test_update_is_two_words_and_never_a_duration():
     """🔴 W-113's whole boundary, asserted rather than trusted.
 
-    `ttl=` is **ask-time** — how long a citation may go unchecked inside `fux
-    answer`. `update=` is **update-time** — whether `fux update` goes out at
+    `ttl=` is **ask-time** — how long a citation may go unchecked inside `foxx
+    answer`. `update=` is **update-time** — whether `foxx update` goes out at
     all. The moment `update=` accepts `24h` the two are indistinguishable at a
     glance, and the first person to conflate them will be right to.
     """
@@ -184,7 +184,7 @@ def test_archived_has_no_source_wide_layer():
     retired?", which no source-wide value can say, so `config.UrlSource` must
     never grow the key. `dirs` made the same call.
     """
-    from fux.config import UrlSource
+    from foxx.config import UrlSource
 
     assert not hasattr(UrlSource, "archived")
 
@@ -228,7 +228,7 @@ def test_attribute_order_on_a_line_does_not_matter():
 
 
 def test_an_unknown_key_is_a_loud_error_naming_file_and_line():
-    with pytest.raises(FuxError, match=r"list:2: unknown attribute 'mata'"):
+    with pytest.raises(FoxxError, match=r"list:2: unknown attribute 'mata'"):
         _parse("https://x.test/a\nhttps://x.test/b mata=plain")
 
 
@@ -236,22 +236,22 @@ def test_an_unknown_value_is_a_loud_error_naming_file_and_line():
     """⚠ **This asserted on `fetch=` until W-178 made it typed** (2026-09-15).
 
     `fetch=playwright` is a **legal line** now — it names
-    `.fux/fetchers/playwright.py`, which is the consumer's to write. ⚠ **`meta`
+    `.foxx/fetchers/playwright.py`, which is the consumer's to write. ⚠ **`meta`
     carried this assertion from 2026-09-15 until W-194 deleted it** on
     2026-09-20; `keep` is the closed two-valued enum it moves to, so the
     *file:line* half of the contract stays asserted rather than deleted with
     the attribute.
     """
-    with pytest.raises(FuxError, match=r"list:1: keep='raw' is not one of true, false"):
+    with pytest.raises(FoxxError, match=r"list:1: keep='raw' is not one of true, false"):
         _parse("https://x.test/a keep=raw")
 
 
 def test_a_fetcher_name_nobody_shipped_parses(tmp_path):
     """🔴 **The whole of W-178, in one line of config.**
 
-    A consumer drops `.fux/fetchers/glassbox.py` in and writes `fetch=glassbox`.
+    A consumer drops `.foxx/fetchers/glassbox.py` in and writes `fetch=glassbox`.
     The grammar validated **shape only** from that day; whether the file exists
-    is `fux doctor`'s (`fetcher bindings`) and `urlsrc._fetcher_path`'s.
+    is `foxx doctor`'s (`fetcher bindings`) and `urlsrc._fetcher_path`'s.
     """
     (entry,) = _parse("https://x.test/a fetch=glassbox")
     assert entry.attrs["fetch"] == "glassbox"
@@ -266,22 +266,22 @@ def test_a_fetcher_name_that_is_not_a_module_stem_is_refused(bad):
     underscore that marks a helper the decoder registry skips, kept out here so
     the two consumer planes spell a name the same way.
     """
-    with pytest.raises(FuxError, match="fetcher module name"):
+    with pytest.raises(FoxxError, match="fetcher module name"):
         _parse(f"https://x.test/a fetch={bad}")
 
 
 def test_a_bare_flag_is_not_the_grammar():
-    with pytest.raises(FuxError, match=r"list:1: 'plain' is not `key=value`"):
+    with pytest.raises(FoxxError, match=r"list:1: 'plain' is not `key=value`"):
         _parse("https://x.test/a plain")
 
 
 def test_a_repeated_key_on_one_line_is_an_error():
-    with pytest.raises(FuxError, match=r"list:1: attribute 'keep' is given twice"):
+    with pytest.raises(FoxxError, match=r"list:1: attribute 'keep' is given twice"):
         _parse("https://x.test/a keep=true keep=false")
 
 
 def test_a_duplicate_with_conflicting_attributes_names_both_lines():
-    with pytest.raises(FuxError, match=r"list:1 and list:2"):
+    with pytest.raises(FoxxError, match=r"list:1 and list:2"):
         _parse("https://x.test/a keep=true\nhttps://x.test/a keep=false")
 
 
@@ -299,7 +299,7 @@ def test_a_duplicate_is_compared_on_resolved_attributes_not_on_the_text():
 
 
 def test_urls_rejects_a_non_http_scheme_at_its_line_number():
-    with pytest.raises(FuxError, match=r"list:3: not an http\(s\) URL"):
+    with pytest.raises(FoxxError, match=r"list:3: not an http\(s\) URL"):
         _parse("https://x.test/a\n# note\nftp://x.test/c")
 
 
@@ -310,14 +310,14 @@ def test_dirs_has_its_own_closed_attribute_set():
     # attribute in the spec is present with its default — so this grows
     # whenever the closed set does, which is the point of asserting it.
     assert entry.attrs == {"archived": "true", "enrich": "false"}
-    with pytest.raises(FuxError, match=r"unknown attribute 'ttl'"):
+    with pytest.raises(FoxxError, match=r"unknown attribute 'ttl'"):
         _parse("docs ttl=7d", sourcelist.DIRS)
 
 
 def test_dirs_rejects_an_absolute_path_or_an_escape():
-    with pytest.raises(FuxError, match="not a repo-relative path"):
+    with pytest.raises(FoxxError, match="not a repo-relative path"):
         _parse("/etc", sourcelist.DIRS)
-    with pytest.raises(FuxError, match="escapes the repo root"):
+    with pytest.raises(FoxxError, match="escapes the repo root"):
         _parse("../elsewhere", sourcelist.DIRS)
 
 
@@ -332,7 +332,7 @@ def test_urls_attributes_are_not_legal_in_dirs():
     the one below, and `test_archived_is_the_same_attribute_on_both_lists`
     covers the overlap deliberately rather than by omission.
     """
-    with pytest.raises(FuxError, match=r"unknown attribute 'fetch'"):
+    with pytest.raises(FoxxError, match=r"unknown attribute 'fetch'"):
         _parse("docs fetch=cdp", sourcelist.DIRS)
     assert {a.name for a in sourcelist.DIRS.attributes} < {
         a.name for a in sourcelist.URLS.attributes
@@ -357,11 +357,11 @@ def test_a_rendered_line_round_trips_and_is_complete():
 
 
 def test_a_custom_fetcher_name_round_trips(tmp_path):
-    """W-178: the writer must survive a value fux does not ship.
+    """W-178: the writer must survive a value foxx does not ship.
 
     A typed attribute is where a writer most easily stops round-tripping —
     `render_line` states every attribute, and a validator the writer's own
-    output fails would make `fux add` produce a file `fux ingest` refuses.
+    output fails would make `foxx add` produce a file `foxx ingest` refuses.
     """
     line = sourcelist.render_line("https://x.test/a", {"fetch": "glassbox"}, sourcelist.URLS)
     assert "fetch=glassbox" in line

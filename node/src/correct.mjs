@@ -1,18 +1,18 @@
-/** Corrections and pins, READ. Twin of `src/fux/correct.py`'s read half.
+/** Corrections and pins, READ. Twin of `src/foxx/correct.py`'s read half.
  *
- * 🔴 **This reader never writes one.** `fux correct` writes committed files
- * and the Node plane only reads (SR-NODE-SEARCH) — so `fux correct` is
+ * 🔴 **This reader never writes one.** `foxx correct` writes committed files
+ * and the Node plane only reads (SR-NODE-SEARCH) — so `foxx correct` is
  * Python-only as a verb, and what has to cross is the effect: a pin filed by a
  * human must move the same document to #1 on both readers, or the same
  * repository answers two different ways.
  *
  * The vocabulary effect needs nothing here at all: a correction is a body line
- * in `.fux/enrich/<sha>.md`, indexed as `ctx` by ingest, so both readers see it
+ * in `.foxx/enrich/<sha>.md`, indexed as `ctx` by ingest, so both readers see it
  * as ordinary index statistics. **Only the pin needs code**, because a pin is
  * applied at query time rather than at ingest.
  *
  * ⚠ **W-301's `pkg:` refusal in `correct.py::_resolve` has nothing to port**:
- * it guards the writer verb's argument, and Node runs no `fux correct`. Stated
+ * it guards the writer verb's argument, and Node runs no `foxx correct`. Stated
  * because `tests/test_node_twins.py` asks.
  */
 import { readFileSync, statSync } from "node:fs";
@@ -37,7 +37,7 @@ export function normalise(question) {
 /** Every filed correction, in file order. `[]` when there is no file.
  *
  * **Never throws** — a malformed row is skipped. This is read on the query
- * path, and a hand-edited tab would otherwise take out `fux ask` for everyone
+ * path, and a hand-edited tab would otherwise take out `foxx ask` for everyone
  * in the repository. */
 export function loadCorrections(root) {
   const path = join(root, CORRECTIONS_FILE);
@@ -62,7 +62,7 @@ export function loadCorrections(root) {
  *
  * ⚠ **A pin whose document's content sha has moved is SUSPENDED, not
  * applied** — the person pinned a question to a version of a document, and a
- * rewritten one may no longer answer it. Python's `fux doctor` reports every
+ * rewritten one may no longer answer it. Python's `foxx doctor` reports every
  * suspended pin; this reader has no `doctor`, so it applies the same rule
  * silently and says nothing, exactly as Python's query path does.
  *

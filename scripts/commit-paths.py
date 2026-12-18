@@ -27,9 +27,9 @@ So this **refuses** rather than warning, in both directions, and the only way
 past it is to name what you are leaving — which makes it a decision in the
 shell history instead of an accident.
 
-    scripts/commit-paths.py -F msg.txt -- src/fux/cli.py tests/test_cli.py
+    scripts/commit-paths.py -F msg.txt -- src/foxx/cli.py tests/test_cli.py
     scripts/commit-paths.py -m "fix: …" --leave-behind work/golden/questions \\
-        -- src/fux/cli.py
+        -- src/foxx/cli.py
 
 ⚠ **It is a tool, not a hook, and that is honest rather than ideal.** A
 `pre-commit` hook cannot know which dirty paths belong to which session — that

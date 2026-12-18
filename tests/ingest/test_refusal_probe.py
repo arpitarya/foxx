@@ -18,7 +18,7 @@ from pathlib import Path
 
 import pytest
 
-from fux.acquire import refusals
+from foxx.acquire import refusals
 
 PROBE = Path(__file__).resolve().parents[2] / "tools" / "refusal-probe"
 CASES = tomllib.loads((PROBE / "cases.toml").read_text(encoding="utf-8"))["case"]
@@ -28,10 +28,10 @@ CASES = tomllib.loads((PROBE / "cases.toml").read_text(encoding="utf-8"))["case"
 def rules(tmp_path_factory):
     """The SHIPPED starter, loaded exactly as a consumer's repo would load it."""
     root = tmp_path_factory.mktemp("repo")
-    (root / ".fux" / "config").mkdir(parents=True, exist_ok=True)
+    (root / ".foxx" / "config").mkdir(parents=True, exist_ok=True)
     template = (
         Path(__file__).resolve().parents[2]
-        / "src" / "fux" / "templates" / "refusals.toml.txt"
+        / "src" / "foxx" / "templates" / "refusals.toml.txt"
     )
     (config_file(root, "refusals")).write_text(
         template.read_text(encoding="utf-8"), encoding="utf-8"

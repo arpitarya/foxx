@@ -28,7 +28,7 @@ The script has three parts:
 - **Q1–Q6** run 48 document/query pairs through `analyze` on both readers,
   Python in process and `node/src/query/analyzer.mjs` via `node`.
 - **Q7** ingests a 29-document scratch corpus with the real CLI and reads
-  `fux ask --json`. The corpus is deleted on exit.
+  `foxx ask --json`. The corpus is deleted on exit.
 - **Q8** analyzes a frozen rung's text read-only. It has no ingest and no arm.
 
 **The unit is a case, not a query.** The files are
@@ -75,7 +75,7 @@ count below derives from them and from
 - **Q4: mixed.**
   - `JIRA:PROJ-1` keeps `proj-1` whole (the `:` ends the token), so a `PROJ-1`
     query is `WHOLE`.
-  - `#1234`, `C++`, `ops@example`, `~/.fux`, `run(fast)` and `v2.3.1+build.5`
+  - `#1234`, `C++`, `ops@example`, `~/.foxx`, `run(fast)` and `v2.3.1+build.5`
     have no whole form.
   - `2.3.1` against `v2.3.1` → **`NONE`**: the parts `2`, `3`, `1` are single
     characters and are dropped.
@@ -104,7 +104,7 @@ neighbour shares the target's parts (`RF-119` with `118` twice as a quantity;
 | `2.3.1` | 🔴 **—** | nothing |
 | full sha | **1** | target |
 | `d3139fdb` (8-char prefix) | 🔴 **—** | nothing |
-| `bm25f.py` · `src/fux/query/bm25f.py` | **1** · **1** | target |
+| `bm25f.py` · `src/foxx/query/bm25f.py` | **1** · **1** | target |
 
 **Every query that reaches the whole form ranks its document first (7 of 7).
 Every one that does not either loses to the shared-parts neighbour (4) or finds

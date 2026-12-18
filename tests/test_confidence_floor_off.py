@@ -9,13 +9,13 @@ itself**, in the paragraph that reversed decision 7's prohibition:
 
 This is the catch (W-164 gate 4). Two surfaces, one string:
 
-- **`fux doctor`'s `confidence floors` row**, for whoever goes looking.
+- **`foxx doctor`'s `confidence floors` row**, for whoever goes looking.
 - **A once-per-process note on `ask`'s stderr**, for whoever does not — the
   person reading a `grounded` is the person who needs to know what it is worth,
   and they are not running `doctor`.
 
 **It reports and never refuses.** Decision 13 reversed a lock on exactly the
-reasoning that fux states costs rather than clamping knobs; a check that refused
+reasoning that foxx states costs rather than clamping knobs; a check that refused
 the value would be decision 7 returning in a new costume.
 """
 
@@ -29,7 +29,7 @@ from pathlib import Path
 
 import pytest
 
-from fux import doctor
+from foxx import doctor
 from l12_fixtures import write_config
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,10 +37,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def _repo(tmp_path, floor=None):
     (tmp_path / ".git").mkdir()
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
-    (tmp_path / ".fux" / "sources").mkdir(parents=True)
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
+    (tmp_path / ".foxx" / "sources").mkdir(parents=True)
     write_dirs(tmp_path, "docs\n")
-    # SR-PII decision 17: a repo without .fux/config/pii.toml refuses; empty redacts nothing.
+    # SR-PII decision 17: a repo without .foxx/config/pii.toml refuses; empty redacts nothing.
     (config_file(tmp_path, "pii")).write_text("", encoding="utf-8")
     write_config(tmp_path)
     (tmp_path / "docs").mkdir()
@@ -109,14 +109,14 @@ def test_an_unparseable_tune_file_defers_to_its_own_row(tmp_path):
 
 def _ask(root, *extra):
     return subprocess.run(
-        [sys.executable, "-m", "fux", "ask", "rollback", *extra],
+        [sys.executable, "-m", "foxx", "ask", "rollback", *extra],
         cwd=root, capture_output=True, text=True, encoding="utf-8",
     )
 
 
 def _ingest(root):
     subprocess.run(
-        [sys.executable, "-m", "fux", "ingest"],
+        [sys.executable, "-m", "foxx", "ingest"],
         cwd=root, capture_output=True, text=True, encoding="utf-8", check=True,
     )
 
@@ -162,7 +162,7 @@ def test_the_mcp_transport_never_carries_it(tmp_path):
     """
     import inspect
 
-    from fux.query import _declare_floor_off
+    from foxx.query import _declare_floor_off
 
     assert "quiet" in inspect.signature(_declare_floor_off).parameters
 
@@ -179,7 +179,7 @@ def test_all_three_read_verbs_say_it(tmp_path):
     _ingest(root)
     for verb in ("ask", "find", "answer"):
         result = subprocess.run(
-            [sys.executable, "-m", "fux", verb, "rollback"],
+            [sys.executable, "-m", "foxx", verb, "rollback"],
             cwd=root, capture_output=True, text=True, encoding="utf-8",
         )
         assert "separation_floor" in result.stderr, verb
@@ -188,12 +188,12 @@ def test_all_three_read_verbs_say_it(tmp_path):
 
 def test_the_node_reader_says_it_too():
     """Both readers, or the one place a repo answers from Node is the one place
-    the note goes unsaid. Node reads `.fux/config/tune.toml` through `runQuery`
+    the note goes unsaid. Node reads `.foxx/config/tune.toml` through `runQuery`
     (SR-NODE-SEARCH decision 8), so it knows the floor and owes the sentence."""
     node = ROOT / "node" / "src" / "verbs" / "find.mjs"
     body = node.read_text(encoding="utf-8")
     assert "declareFloorOff" in body
-    from fux.doctor import FLOOR_OFF_NOTE
+    from foxx.doctor import FLOOR_OFF_NOTE
 
     # The same sentence, not a second account of it. Compared on the distinctive
     # clause rather than byte-for-byte: the JS builds it from concatenated
@@ -204,7 +204,7 @@ def test_the_node_reader_says_it_too():
 
 def test_the_two_surfaces_print_the_SAME_sentence():
     """One string, two callers. Two accounts of one fact is how they drift."""
-    from fux.doctor import FLOOR_OFF_NOTE
+    from foxx.doctor import FLOOR_OFF_NOTE
 
     assert FLOOR_OFF_NOTE.isascii()
     assert "separation_floor" in FLOOR_OFF_NOTE

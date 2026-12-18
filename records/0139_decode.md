@@ -2,16 +2,16 @@
 type: Standing Record
 kind: component
 name: SR-DECODE
-title: "SR-DECODE (0139) — the decoder plane: bytes become Markdown in one place, and a consumer may bring a dependency fux may not"
+title: "SR-DECODE (0139) — the decoder plane: bytes become Markdown in one place, and a consumer may bring a dependency foxx may not"
 description: "Decoding gets one home, one protocol, and a consumer seam where third-party libraries are legal — declared, so a machine that cannot satisfy the declaration fails instead of committing a smaller index."
 status: accepted
 date: 2026-08-26
 amended: 2026-10-20
 feature: the decoder plane — the protocol, the registry, the consumer seam, the enrichment queue and the decoder extensions
-owns: [src/fux/decode@0fc2231fb9da, src/fux/decode/ext/__init__.py@c9bb2ae89770, src/fux/decode/ext/markdown.py@e6152422eabb, src/fux/decode/ext/ooxml.py@f6b06732db01, src/fux/decode/ext/xml.py@5d58ae8c264f, src/fux/decode/ext/zip.py@b219303e98d1, src/fux/templates/agents/DECODER-SKILL.md@cfe08438e531, node/src/decode/markdown.mjs@9b8c05b393cb, node/src/decode/registry.mjs@573eb7a66bde, packages/fux-decoder-config@d84e68ad3071, packages/fux-decoder-drawio@afadf60fd2e3, packages/fux-decoder-html@5879880381bf, packages/fux-decoder-image@998b925be0b7, packages/fux-decoder-json@ce8215512209, packages/fux-decoder-mail@fb3aaf0c3856, packages/fux-decoder-office@04bb61cd1ea6, packages/fux-decoder-pdf@ba51895794ad, packages/fux-decoder-rtf@57bb39ad8c70, packages/fux-decoder-svg@0955513e05d9, packages/fux-decoder-xml@2d855c39298f]
+owns: [src/foxx/decode@1963177c8f5c, src/foxx/decode/ext/__init__.py@be2e688dfaf5, src/foxx/decode/ext/markdown.py@da499c4c0544, src/foxx/decode/ext/ooxml.py@0052415c36c0, src/foxx/decode/ext/xml.py@15bbcbca9a58, src/foxx/decode/ext/zip.py@caf3a581d7c7, src/foxx/templates/agents/DECODER-SKILL.md@a9e3bba12b05, node/src/decode/markdown.mjs@b8d1a3256cc6, node/src/decode/registry.mjs@4cca6fa80069, packages/foxx-decoder-config@7eb28592b1d2, packages/foxx-decoder-drawio@ac7a5ae97773, packages/foxx-decoder-html@c6cd08b205b8, packages/foxx-decoder-image@41a837e1f31c, packages/foxx-decoder-json@f052443d29a7, packages/foxx-decoder-mail@6231550ee40b, packages/foxx-decoder-office@2c642df40dee, packages/foxx-decoder-pdf@27b3791ac129, packages/foxx-decoder-rtf@aec5b39b7ec2, packages/foxx-decoder-svg@1d19b69e586d, packages/foxx-decoder-xml@36562e555d8e]
 laws: [L2, L3, L4, L5]
 timestamp: 2026-08-26T00:00:00Z
-content_sha: 4c3e04ce87449c93fb44d00c18dae17798c22578ab409f9e6f801e6eb3a0d630
+content_sha: 5369250f1ce2db5507a03892ebeda7e9ea1dcf939f1f85e7c69fab60d971999b
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -20,24 +20,24 @@ content_sha: 4c3e04ce87449c93fb44d00c18dae17798c22578ab409f9e6f801e6eb3a0d630
 
 - [`node/src/decode/markdown.mjs`](../node/src/decode/markdown.mjs) · file
 - [`node/src/decode/registry.mjs`](../node/src/decode/registry.mjs) · file
-- [`packages/fux-decoder-config/`](../packages/fux-decoder-config) · dir
-- [`packages/fux-decoder-drawio/`](../packages/fux-decoder-drawio) · dir
-- [`packages/fux-decoder-html/`](../packages/fux-decoder-html) · dir
-- [`packages/fux-decoder-image/`](../packages/fux-decoder-image) · dir
-- [`packages/fux-decoder-json/`](../packages/fux-decoder-json) · dir
-- [`packages/fux-decoder-mail/`](../packages/fux-decoder-mail) · dir
-- [`packages/fux-decoder-office/`](../packages/fux-decoder-office) · dir
-- [`packages/fux-decoder-pdf/`](../packages/fux-decoder-pdf) · dir
-- [`packages/fux-decoder-rtf/`](../packages/fux-decoder-rtf) · dir
-- [`packages/fux-decoder-svg/`](../packages/fux-decoder-svg) · dir
-- [`packages/fux-decoder-xml/`](../packages/fux-decoder-xml) · dir
-- [`src/fux/decode/`](../src/fux/decode) · dir
-- [`src/fux/decode/ext/__init__.py`](../src/fux/decode/ext/__init__.py) · file
-- [`src/fux/decode/ext/markdown.py`](../src/fux/decode/ext/markdown.py) · file
-- [`src/fux/decode/ext/ooxml.py`](../src/fux/decode/ext/ooxml.py) · file
-- [`src/fux/decode/ext/xml.py`](../src/fux/decode/ext/xml.py) · file
-- [`src/fux/decode/ext/zip.py`](../src/fux/decode/ext/zip.py) · file
-- [`src/fux/templates/agents/DECODER-SKILL.md`](../src/fux/templates/agents/DECODER-SKILL.md) · file
+- [`packages/foxx-decoder-config/`](../packages/foxx-decoder-config) · dir
+- [`packages/foxx-decoder-drawio/`](../packages/foxx-decoder-drawio) · dir
+- [`packages/foxx-decoder-html/`](../packages/foxx-decoder-html) · dir
+- [`packages/foxx-decoder-image/`](../packages/foxx-decoder-image) · dir
+- [`packages/foxx-decoder-json/`](../packages/foxx-decoder-json) · dir
+- [`packages/foxx-decoder-mail/`](../packages/foxx-decoder-mail) · dir
+- [`packages/foxx-decoder-office/`](../packages/foxx-decoder-office) · dir
+- [`packages/foxx-decoder-pdf/`](../packages/foxx-decoder-pdf) · dir
+- [`packages/foxx-decoder-rtf/`](../packages/foxx-decoder-rtf) · dir
+- [`packages/foxx-decoder-svg/`](../packages/foxx-decoder-svg) · dir
+- [`packages/foxx-decoder-xml/`](../packages/foxx-decoder-xml) · dir
+- [`src/foxx/decode/`](../src/foxx/decode) · dir
+- [`src/foxx/decode/ext/__init__.py`](../src/foxx/decode/ext/__init__.py) · file
+- [`src/foxx/decode/ext/markdown.py`](../src/foxx/decode/ext/markdown.py) · file
+- [`src/foxx/decode/ext/ooxml.py`](../src/foxx/decode/ext/ooxml.py) · file
+- [`src/foxx/decode/ext/xml.py`](../src/foxx/decode/ext/xml.py) · file
+- [`src/foxx/decode/ext/zip.py`](../src/foxx/decode/ext/zip.py) · file
+- [`src/foxx/templates/agents/DECODER-SKILL.md`](../src/foxx/templates/agents/DECODER-SKILL.md) · file
 
 <!-- COMPONENTS-END -->
 
@@ -45,11 +45,11 @@ content_sha: 4c3e04ce87449c93fb44d00c18dae17798c22578ab409f9e6f801e6eb3a0d630
 
 ## §1 — For humans
 
-Fux indexed six plain-text extensions and nothing else. The corpus it is pitched
+Foxx indexed six plain-text extensions and nothing else. The corpus it is pitched
 at is mostly PDFs, decks, spreadsheets, wiki HTML and mail.
 
 ⚠ **The awkward part: it already owned an HTML decoder.** It sat inside
-`.fux/fetchers/http.py`, and a second copy sat inside `cdp.py` with a comment
+`.foxx/fetchers/http.py`, and a second copy sat inside `cdp.py` with a comment
 saying *"Kept identical to…"*. `http.py`'s docstring stated the consequence as a
 rule it had no way to enforce:
 
@@ -70,9 +70,9 @@ flowchart TD
     W["the walker reads bytes"] --> C{"does a decoder claim<br/>this extension?"}
     C -->|no| P["parse: utf-8 + NFC + frontmatter"]
     P --> X["extract.py"]
-    C -->|yes| O{"is there a file in<br/>.fux/decoders/ ?"}
+    C -->|yes| O{"is there a file in<br/>.foxx/decoders/ ?"}
     O -->|"yes: the consumer's override"| CD["the CONSUMER FILE runs<br/>consumer dependencies allowed"]
-    O -->|"no: the normal case"| D{"is its package declared<br/>in .fux/config/plugins.toml ?"}
+    O -->|"no: the normal case"| D{"is its package declared<br/>in .foxx/config/plugins.toml ?"}
     D -->|"yes, and verified"| BD["the PACKAGED decoder runs<br/>stdlib only, L2"]
     D -->|"no"| U["not read, never prose:<br/>counted on ingest's stderr"]
     CD --> R{"Markdown, or None?"}
@@ -92,12 +92,12 @@ flowchart TD
         |                     |
         no                   yes
         |                     |
-  parse:                is there a file in .fux/decoders/ ?
+  parse:                is there a file in .foxx/decoders/ ?
   utf-8 + NFC +               |                    |
   frontmatter          yes: the consumer's   no: the normal case
         |              override                   |
         |                     |         is its package declared in
-        |                     |         .fux/config/plugins.toml ?
+        |                     |         .foxx/config/plugins.toml ?
         |                     |            |               |
         |                     |      yes, verified         no
         |                     |            |               |
@@ -121,16 +121,16 @@ flowchart TD
 
 </details>
 
-**Why a consumer may bring a dependency fux may not.** Legacy Office formats,
+**Why a consumer may bring a dependency foxx may not.** Legacy Office formats,
 OCR and a stronger PDF need libraries the runtime is not allowed to have. **The
 answer is not to amend L2** — it is
 [SR-ENRICH](0137_enrich.md) decision 1's table gaining a third row:
 
-| fux refuses to own | the consumer owns it as |
+| foxx refuses to own | the consumer owns it as |
 |---|---|
-| network I/O | a fetcher — the declared `fux-fetcher-http` package, or `.fux/fetchers/<name>.py` |
+| network I/O | a fetcher — the declared `foxx-fetcher-http` package, or `.foxx/fetchers/<name>.py` |
 | model calls | their own agent, invoked by them |
-| **third-party parsing libraries** | **`.fux/decoders/<name>.py`** |
+| **third-party parsing libraries** | **`.foxx/decoders/<name>.py`** |
 
 ---
 
@@ -181,7 +181,7 @@ exactly that), which the frontmatter parser would eat as a delimiter.
 Already-prose documents keep the old path untouched, so no existing corpus
 moves.
 
-**4. Bytes by default; a path only on request.** `WANTS_PATH = True` makes fux
+**4. Bytes by default; a path only on request.** `WANTS_PATH = True` makes foxx
 spill a temporary file with the original suffix and hand over its path. **Bytes
 is the default because it is testable from memory, cannot read anything it was
 not handed, and works unchanged for URL-sourced content, which has no path** —
@@ -189,12 +189,12 @@ the opt-in exists because some libraries will not accept a buffer, and without
 it every such decoder would spill its own temp file, differently.
 
 **5. A consumer decoder overrides a packaged decoder BY MODULE NAME, not by
-extension.** `.fux/decoders/html.py` replaces the `html` module of
-`fux-decoder-html` wholesale — not merged, not fallen back to — and the package
+extension.** `.foxx/decoders/html.py` replaces the `html` module of
+`foxx-decoder-html` wholesale — not merged, not fallen back to — and the package
 is then not imported for that module at all. **The precedence is
 [SR-PLUGINS](0165_plugins.md) P8: the consumer's file, then the DECLARED
 package, then nothing** (W-289 phase 2, 2026-10-20). Until then the middle rung
-was a built-in shipped inside fux-core, which ran whether or not anyone
+was a built-in shipped inside foxx-core, which ran whether or not anyone
 declared it. **Matching on extension would let two files both
 claim `.html` and resolve by load order**, which is the same class of defect as
 a filesystem-ordered registry.
@@ -210,20 +210,20 @@ shrinks. ⚠ **Detection would break L4 outright:** a decoder that ran whenever
 its library happened to import makes two developers with identical sources
 commit different root hashes. **Declared-and-committed plus a loud failure is
 what preserves *same sources → same index*.** ⚠ **Since W-289 phase 2 the same
-rule governs the packaged decoders**: a package `.fux/config/plugins.toml` declares
+rule governs the packaged decoders**: a package `.foxx/config/plugins.toml` declares
 that is missing, or installed at another version or digest, stops every verb
 that reads the index or ingests ([SR-PLUGINS](0165_plugins.md) P4), and an
 installed package nobody declared is never imported (P3).
 
 **8. A decoder that raises is a skipped document, never a failed run.**
-`DecodeFailed` is deliberately **not** a `FuxError`, because `FuxError` renders
+`DecodeFailed` is deliberately **not** a `FoxxError`, because `FoxxError` renders
 at the CLI boundary as *the command failed* — **and one corrupt file among ten
 thousand is not that.**
 
 **9. The default type allowlist is prose plus every extension a BUILT-IN decoder
 claims** — and since W-289 phase 2 a *built-in* is a first-party module in a
-`fux-decoder-*` package, and **the allowlist in force is prose plus every
-suffix a DECLARED package claims**: `.fux/config/formats.toml` as seeded spells every
+`foxx-decoder-*` package, and **the allowlist in force is prose plus every
+suffix a DECLARED package claims**: `.foxx/config/formats.toml` as seeded spells every
 first-party binding out, and a glob whose package is not declared admits
 nothing until it is ([SR-TYPES](0128_types-list.md) decision 1). ⚠ **This decision once read the opposite** — that widening it needed a
 pre-registered measurement — and **that was wrong on its own terms.** The
@@ -233,18 +233,18 @@ than a measurement*), so a ruling could move it, and one did. See
 [SR-TYPES](0128_types-list.md) decision 1 for what stays out and why, **and for
 the reason the default may never be derived from the live registry.**
 
-**10. ⚠ REVERSED by W-289 (SR-PLUGINS P9): `fux setup` writes no decoder into
-`.fux/decoders/`, and the DECLARED PACKAGE is what runs.** Phase 1 stopped the
+**10. ⚠ REVERSED by W-289 (SR-PLUGINS P9): `foxx setup` writes no decoder into
+`.foxx/decoders/`, and the DECLARED PACKAGE is what runs.** Phase 1 stopped the
 seeding (2026-10-20); phase 2 moved every decoder module out of
-`src/fux/decode/` into its `fux-decoder-*` package the same day, so an engine
+`src/foxx/decode/` into its `foxx-decoder-*` package the same day, so an engine
 fix reaches a consumer with the next install rather than never. A file a
-consumer keeps in `.fux/decoders/` still overrides the package of its module
-name (decision 5), and `fux doctor`'s `seeded copies removable` row
+consumer keeps in `.foxx/decoders/` still overrides the package of its module
+name (decision 5), and `foxx doctor`'s `seeded copies removable` row
 ([SR-DOCTOR](0152_doctor.md)) names every copy it can prove unedited — its body
-still hashes to its stamp — as safe to delete. **fux never deletes one**
-(SR-DOTFUX decision 6). This repository deleted its own seventeen unedited
-twins in phase 2. A copy seeded before phase 2 imports `fux.decode.<format>` or
-`fux.decode.ext.table`, which no longer exist; loading it is a hard error that
+still hashes to its stamp — as safe to delete. **foxx never deletes one**
+(SR-DOTFOXX decision 6). This repository deleted its own seventeen unedited
+twins in phase 2. A copy seeded before phase 2 imports `foxx.decode.<format>` or
+`foxx.decode.ext.table`, which no longer exist; loading it is a hard error that
 names where the import moved and says to delete an unedited copy. What follows
 is the decision as it stood from 2026-08-26, kept because its reasoning is what
 the reversal answers. The argument was: **a consumer invited to override decoders
@@ -263,11 +263,11 @@ alternative only half delivers.
   parent package* and **every copy carrying a helper import would be dead on
   arrival.** Absolute imports are what make one set of bytes work in both
   places.
-- **A deleted copy restores the built-in.** `rm .fux/decoders/pdf.py` must
+- **A deleted copy restores the built-in.** `rm .foxx/decoders/pdf.py` must
   not silently stop indexing PDFs — **that is indistinguishable from a corpus
   containing none.**
 - ⚠ **The accepted cost, declined knowingly:** after setup,
-  `src/fux/decode/` does not execute in that repo, so **engine upgrades do not
+  `src/foxx/decode/` does not execute in that repo, so **engine upgrades do not
   reach a consumer's decoders.** Four real defects — ODF decoding to nothing,
   lexical slide order, doubled table cells, runs joined with a space — would
   each have needed every consumer to refresh their copy. The alternative on the
@@ -276,16 +276,16 @@ alternative only half delivers.
 - ✅ **The cost is now VISIBLE, never closed by a rewrite** (Arpit, 2026-10-04,
   W-251 #2 — option B of
   [`consumer-template-refresh`](../work/compare/consumer-template-refresh.compare.md);
-  built 2026-10-05, W-262). Every copy `fux setup` writes carries **one first
-  line**, `# fux-template: <sha256 of the shipped module>` (the prefix is
+  built 2026-10-05, W-262). Every copy `foxx setup` writes carries **one first
+  line**, `# foxx-template: <sha256 of the shipped module>` (the prefix is
   `constants.toml [templates] stamp_prefix`); below it the bytes are the module
-  exactly, so the copy still is what runs and what fux tests. `fux doctor`'s
+  exactly, so the copy still is what runs and what foxx tests. `foxx doctor`'s
   `seeded copies current` row — `seeded copies removable` since W-289 —
   ([SR-DOCTOR](0152_doctor.md)) named an **unedited** copy — its body still hashes to its stamp — whose module has
   changed since, with the lever *re-seed it yourself*: delete the file (the
-  built-in runs meanwhile, by the bullet above) and run `fux setup`. An edited
-  copy is the consumer's and is not compared. **fux never writes the file**
-  (SR-DOTFUX decision 6). Option A — refresh unedited copies on upgrade — was
+  built-in runs meanwhile, by the bullet above) and run `foxx setup`. An edited
+  copy is the consumer's and is not compared. **foxx never writes the file**
+  (SR-DOTFOXX decision 6). Option A — refresh unedited copies on upgrade — was
   refused in the same ruling, and *copies inert until edited* stays declined.
   ⚠ A copy seeded before the stamp carries none and cannot be judged; the row
   counts it.
@@ -303,21 +303,21 @@ built-in reverses the SVG half of [SR-TYPES](0128_types-list.md) decision 5
 — see that record for the reversal and why it does not repeat verdict G's
 measured failure.
 
-**11. The plane ships its own skill, `fux-decoder`.** The answer to *how do I
+**11. The plane ships its own skill, `foxx-decoder`.** The answer to *how do I
 write a decoder* had lived only in a module docstring and in §2 — **the
 agent-facing half of a record, which is not where a consumer looks.**
 
 - **Rendered to every vendor's skill surface** — `.claude/skills/`,
-  `.kiro/skills/`, and `.agents/skills/fux-decoder/`, which Codex and Copilot
+  `.kiro/skills/`, and `.agents/skills/foxx-decoder/`, which Codex and Copilot
   share since 2026-09-12 ([SR-AGENT-POLICY](0132_agent-policy.md) decisions
   14a and 16; it was `.codex/skills/` and `.github/skills/` before). **Never to an ambient surface**: it writes committed Python
   that changes what is indexed (decision 9a). Every skill surface is
   progressive-disclosure, which is what admits a fourth without touching that
   rule — the exclusion that survives is the ambient one, and only that one.
-- ⚠ **The rendering is not automatically the template.** `fux setup` never
+- ⚠ **The rendering is not automatically the template.** `foxx setup` never
   rewrites a file that already exists, so this repo's own committed copy is
   hand-editable and a hand edit reaches **no user**. That happened: `fa47760`
-  added the chunking contract to `.claude/skills/fux-decoder/SKILL.md` and not
+  added the chunking contract to `.claude/skills/foxx-decoder/SKILL.md` and not
   to `DECODER-SKILL.md`, so every install between then and 2026-09-11 shipped a
   decoder guide missing it. Pinned since by
   `test_this_repos_own_agent_files_still_match_the_templates_that_ship`
@@ -362,12 +362,12 @@ records as SIBLINGS beneath it.** Measured 2026-09-11 and fixed the same day.
 - ✅ **A decoder change invalidates carried extraction — FIXED 2026-09-14
   (W-166).** This bullet read *"there is no decoder digest. **Stated, not
   fixed**"* from the day this record was accepted. Reuse was keyed on the
-  document's content sha, a decoder fix moves no document's bytes, so `fux
-  ingest` carried the old records forward and **only `fux ingest --full` applied
-  the fix** — while the run reported success and `fux doctor` stayed green.
+  document's content sha, a decoder fix moves no document's bytes, so `foxx
+  ingest` carried the old records forward and **only `foxx ingest --full` applied
+  the fix** — while the run reported success and `foxx doctor` stayed green.
 
   **Every decoder now declares `VERSION`**, and
-  [`acquire/decoderdigest.py`](../src/fux/acquire/decoderdigest.py) puts it in the
+  [`acquire/decoderdigest.py`](../src/foxx/acquire/decoderdigest.py) puts it in the
   reuse key. **Bump it in the same change as any edit that can move what
   `decode()` returns**; leaving it alone is the claim the edit cannot.
   `tests/decode/test_decoder_versions.py` fails a changed module whose constant
@@ -381,9 +381,9 @@ records as SIBLINGS beneath it.** Measured 2026-09-11 and fixed the same day.
   delta re-extracting zero**, pinned by
   `tests/ingest/test_carry_forward_invalidation.py`.
 
-  ⚠ **A consumer decoder is digested by its BYTES, not by a constant.** fux can
+  ⚠ **A consumer decoder is digested by its BYTES, not by a constant.** foxx can
   ask a hand bump of its own tree and hold it with a test; it can ask nothing of
-  `.fux/decoders/logdoc.py` and hold nothing about it, and a forgotten bump there
+  `.foxx/decoders/logdoc.py` and hold nothing about it, and a forgotten bump there
   would silently pin a whole format to stale extraction. The price is that a
   whitespace edit re-extracts that format — the cheap direction of being wrong.
 
@@ -396,15 +396,15 @@ records as SIBLINGS beneath it.** Measured 2026-09-11 and fixed the same day.
   decode path's real behaviour. Reading `Decoder.origin` — which the registry
   already publishes — gets the same answer from outside.
 
-**12. The enrichment queue — what fux could not read, written down.** Before
-this, **nothing in fux could *say* a document needs a model.**
+**12. The enrichment queue — what foxx could not read, written down.** Before
+this, **nothing in foxx could *say* a document needs a model.**
 [SR-ENRICH](0137_enrich.md) decision 4 derives scope from a declaration; a
 decoder returning `None` is **discovered**, and had nowhere to go.
 
 | file | git | why |
 |---|---|---|
-| `.fux/enrich/queue.tsv` | **committed** | a backlog is a *team* fact; a teammate cloning the repo sees what needs a model without re-running ingest |
-| `.fux/runtime/enrich-progress.tsv` | **gitignored** | which entries *this machine* handled is local; committing it would make two people's progress conflict on every pull |
+| `.foxx/enrich/queue.tsv` | **committed** | a backlog is a *team* fact; a teammate cloning the repo sees what needs a model without re-running ingest |
+| `.foxx/runtime/enrich-progress.tsv` | **gitignored** | which entries *this machine* handled is local; committing it would make two people's progress conflict on every pull |
 
 - **Sorted by doc id, no wall clock, deduplicated.** It is a committed byte, so
   **L4 applies**: an ingest over an unchanged corpus leaves `git status` clean.
@@ -417,11 +417,11 @@ decoder returning `None` is **discovered**, and had nowhere to go.
 - ⚠ **`queue.tsv` is checked against the enrichment pruner's glob**, which
   deletes orphans in that directory. A file at the mercy of that glob would
   vanish; a test pins that it is invisible to it.
-- **`fux enrich` consumes the *nothing readable* rows** (W-248, 2026-10-04): its
+- **`foxx enrich` consumes the *nothing readable* rows** (W-248, 2026-10-04): its
   worklist is declared scope ∪ those rows, and *discovered* and *declared* stay
   separate origins in its report ([SR-ENRICH](0137_enrich.md) decision 4). The
-  *no decoder for X* rows are **not** enrichment work; they are the `fux doctor`
-  row `queue: no decoder`, naming the extensions and the `fux-decoder` skill. The
+  *no decoder for X* rows are **not** enrichment work; they are the `foxx doctor`
+  row `queue: no decoder`, naming the extensions and the `foxx-decoder` skill. The
   two reason strings are the constants `decoders.reason_no_decoder` and
   `decoders.reason_nothing_readable`, so writer and readers share one spelling.
 
@@ -431,14 +431,14 @@ that owns the grammar is [SR-TYPES](0128_types-list.md) decision 11, and this
 is what it means for dispatch.
 
 ⚠ **Where the binding lives moved on 2026-09-11** ([SR-TYPES](0128_types-list.md)
-decision 12): it was `decoder=<module>` on a `*.ext` line of `.fux/sources/types`,
-and is `<ext> = "<module>"` under `[decoders]` in `.fux/config/formats.toml`.
+decision 12): it was `decoder=<module>` on a `*.ext` line of `.foxx/sources/types`,
+and is `<ext> = "<module>"` under `[decoders]` in `.foxx/config/formats.toml`.
 `_declared_bindings` reads it through `acquire/typesfile.py` and passes `_bind` a
-**location string** (`.fux/config/formats.toml:14 (decoders.geojson)`) instead of a line
+**location string** (`.foxx/config/formats.toml:14 (decoders.geojson)`) instead of a line
 number, because a parsed TOML value carries no position. **`_bound_extension`
 is deleted, not moved**: its one job was refusing a path-scoped binding, which a
-key that IS an extension cannot express. A leftover `.fux/sources/types` is a
-hard error here as well as in `read_types`, because `fux ask` decodes fetched
+key that IS an extension cannot express. A leftover `.foxx/sources/types` is a
+hard error here as well as in `read_types`, because `foxx ask` decodes fetched
 documents without walking.
 
 Precedence, in the order `registry()` applies it:
@@ -464,7 +464,7 @@ decoder that claims it and gives it to a module that does not** (`_bind`).
 **This is decision 7's argument at the level above it**: *unavailable* has to
 mean the ingest stops, because the alternative is two machines producing
 different indexes from the same sources. The redirect case is the sharper one —
-both halves are real, only the pairing is wrong — and fux refuses to guess which
+both halves are real, only the pairing is wrong — and foxx refuses to guess which
 is stale, because **the wrong decoder does not fail visibly**; it emits a
 plausible document and a plausible index.
 
@@ -486,7 +486,7 @@ process is never served stale — pinned by
 `test_an_edit_is_picked_up_within_one_process`.
 
 ⚠ **`builtin_extensions()` and `builtin_bindings()` still ignore bindings
-entirely**, and must. They feed `DEFAULT_TYPES` and the file `fux setup` writes;
+entirely**, and must. They feed `DEFAULT_TYPES` and the file `foxx setup` writes;
 deriving either from declared config would close a loop where the file decides
 what the file's own default should say.
 
@@ -500,12 +500,12 @@ and `phrases`, `text/chunk.py` to decide where a citable passage begins.
   and `Rollbacks ###` to the other.
 - **Both were wrong the same way, and worse.** A regex cannot see a code fence,
   so a `# Install dependencies` line inside a ```bash block was mined as a
-  heading, weighted as one, published in `phrases` where `fux ask` renders it as
+  heading, weighted as one, published in `phrases` where `foxx ask` renders it as
   a `§` line — and **removed from the body**, so words a reader can see were
   words the index could not. It also opened a passage there, cutting the example
   in half and titling the remainder with a shell comment. **Every SR in this
   repository contains such a block**, so this was the common case for the corpus
-  fux was built on, not a corner of it.
+  foxx was built on, not a corner of it.
 - **The grammar is ATX-only and fence-aware**, following CommonMark on fence
   matching (same character, at least as long, no info string on the closer; an
   unclosed fence runs to the end of the document). Setext headings stay
@@ -515,8 +515,8 @@ and `phrases`, `text/chunk.py` to decide where a citable passage begins.
   Decision 2 says a decoder returns Markdown *because* `extract.py` reads `#`;
   this module is the statement of what `#` means. It is a **decoder extension**
   (decision 24): it lives under `decode/ext/`, which the loader never scans for
-  decoders, and `fux setup` never copies it. Planes import it as
-  `fux.decode.ext.markdown`. ⚠ **Its `VERSION` reaches only decoded
+  decoders, and `foxx setup` never copies it. Planes import it as
+  `foxx.decode.ext.markdown`. ⚠ **Its `VERSION` reaches only decoded
   documents** — the decoders whose `USES` names it. A `.md` file has no
   decoder; `extract.py`'s `RULES_VERSION` keys it. So a grammar change bumps
   both.
@@ -574,20 +574,20 @@ plane shipped — *"the suffix costs three characters and removes the question"*
 
 - **The question it removed was real, and the answer was measured before the
   rename rather than assumed.** Two load paths, and they differ: a built-in is
-  `import_module(".json", "fux.decode")` and registers as `fux.decode.json`, so
+  `import_module(".json", "foxx.decode")` and registers as `foxx.decode.json`, so
   the file's own `import json` gets the stdlib under Python 3's absolute
   imports; a consumer copy is loaded from a path under the name
-  `fux_decoder_json` and is never placed in `sys.modules` at all. Verified on
+  `foxx_decoder_json` and is never placed in `sys.modules` at all. Verified on
   both: `sys.modules["json"]` is the stdlib module, with a consumer
-  `.fux/decoders/json.py` doing `import json` in the same process.
+  `.foxx/decoders/json.py` doing `import json` in the same process.
 - **All nineteen, uniformly.** Four now collide with popular PyPI
   distributions rather than the stdlib — `docx`, `pptx`, `yaml`, `toml`, which
   are exactly the libraries a consumer would install to write a better override
   for that format. They are safe by the same two mechanisms, and a one-line rule
   with four exceptions is worse than the collision it avoids.
 - 🔴 **NOT backward compatible, and no migration was written** — Arpit's call,
-  same ruling. A repo that ran `fux setup` before this has stale
-  `<name>doc.py` files in `.fux/decoders/`, and they still declare the same
+  same ruling. A repo that ran `foxx setup` before this has stale
+  `<name>doc.py` files in `.foxx/decoders/`, and they still declare the same
   `EXTENSIONS`. **Deleting them is the upgrade step, and it is manual.**
 
   ⚠ **Corrected 2026-09-06, later the same day — the first version of this
@@ -597,12 +597,12 @@ plane shipped — *"the suffix costs three characters and removes the question"*
 
   | state | what actually happens |
   |---|---|
-  | **stale files in BOTH `src/fux/decode/` and `.fux/decoders/`** (a repo mid-rename, as this one was) | `registry()` loads, and **all 36 extensions dispatch to the stale module** — every one. The rename is inert: the new files are dead weight and nothing landed since W-115 is running |
-  | **a clean `pip install` (new names only) meeting stale `.fux/decoders/`** | **hard `FuxError` on the first `registry()` call**, so every command that decodes anything fails outright |
+  | **stale files in BOTH `src/foxx/decode/` and `.foxx/decoders/`** (a repo mid-rename, as this one was) | `registry()` loads, and **all 36 extensions dispatch to the stale module** — every one. The rename is inert: the new files are dead weight and nothing landed since W-115 is running |
+  | **a clean `pip install` (new names only) meeting stale `.foxx/decoders/`** | **hard `FoxxError` on the first `registry()` call**, so every command that decodes anything fails outright |
 
   **The hard failure is the important half, and it is a consequence of decision
   5's own seam.** Seven of the nineteen decoders import a sibling by module
-  path — `from fux.decode.jsondoc import _prose`, `from fux.decode.htmldoc
+  path — `from foxx.decode.jsondoc import _prose`, `from foxx.decode.htmldoc
   import html_to_markdown` — so a stale consumer copy imports a package module
   that **no longer ships**, and `_load_consumer` turns that into the loud
   dependency error decision 7 requires. That is the correct behaviour: it is
@@ -613,9 +613,9 @@ plane shipped — *"the suffix costs three characters and removes the question"*
   migration. Recorded rather than fixed, per the same ruling.
 - **The shipped half is gated; the consumer half is not.**
   `tests/test_orphaned_modules.py` fails with the module's name if an old file
-  is left in `src/fux/decode/`, because it is no longer reachable from
+  is left in `src/foxx/decode/`, because it is no longer reachable from
   `BUILTIN_MODULES` — confirmed by planting one. **Nothing reaches a
-  consumer's `.fux/decoders/`**, and this record states that rather than
+  consumer's `.foxx/decoders/`**, and this record states that rather than
   implying the rename is safe to take passively.
 - ⚠ **A binding in the types list names a module** (decision
   13), so `*.csv decoder=csvdoc` becomes `*.csv decoder=csv`. `_bind` already
@@ -635,13 +635,13 @@ tidy-up.
   `DEFAULT_TYPES`.
 - **Nothing can opt them back in.** A `decoder=` binding (decision 13) must name
   a module that exists, and `_bind` makes an unknown name a hard error. A
-  consumer who wants them back writes `.fux/decoders/odt.py` — which is what the
+  consumer who wants them back writes `.foxx/decoders/odt.py` — which is what the
   consumer seam is for, and the deleted module is the obvious starting point in
   git history.
-- 🔴 **The types list in this repo (`.fux/sources/types` then) still bound all 36 extensions to the
+- 🔴 **The types list in this repo (`.foxx/sources/types` then) still bound all 36 extensions to the
   PRE-RENAME module names** (`decoder=csvdoc`, `decoder=odtdoc`, …) — a gap
   decision 17 described in prose and did not apply. Those lines resolved only
-  because the stale `*doc.py` files were still on disk; the first `fux ingest`
+  because the stale `*doc.py` files were still on disk; the first `foxx ingest`
   after deleting them would have failed loudly on the first binding. Repointed
   in the same change, and the five `ipynb`/ODF lines deleted rather than
   repointed.
@@ -689,13 +689,13 @@ copying one to the other has copied the wrong half.
 **20c. A key not in the resolved map is not indexed, and the closed list is per
 decoder.** That is the auditable shape [W-201](../archive/open/W-201-frontmatter-scalars-not-indexed.md)
 asked for, without a global list: what is searchable is visible in the decoder
-that produced it, or overridden in `.fux/config/formats.toml [meta]`
+that produced it, or overridden in `.foxx/config/formats.toml [meta]`
 ([SR-TYPES](0128_types-list.md) decision 13).
 
 **20d. A claim may name a person key; the engine default never does.** `owner`,
 `author`, `contributors` are names, and [SR-PII](0148_pii.md) runs on the value
 before it enters a posting list. A consumer who binds one has decided that
-deliberately, in a committed file; **fux never decides it for them.**
+deliberately, in a committed file; **foxx never decides it for them.**
 
 **19. A decoder declares NOTHING about chunking. The protocol is still two
 names.** ⚠ **`CHUNK` was added and retired on the same day, 2026-09-06** — a
@@ -770,10 +770,10 @@ which is exactly why it was built that way — the note in `doctor.py` says
 
 ⚠ **Decoders and fetchers are ONE consumer-plane pattern, and since
 2026-09-15 they are spelled the same way** ([SR-SOURCES](0116_url-list.md)
-decision 15, W-178). `.fux/decoders/<name>.py` + a `[decoders]` binding, and
-`.fux/fetchers/<name>.py` + `fetch=<name>` on a URL line: a module stem
+decision 15, W-178). `.foxx/decoders/<name>.py` + a `[decoders]` binding, and
+`.foxx/fetchers/<name>.py` + `fetch=<name>` on a URL line: a module stem
 validated by **shape only**, existence checked where the name is used and
-reported ahead of time by `fux doctor`. The `fetch=` validator deliberately
+reported ahead of time by `foxx doctor`. The `fetch=` validator deliberately
 reuses this record's regex rather than growing a second one.
 
 🔴 **So a future change to either plane is a question about the other.** That is
@@ -790,12 +790,12 @@ extension, so the plane needs a lookup that answers the question the line asks.
 **21a. It is `registry()`'s first two steps and deliberately NOT its third.** A
 consumer module of that name replaces the built-in wholesale (decision 5), and
 **the `[decoders]` binding table is not consulted at all**. That table maps an
-**extension** to a module — it decides what a *file* gets and what `fux add`
+**extension** to a module — it decides what a *file* gets and what `foxx add`
 *proposes* — and letting it re-route a declared line would undo the point of
 declaring one. **The line is the most specific thing there is**, which is the
 same precedence argument decision 5 makes one layer down.
 
-**21b. `prose` is reserved, and `.fux/decoders/prose.py` is a hard error at
+**21b. `prose` is reserved, and `.foxx/decoders/prose.py` is a hard error at
 registry build.** `decoder=prose` names the already-text branch and **no
 module**, so such a file would be loaded, registered, and then never called for
 the one name it answers to. Failing at build is the only place the consumer finds
@@ -805,7 +805,7 @@ out; the error names the reservation and suggests a different stem.
 sorted `extensions`. Sorting is right for loading — two machines must agree — and
 answers a different question from *"what is this format called"*: it makes `xlsx`
 primary in `.xlsm` and `html` primary in `.htm`. Nothing cared while a decoder
-was only ever reached **by** an extension; reaching one by **name** means fux has
+was only ever reached **by** an extension; reaching one by **name** means foxx has
 to invent the path it decodes under and the name of the retained blob beside it
 ([SR-ACQUIRED](0145_acquired-plane.md)). ⚠ **The URL's own suffix wins when the
 declared decoder claims it** — `decoder=csv` on a `.tsv` URL decodes
@@ -817,22 +817,22 @@ have silently read one column where there were two.
 factored.** `decode()` chooses by extension and calls it; the URL path chooses
 by name and calls it. Two copies of that body would diverge in the way that
 makes one plane's malformed document a crash and the other's a skip — the
-`DecodeFailed`/`FuxError` split of decision 7 is exactly what must not be
+`DecodeFailed`/`FoxxError` split of decision 7 is exactly what must not be
 reimplemented twice.
 
 **22. `registry()` and `meta_bindings()` are cached per process, keyed on the
 files they read** (W-239, 2026-09-29). `registry()` runs two or three times per
 document (`decode`, `claims`, extraction's `META_FIELDS` lookup), and until
-this change each call re-executed every `.fux/decoders/*.py`. On a
+this change each call re-executed every `.foxx/decoders/*.py`. On a
 1 000-document corpus that was 58 000 imports and 35% of the ingest.
-`meta_bindings()` re-parsed `.fux/config/formats.toml` per document, which was
+`meta_bindings()` re-parsed `.foxx/config/formats.toml` per document, which was
 another 13%.
 
 - **The key is everything the result depends on:**
   - the repo;
-  - `(name, mtime_ns, size, inode)` of every `.py` in `.fux/decoders/`,
+  - `(name, mtime_ns, size, inode)` of every `.py` in `.foxx/decoders/`,
     helpers included, because a decoder may import one;
-  - the stat of `.fux/config/formats.toml`;
+  - the stat of `.foxx/config/formats.toml`;
   - whether the legacy types file exists.
 
   An edit, an addition or a removal is seen in the same process, which is
@@ -848,50 +848,50 @@ another 13%.
 
 **Where this record's fixed values live — [L12](0014_LAW-12-values-live-in-config.md), W-225, 2026-09-27.**
 Each name below keeps its spelling in code and holds no literal: it is read from
-[`src/fux/constants.toml`](../src/fux/constants.toml), and a missing key stops the
+[`src/foxx/constants.toml`](../src/foxx/constants.toml), and a missing key stops the
 process naming it ([SR-CONSTANTS](0159_constants.md)). **The values are unchanged** —
 this moved where they are written, not what they are.
 
 - `node/src/decode/registry.mjs` — `PROSE_TYPES` ← `[decoders] prose_types`
-- `src/fux/decode/__init__.py` — `CONSUMER_DIR` ← `[decoders] consumer_dir`, `BUILTIN_MODULES` ← `[decoders] builtin`
-- `src/fux/decode/docx.py` — `VERSION` ← `[decoders.docx] version`, `EXTENSIONS` ← `[decoders.docx] extensions`, `_DOCUMENT` ← `[decoders.docx.format] document` ([L12](0014_LAW-12-values-live-in-config.md) decision 6b, R13, 2026-09-28)
-- `src/fux/decode/drawio.py` — `VERSION` ← `[decoders.drawio] version`, `EXTENSIONS` ← `[decoders.drawio] extensions`
-- `src/fux/decode/html.py` — `VERSION` ← `[decoders.html] version`, `EXTENSIONS` ← `[decoders.html] extensions`
-- `src/fux/decode/image.py` — `VERSION` ← `[decoders.image] version`, `EXTENSIONS` ← `[decoders.image] extensions`
-- `src/fux/decode/ini.py` — `VERSION` ← `[decoders.ini] version`, `EXTENSIONS` ← `[decoders.ini] extensions`
-- `src/fux/decode/json.py` — `VERSION` ← `[decoders.json] version`, `EXTENSIONS` ← `[decoders.json] extensions`
-- `src/fux/decode/jsonl.py` — `VERSION` ← `[decoders.jsonl] version`, `EXTENSIONS` ← `[decoders.jsonl] extensions`
-- `src/fux/decode/mail.py` — `VERSION` ← `[decoders.mail] version`, `EXTENSIONS` ← `[decoders.mail] extensions`
-- `src/fux/decode/pdf.py` — `VERSION` ← `[decoders.pdf] version`, `EXTENSIONS` ← `[decoders.pdf] extensions`
-- `src/fux/decode/pptx.py` — `VERSION` ← `[decoders.pptx] version`, `EXTENSIONS` ← `[decoders.pptx] extensions`, `_SLIDES` ← `[decoders.pptx.format] slides`, `_NOTES` ← `[decoders.pptx.format] notes` ([L12](0014_LAW-12-values-live-in-config.md) decision 6b, R13, 2026-09-28)
-- `src/fux/decode/rtf.py` — `VERSION` ← `[decoders.rtf] version`, `EXTENSIONS` ← `[decoders.rtf] extensions`
-- `src/fux/decode/svg.py` — `documentation` ← `[decoders.svg] version`, `EXTENSIONS` ← `[decoders.svg] extensions`
-- `src/fux/decode/toml.py` — `VERSION` ← `[decoders.toml] version`, `EXTENSIONS` ← `[decoders.toml] extensions`
-- `src/fux/decode/xml.py` — `VERSION` ← `[decoders.xml] version`, `EXTENSIONS` ← `[decoders.xml] extensions`
-- `src/fux/decode/yaml.py` — `VERSION` ← `[decoders.yaml] version`, `EXTENSIONS` ← `[decoders.yaml] extensions`
+- `src/foxx/decode/__init__.py` — `CONSUMER_DIR` ← `[decoders] consumer_dir`, `BUILTIN_MODULES` ← `[decoders] builtin`
+- `src/foxx/decode/docx.py` — `VERSION` ← `[decoders.docx] version`, `EXTENSIONS` ← `[decoders.docx] extensions`, `_DOCUMENT` ← `[decoders.docx.format] document` ([L12](0014_LAW-12-values-live-in-config.md) decision 6b, R13, 2026-09-28)
+- `src/foxx/decode/drawio.py` — `VERSION` ← `[decoders.drawio] version`, `EXTENSIONS` ← `[decoders.drawio] extensions`
+- `src/foxx/decode/html.py` — `VERSION` ← `[decoders.html] version`, `EXTENSIONS` ← `[decoders.html] extensions`
+- `src/foxx/decode/image.py` — `VERSION` ← `[decoders.image] version`, `EXTENSIONS` ← `[decoders.image] extensions`
+- `src/foxx/decode/ini.py` — `VERSION` ← `[decoders.ini] version`, `EXTENSIONS` ← `[decoders.ini] extensions`
+- `src/foxx/decode/json.py` — `VERSION` ← `[decoders.json] version`, `EXTENSIONS` ← `[decoders.json] extensions`
+- `src/foxx/decode/jsonl.py` — `VERSION` ← `[decoders.jsonl] version`, `EXTENSIONS` ← `[decoders.jsonl] extensions`
+- `src/foxx/decode/mail.py` — `VERSION` ← `[decoders.mail] version`, `EXTENSIONS` ← `[decoders.mail] extensions`
+- `src/foxx/decode/pdf.py` — `VERSION` ← `[decoders.pdf] version`, `EXTENSIONS` ← `[decoders.pdf] extensions`
+- `src/foxx/decode/pptx.py` — `VERSION` ← `[decoders.pptx] version`, `EXTENSIONS` ← `[decoders.pptx] extensions`, `_SLIDES` ← `[decoders.pptx.format] slides`, `_NOTES` ← `[decoders.pptx.format] notes` ([L12](0014_LAW-12-values-live-in-config.md) decision 6b, R13, 2026-09-28)
+- `src/foxx/decode/rtf.py` — `VERSION` ← `[decoders.rtf] version`, `EXTENSIONS` ← `[decoders.rtf] extensions`
+- `src/foxx/decode/svg.py` — `documentation` ← `[decoders.svg] version`, `EXTENSIONS` ← `[decoders.svg] extensions`
+- `src/foxx/decode/toml.py` — `VERSION` ← `[decoders.toml] version`, `EXTENSIONS` ← `[decoders.toml] extensions`
+- `src/foxx/decode/xml.py` — `VERSION` ← `[decoders.xml] version`, `EXTENSIONS` ← `[decoders.xml] extensions`
+- `src/foxx/decode/yaml.py` — `VERSION` ← `[decoders.yaml] version`, `EXTENSIONS` ← `[decoders.yaml] extensions`
 
 <!-- L12-VALUES-END -->
 
-**The built-in decoders' caps live in `.fux/config/formats.toml [limits.<decoder>]`** ([L12](0014_LAW-12-values-live-in-config.md) decision 9b, W-225 stage 4a, 2026-09-27).
+**The built-in decoders' caps live in `.foxx/config/formats.toml [limits.<decoder>]`** ([L12](0014_LAW-12-values-live-in-config.md) decision 9b, W-225 stage 4a, 2026-09-27).
 The twenty module constants — `MAX_CELL_CHARS`, `MAX_COLS`, `MAX_INFLATED`,
 `MAX_DEPTH`, `MAX_ITEMS` and the rest — are deleted; each decoder reads
-`fux.decode.ext.limits.limit(decoder, key)`, served from the file the registry
+`foxx.decode.ext.limits.limit(decoder, key)`, served from the file the registry
 binds with the root, parsed once per file state so a per-cell read is a dict
 lookup. `[limits.zip]` belongs to the shared ZIP reader (docx, pptx, xlsx), and
 `[limits.json] max_depth` is shared by json, jsonl, toml and xml, exactly as the
 constant was. The values are unchanged; `VERSION` was not bumped, and each
 changed decoder's `VERSION` line says so.
 
-- ⚠ **`fux.decode.json.MAX_DEPTH` survives as a lazy `_Cap`, holding no value.**
-  Copies of `jsonl.py`, `toml.py` and `xml.py` that `fux setup` wrote into a
-  consumer's `.fux/decoders/` import it and compare `depth > MAX_DEPTH`
+- ⚠ **`foxx.decode.json.MAX_DEPTH` survives as a lazy `_Cap`, holding no value.**
+  Copies of `jsonl.py`, `toml.py` and `xml.py` that `foxx setup` wrote into a
+  consumer's `.foxx/decoders/` import it and compare `depth > MAX_DEPTH`
   (decision 11: the copy is what runs). Deleting the name would make those
   copies fail to import on upgrade; the shim resolves the same `formats.toml`
   value at comparison time. Other copies keep their own literals — they are
   the consumer's code — until the consumer refreshes them.
 - **A decoder with no repository bound, or a repo with no `formats.toml`, asks
   for a cap and gets a named error** — there is no value to fall back to.
-  `fux ingest` checks every cap up front (`ext.limits.check`), so a walk stops once.
+  `foxx ingest` checks every cap up front (`ext.limits.check`), so a walk stops once.
 
 **The Markdown grammar and the glob matcher hold no numeral** ([L12](0014_LAW-12-values-live-in-config.md) decision 6a, W-225 stage 5a, 2026-09-28): `markdown.mjs` reads its fence and heading by named regex groups, and `registry.mjs` tests `**` with `startsWith`. Twin behaviour is unchanged.
 
@@ -932,7 +932,7 @@ SR-TABULAR decision 7's defect happened.
   `w:gridBefore`, and reads only the table's OWN rows and cells, so a nested
   table is read once, inside its cell; `csv` keeps its separator sniff.
 - **`[limits.html]` and `[limits.xlsx]` gain `header_fill_percent`** (60), so
-  `formats.toml` holds **26** caps; `fux doctor --fix` writes them into an older
+  `formats.toml` holds **26** caps; `foxx doctor --fix` writes them into an older
   file. `html` reads it only for a table that declares no header, because
   `html_to_markdown` is also called with no repository bound.
 - ⚠ **The fetchers share `html`** ([SR-FETCHER](0117_fetcher.md)), so an
@@ -950,20 +950,20 @@ each one's `VERSION` in the reuse key of every decoder that uses it** (W-288,
 2026-10-20; Arpit, 2026-10-19: *"Okay, let's call it extensions"*). Five shared
 helpers carried no `VERSION` and sat in no reuse key, so a fix to one moved no
 document's bytes and no decoder's version: an existing corpus kept the old
-output until `fux ingest --full` while `fux doctor` stayed green. That is
+output until `foxx ingest --full` while `foxx doctor` stayed green. That is
 decision 11a's trap again, one layer down.
 
 - **E1 — home and shape.** A **decoder extension** is a module
-  `src/fux/decode/ext/<name>.py` that a decoder calls to do part of its work —
-  or, since W-289 phase 2, a module in a `fux-extension-*` plugin package:
-  `table` lives at `fux_extension_table.table`, in `fux-extension-table`, and
+  `src/foxx/decode/ext/<name>.py` that a decoder calls to do part of its work —
+  or, since W-289 phase 2, a module in a `foxx-extension-*` plugin package:
+  `table` lives at `foxx_extension_table.table`, in `foxx-extension-table`, and
   `constants.toml [extensions.<name>] package` says which distribution ships
-  each one (`fux-core` for the other five, the decoder SDK).
-  `fux.decode.ext.module_name()` turns the row into the import name. It
+  each one (`foxx-core` for the other five, the decoder SDK).
+  `foxx.decode.ext.module_name()` turns the row into the import name. It
   declares `VERSION`, read from `constants.toml [extensions.<name>] version`,
   and nothing else protocol-wise: no suffix, no `decode()`, never chosen by the
   registry. There are six, each at `1`: `limits`, `markdown`, `ooxml`, `table`,
-  `xml`, `zip`. `fux.decode.ext.NAMES` is the `[extensions.*]` tables, sorted.
+  `xml`, `zip`. `foxx.decode.ext.NAMES` is the `[extensions.*]` tables, sorted.
 - **E2 — declaration, not introspection.** A decoder names what it calls:
   `USES = ("table", "limits")`, beside `EXTENSIONS` and `VERSION`. A built-in
   reads its tuple from `constants.toml [decoders.<name>] uses`. **`USES` is the
@@ -978,13 +978,13 @@ decision 11a's trap again, one layer down.
 - **E3 — the digest.** `acquire/decoderdigest.py` mints
   `<decoder>@<v>+<ext>@<v>+…` per suffix, with the extensions in declared order:
   `docx@2+table@1+ooxml@1+xml@1+zip@1+limits@1`. **A consumer decoder gets the
-  same tail**, `docx@sha:1a2b…+table@1+…`. A seeded copy in `.fux/decoders/`
-  imports `fux.decode.ext` from the installed engine, so an upgrade changes its
+  same tail**, `docx@sha:1a2b…+table@1+…`. A seeded copy in `.foxx/decoders/`
+  imports `foxx.decode.ext` from the installed engine, so an upgrade changes its
   output while its sha stays the same. The blast radius stays per suffix: a
   `table` bump re-extracts the formats that declare `table`, and nothing else.
 - **E4 — the gates**, in `tests/decode/test_decoder_versions.py`:
   `test_every_extension_declares_a_version` (also: the files under `ext/` and
-  in the `fux-extension-*` packages, together, and the `[extensions.*]` tables
+  in the `foxx-extension-*` packages, together, and the `[extensions.*]` tables
   are one list); `test_an_extension_lives_where_its_row_says_and_reads_its_version_there`
   (W-289: a packaged extension still declares `VERSION` from its own
   `[extensions.<name>]` row, every decoder package that uses it depends on its
@@ -1002,28 +1002,28 @@ decision 11a's trap again, one layer down.
   `ext/xml.py`, `_zip` → `ext/zip.py`, `_markdown` → `ext/markdown.py`,
   `_limits` → `ext/limits.py`, and W-287's `_table.py` → `ext/table.py`. Every
   decoder declares `USES`; no decoder's `VERSION` moved. ⚠ **The digest shape
-  changes once**, so the first `fux ingest` after the upgrade re-extracts every
+  changes once**, so the first `foxx ingest` after the upgrade re-extracts every
   decoded document in every consumer's repo. Markdown and plain text carry
   `prose`, which did not change, so they are not re-extracted. The
   CHANGELOG names the cost. The change is not staged across releases, which
   would leave two digest shapes alive at once.
 - **The old names still import, as aliases and never as copies.** Every
-  `.fux/decoders/` copy that `fux setup` seeded before this change imports
-  `fux.decode._xml` and its siblings, and so does every decoder written from
-  the `fux-decoder` skill. Deleting the names would stop each of those repos'
+  `.foxx/decoders/` copy that `foxx setup` seeded before this change imports
+  `foxx.decode._xml` and its siblings, and so does every decoder written from
+  the `foxx-decoder` skill. Deleting the names would stop each of those repos'
   ingest at its first decoder import, the same reason decision 11's
   `json.MAX_DEPTH` shim exists. `decode/__init__.py` binds each name in
   `constants.toml [decoders] legacy_helpers` to the extension **module object
   itself**, so there is one `ContextVar` and one cache, and no `_<name>.py` file
   exists to drift. `_table` has no alias because it never shipped, and
-  `fux.decode.ext.table` has none since W-289 phase 2 moved the module into its
+  `foxx.decode.ext.table` has none since W-289 phase 2 moved the module into its
   package — a copy importing it gets the hard error decision 10 describes. ⚠ A
   decoder that imports an old name declares no `USES` for it, so that
   extension's `VERSION` does not reach its key. That is a stale copy, and
-  `fux doctor`'s `seeded copies removable` row names it when it is unedited
+  `foxx doctor`'s `seeded copies removable` row names it when it is unedited
   (decision 10): deleting it closes the gap, because the package runs.
 - **Owned per file.** [SR-TABULAR](0150_tabular.md) owns `ext/limits.py` and
-  — since W-289 phase 2 — the `fux-extension-table` package that carries
+  — since W-289 phase 2 — the `foxx-extension-table` package that carries
   `table`. This record owns `ext/__init__.py`, `ooxml`, `xml`, `zip` and
   `markdown`. `decode/ext/` is **core**, like the rest of `decode/`.
 - ⚠ **What it does not close: a decoder importing another DECODER.** `mail`
@@ -1038,7 +1038,7 @@ decision 11a's trap again, one layer down.
 | phrase | means | where |
 |---|---|---|
 | a decoder's `EXTENSIONS` — its **suffixes** | the file suffixes it claims (`.xlsx`, `.xlsm`) | decision 1 |
-| the consumer's **extension points** | `.fux/decoders/`, `.fux/fetchers/`, where readable source IS the contract | [L10](0012_LAW-10-bundled-output.md) |
+| the consumer's **extension points** | `.foxx/decoders/`, `.foxx/fetchers/`, where readable source IS the contract | [L10](0012_LAW-10-bundled-output.md) |
 | a **decoder extension** | a versioned shared module under `decode/ext/` that a decoder names in `USES` | this decision |
 
 In prose this layer is always the two-word *decoder extension*. Where a
@@ -1054,31 +1054,31 @@ declaration** (W-289 phase 2, 2026-10-20; [SR-PLUGINS](0165_plugins.md) carries
 the rule, this decision what it did to the plane).
 
 - **Where they live.** Each of the seventeen first-party modules moved,
-  unchanged in output, from `src/fux/decode/` into the package
-  `constants.toml [plugins.packages.*] modules` names — `fux_decoder_<subject>`,
-  one submodule per format (`fux_decoder_config/toml.py`). Cross-decoder imports
-  became package dependencies: `config` and `xml` depend on `fux-decoder-json`,
-  `mail` and `drawio` on `fux-decoder-html`, and `html`, `sheet` and `office` on
-  `fux-extension-table`. **fux-core ships `decode/__init__.py` and the decoder
+  unchanged in output, from `src/foxx/decode/` into the package
+  `constants.toml [plugins.packages.*] modules` names — `foxx_decoder_<subject>`,
+  one submodule per format (`foxx_decoder_config/toml.py`). Cross-decoder imports
+  became package dependencies: `config` and `xml` depend on `foxx-decoder-json`,
+  `mail` and `drawio` on `foxx-decoder-html`, and `html`, `sheet` and `office` on
+  `foxx-extension-table`. **foxx-core ships `decode/__init__.py` and the decoder
   SDK (`decode/ext/`) and no decoder.** No `VERSION` moved: every decoded file
   in this repository decodes to the same bytes before and after.
-- **What the registry loads.** A module from a package `.fux/config/plugins.toml`
+- **What the registry loads.** A module from a package `.foxx/config/plugins.toml`
   declares, verified first (P4) and imported by its fixed name (P7); a file in
-  `.fux/decoders/` of the same module name instead (decision 5, P8); nothing
-  else. **No declaration means prose only** — not an error: `fux ingest` and
-  `fux doctor` say so in one line, with `fux setup` as the lever. A
-  `[decoders]` binding in `.fux/config/formats.toml` to a first-party module whose
+  `.foxx/decoders/` of the same module name instead (decision 5, P8); nothing
+  else. **No declaration means prose only** — not an error: `foxx ingest` and
+  `foxx doctor` say so in one line, with `foxx setup` as the lever. A
+  `[decoders]` binding in `.foxx/config/formats.toml` to a first-party module whose
   package is undeclared reads nothing and is not an error either, so the file
-  `fux setup` seeds with every binding stays valid; a binding to a module no
+  `foxx setup` seeds with every binding stays valid; a binding to a module no
   package carries and no file provides is still decision 13's hard error.
 - **Never read as prose, never silent.** A file whose suffix a first-party
   package reads and no declared package does is not walked — **and is not a
-  skip**, because a skip is written into `.fux/.fuxignore`, where it would keep
-  the file out after the package is declared. `fux ingest` prints the count per
+  skip**, because a skip is written into `.foxx/.foxxignore`, where it would keep
+  the file out after the package is declared. `foxx ingest` prints the count per
   suffix on stderr, naming the package ([SR-INGEST](0106_ingest.md) decision
-  4b), and `fux doctor`'s `plugins cover sources` row lists the same.
+  4b), and `foxx doctor`'s `plugins cover sources` row lists the same.
 - **The digest names the distribution** (P12): `pkg:<dist>@<version>/<module>@<VERSION>`
-  plus decision 24's extension tail — `pkg:fux-decoder-office@4.1.1/docx@2+table@1+ooxml@1+xml@1+zip@1+limits@1`.
+  plus decision 24's extension tail — `pkg:foxx-decoder-office@4.1.1/docx@2+table@1+ooxml@1+xml@1+zip@1+limits@1`.
   It is REGISTER's `decoder` column. **The reuse key is the same string without
   its `pkg:<dist>@<version>/` head** — `docx@2+table@1+…` — (W-289 ruling 1,
   Arpit 2026-10-20; `decoderdigest.reuse_key`): every release moves every
@@ -1086,15 +1086,15 @@ the rule, this decision what it did to the plane).
   every decoded document on every release while no output moved. A decoder's
   own `VERSION` moves when its output moves, and decision 11a's hand-bump test
   holds that.
-- **`fux add` still proposes the first-party stem** for an observed response
+- **`foxx add` still proposes the first-party stem** for an observed response
   (`decoder=pdf`) whether or not the package is declared; the line is what
-  `fux setup` then reads to propose the package, and until it is declared that
+  `foxx setup` then reads to propose the package, and until it is declared that
   URL is a named skip at ingest.
 
 ### Consequences
 
-- **`fux doctor`'s `decoder imports` row is a TRIPWIRE, never coverage
-  (W-246, 2026-10-04).** It reads each `.fux/decoders/*.py` with `ast` and warns
+- **`foxx doctor`'s `decoder imports` row is a TRIPWIRE, never coverage
+  (W-246, 2026-10-04).** It reads each `.foxx/decoders/*.py` with `ast` and warns
   on a static import of `urllib.request`, `urllib.robotparser`, `socket`,
   `http.client`, `requests` or `ssl`. It fails open on `importlib`,
   `__import__`, an alias and `exec`, and a decoder it passes is not thereby
@@ -1133,7 +1133,7 @@ the rule, this decision what it did to the plane).
   letting the decision list absorb a result that was not about it.
 - ⚠ **A consumer decoder can break L5 and no gate reaches it.** An import fence
   cannot see code loaded by path. This is the same asymmetry
-  [SR-ENRICH](0137_enrich.md) decision 3 owns about `model:` being a claim fux
+  [SR-ENRICH](0137_enrich.md) decision 3 owns about `model:` being a claim foxx
   records and cannot confirm: **a documented obligation, checked by review of a
   committed diff. No test should be claimed to cover it.**
 - ⚠ **An overridden decoder makes the index a function of consumer-edited
@@ -1150,7 +1150,7 @@ the rule, this decision what it did to the plane).
 - **A structured `headings` field instead of Markdown.** Rejected under decision
   2, with its cost stated. **Reopening it is reopening a ratified decision.**
 - **Amending L2 to permit optional dependencies.** Rejected as unnecessary —
-  see §1's table. **L2 constrains the runtime fux ships; consumer code is not
+  see §1's table. **L2 constrains the runtime foxx ships; consumer code is not
   that.** A later session proposing this amendment is crossing this fence.
 - **Detecting decoders by whether their library imports.** Rejected under
   decision 7: **an L4 violation wearing convenience as a disguise.**
@@ -1165,17 +1165,17 @@ the rule, this decision what it did to the plane).
 
 ### Reference (required)
 
-- [`src/fux/decode/__init__.py`](../src/fux/decode/__init__.py) — the
+- [`src/foxx/decode/__init__.py`](../src/foxx/decode/__init__.py) — the
   protocol, the registry and the override precedence, as code; decision 13's
   binding is `_declared_bindings`, `_bound_extension` and `_bind` in the same
   file, with `declared_bindings()` as their public read-only half (W-101:
-  `fux doctor` reports a binding that matches no indexed document, which
+  `foxx doctor` reports a binding that matches no indexed document, which
   `_bind` accepts by design and no ingest can catch). The skill —
-  [`src/fux/templates/agents/DECODER-SKILL.md`](../src/fux/templates/agents/DECODER-SKILL.md).
+  [`src/foxx/templates/agents/DECODER-SKILL.md`](../src/foxx/templates/agents/DECODER-SKILL.md).
 - [`tests/decode/test_binding.py`](../tests/decode/test_binding.py) —
   decision 13's twenty cases: the grammar, both hard errors, the load-order case
-  a binding settles, and that every binding `fux setup` writes survives the
-  check `fux ingest` applies.
+  a binding settles, and that every binding `foxx setup` writes survives the
+  check `foxx ingest` applies.
 - [`tests/decode/test_decode.py`](../tests/decode/test_decode.py) — in
   particular `test_both_fetchers_now_share_one_conversion`, which asserts the
   copies are **gone** rather than that they currently agree, and
@@ -1201,7 +1201,7 @@ the rule, this decision what it did to the plane).
    merely convenient. **That would mean the built-in/consumer split is drawn in
    the wrong place, not that L2 should move.**
 3. **The default type allowlist is ever derived from the LIVE registry** rather
-   than from the built-ins — a consumer dropping a decoder into `.fux/decoders/`
+   than from the built-ins — a consumer dropping a decoder into `.foxx/decoders/`
    must never silently start indexing a new file type
    ([SR-TYPES](0128_types-list.md) decision 1a).
 4. **A decoder returns flat text and a heading lands in the body field**, which
@@ -1219,11 +1219,11 @@ the rule, this decision what it did to the plane).
 uv run pytest -q tests/decode/
 
 # 2 — the packaged decoders are stdlib only (W-289: they live in packages/)
-grep -rnE '^(import|from) ' src/fux/decode/ packages/fux-decoder-*/src packages/fux-extension-*/src | grep -vE 'fux(_[a-z]+)*\.|fux_[a-z_]+ import|^\S+:(import|from) (json|re|zipfile|xml|html|email|csv|struct|base64|io|pathlib|typing|dataclasses|unicodedata|__future__)'
+grep -rnE '^(import|from) ' src/foxx/decode/ packages/foxx-decoder-*/src packages/foxx-extension-*/src | grep -vE 'foxx(_[a-z]+)*\.|foxx_[a-z_]+ import|^\S+:(import|from) (json|re|zipfile|xml|html|email|csv|struct|base64|io|pathlib|typing|dataclasses|unicodedata|__future__)'
 # expect: no output
 
 # 3 — the default unions BUILT-IN extensions only
-grep -n 'builtin_extensions' src/fux/acquire/gitdir.py
+grep -n 'builtin_extensions' src/foxx/acquire/gitdir.py
 # expect: one call, inside the default-types helper
 ```
 
@@ -1245,12 +1245,12 @@ evidence.*
 
 **Code**
 
-- [`packages/fux-fetcher-http/src/fux_fetcher_http/__init__.py`](../packages/fux-fetcher-http/src/fux_fetcher_http/__init__.py) — the plain-GET fetcher, a plugin package since W-289 (this repository's own copy, `.fux/fetchers/http.py`, was deleted in phase 2)
-- [`src/fux/decode/__init__.py`](../src/fux/decode/__init__.py)
-- [`src/fux/plugins.py`](../src/fux/plugins.py) — the declaration the registry is gated on (W-289)
-- [`packages/`](../packages) — the `fux-decoder-*` packages every decoder module moved into (W-289 phase 2)
-- [`src/fux/acquire/gitdir.py`](../src/fux/acquire/gitdir.py)
-- [`src/fux/templates/agents/DECODER-SKILL.md`](../src/fux/templates/agents/DECODER-SKILL.md)
+- [`packages/foxx-fetcher-http/src/foxx_fetcher_http/__init__.py`](../packages/foxx-fetcher-http/src/foxx_fetcher_http/__init__.py) — the plain-GET fetcher, a plugin package since W-289 (this repository's own copy, `.foxx/fetchers/http.py`, was deleted in phase 2)
+- [`src/foxx/decode/__init__.py`](../src/foxx/decode/__init__.py)
+- [`src/foxx/plugins.py`](../src/foxx/plugins.py) — the declaration the registry is gated on (W-289)
+- [`packages/`](../packages) — the `foxx-decoder-*` packages every decoder module moved into (W-289 phase 2)
+- [`src/foxx/acquire/gitdir.py`](../src/foxx/acquire/gitdir.py)
+- [`src/foxx/templates/agents/DECODER-SKILL.md`](../src/foxx/templates/agents/DECODER-SKILL.md)
 - [`tests/decode/test_decode.py`](../tests/decode/test_decode.py)
 
 **Project docs**
@@ -1278,6 +1278,6 @@ evidence.*
 
   ⚠ **Convergent design, not a measurement.** It is evidence that the shape is
   reasonable and that the trade-offs were considered elsewhere; it is not
-  evidence that fux's version is correct. What makes decision 19 safe to remove
+  evidence that foxx's version is correct. What makes decision 19 safe to remove
   is `pdf`, `json` and `jsonl` becoming correct without being touched — a fact
   about this codebase, verified here.

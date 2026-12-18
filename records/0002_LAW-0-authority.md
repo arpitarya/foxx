@@ -7,10 +7,10 @@ description: "The constitutional law. A rule is stated in exactly one SR and eve
 status: accepted
 date: 2026-09-06
 feature: the authority of records — where a rule lives, which record wins, and who may amend one
-owns: [scripts/gen-laws.py@80989c2fb80d, scripts/gen-components.py@d146ee4a28b1, tests/test_claude_md_laws.py@f68f17e068aa, tests/test_record_components.py@5559f217ae22]
+owns: [scripts/gen-laws.py@80989c2fb80d, scripts/gen-components.py@c987e162be2f, tests/test_claude_md_laws.py@c0003c0ab8e1, tests/test_record_components.py@91ab54267ddc]
 laws: [L0]
 timestamp: 2026-09-06T00:00:00Z
-content_sha: 8830b43bf6e96a5b46c770bf8d6f0892679b90fd949f3b6db85f771531ff075f
+content_sha: 241d76b8055dac6ba817a0e32fbc1fdc6aabaa571df987b1a9cdd4ec87b45508
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -36,7 +36,7 @@ content_sha: 8830b43bf6e96a5b46c770bf8d6f0892679b90fd949f3b6db85f771531ff075f
 > `SR-LAW-n` record and [`CLAUDE.md`](../CLAUDE.md) carries a generated,
 > test-bound copy.
 
-**The one-line case.** Every rule fux has was being stated in two or three
+**The one-line case.** Every rule foxx has was being stated in two or three
 places at once, and the copies drifted silently while every mechanical check
 stayed green.
 
@@ -123,7 +123,7 @@ Amending a law needs Arpit's ruling, named in this record
 was accepted in a record, assigned in the ownership table, and never
 implemented — `acquired_max_bytes`, whose only mention was prose. Before it,
 an accepted amendment contained two sentences contradicting each other and
-the code implemented the wrong one. Both passed every mechanical check fux
+the code implemented the wrong one. Both passed every mechanical check foxx
 has, because the freshness gate proves a record was **touched**, never that
 it is **true**.
 
@@ -142,7 +142,7 @@ want to keep it that way."*
 
 ### Decision
 
-**1. Source.** Every rule fux has is *stated* in exactly one SR. Every other
+**1. Source.** Every rule foxx has is *stated* in exactly one SR. Every other
 artifact — `CLAUDE.md`, a schema file, a config comment, a skill, a README, a
 diagram, a docstring — **links to it and never restates it**. A change is made
 in the record first; everything else keeps pointing.
@@ -167,7 +167,7 @@ Three obligations, and none is optional:
 [SR-WORK-OWNERSHIP](0054_WORK-ownership.md) decision 3 is the gate, and what it
 proves is that an owning record was **touched** — it never reads the record. **A
 record can be amended into self-contradiction in the same commit and every
-mechanical check fux has will pass.** W-83 is the case: an accepted amendment
+mechanical check foxx has will pass.** W-83 is the case: an accepted amendment
 contradicted itself, the code implemented the wrong sentence, and CI was green
 the whole way.
 
@@ -194,7 +194,7 @@ prioritised over everything else. If there is a conflict, the SR is prioritised
 and the other document is cleared of it."*) The order is fixed: a Law record
 outranks an ordinary record, and any record outranks every non-record artifact
 in decision 1's list. The first case: SR-WORK-ENVIRONMENTS decision 2 (*every
-measurement runs in `fux-lab` on the golden test data*) and SR-RS's former
+measurement runs in `foxx-lab` on the golden test data*) and SR-RS's former
 sentence *"never ship a ranking change off a single synthetic corpus"* could not
 both hold, so the sentence left SR-RS. **The single-corpus rule is gone; the
 evidence a ranking change needs is SR-RS decision 19's paired floor on golden
@@ -211,7 +211,7 @@ that is routed around.
 
 | kind | example | verdict |
 |---|---|---|
-| **describes** a rule a second time | a `doc:` string in a schema file; a `fux.toml` comment explaining what a key means; **a docstring's table of keys and their defaults** | 🔴 forbidden — becomes a link |
+| **describes** a rule a second time | a `doc:` string in a schema file; a `foxx.toml` comment explaining what a key means; **a docstring's table of keys and their defaults** | 🔴 forbidden — becomes a link |
 | **explains** mechanism or rationale beside the code | a docstring saying *why* `UrlSource` resolves in this order, or *how* a walk terminates | ✅ permitted — prose about the code is not a second statement of a rule (Arpit, 2026-09-14, W-146: the narrow reading) |
 | **implements** it | `config.py` naming the key it parses | ✅ permitted — it *is* the thing the record governs |
 | **enforces** it | a runtime-loaded schema, a test | ✅ permitted — an executable check, not a second statement |
@@ -219,7 +219,7 @@ that is routed around.
 **4a. The docstring gate.** A docstring may name a key; it may not carry a
 default the record does not. `tests/test_docstring_defaults.py` (owed by W-146)
 extracts every `key = value` / `default: value` literal from docstrings under
-`src/fux/` and asserts each equals the value the owning record declares —
+`src/foxx/` and asserts each equals the value the owning record declares —
 that is what turns the narrow reading from judgment into an enforcement, and
 closes the exposure that `UrlSource` and SR-CONFIG could disagree while both
 looked correct.
@@ -229,15 +229,15 @@ the gate.**
 
 **① The exposure is real in principle and there was NO DRIFT in practice.**
 `UrlSource`'s docstring, SR-CONFIG decision 5 and `config.py`'s loader all agree
-today: `.fux/fetchers/http.py` and `"hashed"`, three artifacts, one value each.
+today: `.foxx/fetchers/http.py` and `"hashed"`, three artifacts, one value each.
 **A gate that goes green on its first run is the good outcome**, not a wasted
 one — the alternative was finding out later.
 
 **② Step 2 of W-146 found NOTHING TO DO.** Its instruction was *turn any
 docstring that is only a key-and-default table into a one-line link*. There is
-no such docstring under `src/fux/`. The narrow reading had already been applied
+no such docstring under `src/foxx/`. The narrow reading had already been applied
 correctly on 2026-09-14 — the two artifacts whose whole content was descriptions
-of keys (`config.schema.json` and `fux setup`'s `fux.toml` comments) were
+of keys (`config.schema.json` and `foxx setup`'s `foxx.toml` comments) were
 removed then, and nothing else qualified.
 
 **③ 🔴 The gate asserts against the CODE, not the record, and that is a
@@ -372,7 +372,7 @@ duplication, not by inventing a check that cannot exist.
 - [`work/IMPLEMENTATION.md`](../work/IMPLEMENTATION.md) §W-122 — the migration this record authorises, as it landed. Its item file was deleted with its queue row (OPEN-WORK rule 2). **W-146 carried the remainder and closed 2026-09-15** — its last row became [SR-WORK-GOLDEN](0066_WORK-golden.md), the second generated view decision 5 permits; the item file is [archived](../archive/open/W-146-the-rest-of-l0.md).
 - **The two strikes:** `acquired_max_bytes` — named in a record and the ownership table, never parsed, `NameError` on every retaining fetch (2026-09-01); `max_parallel` — two contradicting sentences in one accepted amendment, the code implementing the wrong one ([`archive/open/W-83-the-unconfigured-fetch-ceiling.md`](../archive/open/W-83-the-unconfigured-fetch-ceiling.md)).
 - [`scripts/gen-components.py`](../scripts/gen-components.py) and [`tests/test_record_components.py`](../tests/test_record_components.py) — decision 5's second view, the records' `COMPONENTS` block ([SR-WORK-OWNERSHIP](0054_WORK-ownership.md) decision 16 decides its shape).
-- **Precedent for a generated view:** [SR-TUNE](0135_tuning.md) already names `tune.specimen()` in `src/fux/tune.py` as the authority for `.fux/config/tune.toml`.
+- **Precedent for a generated view:** [SR-TUNE](0135_tuning.md) already names `tune.specimen()` in `src/foxx/tune.py` as the authority for `.foxx/config/tune.toml`.
 - US Constitution, Article VI, Clause 2 (the Supremacy Clause) and Article V (the amendment path) — the two-level shape and the reason entrenchment is part of it, not an addition to it.
 
 ### Veto condition

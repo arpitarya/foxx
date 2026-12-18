@@ -46,7 +46,7 @@ files per set out, never pooled.
 
 | | `ladder/rung-01000.index` | this run |
 |---|---|---|
-| engine | `fux 3.0.0-alpha.3` | **`fux 3.0.0-alpha.3`** |
+| engine | `foxx 3.0.0-alpha.3` | **`foxx 3.0.0-alpha.3`** |
 | engine_commit | `2dbe870f66a87ec65a6483078fc64899ee10b72c` | **`2dbe870f66a87ec65a6483078fc64899ee10b72c`** |
 
 Pinned as a detached `git worktree` at that sha with its own venv, outside the
@@ -60,7 +60,7 @@ Checked at freezing: `rungs.verify('rung-01000', …, documents_too=True)` → *
 problems**; `ladder_check.py` → *8 rungs, manifests consistent and nesting
 verified*.
 
-## 4 · Ranking configuration — the rung's committed `.fux/tune.toml`, unedited
+## 4 · Ranking configuration — the rung's committed `.foxx/tune.toml`, unedited
 
 `[bm25f] b = 0.15`, `anchor = 0.0` · `[ranking] rerank_weight = 0.0`,
 `expand_weight = 0.2` (a no-op without `--expand`), **`rm3_weight` absent → its
@@ -70,8 +70,8 @@ verified*.
 ## 5 · The calls
 
 ```
-fux ask    "<question>" --json --band --why --top 10
-fux answer "<question>" --json
+foxx ask    "<question>" --json --band --why --top 10
+foxx answer "<question>" --json
 ```
 
 205 questions × 2 verbs = 410 calls, via
@@ -114,9 +114,9 @@ across the two sets · the word *blind*.
 ```bash
 git worktree add <tmp>/engine-pin 2dbe870f66a87ec65a6483078fc64899ee10b72c --detach
 cd <tmp>/engine-pin && uv venv .venv && uv pip install --python .venv/bin/python -e .
-cd ~/my_programs/fux
+cd ~/my_programs/foxx
 .venv/bin/python tools/quality-controls/golden_run.py --rung rung-01000 --sets 2-u,3-u \
-    --fux <tmp>/engine-pin/.venv/bin/fux \
+    --foxx <tmp>/engine-pin/.venv/bin/foxx \
     --engine-commit 2dbe870f66a87ec65a6483078fc64899ee10b72c \
     --dest work/regression/2026-09-24-golden-gen2-rung-01000
 ```

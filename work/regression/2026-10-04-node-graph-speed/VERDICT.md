@@ -35,7 +35,7 @@ W-243 step 1 STAYS STOP.**
 
 | deciding corpus | n-proc / one-proc-once, trials 1–5 | median | n-proc / one-proc-rebuild, median |
 |---|---|---:|---:|
-| this repo, `git archive` of `d0a60b6e` + `fux build` | 1.562 · 1.575 · 1.588 · 1.540 · 1.606 | **1.575** | 1.366 |
+| this repo, `git archive` of `d0a60b6e` + `foxx build` | 1.562 · 1.575 · 1.588 · 1.540 · 1.606 | **1.575** | 1.366 |
 
 Building the plane once per process adds about 0.21× on top of what one process
 already buys. The rest of each comparison is the scan. Both identity gates

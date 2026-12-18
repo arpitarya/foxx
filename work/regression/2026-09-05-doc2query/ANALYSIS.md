@@ -57,15 +57,15 @@ would be high enough to see.
 
 ```bash
 # the arm that would test it: an unconstrained author, then
-fux enrich --check          # count refusals, then grade filtered vs unfiltered
+foxx enrich --check          # count refusals, then grade filtered vs unfiltered
 ```
 
 ## 4 · The defect this work uncovered is the most consequential thing in it
 
 🔴 **A newly written enrichment was never indexed on an incremental ingest.**
-Reuse was keyed on the *document's* content sha alone, so `.fux/enrich/` could
+Reuse was keyed on the *document's* content sha alone, so `.foxx/enrich/` could
 be written, `--check`ed `ok`, committed and reviewed — and its vocabulary never
-reached `.fux/index/`. It presented as a working feature and survived from
+reached `.foxx/index/`. It presented as a working feature and survived from
 W-76 Phase 8 until a test written for something else caught it.
 
 **It is fixed** (ADR-ENRICH decision 18, `_drop_changed_enrichment`) and pinned

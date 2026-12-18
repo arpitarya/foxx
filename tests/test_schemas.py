@@ -19,10 +19,10 @@ from pathlib import Path
 
 import pytest
 
-from fux import schema as schema_mod
-from fux.errors import FuxError
+from foxx import schema as schema_mod
+from foxx.errors import FoxxError
 
-SRC = Path(__file__).resolve().parents[1] / "src" / "fux"
+SRC = Path(__file__).resolve().parents[1] / "src" / "foxx"
 SCHEMA_DIR = SRC / "schemas"
 
 
@@ -57,9 +57,9 @@ def test_every_schema_is_valid_json_and_loadable(path):
 @pytest.mark.parametrize("path", SCHEMAS, ids=IDS)
 def test_every_schema_lives_in_the_schemas_directory(path):
     """**One directory, one loader** (Arpit, 2026-09-27, W-226; SR-LAWS
-    decision 6). `fux.schema.load` resolves every name from `fux.schemas`, so a
+    decision 6). `foxx.schema.load` resolves every name from `foxx.schemas`, so a
     schema written anywhere else is one no production path can load."""
-    assert path.parent == SCHEMA_DIR, f"{path.relative_to(SRC)} is outside src/fux/schemas/"
+    assert path.parent == SCHEMA_DIR, f"{path.relative_to(SRC)} is outside src/foxx/schemas/"
 
 
 @pytest.mark.parametrize("path", SCHEMAS, ids=IDS)
@@ -87,7 +87,7 @@ def test_every_schema_has_its_own_ownership_row(path):
 
 @pytest.mark.parametrize("path", SCHEMAS, ids=IDS)
 def test_every_schema_declares_a_version_id(path):
-    """So two fux versions with different shapes can never both claim one id."""
+    """So two foxx versions with different shapes can never both claim one id."""
     assert schema_mod.load(path.name).id, "no `schema` id declared"
 
 
@@ -95,9 +95,9 @@ def test_every_schema_declares_a_version_id(path):
 #: validation because they are notes to a reader, not data.
 #:
 #: ⚠ **This used to be `startswith("_")` and that was too broad.** It collided
-#: the moment fux adopted the in-toto Statement shape, whose REQUIRED field is
+#: the moment foxx adopted the in-toto Statement shape, whose REQUIRED field is
 #: literally `_type` — the strip removed it and the example then failed its own
-#: declaration for a field it plainly had. **A leading underscore is fux's
+#: declaration for a field it plainly had. **A leading underscore is foxx's
 #: convention for metadata and somebody else's convention for data**, so the
 #: rule is now a named set rather than a prefix.
 _DOC_KEYS = frozenset({"_doc", "_comment", "_note"})
@@ -184,25 +184,25 @@ _CONDITIONS = {
 
 
 def test_a_missing_schema_is_a_broken_install_not_a_config_error():
-    with pytest.raises(FuxError, match="broken install"):
+    with pytest.raises(FoxxError, match="broken install"):
         schema_mod.load("no-such.schema.json")
 
 
 def test_coerce_never_raises_on_hostile_input():
     """`coerce` is the READING path, and a file on disk may have been truncated
     by a killed process, hand-edited during a debug session, or written by an
-    older fux. A reporting plane must degrade rather than take down `doctor`."""
+    older foxx. A reporting plane must degrade rather than take down `doctor`."""
     shape = schema_mod.load("state.schema.json").shape("url_health")
     for hostile in (None, [], "text", 42, {"fail_streak": "many"}, {"unknown": 1}):
         assert isinstance(shape.coerce(hostile), dict)
 
 
 def test_validate_raises_where_coerce_would_shrug():
-    """The asymmetry is the design. A shape fux is about to WRITE should be
-    right; a shape fux READS may be anything."""
+    """The asymmetry is the design. A shape foxx is about to WRITE should be
+    right; a shape foxx READS may be anything."""
     shape = schema_mod.load("state.schema.json").shape("url_health")
     assert shape.coerce({"fail_streak": "many"}) == {}
-    with pytest.raises(FuxError, match="fail_streak"):
+    with pytest.raises(FoxxError, match="fail_streak"):
         shape.validate({"fail_streak": "many"})
 
 
@@ -210,10 +210,10 @@ def test_a_bool_is_refused_where_an_int_is_declared():
     """`bool` is an `int` subclass, so a naive isinstance check writes `true`
     into a numeric field and nobody notices until a consumer parses it."""
     shape = schema_mod.load("state.schema.json").shape("url_health")
-    with pytest.raises(FuxError, match="fail_streak"):
+    with pytest.raises(FoxxError, match="fail_streak"):
         shape.validate({"fail_streak": True})
 
 
 def test_asking_for_a_shape_that_is_not_declared_says_so():
-    with pytest.raises(FuxError, match="declares no shape"):
+    with pytest.raises(FoxxError, match="declares no shape"):
         schema_mod.load("output.schema.json").shape("nope")

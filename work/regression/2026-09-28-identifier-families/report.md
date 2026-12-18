@@ -15,7 +15,7 @@ timestamp: 2026-09-28T00:00:00Z
 `cca32152` before any of the mechanism existed. **Verdict: [PASS](VERDICT.md).**
 
 **Reproduce** (about 25 minutes; it rebuilds six arm copies under
-`fux-lab/arms/runs/`, never a rung):
+`foxx-lab/arms/runs/`, never a rung):
 
 ```bash
 bash work/regression/2026-09-28-identifier-families/evidence/run-arms.sh
@@ -27,7 +27,7 @@ bash work/regression/2026-09-28-identifier-families/evidence/run-arms.sh
 | arm | engine | families |
 |---|---|---|
 | before | `cca32152`, from a worktree via `PYTHONPATH` | none (the feature does not exist) |
-| after | the W-233 build (this change) | what `fux identifiers --write` wrote on each copy: **12 / 42 / 42**, filed as `evidence/identifiers-<rung>.toml`, never edited |
+| after | the W-233 build (this change) | what `foxx identifiers --write` wrote on each copy: **12 / 42 / 42**, filed as `evidence/identifiers-<rung>.toml`, never edited |
 
 Every copy was committed at one fixed stamp, so the two arms' `mtime` agree and
 G3 compares bytes.
@@ -38,7 +38,7 @@ G3 compares bytes.
 |---|---|
 | **G1** parity: every one of 999 queries analyzed by both readers under the after rules | ✅ 0 divergent ([g1.txt](evidence/g1.txt)) |
 | **G2** determinism: two from-scratch after-arm builds per rung | ✅ byte-identical on all three |
-| **G3** inertness: the W-233 engine with an empty file, against the before engine on rung-01000 | ✅ `.fux/index/` byte-identical |
+| **G3** inertness: the W-233 engine with an empty file, against the before engine on rung-01000 | ✅ `.foxx/index/` byte-identical |
 
 ## Headroom, disclosed before any net (decision 22)
 
@@ -76,7 +76,7 @@ rank-1 document on rung-01000.
 
 ## Cost (§7): reported, no threshold
 
-| rung | committed `.fux/index/` (du, KB) | distinct terms | postings |
+| rung | committed `.foxx/index/` (du, KB) | distinct terms | postings |
 |---|---|---|---|
 | rung-00100 | 648 → 652 | 3 416 → 3 456 | 18 339 → 18 383 |
 | rung-01000 | 3 304 → 3 312 (+0.2 %) | 6 774 → 6 987 | 98 763 → 99 060 |
@@ -88,7 +88,7 @@ build and is not claimed.
 
 ## ⚠ Post-hoc: the lens was tightened after the run, and the ladder is unchanged
 
-After the arms ran, the lens was tried on fux's own prose. It proposed 154
+After the arms ran, the lens was tried on foxx's own prose. It proposed 154
 families, and many were noise:
 
 - file names (`W-104-enrich.md`);
@@ -100,7 +100,7 @@ The candidate rule now requires a `-` or `_` and excludes file names, decimals
 and same-prefix ranges ([SR-INSPECT](../../../records/0156_inspect.md), the
 identifier lens). **Re-run on each after-arm copy, it writes families
 identical to the three filed `identifiers-<rung>.toml`**, so the verdict
-describes the lens that ships. On fux's own repository the count falls from 154
+describes the lens that ships. On foxx's own repository the count falls from 154
 to 102. This is labelled post-hoc and is kept out of the verdict (SR-RS decision
 10b).
 

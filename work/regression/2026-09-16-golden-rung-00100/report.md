@@ -3,7 +3,7 @@ type: Report
 run: 2026-09-16-golden-rung-00100
 item: W-136
 classification: informed
-description: "Phase 5 on rung-00100: both question sets run through `fux ask` and `fux answer`, 249 questions, 498 calls. What fux answered, ranked and declined — and NOT whether any of it is right. Set 2 declines at 41.9% against set 1's 28.8%, which is authorship visible in the instrument, not a quality claim."
+description: "Phase 5 on rung-00100: both question sets run through `foxx ask` and `foxx answer`, 249 questions, 498 calls. What foxx answered, ranked and declined — and NOT whether any of it is right. Set 2 declines at 41.9% against set 1's 28.8%, which is authorship visible in the instrument, not a quality claim."
 filed: 2026-09-16
 ---
 
@@ -23,7 +23,7 @@ one pass, no arms — so [SR-RS](../../../records/0133_predictions.md) decision
 worse than none. What is disclosed instead is below: declines, the band
 distribution, empty ranked lists, and the slowest results.
 
-It is a **prediction run**: it records what fux did and files **no score**.
+It is a **prediction run**: it records what foxx did and files **no score**.
 
 ⚠ **`classification: informed`, and it is the stricter of the two labels rather
 than the accurate one** — this run files no number to classify at all. It is
@@ -49,7 +49,7 @@ a key Arpit pastes there.
 | | |
 |---|---|
 | rung | `rung-00100` — 100 documents |
-| engine | `fux 2.0.1`, commit `e71f27c6` |
+| engine | `foxx 2.0.1`, commit `e71f27c6` |
 | index | 🔴 **the rung's own; NOT re-ingested** — the version matches the stamp and only the commit differs |
 | corpus check | **100/100 documents hashed against the manifest, 0 mismatches**; `seed_drift` NONE |
 | calls | 249 questions × 2 = **498** |
@@ -127,7 +127,7 @@ A confidently wrong answer looks exactly like a confidently right one from here.
 
 ## What this run does NOT say
 
-- 🔴 **Whether fux answered anything correctly.** Prompt 6's, from Codex.
+- 🔴 **Whether foxx answered anything correctly.** Prompt 6's, from Codex.
 - 🔴 **Whether a decline was right.** A decline is not a wrong answer, and this
   report may not call it one.
 - **Anything about another rung.** One rung, named above.
@@ -259,7 +259,7 @@ session, and consistent with
 by [`tools/golden-difficulty/`](../../../tools/golden-difficulty/) and nothing
 carries a label yet. **So step 7 is unsatisfiable against `key_version 1`.**
 
-🔴 **No band was derived from `type`, from the hand-off rows, or from fux's own
+🔴 **No band was derived from `type`, from the hand-off rows, or from foxx's own
 results** — the last of which would make every stratified claim a tautology.
 Filed as [W-195](../../open/W-195-difficulty-band-breakdown.md), waiting on
 [W-190](../../open/W-190-question-difficulty.md).

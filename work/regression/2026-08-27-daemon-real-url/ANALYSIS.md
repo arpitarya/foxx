@@ -22,7 +22,7 @@ the caller wrote a message that states a falsehood.
   says conflating the two *"would make the queue useless."* The **file** path
   uses it; the **URL** path did not.
 - **The file path also routes the document somewhere useful** — the enrichment
-  queue, `.fux/enrich/queue.tsv`, with `jsondoc: nothing readable in .json`.
+  queue, `.foxx/enrich/queue.tsv`, with `jsondoc: nothing readable in .json`.
   Verified live: a UUID-only `.json` file landed there correctly.
 - ⚠ **The URL path reaches that queue not at all** (`grep -c queue urlsrc.py`
   → `0`), so **a URL that needs a model can never be queued for one**. That is a
@@ -37,16 +37,16 @@ the caller wrote a message that states a falsehood.
 
 Found while fixing §1. `decode_mod.decode(raw, rel)` was called **without
 `root`**, so `registry(None)` returned **built-ins only** and a decoder the
-consumer wrote into `.fux/decoders/` never applied to a fetched document.
+consumer wrote into `.foxx/decoders/` never applied to a fetched document.
 
-⚠ **ADR-DECODE's premise is *"a consumer may bring a dependency fux may not"***
+⚠ **ADR-DECODE's premise is *"a consumer may bring a dependency foxx may not"***
 — and it silently did not hold at the one boundary where an unusual content type
 is most likely to arrive. The file path has always passed `root`.
 
 **Fixed and gated** by `test_a_consumer_decoder_reaches_url_content_too`, which
 writes a decoder for an invented extension and asserts it runs on URL bytes.
 
-## 3 · Two configuration foot-guns, in the file `fux setup` writes
+## 3 · Two configuration foot-guns, in the file `foxx setup` writes
 
 Both hit while standing the environment up, both first-run experiences.
 
@@ -63,9 +63,9 @@ behaving correctly. It is a **shape** problem: the table is long enough that its
 own keys are not visible from where a person edits.
 **Unresolved, and stated as unresolved:** whether the specimen should carry a
 commented `sweep_minutes` beside `max_parallel` is an
-[ADR-CONFIG](../../../docs/adr/0014_config.md) question, and `fux setup` is
+[ADR-CONFIG](../../../docs/adr/0014_config.md) question, and `foxx setup` is
 write-if-missing so it would never reach an existing repo — the same freeze
-ADR-DOTFUX decision 6 already names.
+ADR-DOTFOXX decision 6 already names.
 
 ## 4 · What is left of W-82 ruling 3's hold
 
@@ -93,6 +93,6 @@ sweep silently stops in a corporation. **This session does not take the call.**
   no evidence — but §1 sharpens the shape of the problem: a sweep can report
   **`"ok"`** while silently skipping URLs, and the skips reach nothing durable.
   A misconfigured or rate-limited repo looks healthy on every surface except a
-  foreground `fux update` nobody runs.
-- **Whether a URL belongs in `.fux/enrich/queue.tsv`.** §1, named not decided.
+  foreground `foxx update` nobody runs.
+- **Whether a URL belongs in `.foxx/enrich/queue.tsv`.** §1, named not decided.
 - **Windows.** Untested.

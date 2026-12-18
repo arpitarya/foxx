@@ -1,6 +1,6 @@
 """The OKF bundle's one required field, checked against the tree rather than claimed in prose.
 
-Fux follows Google's **Open Knowledge Format** (OKF v0.1), whose conformance bar
+Foxx follows Google's **Open Knowledge Format** (OKF v0.1), whose conformance bar
 is a parseable frontmatter block with a **non-empty `type`** on every knowledge
 document. The bundle is `docs/` + `records/` + `work/`, rooted at `docs/index.md`.
 (`records/` moved out of `docs/` to the repo root on 2026-09-13 with the SR
@@ -43,7 +43,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from fux import frontmatter as fm  # noqa: E402
+from foxx import frontmatter as fm  # noqa: E402
 from walk_lib import repo_files  # W-244: never enters work/golden
 
 BUNDLE_ROOTS = ("docs", "records", "work")

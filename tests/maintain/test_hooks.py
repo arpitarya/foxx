@@ -1,4 +1,4 @@
-"""`fux hooks` — wires a repository up, and never clobbers what it did not write."""
+"""`foxx hooks` — wires a repository up, and never clobbers what it did not write."""
 
 from __future__ import annotations
 
@@ -8,8 +8,8 @@ import sys
 
 import pytest
 
-from fux.errors import FuxError
-from fux.maintain import hooks
+from foxx.errors import FoxxError
+from foxx.maintain import hooks
 
 
 def _git(tmp_path, *args) -> str:
@@ -50,7 +50,7 @@ def test_install_is_idempotent(repo):
     ]
 
 
-def test_a_hook_fux_did_not_write_is_refused_not_replaced(repo):
+def test_a_hook_foxx_did_not_write_is_refused_not_replaced(repo):
     """Losing a team's own tooling to the tool they installed to help is the bug."""
     theirs = repo / ".git" / "hooks"
     theirs.mkdir(parents=True, exist_ok=True)
@@ -62,7 +62,7 @@ def test_a_hook_fux_did_not_write_is_refused_not_replaced(repo):
     assert "post-merge" in report.installed          # the others still land
 
 
-def test_a_stale_fux_hook_is_upgraded_in_place(repo):
+def test_a_stale_foxx_hook_is_upgraded_in_place(repo):
     path = repo / ".git" / "hooks"
     path.mkdir(parents=True, exist_ok=True)
     (path / "post-commit").write_text(hooks.MARKER + "\n# an older body\n", encoding="utf-8")
@@ -72,9 +72,9 @@ def test_a_stale_fux_hook_is_upgraded_in_place(repo):
 
 
 def test_no_hook_can_block_the_operation_it_follows(repo):
-    """Every hook body exits 0 on a fux that is missing or failing."""
+    """Every hook body exits 0 on a foxx that is missing or failing."""
     for name, body in hooks.HOOKS.items():
-        assert "command -v fux" in body, name
+        assert "command -v foxx" in body, name
         assert "exit 0" in body, name
 
 
@@ -83,12 +83,12 @@ def test_no_hook_can_block_the_operation_it_follows(repo):
 
 def test_post_commit_never_re_indexes_inline():
     """The whole of the fork's ruling. R5 failed because this hook ran a full
-    `fux ingest` and waited for it — 44.4 s at 100 000 documents."""
+    `foxx ingest` and waited for it — 44.4 s at 100 000 documents."""
     body = hooks.HOOKS["post-commit"]
     assert "--spawn-runner" in body
     commands = [
         line for line in body.splitlines()
-        if line.startswith("fux ") and "--spawn-runner" not in line
+        if line.startswith("foxx ") and "--spawn-runner" not in line
     ]
     assert commands == [], f"post-commit still runs something inline: {commands}"
 
@@ -97,7 +97,7 @@ def test_post_commit_does_no_work_that_tracks_corpus_size():
     """SR-MAINTENANCE veto condition 5, as a property of the hook body: it
     spawns and returns. Anything O(corpus) here would be the veto firing."""
     body = hooks.HOOKS["post-commit"]
-    for forbidden in ("git diff-tree", "sort", "sed", "cat ", "fux build"):
+    for forbidden in ("git diff-tree", "sort", "sed", "cat ", "foxx build"):
         assert forbidden not in body, f"{forbidden!r} belongs in Python, not the hook"
 
 
@@ -105,7 +105,7 @@ def test_the_dirty_list_is_written_in_python_not_shell():
     """Phase 1 wrote it with a `cat`/`sed`/`sort`/`mv` pipeline. That is the
     part of a hook most likely to differ under git-for-windows, and it could
     not be unit-tested; `record_head` is the same thing where a test reaches."""
-    from fux.maintain import runner
+    from foxx.maintain import runner
 
     assert callable(runner.record_head)
     assert "--root" in inspect.getsource(runner.record_head)  # the first commit works
@@ -123,10 +123,10 @@ def test_pre_commit_is_deliberately_not_installed(repo):
 def test_install_registers_the_merge_driver_locally(repo):
     hooks.install(repo)
     driver = _git(repo, "config", "--local", "--get", f"merge.{hooks.MERGE_DRIVER_NAME}.driver")
-    assert driver == "fux-merge-index %O %A %B %P", (
+    assert driver == "foxx-merge-index %O %A %B %P", (
         "`%P` is the pathname and it is load-bearing: `%A` is a TEMP file git "
         "creates for the result, so its basename tells the driver nothing about "
-        "which file is being merged. `.fux/index/` holds two committed shapes "
+        "which file is being merged. `.foxx/index/` holds two committed shapes "
         "now - the `*.jsonl` shards and W-199's TSV `REGISTER` - and they merge "
         "by different rules"
     )
@@ -137,13 +137,13 @@ def test_install_wires_gitattributes_and_keeps_what_was_there(repo):
     hooks.install(repo)
     text = (repo / ".gitattributes").read_text(encoding="utf-8")
     assert "*.png binary" in text
-    assert f".fux/index/*.jsonl merge={hooks.MERGE_DRIVER_NAME}" in text
+    assert f".foxx/index/*.jsonl merge={hooks.MERGE_DRIVER_NAME}" in text
 
 
 def test_gitattributes_is_not_appended_to_twice(repo):
     """⚠ **TWO lines now, not one** (W-199 D4, 2026-09-20).
 
-    `.fux/index/` holds two committed shapes — the `*.jsonl` shards and the TSV
+    `.foxx/index/` holds two committed shapes — the `*.jsonl` shards and the TSV
     `REGISTER` — and the driver has to be bound to both. It was bound to
     `*.jsonl` alone when the register landed, so a merge that resolved every
     shard cleanly conflicted on the register: a machine plane conflicting on
@@ -156,29 +156,29 @@ def test_gitattributes_is_not_appended_to_twice(repo):
     text = (repo / ".gitattributes").read_text(encoding="utf-8")
     # W-236: the section plane is the third bound path.
     assert text.count(f"merge={hooks.MERGE_DRIVER_NAME}") == 3
-    assert text.count(".fux/index/*.jsonl") == 1
-    assert text.count(".fux/index/REGISTER") == 1
-    assert text.count(".fux/index/sections/*.jsonl") == 1
+    assert text.count(".foxx/index/*.jsonl") == 1
+    assert text.count(".foxx/index/REGISTER") == 1
+    assert text.count(".foxx/index/sections/*.jsonl") == 1
 
 
 # -- status and uninstall ---------------------------------------------------
 
 
-def test_status_reports_absent_then_fux_then_other(repo):
+def test_status_reports_absent_then_foxx_then_other(repo):
     assert hooks.status(repo)["hooks"]["post-commit"] == "absent"
     assert hooks.status(repo)["merge_driver"] == "unregistered"
 
     hooks.install(repo)
     state = hooks.status(repo)
-    assert state["hooks"]["post-commit"] == "fux"
-    assert state["merge_driver"] == "fux-merge-index %O %A %B %P"
+    assert state["hooks"]["post-commit"] == "foxx"
+    assert state["merge_driver"] == "foxx-merge-index %O %A %B %P"
     assert state["gitattributes"] is True
 
     (repo / ".git" / "hooks" / "post-commit").write_text("#!/bin/sh\n", encoding="utf-8")
     assert hooks.status(repo)["hooks"]["post-commit"] == "other"
 
 
-def test_uninstall_removes_only_what_fux_wrote(repo):
+def test_uninstall_removes_only_what_foxx_wrote(repo):
     hooks.install(repo)
     (repo / ".git" / "hooks" / "post-merge").write_text("#!/bin/sh\nmine\n", encoding="utf-8")
 
@@ -212,15 +212,15 @@ def test_a_worktree_gitdir_pointer_is_followed(repo, tmp_path):
 
 
 def test_a_directory_that_is_not_a_repository_is_a_clean_error(tmp_path):
-    with pytest.raises(FuxError, match="no git repository"):
+    with pytest.raises(FoxxError, match="no git repository"):
         hooks.install(tmp_path)
 
 
 # -- L5: no hook ever touches the network -----------------------------------
 
-#: Every spelling that makes a fux invocation reach the network. A hook body
+#: Every spelling that makes a foxx invocation reach the network. A hook body
 #: containing any of these has broken the invariant below.
-_NETWORKING_FLAGS = ("--refresh-urls", "fux update", "--cdp", "fux add http")
+_NETWORKING_FLAGS = ("--refresh-urls", "foxx update", "--cdp", "foxx add http")
 
 
 @pytest.mark.parametrize("name", sorted(hooks.HOOKS))
@@ -228,14 +228,14 @@ def test_no_hook_body_reaches_the_network(name):
     """**Hooks are offline, full stop** — Arpit, 2026-08-27 (W-82 §5.1 fork 2).
 
     The tempting version of this rule was *"the hook may fetch, but only for
-    the commit that edits `.fux/sources/urls`"*. It was refused, and the reason
+    the commit that edits `.foxx/sources/urls`"*. It was refused, and the reason
     is consent rather than mechanism: a colleague clones, runs
-    `fux hooks --install` once because the README said to, and from then on
+    `foxx hooks --install` once because the README said to, and from then on
     **every `git commit` sends requests to hosts they never chose, from a
     machine that may be on a customer's network.** The consent is one-time and
     invisible; the consequence is per-commit and forever.
 
-    `fux add <URL>` still fetches — an explicit command a human just typed is
+    `foxx add <URL>` still fetches — an explicit command a human just typed is
     not a hook. The daemon (the clock) covers the tail.
 
     ⚠ **This is a one-line invariant on purpose.** The failure it guards is a
@@ -246,7 +246,7 @@ def test_no_hook_body_reaches_the_network(name):
     found = [flag for flag in _NETWORKING_FLAGS if flag in body]
     assert not found, (
         f"{name} hook body contains {found} — hooks never touch the network "
-        "(W-82 §5.1 fork 2). Network belongs in `fux add`/`fux update` or the daemon."
+        "(W-82 §5.1 fork 2). Network belongs in `foxx add`/`foxx update` or the daemon."
     )
 
 
@@ -264,7 +264,7 @@ def test_the_offline_invariant_covers_every_installed_hook():
 
 
 def test_every_hook_pins_the_interpreter_that_installed_it(repo):
-    """A bare `fux` resolves against whatever PATH git hands the hook. On the
+    """A bare `foxx` resolves against whatever PATH git hands the hook. On the
     machine that filed W-276 that was a pyenv shim which passed `command -v`
     and exited 127, and 39 commits re-indexed nothing without a word."""
     hooks.install(repo)
@@ -283,12 +283,12 @@ def test_status_names_a_pinned_interpreter_that_is_gone_and_an_unpinned_hook(rep
     path.write_text(text.replace(pinned, f"{hooks.PYTHON_LINE}/nonexistent/bin/python"), encoding="utf-8")
     assert hooks.status(repo)["python"]["post-commit"] == "missing"
 
-    path.write_text(hooks.MARKER + "\ncommand -v fux || exit 0\nfux ingest --spawn-runner\n", encoding="utf-8")
+    path.write_text(hooks.MARKER + "\ncommand -v foxx || exit 0\nfoxx ingest --spawn-runner\n", encoding="utf-8")
     assert hooks.status(repo)["python"]["post-commit"] == "unpinned"
 
 
 @pytest.mark.skipif(sys.platform == "win32", reason="runs the hook under /bin/sh")
-def test_a_hook_that_cannot_reach_fux_says_so_and_still_exits_zero(repo):
+def test_a_hook_that_cannot_reach_foxx_says_so_and_still_exits_zero(repo):
     """DoD 3: never silent again — one line naming what to type, and exit 0."""
     hooks.install(repo)
     path = repo / ".git" / "hooks" / "post-commit"
@@ -301,12 +301,12 @@ def test_a_hook_that_cannot_reach_fux_says_so_and_still_exits_zero(repo):
         env={"PATH": "/usr/bin:/bin"},
     )
     assert result.returncode == 0
-    assert "fux hooks --install" in result.stderr, result.stderr
+    assert "foxx hooks --install" in result.stderr, result.stderr
 
 
 @pytest.mark.skipif(sys.platform == "win32", reason="runs the hook under /bin/sh")
-def test_a_fux_on_path_that_fails_is_reported_not_swallowed(repo, tmp_path):
-    """The pyenv-shim shape: `command -v fux` passes, `fux` exits 127."""
+def test_a_foxx_on_path_that_fails_is_reported_not_swallowed(repo, tmp_path):
+    """The pyenv-shim shape: `command -v foxx` passes, `foxx` exits 127."""
     hooks.install(repo)
     path = repo / ".git" / "hooks" / "post-commit"
     text = path.read_text(encoding="utf-8")
@@ -314,8 +314,8 @@ def test_a_fux_on_path_that_fails_is_reported_not_swallowed(repo, tmp_path):
     path.write_text(text.replace(pinned, f"{hooks.PYTHON_LINE}/nonexistent/bin/python"), encoding="utf-8")
     shim = tmp_path / "shim"
     shim.mkdir()
-    (shim / "fux").write_text("#!/bin/sh\necho 'pyenv: fux: command not found' >&2\nexit 127\n", encoding="utf-8")
-    (shim / "fux").chmod(0o755)
+    (shim / "foxx").write_text("#!/bin/sh\necho 'pyenv: foxx: command not found' >&2\nexit 127\n", encoding="utf-8")
+    (shim / "foxx").chmod(0o755)
 
     result = subprocess.run(
         ["sh", str(path)], cwd=repo, capture_output=True, text=True, encoding="utf-8",
@@ -326,7 +326,7 @@ def test_a_fux_on_path_that_fails_is_reported_not_swallowed(repo, tmp_path):
 
 
 def test_doctor_flags_a_hook_whose_interpreter_is_gone(repo):
-    from fux import doctor
+    from foxx import doctor
 
     assert doctor._git_hooks(repo).ok                   # absent is a choice, not a fault
     hooks.install(repo)
@@ -336,4 +336,4 @@ def test_doctor_flags_a_hook_whose_interpreter_is_gone(repo):
     pinned = next(line for line in text.splitlines() if line.startswith(hooks.PYTHON_LINE))
     path.write_text(text.replace(pinned, f"{hooks.PYTHON_LINE}/nonexistent/bin/python"), encoding="utf-8")
     check = doctor._git_hooks(repo)
-    assert not check.ok and "fux hooks --install" in check.detail and "post-commit" in check.detail
+    assert not check.ok and "foxx hooks --install" in check.detail and "post-commit" in check.detail

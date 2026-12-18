@@ -1,17 +1,17 @@
-/** `.fux/config/tune.toml`, read. The reader half of `src/fux/tune.py`.
+/** `.foxx/config/tune.toml`, read. The reader half of `src/foxx/tune.py`.
  *
  * 🔴 **This file closes [SR-NODE-SEARCH](../../../records/0153_node-search.md)
  * decision 8**, which was filed as a gap rather than a decision: Node read no
- * tune file at all, so a consumer who ran `fux tune` got **a different ranked
+ * tune file at all, so a consumer who ran `foxx tune` got **a different ranked
  * list from the same index at the same engine version**, with nothing saying
- * so. Measured on fux's own repo, whose tune sets `rerank_weight = 0.3`:
+ * so. Measured on foxx's own repo, whose tune sets `rerank_weight = 0.3`:
  * 90 of 174 comparisons discordant against a tuned Python, 0 of 174 against
  * `--no-tune`.
  *
  * ## What is here, and what is deliberately not
  *
  * `tune.py` is 739 lines; most of them are the **writer's** half — `specimen()`,
- * the commented starter `fux setup` writes, and the prose that explains each
+ * the commented starter `foxx setup` writes, and the prose that explains each
  * key to a person editing it. Node never writes this file, so none of that is
  * transcribed. What IS transcribed, exactly:
  *
@@ -30,7 +30,7 @@
  *
  * `[index]` is validated and then dropped, exactly as Python does: those keys
  * change committed bytes at ingest, Node does not ingest, and `--no-tune` does
- * not reach them. Validating them anyway means `fux ask` reports a bad
+ * not reach them. Validating them anyway means `foxx ask` reports a bad
  * `[index]` value in both runtimes rather than one.
  *
  * **Absent, malformed or missing a key = a hard error.** Degrading would answer
@@ -39,7 +39,7 @@
  */
 import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { FuxError } from "../errors.mjs";
+import { FoxxError } from "../errors.mjs";
 import { BOM, parseToml, wasFloat } from "./toml.mjs";
 import { Scoring } from "../query/bm25f.mjs";
 import { Proximity } from "../query/rerank.mjs";
@@ -65,17 +65,17 @@ const LEGACY_FIELD_KEYS = new Map(TF_FIELDS.map((name) => [`${name}_weight`, nam
 
 export const INDEX_TABLE = "index";
 
-//: The template `fux setup` writes (`src/fux/templates/tune.toml.txt`). In a
+//: The template `foxx setup` writes (`src/foxx/templates/tune.toml.txt`). In a
 //: checkout it is read from the Python tree; in the bundle it is INLINED
-//: (`@fux-inline`), so `--no-tune` never reads a path the consumer lacks.
-const TEMPLATE_TEXT = /* @fux-inline src/fux/templates/tune.toml.txt */ readFileSync(
-  new URL("../../../src/fux/templates/tune.toml.txt", import.meta.url),
+//: (`@foxx-inline`), so `--no-tune` never reads a path the consumer lacks.
+const TEMPLATE_TEXT = /* @foxx-inline src/foxx/templates/tune.toml.txt */ readFileSync(
+  new URL("../../../src/foxx/templates/tune.toml.txt", import.meta.url),
   "utf8",
 );
 const TEMPLATE_LABEL = "the packaged tune.toml template (--no-tune)";
 
 //: What a missing key's error tells the reader to do — `tune.py`'s sentence.
-const FIX_HINT = "`fux doctor --fix` writes every missing key from the template `fux setup` uses";
+const FIX_HINT = "`foxx doctor --fix` writes every missing key from the template `foxx setup` uses";
 
 //: The closed key set. Table -> keys. Adding one here is a change to SR-TUNE.
 const SCHEMA = {
@@ -107,7 +107,7 @@ const SCHEMA = {
   // `--no-tune`. Node validates it and carries none of it.
   [INDEX_TABLE]: ["max_phrases", "max_table_rows"],
   // `[priority]` is the one open table: its keys are the consumer's own
-  // source entries, which fux cannot know in advance.
+  // source entries, which foxx cannot know in advance.
   priority: [],
   // W-168 step 9 (D2): glob -> document type, the consumer's own patterns.
   doctype: [],
@@ -115,16 +115,16 @@ const SCHEMA = {
 
 const OPEN_TABLES = new Set(["priority", "doctype"]);
 
-//: Keys fux ITSELF shipped and then removed. `"<table>.<key>" -> the rest of
+//: Keys foxx ITSELF shipped and then removed. `"<table>.<key>" -> the rest of
 //: the sentence`, so the error names the removal and its date rather than
-//: reporting an unknown key on a line the consumer copied out of fux's own
+//: reporting an unknown key on a line the consumer copied out of foxx's own
 //: specimen. The Python twin is `tune._REMOVED_KEYS`; the two must agree, or a
 //: Node reader shrugs at a file Python refuses.
 const REMOVED_KEYS = new Map([
   ["ranking.archived_weight",
     "was REMOVED on 2026-09-13 (W-152). Being retired is a FACT, not a weight. " +
     "Delete the key; ranking is unchanged, because it shipped at 1.0. The FACT " +
-    "is untouched and already reaches you: `archived:` in .fux/sources.yaml, " +
+    "is untouched and already reaches you: `archived:` in .foxx/sources.yaml, " +
     "the `archived` record property, the `[archived]` marker in prose output and " +
     "`archived: bool` on every JSON hit -- BRANCH ON THAT. " + "Each of the three priors shipped as a no-op, so DELETING the key changes " +
     "nothing you can measure; what went is a global multiplier no single value " +
@@ -150,11 +150,11 @@ const REMOVED_KEYS = new Map([
     "UNRELATED document -- so adding a document moved the correct value. Delete " +
     "the key; ranking is unchanged, because it shipped at 1.0. The FACT is " +
     "untouched: `supersedes:` in frontmatter, the `superseded` record property, " +
-    "the graph edge, `fux explain`, and the declared tie-break that puts a live " +
+    "the graph edge, `foxx explain`, and the declared tie-break that puts a live " +
     "document above a retired one at an equal score"],
   ["ranking.rm3_weight",
     "was REMOVED on 2026-09-27 (W-224). RM3 -- ten feedback terms borrowed " +
-    "from fux's own top ten -- FAILED its pre-registered run twice, on drift: " +
+    "from foxx's own top ten -- FAILED its pre-registered run twice, on drift: " +
     "every weight lost 6 to 13 questions that were right at rank 1 " +
     "(work/regression/2026-09-23-rm3/VERDICT.md, " +
     "work/regression/2026-09-25-rm3-boosted/VERDICT.md). Delete the key; " +
@@ -169,7 +169,7 @@ const REMOVED_KEYS = new Map([
 export class Tune {
   constructor(values) {
     for (const name of TUNE_FIELDS) {
-      if (!Object.hasOwn(values, name)) throw new FuxError(`Tune: ${name} was not supplied`);
+      if (!Object.hasOwn(values, name)) throw new FoxxError(`Tune: ${name} was not supplied`);
     }
     Object.assign(this, values);
     Object.freeze(this);
@@ -222,7 +222,7 @@ class Collector {
     const more = this.errors.length - shown.length;
     let tail = more > 0 ? `\n  ... and ${more} more` : "";
     if (this.missing) tail += `\n  ${FIX_HINT}`;
-    throw new FuxError(`${this.label}:\n  ` + shown.join("\n  ") + tail);
+    throw new FoxxError(`${this.label}:\n  ` + shown.join("\n  ") + tail);
   }
 }
 
@@ -341,21 +341,21 @@ function read(c, data, table, key, check) {
 function rejectConflictMarkers(label, text) {
   for (const marker of ["<<<<<<< ", "=======\n", ">>>>>>> "]) {
     if (text.includes(marker)) {
-      throw new FuxError(
+      throw new FoxxError(
         `${label}: unresolved merge conflict — the file still carries conflict markers. ` +
-        "Resolve it by hand and keep one side; fux never rewrites this file",
+        "Resolve it by hand and keep one side; foxx never rewrites this file",
       );
     }
   }
 }
 
-/** Read `.fux/config/tune.toml` — every key required.
+/** Read `.foxx/config/tune.toml` — every key required.
  *
  * `enabled=false` is `--no-tune`: the consumer's file is not read at all and
  * the packaged template is read in its place (SR-TUNE decision 11; L12
  * decision 7). */
 export function loadTune(root, { enabled }) {
-  if (enabled !== true && enabled !== false) throw new FuxError("loadTune: `enabled` is required");
+  if (enabled !== true && enabled !== false) throw new FoxxError("loadTune: `enabled` is required");
   if (!enabled) return resolve(parseToml(TEMPLATE_TEXT, TEMPLATE_LABEL), TEMPLATE_LABEL);
 
   const path = join(root, TUNE_NAME);
@@ -365,9 +365,9 @@ export function loadTune(root, { enabled }) {
     if (!statSync(path).isFile()) throw new Error("not a file");
     raw = readFileSync(path, "utf8");
   } catch {
-    throw new FuxError(
-      `${label} is missing - \`fux setup\` writes it, and \`fux doctor --fix\` ` +
-      "restores a deleted one. fux holds no copy of its values in code",
+    throw new FoxxError(
+      `${label} is missing - \`foxx setup\` writes it, and \`foxx doctor --fix\` ` +
+      "restores a deleted one. foxx holds no copy of its values in code",
     );
   }
   if (raw.startsWith(BOM)) raw = raw.slice(BOM.length);
@@ -378,7 +378,7 @@ export function loadTune(root, { enabled }) {
 }
 
 /** `section_weight > 0` needs the plane it reads (W-274, SR-SECTIONS d11) —
- *  `tune.py`'s `_require_section_records`. With `fux.toml [index]
+ *  `tune.py`'s `_require_section_records`. With `foxx.toml [index]
  *  section_records = false` ingest builds no plane, and a weight that read
  *  nothing would be a silent zero. Reads that one key only. */
 function requireSectionRecords(root, sectionWeight) {
@@ -388,27 +388,27 @@ function requireSectionRecords(root, sectionWeight) {
   try {
     data = parseToml(readFileSync(path, "utf8"), path);
   } catch (err) {
-    if (err instanceof FuxError) throw err;
-    throw new FuxError(`${path}: cannot read [index] section_records (${err.message})`);
+    if (err instanceof FoxxError) throw err;
+    throw new FoxxError(`${path}: cannot read [index] section_records (${err.message})`);
   }
   const value = data?.index?.section_records;
   if (value === undefined) {
-    throw new FuxError(
-      `${path}: [index] section_records is missing - \`fux doctor --fix\` writes every ` +
-      "missing key from the template `fux setup` uses",
+    throw new FoxxError(
+      `${path}: [index] section_records is missing - \`foxx doctor --fix\` writes every ` +
+      "missing key from the template `foxx setup` uses",
     );
   }
   if (typeof value !== "boolean") {
-    throw new FuxError(
+    throw new FoxxError(
       `${path}: [index] section_records must be true or false (got ${JSON.stringify(value)}). ` +
-      "false indexes whole documents only; true adds the section plane (.fux/index/sections/)",
+      "false indexes whole documents only; true adds the section plane (.foxx/index/sections/)",
     );
   }
   if (!value) {
-    throw new FuxError(
+    throw new FoxxError(
       `${root}/${TUNE_NAME}: [ranking] section_weight > 0 reads the section plane, but ` +
       `${path} [index] section_records = false, so ingest builds none. Set ` +
-      "section_records = true and run `fux ingest --full`, or set section_weight = 0.0",
+      "section_records = true and run `foxx ingest --full`, or set section_weight = 0.0",
     );
   }
 }
@@ -416,7 +416,7 @@ function requireSectionRecords(root, sectionWeight) {
 /** Validate a parsed tune file and build the `Tune` — or throw, naming every fault. */
 function resolve(data, label) {
   if (has(data, "dense")) {
-    throw new FuxError(
+    throw new FoxxError(
       `${label}: [dense] was REMOVED on 2026-08-25 along with the embedding model, ` +
       "the committed per-chunk vectors and `ask --hybrid`. The lane never earned " +
       "its cost -- DENSE-CHUNK measured 0 fixed / 2 broken at every setting that " +
@@ -427,7 +427,7 @@ function resolve(data, label) {
 
   const unknownTables = Object.keys(data).filter((k) => !(k in SCHEMA));
   if (unknownTables.length) {
-    throw new FuxError(
+    throw new FoxxError(
       `${label}: unknown table(s) ${JSON.stringify(unknownTables.sort())} — ` +
       `known: ${JSON.stringify(Object.keys(SCHEMA).sort())}. ` +
       "The key set is closed on purpose: this is the one file that can change " +
@@ -437,30 +437,30 @@ function resolve(data, label) {
   }
   for (const [name, value] of Object.entries(data)) {
     if (value === null || typeof value !== "object" || Array.isArray(value)) {
-      throw new FuxError(`${label}: \`${name}\` must be a table (a \`[${name}]\` section), not a bare key`);
+      throw new FoxxError(`${label}: \`${name}\` must be a table (a \`[${name}]\` section), not a bare key`);
     }
     if (OPEN_TABLES.has(name)) continue;
     const unknownKeys = Object.keys(value).filter((k) => !SCHEMA[name].includes(k));
     if (unknownKeys.length) {
-      // A key fux removed is named as removed. Sorted so two removed keys in
+      // A key foxx removed is named as removed. Sorted so two removed keys in
       // one table report the same one every run (L4 reaches errors too).
       const removed = unknownKeys.filter((k) => REMOVED_KEYS.has(`${name}.${k}`)).sort();
       if (removed.length) {
-        throw new FuxError(
+        throw new FoxxError(
           `${label}: [${name}] \`${removed[0]}\` ${REMOVED_KEYS.get(`${name}.${removed[0]}`)}`,
         );
       }
       const renamed = unknownKeys.filter((k) => LEGACY_FIELD_KEYS.has(k)).sort();
       if (name === "bm25f" && renamed.length) {
         const pairs = renamed.map((k) => `\`${k}\` -> \`${LEGACY_FIELD_KEYS.get(k)}\``).join(", ");
-        throw new FuxError(
+        throw new FoxxError(
           `${label}: [bm25f] field weights lost the \`_weight\` suffix in ` +
           `v2.0.0-alpha.2 -- rename ${pairs}. Inside a table already named ` +
           "`bm25f` the suffix was noise, and `k1`/`b` never carried one. " +
           "`[ranking]` is unchanged and keeps its suffixes.",
         );
       }
-      throw new FuxError(
+      throw new FoxxError(
         `${label}: [${name}] has unknown key(s) ${JSON.stringify(unknownKeys.sort())} — ` +
         `known: ${JSON.stringify(SCHEMA[name])}`,
       );
@@ -474,7 +474,7 @@ function resolve(data, label) {
     k1: r("bm25f", "k1", positive),
     b: r("bm25f", "b", fraction),
     // Zero is legal for a field weight and means *ignore this field* — a
-    // ranking choice, not the source exclusion `.fux/sources/` owns.
+    // ranking choice, not the source exclusion `.foxx/sources/` owns.
     fieldWeights: FIELD_KEYS.map((key) => r("bm25f", key, nonNegative)),
     anchorWeight: r("bm25f", "anchor", nonNegative),
     rerankWeight: r("ranking", "rerank_weight", nonNegative),
@@ -544,8 +544,8 @@ function resolve(data, label) {
     if (value === 0) {
       c.add(
         `[priority] "${entry}" is zero, which means EXCLUDE — and exclusion ` +
-        "already has homes of its own: a line in .fux/.fuxignore for a document " +
-        "that is never indexed, or an `off:` entry in .fux/sources.yaml for one " +
+        "already has homes of its own: a line in .foxx/.foxxignore for a document " +
+        "that is never indexed, or an `off:` entry in .foxx/sources.yaml for one " +
         "that stays indexed and is never shown. " +
         "Two ways to do one thing is how they drift apart",
       );
@@ -567,7 +567,7 @@ function resolve(data, label) {
       c.add(
         `[doctype] "${pattern}" must be one of ${repr([...types].sort(cmpCodePoints))} ` +
         `(got ${repr(kind)}) — the types an intent cue can prefer ` +
-        "(src/fux/constants.toml [intent.type])",
+        "(src/foxx/constants.toml [intent.type])",
       );
       continue;
     }

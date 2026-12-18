@@ -14,7 +14,7 @@ status: frozen
 
 ## What is being asked
 
-**When fux is already confident in its first answer, does borrowing ten words
+**When foxx is already confident in its first answer, does borrowing ten words
 from that answer's neighbours move a right document to rank 1 without costing
 any question that was already right?** RM3 failed twice on `set-2-u`, both times
 on **drift** ([`2026-09-23-rm3`](../2026-09-23-rm3/VERDICT.md),
@@ -68,7 +68,7 @@ decides a choice the ruling left open; it is not evidence that either passes.
 
 ## The mechanism, fixed before the build
 
-**Reused from the removed code** (`src/fux/query/rm3.py` and
+**Reused from the removed code** (`src/foxx/query/rm3.py` and
 `node/src/query/rm3.mjs` at `363a8b8c^`), with the gate added:
 
 | | value | why |
@@ -85,8 +85,8 @@ decides a choice the ruling left open; it is not evidence that either passes.
 | no new term | if the feedback adds no hash, **the first pass is the answer** | nothing to expand |
 | the answer | the second pass: the same pipeline with the stacked expansion. **The band and `--why` describe the second pass**, the list the reader is shown (SR-CONFIDENCE's rule, as in 2026-09-23) | |
 | `--why` | a derivation-level `rm3` entry `{gate: "grounded", weight, terms}` **when the gate fired**; absent otherwise | W-237 step 3 |
-| `fux lexical` | **forces `rm3_weight = 0.0`**, both readers ([SR-CLI](../../../records/0101_cli-surface.md) d12) | the frozen baseline is the words the user typed |
-| the two counts | `FB_DOCS = 10`, `FB_TERMS = 10` are **fixed engine values** in `src/fux/constants.toml`, not keys ([L12](../../../records/0014_LAW-12-values-live-in-config.md)) | a second tunable would be a second lever |
+| `foxx lexical` | **forces `rm3_weight = 0.0`**, both readers ([SR-CLI](../../../records/0101_cli-surface.md) d12) | the frozen baseline is the words the user typed |
+| the two counts | `FB_DOCS = 10`, `FB_TERMS = 10` are **fixed engine values** in `src/foxx/constants.toml`, not keys ([L12](../../../records/0014_LAW-12-values-live-in-config.md)) | a second tunable would be a second lever |
 | Node | `node/` runs the same gate and the same RM1 in the same change; scan = accelerator at every arm value | the differential law |
 
 **Held for every arm:** the corpus, the index (no re-ingest), the questions, and
@@ -104,15 +104,15 @@ build's ([SR-RS](../../../records/0133_predictions.md) d21c).
 
 🔴 **One copy, never the rung itself.**
 
-1. `cp -a fux-lab/corpora/golden/rung-01000` → `fux-lab/arms/runs/rg-base/rung-01000`.
+1. `cp -a foxx-lab/corpora/golden/rung-01000` → `foxx-lab/arms/runs/rg-base/rung-01000`.
 2. Add `[cli] progress_threshold = 200` to the copy's `output.toml`, the
-   template's value, because `fux doctor` since W-239 reads that key and so
-   **cannot run to write it** on a rung made before W-239. Then `fux doctor --fix`
+   template's value, because `foxx doctor` since W-239 reads that key and so
+   **cannot run to write it** on a rung made before W-239. Then `foxx doctor --fix`
    with the build's engine, which writes every other missing key from the
    template, `rm3_weight = 0.0` among them. The report records the diff.
 3. `cp -a` the base once per arm to `arms/runs/rg-<w>/rung-01000`, and change only
    the `rm3_weight` line.
-4. `golden_run.py --sets 4-claude --arm rg-<w>` per arm. Existing `fux-lab`
+4. `golden_run.py --sets 4-claude --arm rg-<w>` per arm. Existing `foxx-lab`
    directories are neither modified nor deleted.
 
 ## The data
@@ -146,7 +146,7 @@ defect, never as a result.
 ## Precondition — the precheck and the pool
 
 **Precheck, run before this file was written** (no treatment exists): a fresh
-copy of `rung-01000`, the shipped template tune via `fux doctor --fix`, the
+copy of `rung-01000`, the shipped template tune via `foxx doctor --fix`, the
 **pre-build** engine at `ee00d0cd`. [`evidence/same_ranking.py`](evidence/same_ranking.py)
 against the 2026-09-27 capture:
 
@@ -231,12 +231,12 @@ tagged and untagged; `hit@10` in both arms; headroom from the baseline arm
 6. **Re-score `set-2-u` for RM3**, or compare with either filed RM3 run as an arm.
 7. **Open, read or be handed an answer key**, or invoke `score.py`. L11.
 8. **Edit or re-ingest the ladder rung in place**, or modify any existing
-   `fux-lab` directory. A copy only.
+   `foxx-lab` directory. A copy only.
 
 ## If it passes
 
 The first clearing value ships as the `[ranking] rm3_weight` default in the
-template `fux setup` writes, with [SR-EXPAND](../../../records/0149_expand.md),
+template `foxx setup` writes, with [SR-EXPAND](../../../records/0149_expand.md),
 [SR-TUNE](../../../records/0135_tuning.md) and
 [SR-CONFIDENCE](../../../records/0141_confidence.md) amended **in the same
 change**, byte equality across scan, accelerator, the Node reader and the bundle,

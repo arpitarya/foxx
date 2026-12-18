@@ -15,10 +15,10 @@ from pathlib import Path
 
 import pytest
 
-from fux.acquire import pii
+from foxx.acquire import pii
 from l12_fixtures import write_config, write_dirs
 
-SRC = Path(__file__).resolve().parents[2] / "src" / "fux" / "ingest" / "run.py"
+SRC = Path(__file__).resolve().parents[2] / "src" / "foxx" / "ingest" / "run.py"
 
 
 def _source() -> str:
@@ -29,7 +29,7 @@ def _source() -> str:
 
 
 def test_redaction_happens_AFTER_the_shas_are_computed():
-    """The sha fingerprints the source, not fux's redacted view of it."""
+    """The sha fingerprints the source, not foxx's redacted view of it."""
     text = _source()
     sha_line = text.index("file_shas = {")
     redact_line = text.index("pii_mod.redact(")
@@ -136,7 +136,7 @@ def test_the_enrichment_body_is_redacted_before_it_becomes_ctx():
     body = body[: body.index("\n#: How often the cooperative stop")]
     assert "pii_mod.redact(" in body, (
         "_enrichment_for no longer redacts — enrichment prose reaches ctx, and "
-        "therefore .fux/index/, unredacted"
+        "therefore .foxx/index/, unredacted"
     )
 
 
@@ -154,7 +154,7 @@ def test_the_enrichment_sha_is_never_recomputed_from_redacted_text():
 
 
 def test_the_acquired_plane_is_never_redacted():
-    """`.fux/acquired/` must stay the exact bytes the source returned.
+    """`.foxx/acquired/` must stay the exact bytes the source returned.
 
     SR-URL-FRESHNESS decision 6 compares an ingest-time sha against a
     verify-time one built from these bytes. Redacting them makes `as-ingested`
@@ -170,21 +170,21 @@ def test_the_acquired_plane_is_never_redacted():
 
 
 def test_an_empty_ruleset_writes_no_state(tmp_path):
-    from fux.ingest.run import _record_pii_digest
+    from foxx.ingest.run import _record_pii_digest
 
     _record_pii_digest(tmp_path, ())
-    assert not (tmp_path / ".fux" / "runtime" / "pii-digest").exists()
+    assert not (tmp_path / ".foxx" / "runtime" / "pii-digest").exists()
 
 
 def test_the_first_run_with_rules_reports_moved(tmp_path):
-    from fux.ingest.run import _pii_ruleset_moved
+    from foxx.ingest.run import _pii_ruleset_moved
 
     rules = pii.parse({"rule": [{"name": "e", "pattern": "a+"}]}, origin="<t>")
     assert _pii_ruleset_moved(tmp_path, rules) is True
 
 
 def test_an_unchanged_ruleset_reports_NOT_moved(tmp_path):
-    from fux.ingest.run import _pii_ruleset_moved, _record_pii_digest
+    from foxx.ingest.run import _pii_ruleset_moved, _record_pii_digest
 
     rules = pii.parse({"rule": [{"name": "e", "pattern": "a+"}]}, origin="<t>")
     _record_pii_digest(tmp_path, rules)
@@ -199,19 +199,19 @@ def test_asking_does_not_record(tmp_path):
     next delta run reused terms built under the old one, forever. Asking twice
     must give the same answer until somebody records it.
     """
-    from fux.ingest.run import _pii_ruleset_moved, _record_pii_digest
+    from foxx.ingest.run import _pii_ruleset_moved, _record_pii_digest
 
     rules = pii.parse({"rule": [{"name": "e", "pattern": "a+"}]}, origin="<t>")
     assert _pii_ruleset_moved(tmp_path, rules) is True
     assert _pii_ruleset_moved(tmp_path, rules) is True
-    assert not (tmp_path / ".fux" / "runtime" / "pii-digest").exists()
+    assert not (tmp_path / ".foxx" / "runtime" / "pii-digest").exists()
     _record_pii_digest(tmp_path, rules)
     assert _pii_ruleset_moved(tmp_path, rules) is False
 
 
 def test_editing_a_rule_reports_moved_again(tmp_path):
     """The whole point: bytes did not change, but what should be indexed did."""
-    from fux.ingest.run import _pii_ruleset_moved, _record_pii_digest
+    from foxx.ingest.run import _pii_ruleset_moved, _record_pii_digest
 
     first = pii.parse({"rule": [{"name": "e", "pattern": "a+"}]}, origin="<t>")
     _record_pii_digest(tmp_path, first)
@@ -220,55 +220,55 @@ def test_editing_a_rule_reports_moved_again(tmp_path):
 
 
 def test_removing_every_rule_reports_moved_and_clears_the_state(tmp_path):
-    from fux.ingest.run import _pii_ruleset_moved, _record_pii_digest
+    from foxx.ingest.run import _pii_ruleset_moved, _record_pii_digest
 
     rules = pii.parse({"rule": [{"name": "e", "pattern": "a+"}]}, origin="<t>")
     _record_pii_digest(tmp_path, rules)
     assert _pii_ruleset_moved(tmp_path, ()) is True
     _record_pii_digest(tmp_path, ())
-    assert not (tmp_path / ".fux" / "runtime" / "pii-digest").exists()
+    assert not (tmp_path / ".foxx" / "runtime" / "pii-digest").exists()
 
 
 def test_the_digest_lives_under_runtime_which_is_gitignored():
-    from fux.store import fuxdir
+    from foxx.store import foxxdir
 
-    assert "runtime" in fuxdir.DERIVED
-    assert "runtime/" in fuxdir._GITIGNORE
+    assert "runtime" in foxxdir.DERIVED
+    assert "runtime/" in foxxdir._GITIGNORE
 
 
 # -- the layout declares it -------------------------------------------------
 
 
 def test_pii_toml_is_a_declared_committed_file():
-    from fux.store import fuxdir
+    from foxx.store import foxxdir
 
     # W-295: the eight policy files are one declared directory, not eight files.
-    assert "config" in fuxdir.COMMITTED
-    assert "config" in fuxdir.DECLARED
-    assert "pii.toml" not in fuxdir.DECLARED
+    assert "config" in foxxdir.COMMITTED
+    assert "config" in foxxdir.DECLARED
+    assert "pii.toml" not in foxxdir.DECLARED
 
 
 def test_the_generated_readme_says_index_only():
-    from fux.store import fuxdir
+    from foxx.store import foxxdir
 
-    row = next(l for l in fuxdir._readme().splitlines() if "`config/`" in l)
+    row = next(l for l in foxxdir._readme().splitlines() if "`config/`" in l)
     assert "ONLY" in row
 
 
 def test_ingest_refuses_a_repo_with_no_pii_file(tmp_path):
     """SR-PII decision 17's second layer: a library caller never reaches the CLI gate."""
-    from fux.errors import FuxError
-    from fux.ingest.run import run
+    from foxx.errors import FoxxError
+    from foxx.ingest.run import run
 
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
     write_dirs(tmp_path, "docs\n")
     (tmp_path / "docs").mkdir()
     (tmp_path / "docs" / "a.md").write_text("# a\n\nmail a@b.com\n", encoding="utf-8")
     write_config(tmp_path)  # every OTHER file present, so pii.toml is the one missing
-    with pytest.raises(FuxError, match="pii.toml is missing"):
+    with pytest.raises(FoxxError, match="pii.toml is missing"):
         run(tmp_path, refresh_urls=False, full=False)
-    assert not (tmp_path / ".fux" / "index").exists() or not any(
-        (tmp_path / ".fux" / "index").iterdir()
+    assert not (tmp_path / ".foxx" / "index").exists() or not any(
+        (tmp_path / ".foxx" / "index").iterdir()
     ), "nothing may reach the committed index before the refusal"
 
 
@@ -278,7 +278,7 @@ def test_ingest_refuses_a_repo_with_no_pii_file(tmp_path):
 def _repo_with_rule(tmp_path, files: dict[str, str]):
     """A minimal repo with one email rule, ready to ingest."""
     write_dirs(tmp_path, "docs\n")
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
     (config_file(tmp_path, "pii")).write_text(
         "[[rule]]\nname = 'email'\npattern = '[\\w.]+@[\\w.]+\\.\\w+'\n"
         "replacement = '[PII:email]'\n",
@@ -298,8 +298,8 @@ def test_a_frontmatter_title_is_redacted_like_the_body(tmp_path):
     plain text, in the committed record — because `_title` prefers
     `meta["title"]` and only the body was ever redacted.
     """
-    from fux import store
-    from fux.ingest.run import run
+    from foxx import store
+    from foxx.ingest.run import run
 
     _repo_with_rule(
         tmp_path,
@@ -318,13 +318,13 @@ def test_a_frontmatter_title_is_redacted_like_the_body(tmp_path):
 def test_a_path_that_matches_a_rule_is_reported_because_it_cannot_be_redacted(tmp_path, capsys):
     """The one leak this plane can only report.
 
-    `loc` is the address `fux answer` fetches with and `id` is the key the index
+    `loc` is the address `foxx answer` fetches with and `id` is the key the index
     is sorted and diffed on. Rewriting either makes the document unreachable, so
     the answer is a note on stderr — silence would leave a real leak looking
     exactly like a clean run.
     """
-    from fux import store
-    from fux.ingest.run import run
+    from foxx import store
+    from foxx.ingest.run import run
 
     _repo_with_rule(tmp_path, {"docs/contact-john.doe@acme.example.md": "# Notes\n\nplain\n"})
     run(tmp_path, refresh_urls=False, full=False)
@@ -339,7 +339,7 @@ def test_a_path_that_matches_a_rule_is_reported_because_it_cannot_be_redacted(tm
 
 def test_a_clean_corpus_says_nothing_about_paths(tmp_path, capsys):
     """The note must fire on a match, never on every ingest with rules loaded."""
-    from fux.ingest.run import run
+    from foxx.ingest.run import run
 
     _repo_with_rule(tmp_path, {"docs/a.md": "# A\n\nplain body\n"})
     run(tmp_path, refresh_urls=False, full=False)

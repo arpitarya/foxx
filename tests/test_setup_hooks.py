@@ -1,4 +1,4 @@
-"""W-291: `fux setup` installs the git hooks through the one installer `fux hooks` uses.
+"""W-291: `foxx setup` installs the git hooks through the one installer `foxx hooks` uses.
 
 Every repo here is a scratch `git init` under `tmp_path` — never this repo.
 """
@@ -10,9 +10,9 @@ from pathlib import Path
 
 import pytest
 
-from fux import setup as setup_mod
-from fux.cli import main
-from fux.maintain import hooks as hooks_mod
+from foxx import setup as setup_mod
+from foxx.cli import main
+from foxx.maintain import hooks as hooks_mod
 
 NAMES = ("post-commit", "post-merge", "post-checkout")
 
@@ -33,11 +33,11 @@ def test_setup_installs_the_hooks_and_announces_gitattributes(tmp_path, monkeypa
     assert main(["setup", "--no-agents"]) == 0
     out = capsys.readouterr().out
     assert all(_hook(root, n).exists() and hooks_mod.MARKER in _hook(root, n).read_text() for n in NAMES)
-    assert "merge=fux-index" in (root / ".gitattributes").read_text()
-    assert ".gitattributes" in out and "OUTSIDE .fux/" in out
+    assert "merge=foxx-index" in (root / ".gitattributes").read_text()
+    assert ".gitattributes" in out and "OUTSIDE .foxx/" in out
 
 
-def test_setup_runs_the_same_installer_as_fux_hooks(tmp_path, monkeypatch):
+def test_setup_runs_the_same_installer_as_foxx_hooks(tmp_path, monkeypatch):
     root = _repo(tmp_path)
     monkeypatch.chdir(root)
     calls = []
@@ -59,7 +59,7 @@ def test_no_git_repository_is_one_line_and_exit_zero(tmp_path, monkeypatch, caps
     (tmp_path / "docs").mkdir()
     monkeypatch.chdir(tmp_path)
     assert main(["setup", "--no-agents"]) == 0
-    assert "no git repository - run `fux hooks` after `git init`" in capsys.readouterr().out
+    assert "no git repository - run `foxx hooks` after `git init`" in capsys.readouterr().out
     assert not (tmp_path / ".gitattributes").exists()
 
 
@@ -86,11 +86,11 @@ def test_a_second_setup_changes_nothing_but_repins_our_own(tmp_path, monkeypatch
     out = capsys.readouterr().out
     assert {n: _hook(root, n).read_bytes() for n in NAMES} == before
     assert (root / ".gitattributes").read_bytes() == attributes
-    assert "OUTSIDE .fux/" not in out
+    assert "OUTSIDE .foxx/" not in out
 
 
 def test_setup_never_starts_the_daemon(tmp_path, monkeypatch):
-    from fux.maintain import daemon as daemon_mod
+    from foxx.maintain import daemon as daemon_mod
 
     root = _repo(tmp_path)
     monkeypatch.chdir(root)

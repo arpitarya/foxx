@@ -1,0 +1,70 @@
+# .foxx/config/plugins.toml -- the packages this repository's index needs (SR-PLUGINS).
+#
+# Committed. Only foxx itself is mandatory; every decoder and fetcher package
+# runs only when declared here, at exactly this version and digest. An
+# installed package nobody declared is never loaded. A declared package that
+# is missing or differs stops foxx with the install line -- two machines on
+# one repository never build different indexes.
+#
+# `foxx setup` proposes rows from your sources; `foxx setup --pin` re-pins every
+# row from what is installed, after an upgrade.
+
+[[package]]
+name = "foxx-decoder-config"
+version = "5.1.1"
+digest = "sha256:c0b02ffe6db83065cab210c1687372f89d17b9f40404ea2a08190f529eef31ab"
+
+[[package]]
+name = "foxx-decoder-html"
+version = "5.1.1"
+digest = "sha256:0bc66260fc74589eb5021fb1d984bef580f62b22108a59863c8f3839aefb4759"
+
+[[package]]
+name = "foxx-decoder-image"
+version = "5.1.1"
+digest = "sha256:35c9c7b7bccbf994d8ca6e4e1a93189bfdc6d8780f6c771c7fca77b4cc6630c9"
+
+[[package]]
+name = "foxx-decoder-json"
+version = "5.1.1"
+digest = "sha256:c695c035c101ef007762bd21492e488b53ceb0f3ab8caf9d3f2a3de492516e61"
+
+[[package]]
+name = "foxx-decoder-mail"
+version = "5.1.1"
+digest = "sha256:975670d297120c9a618100ad30aa7aab4772bc019aff3f77ff3cf7fad8ecfbd1"
+
+[[package]]
+name = "foxx-decoder-office"
+version = "5.1.1"
+digest = "sha256:297944cfb2f97e26c74670514c1e473362da271e89491d4e3d8edfa6b2f978ab"
+
+[[package]]
+name = "foxx-decoder-pdf"
+version = "5.1.1"
+digest = "sha256:c5ed6e09c4aac3dae1fb3ef841d8e861319403af34f3f10f938d3765629589f7"
+
+[[package]]
+name = "foxx-decoder-sheet"
+version = "5.1.1"
+digest = "sha256:9465057f01d5c4bcb0fe45b006b8aa2cf37d6bd85146903c065d128a7171af79"
+
+[[package]]
+name = "foxx-decoder-svg"
+version = "5.1.1"
+digest = "sha256:9a1cfe72d74de113edf58cb9e3249f323fa37bf3a9b49151622b82b05354e6bb"
+
+[[package]]
+name = "foxx-extension-table"
+version = "5.1.1"
+digest = "sha256:71a73737d013623430aec919d9df9bc840347f89951e6d5694343849a26b45c2"
+
+[[package]]
+name = "foxx-fetcher-cdp"
+version = "5.1.1"
+digest = "sha256:fb40d543f96871d29cd969429ccfb66c28fa823ca1046c29f8114c2a68c741e1"
+
+[[package]]
+name = "foxx-fetcher-http"
+version = "5.1.1"
+digest = "sha256:f848a9a969bb1e1850ffc84b104fa9bf95fe817b60d8eb659a64d6b3f138cf4d"

@@ -1,4 +1,4 @@
-"""The L12 scanner — every literal value in `src/fux/**` and `node/src/**`.
+"""The L12 scanner — every literal value in `src/foxx/**` and `node/src/**`.
 
 [SR-LAW-12](../records/0014_LAW-12-values-live-in-config.md) §Veto condition
 names this: *one AST-based test (Python `ast`; a tokenizer pass over `.mjs`)
@@ -18,7 +18,7 @@ reviewed.
 | `param` | a parameter default that is a literal (`None` is decision 6's sentinel) |
 | `get` | `.get(key, <literal>)` — a fallback, unless it is an identity |
 | `inline` | a number inside a function body other than `0`, `1`, `-1` |
-| `path` | a path-like string inside a function body (`.fux/…`, `*.json`) |
+| `path` | a path-like string inside a function body (`.foxx/…`, `*.json`) |
 
 What is exempt **mechanically**, because decision 6 names it and no reviewer
 could decide it differently: docstrings; dunder names; `None`; a value built by
@@ -38,14 +38,14 @@ from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PY_ROOT = ROOT / "src" / "fux"
+PY_ROOT = ROOT / "src" / "foxx"
 NODE_ROOT = ROOT / "node" / "src"
 
 #: SR-LAW-12 decision 5 — the only exempt places under the two scanned trees.
 PY_EXEMPT = ("setup.py", "templates/")
 
 _PATHLIKE = re.compile(
-    r"^(\.fux(/.*)?|[\w*.-]+\.(json|jsonl|toml|tsv|mjs|lock|pid|status|stop)|[\w.-]+/[\w./*-]+)$"
+    r"^(\.foxx(/.*)?|[\w*.-]+\.(json|jsonl|toml|tsv|mjs|lock|pid|status|stop)|[\w.-]+/[\w./*-]+)$"
 )
 
 
@@ -485,10 +485,10 @@ def python_files() -> list[Path]:
             continue
         out.append(p)
     # W-289 phase 2: the decoder and extension packages are engine code that
-    # moved out of `src/fux/decode/`, and L12 binds them exactly as it did
+    # moved out of `src/foxx/decode/`, and L12 binds them exactly as it did
     # there. The fetcher packages are not scanned — they were `templates/`,
     # the consumer-readable source L12 exempts, before they were packages.
-    for pattern in ("fux-decoder-*/src/**/*.py", "fux-extension-*/src/**/*.py"):
+    for pattern in ("foxx-decoder-*/src/**/*.py", "foxx-extension-*/src/**/*.py"):
         out.extend(p for p in sorted((ROOT / "packages").glob(pattern)) if "__pycache__" not in p.parts)
     return out
 

@@ -1,4 +1,4 @@
-"""`.fux/config/output.toml` — three roots, one precedence chain, no silent fallback.
+"""`.foxx/config/output.toml` — three roots, one precedence chain, no silent fallback.
 
 **What these tests guard is the boundary, not the parsing.** A rendering file
 that can quietly change a ranking is the failure mode; every other assertion
@@ -13,8 +13,8 @@ from __future__ import annotations
 
 import pytest
 
-from fux.errors import FuxError
-from fux.output_config import (
+from foxx.errors import FoxxError
+from foxx.output_config import (
     CLI_VERBS,
     MCP_KEYS,
     OUTPUT_NAME,
@@ -32,7 +32,7 @@ DEFAULT_OUTPUT = template()
 
 
 def write(root, body: str):
-    (root / ".fux" / "config").mkdir(parents=True, exist_ok=True)
+    (root / ".foxx" / "config").mkdir(parents=True, exist_ok=True)
     (root / OUTPUT_NAME).write_text(body, encoding="utf-8")
     return root
 
@@ -43,23 +43,23 @@ def write(root, body: str):
 
 
 def test_absent_file_is_an_error_that_names_it(tmp_path):
-    """L12 decision 3: fux holds no copy of these values in code, so a repo with
-    no `.fux/config/output.toml` stops, naming the file and `fux doctor --fix`."""
-    with pytest.raises(FuxError, match=r"output\.toml is missing") as exc:
+    """L12 decision 3: foxx holds no copy of these values in code, so a repo with
+    no `.foxx/config/output.toml` stops, naming the file and `foxx doctor --fix`."""
+    with pytest.raises(FoxxError, match=r"output\.toml is missing") as exc:
         load(tmp_path, enabled=True)
-    assert "fux doctor --fix" in str(exc.value)
+    assert "foxx doctor --fix" in str(exc.value)
 
 
 def test_a_present_but_incomplete_file_still_raises(tmp_path):
     """A file that IS in effect and does not set a key the verb resolves."""
     write(tmp_path, "[cli]\nband = true\n")
     cfg = load(tmp_path, enabled=True)
-    with pytest.raises(FuxError, match=r"\[cli\] top is missing"):
+    with pytest.raises(FoxxError, match=r"\[cli\] top is missing"):
         cfg.resolve("ask", "top", as_json=False)
 
 
 def test_no_output_config_reads_the_template(tmp_path):
-    """`--no-output-config` reads what `fux setup` would write (L12 decision 7)."""
+    """`--no-output-config` reads what `foxx setup` would write (L12 decision 7)."""
     cfg = load(tmp_path, enabled=False)
     assert cfg.resolve("ask", "top", as_json=False) == template().resolve("ask", "top", as_json=False)
     assert load(None, enabled=True).resolve("ask", "top", as_json=False) == cfg.resolve("ask", "top", as_json=False)
@@ -68,14 +68,14 @@ def test_no_output_config_reads_the_template(tmp_path):
 def test_empty_file_loads_but_every_key_still_errors(tmp_path):
     write(tmp_path, "")
     cfg = load(tmp_path, enabled=True)
-    with pytest.raises(FuxError, match=r"\[cli\] top is missing"):
+    with pytest.raises(FoxxError, match=r"\[cli\] top is missing"):
         cfg.resolve("ask", "top", as_json=False)
 
 
 def test_all_commented_is_the_same_as_empty(tmp_path):
     write(tmp_path, "# [cli]\n# top = 9\n")
     cfg = load(tmp_path, enabled=True)
-    with pytest.raises(FuxError, match=r"\[cli\] top is missing"):
+    with pytest.raises(FoxxError, match=r"\[cli\] top is missing"):
         cfg.resolve("ask", "top", as_json=False)
 
 
@@ -140,7 +140,7 @@ def test_shared_table_reaches_a_verb_only_where_it_declares_the_key(tmp_path):
     write(tmp_path, "[cli]\nband = true\n\n[cli.json]\nenabled = false\n")
     cfg = load(tmp_path, enabled=True)
     assert cfg.resolve("ask", "band", as_json=False) is True
-    with pytest.raises(FuxError, match="not an output key for `doctor`"):
+    with pytest.raises(FoxxError, match="not an output key for `doctor`"):
         cfg.resolve("doctor", "band", as_json=False)
 
 
@@ -197,13 +197,13 @@ def test_resolve_json_per_verb_overrides_global(tmp_path):
 
 def test_resolve_json_raises_when_unset(tmp_path):
     write(tmp_path, "[cli]\nband = true\n")
-    with pytest.raises(FuxError, match=r"\[cli.json\] enabled is missing"):
+    with pytest.raises(FoxxError, match=r"\[cli.json\] enabled is missing"):
         load(tmp_path, enabled=True).resolve_json("ask")
 
 
 def test_resolve_json_rejects_an_unknown_verb(tmp_path):
     write(tmp_path, "[cli.json]\nenabled = false\n")
-    with pytest.raises(FuxError, match="no output defaults are declared"):
+    with pytest.raises(FoxxError, match="no output defaults are declared"):
         load(tmp_path, enabled=True).resolve_json("nosuchverb")
 
 
@@ -214,31 +214,31 @@ def test_resolve_json_rejects_an_unknown_verb(tmp_path):
 
 def test_unknown_table_is_loud(tmp_path):
     write(tmp_path, "[asssk]\ntop = 3\n")
-    with pytest.raises(FuxError, match="unknown table"):
+    with pytest.raises(FoxxError, match="unknown table"):
         load(tmp_path, enabled=True)
 
 
 def test_unknown_verb_subtable_is_loud(tmp_path):
     write(tmp_path, "[cli.asssk]\ntop = 3\n")
-    with pytest.raises(FuxError, match="not a known verb"):
+    with pytest.raises(FoxxError, match="not a known verb"):
         load(tmp_path, enabled=True)
 
 
 def test_unknown_key_is_loud(tmp_path):
     write(tmp_path, "[cli.ask]\ncolour = true\n")
-    with pytest.raises(FuxError, match="unknown key `colour`"):
+    with pytest.raises(FoxxError, match="unknown key `colour`"):
         load(tmp_path, enabled=True)
 
 
 def test_a_key_on_the_wrong_verb_names_the_right_one(tmp_path):
     write(tmp_path, "[cli.find]\nexplain = true\n")
-    with pytest.raises(FuxError, match="is a key of ask, not of `find`"):
+    with pytest.raises(FoxxError, match="is a key of ask, not of `find`"):
         load(tmp_path, enabled=True)
 
 
 def test_a_single_verb_key_is_refused_at_the_shared_level(tmp_path):
     write(tmp_path, "[cli]\nhops = 4\n")
-    with pytest.raises(FuxError, match=r"belongs to one verb only \(path\)"):
+    with pytest.raises(FoxxError, match=r"belongs to one verb only \(path\)"):
         load(tmp_path, enabled=True)
 
 
@@ -246,25 +246,25 @@ def test_a_bare_known_key_names_the_table_it_belongs_in(tmp_path):
     # tomllib parses this as a top-level KEY. Reported as an unknown *table*
     # it sends a reader hunting for a section they never wrote.
     write(tmp_path, "band = true\n")
-    with pytest.raises(FuxError, match=r"`band` is a key, not a table"):
+    with pytest.raises(FoxxError, match=r"`band` is a key, not a table"):
         load(tmp_path, enabled=True)
 
 
 def test_a_bare_unknown_key_says_so(tmp_path):
     write(tmp_path, "colour = true\n")
-    with pytest.raises(FuxError, match="not a known key at all"):
+    with pytest.raises(FoxxError, match="not a known key at all"):
         load(tmp_path, enabled=True)
 
 
 def test_a_root_name_used_as_a_scalar_is_loud(tmp_path):
     write(tmp_path, "cli = 5\n")
-    with pytest.raises(FuxError, match="must be a table"):
+    with pytest.raises(FoxxError, match="must be a table"):
         load(tmp_path, enabled=True)
 
 
 def test_errors_are_collected_not_reported_one_at_a_time(tmp_path):
     write(tmp_path, "[cli.ask]\ncolour = true\nshape = 2\nzoom = 9\n")
-    with pytest.raises(FuxError) as exc:
+    with pytest.raises(FoxxError) as exc:
         load(tmp_path, enabled=True)
     for key in ("colour", "shape", "zoom"):
         assert key in str(exc.value)
@@ -277,13 +277,13 @@ def test_errors_are_collected_not_reported_one_at_a_time(tmp_path):
 
 def test_old_defaults_table_is_named_as_the_old_layout(tmp_path):
     write(tmp_path, "[defaults]\nband = true\n")
-    with pytest.raises(FuxError, match="old layout"):
+    with pytest.raises(FoxxError, match="old layout"):
         load(tmp_path, enabled=True)
 
 
 def test_old_bare_verb_table_is_named_as_the_old_layout(tmp_path):
     write(tmp_path, "[ask]\ntop = 5\n")
-    with pytest.raises(FuxError, match=r"\[ask\] at the top level is the old layout"):
+    with pytest.raises(FoxxError, match=r"\[ask\] at the top level is the old layout"):
         load(tmp_path, enabled=True)
 
 
@@ -294,25 +294,25 @@ def test_old_bare_verb_table_is_named_as_the_old_layout(tmp_path):
 
 def test_top_true_is_refused_and_does_not_mean_one(tmp_path):
     write(tmp_path, "[cli]\ntop = true\n")
-    with pytest.raises(FuxError, match="must be a whole number"):
+    with pytest.raises(FoxxError, match="must be a whole number"):
         load(tmp_path, enabled=True)
 
 
 def test_band_one_is_refused(tmp_path):
     write(tmp_path, "[cli.ask]\nband = 1\n")
-    with pytest.raises(FuxError, match="must be true or false"):
+    with pytest.raises(FoxxError, match="must be true or false"):
         load(tmp_path, enabled=True)
 
 
 def test_top_zero_is_refused_as_broken_not_aggressive(tmp_path):
     write(tmp_path, "[cli]\ntop = 0\n")
-    with pytest.raises(FuxError, match="at least 1"):
+    with pytest.raises(FoxxError, match="at least 1"):
         load(tmp_path, enabled=True)
 
 
 def test_top_float_is_refused(tmp_path):
     write(tmp_path, "[cli]\ntop = 5.5\n")
-    with pytest.raises(FuxError, match="must be a whole number"):
+    with pytest.raises(FoxxError, match="must be a whole number"):
         load(tmp_path, enabled=True)
 
 
@@ -323,13 +323,13 @@ def test_a_large_top_is_allowed_because_it_is_strong_not_broken(tmp_path):
 
 def test_enabled_wrong_type_is_refused(tmp_path):
     write(tmp_path, "[cli.json]\nenabled = 1\n")
-    with pytest.raises(FuxError, match="must be true or false"):
+    with pytest.raises(FoxxError, match="must be true or false"):
         load(tmp_path, enabled=True)
 
 
 def test_enabled_outside_json_is_refused(tmp_path):
     write(tmp_path, "[cli]\nenabled = true\n")
-    with pytest.raises(FuxError, match="only applies inside `\\[cli.json\\]`"):
+    with pytest.raises(FoxxError, match="only applies inside `\\[cli.json\\]`"):
         load(tmp_path, enabled=True)
 
 
@@ -341,7 +341,7 @@ def test_enabled_outside_json_is_refused(tmp_path):
 @pytest.mark.parametrize("key", ["no_tune", "tune", "fast", "scan", "no_progress", "no_output_config"])
 def test_refused_keys_are_named_not_reported_as_unknown(tmp_path, key):
     write(tmp_path, f"[cli.ask]\n{key} = true\n")
-    with pytest.raises(FuxError) as exc:
+    with pytest.raises(FoxxError) as exc:
         load(tmp_path, enabled=True)
     message = str(exc.value)
     assert f"`{key}` is refused" in message
@@ -350,31 +350,31 @@ def test_refused_keys_are_named_not_reported_as_unknown(tmp_path, key):
 
 def test_json_key_is_refused_and_explains_the_rename(tmp_path):
     write(tmp_path, "[cli]\njson = true\n")
-    with pytest.raises(FuxError, match="is spelled `enabled`"):
+    with pytest.raises(FoxxError, match="is spelled `enabled`"):
         load(tmp_path, enabled=True)
 
 
 def test_no_tune_refusal_explains_the_loop(tmp_path):
     write(tmp_path, "[cli]\nno_tune = true\n")
-    with pytest.raises(FuxError, match=r"is it me or the config"):
+    with pytest.raises(FoxxError, match=r"is it me or the config"):
         load(tmp_path, enabled=True)
 
 
 def test_scan_refusal_names_bug_reproduction(tmp_path):
     write(tmp_path, "[cli.ask]\nscan = true\n")
-    with pytest.raises(FuxError, match="reproduced explicitly"):
+    with pytest.raises(FoxxError, match="reproduced explicitly"):
         load(tmp_path, enabled=True)
 
 
 def test_mcp_band_is_refused_by_name_with_the_reason(tmp_path):
     write(tmp_path, "[mcp]\nband = false\n")
-    with pytest.raises(FuxError, match="UNCONDITIONAL"):
+    with pytest.raises(FoxxError, match="UNCONDITIONAL"):
         load(tmp_path, enabled=True)
 
 
 def test_mcp_json_is_refused_by_name(tmp_path):
     write(tmp_path, "[mcp]\njson = true\n")
-    with pytest.raises(FuxError, match="always JSON"):
+    with pytest.raises(FoxxError, match="always JSON"):
         load(tmp_path, enabled=True)
 
 
@@ -385,19 +385,19 @@ def test_mcp_json_is_refused_by_name(tmp_path):
 
 def test_merge_conflict_markers_are_named(tmp_path):
     write(tmp_path, "[cli]\n<<<<<<< HEAD\ntop = 5\n=======\ntop = 9\n>>>>>>> branch\n")
-    with pytest.raises(FuxError, match="merge conflict"):
+    with pytest.raises(FoxxError, match="merge conflict"):
         load(tmp_path, enabled=True)
 
 
 def test_utf8_bom_is_stripped_not_diagnosed(tmp_path):
-    (tmp_path / ".fux" / "config").mkdir(parents=True, exist_ok=True)
+    (tmp_path / ".foxx" / "config").mkdir(parents=True, exist_ok=True)
     (tmp_path / OUTPUT_NAME).write_bytes(b"\xef\xbb\xbf[cli]\ntop = 7\n")
     assert load(tmp_path, enabled=True).resolve("ask", "top", as_json=False) == 7
 
 
 def test_invalid_toml_names_the_file(tmp_path):
     write(tmp_path, "[cli\ntop = 3\n")
-    with pytest.raises(FuxError, match="invalid TOML"):
+    with pytest.raises(FoxxError, match="invalid TOML"):
         load(tmp_path, enabled=True)
 
 
@@ -450,7 +450,7 @@ def test_the_specimen_mentions_every_root(tmp_path):
 
 def test_the_specimen_is_not_commented_out(tmp_path):
     # ⚠ Decision 14, and load-bearing since 2026-08-28: a fully-commented
-    # specimen would break every verb the moment `fux setup` wrote it.
+    # specimen would break every verb the moment `foxx setup` wrote it.
     load(write(tmp_path, specimen()), enabled=True)  # must not raise on load
     assert load(tmp_path, enabled=True).resolve("ask", "band", as_json=False) is False
 
@@ -465,7 +465,7 @@ def test_the_specimen_warns_that_top_bounds_a_reported_signal():
 
 
 def test_the_module_imports_nothing_from_the_maintenance_path():
-    import fux.output_config as mod
+    import foxx.output_config as mod
     from pathlib import Path as _P
 
     source = _P(mod.__file__).read_text(encoding="utf-8")
@@ -477,12 +477,12 @@ def test_the_module_imports_nothing_from_the_maintenance_path():
 
 
 def test_resolve_rejects_an_unknown_verb():
-    with pytest.raises(FuxError, match="no output defaults are declared"):
+    with pytest.raises(FoxxError, match="no output defaults are declared"):
         DEFAULT_OUTPUT.resolve("nosuchverb", "top", as_json=False)
 
 
 def test_resolve_mcp_rejects_an_unknown_key():
-    with pytest.raises(FuxError, match="not an output key for `mcp`"):
+    with pytest.raises(FoxxError, match="not an output key for `mcp`"):
         DEFAULT_OUTPUT.resolve_mcp("band")
 
 
@@ -513,17 +513,17 @@ def test_bypass_resolves_every_verb_and_mcp_key_to_built_in():
 def test_apply_output_defaults_resolves_against_a_real_repo(tmp_path, monkeypatch):
     """⚠ **This test exists because the first build shipped a broken import.**
 
-    `cli._apply_output_defaults` imported `find_root` from `store.fuxdir`,
+    `cli._apply_output_defaults` imported `find_root` from `store.foxxdir`,
     where it does not live — it is in `config`. Every unit test passed,
-    because they monkeypatch `fux.query.find_root` and never reach `cli`'s
-    own import; the failure only appeared on `python -m fux ask` in a real
+    because they monkeypatch `foxx.query.find_root` and never reach `cli`'s
+    own import; the failure only appeared on `python -m foxx ask` in a real
     repo, as an `ImportError` on every single verb.
 
     The guard is to exercise the seam with NO monkeypatching at all.
     """
-    from fux.cli import _apply_output_defaults, build_parser
+    from foxx.cli import _apply_output_defaults, build_parser
 
-    (tmp_path / "fux.toml").write_text("[fux]\nversion = 1\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[foxx]\nversion = 1\n", encoding="utf-8")
     write(
         tmp_path,
         "[cli]\nband = true\ntop = 3\nmax_headings = 3\n\n[cli.ask]\nexplain = false\nsections = true\n"
@@ -542,7 +542,7 @@ def test_apply_output_defaults_resolves_against_a_real_repo(tmp_path, monkeypatc
 def test_apply_output_defaults_survives_outside_a_repo(tmp_path, monkeypatch):
     # `--help`, `--version` and a run from anywhere at all must not be broken
     # by a config file that may not exist.
-    from fux.cli import _apply_output_defaults, build_parser
+    from foxx.cli import _apply_output_defaults, build_parser
 
     monkeypatch.chdir(tmp_path)
     args = build_parser().parse_args(["ask", "rollback"])
@@ -552,36 +552,36 @@ def test_apply_output_defaults_survives_outside_a_repo(tmp_path, monkeypatch):
 
 
 def test_a_malformed_file_still_raises_through_the_cli_seam(tmp_path, monkeypatch):
-    from fux.cli import _apply_output_defaults, build_parser
+    from foxx.cli import _apply_output_defaults, build_parser
 
-    (tmp_path / "fux.toml").write_text("[fux]\nversion = 1\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[foxx]\nversion = 1\n", encoding="utf-8")
     write(tmp_path, "[cli]\ntop = true\n")
     monkeypatch.chdir(tmp_path)
 
     args = build_parser().parse_args(["ask", "rollback"])
-    with pytest.raises(FuxError, match="must be a whole number"):
+    with pytest.raises(FoxxError, match="must be a whole number"):
         _apply_output_defaults(args)
 
 
 def test_apply_output_defaults_raises_when_the_file_is_incomplete(tmp_path, monkeypatch):
     """⚠ **The behaviour Arpit's 2026-08-28 ruling exists to produce.** A
-    `.fux/config/output.toml` that is present, parses, and simply never set a key
+    `.foxx/config/output.toml` that is present, parses, and simply never set a key
     `ask` needs is not silently filled from `BUILT_IN` any more."""
-    from fux.cli import _apply_output_defaults, build_parser
+    from foxx.cli import _apply_output_defaults, build_parser
 
-    (tmp_path / "fux.toml").write_text("[fux]\nversion = 1\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[foxx]\nversion = 1\n", encoding="utf-8")
     write(tmp_path, "[cli]\nband = true\n\n[cli.json]\nenabled = false\n")  # no `top`
     monkeypatch.chdir(tmp_path)
 
     args = build_parser().parse_args(["ask", "rollback"])
-    with pytest.raises(FuxError, match=r"\[cli\] top is missing"):
+    with pytest.raises(FoxxError, match=r"\[cli\] top is missing"):
         _apply_output_defaults(args)
 
 
 def test_apply_output_defaults_falls_back_when_the_file_is_missing_entirely(tmp_path, monkeypatch):
-    from fux.cli import _apply_output_defaults, build_parser
+    from foxx.cli import _apply_output_defaults, build_parser
 
-    (tmp_path / "fux.toml").write_text("[fux]\nversion = 1\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[foxx]\nversion = 1\n", encoding="utf-8")
     monkeypatch.chdir(tmp_path)
 
     args = build_parser().parse_args(["doctor"])
@@ -590,7 +590,7 @@ def test_apply_output_defaults_falls_back_when_the_file_is_missing_entirely(tmp_
     # it renders from the template, and its own row reports the file.
     _apply_output_defaults(args)
     assert args.json is BUILT_IN["json"]
-    with pytest.raises(FuxError, match=r"output\.toml is missing"):
+    with pytest.raises(FoxxError, match=r"output\.toml is missing"):
         _apply_output_defaults(build_parser().parse_args(["ask", "rollback"]))
 
 
@@ -599,9 +599,9 @@ def test_doctor_falls_back_per_key_when_the_file_lacks_one(tmp_path, monkeypatch
     `doctor` resolves is the same fault as a missing file — `doctor` takes that
     key from the template, and every other key it resolves still comes from the
     file. Before the fix this raised `[cli] progress_threshold is missing`."""
-    from fux.cli import _apply_output_defaults, build_parser
+    from foxx.cli import _apply_output_defaults, build_parser
 
-    (tmp_path / "fux.toml").write_text("[fux]\nversion = 1\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[foxx]\nversion = 1\n", encoding="utf-8")
     write(tmp_path, "[cli]\ntop = 3\n\n[cli.json]\nenabled = true\n")  # no progress_threshold
     monkeypatch.chdir(tmp_path)
 
@@ -617,19 +617,19 @@ def test_doctor_falls_back_per_key_when_the_file_lacks_one(tmp_path, monkeypatch
     assert args.progress_threshold == 7
 
     # Every other verb still refuses.
-    with pytest.raises(FuxError, match=r"\[cli\.json\] enabled is missing"):
+    with pytest.raises(FoxxError, match=r"\[cli\.json\] enabled is missing"):
         _apply_output_defaults(build_parser().parse_args(["ingest"]))
 
 
 def test_doctor_fix_repairs_a_missing_progress_threshold(tmp_path, monkeypatch, capsys):
-    """W-241, end to end: `fux doctor --fix` on an `output.toml` without
+    """W-241, end to end: `foxx doctor --fix` on an `output.toml` without
     `[cli] progress_threshold` writes the key instead of refusing to start."""
     import tomllib
 
-    from fux import setup as setup_mod
-    from fux.cli import main
+    from foxx import setup as setup_mod
+    from foxx.cli import main
 
-    (tmp_path / "fux.toml").write_text("[fux]\nversion = 1\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[foxx]\nversion = 1\n", encoding="utf-8")
     setup_mod.fill_missing(tmp_path)
     path = tmp_path / OUTPUT_NAME
     text = path.read_text(encoding="utf-8")
@@ -647,9 +647,9 @@ def test_doctor_fix_repairs_a_missing_progress_threshold(tmp_path, monkeypatch, 
 
 
 def test_no_output_config_bypasses_an_incomplete_file(tmp_path, monkeypatch):
-    from fux.cli import _apply_output_defaults, build_parser
+    from foxx.cli import _apply_output_defaults, build_parser
 
-    (tmp_path / "fux.toml").write_text("[fux]\nversion = 1\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[foxx]\nversion = 1\n", encoding="utf-8")
     write(tmp_path, "[cli]\nband = true\n")  # no `top`, no `[cli.json]`
     monkeypatch.chdir(tmp_path)
 
@@ -663,12 +663,12 @@ def test_every_gated_flag_is_declared_default_none():
     """SR-OUTPUT decision 10, and veto condition 4.
 
     ⚠ **The one defect in this feature that nothing else can see.** A gated
-    `store_true` left at `default=False` makes `.fux/config/output.toml` silently
+    `store_true` left at `default=False` makes `.foxx/config/output.toml` silently
     never take effect for that key: the loader works, every other test
     passes, and the feature just does not exist. Assert it structurally.
     """
-    from fux.cli import build_parser
-    from fux.output_config import CLI_VERBS
+    from foxx.cli import build_parser
+    from foxx.output_config import CLI_VERBS
 
     parser = build_parser()
     sub = [a for a in parser._subparsers._group_actions if a.dest == "command"][0]
@@ -679,7 +679,7 @@ def test_every_gated_flag_is_declared_default_none():
         for action in sub.choices[verb]._actions:
             if action.dest in gated:
                 assert action.default is None, (
-                    f"`fux {verb} --{action.dest.replace('_', '-')}` is declared "
+                    f"`foxx {verb} --{action.dest.replace('_', '-')}` is declared "
                     f"default={action.default!r}; SR-OUTPUT decision 10 requires "
                     "default=None, or the config can never take effect"
                 )
@@ -688,7 +688,7 @@ def test_every_gated_flag_is_declared_default_none():
 def test_mcp_verb_has_no_gated_flags_of_its_own():
     """`mcp` is not in `CLI_VERBS` at all — its only knob, `[mcp] top`, has
     no CLI flag, so there is nothing on `p_mcp` decision 10 could apply to."""
-    from fux.output_config import CLI_VERBS
+    from foxx.output_config import CLI_VERBS
 
     assert "mcp" not in CLI_VERBS
 
@@ -700,23 +700,23 @@ def test_every_verb_that_reads_the_file_can_bisect_it():
     load-bearing.** Before that ruling an unset key silently fell through to
     `BUILT_IN`, so a verb missing `--no-output-config` merely could not be
     bisected on purpose. Now that a repo-in-effect file that omits a key is a
-    hard `FuxError`, the same missing flag makes that verb **impossible to
-    run at all** once `.fux/config/output.toml` exists and is incomplete — `doctor`,
+    hard `FoxxError`, the same missing flag makes that verb **impossible to
+    run at all** once `.foxx/config/output.toml` exists and is incomplete — `doctor`,
     the one verb you would reach for to diagnose that, included. Every verb
     `CLI_VERBS` declares (even an empty key tuple — `doctor`, `explain`,
     `graph`, `hooks`, `daemon` still resolve `json`) must carry the flag, and
     so must `mcp`, which reads `[mcp]` outside `CLI_VERBS` entirely.
     """
-    from fux.cli import build_parser
-    from fux.output_config import CLI_VERBS
+    from foxx.cli import build_parser
+    from foxx.output_config import CLI_VERBS
 
     parser = build_parser()
     sub = [a for a in parser._subparsers._group_actions if a.dest == "command"][0]
     for verb in (*CLI_VERBS, "mcp"):
-        assert verb in sub.choices, f"`fux {verb}` is not a registered verb"
+        assert verb in sub.choices, f"`foxx {verb}` is not a registered verb"
         dests = {action.dest for action in sub.choices[verb]._actions}
         assert "no_output_config" in dests, (
-            f"`fux {verb}` reads {OUTPUT_NAME} but has no `--no-output-config` "
+            f"`foxx {verb}` reads {OUTPUT_NAME} but has no `--no-output-config` "
             "escape hatch — SR-OUTPUT decision 15"
         )
 
@@ -727,16 +727,16 @@ def test_every_verb_that_reads_the_file_can_bisect_it():
 def test_sections_is_declared_for_the_ask_SUBTABLE_only():
     """⚠ **Two rows, one declaration** (W-160).
 
-    `fux lexical` is frozen byte-identical to `ask` and declares `ask`'s keys,
+    `foxx lexical` is frozen byte-identical to `ask` and declares `ask`'s keys,
     so `sections` now appears in two `CLI_VERBS` rows. It is still **one**
     declaration: `VERB_READS` routes `lexical` through `[cli.ask]`, so there is
     no second table a consumer could set it in, and `subtable_for` is what
     every check counts by. Asserting *one row* here would have forced either a
     `[cli.lexical]` subtable — which can make the two verbs differ, which is
     what the freeze forbids — or dropping the key from `lexical`, which makes
-    `.fux/config/output.toml` unable to reach it at all.
+    `.foxx/config/output.toml` unable to reach it at all.
     """
-    from fux.output_config import subtable_for
+    from foxx.output_config import subtable_for
 
     assert "sections" in CLI_VERBS["ask"]
     declarers = {subtable_for(verb) for verb, keys in CLI_VERBS.items() if "sections" in keys}
@@ -755,8 +755,8 @@ def test_sections_defaults_to_on():
 
 
 def test_the_specimen_sets_sections_live(tmp_path):
-    """Decision 14: every key `fux setup` writes must be LIVE, or the very
-    first `fux ask` after setup hits decision 19's hard error."""
+    """Decision 14: every key `foxx setup` writes must be LIVE, or the very
+    first `foxx ask` after setup hits decision 19's hard error."""
     import tomllib
 
     data = tomllib.loads(specimen())
@@ -769,15 +769,15 @@ def test_the_specimen_sets_sections_live(tmp_path):
 
 def test_sections_is_type_checked_like_every_other_bool(tmp_path):
     write(tmp_path, "[cli.ask]\nsections = 1\n")
-    with pytest.raises(FuxError, match="sections"):
+    with pytest.raises(FoxxError, match="sections"):
         load(tmp_path, enabled=True)
 
 
 def test_the_file_can_turn_sections_off(tmp_path, monkeypatch):
     """The end-to-end seam: a repo's committed file, with no flag typed."""
-    from fux.cli import _apply_output_defaults, build_parser
+    from foxx.cli import _apply_output_defaults, build_parser
 
-    (tmp_path / "fux.toml").write_text("[fux]\nversion = 1\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[foxx]\nversion = 1\n", encoding="utf-8")
     write(tmp_path, specimen().replace("sections = true", "sections = false"))
     monkeypatch.chdir(tmp_path)
 
@@ -792,9 +792,9 @@ def test_an_explicit_flag_beats_the_file_in_both_directions(tmp_path, monkeypatc
     default, so a lone `--sections` store_true could only ever re-assert the
     default and the file's `false` would be unoverridable from the command
     line."""
-    from fux.cli import _apply_output_defaults, build_parser
+    from foxx.cli import _apply_output_defaults, build_parser
 
-    (tmp_path / "fux.toml").write_text("[fux]\nversion = 1\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[foxx]\nversion = 1\n", encoding="utf-8")
     write(tmp_path, specimen().replace("sections = true", "sections = false"))
     monkeypatch.chdir(tmp_path)
 
@@ -809,7 +809,7 @@ def test_an_explicit_flag_beats_the_file_in_both_directions(tmp_path, monkeypatc
 
 
 def test_the_two_halves_of_the_flag_are_mutually_exclusive():
-    from fux.cli import build_parser
+    from foxx.cli import build_parser
 
     with pytest.raises(SystemExit):
         build_parser().parse_args(["ask", "q", "--sections", "--no-sections"])

@@ -49,7 +49,7 @@ decision 10b).
 - **The mechanism works on the data built for it, and pays for it at scale.**
   Slice wins by family: F1 key lookups 36, F3 column filters 10, F4 record
   fields 13; zero losses anywhere. `informed`: this is a mechanism measured on a
-  corpus its author wrote so it could move — not an estimate of fux on tables
+  corpus its author wrote so it could move — not an estimate of foxx on tables
   nobody wrote for it.
 - **The cost is per row.** `_row_terms` tokenizes each row's header and cells
   again and `_selector` tokenizes every column name, on every row of every

@@ -16,10 +16,10 @@ from l12_fixtures import config_file, write_dirs
 from l12_fixtures import chunk_bounds, template_tune, write_config
 import pytest
 
-from fux.derive import build
-from fux.enrich import ENRICH_DIR, enrich_path, is_question, plan, superseded_by
-from fux.ingest import run as ingest_run
-from fux.store import read_index
+from foxx.derive import build
+from foxx.enrich import ENRICH_DIR, enrich_path, is_question, plan, superseded_by
+from foxx.ingest import run as ingest_run
+from foxx.store import read_index
 
 SELF_RETRIEVAL_K = template_tune().self_retrieval_k
 
@@ -30,11 +30,11 @@ def _doc(root, name: str, title: str, body: str) -> None:
 
 
 def _repo(tmp_path):
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
-    dirs = tmp_path / ".fux" / "sources" / "dirs"
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
+    dirs = tmp_path / ".foxx" / "sources" / "dirs"
     dirs.parent.mkdir(parents=True, exist_ok=True)
     write_dirs(tmp_path, "docs                enrich=true\n")
-    # SR-PII decision 17: a repo without .fux/config/pii.toml refuses; empty redacts nothing.
+    # SR-PII decision 17: a repo without .foxx/config/pii.toml refuses; empty redacts nothing.
     (config_file(tmp_path, "pii")).write_text("", encoding="utf-8")
     write_config(tmp_path)
     return tmp_path
@@ -43,7 +43,7 @@ def _repo(tmp_path):
 def _enrich(root, sha: str, source: str, body: str, **extra) -> None:
     meta = {
         "source": source, "source_sha": sha, "chunks": "1",
-        "model": "test", "generated": "2026-09-05", "skill": "fux-enrich@1",
+        "model": "test", "generated": "2026-09-05", "skill": "foxx-enrich@1",
         **extra,
     }
     path = enrich_path(root, sha)
@@ -57,7 +57,7 @@ def _sha_of(root, loc: str) -> str:
 
 
 def _scopes(root):
-    from fux.enrich import _scopes as scopes_of
+    from foxx.enrich import _scopes as scopes_of
 
     return scopes_of(root)
 
@@ -134,7 +134,7 @@ def _retrieves(root, question: str, loc: str, weights) -> bool:
     """Does `question` place `loc` in the top `SELF_RETRIEVAL_K` at `weights`?"""
     import dataclasses
 
-    from fux.query import run_query
+    from foxx.query import run_query
 
     tune = dataclasses.replace(template_tune(), field_weights=weights)
     results, _ = run_query(root, question, SELF_RETRIEVAL_K, force_scan=True, tune=tune, use_tune=True)
@@ -150,7 +150,7 @@ def test_the_title_field_is_what_the_zeroing_removes(tmp_path):
     halves is what stops this from passing for an unrelated reason: a test that
     only checked "refused" stays green when the zeroing is deleted.
     """
-    from fux.enrich import _filter_weights
+    from foxx.enrich import _filter_weights
 
     FIELD_WEIGHTS = template_tune().field_weights
     _FILTER_WEIGHTS = _filter_weights(FIELD_WEIGHTS)
@@ -188,7 +188,7 @@ def test_the_ctx_field_is_what_stops_an_enrichment_vouching_for_itself(tmp_path)
     engine's weights — so the filter would pass on the second run what it
     failed on the first. Both halves are asserted, for the reason above.
     """
-    from fux.enrich import _filter_weights
+    from foxx.enrich import _filter_weights
 
     FIELD_WEIGHTS = template_tune().field_weights
     _FILTER_WEIGHTS = _filter_weights(FIELD_WEIGHTS)
@@ -298,7 +298,7 @@ def test_a_self_reference_retires_nothing(tmp_path):
 
 
 def test_a_malformed_enrichment_retires_nothing(tmp_path):
-    """A file fux would not index must not be able to move a ranking either."""
+    """A file foxx would not index must not be able to move a ranking either."""
     root = _repo(tmp_path)
     _doc(root, "old.md", "Helix mesh", "The mesh handles east-west traffic.")
     _doc(root, "new.md", "Calder gateway", "The gateway handles east-west traffic.")
@@ -321,8 +321,8 @@ def test_a_new_enrichment_is_indexed_on_the_NEXT_ingest(tmp_path):
     """🔴 **A pre-existing defect, found by writing the test above.**
 
     Reuse was keyed on the *document's* content sha alone, so a newly written
-    `.fux/enrich/` file changed nothing until the document itself changed or
-    `--full` ran. `fux enrich --check` reported `ok`, the file was committed
+    `.foxx/enrich/` file changed nothing until the document itself changed or
+    `--full` ran. `foxx enrich --check` reported `ok`, the file was committed
     and reviewed, and its vocabulary **never reached the index**. It presented
     as a working feature.
     """
@@ -335,7 +335,7 @@ def test_a_new_enrichment_is_indexed_on_the_NEXT_ingest(tmp_path):
     _enrich(root, sha, "docs/rollback.md", "How do I quiesce the ingress before a cutover?\n")
     ingest_run.run(root, refresh_urls=False, full=False)  # the document did NOT change
 
-    from fux.query import run_query
+    from foxx.query import run_query
 
     results, _ = run_query(root, "quiesce the ingress before a cutover", 3, force_scan=True, use_tune=True)
     assert "docs/rollback.md" in [r.loc for r in results], (
@@ -361,7 +361,7 @@ def test_a_DELETED_enrichment_is_removed_from_the_index(tmp_path):
     enrich_path(root, sha).unlink()
     ingest_run.run(root, refresh_urls=False, full=False)
 
-    from fux.query import run_query
+    from foxx.query import run_query
 
     results, _ = run_query(root, "quiesce the ingress before a cutover", 3, force_scan=True, use_tune=True)
     assert "docs/rollback.md" not in [r.loc for r in results], (

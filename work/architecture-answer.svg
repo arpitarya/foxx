@@ -10,7 +10,7 @@
 <path d="M0,0 L10,5 L0,10" fill="none" stroke="#c2410c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
 </defs>
 <rect width="1180" height="1784" fill="#fcfcfb"/>
-<text x="46" y="52" font-size="23" font-weight="600" fill="#14181f">How `fux answer` works</text>
+<text x="46" y="52" font-size="23" font-weight="600" fill="#14181f">How `foxx answer` works</text>
 <text x="46" y="76" font-size="13" fill="#626b78">Rank like ask, then go and read the source. The only verb that can say a citation is still true.</text>
 <rect x="800" y="34" width="340" height="68" rx="8" fill="#ffffff" stroke="#c9cfd8" stroke-width="1.2"/>
 <rect x="812" y="44" width="11" height="11" rx="2.5" fill="#eef3fd" stroke="#3d6df2" stroke-width="1.4"/>
@@ -27,7 +27,7 @@
 <rect x="46" y="146" width="1090" height="94" rx="10" fill="#ffffff" stroke="#c9cfd8" stroke-width="1.4"/>
 <text x="66" y="172" font-size="12.5" fill="#14181f" font-weight="600">Same gates, same tune, same scan-or-accelerator, same rank(), rerank, pin and graph tier, same band  --  with top = 3 (constants.toml [answer] candidates, W-108).</text>
 <text x="66" y="194" font-size="11.5" fill="#4a5260">answer takes ONE question and no -q (an RRF score would make the three incomparable), but --expand applies. Tier A, then Tier B, are handed to the refer plane; the band is Tier A's alone.</text>
-<text x="66" y="214" font-size="11" fill="#8a93a0">No results: a null answer, source "index", band none, and it stops. Since W-247 cmd_answer renders what build_answer computed, and fux.open().answer() reads the same builder.</text>
+<text x="66" y="214" font-size="11" fill="#8a93a0">No results: a null answer, source "index", band none, and it stops. Since W-247 cmd_answer renders what build_answer computed, and foxx.open().answer() reads the same builder.</text>
 <path d="M590,244 L590,268" fill="none" stroke="#3d6df2" stroke-width="1.6" marker-end="url(#a)"/>
 
 <text x="46" y="288" font-size="11" fill="#9aa3af" font-weight="600" letter-spacing="1.1">2 - OBTAIN EACH OF THE THREE CANDIDATES, IN THIS ORDER</text>
@@ -38,19 +38,19 @@
 <text x="66" y="383" font-size="10.5" fill="#4a5260">Always, even when fetching is off. Reading your own checkout is not a fetch. A deleted file costs that one citation -- unverified, with a note naming it -- never the query.</text>
 <text x="1116" y="366" font-size="10.5" fill="#1d8a5e" font-weight="600" text-anchor="end">current / stale</text>
 <text x="66" y="410" font-size="11.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">[sources.url] fetch_at_answer = false  +  url:</text>
-<text x="66" y="427" font-size="10.5" fill="#4a5260">Fetching is off for the whole repo (W-174): compare against .fux/acquired/, the bytes the record was built from. No fetcher is even loaded.</text>
+<text x="66" y="427" font-size="10.5" fill="#4a5260">Fetching is off for the whole repo (W-174): compare against .foxx/acquired/, the bytes the record was built from. No fetcher is even loaded.</text>
 <text x="1116" y="410" font-size="10.5" fill="#1d8a5e" font-weight="600" text-anchor="end">as-ingested  or  unverified</text>
-<text x="66" y="454" font-size="11.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">TTL cache hit  (.fux/runtime/fetch-cache/)</text>
-<text x="66" y="471" font-size="10.5" fill="#4a5260">min(--cache-ttl, the URL line's own ttl=): a line can narrow the TTL and never widen it. External sources only; bounded by fux.toml [refer] fetch_cache_max_bytes.</text>
+<text x="66" y="454" font-size="11.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">TTL cache hit  (.foxx/runtime/fetch-cache/)</text>
+<text x="66" y="471" font-size="10.5" fill="#4a5260">min(--cache-ttl, the URL line's own ttl=): a line can narrow the TTL and never widen it. External sources only; bounded by foxx.toml [refer] fetch_cache_max_bytes.</text>
 <text x="1116" y="454" font-size="10.5" fill="#1d8a5e" font-weight="600" text-anchor="end">cached</text>
-<text x="66" y="498" font-size="11.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">fetch, bounded by fux.toml [refer] timeout_seconds (5 as shipped)</text>
-<text x="66" y="515" font-size="10.5" fill="#4a5260">Your fetcher -- the one the line was ingested with, resolved per URL from .fux/sources/urls -- on one worker thread. A late result is dropped; the thread is abandoned, not joined.</text>
+<text x="66" y="498" font-size="11.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">fetch, bounded by foxx.toml [refer] timeout_seconds (5 as shipped)</text>
+<text x="66" y="515" font-size="10.5" fill="#4a5260">Your fetcher -- the one the line was ingested with, resolved per URL from .foxx/sources/urls -- on one worker thread. A late result is dropped; the thread is abandoned, not joined.</text>
 <text x="66" y="532" font-size="10.5" fill="#4a5260">The bytes are decoded by the line's decoder= exactly as ingest decoded them, sanitised, and only then hashed -- so the sha is comparable with the indexed one.</text>
 <text x="1116" y="498" font-size="10.5" fill="#1d8a5e" font-weight="600" text-anchor="end">current / stale</text>
 <text x="66" y="559" font-size="11.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">fetch failed  --  raised, timed out, no fetcher, no decoder= line</text>
-<text x="66" y="576" font-size="10.5" fill="#4a5260">Fall back to .fux/acquired/ (retained by default: [sources.url] keep = true); if that is empty too, say so rather than guessing.</text>
+<text x="66" y="576" font-size="10.5" fill="#4a5260">Fall back to .foxx/acquired/ (retained by default: [sources.url] keep = true); if that is empty too, say so rather than guessing.</text>
 <text x="1116" y="559" font-size="10.5" fill="#1d8a5e" font-weight="600" text-anchor="end">as-ingested  or  unverified</text>
-<text x="66" y="604" font-size="10.5" fill="#8a93a0">A stale url: verdict is recorded to .fux/runtime/dirty so the next ingest refreshes that URL (W-82 §3.2). Fetchers are resolved per URL, not once: three candidates can sit behind three fetchers,</text>
+<text x="66" y="604" font-size="10.5" fill="#8a93a0">A stale url: verdict is recorded to .foxx/runtime/dirty so the next ingest refreshes that URL (W-82 §3.2). Fetchers are resolved per URL, not once: three candidates can sit behind three fetchers,</text>
 <text x="66" y="620" font-size="10.5" fill="#8a93a0">and verifying with the wrong one reports false staleness on every query. SR-CACHE's ARC content cache is not on this verb's path -- refer() is called with cache=None.</text>
 
 <text x="46" y="676" font-size="11" fill="#9aa3af" font-weight="600" letter-spacing="1.1">3 - THE FIVE VERDICTS, AND WHAT EACH ACTUALLY CLAIMS</text>
@@ -94,7 +94,7 @@
 <text x="62" y="986" font-size="12.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">decode</text>
 <text x="62" y="1008" font-size="10.5" fill="#4a5260">file: bytes go through the same</text>
 <text x="62" y="1025" font-size="10.5" fill="#4a5260">decoder plane ingest uses -- 17</text>
-<text x="62" y="1042" font-size="10.5" fill="#4a5260">built-ins plus .fux/decoders/.</text>
+<text x="62" y="1042" font-size="10.5" fill="#4a5260">built-ins plus .foxx/decoders/.</text>
 <text x="62" y="1059" font-size="10.5" fill="#4a5260">The sha was taken on the RAW</text>
 <text x="62" y="1076" font-size="10.5" fill="#4a5260">bytes, one line earlier. url: text</text>
 <text x="62" y="1093" font-size="10.5" fill="#4a5260">arrived already decoded by its</text>
@@ -142,28 +142,28 @@
 <text x="176" y="1325" font-size="11" fill="#4a5260">Per-document {freshness, indexed_sha, fetched_sha, strategy, note}, every citation, the byte budget used and dropped, and the policy the answer ran under.</text>
 <text x="46" y="1357" font-size="11.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">--receipt</text>
 <text x="176" y="1357" font-size="11" fill="#4a5260">An unsigned in-toto statement: index digest, tune digest, engine version and path, query and expansion, the band, the verdicts, the cited shas as subject. No wall clock.</text>
-<text x="176" y="1374" font-size="11" fill="#4a5260">fux verify checks it offline and never fetches: reproduced / drifted:corpus / drifted:config / unverifiable; --rerun re-answers the index path only.</text>
+<text x="176" y="1374" font-size="11" fill="#4a5260">foxx verify checks it offline and never fetches: reproduced / drifted:corpus / drifted:config / unverifiable; --rerun re-answers the index path only.</text>
 <text x="46" y="1406" font-size="11.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">--journal</text>
-<text x="176" y="1406" font-size="11" fill="#4a5260">The ONLY flag that writes. Appends the receipt to .fux/runtime/provenance.jsonl -- local, gitignored, kept to journal_max 1000; fux doctor warns above</text>
+<text x="176" y="1406" font-size="11" fill="#4a5260">The ONLY flag that writes. Appends the receipt to .foxx/runtime/provenance.jsonl -- local, gitignored, kept to journal_max 1000; foxx doctor warns above</text>
 <text x="176" y="1423" font-size="11" fill="#4a5260">journal_max_bytes, 4 MiB as shipped (W-246). [cli.answer] journal = true is the standing form of the same consent (L9).</text>
 <text x="46" y="1455" font-size="11.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">--cache-ttl</text>
 <text x="176" y="1455" font-size="11" fill="#4a5260">Default 0 -- caching off. A caller who did not ask cannot be served a cached byte. Inert under fetch_at_answer = false, and it says so on stderr.</text>
 <text x="46" y="1487" font-size="11.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">every call</text>
-<text x="176" y="1487" font-size="11" fill="#4a5260">"nothing has changed since you last asked": the previous answer's (loc, sha) pairs in .fux/runtime/last-cited.json, compared and reported on stderr in text and</text>
+<text x="176" y="1487" font-size="11" fill="#4a5260">"nothing has changed since you last asked": the previous answer's (loc, sha) pairs in .foxx/runtime/last-cited.json, compared and reported on stderr in text and</text>
 <text x="176" y="1504" font-size="11" fill="#4a5260">--json alike. A report, not a memo -- no answer is stored and nothing is replayed (SR-ANSWER decision 10). The band on stderr, the receipt digest, the audit summary: stderr too.</text>
 <rect x="46" y="1526" width="1090" height="54" rx="8" fill="#eaf7f0" stroke="#1d8a5e" stroke-width="1.8"/>
 <text x="66" y="1550" font-size="12.5" fill="#1d8a5e" font-weight="600">The one rule for every caller</text>
-<text x="66" y="1568" font-size="11" fill="#4a5260">A script that reads the answer and ignores the verdict field has thrown away the only thing separating fux from a stale cache with good manners.</text>
+<text x="66" y="1568" font-size="11" fill="#4a5260">A script that reads the answer and ignores the verdict field has thrown away the only thing separating foxx from a stale cache with good manners.</text>
 
 <text x="46" y="1612" font-size="11" fill="#9aa3af" font-weight="600" letter-spacing="1.1">NODE ANSWERS TOO, AND ITS VERDICT SET IS DELIBERATELY NARROWER</text>
 <line x1="46" y1="1622" x2="1136" y2="1622" stroke="#e4e4e0" stroke-width="1"/>
-<text x="46" y="1644" font-size="11.5" fill="#4a5260">Node never fetches -- there is no transport in it and no seam to inject one. file: reads the working tree; url: reads .fux/acquired/ by the indexed sha if the blob was kept, else that</text>
+<text x="46" y="1644" font-size="11.5" fill="#4a5260">Node never fetches -- there is no transport in it and no seam to inject one. file: reads the working tree; url: reads .foxx/acquired/ by the indexed sha if the blob was kept, else that</text>
 <text x="46" y="1662" font-size="11.5" fill="#4a5260">candidate is unverified; with no readable candidate at all the answer falls back to source: "index". The ranking in front of it is the same: top = 3, both tiers, --fast when the plane is fresh.</text>
 <text x="46" y="1682" font-size="10.5" fill="#8a93a0">So current and stale are file:-only there, and cached can NEVER appear -- a TTL fetch cache requires fetching. as-ingested and unverified mean exactly what they mean here. --audit has a twin;</text>
 <text x="46" y="1698" font-size="10.5" fill="#8a93a0">--receipt, --journal and --cache-ttl do not (W-107 R6). The frontmatter passage (W-254) is in the Node twin.</text>
 <text x="46" y="1716" font-size="10.5" fill="#c2410c">And Node has no decoder plane -- decode/registry.mjs knows only what is already text -- so rather than chunk the raw bytes of a document the index holds as decoded Markdown, it declines to refer it.</text>
 <line x1="46" y1="1732" x2="1136" y2="1732" stroke="#e4e4e0" stroke-width="1"/>
-<text x="46" y="1746" font-size="10.5" fill="#8a93a0">Drawn from the code, 2026-10-05. src/fux/query/__init__.py (build_answer), src/fux/query/refer_answer.py, src/fux/refer/*.py, src/fux/query/provenance.py, src/fux/constants.toml,</text>
-<text x="46" y="1762" font-size="10.5" fill="#8a93a0">src/fux/templates/tune.toml.txt + output.toml.txt + fux.toml.txt, node/src/verbs/answer.mjs. SR-ANSWER - SR-REFER - SR-CACHE - SR-URL-FRESHNESS - SR-ACQUIRED - SR-PROVENANCE -</text>
+<text x="46" y="1746" font-size="10.5" fill="#8a93a0">Drawn from the code, 2026-10-05. src/foxx/query/__init__.py (build_answer), src/foxx/query/refer_answer.py, src/foxx/refer/*.py, src/foxx/query/provenance.py, src/foxx/constants.toml,</text>
+<text x="46" y="1762" font-size="10.5" fill="#8a93a0">src/foxx/templates/tune.toml.txt + output.toml.txt + foxx.toml.txt, node/src/verbs/answer.mjs. SR-ANSWER - SR-REFER - SR-CACHE - SR-URL-FRESHNESS - SR-ACQUIRED - SR-PROVENANCE -</text>
 <text x="46" y="1778" font-size="10.5" fill="#8a93a0">SR-CONFIDENCE - SR-NODE-SEARCH. The ranking in front of all this is architecture-ask.svg.</text>
 </svg>

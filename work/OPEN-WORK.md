@@ -34,11 +34,11 @@ here. Read that record before changing anything below it.
 
 ## Open items (11)
 
-### fux build (2)
+### foxx build (2)
 
 - 🔴 **W-309** · `arpit` — Worktrees left by session a0fcc2d3-a588-4cd0-a00f-a03730c0d568 would lose data if removed. Filed by now-ledger.py (Claude Code). [detail](open/W-309-session-cleanup.md)
 
-- 🟢 **W-307** · `agent` — fux across worktrees: never index another checkout, your own edits win, main shows unmerged changes as "pending", one local config names them. All ruled; ready to build. **Opus.** Filed by Arpit (Claude Code). [detail](open/W-307-worktrees.md)
+- 🟢 **W-307** · `agent` — foxx across worktrees: never index another checkout, your own edits win, main shows unmerged changes as "pending", one local config names them. All ruled; ready to build. **Opus.** Filed by Arpit (Claude Code). [detail](open/W-307-worktrees.md)
 
 
 ### testing (2)
@@ -55,8 +55,8 @@ here. Read that record before changing anything below it.
 - 🟢 **W-303** · `cowork` — research: how to test the merged search properly — a big real package beside a real repo, checking it never pushes the repo's own answers down. No code. **Cowork.** Filed by Arpit (Cowork). [detail](open/W-303-merged-query-right-test.md)
 - 🟢 **W-305** · `cowork` — the ingest engine in Rust, Python kept as fallback. R1–R8 ruled 2026-10-26; file the seven build steps, step 0 (measure on the Mac, **Sonnet**) first. **Cowork.** Filed by Arpit (Cowork). [detail](open/W-305-rust-ingest-core.md)
 - 🟡 **W-268** waits on **W-305** · `cowork` — ingest of 10 000 docs in under a second; holds the goal and the clock, its build plan replaced by W-305's. **Cowork.** Filed by Arpit (Cowork). [detail](open/W-268-ingest-under-one-second.md)
-- 🟢 **W-263** · `cowork` — research and propose the never-built `enriched` ingest mode: its overlap with `fux enrich`, and whether it may write index records itself. No code. **Opus.** Filed by Arpit (Cowork). [detail](open/W-263-enriched-mode-proposal.md)
-- 🟢 **W-265** · `cowork` — deep research: how fux can better spot a question it cannot answer (the coverage floor tested no better than chance). No code. **Opus.** Filed by Arpit (Cowork). [detail](open/W-265-abstention-research.md)
+- 🟢 **W-263** · `cowork` — research and propose the never-built `enriched` ingest mode: its overlap with `foxx enrich`, and whether it may write index records itself. No code. **Opus.** Filed by Arpit (Cowork). [detail](open/W-263-enriched-mode-proposal.md)
+- 🟢 **W-265** · `cowork` — deep research: how foxx can better spot a question it cannot answer (the coverage floor tested no better than chance). No code. **Opus.** Filed by Arpit (Cowork). [detail](open/W-265-abstention-research.md)
 - 🟢 **W-275** · `cowork` — is there a tool to tune `b`, `k1`, field weights, `section_weight` — or can one be built? Survey + proposal; train on retired sets, decide only via L13. No code. **Cowork.** Filed by Arpit (Cowork). [detail](open/W-275-ranking-tuner-research.md)
 - 🟢 **W-280** · `cowork` — research: the intent cue lexicon tags 36 of 693 questions. Stronger cues, a yes/no doc type, or close until a consumer declares `[doctype]`; measurable under L13? **Cowork.** Filed by Arpit (Claude Code). [detail](open/W-280-intent-lexicon-research.md)
 

@@ -7,7 +7,7 @@ condition, and the tool for debugging a rule.
 $ python3 tools/refusal-probe/probe.py <repo-root> tools/refusal-probe/cases.toml
 ```
 
-`<repo-root>` is any repo whose `.fux/refusals.toml` you want to evaluate —
+`<repo-root>` is any repo whose `.foxx/refusals.toml` you want to evaluate —
 your own, or a scratch directory holding just the shipped starter.
 
 **It never fetches.** Every case names a file under `captures/`, saved by

@@ -84,7 +84,7 @@ nothing below reworded it.
 ## 3. The tiers
 
 Every tier builds a throwaway git repository, wires it with
-`fux hooks --install`, branches, edits, ingests on each branch, and runs a real
+`foxx hooks --install`, branches, edits, ingests on each branch, and runs a real
 `git merge`. Nothing is mocked; the driver is invoked by git's own merge
 machinery.
 
@@ -171,9 +171,9 @@ here so this file stands alone:
   when a file is added on both sides with no common ancestor; that limitation is
   recorded in SR-MERGE-DRIVER and is out of scope here.
 - **Not concurrent *processes*.** One writer at a time is assumed; the
-  prediction is about branches, not about two `fux ingest` runs racing.
+  prediction is about branches, not about two `foxx ingest` runs racing.
   ⚠ **This exclusion is worth re-reading now that W-66 has shipped a background
-  runner**, which makes two concurrent `fux ingest` processes a thing that can
+  runner**, which makes two concurrent `foxx ingest` processes a thing that can
   actually happen. That is the single-writer lock's problem, not the merge
   driver's, and it is asserted in `tests/maintain/test_runner.py` rather than
   here — but the boundary between the two is thinner than it was when this

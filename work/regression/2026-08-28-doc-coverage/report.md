@@ -86,7 +86,7 @@ distributions, not a before/after.
 ## Reproduce
 
 ```bash
-cd ~/my_programs/fux-playground
-.venv/bin/python <fux>/work/regression/2026-08-28-doc-coverage/evidence/separate.py \
-    <fux>/tools/quality-controls/decoys.jsonl
+cd ~/my_programs/foxx-playground
+.venv/bin/python <foxx>/work/regression/2026-08-28-doc-coverage/evidence/separate.py \
+    <foxx>/tools/quality-controls/decoys.jsonl
 ```

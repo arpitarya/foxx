@@ -19,7 +19,7 @@ the freeze and was never changed.
 ## What ran
 
 `golden_run.py --rung rung-01000 --sets 5-claude`, with the engine pinned to
-`ba1c0e44` (`fux 3.0.0-alpha.11`, a detached worktree with its own venv, outside
+`ba1c0e44` (`foxx 3.0.0-alpha.11`, a detached worktree with its own venv, outside
 the repository). It ran against the lab rung in place: no re-ingest, no
 `doctor --fix`, and nothing in the rung edited. 90 questions × 2 calls
 (`ask --json --band --why --top 10`, `answer --json`) took 28.8 s wall clock.
@@ -45,7 +45,7 @@ the hand-off alone).
 
 **Nothing looked wrong in the capture.** Every row has gates and every answer
 cites. The set was written so that each question has an answer
-(`answerable: true` on all 90 is fux's claim, not the key's).
+(`answerable: true` on all 90 is foxx's claim, not the key's).
 
 ## Deviation — `golden_run.py` now writes `arm` on each prediction row
 
@@ -96,7 +96,7 @@ no answer.
 **W-240's gate is met: the `step10_section` pool is 23 ≥ 6.** Every
 pool question that misses rank 1 is still in the top ten. That is the shape
 section records are built to reorder, and it is headroom, not a result.
-⚠ fux abstained on none of the 9 unanswerable questions. That is the coverage
+⚠ foxx abstained on none of the 9 unanswerable questions. That is the coverage
 problem W-265 researches, seen again on a new set. `informed`, permanently.
 
 ## Next (as it stood before the score)

@@ -23,10 +23,10 @@ Below, *changed* means **the ranking moved**, never that it *improved*.
 | | |
 |---|---|
 | sequence | pre-registration `02d6db94` → build `f8b21bd5` → capture, 2026-09-27 |
-| source rung | `fux-lab/corpora/golden/rung-01000` at `9cdde333`, as the bar names. **Not written to.** |
-| the copy | `~/my_programs/fux-lab/arms/runs/mx-base/rung-01000`, re-ingested `--full` at `f8b21bd5` → `fux.index.v5`. Two full ingests: one hash, `3b82fb39…` |
+| source rung | `foxx-lab/corpora/golden/rung-01000` at `9cdde333`, as the bar names. **Not written to.** |
+| the copy | `~/my_programs/foxx-lab/arms/runs/mx-base/rung-01000`, re-ingested `--full` at `f8b21bd5` → `foxx.index.v5`. Two full ingests: one hash, `3b82fb39…` |
 | what the re-ingest changed | **only `abbr`**, on 8 of 1 000 records; every other field of every record equals the rung's committed v4 record. The table holds **9 pairs**, the count the bar predicted |
-| arm copies | `arms/runs/mx-<w>/rung-01000`, each `cp -a` of the copy. `.fux/index` is `diff -r` identical across all five; each `tune.toml` differs only in the added `mined_weight` line. The rung's own tune is kept (`anchor = 0.0`, graph tier on), as the bar holds it |
+| arm copies | `arms/runs/mx-<w>/rung-01000`, each `cp -a` of the copy. `.foxx/index` is `diff -r` identical across all five; each `tune.toml` differs only in the added `mined_weight` line. The rung's own tune is kept (`anchor = 0.0`, graph tier on), as the bar holds it |
 | harness | `golden_run.py --sets 3-u --arm mx-<w> --engine-commit f8b21bd5`, unchanged |
 | questions | 80 per arm; the funnel gates captured on all 80 in every arm |
 
@@ -57,11 +57,11 @@ That is a prediction, not a figure this report claims.
 ## 4 · Reproduce
 
 ```bash
-cp -a ~/my_programs/fux-lab/corpora/golden/rung-01000 ~/my_programs/fux-lab/arms/runs/mx-base/rung-01000
-(cd ~/my_programs/fux-lab/arms/runs/mx-base/rung-01000 && fux ingest --full && fux build)   # at f8b21bd5
-# each arm: cp -a the base, add `mined_weight = <w>` under [ranking] in .fux/tune.toml, then
+cp -a ~/my_programs/foxx-lab/corpora/golden/rung-01000 ~/my_programs/foxx-lab/arms/runs/mx-base/rung-01000
+(cd ~/my_programs/foxx-lab/arms/runs/mx-base/rung-01000 && foxx ingest --full && foxx build)   # at f8b21bd5
+# each arm: cp -a the base, add `mined_weight = <w>` under [ranking] in .foxx/tune.toml, then
 python3 tools/quality-controls/golden_run.py --rung rung-01000 \
-    --tree ~/my_programs/fux-lab/arms/runs/mx-<w>/rung-01000 \
+    --tree ~/my_programs/foxx-lab/arms/runs/mx-<w>/rung-01000 \
     --evidence work/regression/2026-09-27-mined-expansion/evidence/mx-<w>/rung-01000 \
     --sets 3-u --arm mx-<w> --engine-commit f8b21bd5
 python3 work/regression/2026-09-27-mined-expansion/evidence/describe.py

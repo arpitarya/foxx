@@ -26,8 +26,8 @@ the exhaustive *unreachable share*, and both the code and
 rather than the threshold.
 
 ```bash
-cd ~/my_programs/fux-lab/inspect-floors/planted-bad
-fux inspect --json --retrieval-sample 0 | python -c \
+cd ~/my_programs/foxx-lab/inspect-floors/planted-bad
+foxx inspect --json --retrieval-sample 0 | python -c \
   'import json,sys; print([c for c in json.load(sys.stdin)["checks"] if c["name"]=="findable share"])'
 # -> value 1.0, status "descriptive"
 ```
@@ -94,7 +94,7 @@ first open call.
 ## 3 · Unresolved, and stated as unresolved
 
 - **Why the golden generator's vocabulary saturates** is not diagnosed here.
-  The numbers say it does; the generator lives in `~/my_programs/fux-benchmark`
+  The numbers say it does; the generator lives in `~/my_programs/foxx-benchmark`
   and this run did not read it. Whether that is a property worth changing is
   W-136/W-145 territory and Arpit's.
 - **Whether 0.47 boilerplate is bad for the ladder's purpose** is genuinely

@@ -36,7 +36,7 @@ it came free with the re-run.
 
 ## Specific improvements this argues for
 
-### 1. `fux doctor` cannot see this, and should be able to say so
+### 1. `foxx doctor` cannot see this, and should be able to say so
 
 **Today nothing in the tool reports that abstention has never occurred.** The
 `ranking priors` row exists precisely because a built-and-switched-off mechanism
@@ -46,8 +46,8 @@ reads its input, and has never once produced its other outcome.
 **Repro:**
 
 ```bash
-cd ~/my_programs/fux-playground
-.venv/bin/python -m fux.cli doctor | grep -i "confidence\|abstain"
+cd ~/my_programs/foxx-playground
+.venv/bin/python -m foxx.cli doctor | grep -i "confidence\|abstain"
 # 2026-09-11: no row. There is nothing to grep for.
 ```
 
@@ -76,8 +76,8 @@ edits that checklist, and filing it as a finding is what this section is for.
 
 ### 3. `evidence/per-query.*` should be written by a shared writer
 
-Three harnesses now emit per-query rows — `fux-lab/shared/regress/run.py`,
-`fux-playground/check.py --rows` (added 2026-09-11), and this run's inline
+Three harnesses now emit per-query rows — `foxx-lab/shared/regress/run.py`,
+`foxx-playground/check.py --rows` (added 2026-09-11), and this run's inline
 script. **The third one is the problem**: an inline script in a report's
 reproduce block is a fourth field-name convention waiting to happen.
 

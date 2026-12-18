@@ -13,7 +13,7 @@ description: "The Phase 0 run's own stated limit, closed: the `idf` argument pop
 [`report.md`](report.md) and
 [`ANALYSIS.md`](ANALYSIS.md) §3 named in their own words, on the corpus §3
 named: *"widen the `idf` population before Phase 1 by probing `log` over every
-`(df, n)` a real corpus produces — this repo's own `.fux/index/` is the obvious
+`(df, n)` a real corpus produces — this repo's own `.foxx/index/` is the obvious
 one and is not synthetic."*
 
 **The frozen report is not edited.** It said what it measured and named what it
@@ -23,7 +23,7 @@ could not; this says what the widened probe measured.
 
 🔴 **The Phase 0 run's `idf` argument population was 13 distinct values.** That
 is a property of a 10-document corpus plus a synthetic 10 000-document one
-whose query terms are near-unique — not a property of fux. Over those 13, zero
+whose query terms are near-unique — not a property of foxx. Over those 13, zero
 diverged, so *"0 discordant scores on 197 233 scored documents"* was **a true
 count and a weak guarantee**: it was measured where `log` had almost nothing to
 disagree about.
@@ -43,7 +43,7 @@ two libms and not of any ranking anyone graded.
 
 **And the query set could not have been fitted**, because the rule that picked
 it is mechanical and was written before any number existed: tokenize every
-`.md` under `docs/` and `work/` with fux's own `tokenize`, order the vocabulary
+`.md` under `docs/` and `work/` with foxx's own `tokenize`, order the vocabulary
 by frequency, **take up to 60 terms from each of ten equal frequency strata**,
 seed `11`. One term per query, because one term is one `idf` argument. That
 rule spans df from the commonest term in the repo to a hapax rather than

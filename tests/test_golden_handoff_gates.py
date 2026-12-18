@@ -42,7 +42,7 @@ import golden_run  # noqa: E402
 import phase_d  # noqa: E402
 import rung_outputs  # noqa: E402
 
-from fux.query.provenance import Gates  # noqa: E402
+from foxx.query.provenance import Gates  # noqa: E402
 
 
 WHY_PAYLOAD = {
@@ -80,9 +80,9 @@ def test_the_engine_and_the_three_tools_name_the_same_five_fields():
 
 @pytest.fixture
 def handoff(monkeypatch) -> dict:
-    """One hand-off row, with `fux` stubbed. No corpus, no subprocess."""
+    """One hand-off row, with `foxx` stubbed. No corpus, no subprocess."""
 
-    def fake_call(tree, *args, fux=None):
+    def fake_call(tree, *args, foxx=None):
         if args[0] == "ask":
             assert "--why" in args, "the run must ask for the gates it files"
             return WHY_PAYLOAD, 4.0
@@ -109,11 +109,11 @@ def test_the_handoff_does_not_carry_the_rest_of_the_derivation(handoff):
 # --- 2. absent is null, never zero ------------------------------------------
 
 def test_a_run_without_why_files_null_gates_and_not_zeros(monkeypatch):
-    """🔴 `fux-engine 1.0.0`'s `ask` has no `--why` — measured against the arm
+    """🔴 `foxx 1.0.0`'s `ask` has no `--why` — measured against the arm
     venv W-204 phase B ran — so this is the shape a three-engine re-run files for
     its v1 arm, on every question."""
 
-    def fake_call(tree, *args, fux=None):
+    def fake_call(tree, *args, foxx=None):
         if args[0] == "ask":
             assert "--why" not in args
             return NO_WHY_PAYLOAD, 4.0
@@ -152,7 +152,7 @@ def test_the_document_says_not_captured_and_prints_no_zero():
 def test_the_rung_document_banners_a_rung_with_no_gates():
     bare = {"id": "s1-q001", "question": "q", "ranked": [], "band": "weak",
             "answerable": False, "rung": "rung-seed", "engine_commit": "abc"}
-    doc = rung_outputs.render("rung-seed", {1: [bare]}, fmt="fux.index.v4")
+    doc = rung_outputs.render("rung-seed", {1: [bare]}, fmt="foxx.index.v4")
     assert "carry no funnel gates" in doc
     assert "cannot be computed for this rung" in doc
 

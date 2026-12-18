@@ -10,7 +10,7 @@ feature: "documents turned off — indexed, never shown — as a law"
 owns: []
 laws: [L0, L15]
 timestamp: 2026-12-16T00:00:00Z
-content_sha: 202907ad90b9e981da3734d27f81b4e905860ebfb72f12148504e3bfeaae5fee
+content_sha: fde42657a9f73609033b787485640b2c74a4b8774b8a18ac54f8bc7e9458372b
 ratifies: "Arpit, 2026-12-10 (voice, then chat): let's say I want certain documents to be turned off, and even though they are indexed, but never reply from those … I was thinking maybe based on get user email … It should go off everywhere. → 2026-12-16 (voice), ruling each open question in turn, then: Yes, write that exception. And make sure laws are created. Everything that we discussed, we create laws for it. And write it down. It could be one or multiple laws."
 ---
 
@@ -20,11 +20,11 @@ ratifies: "Arpit, 2026-12-10 (voice, then chat): let's say I want certain docume
 
 **The law (L15).**
 
-> **A document turned off is never shown — anywhere.** It stays in the index. It is never shown, cited, pinned or linked from, on any surface fux has, for every asker its rule matches. Off may depend on who is asking, by git email. **It hides; it never locks.**
+> **A document turned off is never shown — anywhere.** It stays in the index. It is never shown, cited, pinned or linked from, on any surface foxx has, for every asker its rule matches. Off may depend on who is asking, by git email. **It hides; it never locks.**
 
 **Ruled by Arpit, 2026-12-10:** *"I want certain documents to be turned off, and even though they are indexed, but never reply from those."* — *"It should go off everywhere."* On 2026-12-16 he ruled the five open questions one by one, and then: *"make sure laws are created. Everything that we discussed, we create laws for it."*
 
-**Why it is a law and not a feature note.** "Off" is a promise about every surface fux has now and every one it gains later. A surface built next year by a session that never read the work item would leak a turned-off document — unless the rule outranks that session.
+**Why it is a law and not a feature note.** "Off" is a promise about every surface foxx has now and every one it gains later. A surface built next year by a session that never read the work item would leak a turned-off document — unless the rule outranks that session.
 
 ```mermaid
 flowchart LR
@@ -55,18 +55,18 @@ flowchart LR
 
 ### Context
 
-Until this law, fux had one way to keep a document out of an answer: keep it out
-of the index (`.fux/.fuxignore`). That removes its terms, its statistics and its
+Until this law, foxx had one way to keep a document out of an answer: keep it out
+of the index (`.foxx/.foxxignore`). That removes its terms, its statistics and its
 edges for everybody. Arpit asked for something else — a document that is **in**
 the index and is **never shown** — and for it to depend on who asks.
 
 <!-- LAW-TEXT:BEGIN L15 -->
-- **L15** · **A document turned off is never shown — anywhere.** A document a repository turns off stays in the index and is never shown, cited, pinned or linked from, on any surface, for every asker its rule matches. Off is declared in `.fux/sources.yaml` and read at question time, and it may depend on the asker's git email. **It hides and never locks** — it is not access control and is never presented as one. Turning a document off moves no other document's score, and every answer records who asked and which rules applied.
+- **L15** · **A document turned off is never shown — anywhere.** A document a repository turns off stays in the index and is never shown, cited, pinned or linked from, on any surface, for every asker its rule matches. Off is declared in `.foxx/sources.yaml` and read at question time, and it may depend on the asker's git email. **It hides and never locks** — it is not access control and is never presented as one. Turning a document off moves no other document's score, and every answer records who asked and which rules applied.
 <!-- LAW-TEXT:END L15 -->
 
 ### Decision
 
-1. **Off is not exclude.** `.fux/.fuxignore` keeps a file out of the index. An
+1. **Off is not exclude.** `.foxx/.foxxignore` keeps a file out of the index. An
    off document is in the index — terms, statistics, edges — and is never
    shown. Switching it on or off needs no re-ingest.
 2. **Off means off everywhere** (Arpit, 2026-12-10). Every surface that shows,
@@ -79,7 +79,7 @@ the index and is **never shown** — and for it to depend on who asks.
    anchor text stop helping the documents they point to. Accepted cost: a
    target whose main linker is off may rank lower.
 4. **Off beats a pin** (Arpit, 2026-12-16). A document that is pinned and off is
-   not shown, and `fux doctor` warns about the conflict.
+   not shown, and `foxx doctor` warns about the conflict.
 5. **Off may depend on the asker's git email** (Arpit, 2026-12-10) — a plain
    entry is off for everyone; `for` turns it off when the email matches;
    `unless` turns it off when it does not.
@@ -101,7 +101,7 @@ the index and is **never shown** — and for it to depend on who asks.
     2026-12-16). Nothing about it is written to disk. A long-running server
     re-reads it when the git configuration it came from changes.
 11. **The same inputs give the same answer** ([L4](0006_LAW-4-deterministic.md)):
-    the index, `.fux/sources.yaml` and the asker's email. The email is the third
+    the index, `.foxx/sources.yaml` and the asker's email. The email is the third
     input, and decision 9 is what makes it visible.
 
 ### Consequences

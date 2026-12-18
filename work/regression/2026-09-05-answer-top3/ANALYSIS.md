@@ -14,7 +14,7 @@ byte-identical across arms — so every fixed query was one where the answer was
 *already in the candidate set* and the verb was structurally unable to reach it.
 
 That is the shape the change predicted and it is the shape that landed. It is
-also why the result should not be read as *"fux got better at ranking"*: 19 of
+also why the result should not be read as *"foxx got better at ranking"*: 19 of
 the 43 graded queries have 2–3 relevant documents, and a verb that cites one
 document cannot cover them however good the ranking is.
 
@@ -48,7 +48,7 @@ numbers rather than inherited.
 
 **Repro:**
 ```bash
-cd /tmp/pg-rw0 && python -m fux.cli answer "how do we handle a paging escalation" --json --band | grep -A3 separation
+cd /tmp/pg-rw0 && python -m foxx.cli answer "how do we handle a paging escalation" --json --band | grep -A3 separation
 ```
 
 ### c. `ask` and `answer` disagree about the first document on 18 of 43
@@ -59,14 +59,14 @@ ranking one** — a user who runs `ask`, then `answer`, and sees a different fil
 named first will assume one of them is wrong. ADR-ANSWER decision 11 now says it
 out loud; nothing in the CLI does.
 
-**Proposed improvement (not made here):** `fux answer --why` or the text
+**Proposed improvement (not made here):** `foxx answer --why` or the text
 footer could say *"this passage came from your 2nd-ranked document"*. That is a
 surface change with an owning record ([ADR-OUTPUT](../../../docs/adr/0047_output-defaults.md))
 and no measurement behind it, so it is a proposal, not a landing.
 
 ## 3 · The corpus problem is the real finding
 
-🔴 **`fux-playground`'s index and source list are empty, and its enrichment is
+🔴 **`foxx-playground`'s index and source list are empty, and its enrichment is
 gone.** That is the blocker W-87 Part B has carried since 2026-08-27 — 9 days —
 and it is now costing more than one item: **no run filed from this repo can
 reproduce `2026-08-28-first-recall`'s numbers**, because the corpus those were
@@ -76,8 +76,8 @@ This run worked around it in throwaway copies, which is legitimate for a
 *paired* comparison and is worthless for an absolute one. **The next session
 that needs an absolute number is blocked, not inconvenienced.**
 
-**What would fix it:** restoring `.fux/sources/dirs`, `.fux/index/` and
-`.fux/enrich/` in `fux-playground` from its own git history, and recording which
+**What would fix it:** restoring `.foxx/sources/dirs`, `.foxx/index/` and
+`.foxx/enrich/` in `foxx-playground` from its own git history, and recording which
 enrichment arm was restored (the `+9` contaminated arm is what
 `2026-08-28-first-recall` measured). That is Arpit's repo and his call.
 

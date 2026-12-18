@@ -3,15 +3,15 @@
 **What this enforces:** [SR-AGENT-POLICY](../records/0132_agent-policy.md)
 decision 15g -- *a guide that names a workaround flag must be edited in the same
 change that removes it*, and until now **nothing enforced that; the sentence was
-the guard**. Every `fux <verb> --flag` token in a code span or fenced block of
-`src/fux/templates/agents/*.md` must parse against `build_parser()`: the verb is a
+the guard**. Every `foxx <verb> --flag` token in a code span or fenced block of
+`src/foxx/templates/agents/*.md` must parse against `build_parser()`: the verb is a
 real subcommand and the flag is one of its option strings. A removed workaround
 flag reddens the guide. W-246 (B-068).
 
 **What it cannot do.** It proves the *token exists*, not that the guide uses it
 correctly or that the prose around it is still true -- that stays the drafter's.
 A placeholder (`<q>`) is skipped, and so is a verb that is not a subcommand: the
-guides name the deleted `fux update` deliberately, to say it is gone. A verb followed by a nested verb (`fux daemon
+guides name the deleted `foxx update` deliberately, to say it is gone. A verb followed by a nested verb (`foxx daemon
 start --x`) is checked against the nested parser.
 """
 
@@ -23,9 +23,9 @@ from pathlib import Path
 
 import pytest
 
-from fux.cli import build_parser
+from foxx.cli import build_parser
 
-AGENTS = Path(__file__).resolve().parents[1] / "src" / "fux" / "templates" / "agents"
+AGENTS = Path(__file__).resolve().parents[1] / "src" / "foxx" / "templates" / "agents"
 _STOP = re.compile(r"[|;&>)]|\s#")
 
 
@@ -51,7 +51,7 @@ def _spans(text: str):
 def _commands(text: str):
     for span in _spans(text):
         span = re.sub(r"^(?:\$\s*|uv run\s+|\S*/bin/)", "", span.strip())
-        if not re.match(r"fux\s+[a-z]", span):
+        if not re.match(r"foxx\s+[a-z]", span):
             continue
         yield _STOP.split(span, maxsplit=1)[0].split()[1:]
 
@@ -63,7 +63,7 @@ def _problems(path: Path) -> list[str]:
         parser, name = root, words[0]
         verbs = _choices(root)
         if name not in verbs:
-            continue  # a deleted verb (`fux update`) is named on purpose, to say it is gone
+            continue  # a deleted verb (`foxx update`) is named on purpose, to say it is gone
         parser = verbs[name]
         rest = words[1:]
         nested = _choices(parser)
@@ -74,7 +74,7 @@ def _problems(path: Path) -> list[str]:
             if tok.startswith("--"):
                 flag = tok.split("=", 1)[0].strip(".,:;\"'")
                 if flag and flag not in known:
-                    bad.append(f"fux {name} {flag}: not an option of this verb")
+                    bad.append(f"foxx {name} {flag}: not an option of this verb")
     return bad
 
 
@@ -92,5 +92,5 @@ def test_every_flag_a_guide_names_parses(path: Path) -> None:
 def test_the_gate_catches_a_removed_flag(tmp_path) -> None:
     """Self-test: a guide naming a flag that does not exist is reported."""
     p = tmp_path / "G.md"
-    p.write_text("Run `fux ask \"q\" --no-such-workaround --json` first.\n", encoding="utf-8")
-    assert _problems(p) == ["fux ask --no-such-workaround: not an option of this verb"]
+    p.write_text("Run `foxx ask \"q\" --no-such-workaround --json` first.\n", encoding="utf-8")
+    assert _problems(p) == ["foxx ask --no-such-workaround: not an option of this verb"]

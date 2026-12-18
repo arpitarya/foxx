@@ -46,7 +46,7 @@ fastest arm available.
 
 **Cold latency is the source's latency, ten times over.** The plane fetches
 serially — `refer()` loops over candidates and there is no concurrency anywhere
-in `src/fux/refer/`. Paper §8's P4 says *"(k=10, parallel)"*, and that
+in `src/foxx/refer/`. Paper §8's P4 says *"(k=10, parallel)"*, and that
 parallelism is not built; the pre-registration disclosed this in advance so the
 shape of the result would not read as a surprise.
 

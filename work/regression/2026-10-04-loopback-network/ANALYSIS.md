@@ -32,7 +32,7 @@ server down on purpose; that is W-258's.
    rule. The first `ok` control hit it. Any future loopback fixture must exceed
    the cap.
 2. **A record named the wrong file.** SR-ACQUIRED said the journal is
-   `.fux/runtime/ingest-log.jsonl`; it is `provenance.jsonl` (that is what the
+   `.foxx/runtime/ingest-log.jsonl`; it is `provenance.jsonl` (that is what the
    engine writes and what doctor reads; `ingest-log.jsonl` is W-200's unrelated
    ingest ledger). Corrected in the same change that cites this run.
 

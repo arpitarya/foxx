@@ -1,19 +1,19 @@
 """W-181 — what does the observer hook cost, and whose cost is it?
 
 **The question the keep/remove call needs answered** is p50 `ask` with no
-observer against p50 `ask` with one. `.fux/observers/` shipped on 2026-09-15
+observer against p50 `ask` with one. `.foxx/observers/` shipped on 2026-09-15
 ([SR-OBSERVE](../../records/0157_observe.md)) with the byte-identity half
 discharged by a hostile test and this half unfiled, because W-170 said it needed
-*a real subscriber's observer* — a wait nothing in fux could ever clear.
+*a real subscriber's observer* — a wait nothing in foxx could ever clear.
 
 ## The fork, resolved
 
 | | what it is | what it costs |
 |---|---|---|
-| **a reference observer in fux** ← **chosen** | `reference_observer.py`: append a line, return | available now, and 🔴 **its realism is an assertion** — it prices the SEAM, never a subscriber's work |
-| cage's real observer | `cage setup` drops it; it writes cage's ledger | the honest subscriber number, and **not fux's to write** |
+| **a reference observer in foxx** ← **chosen** | `reference_observer.py`: append a line, return | available now, and 🔴 **its realism is an assertion** — it prices the SEAM, never a subscriber's work |
+| cage's real observer | `cage setup` drops it; it writes cage's ledger | the honest subscriber number, and **not foxx's to write** |
 
-**Both, in that order.** The seam's cost is fux's to know today; cage's number
+**Both, in that order.** The seam's cost is foxx's to know today; cage's number
 is the reopen trigger. ⚠ **What must not happen is this number being reported as
 a subscriber's**, which is why the verdict names which observer it priced and
 why the reference observer's own docstring opens with the same warning.
@@ -72,10 +72,10 @@ def queries_for(root: Path, count: int) -> list[str]:
 
 
 def timed(root: Path, query: str, env: dict) -> float:
-    """Milliseconds for one `fux ask`, as a consumer pays it — process included."""
+    """Milliseconds for one `foxx ask`, as a consumer pays it — process included."""
     start = time.perf_counter()
     subprocess.run(
-        [sys.executable, "-m", "fux.cli", "ask", query, "--json"],
+        [sys.executable, "-m", "foxx.cli", "ask", query, "--json"],
         cwd=root, capture_output=True, text=True, env=env,
     )
     return (time.perf_counter() - start) * 1000.0
@@ -89,20 +89,20 @@ def install(root: Path, log: Path) -> None:
     thing standing between this number and a delta that prices an absent
     observer — would pass on a single line.
     """
-    target = root / ".fux" / "observers" / OBSERVER_NAME
+    target = root / ".foxx" / "observers" / OBSERVER_NAME
     target.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy(ROOT / "tools" / "observer-bench" / "reference_observer.py", target)
 
 
 def install_slow(root: Path) -> None:
-    target = root / ".fux" / "observers" / SLOW_NAME
+    target = root / ".foxx" / "observers" / SLOW_NAME
     target.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy(ROOT / "tools" / "observer-bench" / "slow_observer.py", target)
 
 
 def remove(root: Path) -> None:
-    (root / ".fux" / "observers" / OBSERVER_NAME).unlink(missing_ok=True)
-    (root / ".fux" / "observers" / SLOW_NAME).unlink(missing_ok=True)
+    (root / ".foxx" / "observers" / OBSERVER_NAME).unlink(missing_ok=True)
+    (root / ".foxx" / "observers" / SLOW_NAME).unlink(missing_ok=True)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -124,7 +124,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     root = args.root.resolve()
-    log = root / ".fux" / "runtime" / "w181-observer.log"
+    log = root / ".foxx" / "runtime" / "w181-observer.log"
     log.parent.mkdir(parents=True, exist_ok=True)
 
     queries = queries_for(root, args.queries)
@@ -133,7 +133,7 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     print(f"corpus: {root}   queries: {len(queries)}   repeats: {args.repeats}")
 
-    base_env = dict(os.environ, FUX_REFERENCE_OBSERVER_LOG=str(log))
+    base_env = dict(os.environ, FOXX_REFERENCE_OBSERVER_LOG=str(log))
     log.write_text("", encoding="utf-8")  # once, before the sweep — see `install`
     rows: list[dict] = []
 
@@ -156,14 +156,14 @@ def main(argv: list[str] | None = None) -> int:
     fired = sum(1 for _ in log.open(encoding="utf-8")) if log.is_file() else 0
     remove(root)
 
-    slow_log = root / ".fux" / "runtime" / "w181-slow.log"
+    slow_log = root / ".foxx" / "runtime" / "w181-slow.log"
     slow_fired = 0
     if args.cap_arm:
         slow_log.write_text("", encoding="utf-8")
         slow_env = dict(
             base_env,
-            FUX_SLOW_OBSERVER_MS=str(args.cap_arm),
-            FUX_SLOW_OBSERVER_LOG=str(slow_log),
+            FOXX_SLOW_OBSERVER_MS=str(args.cap_arm),
+            FOXX_SLOW_OBSERVER_LOG=str(slow_log),
         )
         for query in queries:
             for repeat in range(args.repeats):

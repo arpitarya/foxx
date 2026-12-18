@@ -8,10 +8,10 @@ status: accepted
 date: 2026-08-27
 amended: 2026-09-22
 feature: the confidence plane
-owns: [src/fux/query/confidence.py@1b6e85d9e2a5, tests/test_confidence_floor_off.py@8ddc2a12406d, node/src/query/confidence.mjs@859703f4c0f8, node/test/confidence.test.mjs@77f997d159dc]
+owns: [src/foxx/query/confidence.py@d1d491ea7e6e, tests/test_confidence_floor_off.py@32fea508b830, node/src/query/confidence.mjs@fba63b345f72, node/test/confidence.test.mjs@77f997d159dc]
 laws: [L2, L4, L5]
 timestamp: 2026-08-27T00:00:00Z
-content_sha: b83e8c803c198c46de3a853452e4218e1265921e1f1ea3caf12bb63a21722fc5
+content_sha: a6e646eb2c6da62095f704aef1639a5a6fccdeb1e17780a685ffc371569193d9
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -20,13 +20,13 @@ content_sha: b83e8c803c198c46de3a853452e4218e1265921e1f1ea3caf12bb63a21722fc5
 
 - [`node/src/query/confidence.mjs`](../node/src/query/confidence.mjs) · file
 - [`node/test/confidence.test.mjs`](../node/test/confidence.test.mjs) · file
-- [`src/fux/query/confidence.py`](../src/fux/query/confidence.py) · file
+- [`src/foxx/query/confidence.py`](../src/foxx/query/confidence.py) · file
 - [`tests/test_confidence_floor_off.py`](../tests/test_confidence_floor_off.py) · file
 
 **Describes** — reaches into, does not own:
 
-- [`src/fux/derive/accel.py`](../src/fux/derive/accel.py) · owned by [SR-T1-ACCELERATOR](0110_accelerator.md)
-- [`src/fux/query/__init__.py`](../src/fux/query/__init__.py) · owned by [SR-ASK](0103_ask.md)
+- [`src/foxx/derive/accel.py`](../src/foxx/derive/accel.py) · owned by [SR-T1-ACCELERATOR](0110_accelerator.md)
+- [`src/foxx/query/__init__.py`](../src/foxx/query/__init__.py) · owned by [SR-ASK](0103_ask.md)
 
 <!-- COMPONENTS-END -->
 
@@ -34,7 +34,7 @@ content_sha: b83e8c803c198c46de3a853452e4218e1265921e1f1ea3caf12bb63a21722fc5
 
 ## §1 — For humans
 
-Fux is read by agents. An agent handed a ranked list has no way to tell *"these
+Foxx is read by agents. An agent handed a ranked list has no way to tell *"these
 three documents answer your question"* from *"these three documents are the
 closest thing in a corpus that does not discuss this at all"* — both arrive as a
 score, a title and a citation. The second one is where an agent invents an
@@ -52,7 +52,7 @@ query term exists in no document; the cited bytes changed since ingest. Only
 must be calibrated to**: the confidence target `t = 0.75`. This record does not
 get to pick a second one.
 
-⚠ **Since 2026-08-28 both numeric floors are `.fux/config/tune.toml` keys** —
+⚠ **Since 2026-08-28 both numeric floors are `.foxx/config/tune.toml` keys** —
 `[confidence] separation_floor` and `doc_coverage_floor` (decision 13, which
 **reverses decision 7**). **A band is therefore no longer comparable across
 repos on its own**, so the block now publishes the floor it was judged under.
@@ -116,7 +116,7 @@ silent, because a note that fires on every healthy query is a note nobody reads
 by the second day.
 
 ```console
-$ fux ask "merge driver conflict resolution" --top 3 --json
+$ foxx ask "merge driver conflict resolution" --top 3 --json
 {
   "results": [ … 3 results elided … ],
   "confidence": {
@@ -135,12 +135,12 @@ A term this corpus has never seen. `missing` carries **the word the user typed**
 — `mTLS`, not the `mtl` the index is keyed by.
 
 ```console
-$ fux ask "how does mTLS rotation work" --top 2 --json
+$ foxx ask "how does mTLS rotation work" --top 2 --json
   … "confidence": {"band": "partial", "answerable": true, "coverage": 0.5951,
      "separation": 0.2189, "support": 2, "verified": "unverified",
      "missing": ["mTLS"]}
 
-$ fux ask "how does mTLS rotation work" --top 2 >/dev/null
+$ foxx ask "how does mTLS rotation work" --top 2 >/dev/null
 confidence: partial - answer, but say what is missing. Not in this corpus: mTLS.
 ```
 
@@ -149,7 +149,7 @@ no document is actually about the question.** Coverage cannot see this;
 separation can.
 
 ```console
-$ fux ask "kubernetes helm chart rollout" --top 3 >/dev/null
+$ foxx ask "kubernetes helm chart rollout" --top 3 >/dev/null
 confidence: weak - the ranking cannot separate the top results
             (separation 0.01, floor 0.10). A signal, not a refusal:
             judge the top hits yourself.
@@ -164,7 +164,7 @@ line's wording is as of 2026-09-22, when decision 3a stopped it refusing.*
 
 ### Context
 
-Every surface fux ships states *what* it found and none of them states *how much
+Every surface foxx ships states *what* it found and none of them states *how much
 it should be believed*. That gap lands on the consumer, and the consumer is
 usually a model:
 
@@ -184,23 +184,23 @@ downstream can tell.
 **[SR-WORK-QUALITY](0056_WORK-quality.md) named the same failure from the
 measurement side on the same day** — its decision 5 puts `unanswerable` queries
 inside the gate precisely because excluding them *rewards fabrication*. This
-record is the runtime half of that: the quality contract measures whether fux
+record is the runtime half of that: the quality contract measures whether foxx
 should have declined, and this is the surface on which it declines.
 
 ### Decision
 
-1. **Fux computes a confidence block for every answer. Where it is EMITTED
+1. **Foxx computes a confidence block for every answer. Where it is EMITTED
    differs by surface** (⚠ amended 2026-08-27 — see decision 11). It carries
    four signals, a `band`, and an `answerable` boolean.
 
    | surface | emitted |
    |---|---|
-   | `fux_search` MCP result | **always** — a tool call has no flags to pass |
+   | `foxx_search` MCP result | **always** — a tool call has no flags to pass |
    | `ask` / `find` / `answer`, `--json` and text | **only under `--band`** |
 
    ⚠ **The block is always COMPUTED.** The flag gates the output, never the
    computation — so `--band` can never change a score, an ordering, or a byte
-   in `.fux/index/`, and the differential law (decision 9) still holds with the
+   in `.foxx/index/`, and the differential law (decision 9) still holds with the
    flag absent.
 
 2. **The signals are computed from what ranking already produced.**
@@ -236,7 +236,7 @@ should have declined, and this is the surface on which it declines.
    **What is true now:** `weak` is computed, banded, published and named in
    `failed: ["separation"]`, and **nothing abstains on it.** A consumer that
    wants the old behaviour reads `band` or `failed` and refuses on it itself —
-   it has every byte it needs. **Fux stopped making that choice on the
+   it has every byte it needs. **Foxx stopped making that choice on the
    consumer's behalf**, because decision 17 measured that the quantity being
    thresholded does not carry correctness: across 2 992 questions, eight rungs
    and three independently authored sets, **what the band withheld was more
@@ -284,7 +284,7 @@ should have declined, and this is the surface on which it declines.
    real corpus produces: BM25F returns something for very nearly any query. So
    `answerable` was structurally incapable of being `false` in the field, and
    every run that looked for an abstention found none. 🔴 **The table below is
-   what W-176 was ruled on, and it is equally the table that describes fux as
+   what W-176 was ruled on, and it is equally the table that describes foxx as
    of 2026-09-22 again** — which is exactly the cost the reversal accepts:
 
    | run | result |
@@ -297,7 +297,7 @@ should have declined, and this is the surface on which it declines.
    **None of those runs could name the cause**, because each measured the
    symptom. The cause was one expression — and W-213 then measured that fixing
    the expression bought nothing, which is how the same four rows come to
-   describe fux both before 2026-09-14 and after 2026-09-22.
+   describe foxx both before 2026-09-14 and after 2026-09-22.
 
    ⚠ **`partial` stays answerable, and it always did — for a reason the
    reversal does not touch.** `partial` is a nameable defect — a term no
@@ -313,7 +313,7 @@ should have declined, and this is the surface on which it declines.
    `tests/query/test_confidence.py::test_a_zero_floor_silences_the_SIGNAL_and_that_is_now_the_whole_cost`
    is where a consumer who sets it will find that sentence. ⚠ **It said
    something different between 2026-09-14 and 2026-09-22** — that a zero floor
-   stopped fux abstaining on separation — and that sentence is now true at
+   stopped foxx abstaining on separation — and that sentence is now true at
    every floor.
 
    ⚠ **The band table and `answerable` are held in agreement by a test**, not
@@ -344,7 +344,7 @@ should have declined, and this is the surface on which it declines.
    than to the wrong-answer penalty, so the abstention has to be a distinct
    action rather than a region of a scale.
 
-6. ⚠ **`separation_floor` is a PROXY, and fux does not get to pick its own
+6. ⚠ **`separation_floor` is a PROXY, and foxx does not get to pick its own
    abstention threshold.** [SR-WORK-QUALITY](0056_WORK-quality.md) decision 6
    already froze the economics — `t = 0.75`, penalty `c = t/(1-t) = 2` — and by
    Chow's rule the optimal reject threshold is fixed by that ratio. **Two
@@ -389,7 +389,7 @@ should have declined, and this is the surface on which it declines.
 
    > **`SEPARATION_FLOOR` is not a `tune.toml` key.** A consumer who could
    > lower it until their answers read `grounded` would be tuning away the
-   > signal rather than the ranking — and under decision 6 it is not fux's
+   > signal rather than the ranking — and under decision 6 it is not foxx's
    > number to move locally at all.
 
    **The half that survives:** lowering the floor still tunes away the signal,
@@ -397,16 +397,16 @@ should have declined, and this is the surface on which it declines.
    the prohibition. Decision 13 records why, and what replaced it.
 
 8. **`missing` reports the surface form, never the analyzed one.** *"`mtl` is
-   not in this corpus"* is worse than silence: a reader cannot tell whether fux
+   not in this corpus"* is worse than silence: a reader cannot tell whether foxx
    misunderstood the question or the corpus lacks the topic.
    `analyzer.analyze_pairs` exists for this and for nothing else.
 
 9. **The block is under the differential law.** Both candidate generators derive
    `df` over the same query hashes and report the same `n`, so `--fast` and
-   `--scan` cannot disagree about how confident fux is.
+   `--scan` cannot disagree about how confident foxx is.
 
 10. **Coverage is idf-weighted.** A term with `df == 0` is scored by
-    [`bm25f.idf`](../src/fux/query/bm25f.py) as the rarest possible term, so
+    [`bm25f.idf`](../src/foxx/query/bm25f.py) as the rarest possible term, so
     a missed rare word costs far more than a missed common one — correct,
     because the rare word is what made the question specific.
 
@@ -415,14 +415,14 @@ should have declined, and this is the surface on which it declines.
 
     - **Why the split:** an MCP tool call cannot pass a flag, so gating there
       would blind the surface this record was written for. A CLI invocation can,
-      and a human running `fux find` in a pipe should not have a confidence
+      and a human running `foxx find` in a pipe should not have a confidence
       block arrive uninvited in a declared `--json` shape.
     - ⚠ **The cost, stated plainly: an agent on the invocation ladder that runs
-      a bare `fux ask` now gets NO confidence block and no `answerable: false`.**
+      a bare `foxx ask` now gets NO confidence block and no `answerable: false`.**
       That is the exact blindness §1 describes, reintroduced on one of the two
       surfaces. **The mitigation is documentation, and documentation is weaker
       than a default** — [W-82](../archive/open/W-82-the-consolidated-build.md)
-      §3.6's `fux.agent.md` rewrite and the `fux-usage` skill must both teach
+      §3.6's `foxx.agent.md` rewrite and the `foxx-usage` skill must both teach
       `--band`, or the flag is a feature nothing uses.
     - **`output.schema.json#confidence` becomes conditional on argv.** The key
       is optional when the flag is absent; a consumer may not treat its absence
@@ -434,7 +434,7 @@ should have declined, and this is the surface on which it declines.
       against a 604-passed baseline.**
     - ✅ **The documentation-only mitigation is retired.**
       [SR-OUTPUT](0143_output-defaults.md) lets a repo commit `band = true` in
-      `.fux/config/output.toml`, so the agent surface gets a **default** rather than
+      `.foxx/config/output.toml`, so the agent surface gets a **default** rather than
       an instruction it has to have read.
     - **Reopen trigger:** a measured case of an agent answering from a `none`
       or `weak` result because it did not pass `--band`. One is enough.
@@ -442,7 +442,7 @@ should have declined, and this is the surface on which it declines.
 **13. BOTH FLOORS ARE `tune.toml` KEYS — ruled by Arpit, 2026-08-28, in
 Cowork. This reverses decision 7.**
 
-`.fux/config/tune.toml` gains one table:
+`.foxx/config/tune.toml` gains one table:
 
 ```toml
 [confidence]
@@ -454,7 +454,7 @@ doc_coverage_floor = 0.0   # as shipped; 0.0 = the clause is OFF
   the cost, do not clamp the knob* — refuse what is **broken** or what
   **duplicates an existing tool**, and warn, with numbers, about what is merely
   strong. Neither floor is broken at any legal value and neither duplicates
-  anything. Decision 7 was the one place in fux where a knob was withheld
+  anything. Decision 7 was the one place in foxx where a knob was withheld
   because a consumer might misuse it, and that is not the project's rule.
   ⚠ **The `[priority]` table is the precedent**: it can silently reweight a
   whole corpus, it is far more dangerous than either floor, and it ships with a
@@ -471,12 +471,12 @@ doc_coverage_floor = 0.0   # as shipped; 0.0 = the clause is OFF
   (`query/confidence.py::FLOOR_OFF_NOTE`, beside the band it describes — two
   accounts of one fact is how they drift):
 
-  1. **`fux doctor`'s `confidence floors` row**, for whoever goes looking.
+  1. **`foxx doctor`'s `confidence floors` row**, for whoever goes looking.
   2. **A once-per-PROCESS note on `ask`'s stderr**, for whoever does not. The
      person reading a `grounded` is the one who needs to know what it is worth,
      and they are not running `doctor`. Once per process rather than per call: a
      shell loop is a hundred processes and says it a hundred times, correctly;
-     `fux mcp` is one and says it once.
+     `foxx mcp` is one and says it once.
 
   🔴 **It reports and never refuses**, which is this decision's own reasoning
   applied to its own remedy: a check that rejected the value would be decision 7
@@ -509,7 +509,7 @@ doc_coverage_floor = 0.0   # as shipped; 0.0 = the clause is OFF
      the config?"* switch (SR-TUNE decision 11) answers for confidence too.
 
 - **The boundary rule is satisfied trivially, and that is worth saying rather
-  than assuming.** SR-TUNE decision 1 asks whether a value leaves `.fux/index/`
+  than assuming.** SR-TUNE decision 1 asks whether a value leaves `.foxx/index/`
   byte-identical. These do — **and they go further: they cannot move a score or
   an ordering either**, because confidence is computed *from* `rank()`'s output
   and nothing downstream feeds back. `[confidence]` is the first table in
@@ -523,11 +523,11 @@ doc_coverage_floor = 0.0   # as shipped; 0.0 = the clause is OFF
   describe a tuned floor as measured.
 
 - ⚠ **Decision 6's binding is unchanged and now has a gap it did not have.**
-  Decision 6 says fux does not get to pick a second abstention threshold. A
+  Decision 6 says foxx does not get to pick a second abstention threshold. A
   *consumer* now can. That was a real hole in the argument, accepted rather than
   argued away, and it **closed with W-214**: `weak` is a signal that gates
   nothing (decision 3a), so a consumer's floor can no longer set a second
-  abstention threshold. The value fux ships stays bound to `t`, and what a
+  abstention threshold. The value foxx ships stays bound to `t`, and what a
   consumer sets locally is theirs and is published as theirs.
 
 - **`doc_coverage_floor`'s cost is MEASURED, which separates it from the
@@ -545,11 +545,11 @@ doc_coverage_floor = 0.0   # as shipped; 0.0 = the clause is OFF
 **Output — the differential law on the confidence block, captured 2026-08-27:**
 
 ```console
-$ fux ask "merge driver conflict resolution" --top 5 --json --scan
+$ foxx ask "merge driver conflict resolution" --top 5 --json --scan
 scan: {'band': 'grounded', 'answerable': True, 'coverage': 1.0,
        'separation': 0.105, 'support': 5, 'verified': 'unverified', 'missing': []}
 
-$ fux ask "merge driver conflict resolution" --top 5 --json --fast
+$ foxx ask "merge driver conflict resolution" --top 5 --json --fast
 fast: {'band': 'grounded', 'answerable': True, 'coverage': 1.0,
        'separation': 0.105, 'support': 5, 'verified': 'unverified', 'missing': []}
 ```
@@ -589,7 +589,7 @@ list; `signals()` returns `separation = 1.0` when there is exactly one score,
 on the honest ground that *one result separates perfectly — there is no
 runner-up to be confused with*.
 
-🔴 **`cmd_answer` retrieved exactly one result, so `fux answer --band`
+🔴 **`cmd_answer` retrieved exactly one result, so `foxx answer --band`
 reported `separation: 1.0` and `support: 1` on EVERY query it had ever
 answered.** That was never a claim about the ranking; it was an artefact of the
 retrieval width, and it read as the strongest possible separation signal.
@@ -611,11 +611,11 @@ that could only ever have been `1.0`.**
 
 **Where this record's fixed values live — [L12](0014_LAW-12-values-live-in-config.md), W-225, 2026-09-27.**
 Each name below keeps its spelling in code and holds no literal: it is read from
-[`src/fux/constants.toml`](../src/fux/constants.toml), and a missing key stops the
+[`src/foxx/constants.toml`](../src/foxx/constants.toml), and a missing key stops the
 process naming it ([SR-CONSTANTS](0159_constants.md)). **The values are unchanged** —
 this moved where they are written, not what they are.
 
-- `src/fux/query/__init__.py` — `OUTPUT_SCHEMA` ← `[schema_files] output`, `ANSWER_TOP` ← `[answer] candidates`
+- `src/foxx/query/__init__.py` — `OUTPUT_SCHEMA` ← `[schema_files] output`, `ANSWER_TOP` ← `[answer] candidates`
 
 <!-- L12-VALUES-END -->
 
@@ -645,7 +645,7 @@ why the field was added rather than redefined.
 overlap.** Measured against the playground's 50 goldens and the 15 decoys —
 ⚠ **an instrument [SR-WORK-ENVIRONMENTS](0052_WORK-environments.md) retired on 2026-09-11.** The
 numbers stand as measured; **turning this gate on needs a new measurement on a
-golden rung in `fux-lab`**, not a re-run of this one:
+golden rung in `foxx-lab`**, not a re-run of this one:
 
 | | n | min | median | max |
 |---|---:|---:|---:|---:|
@@ -675,7 +675,7 @@ and was nowhere near distinguishable from chance (p = 0.35 against 0.00625) and
 held in one set of three
 ([the run](../work/regression/2026-10-04-doc-coverage-replay/VERDICT.md)).
 **Arpit ruled 2026-10-04: the gate stays off, and the next step is research** —
-how fux can better tell an unanswerable question from an answerable one,
+how foxx can better tell an unanswerable question from an answerable one,
 [W-265](../work/open/W-265-abstention-research.md) (Cowork). This run is the
 measured reason it is off.
 
@@ -690,7 +690,7 @@ second one contradicting the first.
 
 14. **`_as_dict` and `cmd_ask` in this file gained the `sections` gate — the
     decision is [SR-OUTPUT](0143_output-defaults.md) decision 21, noted here
-    only because the code lives in `src/fux/query/__init__.py`, which this
+    only because the code lives in `src/foxx/query/__init__.py`, which this
     record owns.** `sections=False` is the same shape as decision 11's
     `confidence`-under-`--band`: the `headings` key goes absent, and absent
     means *not asked for*, never *nothing matched* — `[]` still carries that
@@ -719,7 +719,7 @@ so whenever a filter dropped anything.
 
 **Confidence is a claim about the corpus's answer to the question, not about
 the subset a caller asked to see.** A caller who narrows to one directory has
-not made fux more certain, and `separation` computed over a filtered list would
+not made foxx more certain, and `separation` computed over a filtered list would
 say they had. Same reasoning as decision 10's refusal to rescale for fusion,
 one surface along.
 
@@ -759,7 +759,7 @@ a count comparison would let three common terms outrank one rare one and
 **reverse the guard on exactly the queries where it matters.** `query/__init__.py::_band_guard`,
 and its Node twin `run.mjs::bandGuard`.
 
-⚠ **`fux lexical --band` and `fux ask --band` now legitimately differ**, which
+⚠ **`foxx lexical --band` and `foxx ask --band` now legitimately differ**, which
 §Consequences predicted. The difference is informative: the band describes the
 answer the reader was shown, and the two verbs no longer show the same answer.
 
@@ -790,11 +790,11 @@ reason to widen the seam mid-run.
 **16a. The seam itself is untouched, so both paths still agree.**
 `top_doc_hashes` is derived in `rank()`, which both candidate generators reach
 with the same record dicts, so decision 8's guarantee — `--fast` and `--scan`
-cannot disagree about how confident fux is — holds with the field on. Asserted
+cannot disagree about how confident foxx is — holds with the field on. Asserted
 at `anchor = 2.0` by the 2026-09-15 differential run.
 
 ⚠ **Unchanged by W-210 (2026-09-22).** That change edited `_compose`,
-`_maybe_rerank` and `_derivation_for` in `src/fux/query/__init__.py` to hand the
+`_maybe_rerank` and `_derivation_for` in `src/foxx/query/__init__.py` to hand the
 proximity reranker's per-document uplift through the caller's **trace** dict for
 `--why` ([SR-RERANK](0138_rerank.md) decision 10;
 [SR-PROVENANCE](0142_provenance.md) decision 17). No emitted shape, no printer
@@ -855,7 +855,7 @@ and stops refusing.** `answerable` is `band != none` again; the band, the floor
 and `failed: ["separation"]` are all still published. **Decision 3a is where
 that lives**, including the W-48/W-176 gap it knowingly re-opens. ⚠ **Every
 number in this decision was measured under the OLD semantics** and counts
-abstentions fux no longer makes; `band_sweep.py` keeps the pre-W-214 rule in a
+abstentions foxx no longer makes; `band_sweep.py` keeps the pre-W-214 rule in a
 named function so they stay reproducible.
 
 ⚠ **`doc_coverage_floor` is untouched and is the obvious next lever** — it ships
@@ -874,7 +874,7 @@ block is built on the ORIGINAL query, as decision 16's neighbour says of
 `--expand`: `_fill_confidence` never sees the fold, so `coverage`, `missing` and
 `doc_coverage` describe what the user typed.
 
-**No change to the band** ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 3b, 2026-09-27). `query/__init__.py` moved only where the archived declaration is read: a present `fux.toml` that does not load now stops the verb instead of ranking with no archived directories ([SR-ASK](0103_ask.md)).
+**No change to the band** ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 3b, 2026-09-27). `query/__init__.py` moved only where the archived declaration is read: a present `foxx.toml` that does not load now stops the verb instead of ranking with no archived directories ([SR-ASK](0103_ask.md)).
 
 **The four-digit rounding of every published signal is `constants.toml [confidence] signal_digits`** ([L12](0014_LAW-12-values-live-in-config.md) decision 6a, W-225 stage 5a, 2026-09-28), read by both planes. "Has a runner-up" is `len(scores) > 1`. Every signal is unchanged.
 
@@ -906,7 +906,7 @@ The confidence block's pairs and hashes are both analyzed with the repo's identi
 
 **No decision here moved** (W-273 phase 2, 2026-10-13): `derive/accel.py::attach_sections_by_id` moved to `query/sections.py` ([SR-SECTIONS](0161_sections.md)).
 
-**No decision here moved** (W-287, 2026-10-19): `src/fux/query/__init__.py` changed in `answer`'s printers and payload only; the confidence block is assembled and emitted exactly as before.
+**No decision here moved** (W-287, 2026-10-19): `src/foxx/query/__init__.py` changed in `answer`'s printers and payload only; the confidence block is assembled and emitted exactly as before.
 
 **Documents turned off (W-306, [SR-LAW-15](0017_LAW-15-off-means-off.md)).** Confidence is computed over the results that survive the off filter; an off document never contributes support, coverage or separation.
 
@@ -922,7 +922,7 @@ The confidence block's pairs and hashes are both analyzed with the repo's identi
 - ⚠ **W-194 (2026-09-20) moved a component this record describes, and changed
   nothing it decides.** Hashed display meta was deleted outright: `meta` and
   `title_h` left the record shape, `store/displaycache.py` and
-  `assert_meta_policy` were deleted, `fux.index` stepped to **v4**, and law ex-L5
+  `assert_meta_policy` were deleted, `foxx.index` stepped to **v4**, and law ex-L5
   retired ([ex-SR-LAW-5](../archive/records/0007_LAW-5-hashed-meta.md), superseded). Nothing in `query/confidence.py` changed. The four signals and the band are computed from `terms`, `flen` and the query — none of which W-194 touched — and a `url:` result now carries a readable title where it used to carry a hash, which is a display fact and not a confidence one.
   **This record's decisions are unaffected**, and the line is here because the
   freshness gate asks a describer to say so rather than to be silent.
@@ -935,7 +935,7 @@ The confidence block's pairs and hashes are both analyzed with the repo's identi
   field here that is free text the person typed.
 
 - **The band is computed from the PINNED list, and that is the whole point**
-  (2026-09-14, W-162). `run_query` applies a `fux correct --pin` before
+  (2026-09-14, W-162). `run_query` applies a `foxx correct --pin` before
   `_fill_confidence` runs, so **a pinned #1 that the corpus barely supports
   still says `weak`.**
 
@@ -946,7 +946,7 @@ The confidence block's pairs and hashes are both analyzed with the repo's identi
   put the document there on purpose. **A pin decides the ORDER; it may not
   decide how much the index believes itself.**
 
-- **`fux lexical --band` emits the same block as `fux ask --band`**
+- **`foxx lexical --band` emits the same block as `foxx ask --band`**
   (2026-09-14, W-160), because it is the same body and the band is built from
   the final result list. Asserted rather than assumed: the freeze test compares
   `--band` output among the flag combinations it walks.
@@ -993,7 +993,7 @@ review.
 the direct cost of decision 13 and it lands on every consumer of the block: two
 answers both reading `grounded` may have been judged by different floors. The
 mitigation is that both floors are emitted — **a reader that ignores them is
-making a comparison fux told it not to make.**
+making a comparison foxx told it not to make.**
 
 **`output.schema.json#confidence` grew two required fields.** Additive, so an
 existing consumer keeps working; a consumer that *compares* bands across repos
@@ -1010,13 +1010,13 @@ measurement *easier to paper over*, not less owed.
 ### Alternatives considered
 
 - **A single 0–10 confidence score.** Rejected. It is uncalibrated, so the
-  decimal point is a claim fux cannot support, and it invites exactly the
+  decimal point is a claim foxx cannot support, and it invites exactly the
   behaviour decision 5 exists to prevent — an agent reading `3/10`, using the
   result, and hedging in prose. Four orthogonal signals plus a named band say
   more and promise less.
 - **Raw signals only, with no band.** Honest, and it ships zero invented
   numbers. Rejected because every consumer then re-invents the policy in its own
-  language, which is the thing fux should own once. The compromise taken is that
+  language, which is the thing foxx should own once. The compromise taken is that
   three boundaries are facts and the fourth is declared provisional out loud.
 - **Choosing this record's own abstention threshold.** Rejected on contact with
   [SR-WORK-QUALITY](0056_WORK-quality.md) decision 6, which had frozen `t` the
@@ -1038,7 +1038,7 @@ measurement *easier to paper over*, not less owed.
 - **Clamping the range — refusing `separation_floor = 0.0`.** Rejected on the
   standing rule: `0.0` is not broken, it is *strong*. It turns the `weak` band
   off, the specimen says so in capitals, and a consumer who wants it has a
-  reason fux does not know. Only genuinely broken values are refused anywhere in
+  reason foxx does not know. Only genuinely broken values are refused anywhere in
   `tune.toml`, and neither floor has one — the loader's `[0,1]` check is a
   domain check, not a taste check.
 
@@ -1055,23 +1055,23 @@ measurement *easier to paper over*, not less owed.
   Query-Drift Estimation* (TOIS 2012) — NQC: the standard deviation of top-k
   scores predicts query difficulty. `separation` is the cheap two-point form.
   <https://dl.acm.org/doi/10.1145/2094072.2094079>
-- [`src/fux/query/confidence.py`](../src/fux/query/confidence.py) — the
+- [`src/foxx/query/confidence.py`](../src/foxx/query/confidence.py) — the
   signals, the bands and the stderr line.
 
 ### Veto condition
 
 **Reopen this decision if** the band disagrees with itself across the two
-candidate paths — that is, `fux ask <q> --json --scan` and
-`fux ask <q> --json --fast` print different `confidence` objects for any query.
+candidate paths — that is, `foxx ask <q> --json --scan` and
+`foxx ask <q> --json --fast` print different `confidence` objects for any query.
 That is a differential-law break (decision 9) and the block would be unsafe to
 publish until it is fixed.
 
 **How to check it:**
 
 ```console
-$ fux ask "merge driver conflict resolution" --top 5 --json --scan | jq -c .confidence
+$ foxx ask "merge driver conflict resolution" --top 5 --json --scan | jq -c .confidence
 {"band":"grounded","answerable":true,"coverage":1.0,"separation":0.105,"support":5,"verified":"unverified","missing":[]}
-$ fux ask "merge driver conflict resolution" --top 5 --json --fast | jq -c .confidence
+$ foxx ask "merge driver conflict resolution" --top 5 --json --fast | jq -c .confidence
 {"band":"grounded","answerable":true,"coverage":1.0,"separation":0.105,"support":5,"verified":"unverified","missing":[]}
 # 2026-08-27 — identical; not fired
 ```
@@ -1086,7 +1086,7 @@ Decision 13's whole safeguard is that the floor travels with the band; a band
 that arrives without its floor is the reversal with its mitigation missing.
 
 ```console
-$ fux ask "merge driver conflict resolution" --top 5 --json --band | jq -c .confidence.separation_floor
+$ foxx ask "merge driver conflict resolution" --top 5 --json --band | jq -c .confidence.separation_floor
 0.1
 # 2026-08-28 — present; not fired
 ```
@@ -1108,10 +1108,10 @@ evidence.*
 
 **Code**
 
-- [`src/fux/query/confidence.py`](../src/fux/query/confidence.py)
-- [`src/fux/text/analyzer.py`](../src/fux/text/analyzer.py)
-- [`src/fux/query/bm25f.py`](../src/fux/query/bm25f.py)
-- [`src/fux/schemas/output.schema.json`](../src/fux/schemas/output.schema.json)
+- [`src/foxx/query/confidence.py`](../src/foxx/query/confidence.py)
+- [`src/foxx/text/analyzer.py`](../src/foxx/text/analyzer.py)
+- [`src/foxx/query/bm25f.py`](../src/foxx/query/bm25f.py)
+- [`src/foxx/schemas/output.schema.json`](../src/foxx/schemas/output.schema.json)
 - [`tools/quality/mix.toml`](../tools/quality/mix.toml)
 - [`tests/query/test_confidence.py`](../tests/query/test_confidence.py)
 - [`tests/query/test_analyzer.py`](../tests/query/test_analyzer.py)

@@ -1,4 +1,4 @@
-"""`.fux/acquired/` — the plane that keeps the bytes a fetch returned.
+"""`.foxx/acquired/` — the plane that keeps the bytes a fetch returned.
 
 No network here. The plane is pure filesystem, which is what lets these run
 anywhere.
@@ -8,36 +8,36 @@ from __future__ import annotations
 
 import json
 
-from fux.store import acquired, fuxdir
+from foxx.store import acquired, foxxdir
 
 XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 BODY = b"PK\x03\x04" + b"sheet1.xml" * 300
 
 
-# -- the plane is declared, so `fux doctor` stays quiet ----------------------
+# -- the plane is declared, so `foxx doctor` stays quiet ----------------------
 
 
 def test_acquired_is_a_third_category_not_a_derived_directory():
-    # The whole reason it is not under runtime/: runtime means "fux build can
+    # The whole reason it is not under runtime/: runtime means "foxx build can
     # rebuild this", and an acquired blob can only be re-acquired.
-    assert "acquired" in fuxdir.ACQUIRED
-    assert "acquired" not in fuxdir.DERIVED
-    assert "acquired" not in fuxdir.COMMITTED
+    assert "acquired" in foxxdir.ACQUIRED
+    assert "acquired" not in foxxdir.DERIVED
+    assert "acquired" not in foxxdir.COMMITTED
 
 
 def test_acquired_is_declared():
-    # An undeclared child of .fux/ is SR-DOTFUX veto condition 1 firing.
-    assert "acquired" in fuxdir.DECLARED
+    # An undeclared child of .foxx/ is SR-DOTFOXX veto condition 1 firing.
+    assert "acquired" in foxxdir.DECLARED
 
 
 def test_gitignore_lists_it_by_name_and_never_uses_a_blanket():
-    lines = [ln.strip() for ln in fuxdir._GITIGNORE.splitlines()]
+    lines = [ln.strip() for ln in foxxdir._GITIGNORE.splitlines()]
     rules = [ln for ln in lines if ln and not ln.startswith("#")]
     assert "acquired/" in rules
     assert "runtime/" in rules
     # A blanket would silently drop the committed planes from git, which is
-    # the exact failure `fux doctor`'s check-ignore assertion exists to catch.
-    assert "*" not in rules and ".fux/*" not in rules
+    # the exact failure `foxx doctor`'s check-ignore assertion exists to catch.
+    assert "*" not in rules and ".foxx/*" not in rules
 
 
 def test_the_plane_carries_cachedir_tag(tmp_path):
@@ -46,7 +46,7 @@ def test_the_plane_carries_cachedir_tag(tmp_path):
     acquired.save(tmp_path, "https://x/a", BODY, XLSX, ".xlsx")
     tag = acquired.plane(tmp_path) / "CACHEDIR.TAG"  # written by save()
     assert tag.is_file()
-    assert tag.read_bytes().startswith(fuxdir.CACHEDIR_SIGNATURE.encode("ascii"))
+    assert tag.read_bytes().startswith(foxxdir.CACHEDIR_SIGNATURE.encode("ascii"))
 
 
 # -- saving -----------------------------------------------------------------
@@ -139,7 +139,7 @@ def test_missing_manifest_reads_as_empty(tmp_path):
 
 def test_reading_never_creates_the_plane(tmp_path):
     # Asking where the manifest lives must not conjure the plane into a repo
-    # that never opted in -- `fux doctor` would then report a directory the
+    # that never opted in -- `foxx doctor` would then report a directory the
     # consumer never asked for.
     acquired.read_manifest(tmp_path)
     acquired.stored(tmp_path, "https://x/a")

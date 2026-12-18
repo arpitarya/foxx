@@ -4,7 +4,7 @@ description: "Thirty probes where the table carries the query term, in both dire
 run: 2026-09-13-table-is-the-answer
 item: W-155
 classification: informed
-engine: fux-engine 2.0.0-alpha.7
+engine: foxx 2.0.0-alpha.7
 pre_registration: work/regression/2026-09-13-table-is-the-answer/PRE-REGISTRATION.md
 filed: 2026-09-13
 ---

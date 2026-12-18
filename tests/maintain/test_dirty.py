@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from fux.store import dirty
+from foxx.store import dirty
 
 
 def test_empty_repo_reads_as_nothing_pending(tmp_path):
@@ -30,7 +30,7 @@ def test_record_dedupes_a_repeated_id(tmp_path):
 
 def test_record_with_nothing_creates_no_file(tmp_path):
     dirty.record(tmp_path, [])
-    assert not (tmp_path / ".fux" / "runtime" / "dirty").exists()
+    assert not (tmp_path / ".foxx" / "runtime" / "dirty").exists()
 
 
 def test_discard_subtracts_the_snapshot(tmp_path):
@@ -66,14 +66,14 @@ def test_there_is_no_wholesale_clear(tmp_path):
 
 
 def test_a_corrupt_list_reads_back_without_raising(tmp_path):
-    path = tmp_path / ".fux" / "runtime" / "dirty"
+    path = tmp_path / ".foxx" / "runtime" / "dirty"
     path.parent.mkdir(parents=True)
     path.write_bytes(b"\xff\xfe\x00garbage\n\n  \nfile:a.md\n")
     assert dirty.read(tmp_path) == ["file:a.md"] or dirty.read(tmp_path)  # never raises
 
 
 def test_record_survives_a_prior_corrupt_file(tmp_path):
-    path = tmp_path / ".fux" / "runtime" / "dirty"
+    path = tmp_path / ".foxx" / "runtime" / "dirty"
     path.parent.mkdir(parents=True)
     path.write_bytes(b"\xff\xfe not text")
     dirty.record(tmp_path, ["file:a.md"])

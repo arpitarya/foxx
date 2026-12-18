@@ -18,14 +18,14 @@ filed: 2026-10-04
 > L7). It is a predicate on the pattern string, so it gives the same answer on
 > every machine — the only option here allowed to decide an ingest (L4).
 > **(e)** A **`doctor` stress-timing row**: each rule over fixed adversarial
-> strings, warn above `fux.toml [doctor] pii_rule_budget_ms`. Wall-clock is
+> strings, warn above `foxx.toml [doctor] pii_rule_budget_ms`. Wall-clock is
 > legal there because doctor output is never a committed byte; it covers the
 > polynomial class the linter cannot see. **Confidence: high on the split
 > (deterministic decides, advisory times), medium on the linter's exact rule set
 > (conservative by design — a safe nested quantifier is refused with the fix
 > named).** **Reopen-trigger:** (e) shows a real consumer rule hanging a real
 > ingest that (a) admitted — then option (d), the `regex` dependency, goes to a
-> record as fux's first runtime dependency.
+> record as foxx's first runtime dependency.
 
 **Model: Sonnet** — W-255.
 
@@ -44,7 +44,7 @@ per rule per whole document body** (`:226–249 Rule.apply`, `:424–442 redact`
 called from `ingest/run.py` for the body, the frontmatter title, the locator and
 the enrichment body. Allowed flags: `ignorecase|multiline|dotall|verbose`.
 `doctor._pii_health` loads the rules — which compiles them — and nothing more.
-`pyproject.toml`: `dependencies = []` — **fux has no runtime dependency**.
+`pyproject.toml`: `dependencies = []` — **foxx has no runtime dependency**.
 Redaction is Python-only; no Node twin is affected.
 
 The constraint that decides the fork is L4, not cost: redaction writes
@@ -69,7 +69,7 @@ differential harness exists to catch and cannot see on one machine.
   change what a rule matches. Lossy.
 - **(d) The `regex` module with `timeout=`.** The only full solution. It is
   (b)'s clock in a C extension — a hard stop whose success is machine-dependent
-  — plus fux's **first runtime dependency** (L2 permits an OSI licence; a record
+  — plus foxx's **first runtime dependency** (L2 permits an OSI licence; a record
   must still name it), a C build on the install path, and V0/V1 semantic drift
   from `re`.
 - **(e) `doctor` stress-timing.** Each rule over fixed strings (`"a"*N`,
@@ -95,7 +95,7 @@ differential harness exists to catch and cannot see on one machine.
 - `acquire/pii.py` gains `_lint`; `doctor` gains a `pii timing` row; the
   starter `pii.toml` and this repository's must pass the linter.
 - L12: stress-string lengths are fixed values in `constants.toml [pii]`; the
-  budget is a tunable in `fux.toml [doctor]`.
+  budget is a tunable in `foxx.toml [doctor]`.
 - A grep guard in the shape of the L5 import fence asserts **no wall-clock on
   any ingest path** — the row that would otherwise regress silently.
 - SR-PII gains a decision and loses the *Owed* paragraph; SR-DOCTOR's check
@@ -107,8 +107,8 @@ differential harness exists to catch and cannot see on one machine.
   Windows-first litmus) · [L2](../../records/0004_LAW-2-zero-cost.md) ·
   [L4](../../records/0006_LAW-4-deterministic.md) ·
   [L12](../../records/0014_LAW-12-values-live-in-config.md).
-- `src/fux/acquire/pii.py`, `src/fux/doctor.py::_pii_health`,
-  `src/fux/templates/pii.toml.txt`.
+- `src/foxx/acquire/pii.py`, `src/foxx/doctor.py::_pii_health`,
+  `src/foxx/templates/pii.toml.txt`.
 - W-251 §4 (B-260); W-255.
 
 ## Reopen-trigger

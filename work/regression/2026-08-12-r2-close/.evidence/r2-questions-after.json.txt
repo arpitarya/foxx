@@ -39,7 +39,7 @@
   "results": [
     {
       "id": "file:README.md",
-      "title": "Fux",
+      "title": "Foxx",
       "loc": "README.md",
       "score": 3.8130558804024584
     },

@@ -29,7 +29,7 @@ least ~5x faster per comparison after W-242's landed tiers, stop and report."*
 - **Jobs:** 6 queries × tops {1, 20} × {find, ask}, i.e. 24 comparisons,
   `--no-tune` (the transcription arm's flags).
 - **One-process side:** `evidence/one-process.mjs` calls `runFind`/`runAsk`
-  directly, with `.fux/output.toml` folded in the way `node/fux.mjs`'s `main`
+  directly, with `.foxx/output.toml` folded in the way `node/foxx.mjs`'s `main`
   does. It skips argv parsing and the PII gate, so it is an **upper bound** on
   what a batching driver could save.
 

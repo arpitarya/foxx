@@ -77,7 +77,7 @@ allowed are the compare doc's):
   `example.com/wiki/RF-118`, because `_WORD_RE` joins across `/`. `rf-118` is
   never a term, so a `RF-118` query reaches only the parts.
 - `bm25f.py` and `query/bm25f.py` reach only the parts of
-  `src/fux/query/bm25f.py`.
+  `src/foxx/query/bm25f.py`.
 - **So the family matcher must scan the TEXT, not the analyzer's raw tokens.**
   A template match inside a longer token emits the matched span's whole form
   as well.

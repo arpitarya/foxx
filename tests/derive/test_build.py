@@ -9,11 +9,11 @@ import json
 
 import pytest
 
-from fux.derive import build
-from fux.derive import format as fmt
-from fux.errors import FuxError
-from fux.store import term_hash, write_index
-from fux.store.fuxdir import CACHEDIR_SIGNATURE
+from foxx.derive import build
+from foxx.derive import format as fmt
+from foxx.errors import FoxxError
+from foxx.store import term_hash, write_index
+from foxx.store.foxxdir import CACHEDIR_SIGNATURE
 
 
 def _rec(doc_id, title, flen, terms, **extra) -> dict:
@@ -71,7 +71,7 @@ def _snapshot(root):
 
 
 def test_runtime_dir_is_tagged_as_a_cache(tmp_path):
-    """SR-DOTFUX: every derived directory carries CACHEDIR.TAG."""
+    """SR-DOTFOXX: every derived directory carries CACHEDIR.TAG."""
     write_index(tmp_path, _corpus(20))
     write_config(tmp_path)
     build(tmp_path)
@@ -109,7 +109,7 @@ def test_stats_match_the_scan_oracle(tmp_path):
     The plane stores `total_flen` (raw per-field counts) since 2026-08-24; the
     oracle is still `scan.py`'s `Corpus`, weighted at the same defaults.
     """
-    from fux.query.scan import scan_candidates
+    from foxx.query.scan import scan_candidates
 
     write_index(tmp_path, _corpus(50))
     write_config(tmp_path)
@@ -118,7 +118,7 @@ def test_stats_match_the_scan_oracle(tmp_path):
 
     stats = json.loads((fmt.runtime_dir(tmp_path) / fmt.STATS_NAME).read_bytes())
     assert stats["n"] == corpus.n
-    from fux.query.bm25f import derive_wlen
+    from foxx.query.bm25f import derive_wlen
 
     assert derive_wlen(list(stats["total_flen"]), scoring=scoring()) == corpus.total_wlen
 
@@ -134,7 +134,7 @@ def test_build_refuses_a_stray_quoted_term_hash(tmp_path):
     stray = "deadbeefdeadbeef"
     write_index(tmp_path, [_rec("file:a.md", stray, [10], {term_hash("x"): [0, 1]})])
     write_config(tmp_path)
-    with pytest.raises(FuxError, match="outside `terms`"):
+    with pytest.raises(FoxxError, match="outside `terms`"):
         build(tmp_path)
 
 
@@ -155,7 +155,7 @@ def test_build_refuses_when_regex_flen_disagrees_with_the_parse(tmp_path):
     record["edges"] = [{"dst": "file:b.md", "grade": 8, "kind": "ref", "flen": [999]}]
     write_index(tmp_path, [record])
     write_config(tmp_path)
-    with pytest.raises(FuxError, match="byte-level regex reads"):
+    with pytest.raises(FoxxError, match="byte-level regex reads"):
         build(tmp_path)
 
 

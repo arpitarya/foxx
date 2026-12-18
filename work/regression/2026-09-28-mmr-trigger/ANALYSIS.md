@@ -17,4 +17,4 @@ run: 2026-09-28-mmr-trigger
   each other), or a similarity measure other than communities, which is option C
   and needs its own ruling, key and sweep. Both are in the W-168 reopen-trigger.
 - **Reproduce:** the command in [`evidence/trigger.py`](evidence/trigger.py)'s
-  docstring, with the fux-lab arm tree present.
+  docstring, with the foxx-lab arm tree present.

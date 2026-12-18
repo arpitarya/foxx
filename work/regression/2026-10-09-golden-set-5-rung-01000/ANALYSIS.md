@@ -16,7 +16,7 @@ correctness. [Report](report.md).
   scorer can compute the funnel, which W-204 phase D could not. No row is empty
   and none was declined.
 - **The band split (44 / 26 / 20 / 0) is not a quality claim.** It describes
-  fux's own confidence, and on set 4 that confidence was measured not to carry
+  foxx's own confidence, and on set 4 that confidence was measured not to carry
   correctness ([SR-CONFIDENCE](../../../records/0141_confidence.md) decision 17).
 - **88 of 90 rank-1 documents are seed documents.** That is expected on a seed-heavy
   set: R10's long documents and their short competitors are all seeds. **Whether

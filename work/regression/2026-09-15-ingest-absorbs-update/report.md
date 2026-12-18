@@ -1,12 +1,12 @@
 ---
 type: Regression Run
 name: ingest-absorbs-update-capture
-description: "The W-177 surface captured verbatim — `fux ingest` doing everything `fux update` did, the bare verb going to the network, `--no-fetch` not, `--refetch-all`, `--failed`, `--check` beating `--list-skipped`, a pinned line never fetched, and the two deleted spellings failing."
+description: "The W-177 surface captured verbatim — `foxx ingest` doing everything `foxx update` did, the bare verb going to the network, `--no-fetch` not, `--refetch-all`, `--failed`, `--check` beating `--list-skipped`, a pinned line never fetched, and the two deleted spellings failing."
 status: complete
 timestamp: 2026-09-15T00:00:00Z
 ---
 
-# `fux ingest` after it absorbed `fux update`, captured
+# `foxx ingest` after it absorbed `foxx update`, captured
 
 **What this is.** A **surface capture** — a verbatim transcript of the verb
 [W-177](../../open/W-177-ingest-absorbs-update.md) reshaped, so
@@ -32,7 +32,7 @@ sh evidence/fixture.sh /tmp/demo && cd /tmp/demo && sh <repo>/work/regression/20
 ordinary, one carrying `update=never`. Raw transcript:
 [`evidence/capture.txt`](evidence/capture.txt).
 
-🔴 **The fetcher appends to `.fux/fetchers/CALLED` on every call, and that file
+🔴 **The fetcher appends to `.foxx/fetchers/CALLED` on every call, and that file
 is the whole instrument.** This capture's subject is *which invocations go to
 the network*, and reading that off the stderr announcement would prove nothing:
 the announcement is exactly what a bug would leave in place while the fetch
@@ -44,7 +44,7 @@ commands, and **what it does not grow is the finding**.
 ## The bare verb goes to the network — decision 16a
 
 ```console
-$ fux ingest
+$ foxx ingest
 fetching  2 listed URL(s) (network) — no dirty list yet, so nothing is known to be stale
   ! https://wiki.test/pinned — update=never; pinned, no fetch attempted; prior record kept
 ingested 3 docs (3 changed, 0 carried forward), 1 not indexed, 0 skipped, 3 shards written
@@ -52,7 +52,7 @@ ingested 3 docs (3 changed, 0 carried forward), 1 not indexed, 0 skipped, 3 shar
 accelerator: 26 terms, 26 blocks, 29 postings (derived, not committed)
 # exit 0
 
---- .fux/fetchers/CALLED (after the first bare ingest) ---
+--- .foxx/fetchers/CALLED (after the first bare ingest) ---
 https://wiki.test/runbook
 ```
 
@@ -65,19 +65,19 @@ survived the verb change untouched.
 ## `--no-fetch` calls nothing — decision 16c, and the L4 fence
 
 ```console
-$ fux ingest --no-fetch
+$ foxx ingest --no-fetch
 ingested 3 docs (0 changed, 2 carried forward), 0 not indexed, 0 skipped, 0 shards written
 accelerator: 26 terms, 26 blocks, 29 postings (derived, not committed)
 # exit 0
 
---- .fux/fetchers/CALLED (after --no-fetch) ---
+--- .foxx/fetchers/CALLED (after --no-fetch) ---
 https://wiki.test/runbook
 https://wiki.test/runbook
 ```
 
 **The log did not grow.** Two entries before, two after — both from the two
 bare runs above it. No announcement, no fetcher import, no socket. This is the
-invocation `fux hooks` writes into `post-merge`, and
+invocation `foxx hooks` writes into `post-merge`, and
 `tests/test_source_verbs.py::test_a_hook_path_ingest_opens_no_socket` pins the
 same thing with `socket.socket` monkeypatched to raise.
 
@@ -92,11 +92,11 @@ indexing. Filed as an observation; no decision is asked for.
 ## `--refetch-all` — decision 16b, and the pin still holds
 
 ```console
-$ fux ingest --refetch-all
+$ foxx ingest --refetch-all
 fetching  2 listed URL(s) (network) — `--refetch-all`
   ! https://wiki.test/pinned — update=never; pinned, no fetch attempted; prior record kept
 ...
---- .fux/fetchers/CALLED (after --refetch-all) ---
+--- .foxx/fetchers/CALLED (after --refetch-all) ---
 https://wiki.test/runbook
 https://wiki.test/runbook
 https://wiki.test/runbook
@@ -109,13 +109,13 @@ the flag would most plausibly have been allowed to override and is not.
 ## `--check` is read-only, offline, and has a `--json` form
 
 ```console
-$ fux ingest --check
+$ foxx ingest --check
   1 url document(s) not checked — verifying one means fetching it, and `--check` does not go to the network on its own
   fresh  2 others
 nothing has drifted.
 # exit 0
 
-$ fux ingest --check --json
+$ foxx ingest --check --json
 {
   "drifted": [],
   "fresh": 2,
@@ -127,13 +127,13 @@ $ fux ingest --check --json
 ## `--check` beats `--list-skipped` — SR-INGEST decision 21b
 
 ```console
-$ fux ingest --check --list-skipped
+$ foxx ingest --check --list-skipped
   1 url document(s) not checked — verifying one means fetching it, and `--check` does not go to the network on its own
   fresh  2 others
 nothing has drifted.
 # exit 0
 
-$ fux ingest --list-skipped
+$ foxx ingest --list-skipped
 # exit 0
 ```
 
@@ -144,44 +144,44 @@ would otherwise have printed, which is nothing on this fixture.
 ## `--failed`, and a positional entry
 
 ```console
-$ fux ingest --failed
+$ foxx ingest --failed
 nothing to fetch — 0 with a failing last run (`--failed`)
 ingested 3 docs (0 changed, 2 carried forward), 0 not indexed, 0 skipped, 0 shards written
 # exit 0
 
-$ fux ingest https://wiki.test/runbook
+$ foxx ingest https://wiki.test/runbook
 fetching  https://wiki.test/runbook (network — this entry only)
 ingested 3 docs (0 changed, 2 carried forward), 0 not indexed, 0 skipped, 0 shards written
 # exit 0
 
-$ fux ingest docs/nothing.md
-error: docs/nothing.md is not in any source list, so there is nothing to ingest. `fux add docs/nothing.md` lists it — `ingest` never creates a line
+$ foxx ingest docs/nothing.md
+error: docs/nothing.md is not in any source list, so there is nothing to ingest. `foxx add docs/nothing.md` lists it — `ingest` never creates a line
 # exit 1
 
-$ fux ingest --no-fetch docs/nothing.md
-error: docs/nothing.md is not in any source list, so there is nothing to ingest. `fux add docs/nothing.md` lists it — `ingest` never creates a line
+$ foxx ingest --no-fetch docs/nothing.md
+error: docs/nothing.md is not in any source list, so there is nothing to ingest. `foxx add docs/nothing.md` lists it — `ingest` never creates a line
 # exit 1
 ```
 
 🔴 **The last one is the ordering inside `plan_url_refresh`, captured.**
 `--no-fetch` returns early, so the entry has to be located *before* it —
-otherwise `fux ingest --no-fetch <typo>` re-ingests the whole corpus and reports
+otherwise `foxx ingest --no-fetch <typo>` re-ingests the whole corpus and reports
 success. Same error, same exit, with and without the flag.
 
 ## The two deleted spellings
 
 ```console
-$ fux update
-fux: error: argument command: invalid choice: 'update' (choose from setup, doctor, inspect, ingest, build, add, remove, …)
+$ foxx update
+foxx: error: argument command: invalid choice: 'update' (choose from setup, doctor, inspect, ingest, build, add, remove, …)
 # exit 2
 
-$ fux ingest --refresh-urls
-fux: error: unrecognized arguments: --refresh-urls
+$ foxx ingest --refresh-urls
+foxx: error: unrecognized arguments: --refresh-urls
 # exit 2
 ```
 
 **Both fail loudly, which is the point of no deprecation alias** (decision
-16e). A script that still says `fux update` stops rather than quietly doing
+16e). A script that still says `foxx update` stops rather than quietly doing
 something else.
 
 🔴 **Both exit `2`, and [SR-CLI](../../../records/0101_cli-surface.md) decision

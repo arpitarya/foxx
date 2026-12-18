@@ -16,11 +16,11 @@ call on it."*
 
 | | |
 |---|---|
-| corpus | `fux-playground`, 10 documents, copied to `/tmp/pg` |
+| corpus | `foxx-playground`, 10 documents, copied to `/tmp/pg` |
 | goldens | 50, written from the corpus before any query ran |
 | grader | `check.py`, rank-only, `--top 5` |
 | engine | this working tree (W-76 phases 0–5, 7–9 + Phase 6) |
-| latency corpus | `fux-lab/2026-08-22-r9-t2`, 10 000 real documents |
+| latency corpus | `foxx-lab/2026-08-22-r9-t2`, 10 000 real documents |
 
 ## §2 · The headline
 
@@ -68,7 +68,7 @@ read per query whatever the corpus size.
 
 ⚠ **Separately observed, not a regression from this work:** the *reference
 scan* at 10 000 documents is **237 ms p95**, over the bar. Only the accelerator
-path is inside it. That is what the Phase 0 `fux build` recommendation exists
+path is inside it. That is what the Phase 0 `foxx build` recommendation exists
 for, and it is the first time the number has been written down.
 
 ## §5 · The differential law
@@ -79,10 +79,10 @@ and agree byte for byte.
 
 ## §6 · Two defects found by using the features
 
-**1. `fux ingest --full` could not perform the migration it documents.** See
+**1. `foxx ingest --full` could not perform the migration it documents.** See
 D26 and ADR-INDEX-LIFECYCLE decision 10's amendment. Shipped in 1.0.0.
 
-**2. `fux enrich --plan` printed a sha that could not be used.** It printed
+**2. `foxx enrich --plan` printed a sha that could not be used.** It printed
 `sha[:12]` while `validate()` compares the full value, so every enrichment
 written by correctly following `ENRICH-SKILL.md` came back `STALE` — and the
 message rendered as `STALE (was c84a92145ee9)` directly beneath

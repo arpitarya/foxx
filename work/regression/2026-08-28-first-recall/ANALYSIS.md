@@ -19,7 +19,7 @@ was reading a key that did not exist.
 
 **`recall@5 = 0.9535` is measured on a corpus whose enrichment was written by
 an author who had read these queries.** It is the metric working; it is not an
-estimate of how fux performs on anything. 🔴 **Quoting it as a capability claim
+estimate of how foxx performs on anything. 🔴 **Quoting it as a capability claim
 would be the exact failure the blind/informed split exists to prevent**, and it
 is the kind of number that escapes a report and turns into a slide.
 

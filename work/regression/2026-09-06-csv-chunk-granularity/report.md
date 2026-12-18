@@ -15,7 +15,7 @@ grades, and a number is not a grade.
 **Surface:** Linux x86_64 · python 3.11.15 · Cowork cloud container. Latency is
 not comparable to the `Darwin arm64` figures elsewhere in the lab (§2).
 **Corpus:** seeded, `sha256[:16] = 29cb743d8dfe252b`, 12 files, 6 998 rows.
-**Reproduce:** `fux-lab/2026-09-06-csv-chunk-granularity/`.
+**Reproduce:** `foxx-lab/2026-09-06-csv-chunk-granularity/`.
 
 ## Authorship — classification `informed`
 
@@ -29,7 +29,7 @@ not comparable to the `Darwin arm64` figures elsewhere in the lab (§2).
 **`informed`, and every row is the same author.** One author wrote the corpus,
 the queries and the instrument that scores them, so under RUN-CLASSIFICATION
 this **supplies no delta** and is not a generalisation estimate. The numbers
-below are a measurement of a mechanism, not an estimate of how fux will behave
+below are a measurement of a mechanism, not an estimate of how foxx will behave
 on a corpus nobody wrote for it.
 
 🔴 **Set A is the evidence for that caution, not an aside.** Its queries planted

@@ -4,7 +4,7 @@ description: "Five open items measured on the frozen golden ladder: the four ran
 items: W-143, W-97, W-142, W-144, W-115
 run: 2026-09-12-priors-and-tables
 classification: informed
-engine: fux-engine 2.0.0-alpha.7
+engine: foxx 2.0.0-alpha.7
 engine_sha: 676e973
 pre_registration: work/regression/2026-09-12-priors-and-tables/PRE-REGISTRATION.md
 filed: 2026-09-12
@@ -206,8 +206,8 @@ change, de-confounded here the same way W-116's own report used a third arm.
 
 | corpus | grades? | headroom? |
 |---|---|---|
-| fux-playground | yes | 🔴 none — byte-identical index |
-| fux's own repo | 🔴 none | yes — 304 documents moved |
+| foxx-playground | yes | 🔴 none — byte-identical index |
+| foxx's own repo | 🔴 none | yes — 304 documents moved |
 | **the golden ladder** | yes (phase 5) | 🔴 **none — 0 of 994** |
 
 **And now the reason is named rather than guessed.** W-115 changed heading

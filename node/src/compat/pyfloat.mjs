@@ -2,7 +2,7 @@
  *
  * Two of them reach the sort key, so both are correctness, not cosmetics.
  * The numbers CPython fixes — `repr`'s exponent thresholds and width — are
- * read from `src/fux/constants.toml [pyfloat]` (SR-LAW-12 decision 6a).
+ * read from `src/foxx/constants.toml [pyfloat]` (SR-LAW-12 decision 6a).
  */
 import { fixed } from "../config/constants.mjs";
 

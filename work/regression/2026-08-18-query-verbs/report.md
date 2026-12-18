@@ -6,14 +6,14 @@ threshold was pre-registered. It exists so [ADR-ASK](../../../docs/adr/0004_ask.
 [ADR-ANSWER](../../../docs/adr/0006_answer.md) quote real output rather than
 described output.
 
-- **Version:** `fux 0.32.0` from source · Python 3.11.15, Linux (Cowork cloud
+- **Version:** `foxx 0.32.0` from source · Python 3.11.15, Linux (Cowork cloud
   container — the device VM is 3.10, see [`../../MACHINE.md`](../../MACHINE.md)).
 - **Corpus:** the fixture from
   [`../2026-08-18-ingest-and-index/evidence/fixture.sh`](../2026-08-18-ingest-and-index/evidence/fixture.sh)
   with `meta = "plain"`, so the accelerator builds (see
   [W-47](../../../archive/open/W-47-hashed-meta-blocks-accelerator.md) for why `hashed`
   cannot). Five records: three local documents, two URL documents.
-- **Reproduce:** run the fixture, `fux ingest --refresh-urls`, then the commands
+- **Reproduce:** run the fixture, `foxx ingest --refresh-urls`, then the commands
   below in order.
 
 ---
@@ -21,14 +21,14 @@ described output.
 ## 1 · The flag surface
 
 ```console
-$ fux ask --help
-usage: fux ask [-h] [--json] [--scan] [--top N] [--explain] [--hybrid] query
+$ foxx ask --help
+usage: foxx ask [-h] [--json] [--scan] [--top N] [--explain] [--hybrid] query
 
-$ fux find --help
-usage: fux find [-h] [--json] [--scan] [--top N] query
+$ foxx find --help
+usage: foxx find [-h] [--json] [--scan] [--top N] query
 
-$ fux answer --help
-usage: fux answer [-h] [--json] [--scan] query
+$ foxx answer --help
+usage: foxx answer [-h] [--json] [--scan] query
 ```
 
 | flag | `ask` | `find` | `answer` |
@@ -42,13 +42,13 @@ usage: fux answer [-h] [--json] [--scan] query
 ## 2 · `ask`
 
 ```console
-$ fux ask "index format canonical" --top 3
+$ foxx ask "index format canonical" --top 3
 4.0239  The committed index format  (docs/index-format.md)
 0.6807  The refer plane  (docs/refer.md)
 0.4647  Pruning was measured and failed  (docs/pruning.md)
 # exit 0
 
-$ fux ask "why did pruning fail" --explain
+$ foxx ask "why did pruning fail" --explain
 2.1973  Pruning was measured and failed  (docs/pruning.md)
 
 [accelerator]
@@ -56,7 +56,7 @@ $ fux ask "why did pruning fail" --explain
 ```
 
 ```console
-$ fux ask "index format canonical" --json
+$ foxx ask "index format canonical" --json
 {
   "results": [
     {
@@ -87,8 +87,8 @@ The accelerator and the reference scan, same query, **byte-identical** — float
 included:
 
 ```console
-$ diff <(fux ask "index format canonical" --json --top 5) \
-       <(fux ask "index format canonical" --json --top 5 --scan) && echo IDENTICAL
+$ diff <(foxx ask "index format canonical" --json --top 5) \
+       <(foxx ask "index format canonical" --json --top 5 --scan) && echo IDENTICAL
 IDENTICAL
 ```
 
@@ -98,7 +98,7 @@ RRF scores, and two URL documents that lexical scoring did not surface at all
 on this corpus:
 
 ```console
-$ fux ask "index format canonical" --hybrid --explain
+$ foxx ask "index format canonical" --hybrid --explain
 0.0328  The committed index format  (docs/index-format.md)
 0.0323  The refer plane  (docs/refer.md)
 0.0313  Pruning was measured and failed  (docs/pruning.md)
@@ -117,7 +117,7 @@ changes the ranking rather than refining it.
 ## 5 · `find`
 
 ```console
-$ fux find "index format canonical" --top 3
+$ foxx find "index format canonical" --top 3
 docs/index-format.md
 docs/refer.md
 docs/pruning.md
@@ -127,7 +127,7 @@ docs/pruning.md
 Same query through `ask` — **identical ranking**, more prose:
 
 ```console
-$ fux ask "index format canonical" --top 3
+$ foxx ask "index format canonical" --top 3
 4.0239  The committed index format  (docs/index-format.md)
 0.6807  The refer plane  (docs/refer.md)
 0.4647  Pruning was measured and failed  (docs/pruning.md)
@@ -137,7 +137,7 @@ $ fux ask "index format canonical" --top 3
 `ask --json`:
 
 ```console
-$ fux find "index format canonical" --json
+$ foxx find "index format canonical" --json
 {
   "results": [
     {
@@ -154,7 +154,7 @@ $ fux find "index format canonical" --json
 ## 6 · `answer`
 
 ```console
-$ fux answer "why did pruning fail"
+$ foxx answer "why did pruning fail"
 Pruning was measured and failed
   - Pruning was measured and failed
 
@@ -165,7 +165,7 @@ Pruning was measured and failed
 ```
 
 ```console
-$ fux answer "index format canonical" --json
+$ foxx answer "index format canonical" --json
 {
   "answer": {
     "title": "The committed index format",
@@ -190,21 +190,21 @@ about a three-line document, and precisely what M4 changes.
 All three verbs, same behaviour, **exit 0**:
 
 ```console
-$ fux ask "zzz nonexistent term"
+$ foxx ask "zzz nonexistent term"
 No confident matches.
-$ fux find "zzz nonexistent term"
+$ foxx find "zzz nonexistent term"
 No confident matches.
-$ fux answer "zzz nonexistent term"
+$ foxx answer "zzz nonexistent term"
 No confident matches.
 ```
 
 ```console
-$ fux ask "zzz nonexistent term" --json
+$ foxx ask "zzz nonexistent term" --json
 {
   "results": []
 }
 
-$ fux answer "zzz nonexistent term" --json
+$ foxx answer "zzz nonexistent term" --json
 {
   "answer": null,
   "citation": null

@@ -1,7 +1,7 @@
 ---
 type: Report
 name: node-tune-and-the-four-uncompared-surfaces
-description: "Closing ADR-NODE-SEARCH decision 8 — the Node reader now reads .fux/tune.toml and .fux/output.toml, and this repo goes 90 of 174 discordant to 0 of 199. Then the more general version of the same defect: the arm compared `find` and `ask` and nothing else, so four more surfaces had been transcribed and never checked. Each was wrong, and one of them had shipped to npm."
+description: "Closing ADR-NODE-SEARCH decision 8 — the Node reader now reads .foxx/tune.toml and .foxx/output.toml, and this repo goes 90 of 174 discordant to 0 of 199. Then the more general version of the same defect: the arm compared `find` and `ask` and nothing else, so four more surfaces had been transcribed and never checked. Each was wrong, and one of them had shipped to npm."
 classification: blind
 timestamp: 2026-09-12T00:00:00Z
 ---
@@ -17,7 +17,7 @@ Per [ADR-RS](../../../docs/adr/0133_predictions.md) decisions 11–15.
 | artifact | author | could reach |
 |---|---|---|
 | the corpora (`rung-00100`, `rung-10000`) | built 2026-09-12 by `build_golden_rung.py`, W-136 phase 2 | none of this run's queries — the rungs predate it |
-| this repo's own index | fux's own `.fux/index/`, ingested from its own documents | — |
+| this repo's own index | foxx's own `.foxx/index/`, ingested from its own documents | — |
 | the query set | **derived from each corpus's own vocabulary** by `queryset.py`'s fixed rule, capped by position; the repo arm uses the hand-written `REPO_QUERIES` set, unchanged from the previous run | the corpus. **no** golden questions, **no** judgments, **no** prior scores |
 | the code under test | this session | the queries, which are its own harness's |
 | the analysis | this session | everything above |
@@ -28,7 +28,7 @@ were fixed before the code changed, and no answer key was opened.* The golden
 answer key was not read, by any tool, at any point.
 
 ⚠ **This is a two-reader agreement measurement, not a quality one.** Nothing
-here says fux ranks well. It says two implementations of fux rank identically,
+here says foxx ranks well. It says two implementations of foxx rank identically,
 which is the only thing the differential law claims.
 
 ## 1 · What was measured
@@ -38,12 +38,12 @@ and the harness's own split:**
 
 | arm | what a discordance means |
 |---|---|
-| **contract** (`--python-tune on`) | what `fux find` answers on this corpus, tune and all. The two readers disagree, whatever the cause |
+| **contract** (`--python-tune on`) | what `foxx find` answers on this corpus, tune and all. The two readers disagree, whatever the cause |
 | **transcription** (`--no-tune`, **both sides**) | the engine's own answer. A discordance is a Node transcription defect and nothing else |
 
 ## 2 · The headline — decision 8 closed
 
-`.fux/tune.toml` on this repo sets `rerank_weight = 0.3` and nothing else.
+`.foxx/tune.toml` on this repo sets `rerank_weight = 0.3` and nothing else.
 
 | | before | after |
 |---|---|---|
@@ -123,24 +123,24 @@ pairs differ.
 
 | tool | advertised in `mcp-tools.json` | what Node's handler read |
 |---|---|---|
-| `fux_passage` | `path`, `line_start`, `line_end` | **`args.id`** |
-| `fux_related` | `path` | **`args.id`** |
+| `foxx_passage` | `path`, `line_start`, `line_end` | **`args.id`** |
+| `foxx_related` | `path` | **`args.id`** |
 
 Every conformant client got an **empty result reported as success**.
-`fux_search` additionally returned five of the nine keys Python returns and
+`foxx_search` additionally returned five of the nine keys Python returns and
 **none of `confidence`** — the one key
 [ADR-CONFIDENCE](../../../docs/adr/0141_confidence.md) decision 11 makes
 unconditional on MCP, precisely because a tool call cannot pass a flag.
 
-`[mcp] top` was hard-coded to `5`, so `.fux/output.toml` did not reach the
+`[mcp] top` was hard-coded to `5`, so `.foxx/output.toml` did not reach the
 surface ADR-OUTPUT decisions 16–17 are about.
 
-### 3.3 · `fux.api` — the Python library was ranking without its own tune file
+### 3.3 · `foxx.api` — the Python library was ranking without its own tune file
 
 Not a Node defect at all. `api.find`/`api.ask` called `query.scan.ask`
 directly:
 
-| query | `fux.api` | `fux find` |
+| query | `foxx.api` | `foxx find` |
 |---|---|---|
 | `graph plane` | 6.392573 | **8.310345** |
 | `getUserName` | 13.792954 | **17.930840** |
@@ -181,7 +181,7 @@ Neither is a loosened comparison. Both are named keys and named conditions.
 - 🔴 **It is not an N5–N8 result.** PRE-REG-NODE-2 §4 requires the OS/Node
   matrix; this is one machine on Node 24. §2 makes the arm **standing rather
   than a gate**, and a green arm is filed, not announced.
-- **Node's latency is still unmeasured.** N4's fence moved to `fux-benchmark`,
+- **Node's latency is still unmeasured.** N4's fence moved to `foxx-benchmark`,
   which is unbuilt.
 - **`verify`, `--why`, `--receipt` and `--journal` have no Node twin at all**
   (W-107 R6), so no arm covers them and none pretends to.
@@ -195,7 +195,7 @@ Neither is a loosened comparison. Both are named keys and named conditions.
 uv run python tools/differential/node_arm.py . --python-tune on
 uv run python tools/differential/node_arm.py . --python-tune off
 
-# the ladder, both ends (needs fux-lab's corpora; manifests are verified first)
+# the ladder, both ends (needs foxx-lab's corpora; manifests are verified first)
 uv run python tools/differential/node_arm.py --rung rung-00100
 uv run python tools/differential/node_arm.py --rung rung-10000
 
@@ -204,6 +204,6 @@ uv run pytest -q tests/test_node_config_parity.py tests/test_node_twins.py
 cd node && node --test
 ```
 
-⚠ **The graph lane needs `fux build` on the corpus**, because Python's graph
+⚠ **The graph lane needs `foxx build` on the corpus**, because Python's graph
 verbs refuse without the derived plane and Node's do not. The harness says so
 and skips rather than filing the refusal as a discordance.

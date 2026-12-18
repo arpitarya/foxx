@@ -1,5 +1,5 @@
-/** Finding the repo root. Twin of `find_root` in `src/fux/config.py`.
- *  Walk up for `fux.toml` or `.git` — the same two tells, in the same order. */
+/** Finding the repo root. Twin of `find_root` in `src/foxx/config.py`.
+ *  Walk up for `foxx.toml` or `.git` — the same two tells, in the same order. */
 import { existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fixed } from "./constants.mjs";

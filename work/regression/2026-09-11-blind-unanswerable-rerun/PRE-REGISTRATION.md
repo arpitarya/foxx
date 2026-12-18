@@ -40,7 +40,7 @@ unanswerable by a second blind session, the engine reported `answerable: true` o
 **Command**, reused verbatim from the 2026-08-28 report's *Reproduce* block:
 
 ```
-fux ask "<query>" --json --band --top 5
+foxx ask "<query>" --json --band --top 5
 ```
 
 read for `confidence.answerable`, `confidence.band`, `confidence.separation`.
@@ -86,8 +86,8 @@ before this run produces anything:
 
 | | |
 |---|---|
-| engine | `fux-engine` 2.0.0-alpha.7 at fux `94d7a76` |
-| corpus | a **copy** of `fux-playground` `fece5a3`, `docs/` only — ten documents |
+| engine | `foxx` 2.0.0-alpha.7 at foxx `94d7a76` |
+| corpus | a **copy** of `foxx-playground` `fece5a3`, `docs/` only — ten documents |
 | queries | `2026-08-28-blind-unanswerable/evidence/unanswerable.jsonl`, **reused, never edited** |
 | ground truth | `…/evidence/ground_truth.jsonl`, **reused, never edited** |
 | python | 3.14.3 |
@@ -99,8 +99,8 @@ queries are byte-identical between the frozen evidence and the playground's
 are the same bytes the 2026-08-28 run read is a separate question and the report
 states what could and could not be established.
 
-🔴 **`fux-playground` itself is never edited by this run.** W-134 owns its index.
-The run works in a copy under `~/my_programs/fux-lab`, which persists.
+🔴 **`foxx-playground` itself is never edited by this run.** W-134 owns its index.
+The run works in a copy under `~/my_programs/foxx-lab`, which persists.
 
 ## Classification
 

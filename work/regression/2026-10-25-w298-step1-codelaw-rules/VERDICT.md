@@ -1,7 +1,7 @@
 ---
 type: Verdict
 name: W-298-STEP-1-CODELAW-RULES
-description: "W-298 step 1: free-text search over the published codelaw rules pack with today's fux — 19 of 20 plain-words intents place the expected rule in the top 5 of `fux ask`, against a bar of 16 set in the item before any run. PASS; W-299 and W-302 unblocked."
+description: "W-298 step 1: free-text search over the published codelaw rules pack with today's foxx — 19 of 20 plain-words intents place the expected rule in the top 5 of `foxx ask`, against a bar of 16 set in the item before any run. PASS; W-299 and W-302 unblocked."
 verdict: PASS
 prediction: W-298-STEP-1-CODELAW-RULES
 pre_registration: work/open/W-298-packages-ship-their-index.md
@@ -13,11 +13,11 @@ classification: informed
 
 # VERDICT — W-298 step 1
 
-**Ruling:** **PASS.** 19 of 20 intents place the expected rule in the top 5 of `fux ask`; the pre-set bar is 16 of 20.
+**Ruling:** **PASS.** 19 of 20 intents place the expected rule in the top 5 of `foxx ask`; the pre-set bar is 16 of 20.
 
 **The frozen pre-registration this is ruled against** (verbatim from `work/open/W-298-packages-ship-their-index.md`, filed 2026-10-25, before any run):
 
-> | 1 | Spike with today's fux: point `sources.yaml` at `node_modules/@codelaw/rules-js/rules`, write 20 plain-words intents, count how often the right rule is in the top 5. Bar set now: **16 of 20** | evidence that free-text search over rules is worth building for |
+> | 1 | Spike with today's foxx: point `sources.yaml` at `node_modules/@codelaw/rules-js/rules`, write 20 plain-words intents, count how often the right rule is in the top 5. Bar set now: **16 of 20** | evidence that free-text search over rules is worth building for |
 
 and its definition of done:
 

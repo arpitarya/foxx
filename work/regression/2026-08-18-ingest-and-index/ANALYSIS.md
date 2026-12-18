@@ -1,4 +1,4 @@
-# ANALYSIS — 2026-08-18 ingest / `.fux/` / index capture
+# ANALYSIS — 2026-08-18 ingest / `.foxx/` / index capture
 
 One defect, and it is the serious kind: two shipped features that are each
 correct on their own and cannot both be used.
@@ -8,16 +8,16 @@ correct on their own and cannot both be used.
 ## Finding — hashed meta makes the accelerator unbuildable (defect)
 
 **What happens.** With `[sources.url] meta = "hashed"` — **the default**, and a
-law-L5 default at that — `fux ingest --refresh-urls` writes the committed index
+law-L5 default at that — `foxx ingest --refresh-urls` writes the committed index
 and then fails, exit 1:
 
 ```
-error: .fux/index/aa.jsonl:2: the quoted 16-hex token '30aef0c52cf11116'
+error: .foxx/index/aa.jsonl:2: the quoted 16-hex token '30aef0c52cf11116'
 appears outside `terms` in record 'url:https://example.invalid/handbook/oncall'.
 … Refusing to build a divergent accelerator.
 ```
 
-Every subsequent `fux build` fails the same way. **A corpus containing one
+Every subsequent `foxx build` fails the same way. **A corpus containing one
 hashed URL record can never have an accelerator again.**
 
 **Why.** Two decisions, each right, that were never run together:
@@ -92,8 +92,8 @@ not re-litigate them:
 
 - **A failed build does not leave a stale accelerator answering silently.** The
   runtime manifest pins a per-shard sha of the committed bytes; on drift `ask`
-  falls back to the scan, `--explain` reports `[scan]`, and `fux doctor` says
-  `accelerator: stale … run \`fux build\``. Correct on all three surfaces.
+  falls back to the scan, `--explain` reports `[scan]`, and `foxx doctor` says
+  `accelerator: stale … run \`foxx build\``. Correct on all three surfaces.
 - **Re-ingest is byte-identical** on an unchanged corpus (law L3), verified by
   `sha1sum` across runs.
 - **A deletion is honoured** — the record and its now-empty shard file both

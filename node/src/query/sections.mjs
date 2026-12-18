@@ -1,6 +1,6 @@
 /** The scan's section attachment — SR-SECTIONS decision 7 (W-278).
  *
- * Twin of `src/fux/query/sections.py`. Attaches `secs` to each sectioned
+ * Twin of `src/foxx/query/sections.py`. Attaches `secs` to each sectioned
  * candidate; scores nothing (`rank.mjs` does). The derived plane when the
  * runtime is fresh, the committed plane by pattern otherwise; one result.
  *

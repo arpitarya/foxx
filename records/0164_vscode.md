@@ -3,14 +3,14 @@ type: Standing Record
 kind: component
 name: SR-VSCODE
 title: "SR-VSCODE (0164) — the VS Code extension: MCP and LSP, no logic of its own"
-description: "One dependency-free extension that registers `fux mcp` through VS Code's MCP API and runs `fux lsp` through a hand-rolled client, for every workspace folder holding `.fux/index/`. Authored as CommonJS modules, shipped as ONE bundled file inside a `.vsix` that `scripts/build-vsix.py` zips deterministically and the release workflow attaches to the GitHub release."
+description: "One dependency-free extension that registers `foxx mcp` through VS Code's MCP API and runs `foxx lsp` through a hand-rolled client, for every workspace folder holding `.foxx/index/`. Authored as CommonJS modules, shipped as ONE bundled file inside a `.vsix` that `scripts/build-vsix.py` zips deterministically and the release workflow attaches to the GitHub release."
 status: accepted
 date: 2026-10-19
 feature: the VS Code extension — the editor install for both protocols
-owns: [vscode@23f18e070685, scripts/build-vsix.py@220c1d54ada6]
+owns: [vscode@42ee8af854cb, scripts/build-vsix.py@fac1035361cc]
 laws: [L2, L5, L10]
 timestamp: 2026-10-19T00:00:00Z
-content_sha: 13c574a7fb4afcca310a99dec11a04660e06ceef00535d64595093216a442357
+content_sha: 0f619288eaa794dafdd8c8fe142f188b238d64800f447573e115adc517798043
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -22,7 +22,7 @@ content_sha: 13c574a7fb4afcca310a99dec11a04660e06ceef00535d64595093216a442357
 
 **Describes** — reaches into, does not own:
 
-- [`src/fux/lsp.py`](../src/fux/lsp.py) · owned by [SR-LSP](0163_lsp.md)
+- [`src/foxx/lsp.py`](../src/foxx/lsp.py) · owned by [SR-LSP](0163_lsp.md)
 
 <!-- COMPONENTS-END -->
 
@@ -31,22 +31,22 @@ content_sha: 13c574a7fb4afcca310a99dec11a04660e06ceef00535d64595093216a442357
 ## §1 — For humans
 
 One install puts the index in VS Code two ways. **For agent mode**, the
-extension registers `fux mcp` through VS Code's own MCP API for every folder
-that has a `.fux/index/`, so Copilot and any other MCP client in the editor see
-`fux_search`, `fux_passage` and `fux_related` with no `mcp.json` to write.
-**For the person**, it runs `fux lsp` ([SR-LSP](0163_lsp.md)): a search
+extension registers `foxx mcp` through VS Code's own MCP API for every folder
+that has a `.foxx/index/`, so Copilot and any other MCP client in the editor see
+`foxx_search`, `foxx_passage` and `foxx_related` with no `mcp.json` to write.
+**For the person**, it runs `foxx lsp` ([SR-LSP](0163_lsp.md)): a search
 command, hovers on links, backlinks, and warnings on links to retired
 documents.
 
-**The extension holds no index logic.** Both halves are `fux` verbs, so it
-needs `fux` on `PATH` (or `fux.command`), and it answers exactly what the CLI
+**The extension holds no index logic.** Both halves are `foxx` verbs, so it
+needs `foxx` on `PATH` (or `foxx.command`), and it answers exactly what the CLI
 would.
 
 ```mermaid
 flowchart LR
-    V["VS Code"] -->|"vscode.lm MCP provider"| M["fux mcp"]
-    V -->|"hand-rolled LSP client"| L["fux lsp"]
-    M --> I[".fux/index/"]
+    V["VS Code"] -->|"vscode.lm MCP provider"| M["foxx mcp"]
+    V -->|"hand-rolled LSP client"| L["foxx lsp"]
+    M --> I[".foxx/index/"]
     L --> I
 ```
 
@@ -54,9 +54,9 @@ flowchart LR
 <summary><b>ASCII twin</b> — the same diagram, for terminals, diffs, and any reader without a Mermaid renderer</summary>
 
 ```text
-   VS Code --- MCP provider (vscode.lm) ------> fux mcp --+
-          \                                               +--> .fux/index/
-           `-- LSP client (vscode/src/client.js) -> fux lsp --+
+   VS Code --- MCP provider (vscode.lm) ------> foxx mcp --+
+          \                                               +--> .foxx/index/
+           `-- LSP client (vscode/src/client.js) -> foxx lsp --+
 ```
 
 </details>
@@ -65,9 +65,9 @@ flowchart LR
 
 ```console
 $ python scripts/build-vsix.py
-vscode/dist/fux-4.1.0.vsix
-$ code --install-extension vscode/dist/fux-4.1.0.vsix
-Extension 'fux-4.1.0.vsix' was successfully installed.
+vscode/dist/foxx-4.1.0.vsix
+$ code --install-extension vscode/dist/foxx-4.1.0.vsix
+Extension 'foxx-4.1.0.vsix' was successfully installed.
 ```
 
 ---
@@ -92,11 +92,11 @@ Extension 'fux-4.1.0.vsix' was successfully installed.
 1. **The extension lives in [`vscode/`](../vscode/) and depends on nothing**:
    the `vscode` module the host provides, and Node's standard library. L2's
    decision is the absence of one.
-2. **MCP: one stdio server per folder holding `.fux/index/`**, labelled
-   `fux · <folder>`, command `fux.command`, args `["mcp"]`, `cwd` the folder,
+2. **MCP: one stdio server per folder holding `.foxx/index/`**, labelled
+   `foxx · <folder>`, command `foxx.command`, args `["mcp"]`, `cwd` the folder,
    version the extension's. The provider fires its change event on a folder or
-   a `fux.*` setting change. `fux.mcp.enable` turns it off.
-3. **LSP: one `fux lsp` process per such folder**, through
+   a `foxx.*` setting change. `foxx.mcp.enable` turns it off.
+3. **LSP: one `foxx lsp` process per such folder**, through
    [`vscode/src/client.js`](../vscode/src/client.js) — Content-Length framing
    that buffers across chunks, request/response by id, notifications by
    method name, a server-sent request answered `MethodNotFound` rather than
@@ -106,7 +106,7 @@ Extension 'fux-4.1.0.vsix' was successfully installed.
    symbols, hover and references for `file` Markdown documents, and a
    diagnostic collection — and Markdown buffers in those folders are synced in
    full on open, change, save and close.
-5. **`Fux: Search the index` is the search a person should use**: a quick pick
+5. **`Foxx: Search the index` is the search a person should use**: a quick pick
    over `workspace/symbol` with `alwaysShow`, because VS Code's own symbol
    picker filters a ranked hit out when its title does not spell the query.
 6. **L10: one bundled file ships.** [`scripts/build-vsix.py`](../scripts/build-vsix.py)
@@ -122,15 +122,15 @@ Extension 'fux-4.1.0.vsix' was successfully installed.
    it to the GitHub release. **No marketplace listing**: VS Code Marketplace and
    Open VSX each need a publisher and a token on Arpit's accounts.
 9. **CI runs the client's units and builds the `.vsix`** on every push, in the
-   FAST `build` job; `tests_e2e/test_lsp_verb.py` drives the real `fux lsp`
+   FAST `build` job; `tests_e2e/test_lsp_verb.py` drives the real `foxx lsp`
    with this client.
 
 **Documents turned off (W-306, [SR-LAW-15](0017_LAW-15-off-means-off.md)).** The extension's language-server surface inherits `lsp.py`'s filter: a document that is off for the asker is not offered ([SR-LSP](0163_lsp.md)).
 
 ### Consequences
 
-- **A user installs two things**: `fux` (pip) and the `.vsix`. The extension
-  says so in its output channel when `fux` cannot be spawned, naming the
+- **A user installs two things**: `foxx` (pip) and the `.vsix`. The extension
+  says so in its output channel when `foxx` cannot be spawned, naming the
   setting.
 - **Nothing in CI starts VS Code itself.** The client is tested against the real
   server, and the package was installed into a scratch `--extensions-dir` by
@@ -146,7 +146,7 @@ Extension 'fux-4.1.0.vsix' was successfully installed.
 - **`vsce package`** — a dev dependency, and its output embeds the time it ran.
 - **Bundling the Node reader and serving MCP with VS Code's own Node** —
   zero install for search, but a second copy of the reader inside an editor
-  package, and still no `fux lsp`. Not built.
+  package, and still no `foxx lsp`. Not built.
 
 ### Reference (required)
 

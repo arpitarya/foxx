@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from fux.store.format import HEADER, content_sha, shard_for, term_hash
+from foxx.store.format import HEADER, content_sha, shard_for, term_hash
 
 
 def test_term_hash_is_16_hex_chars():
@@ -41,7 +41,7 @@ def test_shard_distribution_across_many_ids_is_not_degenerate():
 
 
 def test_header_carries_format_analyzer_and_tf_fields():
-    assert HEADER["_format"] == "fux.index.v8"
+    assert HEADER["_format"] == "foxx.index.v8"
     assert HEADER["analyzer"]
     assert HEADER["tf_fields"] == ["body", "heading", "title", "path", "ctx"]
 

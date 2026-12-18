@@ -37,7 +37,7 @@ Set the two side by side:
 | source of arbitrary top-5 ordering | rate |
 |---|---|
 | cross-ISA float drift at the measured magnitude | **0.00 %** |
-| **fux's own tie-breaking** | **4.38 %** |
+| **foxx's own tie-breaking** | **4.38 %** |
 
 The project has spent a filed measurement, a veto condition and a standing
 refusal on the first. The second was discovered by accident, in a harness
@@ -51,7 +51,7 @@ the objective is *the right answer*, not *the same answer*.
 **2.1 — What to do about it, stated as options rather than a decision.**
 Nothing here rules on this; it is a fork, and a small one.
 
-- **Leave it.** 4.38 % of queries have two documents fux genuinely cannot
+- **Leave it.** 4.38 % of queries have two documents foxx genuinely cannot
   separate. Index order is as good as anything and costs nothing.
 - **Break ties on a declared signal** — recency, or `superseded`, or path
   priority. Turns an arbitrary choice into a stated one, and every input is

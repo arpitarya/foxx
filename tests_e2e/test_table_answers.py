@@ -1,7 +1,7 @@
 """W-287 through the shipped CLI — a table answers by row and by column.
 
 The unit suite proves the scoring (`tests/refer/test_table_columns.py`) and the
-decoders (`tests/decode/test_tables.py`). This proves what a user sees: `fux
+decoders (`tests/decode/test_tables.py`). This proves what a user sees: `foxx
 answer` on a Markdown table, as a record with the asked cell first, in text and
 in `--json` — and that turning the mechanism on writes nothing to the index (L3).
 """
@@ -29,7 +29,7 @@ TICKETS = (
 
 def _run(cwd: Path, *args: str) -> subprocess.CompletedProcess:
     return subprocess.run(
-        [sys.executable, "-m", "fux.cli", *args],
+        [sys.executable, "-m", "foxx.cli", *args],
         cwd=cwd,
         capture_output=True,
         text=True,
@@ -39,8 +39,8 @@ def _run(cwd: Path, *args: str) -> subprocess.CompletedProcess:
 
 
 def _repo(root: Path, column_weight: float) -> None:
-    (root / "fux.toml").write_text("[sources]\n", encoding="utf-8")
-    dirs = root / ".fux" / "sources" / "dirs"
+    (root / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
+    dirs = root / ".foxx" / "sources" / "dirs"
     dirs.parent.mkdir(parents=True, exist_ok=True)
     write_dirs(root, "docs\n")
     (config_file(root, "pii")).write_text("", encoding="utf-8")
@@ -52,7 +52,7 @@ def _repo(root: Path, column_weight: float) -> None:
 
 def _index_digest(root: Path) -> str:
     h = hashlib.sha256()
-    for path in sorted((root / ".fux" / "index").rglob("*")):
+    for path in sorted((root / ".foxx" / "index").rglob("*")):
         if path.is_file():
             h.update(path.relative_to(root).as_posix().encode())
             h.update(path.read_bytes())

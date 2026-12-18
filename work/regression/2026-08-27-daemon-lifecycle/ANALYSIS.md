@@ -43,7 +43,7 @@ URL, not a rebuild of confidence in the daemon.
 
 ## 3 · Two specific improvements this run surfaced
 
-1. **`fux setup` writes a `[sources.url]` table, and the obvious way to add
+1. **`foxx setup` writes a `[sources.url]` table, and the obvious way to add
    `sweep_minutes` breaks the file.** Appending
 
    ```toml
@@ -51,19 +51,19 @@ URL, not a rebuild of confidence in the daemon.
    sweep_minutes = 1
    ```
 
-   to a `fux.toml` that already has that table is a TOML **duplicate-table
+   to a `foxx.toml` that already has that table is a TOML **duplicate-table
    error**, and the message is `Cannot declare ('sources', 'url') twice (at line
    68, column 13)` — accurate, and it names the *appended* line rather than the
    original. This is the first thing anyone enabling the daemon will do.
-   **Repro:** `printf '\n[sources.url]\nsweep_minutes = 1\n' >> fux.toml && fux ingest`.
+   **Repro:** `printf '\n[sources.url]\nsweep_minutes = 1\n' >> foxx.toml && foxx ingest`.
    ⚠ **Not filed as an item and not fixed**: whether the specimen should carry a
    commented `sweep_minutes` line (as the tunables specimen now carries live
    lines) is an [ADR-CONFIG](../../../docs/adr/0014_config.md) question, and
-   `fux setup` is write-if-missing so it would not reach an existing repo
-   anyway — the same freeze ADR-DOTFUX decision 6 already names.
+   `foxx setup` is write-if-missing so it would not reach an existing repo
+   anyway — the same freeze ADR-DOTFOXX decision 6 already names.
 
-2. **`fux find` on a fresh daemon-written index prints the no-accelerator
-   notice** — `fux: no fresh accelerator - this query used the reference scan.`
+2. **`foxx find` on a fresh daemon-written index prints the no-accelerator
+   notice** — `foxx: no fresh accelerator - this query used the reference scan.`
    The sweep runs `ingest`, not `build`, so the derived plane goes stale on
    every sweep and every query after one pays the reference scan.
    **Unresolved, and stated as unresolved**: it may be correct (the differential

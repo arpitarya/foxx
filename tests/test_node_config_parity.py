@@ -1,11 +1,11 @@
 """The Node reader's transcribed CONSTANTS are held equal to Python's.
 
 `node/src/config/{tune,output}.mjs` and `node/src/decode/registry.mjs` carry
-key sets, defaults and glob lists that `src/fux/` also carries. The differential
+key sets, defaults and glob lists that `src/foxx/` also carries. The differential
 arm cannot catch a drift between them, and that is not a gap in the arm — it is
 what the arm structurally is:
 
-- A **key set** drift only shows on a corpus whose `.fux/config/tune.toml` actually
+- A **key set** drift only shows on a corpus whose `.foxx/config/tune.toml` actually
   sets the drifted key, and every golden rung's tune is all-defaults.
 - A **refusal** drift never shows at all. A repository whose config one reader
   refuses and the other accepts does not produce two rankings to compare; it
@@ -58,7 +58,7 @@ def _js_string_list(source: str, name: str) -> list[str]:
     return re.findall(r'"([^"]*)"', match.group(1))
 
 
-# -- .fux/config/tune.toml ----------------------------------------------------------
+# -- .foxx/config/tune.toml ----------------------------------------------------------
 
 
 def test_the_node_tune_schema_is_the_python_one():
@@ -69,7 +69,7 @@ def test_the_node_tune_schema_is_the_python_one():
     the key is silently honoured by one reader, and the two rank differently
     with nothing saying so.
     """
-    from fux.tune import _SCHEMA
+    from foxx.tune import _SCHEMA
 
     source = _source("config/tune.mjs")
     body = re.search(r"const SCHEMA = \{(.*?)\n\};", source, re.S)
@@ -116,7 +116,7 @@ def test_both_readers_resolve_the_template_to_the_same_tune(tmp_path):
     field — the property the old spelling tests only approximated."""
     import dataclasses
 
-    from fux.tune import load
+    from foxx.tune import load
 
     py = dataclasses.asdict(load(tmp_path, enabled=False))
     node = _node_tune(tmp_path, enabled=False)
@@ -130,40 +130,40 @@ def test_both_readers_resolve_the_template_to_the_same_tune(tmp_path):
 
 def test_both_readers_name_a_missing_key_in_the_same_words(tmp_path):
     """L12 decision 4's other half: the SAME error, not merely an error."""
-    from fux.errors import FuxError
-    from fux.tune import load, template_text
+    from foxx.errors import FoxxError
+    from foxx.tune import load, template_text
 
     path = config_file(tmp_path, "tune")
     path.write_text(
         "\n".join(l for l in template_text().splitlines() if not l.startswith("mined_weight")),
         encoding="utf-8",
     )
-    with pytest.raises(FuxError) as exc:
+    with pytest.raises(FoxxError) as exc:
         load(tmp_path, enabled=True)
     node = _node_tune(tmp_path, enabled=True)
     py_lines = str(exc.value).splitlines()[1:]
     node_lines = node["error"].splitlines()[1:]
     assert py_lines == node_lines == [
         "  [ranking] mined_weight is missing",
-        "  `fux doctor --fix` writes every missing key from the template `fux setup` uses",
+        "  `foxx doctor --fix` writes every missing key from the template `foxx setup` uses",
     ]
 
 
 def test_both_readers_name_a_missing_file_in_the_same_words(tmp_path):
-    from fux.errors import FuxError
-    from fux.tune import load
+    from foxx.errors import FoxxError
+    from foxx.tune import load
 
-    with pytest.raises(FuxError) as exc:
+    with pytest.raises(FoxxError) as exc:
         load(tmp_path, enabled=True)
     node = _node_tune(tmp_path, enabled=True)
-    assert node["error"] == str(exc.value).replace(str(config_file(tmp_path, "tune")), f"{tmp_path}/.fux/config/tune.toml")
+    assert node["error"] == str(exc.value).replace(str(config_file(tmp_path, "tune")), f"{tmp_path}/.foxx/config/tune.toml")
 
 
-# -- .fux/config/output.toml --------------------------------------------------------
+# -- .foxx/config/output.toml --------------------------------------------------------
 
 
 def test_the_node_output_verbs_and_keys_are_the_python_ones():
-    from fux.output_config import CLI_VERBS, MCP_KEYS
+    from foxx.output_config import CLI_VERBS, MCP_KEYS
 
     source = _source("config/output.mjs")
     body = re.search(r"export const CLI_VERBS = \{(.*?)\n\};", source, re.S)
@@ -191,7 +191,7 @@ def _node_output(root, enabled: bool) -> dict:
 
 
 def _python_output(root, enabled: bool) -> dict:
-    from fux.output_config import CLI_VERBS, MCP_KEYS, load
+    from foxx.output_config import CLI_VERBS, MCP_KEYS, load
 
     c = load(root, enabled=enabled)
     out: dict = {"json": c.resolve_json("ask")}
@@ -220,12 +220,12 @@ def test_the_journal_key_is_bound_on_BOTH_runtimes_by_name():
 
     SR-PROVENANCE decision 10 as amended makes a committed
     `[cli.answer] journal = true` explicit consent, and the failure mode the
-    ruling guards against is a later session reading `.fux/config/output.toml` as a
+    ruling guards against is a later session reading `.foxx/config/output.toml` as a
     pure *rendering* config and tidying the key out of one runtime. A test that
     only fails as *"`answer` key set differs"* does not tell that session what it
     just broke; this one does.
     """
-    from fux.output_config import CLI_VERBS, template
+    from foxx.output_config import CLI_VERBS, template
 
     assert "journal" in CLI_VERBS["answer"], "the Python side lost the key"
     assert template().resolve("answer", "journal", as_json=False) is False, "journalling must never ship ON"
@@ -250,24 +250,24 @@ def test_the_node_prose_types_are_the_python_ones():
     line numbers into text the index never held; too narrow and it declines a
     document it could have answered from.
     """
-    from fux.acquire.gitdir import _PROSE_TYPES
+    from foxx.acquire.gitdir import _PROSE_TYPES
 
     assert sorted(_node_export("decode/registry.mjs", "PROSE_TYPES")) == sorted(_PROSE_TYPES)
 
 
 def test_the_node_pii_gate_path_is_the_python_one():
-    from fux.constants import fixed
+    from foxx.constants import fixed
     """The third copy of the path, beside `cli.py` and `api.py`.
 
     `tests/test_cli.py` holds the Python copies equal to each other and to the
     Node literal; this asserts the Node side still spells it, so a refactor
     that drops the gate fails here too rather than only in a file about the CLI.
     """
-    from fux.acquire.pii import rules_path
+    from foxx.acquire.pii import rules_path
 
-    entry = (ROOT / "node" / "fux.mjs").read_text(encoding="utf-8")
+    entry = (ROOT / "node" / "foxx.mjs").read_text(encoding="utf-8")
     spelled = re.search(r'const PII_RULES = fixed\("files", "pii"\)', entry)
-    assert spelled, "node/fux.mjs no longer reads the PII gate path from constants.toml"
+    assert spelled, "node/foxx.mjs no longer reads the PII gate path from constants.toml"
     # W-295: the address is `constants.toml [files] pii`, read by both runtimes.
     assert rules_path(Path(".")).as_posix() == fixed("files", "pii")
 
@@ -275,7 +275,7 @@ def test_the_node_pii_gate_path_is_the_python_one():
 def test_the_url_attribute_set_is_the_python_one():
     """🔴 **The gap `test_node_twins`'s narrowing leaves open, closed by parity.**
 
-    `node/src/ingest/sourcelist.mjs` reads `.fux/sources.yaml` (W-294) and
+    `node/src/ingest/sourcelist.mjs` reads `.foxx/sources.yaml` (W-294) and
     validates a `urls:` entry against its own `URL_ATTRIBUTES` table — a
     module-level constant, outside any `def`, which git's hunk-context header
     cannot name. So the table is held by its VALUE: name, legal values (or
@@ -287,7 +287,7 @@ def test_the_url_attribute_set_is_the_python_one():
     The path flags need no row here: both readers take them from
     `constants.toml [sources_file] path_lists`, one value.
     """
-    from fux.acquire import sourcelist
+    from foxx.acquire import sourcelist
 
     source = _source("ingest/sourcelist.mjs")
     body = re.search(r"const URL_ATTRIBUTES = \[(.*?)\n\];", source, re.S)
@@ -313,6 +313,6 @@ def test_the_url_attribute_set_is_the_python_one():
         for a in sourcelist.URLS.attributes
     ]
     assert node == python, (
-        "the two readers disagree about a `.fux/sources.yaml` URL entry:\n"
+        "the two readers disagree about a `.foxx/sources.yaml` URL entry:\n"
         f"  node:   {node}\n  python: {python}"
     )

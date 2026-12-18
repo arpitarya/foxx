@@ -24,7 +24,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "archive" / "v0.26" / "src"))
 
-from fux.index.bm25f import tokenize  # noqa: E402
+from foxx.index.bm25f import tokenize  # noqa: E402
 
 from pruning import arms, corpora, metrics  # noqa: E402
 
@@ -376,7 +376,7 @@ def main() -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--corpus", nargs="+", default=["fixture"], choices=corpora.CORPORA)
     ap.add_argument("--work", type=Path,
-                    default=Path.home() / ".cache" / "fux-pruning-eval",
+                    default=Path.home() / ".cache" / "foxx-pruning-eval",
                     help="scratch workspace for ingested copies (reused if present)")
     ap.add_argument("--synth-docs", type=int, default=100_000)
     ap.add_argument("--out", type=Path, default=None, help="write report.md + results.json here")

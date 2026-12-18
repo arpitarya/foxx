@@ -1,5 +1,5 @@
 /** Constants and address functions for the committed store.
- *  Twin of `src/fux/store/format.py`. Pure and dependency-free. *
+ *  Twin of `src/foxx/store/format.py`. Pure and dependency-free. *
  * Owned, with its Python twin, by [SR-INDEX-LIFECYCLE](../../../records/0108_index-lifecycle.md).
  */
 import { blake2bHex } from "../hash/blake2b.mjs";
@@ -43,10 +43,10 @@ export function displayTitle(record) {
 
 // -- W-236: the section plane (SR-SECTIONS) -----------------------------------
 //
-// `.fux/index/sections/xx.jsonl`, one canonical line per section record, in the
+// `.foxx/index/sections/xx.jsonl`, one canonical line per section record, in the
 // shard its PARENT document lives in (decision 4). A subdirectory rather than
 // extra lines in the document shards, so every reader that lists `??.jsonl`
-// under `.fux/index/` is untouched by construction (decision 1).
+// under `.foxx/index/` is untouched by construction (decision 1).
 
 export const SECTIONS_DIR = fixed("index", "sections_dir");
 export const SECTION_SEP = fixed("index", "section_sep");

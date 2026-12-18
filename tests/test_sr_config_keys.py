@@ -37,9 +37,9 @@ from pathlib import Path
 import pytest
 import tomllib
 
-from fux import config as config_mod
-from fux import tune as tune_mod
-from fux.errors import FuxError
+from foxx import config as config_mod
+from foxx import tune as tune_mod
+from foxx.errors import FoxxError
 from l12_fixtures import write_config
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -122,7 +122,7 @@ def test_no_key_carries_two_sigils(declared_config):
 
 
 def _write(tmp_path: Path, body: str) -> Path:
-    (tmp_path / "fux.toml").write_text(body, encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text(body, encoding="utf-8")
     return tmp_path
 
 
@@ -142,7 +142,7 @@ def test_a_refused_spelling_errors_by_name(tmp_path, dotted):
     table = ".".join(parts[:-1])
     body = f"[{table}]\n{leaf} = \"x\"\n" if table else f"[{leaf}]\nany = 1\n"
     root = _write(tmp_path, body)
-    with pytest.raises(FuxError) as exc:
+    with pytest.raises(FoxxError) as exc:
         config_mod.load(root)
     assert leaf in str(exc.value), f"the error for {dotted} must name it: {exc.value}"
 
@@ -150,19 +150,19 @@ def test_a_refused_spelling_errors_by_name(tmp_path, dotted):
 def test_an_undeclared_key_is_refused(tmp_path):
     """SR-CONFIG decision 14 — the W-140 row 8 defect. A typo used to parse."""
     root = _write(tmp_path, '[sources]\ndirs_fil = "docs"\n')
-    with pytest.raises(FuxError, match="dirs_fil is not a fux.toml key"):
+    with pytest.raises(FoxxError, match="dirs_fil is not a foxx.toml key"):
         config_mod.load(root)
 
 
 def test_an_undeclared_table_is_refused(tmp_path):
     root = _write(tmp_path, "[extract]\nmax_rows = 5\n")
-    with pytest.raises(FuxError, match="extract is not a fux.toml key"):
+    with pytest.raises(FoxxError, match="extract is not a foxx.toml key"):
         config_mod.load(root)
 
 
 def test_an_opaque_table_keeps_its_own_vocabulary(tmp_path):
     """`[sources.url.config]` is `*`, so a key inside it is the fetcher's
-    business and fux must not have an opinion (SR-CONFIG decision 8)."""
+    business and foxx must not have an opinion (SR-CONFIG decision 8)."""
     root = _write(
         tmp_path,
         "[sources.url]\n\n[sources.url.config]\n"
@@ -174,15 +174,15 @@ def test_an_opaque_table_keeps_its_own_vocabulary(tmp_path):
 
 def test_what_setup_writes_still_loads(tmp_path):
     """The template and the loader are the two halves that must not drift: a
-    refused key in fux's own generated `fux.toml` would break every first run."""
-    from fux import setup as setup_mod
+    refused key in foxx's own generated `foxx.toml` would break every first run."""
+    from foxx import setup as setup_mod
 
     setup_mod.run(tmp_path)
     config_mod.load(tmp_path)
 
 
 def test_this_repos_own_config_loads():
-    """Dogfood. fux's `fux.toml` is a real consumer file and the first thing an
+    """Dogfood. foxx's `foxx.toml` is a real consumer file and the first thing an
     unknown-key refusal would break."""
     config_mod.load(ROOT)
 
@@ -227,7 +227,7 @@ def test_the_tune_open_tables_agree(declared_tune):
 
 
 def test_the_tune_specimen_only_names_declared_keys(declared_tune):
-    """`tune.specimen()` is what `fux setup` writes, and SR-TUNE already names
+    """`tune.specimen()` is what `foxx setup` writes, and SR-TUNE already names
     it as the authority for the file's shape. A specimen key outside the schema
     would be a key a consumer copies and the loader then refuses."""
     text = tune_mod.specimen()

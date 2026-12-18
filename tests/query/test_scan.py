@@ -3,9 +3,9 @@ from __future__ import annotations
 from l12_fixtures import scoring, write_config
 import pytest
 
-from fux.query.scan import ask, scan_candidates
-from fux.text.tokenize import tokenize
-from fux.store import term_hash, write_index
+from foxx.query.scan import ask, scan_candidates
+from foxx.text.tokenize import tokenize
+from foxx.store import term_hash, write_index
 
 
 def _h(word: str) -> str:
@@ -30,7 +30,7 @@ def _rec(doc_id, title, flen, terms) -> dict:
 
 
 def test_empty_index_returns_nothing(tmp_path):
-    write_config(tmp_path)  # W-233: `.fux/config/identifiers.toml` is read to analyze the question
+    write_config(tmp_path)  # W-233: `.foxx/config/identifiers.toml` is read to analyze the question
     assert ask(tmp_path, "anything", top=5, scoring=scoring()) == []
 
 
@@ -240,7 +240,7 @@ def test_df_is_not_inflated_by_a_hash_quoted_outside_terms(tmp_path):
 
 def test_scan_never_parses_non_candidate_lines(tmp_path, monkeypatch):
     """A line that can't match the query hash must never reach json.loads."""
-    import fux.query.scan as scan_mod
+    import foxx.query.scan as scan_mod
 
     write_index(
         tmp_path,

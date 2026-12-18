@@ -12,7 +12,7 @@ item: W-278
 **Finding.** `rung-10000` built in 43 690 s against 508 s for `rung-05000`.
 **Cause:** the rung is a git repository and the builder commits per date; the
 user's global `commit.gpgsign = true` signs each commit, and gpg blocked.
-**Change:** none here (the builder is fux-lab's, unmodified). Owed:
+**Change:** none here (the builder is foxx-lab's, unmodified). Owed:
 [W-281](../../open/W-281-capture-harness-speed.md) DoD 1. Repro: any rung build
 with `commit.gpgsign = true` and a locked gpg agent.
 

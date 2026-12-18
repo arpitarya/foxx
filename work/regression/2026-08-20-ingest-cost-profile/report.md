@@ -12,12 +12,12 @@ measured bottleneck at scale"*.
 > here is a pass/fail call on R5, and the numbers below are ingest wall-times,
 > not hook-path commit times.
 
-- **Version:** `fux` from source at `0.33.0`, this working tree, Python 3.11,
+- **Version:** `foxx` from source at `0.33.0`, this working tree, Python 3.11,
   macOS 25.3 (local device — [`../../MACHINE.md`](../../MACHINE.md)).
 - **Corpora:** synthetic, 1 000 and 5 000 documents. Each document is
   frontmatter + a heading + 40 distinct terms + one outbound link, so edge
   resolution has real work to do and vocabulary does not degenerate.
-- **Reproduce:** `evidence/profile.sh /tmp/fux-cost /path/to/fux` — offline, no
+- **Reproduce:** `evidence/profile.sh /tmp/foxx-cost /path/to/foxx` — offline, no
   lab, about two minutes. Raw output: [`evidence/profile.txt`](evidence/profile.txt).
 
 ---
@@ -26,7 +26,7 @@ measured bottleneck at scale"*.
 
 `cProfile`, cumulative, over one **full** ingest.
 
-| corpus | total | `extract_fields` | `_fuxvec_code` | share in the embedding |
+| corpus | total | `extract_fields` | `_foxxvec_code` | share in the embedding |
 |---|---|---|---|---|
 | 1 000 docs | 4.38 s | 4.03 s | 3.996 s | **91.2 %** |
 | 5 000 docs | 23.30 s | 21.58 s | 21.41 s | **91.9 %** |
@@ -35,7 +35,7 @@ Everything else together is under 9 %: `write_index` is 0.17 s at 1 000 docs
 and 0.82 s at 5 000, and parse plus edge resolution do not reach the top twelve
 frames at either size.
 
-**The cost is one function.** `_fuxvec_code` calls the FuxVec model's `embed`,
+**The cost is one function.** `_foxxvec_code` calls the FoxxVec model's `embed`,
 and `embed` plus its tokenizer is the whole of it. That matters for the fix:
 the expensive step is a **pure function of one document's own bytes**, which is
 the property that makes it safe to carry forward.

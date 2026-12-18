@@ -1,6 +1,6 @@
 """W-82 ruling 12 — on a 429: back off, retry, report; never mutate the cap.
 
-**The thing these tests actually guard is the refusal**: fux must never change
+**The thing these tests actually guard is the refusal**: foxx must never change
 `[sources.url] max_parallel` on the consumer's behalf, and must never learn to
 read HTTP. Everything else here is in service of those two.
 """
@@ -14,8 +14,8 @@ import types
 
 import pytest
 
-from fux.acquire import urlsrc
-from fux.acquire import urlstate
+from foxx.acquire import urlsrc
+from foxx.acquire import urlstate
 
 
 
@@ -77,11 +77,11 @@ def test_a_fetcher_that_declares_nothing_is_never_retried():
     assert module.calls["n"] == 1, "exactly one attempt"
 
 
-def test_fux_never_reads_the_error_message():
+def test_foxx_never_reads_the_error_message():
     """⚠ The guard that matters most here.
 
     The exception text says `429`. A fetcher that does NOT declare the
-    predicate must still get no retry — otherwise fux has quietly learned to
+    predicate must still get no retry — otherwise foxx has quietly learned to
     branch on prose, which is the same defect as reading a note's wording
     instead of its boolean.
     """
@@ -112,7 +112,7 @@ def test_a_predicate_that_raises_SAYS_SO(capsys):
 
     Before this, a predicate that threw returned `False` with no output, so
     **a broken predicate and a host that never rate-limits you were
-    indistinguishable**: no backoff, no count, nothing in `fux doctor`. The
+    indistinguishable**: no backoff, no count, nothing in `foxx doctor`. The
     isolation was right and the silence was not.
     """
     _run(_boom_module())
@@ -120,7 +120,7 @@ def test_a_predicate_that_raises_SAYS_SO(capsys):
     err = capsys.readouterr().err
     assert "RuntimeError" in err and "consumer bug" in err
     assert "is_rate_limited" in err
-    assert "NOT rate-limited" in err, "it must say what fux did instead"
+    assert "NOT rate-limited" in err, "it must say what foxx did instead"
     assert "no backoff" in err, "and what that costs"
 
 
@@ -187,7 +187,7 @@ def test_the_host_counter_is_not_corrupted_by_concurrency():
 
     `limited[host] = limited.get(host, 0) + hits` is a read-modify-write and
     `one()` runs under a thread pool, so two workers refused by the **same
-    host** can lose a count. **The number this protects is the one `fux doctor`
+    host** can lose a count. **The number this protects is the one `foxx doctor`
     prints**, and a consumer reads it to decide whether to lower their cap — so
     an undercount understates precisely the problem the count exists to report.
 
@@ -291,7 +291,7 @@ def test_the_configured_cap_is_never_read_or_changed_by_the_retry_path():
 
 
 def test_retry_after_is_not_read_anywhere():
-    """HTTP semantics fux deliberately stays out of."""
+    """HTTP semantics foxx deliberately stays out of."""
     import inspect
 
     code = _code_only(inspect.getsource(urlsrc))
@@ -299,11 +299,11 @@ def test_retry_after_is_not_read_anywhere():
     assert "retry_after" not in code
 
 
-# -- persistence, so `fux doctor` can report it -----------------------------
+# -- persistence, so `foxx doctor` can report it -----------------------------
 
 
 def test_counts_persist_and_accumulate_across_runs(tmp_path):
-    (tmp_path / "fux.toml").write_text("[fux]\nversion = 1\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[foxx]\nversion = 1\n", encoding="utf-8")
     urlstate.record_rate_limits(tmp_path, {"wiki.corp": 3})
     urlstate.record_rate_limits(tmp_path, {"wiki.corp": 4, "docs.corp": 1})
 
@@ -312,25 +312,25 @@ def test_counts_persist_and_accumulate_across_runs(tmp_path):
 
 
 def test_recording_nothing_writes_nothing(tmp_path):
-    (tmp_path / "fux.toml").write_text("[fux]\nversion = 1\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[foxx]\nversion = 1\n", encoding="utf-8")
     urlstate.record_rate_limits(tmp_path, {})
     assert urlstate.read(tmp_path).rate_limited == {}
 
 
 def test_a_hand_edited_negative_count_is_dropped_not_trusted(tmp_path):
-    (tmp_path / "fux.toml").write_text("[fux]\nversion = 1\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[foxx]\nversion = 1\n", encoding="utf-8")
     urlstate.record_rate_limits(tmp_path, {"wiki.corp": 2})
-    path = tmp_path / ".fux" / "runtime" / urlstate.STATE_NAME
+    path = tmp_path / ".foxx" / "runtime" / urlstate.STATE_NAME
     path.write_text(
         path.read_text(encoding="utf-8").replace('"wiki.corp": 2', '"wiki.corp": -5'),
         encoding="utf-8",
     )
-    # A report must never be able to break `fux doctor`.
+    # A report must never be able to break `foxx doctor`.
     assert urlstate.read(tmp_path).rate_limited == {}
 
 
 def test_the_counts_survive_a_round_trip_through_the_schema(tmp_path):
-    (tmp_path / "fux.toml").write_text("[fux]\nversion = 1\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[foxx]\nversion = 1\n", encoding="utf-8")
     state = urlstate.UrlState(run_seq=3, rate_limited={"a.example": 2})
     urlstate.write(tmp_path, state)
     assert urlstate.read(tmp_path).rate_limited == {"a.example": 2}
@@ -388,9 +388,9 @@ def test_doctor_reports_the_count_even_with_nothing_indexed(tmp_path, monkeypatc
     URLs ARE indexed — so it was invisible in exactly the case that produces
     it: a host refusing you hard enough that nothing got indexed at all.
     """
-    from fux import doctor
+    from foxx import doctor
 
-    (tmp_path / "fux.toml").write_text("[fux]\nversion = 1\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[foxx]\nversion = 1\n", encoding="utf-8")
     urlstate.record_rate_limits(tmp_path, {"wiki.corp": 12})
 
     check = doctor._url_health(tmp_path)
@@ -400,9 +400,9 @@ def test_doctor_reports_the_count_even_with_nothing_indexed(tmp_path, monkeypatc
 
 def test_doctor_never_suggests_a_number_for_the_cap(tmp_path):
     """Ruling 12's refusal, restated where a future edit would break it."""
-    from fux import doctor
+    from foxx import doctor
 
-    (tmp_path / "fux.toml").write_text("[fux]\nversion = 1\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[foxx]\nversion = 1\n", encoding="utf-8")
     urlstate.record_rate_limits(tmp_path, {"wiki.corp": 12})
 
     detail = doctor._url_health(tmp_path).detail
@@ -413,5 +413,5 @@ def test_doctor_never_suggests_a_number_for_the_cap(tmp_path):
 #: The shipped plain-GET fetcher — its package since W-289 (SR-PLUGINS P10).
 _HTTP_SOURCE = (
     Path(__file__).resolve().parents[2]
-    / "packages" / "fux-fetcher-http" / "src" / "fux_fetcher_http" / "__init__.py"
+    / "packages" / "foxx-fetcher-http" / "src" / "foxx_fetcher_http" / "__init__.py"
 )

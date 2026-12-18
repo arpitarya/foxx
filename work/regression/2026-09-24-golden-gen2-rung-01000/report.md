@@ -45,7 +45,7 @@ lines. Per set, never pooled:
 
 ⚠ **`hit@10` is the deepest rank known**, because the capture asked
 `--top 10`, so the scorer's `hit@20` and `hit@50` equal it by construction.
-**13 and 8 questions are unanswerable**, and fux answered every one of them.
+**13 and 8 questions are unanswerable**, and foxx answered every one of them.
 Under W-214 that is by design (band `none` never fired), so abstention is not
 measured here.
 
@@ -66,7 +66,7 @@ that is in the top 10, or absent from it.
 | | |
 |---|---|
 | rung | `rung-01000`, 1 000 documents, 42 of them seed — verified against `ladder/rung-01000.sha256`, 0 problems |
-| engine | `fux 3.0.0-alpha.3` at `2dbe870f`, a pinned worktree — **equal to the rung's stamp, so no re-ingest** |
+| engine | `foxx 3.0.0-alpha.3` at `2dbe870f`, a pinned worktree — **equal to the rung's stamp, so no re-ingest** |
 | repo HEAD at capture | `ca1accf9` (the pre-registration commit) |
 | calls | `ask --json --band --why --top 10` + `answer --json` per question |
 | `tune.toml` | the rung's committed file, unedited; `anchor = 0.0`, `rm3_weight` absent (`0.0`) |
@@ -89,7 +89,7 @@ that is in the top 10, or absent from it.
 | rank-1 document under `seed/` | 116 | 80 |
 | rank-1 document archived | 5 | 0 |
 
-⚠ **The two rank-1 rows describe WHERE fux looked, not whether it was right.**
+⚠ **The two rank-1 rows describe WHERE foxx looked, not whether it was right.**
 Every question is about the seed. A rank-1 `ext/` document is a hard negative
 winning, or a question with no answer, and only the key says which.
 

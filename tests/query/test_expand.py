@@ -21,10 +21,10 @@ from __future__ import annotations
 from l12_fixtures import scoring, write_config
 import pytest
 
-from fux.derive import accel, build
-from fux.query import scan
-from fux.query.expand import Expansion, build as build_expansion
-from fux.store import term_hash, write_index
+from foxx.derive import accel, build
+from foxx.query import scan
+from foxx.query.expand import Expansion, build as build_expansion
+from foxx.store import term_hash, write_index
 
 
 def _rec(doc_id: str, title: str, flen, terms) -> dict:

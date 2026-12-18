@@ -19,7 +19,7 @@ Per artifact, naming the author and what evaluation material they could reach:
 | artifact | author | could reach |
 |---|---|---|
 | the 20 `unanswerable` queries | a fresh session, no other context | the ten corpus documents and [`BLIND-AUTHOR-BRIEF.md`](../../../tools/quality-controls/BLIND-AUTHOR-BRIEF.md) — **nothing else** |
-| the ground-truth answerability ruling | a second fresh session | the ten corpus documents and the 20 queries — **no engine output, and told not to run `fux`** |
+| the ground-truth answerability ruling | a second fresh session | the ten corpus documents and the 20 queries — **no engine output, and told not to run `foxx`** |
 | the 50-query relevance annotation | a third fresh session | the ten corpus documents and a **stripped** query list (`id` + `q` only) — no `doc`, no `max_rank`, no `known_failure`, no scores |
 | this report and the per-query harness | Claude Code (informed) | everything |
 
@@ -128,10 +128,10 @@ are flagged rather than counted as settled.
 
 ```bash
 # the engine's verdict on the blind set (the playground must be indexed)
-cd ~/my_programs/fux-playground
+cd ~/my_programs/foxx-playground
 while read -r line; do
   q=$(python3 -c 'import json,sys;print(json.loads(sys.argv[1])["query"])' "$line")
-  .venv/bin/python -m fux.cli ask "$q" --json --band --top 5 \
+  .venv/bin/python -m foxx.cli ask "$q" --json --band --top 5 \
     | python3 -c 'import json,sys;c=json.load(sys.stdin).get("confidence",{});print(c.get("answerable"),c.get("band"),c.get("separation"))'
-done < ~/my_programs/fux/work/regression/2026-08-28-blind-unanswerable/evidence/unanswerable.jsonl
+done < ~/my_programs/foxx/work/regression/2026-08-28-blind-unanswerable/evidence/unanswerable.jsonl
 ```

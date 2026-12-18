@@ -1,4 +1,4 @@
-"""`fux daemon` — the URL freshness clock. W-82 ruling 10 (Arpit, 2026-08-27).
+"""`foxx daemon` — the URL freshness clock. W-82 ruling 10 (Arpit, 2026-08-27).
 
 **What these tests are actually guarding**, because a daemon's real failures are
 not the ones a unit test usually catches:
@@ -6,7 +6,7 @@ not the ones a unit test usually catches:
 | the failure | the test |
 |---|---|
 | it installs something outside the repo | `test_nothing_is_written_outside_the_repository` |
-| it resolves `fux` off `PATH` instead of the project venv | `test_the_spawn_pins_the_interpreter` |
+| it resolves `foxx` off `PATH` instead of the project venv | `test_the_spawn_pins_the_interpreter` |
 | `stop` escalates to a kill and leaves a partial shard | `test_stop_is_cooperative_and_never_signals` |
 | it holds the index lock while idle | `test_the_lock_is_released_between_sweeps` |
 | a status surface mutates what it reports (veto 7) | `test_status_never_clears_a_stale_pid_file` |
@@ -28,7 +28,7 @@ import tokenize
 
 import pytest
 
-from fux.maintain import daemon, hooks, runner
+from foxx.maintain import daemon, hooks, runner
 
 
 def _code_only(source: str) -> str:
@@ -54,7 +54,7 @@ def _code_only(source: str) -> str:
 
 @pytest.fixture
 def root(tmp_path):
-    (tmp_path / ".fux" / "config").mkdir(parents=True, exist_ok=True)
+    (tmp_path / ".foxx" / "config").mkdir(parents=True, exist_ok=True)
     return tmp_path
 
 
@@ -64,16 +64,16 @@ def root(tmp_path):
 def test_the_spawn_pins_the_interpreter():
     """Arpit, 2026-08-27: *"the code only lives inside the project, not globally."*
 
-    `sys.executable` is the whole of that. A bare `fux` would resolve against
+    `sys.executable` is the whole of that. A bare `foxx` would resolve against
     whatever `PATH` the shell carries — the exact failure the invocation ladder
     exists for — and would happily start a *different* install's daemon against
     this repo.
     """
     source = inspect.getsource(daemon.start)
     assert "sys.executable" in source
-    assert '"-m", "fux.cli"' in source
-    # A `fux` argv[0] would mean a PATH lookup.
-    assert '["fux"' not in source and "'fux'," not in source
+    assert '"-m", "foxx.cli"' in source
+    # A `foxx` argv[0] would mean a PATH lookup.
+    assert '["foxx"' not in source and "'foxx'," not in source
 
 
 def test_nothing_is_written_outside_the_repository():
@@ -93,7 +93,7 @@ def test_nothing_is_written_outside_the_repository():
 
 
 def test_every_path_it_writes_is_inside_the_runtime_plane(root):
-    """pid, stop and status all live in gitignored `.fux/runtime/`.
+    """pid, stop and status all live in gitignored `.foxx/runtime/`.
 
     Nothing the daemon writes may be committed: that is L3 and L4 together, and
     it is why there is no `daemon.toml` anywhere in this feature.
@@ -130,7 +130,7 @@ def test_a_stop_names_its_target_pid(root):
     the new daemon would exit on its first poll — a restart that silently does
     nothing.
     """
-    runtime = root / ".fux" / "runtime"
+    runtime = root / ".foxx" / "runtime"
     runtime.mkdir(parents=True, exist_ok=True)
     (runtime / daemon.STOP_NAME).write_text(json.dumps({"pid": 999999}), encoding="utf-8")
 
@@ -140,7 +140,7 @@ def test_a_stop_names_its_target_pid(root):
 
 def test_start_clears_a_stale_stop_file(root):
     """The restart bug this prevents: `stop` then `start` and nothing runs."""
-    runtime = root / ".fux" / "runtime"
+    runtime = root / ".foxx" / "runtime"
     runtime.mkdir(parents=True, exist_ok=True)
     (runtime / daemon.STOP_NAME).write_text(json.dumps({"pid": 1}), encoding="utf-8")
 
@@ -152,7 +152,7 @@ def test_start_clears_a_stale_stop_file(root):
 
 
 def test_it_takes_the_runner_lock_not_its_own(root):
-    """Arpit ruled the daemon writes `.fux/index/` directly, so it is a SECOND
+    """Arpit ruled the daemon writes `.foxx/index/` directly, so it is a SECOND
     writer — and two locks guarding one resource is not locking.
 
     It must be `runner.acquire`, the same `O_CREAT|O_EXCL` file the one-shot
@@ -165,7 +165,7 @@ def test_it_takes_the_runner_lock_not_its_own(root):
 
 
 def test_the_lock_is_released_between_sweeps():
-    """Held across an hour-long sleep, it would block every `fux ingest` in the
+    """Held across an hour-long sleep, it would block every `foxx ingest` in the
     repository for an hour. The release is in a `finally`, so a failed sweep
     releases too."""
     source = inspect.getsource(daemon._sweep)
@@ -178,7 +178,7 @@ def test_the_lock_is_released_between_sweeps():
 
 
 def test_a_busy_lock_is_not_a_failure(root, monkeypatch):
-    """A human's `fux ingest` outranks a clock. The sweep comes round again."""
+    """A human's `foxx ingest` outranks a clock. The sweep comes round again."""
     monkeypatch.setattr(runner, "acquire", lambda _root, **_kw: False)
     assert daemon._sweep(root)["outcome"] == "busy"
 
@@ -191,14 +191,14 @@ def test_one_bad_sweep_does_not_end_the_daemon(root, monkeypatch):
     def _boom(*_a, **_k):
         raise RuntimeError("the network went away")
 
-    # ⚠ `import fux.ingest.run as X` binds the re-exported FUNCTION, not the
-    # module, because `fux/ingest/__init__.py` exports `run` under the same
+    # ⚠ `import foxx.ingest.run as X` binds the re-exported FUNCTION, not the
+    # module, because `foxx/ingest/__init__.py` exports `run` under the same
     # name. This test therefore patched a function object's attribute and
     # raised `AttributeError` on the patch line itself — so it never once
     # exercised the failing-sweep path it is named for.
     from importlib import import_module
 
-    ingest_run = import_module("fux.ingest.run")
+    ingest_run = import_module("foxx.ingest.run")
 
     monkeypatch.setattr(ingest_run, "run", _boom)
     assert daemon._sweep(root)["outcome"] == "failed"
@@ -211,9 +211,9 @@ def test_status_never_clears_a_stale_pid_file(root):
     """Veto 7: a status surface that mutates what it reports is the defect.
 
     A pid file whose process is gone reads as *not running* and is **left on
-    disk** for `fux doctor` to name.
+    disk** for `foxx doctor` to name.
     """
-    runtime = root / ".fux" / "runtime"
+    runtime = root / ".foxx" / "runtime"
     runtime.mkdir(parents=True, exist_ok=True)
     pid_file = runtime / daemon.PID_NAME
     pid_file.write_text(json.dumps({"pid": 999999}), encoding="utf-8")
@@ -224,7 +224,7 @@ def test_status_never_clears_a_stale_pid_file(root):
 
 
 def test_a_corrupt_pid_file_reads_as_not_running(root):
-    runtime = root / ".fux" / "runtime"
+    runtime = root / ".foxx" / "runtime"
     runtime.mkdir(parents=True, exist_ok=True)
     (runtime / daemon.PID_NAME).write_text("{not json", encoding="utf-8")
     assert daemon.live_pid(root) is None
@@ -240,7 +240,7 @@ def test_setup_and_hooks_never_start_the_daemon():
     moment of choosing. This one is chosen — and stops being chosen the instant
     something else starts it for you.
     """
-    import fux.setup as setup_mod
+    import foxx.setup as setup_mod
 
     for module in (setup_mod, hooks):
         source = inspect.getsource(module)
@@ -261,7 +261,7 @@ def test_no_hook_starts_the_daemon(name):
 def test_sweep_minutes_is_the_configured_cadence(root):
     """W-225 stage 3b: `[sources.url] sweep_minutes`, read strictly — the
     template's value, and never a constant in code."""
-    from fux import setup as setup_mod
+    from foxx import setup as setup_mod
     from l12_fixtures import write_config
 
     write_config(root)
@@ -274,19 +274,19 @@ def test_a_repo_with_no_url_source_has_no_cadence_and_start_refuses(root):
     Until stage 3b such a repo swept every 60 minutes on a constant in code."""
     import re
 
-    from fux import setup as setup_mod
-    from fux.errors import FuxError
+    from foxx import setup as setup_mod
+    from foxx.errors import FoxxError
 
     text = re.sub(r"(?ms)^\[sources\.url[^\n]*\n.*?(?=^\[(?!sources\.url))", "", setup_mod.config_text())
-    (root / "fux.toml").write_text(text, encoding="utf-8")
+    (root / "foxx.toml").write_text(text, encoding="utf-8")
     assert daemon.sweep_minutes(root) is None
-    with pytest.raises(FuxError, match=r"no \[sources.url\]"):
+    with pytest.raises(FoxxError, match=r"no \[sources.url\]"):
         daemon.start(root)
 
 
-def test_a_fux_toml_that_does_not_load_is_not_given_a_cadence(root):
-    from fux.errors import FuxError
+def test_a_foxx_toml_that_does_not_load_is_not_given_a_cadence(root):
+    from foxx.errors import FoxxError
 
-    (root / "fux.toml").write_text("[sources]\n", encoding="utf-8")
-    with pytest.raises(FuxError, match="is missing"):
+    (root / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
+    with pytest.raises(FoxxError, match="is missing"):
         daemon.sweep_minutes(root)

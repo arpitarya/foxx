@@ -34,7 +34,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--corpus", default="rfc", choices=corpora.CORPORA)
-    ap.add_argument("--work", type=Path, default=Path.home() / ".cache" / "fux-pruning-eval")
+    ap.add_argument("--work", type=Path, default=Path.home() / ".cache" / "foxx-pruning-eval")
     ap.add_argument("--rung", type=float, default=0.06)
     ap.add_argument("--sample", type=int, default=400)
     ap.add_argument("--out", type=Path, default=None)

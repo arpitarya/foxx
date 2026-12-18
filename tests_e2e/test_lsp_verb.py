@@ -1,4 +1,4 @@
-"""`fux lsp` and `fux llms` as a user — and an editor — runs them (W-284, W-285, W-286).
+"""`foxx lsp` and `foxx llms` as a user — and an editor — runs them (W-284, W-285, W-286).
 
 ⚠ **Named `test_lsp_verb.py`**, not `test_lsp.py`: the unit suite has that
 basename, and two modules sharing one make `pytest tests tests_e2e` fail at
@@ -34,17 +34,17 @@ DOCS = {
 
 @pytest.fixture
 def corpus(tmp_path: Path) -> Path:
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
-    fux = tmp_path / ".fux"
-    (fux / "sources").mkdir(parents=True)
-    write_dirs(fux.parent, "docs\n")
-    (config_file(fux.parent, "pii")).write_text("", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
+    foxx = tmp_path / ".foxx"
+    (foxx / "sources").mkdir(parents=True)
+    write_dirs(foxx.parent, "docs\n")
+    (config_file(foxx.parent, "pii")).write_text("", encoding="utf-8")
     write_config(tmp_path)
     docs = tmp_path / "docs"
     docs.mkdir()
     for name, body in DOCS.items():
         (docs / name).write_text(body, encoding="utf-8")
-    subprocess.run([sys.executable, "-m", "fux.cli", "ingest"], cwd=tmp_path,
+    subprocess.run([sys.executable, "-m", "foxx.cli", "ingest"], cwd=tmp_path,
                    capture_output=True, text=True, check=True)
     return tmp_path
 
@@ -75,11 +75,11 @@ def test_the_lsp_verb_answers_a_whole_session(corpus):
         {"jsonrpc": "2.0", "id": 4, "method": "shutdown"},
         {"jsonrpc": "2.0", "method": "exit"},
     ]
-    proc = subprocess.run([sys.executable, "-m", "fux.cli", "lsp"], cwd=corpus,
+    proc = subprocess.run([sys.executable, "-m", "foxx.cli", "lsp"], cwd=corpus,
                           input=b"".join(map(_frame, messages)), capture_output=True, timeout=60)
     assert proc.returncode == 0, proc.stderr.decode()
     replies = {r["id"]: r for r in _read_all(proc.stdout) if "id" in r}
-    assert replies[1]["result"]["serverInfo"]["name"] == "fux"
+    assert replies[1]["result"]["serverInfo"]["name"] == "foxx"
     (symbol,) = [s for s in replies[2]["result"] if s["containerName"] == "docs/ranking.md"]
     assert symbol["location"]["range"]["start"]["line"] == 2
     (ref,) = replies[3]["result"]
@@ -91,7 +91,7 @@ def test_the_extensions_client_drives_the_real_server(corpus):
     script = f"""
 const {{ LspClient }} = require({json.dumps(str(ROOT / "vscode" / "src" / "client.js"))});
 (async () => {{
-  const c = LspClient.spawn({json.dumps(sys.executable)}, ["-m", "fux.cli", "lsp"], {json.dumps(str(corpus))});
+  const c = LspClient.spawn({json.dumps(sys.executable)}, ["-m", "foxx.cli", "lsp"], {json.dumps(str(corpus))});
   const init = await c.start({json.dumps(corpus.as_uri())}, {{ name: "e2e" }});
   const symbols = await c.request("workspace/symbol", {{ query: "personalised walk" }});
   await c.stop();
@@ -106,7 +106,7 @@ const {{ LspClient }} = require({json.dumps(str(ROOT / "vscode" / "src" / "clien
 
 
 def test_the_llms_verb_prints_an_llms_txt(corpus):
-    out = subprocess.run([sys.executable, "-m", "fux.cli", "llms", "--title", "Demo", "--full"],
+    out = subprocess.run([sys.executable, "-m", "foxx.cli", "llms", "--title", "Demo", "--full"],
                          cwd=corpus, capture_output=True, text=True, encoding="utf-8", check=True).stdout
     assert out.startswith("# Demo\n\n## docs\n\n- [Ranking](docs/ranking.md)\n"
                           "- [The walk](docs/walk.md): The personalised walk.\n")

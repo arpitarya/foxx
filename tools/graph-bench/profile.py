@@ -9,7 +9,7 @@ Run from the repo root:
 
     uv run python tools/graph-bench/profile.py 10000 50000 100000
 
-It imports the real `fux.graph` modules — `model`, `community`, `walk` — so the
+It imports the real `foxx.graph` modules — `model`, `community`, `walk` — so the
 numbers are the engine's, not a re-implementation's. The corpus is synthetic
 (see `corpus()`); the shape it assumes is stated in the report and is the
 single largest caveat on every number below.
@@ -28,9 +28,9 @@ _SRC = Path(__file__).resolve().parents[2] / "src"
 if _SRC.is_dir():
     sys.path.insert(0, str(_SRC))
 
-from fux.graph import community
-from fux.graph.model import Edge, Graph
-from fux.graph.walk import ppr, routes
+from foxx.graph import community
+from foxx.graph.model import Edge, Graph
+from foxx.graph.walk import ppr, routes
 
 #: Edges per document. 8 `ref` + 3 `tag` is the shape this profile assumes and
 #: is NOT measured from a real corpus — it is the profile's biggest caveat.
@@ -64,7 +64,7 @@ def _payload(graph: Graph, labels: dict[str, str]) -> str:
     """Byte-for-byte what `graph/plane.py::build_plane` writes today."""
     return json.dumps(
         {
-            "schema": "fux.graph.v1",
+            "schema": "foxx.graph.v1",
             "edges": [[e.src, e.kind, e.dst, e.grade] for e in graph.edges],
             "communities": {n: labels[n] for n in sorted(labels)},
         },
@@ -144,7 +144,7 @@ def run(n_docs: int, out: Path) -> None:
 
     # --- option C: communities only ---
     t = time.perf_counter()
-    ctext = json.dumps({"schema": "fux.graph.v2", "communities": {n: labels[n] for n in sorted(labels)}},
+    ctext = json.dumps({"schema": "foxx.graph.v2", "communities": {n: labels[n] for n in sorted(labels)}},
                        separators=(",", ":")) + "\n"
     cf = out / "communities.json"; cf.write_text(ctext, encoding="utf-8"); t_ser_c = time.perf_counter() - t
     t = time.perf_counter(); json.loads(cf.read_text(encoding="utf-8")); t_load_c = time.perf_counter() - t
@@ -154,7 +154,7 @@ def run(n_docs: int, out: Path) -> None:
 
 if __name__ == "__main__":
     sizes = [int(a) for a in sys.argv[1:]] or [10000, 50000, 100000]
-    out = Path(os.environ.get("FUX_GRAPH_BENCH_OUT", "/tmp/fux-graph-bench"))
+    out = Path(os.environ.get("FOXX_GRAPH_BENCH_OUT", "/tmp/foxx-graph-bench"))
     out.mkdir(parents=True, exist_ok=True)
     print(f"python {sys.version.split()[0]} · output {out}")
     for n in sizes:

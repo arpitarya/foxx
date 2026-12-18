@@ -10,7 +10,7 @@
 <path d="M0,0 L10,5 L0,10" fill="none" stroke="#c2410c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
 </defs>
 <rect width="1180" height="1984" fill="#fcfcfb"/>
-<text x="46" y="52" font-size="23" font-weight="600" fill="#14181f">How `fux ask` works</text>
+<text x="46" y="52" font-size="23" font-weight="600" fill="#14181f">How `foxx ask` works</text>
 <text x="46" y="76" font-size="13" fill="#626b78">One question in, a ranked and banded list out. Offline, deterministic, no model anywhere on the path.</text>
 <rect x="800" y="34" width="340" height="68" rx="8" fill="#ffffff" stroke="#c9cfd8" stroke-width="1.2"/>
 <rect x="812" y="44" width="11" height="11" rx="2.5" fill="#eef3fd" stroke="#3d6df2" stroke-width="1.4"/>
@@ -18,20 +18,20 @@
 <rect x="812" y="59" width="11" height="11" rx="2.5" fill="#ffffff" stroke="#c9cfd8" stroke-width="1.4"/>
 <text x="830" y="68" font-size="10.5" fill="#626b78">pure computation</text>
 <rect x="812" y="74" width="11" height="11" rx="2.5" fill="#eaf7f0" stroke="#1d8a5e" stroke-width="1.4"/>
-<text x="830" y="83" font-size="10.5" fill="#626b78">reads a derived file (.fux/runtime/, gitignored)</text>
+<text x="830" y="83" font-size="10.5" fill="#626b78">reads a derived file (.foxx/runtime/, gitignored)</text>
 <rect x="812" y="89" width="11" height="11" rx="2.5" fill="#fff4ec" stroke="#c2410c" stroke-width="1.4" stroke-dasharray="3 2"/>
 <text x="830" y="98" font-size="10.5" fill="#626b78">off by default</text>
 
 <text x="46" y="126" font-size="11" fill="#9aa3af" font-weight="600" letter-spacing="1.1">0 - TWO GATES, BEFORE ANYTHING DISPATCHES</text>
 <line x1="46" y1="136" x2="1136" y2="136" stroke="#e4e4e0" stroke-width="1"/>
 <rect x="46" y="146" width="540" height="90" rx="10" fill="#eef3fd" stroke="#3d6df2" stroke-width="1.8"/>
-<text x="66" y="172" font-size="12.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">.fux/pii.toml must exist</text>
+<text x="66" y="172" font-size="12.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">.foxx/pii.toml must exist</text>
 <text x="66" y="192" font-size="11.5" fill="#4a5260">Not parsed -- a stat. Absent, and ask refuses outright (SR-PII decision 17).</text>
-<text x="66" y="209" font-size="11" fill="#8a93a0">Exempt: setup, tune, output, doctor. Nothing else. fux.open() enforces the same gate.</text>
+<text x="66" y="209" font-size="11" fill="#8a93a0">Exempt: setup, tune, output, doctor. Nothing else. foxx.open() enforces the same gate.</text>
 <rect x="606" y="146" width="530" height="90" rx="10" fill="#eef3fd" stroke="#3d6df2" stroke-width="1.8"/>
-<text x="626" y="172" font-size="12.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">.fux/output.toml folded into args, once</text>
+<text x="626" y="172" font-size="12.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">.foxx/output.toml folded into args, once</text>
 <text x="626" y="192" font-size="11.5" fill="#4a5260">json first, then band, top, explain, sections, max_headings. Every later read is a plain value.</text>
-<text x="626" y="209" font-size="11" fill="#8a93a0">A missing file or key is a hard error naming it (L12; `fux doctor --fix` writes it).</text>
+<text x="626" y="209" font-size="11" fill="#8a93a0">A missing file or key is a hard error naming it (L12; `foxx doctor --fix` writes it).</text>
 <text x="626" y="226" font-size="11" fill="#8a93a0">--no-output-config reads the packaged template instead.</text>
 
 <text x="46" y="272" font-size="11" fill="#9aa3af" font-weight="600" letter-spacing="1.1">1 - PREPARE THE QUERY</text>
@@ -47,7 +47,7 @@
 <rect x="268" y="292" width="202" height="172" rx="10" fill="#eef3fd" stroke="#3d6df2" stroke-width="1.8"/>
 <text x="284" y="318" font-size="12.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">sources/dirs</text>
 <text x="284" y="340" font-size="10.5" fill="#4a5260">The archived declaration,</text>
-<text x="284" y="357" font-size="10.5" fill="#4a5260">via fux.toml. No fux.toml at</text>
+<text x="284" y="357" font-size="10.5" fill="#4a5260">via foxx.toml. No foxx.toml at</text>
 <text x="284" y="374" font-size="10.5" fill="#4a5260">all degrades to none; one</text>
 <text x="284" y="391" font-size="10.5" fill="#4a5260">that will not load stops the</text>
 <text x="284" y="408" font-size="10.5" fill="#4a5260">verb (W-225). Never a path</text>
@@ -83,7 +83,7 @@
 <line x1="46" y1="510" x2="1136" y2="510" stroke="#e4e4e0" stroke-width="1"/>
 <rect x="46" y="520" width="530" height="200" rx="10" fill="#ffffff" stroke="#c9cfd8" stroke-width="1.4"/>
 <text x="66" y="546" font-size="13" fill="#14181f" font-weight="600">Reference scan  --  THE DEFAULT</text>
-<text x="66" y="568" font-size="11.5" fill="#4a5260">Walk every .fux/index/*.jsonl shard (256) as RAW BYTES. Pull flen</text>
+<text x="66" y="568" font-size="11.5" fill="#4a5260">Walk every .foxx/index/*.jsonl shard (256) as RAW BYTES. Pull flen</text>
 <text x="66" y="586" font-size="11.5" fill="#4a5260">by regex; json.loads a line only when it substring-matches a query</text>
 <text x="66" y="604" font-size="11.5" fill="#4a5260">hash. df is counted from the PARSED record's own terms.</text>
 <text x="66" y="630" font-size="11.5" fill="#4a5260">With [bm25f] anchor on (1.0 as shipped) the same pass folds the</text>
@@ -93,12 +93,12 @@
 <text x="66" y="708" font-size="11" fill="#8a93a0">The scan is the oracle -- when the two disagree, it is right by definition.</text>
 <rect x="606" y="520" width="530" height="200" rx="10" fill="#eaf7f0" stroke="#1d8a5e" stroke-width="1.8"/>
 <text x="626" y="546" font-size="13" fill="#14181f" font-weight="600">Accelerator  --  only with --fast</text>
-<text x="626" y="568" font-size="11.5" fill="#4a5260">.fux/runtime/ docs, postings, anchors/, mined.json: rarest-first,</text>
+<text x="626" y="568" font-size="11.5" fill="#4a5260">.foxx/runtime/ docs, postings, anchors/, mined.json: rarest-first,</text>
 <text x="626" y="586" font-size="11.5" fill="#4a5260">exact theta, block-max bound, rounding-aware skip test.</text>
 <text x="626" y="612" font-size="11.5" fill="#4a5260">Taken ONLY if stats.json exists AND the stamp still matches every</text>
-<text x="626" y="630" font-size="11.5" fill="#4a5260">shard's size and mtime (fux.runtime.v9). Otherwise it silently falls</text>
+<text x="626" y="630" font-size="11.5" fill="#4a5260">shard's size and mtime (foxx.runtime.v9). Otherwise it silently falls</text>
 <text x="626" y="648" font-size="11.5" fill="#4a5260">through to the scan -- never a wrong answer. A clone with no fresh</text>
-<text x="626" y="666" font-size="11.5" fill="#4a5260">build is told on stderr that `fux build` exists.</text>
+<text x="626" y="666" font-size="11.5" fill="#4a5260">build is told on stderr that `foxx build` exists.</text>
 <text x="626" y="700" font-size="11" fill="#1d8a5e" font-weight="600">It generates candidates and statistics. It never scores.</text>
 <path d="M311,724 L311,746 L590,746 L590,772" fill="none" stroke="#8a93a0" stroke-width="1.6" marker-end="url(#m)" stroke-linejoin="round"/>
 <path d="M871,724 L871,746 L590,746" fill="none" stroke="#8a93a0" stroke-width="1.6" stroke-linejoin="round"/>
@@ -147,8 +147,8 @@
 <text x="66" y="1229" font-size="11" fill="#4a5260">ask never fetches. It reorders; it</text>
 <text x="66" y="1246" font-size="11" fill="#4a5260">never retrieves.</text>
 <rect x="406" y="1076" width="340" height="204" rx="10" fill="#eef3fd" stroke="#3d6df2" stroke-width="1.8"/>
-<text x="426" y="1102" font-size="12.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">pin  --  fux correct --pin</text>
-<text x="426" y="1124" font-size="11" fill="#4a5260">.fux/eval/corrections.tsv: a human's</text>
+<text x="426" y="1102" font-size="12.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">pin  --  foxx correct --pin</text>
+<text x="426" y="1124" font-size="11" fill="#4a5260">.foxx/eval/corrections.tsv: a human's</text>
 <text x="426" y="1141" font-size="11" fill="#4a5260">#1 for this EXACT question (W-162).</text>
 <text x="426" y="1158" font-size="11" fill="#4a5260">Applied after the rerank and before</text>
 <text x="426" y="1175" font-size="11" fill="#4a5260">the graph tier; never in the sort key</text>
@@ -158,7 +158,7 @@
 <text x="426" y="1243" font-size="11" fill="#4a5260">a note says so on stderr.</text>
 <rect x="766" y="1076" width="370" height="204" rx="10" fill="#eaf7f0" stroke="#1d8a5e" stroke-width="1.8"/>
 <text x="786" y="1102" font-size="12.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">graph tier  --  ON (W-161)</text>
-<text x="786" y="1124" font-size="10.5" fill="#4a5260">Needs a fresh .fux/runtime/graph.json (fux</text>
+<text x="786" y="1124" font-size="10.5" fill="#4a5260">Needs a fresh .foxx/runtime/graph.json (foxx</text>
 <text x="786" y="1141" font-size="10.5" fill="#4a5260">build); absent or stale means no tier and a</text>
 <text x="786" y="1158" font-size="10.5" fill="#4a5260">stderr note. One hop over ref edges out of</text>
 <text x="786" y="1175" font-size="10.5" fill="#4a5260">the window, by personalised PageRank.</text>
@@ -203,9 +203,9 @@
 
 <rect x="46" y="1520" width="1090" height="56" rx="8" fill="#eaf7f0" stroke="#1d8a5e" stroke-width="1.8"/>
 <text x="66" y="1544" font-size="12" fill="#1d8a5e" font-weight="600">verified is always "unverified" on ask and find.</text>
-<text x="66" y="1562" font-size="11" fill="#4a5260">They rank; they fetch nothing. Only fux answer can raise it -- that is the whole difference between the two verbs.</text>
+<text x="66" y="1562" font-size="11" fill="#4a5260">They rank; they fetch nothing. Only foxx answer can raise it -- that is the whole difference between the two verbs.</text>
 <rect x="46" y="1590" width="1090" height="56" rx="8" fill="#ffffff" stroke="#c9cfd8" stroke-width="1.4"/>
-<text x="66" y="1614" font-size="12" fill="#14181f" font-weight="600">fux lexical is this pipeline with the graph tier, the mined fold and the intent prior forced off -- and it is FROZEN.</text>
+<text x="66" y="1614" font-size="12" fill="#14181f" font-weight="600">foxx lexical is this pipeline with the graph tier, the mined fold and the intent prior forced off -- and it is FROZEN.</text>
 <text x="66" y="1632" font-size="11" fill="#4a5260">It is the baseline every ranking verdict and the Python/Node differential law compare against (SR-CLI decision 12). ask = lexical, then the tier.</text>
 
 <text x="46" y="1684" font-size="11" fill="#9aa3af" font-weight="600" letter-spacing="1.1">NOT ON THE PATH, AND WHERE THAT IS ENFORCED</text>
@@ -223,19 +223,19 @@
 <text x="606" y="1752" font-size="10.5" fill="#8a93a0">a tie -- recency_half_life_days was removed</text>
 <text x="606" y="1768" font-size="10.5" fill="#8a93a0">2026-09-13. Nothing here reads wall time.</text>
 <text x="886" y="1718" font-size="12.5" fill="#4a5260" font-weight="600">No result cache</text>
-<text x="886" y="1736" font-size="10.5" fill="#8a93a0">fux mcp and fux serve hold the loaded INDEX</text>
+<text x="886" y="1736" font-size="10.5" fill="#8a93a0">foxx mcp and foxx serve hold the loaded INDEX</text>
 <text x="886" y="1752" font-size="10.5" fill="#8a93a0">resident (W-249); the same question is ranked</text>
 <text x="886" y="1768" font-size="10.5" fill="#8a93a0">twice. A result cache stays refused (W-242 T3).</text>
 
 <text x="46" y="1804" font-size="11" fill="#9aa3af" font-weight="600" letter-spacing="1.1">THE SAME PATH, IN THE NODE READER</text>
 <line x1="46" y1="1814" x2="1136" y2="1814" stroke="#e4e4e0" stroke-width="1"/>
-<text x="46" y="1836" font-size="11.5" fill="#4a5260">.fux/node/fux.mjs runs this pipeline exactly -- same analyzer and families, same guard, same BM25F + anchor, same mined fold, intent prior, pin, graph tier,</text>
+<text x="46" y="1836" font-size="11.5" fill="#4a5260">.foxx/node/foxx.mjs runs this pipeline exactly -- same analyzer and families, same guard, same BM25F + anchor, same mined fold, intent prior, pin, graph tier,</text>
 <text x="46" y="1854" font-size="11.5" fill="#4a5260">sort key and band -- and it reads tune.toml and output.toml, so a tuned repo ranks the same. Scores equal after round(9); the order has no tolerance.</text>
-<text x="46" y="1876" font-size="10.5" fill="#8a93a0">--fast reads .fux/runtime/ when the plane is fresh (W-242 Tier 1, alpha.10) and `fux build` rebuilds it byte-identically (Tier 2), so ranked_by says accelerator or scan truthfully on both readers.</text>
+<text x="46" y="1876" font-size="10.5" fill="#8a93a0">--fast reads .foxx/runtime/ when the plane is fresh (W-242 Tier 1, alpha.10) and `foxx build` rebuilds it byte-identically (Tier 2), so ranked_by says accelerator or scan truthfully on both readers.</text>
 <text x="46" y="1894" font-size="10.5" fill="#8a93a0">The one asymmetry is the graph tier: Python needs a fresh graph.json or has no tier; Node reads it when fresh and otherwise rebuilds the plane in memory (W-259), so Node never</text>
-<text x="46" y="1912" font-size="10.5" fill="#8a93a0">requires fux build. Node never fetches and has no decoder plane -- neither matters here, because ask fetches nothing.</text>
+<text x="46" y="1912" font-size="10.5" fill="#8a93a0">requires foxx build. Node never fetches and has no decoder plane -- neither matters here, because ask fetches nothing.</text>
 
 <line x1="46" y1="1936" x2="1136" y2="1936" stroke="#e4e4e0" stroke-width="1"/>
-<text x="46" y="1950" font-size="10.5" fill="#8a93a0">Drawn from the code, 2026-10-05. src/fux/cli.py, src/fux/api.py, src/fux/query/*.py, src/fux/derive/accel.py, src/fux/templates/tune.toml.txt + output.toml.txt, src/fux/constants.toml, node/src/query/run.mjs.</text>
-<text x="46" y="1966" font-size="10.5" fill="#8a93a0">SR-ASK - SR-RANKING - SR-CONFIDENCE - SR-TUNE - SR-EXPAND - SR-RERANK - SR-API - SR-NODE-SEARCH. What fux answer adds on top of this list is architecture-answer.svg.</text>
+<text x="46" y="1950" font-size="10.5" fill="#8a93a0">Drawn from the code, 2026-10-05. src/foxx/cli.py, src/foxx/api.py, src/foxx/query/*.py, src/foxx/derive/accel.py, src/foxx/templates/tune.toml.txt + output.toml.txt, src/foxx/constants.toml, node/src/query/run.mjs.</text>
+<text x="46" y="1966" font-size="10.5" fill="#8a93a0">SR-ASK - SR-RANKING - SR-CONFIDENCE - SR-TUNE - SR-EXPAND - SR-RERANK - SR-API - SR-NODE-SEARCH. What foxx answer adds on top of this list is architecture-answer.svg.</text>
 </svg>

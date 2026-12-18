@@ -54,7 +54,7 @@ Usage:
 sweep. This script is kept **narrowed, not retired**, because `rerank_weight`
 is still open: it is the one prior left, and W-154 restates its question as
 *cost*, which this harness does not measure. **A verdict on `rerank_weight`
-needs a latency fence (`fux-benchmark`) that this script has no part of** — do
+needs a latency fence (`foxx-benchmark`) that this script has no part of** — do
 not mistake a green run here for an answer to W-154.
 """
 
@@ -68,9 +68,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-LAB = Path.home() / "my_programs" / "fux-lab" / "corpora" / "golden"
-SCRATCH = Path.home() / "my_programs" / "fux-lab" / "corpora" / "golden-sweep"
-FUX = ROOT / ".venv" / "bin" / "fux"
+LAB = Path.home() / "my_programs" / "foxx-lab" / "corpora" / "golden"
+SCRATCH = Path.home() / "my_programs" / "foxx-lab" / "corpora" / "golden-sweep"
+FOXX = ROOT / ".venv" / "bin" / "foxx"
 PROBES = Path(__file__).resolve().parent / "priors-probes.jsonl"
 
 #: Shipped defaults — the baseline arm, and the value `broken` is measured against.
@@ -92,11 +92,11 @@ def write_tune(root: Path, knob: str, value: float) -> None:
     settings = dict(DEFAULTS)
     settings[knob] = value
     body = "[ranking]\n" + "".join(f"{k} = {v}\n" for k, v in sorted(settings.items()))
-    (root / ".fux" / "config" / "tune.toml").write_text(body, encoding="utf-8")
+    (root / ".foxx" / "config" / "tune.toml").write_text(body, encoding="utf-8")
 
 
 def ranked(root: Path, query: str, top: int = 20) -> list[str]:
-    p = subprocess.run([str(FUX), "ask", query, "--json", "--top", str(top)],
+    p = subprocess.run([str(FOXX), "ask", query, "--json", "--top", str(top)],
                        cwd=str(root), text=True, capture_output=True, check=False)
     if p.returncode != 0 or not p.stdout.strip():
         return []

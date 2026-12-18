@@ -8,10 +8,10 @@ status: accepted
 date: 2026-09-22
 amended: 2026-10-11
 feature: the test-data source — what a seed document, a question set or a rung must contain, how it is authored, and the input each ranking feature needs
-owns: [tests/test_test_data_prompts.py@a84a10681d8b, tools/golden-history@b6156bbc0ceb, tests/test_golden_history.py@ffae3050d744]
+owns: [tests/test_test_data_prompts.py@a84a10681d8b, tools/golden-history@9e59bad3dcc6, tests/test_golden_history.py@70c94835801e]
 laws: [L0, L11]
 timestamp: 2026-09-22T00:00:00Z
-content_sha: c025065c687b0a53c732288ef4199193518be49bcb8d8dc5b690b075ddb89e2e
+content_sha: 3dfec3896e958bc18ea9736d47ee8f4581d01bcf8ef036f2a7c9d6b91750c221
 ratifies: "Arpit, 2026-09-22 — 'note it down that this is also one of the cases that need to be tested. So in future, the prompt or test data creation should account for this use case … create a work document which will just have pointers what all things test data creation should have … keep everything precise … I was talking about SR work document' · Arpit, 2026-09-27 — 'prompts can have copy of those but sr should be the source and should be maintained … delete them and when a new test data needs to be created create new prompts'\"
 ---
 
@@ -89,7 +89,7 @@ the checklist on 2026-09-22; on 2026-09-27 it absorbed the prompts too.
    | **T12** | **Additions only** — an existing seed document is never edited; new documents rebuild the ladder | A20 · [`work/golden/README.md`](../work/golden/README.md) phase 4 |
    | **T13** | **Custody and naming** — one designated session per set, `set-<gen>-<claude\|codex>`, and `informed` for every agent-authored set | [L11](0013_LAW-11-sealed-answer-key.md) · [SR-WORK-GOLDEN](0066_WORK-golden.md) d14 · A1–A5 |
    | **T14** | **At most 10 000 documents** on any rung | [SR-WORK-SCALE](0057_WORK-scale.md) |
-   | **T15** | **Enrichment written with the shipped skill** — an enriched rung's `.fux/enrich/` is authored by a blind session running the `fux-enrich` skill, 5–10 questions per document. *Why:* W-257's author had no skill and wrote one question per chunk (median 5, min 1, 1,000 of 1,000 files), so its verdict covers that treatment only | [SR-ENRICH](0137_enrich.md) d15 · R11 |
+   | **T15** | **Enrichment written with the shipped skill** — an enriched rung's `.foxx/enrich/` is authored by a blind session running the `foxx-enrich` skill, 5–10 questions per document. *Why:* W-257's author had no skill and wrote one question per chunk (median 5, min 1, 1,000 of 1,000 files), so its verdict covers that treatment only | [SR-ENRICH](0137_enrich.md) d15 · R11 |
 
 3. **The three checklist items stated here.**
 

@@ -22,13 +22,13 @@ neither.
 1. A `NameError` that import checks did not catch.
 2. A test that patched the wrong object and failed on its own `monkeypatch`
    line, so it never exercised the path it was named for.
-3. **`fux daemon`'s sweep, dead in every repository for a day.** `_sweep` did
+3. **`foxx daemon`'s sweep, dead in every repository for a day.** `_sweep` did
    `from ..ingest import run as ingest_run`, so `ingest_run.run(...)` raised
    `AttributeError` into the broad handler that keeps a daemon alive. It
    started, wrote its pid, wrote `"failed"` to a status file nobody diffed, and
    **indexed nothing**, looking healthy the whole time.
 4. ⚠ **`tests/refer/test_refer_plane.py` silently weakened L5's network import
-   fence.** It reads `from fux.refer import ... assemble, chunk, rescore` and
+   fence.** It reads `from foxx.refer import ... assemble, chunk, rescore` and
    feeds each to `inspect.getsource`, believing it is scanning three modules for
    `urllib` / `socket` imports. It was scanning **three functions' bodies**.
    `inspect.getsource` works on a function, so nothing failed — the fence just
@@ -41,13 +41,13 @@ neither.
 the module is the implementation: `refer/assemble.py` → `refer/_assemble.py`.
 The underscore says what was already true, and no caller changes.
 
-Where the **module** is genuinely public — `fux.ingest.run` is imported as a
+Where the **module** is genuinely public — `foxx.ingest.run` is imported as a
 module by the daemon — alias the function instead:
 `from .run import run as run_ingest`.
 
 ## Scope
 
-`src/fux/` only. This is a structural rule about the shipped package; tests and
+`src/foxx/` only. This is a structural rule about the shipped package; tests and
 tools may do as they like.
 """
 
@@ -62,11 +62,11 @@ import pytest
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-PACKAGE = ROOT / "src" / "fux"
+PACKAGE = ROOT / "src" / "foxx"
 
 
 def _packages() -> list[str]:
-    """Every package under `fux`, dotted, `fux` itself included."""
+    """Every package under `foxx`, dotted, `foxx` itself included."""
     return sorted(
         ".".join(init.parent.relative_to(PACKAGE.parent).parts)
         for init in PACKAGE.rglob("__init__.py")

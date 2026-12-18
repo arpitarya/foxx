@@ -23,13 +23,13 @@ from pathlib import Path
 
 import pytest
 
-from fux.ingest import extract as extract_mod
-from fux.acquire import typesfile
-from fux.ingest.run import _extract_config_digest
+from foxx.ingest import extract as extract_mod
+from foxx.acquire import typesfile
+from foxx.ingest.run import _extract_config_digest
 from l12_fixtures import configured_root, write_config
 
 ROOT = Path(__file__).resolve().parents[2]
-MODULE = "src/fux/ingest/extract.py"
+MODULE = "src/foxx/ingest/extract.py"
 
 
 class _Limits:
@@ -65,7 +65,7 @@ def test_a_changed_extract_module_bumped_its_rules_version():
     assert bumped, (
         f"{MODULE} changed and `RULES_VERSION` did not.\n\n"
         "Bump it if the edit can change what this module RETURNS — the next "
-        "`fux ingest` then re-extracts the corpus. Leave it alone only for an "
+        "`foxx ingest` then re-extracts the corpus. Leave it alone only for an "
         "edit that provably cannot move a byte of output (a comment, a "
         "docstring, a renamed local), and touch the line in the same change "
         "either way so this check sees a decision rather than an omission."
@@ -95,9 +95,9 @@ def test_the_caps_are_still_in_the_digest_too():
 
 def test_a_changed_decoder_cap_forces_re_extraction(tmp_path):
     """W-225 DoD 7b (SR-LAW-12 decision 9b): a decoder cap moved out of code
-    into `.fux/config/formats.toml [limits]`, where an edit bumps no decoder `VERSION`.
+    into `.foxx/config/formats.toml [limits]`, where an edit bumps no decoder `VERSION`.
     So the digest must carry every cap, or a changed `max_cell_chars` would
-    leave an index `fux ingest --check` calls current while every CSV it holds
+    leave an index `foxx ingest --check` calls current while every CSV it holds
     was cut at the old width. The new value is template + 1, never typed."""
     write_config(tmp_path)
     before = _extract_config_digest(_Limits(), tmp_path, section_records=False)

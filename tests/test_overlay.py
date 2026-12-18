@@ -17,13 +17,13 @@ from pathlib import Path
 import pytest
 from l12_fixtures import config_file, tune_text, write_config, write_dirs
 
-from fux import overlay as overlay_mod
-from fux import query
-from fux.acquire import fuxignore, gitdir
-from fux.acquire.sourcesfile import source_paths
-from fux.config import load as load_config
-from fux.derive import build
-from fux.ingest.run import run
+from foxx import overlay as overlay_mod
+from foxx import query
+from foxx.acquire import foxxignore, gitdir
+from foxx.acquire.sourcesfile import source_paths
+from foxx.config import load as load_config
+from foxx.derive import build
+from foxx.ingest.run import run
 
 FILES = {
     **{f"docs/r{i}.md": f"# Runbook {i}\n\nThe deploy runbook explains restart procedure {i}.\n" for i in range(1, 7)},
@@ -41,7 +41,7 @@ def _repo(tmp_path: Path, *, anchor: "float | None" = None) -> Path:
     _git(tmp_path, "config", "user.email", "t@corp.com")
     _git(tmp_path, "config", "user.name", "t")
     write_dirs(tmp_path, "docs\n")
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
     write_config(tmp_path)
     config_file(tmp_path, "pii").write_text("", encoding="utf-8")
     for rel, body in FILES.items():
@@ -62,7 +62,7 @@ def _ask(root: Path, text: str, top: int = 10):
 
 def _index_digest(root: Path) -> str:
     h = hashlib.sha256()
-    for path in sorted((root / ".fux" / "index").rglob("*")):
+    for path in sorted((root / ".foxx" / "index").rglob("*")):
         if path.is_file():
             h.update(path.name.encode() + path.read_bytes())
     return h.hexdigest()
@@ -107,7 +107,7 @@ def test_the_overlay_record_is_the_record_ingest_writes(tmp_path):
     _edit(twin)
     run(twin, refresh_urls=False, full=False)
     built = overlay_mod.current(root)
-    from fux import store
+    from foxx import store
 
     committed = {r["id"]: r for r in store.read_index(twin).values()} if hasattr(store.read_index(twin), "values") else None
     assert committed is not None
@@ -167,7 +167,7 @@ def test_the_candidate_walk_is_the_ingest_walk(tmp_path):
     (root / "docs" / "blob.bin").write_bytes(b"\x00\x01\x02")
     config = load_config(root)
     dirs = source_paths(root, config.sources_file)
-    types, ignores = gitdir.read_types(root), fuxignore.read(root)
+    types, ignores = gitdir.read_types(root), foxxignore.read(root)
     walked, _ = gitdir.walk_sources(root, dirs, types=types, ignores=ignores)
     candidates = {rel for rel, _ in gitdir.candidate_files(root, dirs, types=types, ignores=ignores)}
     assert {w.rel_path for w in walked} <= candidates
@@ -177,13 +177,13 @@ def test_the_candidate_walk_is_the_ingest_walk(tmp_path):
 def test_sections_fold_through_the_overlay_too(tmp_path):
     """`section_weight > 0`: an edited document's sections come from the overlay,
     never from the committed section plane that still holds the old ones."""
-    from fux.ingest.run import run as ingest
+    from foxx.ingest.run import run as ingest
 
     def make(root: Path) -> Path:
         root.mkdir()
         _git(root, "init", "-q")
         write_dirs(root, "docs\n")
-        (root / "fux.toml").write_text("[sources]\n\n[index]\nsection_records = true\n", encoding="utf-8")
+        (root / "foxx.toml").write_text("[sources]\n\n[index]\nsection_records = true\n", encoding="utf-8")
         write_config(root)
         config_file(root, "pii").write_text("", encoding="utf-8")
         config_file(root, "tune").write_text(tune_text(ranking={"section_weight": 1.0}), encoding="utf-8")
@@ -219,7 +219,7 @@ def test_a_file_created_after_the_manifest_is_seen_and_a_new_ignore_rule_is_obey
     assert overlay_mod.current(root) is None  # manifest and walk recorded
     (root / "docs" / "late.md").write_text("# Late\n\nA late document about quokkas.\n", encoding="utf-8")
     assert "file:docs/late.md" in overlay_mod.current(root).records
-    ignore = root / ".fux" / ".fuxignore"
+    ignore = root / ".foxx" / ".foxxignore"
     ignore.parent.mkdir(parents=True, exist_ok=True)
     ignore.write_text((ignore.read_text(encoding="utf-8") if ignore.exists() else "") + "\ndocs/late.md\n", encoding="utf-8")
     assert overlay_mod.current(root) is None  # the file is no longer a document: nothing differs

@@ -1,59 +1,59 @@
-# 2026-08-18 — ingest, `.fux/` and the index lifecycle: surface capture
+# 2026-08-18 — ingest, `.foxx/` and the index lifecycle: surface capture
 
 **A surface capture, not a measurement.** No prediction is gated on it and no
-threshold was pre-registered. It exists so that ADR-DOTFUX, ADR-INGEST,
+threshold was pre-registered. It exists so that ADR-DOTFOXX, ADR-INGEST,
 ADR-URL-INGEST and ADR-INDEX-LIFECYCLE quote real artifacts rather than
 described ones.
 
-- **Version:** `fux 0.32.0` from source · Python 3.11.15, Linux (Cowork cloud
+- **Version:** `foxx 0.32.0` from source · Python 3.11.15, Linux (Cowork cloud
   container; the device VM is 3.10 — [`../../MACHINE.md`](../../MACHINE.md)).
 - **Corpus:** [`evidence/fixture.sh`](evidence/fixture.sh) — three local
   documents, two skip cases, and three URLs served by
   [`evidence/demo-middleware.py`](evidence/demo-middleware.py) with **no
   network**, so everything here reproduces on an air-gapped machine.
-- **Reproduce:** `./evidence/fixture.sh /tmp/fux-ingest-demo && cd /tmp/fux-ingest-demo`,
+- **Reproduce:** `./evidence/fixture.sh /tmp/foxx-ingest-demo && cd /tmp/foxx-ingest-demo`,
   then the commands in order.
 
 ---
 
-## 1 · The `.fux/` directory as generated
+## 1 · The `.foxx/` directory as generated
 
-`fux ingest` writes `README.md` and `.gitignore` **only if missing**, then the
+`foxx ingest` writes `README.md` and `.gitignore` **only if missing**, then the
 planes.
 
 ```console
-$ find .fux -maxdepth 2 -type d | sort
-.fux
-.fux/index
-.fux/middleware
-.fux/runtime
-.fux/runtime/postings
-.fux/sources
+$ find .foxx -maxdepth 2 -type d | sort
+.foxx
+.foxx/index
+.foxx/middleware
+.foxx/runtime
+.foxx/runtime/postings
+.foxx/sources
 
-$ cat .fux/.gitignore
+$ cat .foxx/.gitignore
 # Derived planes only: rebuildable from the committed index and the
-# source systems. NEVER add `*` here: `.fux/index/`, `.fux/sources/` and
-# `.fux/middleware/` are committed, and a blanket ignore would drop them
-# from git silently. `fux doctor` checks exactly that.
+# source systems. NEVER add `*` here: `.foxx/index/`, `.foxx/sources/` and
+# `.foxx/middleware/` are committed, and a blanket ignore would drop them
+# from git silently. `foxx doctor` checks exactly that.
 runtime/
 cache/
 
-$ cat .fux/runtime/CACHEDIR.TAG
+$ cat .foxx/runtime/CACHEDIR.TAG
 Signature: 8a477f597d28d172789f06886806bc55
-# This file is a cache directory tag created by fux.
+# This file is a cache directory tag created by foxx.
 # For information about cache directory tags, see https://bford.info/cachedir/
 ```
 
 The generated `README.md` carries the declaration table itself — every child
-is committed or derived, and `fux doctor` warns about anything undeclared.
+is committed or derived, and `foxx doctor` warns about anything undeclared.
 
 ## 2 · A committed record, verbatim
 
 Shard files open with a format header line, then one document per line:
 
 ```console
-$ head -c 240 .fux/index/2e.jsonl
-{"_format":"fux.index.v1","analyzer":"v1","tf_fields":["heading","body"]}
+$ head -c 240 .foxx/index/2e.jsonl
+{"_format":"foxx.index.v1","analyzer":"v1","tf_fields":["heading","body"]}
 {"code":"MlLhv73WJJYbpSiyUpUqGlZkY-rXcOv3D1-yqmU5txU","edges":[],"id":"file:docs/refer.md","loc":"docs/refer.md","meta":"plain","mode":"extracted","phrases":["The ref
 ```
 
@@ -93,14 +93,14 @@ file:docs/index-format.md -> e6.jsonl
 ## 3 · The derived plane
 
 ```console
-$ cat .fux/runtime/manifest.json
+$ cat .foxx/runtime/manifest.json
 {
   "analyzer": "v1",
   "block_size": 128,
   "blocks": 78,
   "docs": 3,
-  "index_schema": "fux.index.v1",
-  "schema": "fux.runtime.v1",
+  "index_schema": "foxx.index.v1",
+  "schema": "foxx.runtime.v1",
   "shards": {
     "2e.jsonl": "2d4f19bcd8f8af905da1103648c3df21007d3255",
     "88.jsonl": "61abfc1c7540bf7b0626fbb9de360a42496b5908",
@@ -109,10 +109,10 @@ $ cat .fux/runtime/manifest.json
   "terms": 78
 }
 
-$ head -1 .fux/runtime/docs.jsonl
+$ head -1 .foxx/runtime/docs.jsonl
 {"id":"file:docs/index-format.md","loc":"docs/index-format.md","title":"The committed index format","wlen":38}
 
-$ head -1 .fux/runtime/postings/03.jsonl
+$ head -1 .foxx/runtime/postings/03.jsonl
 ["0344439b989e1c65",[[0,0,1]]]
 ```
 
@@ -124,8 +124,8 @@ staleness is detected without re-reading the corpus.
 **Re-ingesting an unchanged corpus produces byte-identical shards.**
 
 ```console
-$ sha1sum .fux/index/*.jsonl > /tmp/before
-$ fux ingest >/dev/null && sha1sum .fux/index/*.jsonl > /tmp/after
+$ sha1sum .foxx/index/*.jsonl > /tmp/before
+$ foxx ingest >/dev/null && sha1sum .foxx/index/*.jsonl > /tmp/after
 $ diff /tmp/before /tmp/after && echo IDENTICAL
 IDENTICAL
 ```
@@ -134,7 +134,7 @@ IDENTICAL
 
 ```console
 $ printf '\nA sentence added on 2026-08-18 to force a change.\n' >> docs/refer.md
-$ fux ingest
+$ foxx ingest
 ingested 3 docs (1 changed), 2 skipped, 1 shards written
   skip docs/empty.md: empty
   skip docs/logo.png: binary
@@ -148,10 +148,10 @@ accelerator: 85 terms, 85 blocks, 89 postings (derived, not committed)
 **Deleting a document removes its record and its shard file.**
 
 ```console
-$ rm docs/pruning.md && fux ingest
+$ rm docs/pruning.md && foxx ingest
 ingested 2 docs (0 changed), 2 skipped, 0 shards written
 ...
-$ ls .fux/index/
+$ ls .foxx/index/
 2e.jsonl  e6.jsonl          # 88.jsonl — pruning.md's shard — is gone
 ```
 
@@ -165,14 +165,14 @@ After a build failure (§6) the runtime holds an out-of-date accelerator. The
 engine does **not** answer from it silently:
 
 ```console
-$ fux ask "who carries the pager" --explain
+$ foxx ask "who carries the pager" --explain
 3.0934  30aef0c52cf11116  (https://example.invalid/handbook/oncall)
 
 [scan]
 
-$ fux doctor
+$ foxx doctor
 ...
-[OK] accelerator: stale (the committed index changed since it was built) - `ask` falls back to the scan; run `fux build`
+[OK] accelerator: stale (the committed index changed since it was built) - `ask` falls back to the scan; run `foxx build`
 ```
 
 This was checked specifically because a stale-derived-plane read would be a
@@ -182,17 +182,17 @@ the drift, `ask` falls back to the reference path, and `--explain` and
 
 ## 6 · URL ingestion
 
-Offline is the default — a plain `fux ingest` never loads the middleware:
+Offline is the default — a plain `foxx ingest` never loads the middleware:
 
 ```console
-$ fux ingest
+$ foxx ingest
 ingested 2 docs (0 changed), 2 skipped, 0 shards written
 ```
 
 `--refresh-urls` is the only path that does:
 
 ```console
-$ fux ingest --refresh-urls
+$ foxx ingest --refresh-urls
   [middleware] configure({'greeting': 'hello'})
   [middleware] connect()
   [middleware] close()
@@ -208,10 +208,10 @@ the batch; a failed page becomes a **skip**, not a crash.
 **With `meta = "plain"` this completes and the accelerator builds:**
 
 ```console
-$ fux ingest --refresh-urls          # meta = "plain"
+$ foxx ingest --refresh-urls          # meta = "plain"
 accelerator: 70 terms, 70 blocks, 74 postings (derived, not committed)
 # exit 0
-$ fux ask "who carries the pager" --explain
+$ foxx ask "who carries the pager" --explain
 3.0934  Oncall handbook  (https://example.invalid/handbook/oncall)
 
 [accelerator]
@@ -220,8 +220,8 @@ $ fux ask "who carries the pager" --explain
 **With `meta = "hashed"` — the default — it fails:**
 
 ```console
-$ fux ingest --refresh-urls          # meta = "hashed"
-error: …/.fux/index/aa.jsonl:2: the quoted 16-hex token '30aef0c52cf11116'
+$ foxx ingest --refresh-urls          # meta = "hashed"
+error: …/.foxx/index/aa.jsonl:2: the quoted 16-hex token '30aef0c52cf11116'
 appears outside `terms` in record 'url:https://example.invalid/handbook/oncall'.
 `query/scan.py` counts it toward that term's df from the raw bytes, and the
 accelerator counts from the postings, so the two paths would score this corpus
@@ -230,7 +230,7 @@ differently. Refusing to build a divergent accelerator.
 ```
 
 The committed index is written; only the accelerator is refused, and every
-subsequent `fux build` refuses too. See [`ANALYSIS.md`](ANALYSIS.md).
+subsequent `foxx build` refuses too. See [`ANALYSIS.md`](ANALYSIS.md).
 
 The hashed record, for reference — note `title_h` and the absence of `title`
 and `phrases`:

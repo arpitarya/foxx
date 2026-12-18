@@ -68,7 +68,7 @@ Beside it, two rows the same records carry:
 - **B-144** — *whether anyone will ever write `supersedes:`* (SR-TUNE d15,
   *"a question about the concept, not the knob, and is Arpit's"*). Evidence
   since: [SR-WORK-TESTDATA](../../records/0068_WORK-test-data.md) A21/R5 — his
-  own 2026-09-22 ask — **requires** `supersedes:` in seed documents; fux's own
+  own 2026-09-22 ask — **requires** `supersedes:` in seed documents; foxx's own
   records never carry it (L1: *"no need for superseded part"*); only SR-ENRICH's
   `superseded_by:` writes it in this repo.
 - **B-145** — SR-ENRICH's four candidate enrichments, *"None is approved"*. The

@@ -7,10 +7,10 @@ description: "Three rules with one home: how a doc is written (short points, tak
 status: accepted
 date: 2026-09-14
 feature: the documentation contract — form, editing authority, and the sync set every task owes
-owns: [tests/test_doc_links.py@5cf7ba56ddbd]
+owns: [tests/test_doc_links.py@8e0d928128cc]
 laws: [L0]
 timestamp: 2026-09-14T00:00:00Z
-content_sha: e961728f48c8e9c774079af99d980cf4da36b115f7b47eb0e5081cc12002c3e7
+content_sha: ae1a71977c068b1f5d90dcad5b36c9f6b154ac10789a0ca35aba3ed0d7fab9f5
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -96,7 +96,7 @@ mechanical will flag it.
 
 **One misreading has already cost three sessions.** A rule written for normative
 content was applied to a statement of fact: three sessions read *"there is no
-package on `main` yet"* while `fux-engine` was on PyPI, because nobody would
+package on `main` yet"* while `foxx` was on PyPI, because nobody would
 "propose a diff" to fix a fact.
 
 ### Decision
@@ -171,23 +171,23 @@ package on `main` yet"* while `fux-engine` was on PyPI, because nobody would
     tests above — both of which had **no owner at all** until this record
     existed, so the freshness gate could not fire for either.
 
-15. **fux is pronounced "fox", and the front door sells the playbook**
-    (Arpit, 2026-12-16, standing — *"it should always mention that FUX should
+15. **foxx is pronounced "fox", and the front door sells the playbook**
+    (Arpit, 2026-12-16, standing — *"it should always mention that FOXX should
     be pronounced as fox"*; *"the README … more like selling this pitch and
     ultimately how to use it"*).
 
     - **The line.** Every public document — `README.md`, the package READMEs,
-      the `docs/` guides — says once, near the top, that fux is pronounced
+      the `docs/` guides — says once, near the top, that foxx is pronounced
       "fox". Never repeated in the body.
-    - **The pitch.** fux is **the index for the playbook of how an AI agent
+    - **The pitch.** foxx is **the index for the playbook of how an AI agent
       should work**: the playbook is what a team writes down (decisions,
       rules, runbooks, lessons); people chat with their agent as usual and
-      fux hands it the right page, so no skill or custom agent is needed per
+      foxx hands it the right page, so no skill or custom agent is needed per
       job; a mistake is written into the playbook once and never repeated.
     - **The README's order.** The pitch, then the story (in the README
       itself, with real commands and real output), then the diagram, then
       how to use it, then links. **Everything else lives in linked docs**
-      ([why-fux](../docs/why-fux.md), [features](../docs/features.md),
+      ([why-foxx](../docs/why-foxx.md), [features](../docs/features.md),
       [under-the-hood](../docs/under-the-hood.md)), never deleted.
     - **Not covered:** records and `work/` documents (internal, and many are
       frozen by law), and files generated from a template a consumer receives.

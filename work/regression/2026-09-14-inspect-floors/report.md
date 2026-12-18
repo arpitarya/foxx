@@ -1,6 +1,6 @@
 ---
 type: Report
-description: "The three fux inspect floors, measured on all seven golden rungs plus two planted corpora and this repository. Two bounds are admissible and ship provisional; the third — findable share — has no admissible bound and ships descriptive, because it reads 1.000 on every rung AND on forty copies of one runbook. The run also measured something nobody had: the golden ladder is 47 % boilerplate at every rung, its Heaps beta falls from 0.60 to 0.20 as it grows, and its Zipf slope is -2.36 against natural language's -1."
+description: "The three foxx inspect floors, measured on all seven golden rungs plus two planted corpora and this repository. Two bounds are admissible and ship provisional; the third — findable share — has no admissible bound and ships descriptive, because it reads 1.000 on every rung AND on forty copies of one runbook. The run also measured something nobody had: the golden ladder is 47 % boilerplate at every rung, its Heaps beta falls from 0.60 to 0.20 as it grows, and its Zipf slope is -2.36 against natural language's -1."
 run: 2026-09-14-inspect-floors
 item: W-169
 pre_registration: work/regression/2026-09-14-inspect-floors/PRE-REGISTRATION.md
@@ -8,9 +8,9 @@ classification: blind
 filed: 2026-09-14
 ---
 
-# `fux inspect`'s three floors — and what the golden ladder turned out to look like
+# `foxx inspect`'s three floors — and what the golden ladder turned out to look like
 
-**What this run decides:** which of `fux inspect`'s four reported shares may
+**What this run decides:** which of `foxx inspect`'s four reported shares may
 carry a *pass / attention* flag, and at what bound. The ruling is
 [`VERDICT.md`](VERDICT.md).
 
@@ -18,10 +18,10 @@ carry a *pass / attention* flag, and at what bound. The ruling is
 a correction.** An earlier draft of this report claimed that file was
 *"committed alone at `34306eb5`, ahead of the first number"*. **Both halves were
 false** — that commit carries 28 files including the whole of
-`src/fux/inspect/`, and the file was written after the rungs were measured. What
+`src/foxx/inspect/`, and the file was written after the rungs were measured. What
 **is** checkable is the criterion itself: the proposal's §3 is in git at
 `df257ad5` (2026-09-13, a clean prior commit) and its §5b plus the item's DoD 5
-at `91255adb`, **a commit that contains no `fux inspect` at all**, so no number
+at `91255adb`, **a commit that contains no `foxx inspect` at all**, so no number
 could have informed either. The correction is stated rather than the claim
 quietly dropped, because a false provenance claim about a threshold is the
 pre-registration failure wearing the discipline's own clothes.
@@ -40,8 +40,8 @@ classification `blind` rather than a claim about care taken.
 ## 1 · What ran
 
 Each golden rung was hardlinked (`cp -al`, so the benchmark corpora were never
-written to) into `~/my_programs/fux-lab/inspect-floors/`, given a three-line
-`.fux/`, then `fux ingest` → `fux build` → `fux inspect --json
+written to) into `~/my_programs/foxx-lab/inspect-floors/`, given a three-line
+`.foxx/`, then `foxx ingest` → `foxx build` → `foxx inspect --json
 --rebuild-dictionary --retrieval-sample 100`.
 
 Two planted corpora and this repository ran beside them:
@@ -51,10 +51,10 @@ Two planted corpora and this repository ran beside them:
 | `rung-00100` … `rung-10000` | the golden ladder's seven rungs, `docs/` only |
 | `planted-bad` | **40 documents, one runbook copied forty times**, differing only in a two-digit service number. Built to be bad in all three ways at once |
 | `planted-lenses` | the 27-document fixture `tests_e2e/test_inspect_verb.py` uses — one plant per lens, including one document with no distinctive term |
-| `fux-repo` | this repository at `34306eb5`. **Reported, and an input to nothing** — *never tuned to this repo* |
+| `foxx-repo` | this repository at `34306eb5`. **Reported, and an input to nothing** — *never tuned to this repo* |
 
 Per-corpus rows: [`evidence/corpora.jsonl`](evidence/corpora.jsonl). The full
-`fux inspect --json` output for each is beside it, one file per corpus.
+`foxx inspect --json` output for each is beside it, one file per corpus.
 
 ## 2 · The numbers
 
@@ -66,7 +66,7 @@ Per-corpus rows: [`evidence/corpora.jsonl`](evidence/corpora.jsonl). The full
 | `rung-00200` | 200 | 10 322 | 0.0000 | 0.4732 | 0.0000 | 1.000 | 0.469 | −2.15 |
 | `rung-00500` | 500 | 10 663 | 0.0000 | 0.4748 | 0.0000 | 1.000 | 0.291 | −2.18 |
 | `rung-01000` | 1 000 | 11 163 | 0.0000 | 0.4747 | 0.0000 | 1.000 | 0.199 | −2.26 |
-| `fux-repo` | 1 179 | 26 749 | 0.0008 | 0.0721 | 0.1425 | 0.970 | 0.564 | −0.96 |
+| `foxx-repo` | 1 179 | 26 749 | 0.0008 | 0.0721 | 0.1425 | 0.970 | 0.564 | −0.96 |
 | `rung-02000` | 2 000 | 12 163 | 0.0000 | 0.4748 | 0.0000 | 1.000 | 0.151 | −2.32 |
 | `rung-05000` | 5 000 | 15 163 | 0.0000 | 0.4750 | 0.0000 | 1.000 | 0.154 | −2.34 |
 | `rung-10000` | 10 000 | 20 163 | 0.0000 | 0.4733 | 0.0000 | 1.000 | 0.205 | −2.36 |
@@ -138,17 +138,17 @@ than its document counts suggest, and it bears directly on
 ship on golden evidence alone* — which is open and Arpit's.
 
 **This is a finding for him, not a call for this run to make.** It is filed
-here, named in [W-169](../../open/W-169-fux-inspect.md)'s closure and in
+here, named in [W-169](../../open/W-169-foxx-inspect.md)'s closure and in
 W-156's detail, and it changes no threshold and no default.
 
 ## 5 · Authorship
 
 | artifact | author | could reach |
 |---|---|---|
-| the golden ladder's seven corpora | the benchmark generator, before this item existed (`~/my_programs/fux-benchmark/corpora/`) | n/a — authored with no knowledge of these three shares, which did not exist |
+| the golden ladder's seven corpora | the benchmark generator, before this item existed (`~/my_programs/foxx-benchmark/corpora/`) | n/a — authored with no knowledge of these three shares, which did not exist |
 | `planted-bad`, `planted-lenses` | Claude (this session), 2026-09-14 | **none.** Written to be bad in the three named dimensions; no queries, judgments or prior scores were read, and none exist for these shares |
 | the three bounds | Claude (this session), 2026-09-14, against the frozen rule | the numbers in §2 and nothing else |
-| `fux inspect` itself | Claude (this session) | none |
+| `foxx inspect` itself | Claude (this session) | none |
 | this analysis | Claude (this session) | the numbers in §2 |
 
 **Nothing in this run had access to evaluation queries, judgments or prior
@@ -160,7 +160,7 @@ this is their first measurement. `classification: blind`.
 `no per-query rows` in the evaluation sense — this run grades no queries and
 compares no arms. What stands in their place is **one row per corpus** in
 [`evidence/corpora.jsonl`](evidence/corpora.jsonl) plus the complete
-`fux inspect --json` output for each, which is every number any later reader
+`foxx inspect --json` output for each, which is every number any later reader
 would need to recompute a bound or contest one.
 
 ## 7 · Reproduce
@@ -168,13 +168,13 @@ would need to recompute a bound or contest one.
 ```bash
 # one rung, from the benchmark corpora, in the lab; reads docs/ only
 R=01000
-BENCH=~/my_programs/fux-benchmark/corpora/docs-$R
-LAB=~/my_programs/fux-lab/inspect-floors/rung-$R
+BENCH=~/my_programs/foxx-benchmark/corpora/docs-$R
+LAB=~/my_programs/foxx-lab/inspect-floors/rung-$R
 rm -rf "$LAB" && mkdir -p "$LAB" && cp -al "$BENCH/docs" "$LAB/docs"
-cd "$LAB" && printf '[sources]\n' > fux.toml && mkdir -p .fux/sources \
-  && printf 'docs\n' > .fux/sources/dirs && : > .fux/pii.toml
-fux ingest && fux build
-fux inspect --json --rebuild-dictionary --retrieval-sample 100 | \
+cd "$LAB" && printf '[sources]\n' > foxx.toml && mkdir -p .foxx/sources \
+  && printf 'docs\n' > .foxx/sources/dirs && : > .foxx/pii.toml
+foxx ingest && foxx build
+foxx inspect --json --rebuild-dictionary --retrieval-sample 100 | \
   python -c 'import json,sys; [print(c["name"], c["value"], c["status"]) for c in json.load(sys.stdin)["checks"]]'
 ```
 

@@ -4,7 +4,7 @@
 into citable passages at `^#{1,6}` and nowhere else, and `ingest/extract.py`
 mines the same lines into the `heading` field and the record's `phrases`. So a
 decoder that emits no heading is not merely untidy: its format gets no `§`
-lines in `fux ask`, and its documents are cut into blind fixed-size slabs.
+lines in `foxx ask`, and its documents are cut into blind fixed-size slabs.
 
 Four formats emitted none at all, and two emitted the wrong ones. These tests
 pin what each one now emits, and — as importantly — pin the two things that
@@ -17,7 +17,7 @@ from l12_fixtures import chunk_bounds, configured_root, template_index
 import json
 import zlib
 
-from fux.decode import decode
+from foxx.decode import decode
 
 # -- PDF: `# <filename>` then `## Page N` ------------------------------------
 
@@ -50,8 +50,8 @@ def test_a_pdf_emits_a_heading_per_page():
 def test_a_pdf_title_is_still_the_filename():
     """`extract._title` takes the first heading. Without the H1 the title of
     every PDF would become the string `Page 1`."""
-    from fux.ingest.extract import extract_fields
-    from fux.ingest.parse import parse_document
+    from foxx.ingest.extract import extract_fields
+    from foxx.ingest.parse import parse_document
 
     doc = parse_document(TWO_PAGE, "policy.pdf", configured_root())
     assert extract_fields("policy.pdf", doc, max_phrases=template_index().max_phrases).title == "policy.pdf"
@@ -238,7 +238,7 @@ def test_no_decoder_declares_a_chunk_strategy():
     folded short sections into their neighbours regardless of depth, so a
     format whose units are small had to opt out. Depth answers that without a
     declaration, and a name nobody needs is a name that can be typo'd."""
-    from fux.decode import registry
+    from foxx.decode import registry
 
     r = registry()
     for decoder in r.values():
@@ -250,8 +250,8 @@ def test_the_page_shaped_decoders_still_emit_sibling_headings():
     passages because each unit is one of a run of SIBLINGS under the file's
     title — a structural fact `_chunk._fold` can see, not a claim it must be
     told. This pins the emission the guarantee now rests on."""
-    from fux.decode.ext.markdown import headings
-    from fux.text.chunk import chunk
+    from foxx.decode.ext.markdown import headings
+    from foxx.text.chunk import chunk
 
     out = decode(MBOX, "archive.mbox", root=configured_root())
     levels = [h.level for h in headings(out)]

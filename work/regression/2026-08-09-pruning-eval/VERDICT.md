@@ -55,7 +55,7 @@ document's top-k KL-ranked terms preserves ranking quality*. If it fails, the
 committed index cannot be small and index-and-refer collapses back to the
 snapshot designs. Published work (Carmel et al. 2001; Büttcher & Clarke 2006)
 says bounded early-precision loss is expected — but nobody had measured it on
-Fux's corpora with Fux's scorer, so the plan put the measurement first and made
+Foxx's corpora with Foxx's scorer, so the plan put the measurement first and made
 every later milestone conditional on it.
 
 The threshold, metric definitions, slice definitions and gold-label rules were
@@ -265,7 +265,7 @@ threshold file, not new machinery — days, not weeks.
   `report.md`, `results.json`, `retention.json`, `ANALYSIS.md`, and the exact
   reproduce command.
 - **The prediction under test** —
-  [`work/paper/the-fux-index-paper.md`](../paper/the-fux-index-paper.md) §5
+  [`work/paper/the-foxx-index-paper.md`](../paper/the-foxx-index-paper.md) §5
   (size model, the ~6 % retention assumption) and §8 (P1's threshold).
 - **The archived baselines used as correctness checks** — archived ADR-0006
   (fixture lexical eval: hit@5 0.952 / MRR 0.833) and the filed orbit run

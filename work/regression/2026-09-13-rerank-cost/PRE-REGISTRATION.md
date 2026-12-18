@@ -43,17 +43,17 @@ before a value means anything.**
 
 ## 3. 🔴 The environment, corrected — W-154's own assumption is wrong
 
-W-154 says *"a latency fence. `fux-benchmark` is the environment whose job that
+W-154 says *"a latency fence. `foxx-benchmark` is the environment whose job that
 is."* **It is not, and the record is unambiguous**
 ([SR-WORK-ENVIRONMENTS](../../../records/0052_WORK-environments.md)):
 
-- **Decision 3 + veto 3:** `fux-benchmark` runs **always across two fux
-  versions**, and *"a benchmark run filed with one fux version"* **fires the
+- **Decision 3 + veto 3:** `foxx-benchmark` runs **always across two foxx
+  versions**, and *"a benchmark run filed with one foxx version"* **fires the
   veto**. A `rerank_weight` ablation is **one version, two configurations**.
 - **Decision 3 again:** the benchmark *"captures quality among other things;
   what it does not do is RULE on what it captured. A pre-registered bar and its
   verdict are the lab's."*
-- **Decision 2:** `fux-lab` runs **every measurement and evaluation** — anything
+- **Decision 2:** `foxx-lab` runs **every measurement and evaluation** — anything
   filed under `work/regression/` — on the golden test data.
 
 **So this run is the LAB's, on the golden ladder, and that includes its
@@ -62,7 +62,7 @@ what is exclusively the benchmark's is the *two-version comparison*.
 
 ## 4. Part A — THE PRICE. A surface capture that rules nothing.
 
-**Arms**, one version, two configurations of `.fux/tune.toml`:
+**Arms**, one version, two configurations of `.foxx/tune.toml`:
 
 | arm | `[ranking] rerank_weight` |
 |---|---|

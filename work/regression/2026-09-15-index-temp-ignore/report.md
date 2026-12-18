@@ -58,7 +58,7 @@ untouched by this change.
 
 `tests_e2e/test_maintenance.py`, six consecutive runs: **6 green**. Earlier the
 same day, with the same command, the same file failed in **run 2 of 3** with
-`fatal: unable to stat '.fux/index/ad.jsonl.tmp'`
+`fatal: unable to stat '.foxx/index/ad.jsonl.tmp'`
 ([the traceback](../2026-09-15-runner-race-soak/evidence/e2e-capture.txt)).
 
 ⚠ **Six is not a proof.** At the observed rate the probability of six clean runs
@@ -69,16 +69,16 @@ probe in §1 is what carries the claim; this is corroboration.
 
 | # | change | where |
 |---|---|---|
-| 1 | `index/*.jsonl.tmp` in the generated `.fux/.gitignore` — scoped to the plane and the suffix, never `*` | `store/fuxdir.py::_GITIGNORE`, SR-DOTFUX decision 6c |
+| 1 | `index/*.jsonl.tmp` in the generated `.foxx/.gitignore` — scoped to the plane and the suffix, never `*` | `store/foxxdir.py::_GITIGNORE`, SR-DOTFOXX decision 6c |
 | 2 | **`_atomic_write` is UNCHANGED** — the sibling rename is correct, because `os.replace` is atomic only within one filesystem | `store/writer.py` |
-| 3 | `fux doctor` row `index temp files ignored`, **`warn`** | `doctor.py::_index_temp_ignored`, SR-DOCTOR decision 11 |
+| 3 | `foxx doctor` row `index temp files ignored`, **`warn`** | `doctor.py::_index_temp_ignored`, SR-DOCTOR decision 11 |
 | 4 | two gates: the template covers the name `_atomic_write` produces, and it still ignores no committed plane | `tests/store/test_writer_reader.py` |
 
 🔴 **Row 3 exists because row 1 cannot reach an existing repository.**
-`.fux/.gitignore` is write-if-missing, so every repo set up before today keeps a
+`.foxx/.gitignore` is write-if-missing, so every repo set up before today keeps a
 copy without the line, for ever. **That is the second time in one day that
-write-if-missing has hidden a fix** — the first was `.fux/README.md`'s verb
-table — and both are SR-DOTFUX decision 6b's hazard.
+write-if-missing has hidden a fix** — the first was `.foxx/README.md`'s verb
+table — and both are SR-DOTFOXX decision 6b's hazard.
 
 ## Headroom
 

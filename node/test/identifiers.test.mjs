@@ -2,7 +2,7 @@
  *
  * 🔴 **The fixture is the SAME FILE the Python test reads** —
  * `tests/query/identifiers-fixture.json`. `node/src/query/identifiers.mjs` is
- * a transcription of `src/fux/text/identifiers.py`, and a divergence is a
+ * a transcription of `src/foxx/text/identifiers.py`, and a divergence is a
  * silent no-match: the query writes a canonical term the index never did.
  *
  * ⚠ If Python's `tests/query/test_identifiers.py` passes and this fails, the
@@ -47,13 +47,13 @@ for (const src of FIXTURE.templates_accepted) {
   test(`template accepted: ${src}`, () => assert.equal(parseTemplate(src).kind, "template"));
 }
 for (const src of FIXTURE.templates_refused) {
-  test(`template refused: ${JSON.stringify(src)}`, () => assert.throws(() => parseTemplate(src), { name: "FuxError" }));
+  test(`template refused: ${JSON.stringify(src)}`, () => assert.throws(() => parseTemplate(src), { name: "FoxxError" }));
 }
 for (const row of FIXTURE.regex_accepted) {
   test(`regex accepted: ${row.regex}`, () => assert.equal(checkRegex(row.regex), row.normalised));
 }
 for (const src of FIXTURE.regex_refused) {
-  test(`regex refused: ${src}`, () => assert.throws(() => checkRegex(src), { name: "FuxError" }));
+  test(`regex refused: ${src}`, () => assert.throws(() => checkRegex(src), { name: "FoxxError" }));
 }
 
 test("a canonical term is never stemmed, even an all-letter one", () => {
@@ -67,13 +67,13 @@ test("drop beats keep and detected; rules sort by code point", () => {
 });
 
 test("loadIdentifiers: missing is an error, empty sections are valid, [user] only is valid", () => {
-  const root = mkdtempSync(join(tmpdir(), "fux-ids-"));
+  const root = mkdtempSync(join(tmpdir(), "foxx-ids-"));
   assert.throws(() => loadIdentifiers(root), /identifiers\.toml is missing/);
-  mkdirSync(join(root, ".fux", "config"), { recursive: true });
-  writeFileSync(join(root, ".fux", "config", "identifiers.toml"), "[user]\nkeep = []\n\n[detected]\nfamilies = []\n");
+  mkdirSync(join(root, ".foxx", "config"), { recursive: true });
+  writeFileSync(join(root, ".foxx", "config", "identifiers.toml"), "[user]\nkeep = []\n\n[detected]\nfamilies = []\n");
   assert.ok(loadIdentifiers(root).empty);
-  writeFileSync(join(root, ".fux", "config", "identifiers.toml"), '[user]\nkeep = ["RF-{n}"]\n');
+  writeFileSync(join(root, ".foxx", "config", "identifiers.toml"), '[user]\nkeep = ["RF-{n}"]\n');
   assert.deepEqual(loadIdentifiers(root).rules.map((r) => r.source), ["RF-{n}"]);
-  writeFileSync(join(root, ".fux", "config", "identifiers.toml"), '[user]\nkeeps = ["RF-{n}"]\n');
-  assert.throws(() => loadIdentifiers(root), { name: "FuxError" });
+  writeFileSync(join(root, ".foxx", "config", "identifiers.toml"), '[user]\nkeeps = ["RF-{n}"]\n');
+  assert.throws(() => loadIdentifiers(root), { name: "FoxxError" });
 });

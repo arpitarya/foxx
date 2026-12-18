@@ -23,13 +23,13 @@ import { buildPlane } from "../src/graph/plane.mjs";
 import { graphRecords, indexDir, iterShardPaths, sectionsDir } from "../src/store/reader.mjs";
 import { runExplain, runGraph, runPath } from "../src/verbs/graph.mjs";
 import { open } from "../src/index.mjs";
-import { FuxError } from "../src/errors.mjs";
+import { FoxxError } from "../src/errors.mjs";
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
 /** A root with sixteen real shards and this repo's config, planed by Node. */
 function fixture() {
-  const root = mkdtempSync(join(tmpdir(), "fux-api-graph-"));
+  const root = mkdtempSync(join(tmpdir(), "foxx-api-graph-"));
   mkdirSync(indexDir(root), { recursive: true });
   for (const path of iterShardPaths(REPO).slice(0, 16)) {
     copyFileSync(path, join(indexDir(root), basename(path)));
@@ -41,12 +41,12 @@ function fixture() {
       copyFileSync(section, join(sectionsDir(root), basename(path)));
     }
   }
-  copyFileSync(join(REPO, "fux.toml"), join(root, "fux.toml"));
+  copyFileSync(join(REPO, "foxx.toml"), join(root, "foxx.toml"));
   for (const name of ["tune.toml", "output.toml", "identifiers.toml", "formats.toml", "pii.toml"]) {
-    mkdirSync(join(root, ".fux", "config"), { recursive: true });
-    copyFileSync(join(REPO, ".fux", "config", name), join(root, ".fux", "config", name));
+    mkdirSync(join(root, ".foxx", "config"), { recursive: true });
+    copyFileSync(join(REPO, ".foxx", "config", name), join(root, ".foxx", "config", name));
   }
-  copyFileSync(join(REPO, ".fux", "sources.yaml"), join(root, ".fux", "sources.yaml"));
+  copyFileSync(join(REPO, ".foxx", "sources.yaml"), join(root, ".foxx", "sources.yaml"));
   build(root);
   return root;
 }
@@ -112,7 +112,7 @@ test("path: the library returns the CLI payload, `truncated` always present", as
 
 test("the library refuses what the CLI refuses", async () => {
   const ix = await open(ROOT);
-  await assert.rejects(ix.explain("docs/does-not-exist.md"), FuxError);
-  await assert.rejects(ix.path("docs/does-not-exist.md", DST, { hops: 2 }), FuxError);
-  await assert.rejects(ix.graph("rollback", { seed: [SRC] }), FuxError);
+  await assert.rejects(ix.explain("docs/does-not-exist.md"), FoxxError);
+  await assert.rejects(ix.path("docs/does-not-exist.md", DST, { hops: 2 }), FoxxError);
+  await assert.rejects(ix.graph("rollback", { seed: [SRC] }), FoxxError);
 });

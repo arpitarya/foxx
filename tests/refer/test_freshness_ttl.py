@@ -7,9 +7,9 @@ from __future__ import annotations
 
 import pytest
 
-from fux.errors import FuxError
-from fux.acquire import sourcelist
-from fux.acquire import freshness
+from foxx.errors import FoxxError
+from foxx.acquire import sourcelist
+from foxx.acquire import freshness
 
 
 # -- the duration grammar ---------------------------------------------------
@@ -64,7 +64,7 @@ def test_the_typed_attributes_spell_differently_from_each_other():
 
     `_urls_header()` hardcoded `<duration>` for every attribute with no
     `values` — true while `ttl` was alone, and it would have written
-    `fetch=<duration>` into every repo `fux setup` touches. The placeholder is
+    `fetch=<duration>` into every repo `foxx setup` touches. The placeholder is
     the attribute's now, and this is what stops the typed ones collapsing back
     onto one constant.
 
@@ -81,7 +81,7 @@ def test_the_typed_attributes_spell_differently_from_each_other():
 
 def test_ttl_defaults_to_a_day_not_to_zero():
     ttl = next(a for a in sourcelist.URLS.attributes if a.name == "ttl")
-    # ttl=0 repo-wide turns every `fux ask` into a network operation against a
+    # ttl=0 repo-wide turns every `foxx ask` into a network operation against a
     # warm p95 of 27.2 ms.
     assert ttl.default == "24h"
     assert sourcelist.parse_duration(ttl.default) == 86400
@@ -90,7 +90,7 @@ def test_ttl_defaults_to_a_day_not_to_zero():
 def test_a_bad_ttl_on_a_line_is_refused_with_the_rule(tmp_path):
     urls = tmp_path / "urls"
     urls.write_text("https://x/a ttl=1x fetch=http decoder=prose\n")
-    with pytest.raises(FuxError, match="ttl='1x'"):
+    with pytest.raises(FoxxError, match="ttl='1x'"):
         sourcelist.read(tmp_path, "urls", sourcelist.URLS, missing_hint="")
 
 

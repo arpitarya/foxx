@@ -1,7 +1,7 @@
-"""`fux ingest` refreshes the dirty list; `--refetch-all` forces the full sweep.
+"""`foxx ingest` refreshes the dirty list; `--refetch-all` forces the full sweep.
 
 ⚠ **Renamed from `test_update_narrow.py` by W-177** (2026-09-15), which deleted
-`fux update` and moved its whole surface onto `fux ingest`. The ruling below is
+`foxx update` and moved its whole surface onto `foxx ingest`. The ruling below is
 untouched by that: W-82 ruling 3 is about **which URLs**, never which verb.
 
 W-82 ruling 3, landed 2026-08-28 (Arpit) together with ruling 10 — *"the two
@@ -9,7 +9,7 @@ must land together or the tail silently stops being refreshed at all."*
 
 **Why narrow is the default rather than a flag.** *"If the dirty list is the
 right thing to refresh, it should not have to be asked for. A user typing
-`fux update` wants a current index, not a network sweep."* There is deliberately
+`foxx update` wants a current index, not a network sweep."* There is deliberately
 no `--dirty` / `--stale` / `--changed`. (The quote is his, from 2026-08-28, and
 names the verb of the day.)
 """
@@ -18,8 +18,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from fux.store import dirty
-from fux.sources import _narrow
+from foxx.store import dirty
+from foxx.sources import _narrow
 
 
 class Entry:
@@ -48,8 +48,8 @@ def test_an_absent_dirty_list_sweeps_everything(tmp_path):
     ACTS on the list cannot afford that: under narrow-by-default, empty means
     *fetch nothing*.
 
-    A repo that has never run the hook, or whose `.fux/runtime/` was wiped,
-    would otherwise have `fux ingest` become a silent no-op — **the exact
+    A repo that has never run the hook, or whose `.foxx/runtime/` was wiped,
+    would otherwise have `foxx ingest` become a silent no-op — **the exact
     "the tail silently stops being refreshed" failure ruling 3 warns about**,
     arriving through a file's tolerance rather than through the ruling.
     """
@@ -65,8 +65,8 @@ def test_a_present_empty_dirty_list_fetches_nothing(tmp_path):
     A list that exists and is empty is a real statement: nothing is known to be
     stale. That is the case narrow-by-default is FOR.
     """
-    (tmp_path / ".fux" / "runtime").mkdir(parents=True)
-    (tmp_path / ".fux" / "runtime" / "dirty").write_text("", encoding="utf-8")
+    (tmp_path / ".foxx" / "runtime").mkdir(parents=True)
+    (tmp_path / ".foxx" / "runtime" / "dirty").write_text("", encoding="utf-8")
 
     targeted, why = _narrow(tmp_path, LISTED, all_urls=False, failed_only=False)
     assert targeted == set(), "present-and-empty is not absent"
@@ -74,8 +74,8 @@ def test_a_present_empty_dirty_list_fetches_nothing(tmp_path):
 
 
 def test_only_the_stale_urls_are_fetched(tmp_path):
-    (tmp_path / ".fux" / "runtime").mkdir(parents=True)
-    (tmp_path / ".fux" / "runtime" / "dirty").write_text(
+    (tmp_path / ".foxx" / "runtime").mkdir(parents=True)
+    (tmp_path / ".foxx" / "runtime" / "dirty").write_text(
         "url:https://b.test/y\nfile:docs/a.md\n", encoding="utf-8"
     )
 
@@ -90,8 +90,8 @@ def test_a_dirty_url_that_is_no_longer_listed_is_not_fetched(tmp_path):
     Someone removes a URL line; the dirty list still names it. Fetching it would
     re-index a document the repo has said it no longer wants.
     """
-    (tmp_path / ".fux" / "runtime").mkdir(parents=True)
-    (tmp_path / ".fux" / "runtime" / "dirty").write_text(
+    (tmp_path / ".foxx" / "runtime").mkdir(parents=True)
+    (tmp_path / ".foxx" / "runtime" / "dirty").write_text(
         "url:https://gone.test/old\nurl:https://a.test/x\n", encoding="utf-8"
     )
 
@@ -101,16 +101,16 @@ def test_a_dirty_url_that_is_no_longer_listed_is_not_fetched(tmp_path):
 
 def test_an_excluded_entry_never_reaches_the_narrowing(tmp_path):
     """W-294: this used to hand `_narrow` a `!`-led URL line and expect it
-    skipped. `.fux/sources.yaml` refuses the line before any list exists, so
+    skipped. `.foxx/sources.yaml` refuses the line before any list exists, so
     the property — a URL the repo excluded is never fetched — is now held by
     the reader, and the narrowing has no exclusion left to honour."""
     import pytest
 
-    from fux.acquire import sourcesfile
-    from fux.errors import FuxError
+    from foxx.acquire import sourcesfile
+    from foxx.errors import FoxxError
 
     text = "urls:\n  - url: '!https://a.test/x'\n    fetch: http\n    decoder: prose\n"
-    with pytest.raises(FuxError):
+    with pytest.raises(FoxxError):
         sourcesfile.parse(text, origin="s")
 
 
@@ -118,7 +118,7 @@ def test_an_excluded_entry_never_reaches_the_narrowing(tmp_path):
 
 
 def _with_fail_streaks(root: Path, streaks: dict[str, int]) -> None:
-    from fux.acquire import urlstate
+    from foxx.acquire import urlstate
 
     state = urlstate.read(root)
     for url, streak in streaks.items():
@@ -130,7 +130,7 @@ def _with_fail_streaks(root: Path, streaks: dict[str, int]) -> None:
 def test_failed_selects_exactly_the_urls_whose_last_run_failed(tmp_path):
     """The flag existed, was documented, and did nothing.
 
-    Until 2026-09-11 `fux update --failed` fell through to the ordinary narrow
+    Until 2026-09-11 `foxx update --failed` fell through to the ordinary narrow
     pass: it fetched the *stale* set and reported success. A flag that silently
     does something else is worse than one that errors, because the report reads
     as though the retry happened.

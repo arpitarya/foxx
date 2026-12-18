@@ -3,9 +3,9 @@
 R4's rule is *"same relative path, same stem, one Node file per Python
 module — then the twin map is derived, not hand-maintained"*, with the
 exemption list as the only hand-written part. This is that test, and it was
-the last thing W-107 owed after the `fux doctor` PATH row.
+the last thing W-107 owed after the `foxx doctor` PATH row.
 
-**Why it is worth a file.** `node/` is a ~5 000-line transcription of `src/fux/`
+**Why it is worth a file.** `node/` is a ~5 000-line transcription of `src/foxx/`
 held equal by the differential arm. The arm answers *"do the two disagree on
 this corpus?"* — it cannot answer *"did somebody change the Python half and
 forget the Node half exists?"*, because a Node module that was never updated
@@ -15,9 +15,9 @@ guarantee, in the shape `test_sr_freshness.py` uses for records.
 
 Three ways a Node module may be accounted for, in order:
 
-1. **Derived** — `node/src/x/y.mjs` -> `src/fux/x/y.py`, or `src/fux/x/_y.py`
+1. **Derived** — `node/src/x/y.mjs` -> `src/foxx/x/y.py`, or `src/foxx/x/_y.py`
    for a private module. No hand-maintenance at all.
-2. **Declared** — the module's own header names its twin as a `src/fux/...py`
+2. **Declared** — the module's own header names its twin as a `src/foxx/...py`
    path. `config/root.mjs` (a `find_root`-only slice of `config.py`),
    `index.mjs` (`api.py`), `query/run.mjs` and `verbs/*.mjs` (the deliberate
    one-to-many off `query/__init__.py`) are all in this class. **The file
@@ -36,7 +36,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 NODE_SRC = ROOT / "node" / "src"
-PY_SRC = ROOT / "src" / "fux"
+PY_SRC = ROOT / "src" / "foxx"
 
 #: The ONLY hand-maintained part. All three are declared exempt by W-107 R4 —
 #: they have no Python twin because they exist to reproduce behaviour the
@@ -63,7 +63,7 @@ NARROWED = {
     # a document's `mtime`. Node does not ingest; what crosses is the predicate
     # the QUERY plane calls, and the walk moves constantly for reasons
     # `is_archived_loc` never sees. (The archived paths come from
-    # `.fux/sources.yaml` — `sourcesfile.archived_paths`, whose Node twin is
+    # `.foxx/sources.yaml` — `sourcesfile.archived_paths`, whose Node twin is
     # `ingest/sourcelist.mjs`, held equal by tests/test_sources_yaml_differential.py.)
     "ingest/gitdir.mjs": "is_archived_loc",
     # `priors.py` carries the git half (`git_commit_times`) as well, which is
@@ -115,10 +115,10 @@ NARROWED = {
     # asserts the fact rather than asserting that somebody edited a file.
     "ingest/sourcelist.mjs": "parse",
     # W-242 Tier 2 — Node writes one derived directory and takes one lock.
-    # `fuxdir.py` is the whole `.fux/` layout; what crosses is `fux_dir`. Since
+    # `foxxdir.py` is the whole `.foxx/` layout; what crosses is `foxx_dir`. Since
     # W-261 `derived_dir` is `cachedir.py`'s and the lock is `lock.py`'s, and
     # `store/cachedir.mjs` and `maintain/lock.mjs` are their whole-file twins.
-    "store/fuxdir.mjs": "fux_dir",
+    "store/foxxdir.mjs": "foxx_dir",
     # `derive/accel.py` has two Node twins: `accel.mjs` (the whole accelerator) and
     # `fresh.mjs` (`is_fresh` and `attach_sections_by_id`, split out in W-278 to
     # break an import cycle). A change to the accelerator's own bound or threshold
@@ -129,7 +129,7 @@ NARROWED = {
     "derive/fresh.mjs": "is_fresh",
 }
 
-_DECLARED = re.compile(r"`?(src/fux/[A-Za-z0-9_/]+\.py)`?")
+_DECLARED = re.compile(r"`?(src/foxx/[A-Za-z0-9_/]+\.py)`?")
 
 
 def _node_modules() -> list[str]:
@@ -137,11 +137,11 @@ def _node_modules() -> list[str]:
 
 
 def _derived(rel: str) -> str | None:
-    """`x/y.mjs` -> `src/fux/x/y.py`, or `src/fux/x/_y.py` for a private module."""
+    """`x/y.mjs` -> `src/foxx/x/y.py`, or `src/foxx/x/_y.py` for a private module."""
     stem = Path(rel).with_suffix(".py")
     for candidate in (stem, stem.with_name("_" + stem.name)):
         if (PY_SRC / candidate).is_file():
-            return (Path("src/fux") / candidate).as_posix()
+            return (Path("src/foxx") / candidate).as_posix()
     return None
 
 
@@ -171,7 +171,7 @@ def test_every_node_module_is_derived_declared_or_exempt():
         "these Node modules name no Python twin and are not exempt:\n  "
         + "\n  ".join(unaccounted)
         + "\n\nEither put the module at its twin's relative path, name the twin as a "
-        "`src/fux/....py` path in the module's header comment, or add it to EXEMPT "
+        "`src/foxx/....py` path in the module's header comment, or add it to EXEMPT "
         "with the reason it has no twin."
     )
 

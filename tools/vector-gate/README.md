@@ -12,14 +12,14 @@ model had never been measured here. This measures one.
 
 ## The rules this obeys
 
-- 🔴 **`src/fux/` never imports anything here, and nothing here is installed by
+- 🔴 **`src/foxx/` never imports anything here, and nothing here is installed by
   the runtime.** `@huggingface/transformers` and `sentence-transformers` live
   in a scratch directory outside the repo; the import fence
   (`tests/test_import_fence.py`) is unaffected because the dependency runs the
-  other way — this reads fux, fux never reads this.
-- **The chunker is fux's own** (`fux.refer._chunk.chunk`). A dense lane that
-  chunked differently would measure a corpus fux does not have.
-- **The lexical ranks come from the shipped CLI** (`fux ask --json`), never
+  other way — this reads foxx, foxx never reads this.
+- **The chunker is foxx's own** (`foxx.refer._chunk.chunk`). A dense lane that
+  chunked differently would measure a corpus foxx does not have.
+- **The lexical ranks come from the shipped CLI** (`foxx ask --json`), never
   re-implemented.
 - **Graded on RANK, never score** — the rule the retired consumer harness
   taught, and the one [`tools/quality/goldens.py`](../quality/goldens.py) now
@@ -30,7 +30,7 @@ model had never been measured here. This measures one.
 
 | file | does |
 |---|---|
-| `prepare.py` | chunks the corpus with fux's chunker; emits chunks + queries |
+| `prepare.py` | chunks the corpus with foxx's chunker; emits chunks + queries |
 | `embed_node.mjs` | arm 1 — `@huggingface/transformers`, ONNX, in Node. `pooling` and `dtype` are arguments |
 | `embed_py.py` | arm 2 — `sentence-transformers`, the same model, in Python |
 | `gate.py` | int8 (`127/max|x|`, per vector) → max-sim per document → RRF `k = 60` with today's BM25F ranks → grade → per-query rows |
@@ -54,7 +54,7 @@ S=/tmp/vecgate && mkdir -p $S && cd $S
 npm init -y && npm install @huggingface/transformers@3.7.6
 uv venv .venv-st && VIRTUAL_ENV=$S/.venv-st uv pip install sentence-transformers
 
-G=~/my_programs/fux/tools/vector-gate
+G=~/my_programs/foxx/tools/vector-gate
 Q=<a goldens JSONL file>          # see the corpus note below
 python $G/prepare.py <corpus> $Q $S/prepared.json
 
@@ -62,7 +62,7 @@ cp $G/embed_node.mjs $S/            # node resolves modules beside the script
 cd $S && node embed_node.mjs prepared.json vec-node.json      # cls / q8
 ./.venv-st/bin/python $G/embed_py.py prepared.json vec-py.json
 
-python $G/gate.py <corpus> $S/prepared.json $S/vec-node.json $Q $S/rows.csv ~/my_programs/fux/src
+python $G/gate.py <corpus> $S/prepared.json $S/vec-node.json $Q $S/rows.csv ~/my_programs/foxx/src
 python $G/cross_arm.py $S/prepared.json $S/vec-node.json $S/vec-py.json
 ```
 
@@ -70,7 +70,7 @@ Filed run: [`work/regression/2026-09-05-vector-gate/`](../../work/regression/202
 
 ## 🔴 The corpus this ran on no longer exists
 
-The 2026-09-05 run used `fux-playground`'s ten documents and fifty goldens.
+The 2026-09-05 run used `foxx-playground`'s ten documents and fifty goldens.
 [SR-WORK-ENVIRONMENTS](../../records/0052_WORK-environments.md) made that environment Arpit's
 hands alone on 2026-09-11, so **`<corpus>` and `$Q` above have no default and
 this harness has no live golden set** — the golden ladder

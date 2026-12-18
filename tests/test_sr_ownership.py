@@ -23,7 +23,7 @@ import pytest
 from sr_lib import SR_DIR, RECORD_DIRS, ROOT, open_work_ids, ownership_table, register_names
 
 # Roots whose components must every one be claimed.
-CLAIMED_ROOTS = (ROOT / "src" / "fux", ROOT / "tools")
+CLAIMED_ROOTS = (ROOT / "src" / "foxx", ROOT / "tools")
 
 # Not components: caches, dotdirs, and the test trees of the tools themselves.
 _IGNORED_DIR_NAMES = {"__pycache__", ".pytest_cache", "tests", "pruning"}
@@ -45,7 +45,7 @@ def _has_source(directory: Path) -> bool:
     that exists on another branch is a claim that outlives the confusion and
     has to be found again later.
 
-    Recorded twice in the WORKLOG on 2026-09-14 (`src/fux/inspect` both times,
+    Recorded twice in the WORKLOG on 2026-09-14 (`src/foxx/inspect` both times,
     left by `main` <-> `release/3.0.0-alpha.0`), so it becomes a check rather
     than a third cleanup — [SR-WORK-SESSION](../records/0060_WORK-session.md)
     decision 13. A directory holding real modules still has to be claimed;
@@ -223,7 +223,7 @@ def test_mermaid_diagrams_carry_a_collapsed_ascii_twin() -> None:
 
     ⚠ **This check used to read EVERY ```text fence as an ASCII twin, and that
     was wrong.** A record legitimately uses ```text for captured example output
-    — `0144_fuxignore.md` has one twin and three output blocks — so the old
+    — `0144_foxxignore.md` has one twin and three output blocks — so the old
     rule reported three violations against a record that was correctly written,
     and the only way to "fix" it was to stop using ```text for examples.
     **Found 2026-08-27 by running the gate for the first time in a session that
@@ -392,7 +392,7 @@ def test_the_freshness_gate_actually_consults_describers(monkeypatch) -> None:
     monkeypatch.setattr(sr_lib, "changed_symbols", lambda *_a, **_k: None)
     monkeypatch.setattr(freshness, "changed_symbols", lambda *_a, **_k: None)
     table = ownership_table()
-    touched = freshness.owning_records(["src/fux/query/__init__.py"], table)
+    touched = freshness.owning_records(["src/foxx/query/__init__.py"], table)
     assert "SR-ASK" in touched, "the owner must still be demanded"
     assert "SR-CONFIDENCE" in touched, "a describer must be demanded too"
     assert "SR-OUTPUT" in touched
@@ -444,7 +444,7 @@ _UNREACHABLE_BY_THE_GATE = {
     # component because its subject is a TAXONOMY** -- what an agent surface is,
     # and which class each kind belongs to. The rosters it classifies
     # (`CLAUDE_SURFACES`, `CO_OWNED_SURFACES`, `EXECUTABLE_SURFACES`) live in
-    # `src/fux/setup.py`, which SR-AGENT-POLICY owns and must keep owning: one
+    # `src/foxx/setup.py`, which SR-AGENT-POLICY owns and must keep owning: one
     # component, one owner. A change to that file opens SR-AGENT-POLICY, which
     # is correct -- the roster is policy; the word for it is this record.
     "SR-AGENT-SURFACES",
@@ -543,7 +543,7 @@ _UNREACHABLE_BY_THE_GATE = {
     # false, so the freshness gate cannot reach it — the SR-WORK-OPEN-QUEUE
     # case, not the SR-ANSWER one.
     "SR-LAW-11",
-    # SR-LAW-12 (2026-09-27) owns nothing yet: `src/fux/constants.toml` does
+    # SR-LAW-12 (2026-09-27) owns nothing yet: `src/foxx/constants.toml` does
     # not exist until W-225 lands, and the law binds every module rather than
     # one, so no single `src/` change can demand it.
     "SR-LAW-12",
@@ -553,7 +553,7 @@ _UNREACHABLE_BY_THE_GATE = {
     # check is a grep over pre-registrations, stated in its veto condition.
     "SR-LAW-13",
     # SR-LAW-15 and SR-LAW-16 (2026-12-16) are ruled and not built: documents
-    # turned off (W-306) and fux across worktrees (W-307). Each owns nothing
+    # turned off (W-306) and foxx across worktrees (W-307). Each owns nothing
     # until its work item lands the code, which claims it under the SR that
     # work item names.
     "SR-LAW-15", "SR-LAW-16",
@@ -563,8 +563,8 @@ _UNREACHABLE_BY_THE_GATE = {
     "SR-LAW-1",
     # SR-CDP-FETCHER and SR-HTTP-FETCHER (2026-10-20, W-289) each own a plugin
     # DISTRIBUTION under `packages/` — the fetcher itself — and, for HTTP, this
-    # repository's `.fux/fetchers/http.py`. Neither is under `src/`, on purpose:
-    # a fetcher imports nothing from fux and ships outside the engine
+    # repository's `.foxx/fetchers/http.py`. Neither is under `src/`, on purpose:
+    # a fetcher imports nothing from foxx and ships outside the engine
     # (SR-PLUGINS P10). The freshness gate still reaches both through those
     # paths; only THIS set's question — can a change under `src/` demand them —
     # answers no, which is the decision working, not the SR-ANSWER defect.
@@ -633,7 +633,7 @@ COMPONENT_RECORDS_EXEMPT_FROM_OWNING: set[str] = set()
 
 
 def _component_records_owning_nothing() -> dict[str, str]:
-    from fux import frontmatter as fm
+    from foxx import frontmatter as fm
 
     out = {}
     for path in sorted(SR_DIR.glob("[0-9][0-9][0-9][0-9]_*.md")):

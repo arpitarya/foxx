@@ -73,7 +73,7 @@ captured them**.
 **What follows, and it is cheap:** prompt 5 gains `--why` and records
 `derivation.gates` per question. Phases A and B then re-run — ~12 000 calls,
 machine time — and the funnel computes from the same rows this pass already
-joins. 🔴 **Until then, no document may state fux's funnel**, and W-87's `judged`
+joins. 🔴 **Until then, no document may state foxx's funnel**, and W-87's `judged`
 series stays unpinned.
 
 ⚠ **This is a measurement-design defect, not a scoring one.** The scoring pass

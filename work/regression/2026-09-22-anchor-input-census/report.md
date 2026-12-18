@@ -1,6 +1,6 @@
 ---
 type: Report
-description: "W-168 step 1 remains unmeasurable, for a new and more specific reason: the golden ladder now HAS 61 anchor-bearing ref edges on every rung, and 0 anchor-distinctive terms. Every word a linker uses is already in the document it points at. fux's own repository, by contrast, carries 1050 distinctive terms across 594 targets."
+description: "W-168 step 1 remains unmeasurable, for a new and more specific reason: the golden ladder now HAS 61 anchor-bearing ref edges on every rung, and 0 anchor-distinctive terms. Every word a linker uses is already in the document it points at. foxx's own repository, by contrast, carries 1050 distinctive terms across 594 targets."
 run: 2026-09-22-anchor-input-census
 item: W-168
 filed: 2026-09-22
@@ -77,7 +77,7 @@ finance added a line to the rate card. which line and how much"* — which
 exercises the refer plane and the graph, not the anchor field. **Two different
 meanings of "link-dependent", and only one of them is step 1's.**
 
-## What the same census says about fux's own repository
+## What the same census says about foxx's own repository
 
 | corpus | docs | `ref` | anchored | terms | **distinctive t/d** |
 |---|---:|---:|---:|---:|---:|
@@ -90,7 +90,7 @@ third of link targets are described by at least one word they do not use about
 themselves.
 
 ⚠ **This is REOPEN-TRIGGER EVIDENCE AND NOTHING ELSE**, by the
-pre-registration's own table: *"fux's own `records/` + `work/` + `docs/` — ❌ no.
+pre-registration's own table: *"foxx's own `records/` + `work/` + `docs/` — ❌ no.
 This repository is where the idea came from and it is unusually densely
 linked."* It may not produce a verdict and does not.
 
@@ -152,14 +152,14 @@ number here is about ranking quality**; every one is a property of the corpus.
 
 ```console
 $ .venv/bin/python tools/quality-controls/ref_edge_census.py \
-    --corpora ~/my_programs/fux-lab/arms/runs/w213-head
+    --corpora ~/my_programs/foxx-lab/arms/runs/w213-head
 $ .venv/bin/python tools/quality-controls/ref_edge_census.py \
-    --index .fux/index --label this-repo
+    --index .foxx/index --label this-repo
 ```
 
 ⚠ **The rungs must be built by an engine that can read them.** The frozen
 `corpora/golden/rung-*` shards are analyzer `v2` and HEAD is `v3`; these counts
-come from `fux-lab/arms/runs/w213-head/`, built with `arm_corpus.py` at
+come from `foxx-lab/arms/runs/w213-head/`, built with `arm_corpus.py` at
 `7d41fdab`. Edge extraction is unchanged between them, and the counts are of
 what `ingest` wrote.
 

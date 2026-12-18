@@ -3,14 +3,14 @@ type: Standing Record
 kind: law
 name: SR-LAW-3
 title: "SR-LAW-3 (0005) — L3 — content is never durable outside its source system"
-description: "The law the whole architecture rests on: the index holds statistics, never content, so nothing fux commits can leak a document a reader was not entitled to."
+description: "The law the whole architecture rests on: the index holds statistics, never content, so nothing foxx commits can leak a document a reader was not entitled to."
 status: accepted
 date: 2026-08-18
 feature: the rationale, history and reopen-trigger of L3
 owns: []
 laws: [L3]
 timestamp: 2026-08-18T00:00:00Z
-content_sha: a7939a2f1ce241d4ab444e8ff682eb64af0b1e1b60ac5d8977283374475c247b
+content_sha: 0d1486732e1d6494b281293b18d6e68a7cc9bb21f0966bf2b041eaecd1e28228
 ---
 
 # SR-LAW-3 — L3 — content is never durable outside its source system
@@ -26,12 +26,12 @@ content_sha: a7939a2f1ce241d4ab444e8ff682eb64af0b1e1b60ac5d8977283374475c247b
 > [SR-LAW-0](0002_LAW-0-authority.md) decisions 1 and 5, on Arpit's ruling of
 > 2026-09-06. ⚠ **`CLAUDE.md` is not the source any more**; amend the law here.
 
-**The one-line case.** Every other retrieval tool copies the corpus. Fux does not — and that single refusal is what makes it installable inside a bank.
+**The one-line case.** Every other retrieval tool copies the corpus. Foxx does not — and that single refusal is what makes it installable inside a bank.
 
 **The handle:** *Content is never durable outside its source system* — the one-line form from [SR-LAWS](0001_LAWS.md)'s
 table. ⚠ **A handle is not the law**; read the law in §2 below.
 
-**Why this is the load-bearing one.** Copying content creates a second place a document lives, and a second place is a second access-control problem. It is also a second staleness problem, and a second thing to encrypt, retain and delete on request. Fux declines all of it by holding **statistics** — term frequencies, field lengths, headings — and fetching the real bytes from the system that owns them at answer time.
+**Why this is the load-bearing one.** Copying content creates a second place a document lives, and a second place is a second access-control problem. It is also a second staleness problem, and a second thing to encrypt, retain and delete on request. Foxx declines all of it by holding **statistics** — term frequencies, field lengths, headings — and fetching the real bytes from the system that owns them at answer time.
 
 **The admission test for the committed plane** is not *is it useful?* It is: **is it a statistic, and is it worth a line-diff every time it changes?** Content fails the first half by law.
 
@@ -42,8 +42,8 @@ table. ⚠ **A handle is not the law**; read the law in §2 below.
 | exception | where | why it is not a breach |
 |---|---|---|
 | a per-source **committed copy** — reserved, **none built** | the source list | the operator would ask for it, per source, in a committed line anyone can read. No mechanism exists and none is planned; opening one amends this law (Arpit, 2026-10-04, W-251 #25 — the word `snapshot` went with it) |
-| the **acquired plane** (`keep=true`) | `.fux/acquired/`, gitignored | never committed, not rebuildable, and it is what lets a citation be checked when the source is unreachable |
-| **enrichment prose** | `.fux/enrich/` | not corpus content — a written-*about*-the-corpus artifact the consumer authored and chose to commit
+| the **acquired plane** (`keep=true`) | `.foxx/acquired/`, gitignored | never committed, not rebuildable, and it is what lets a citation be checked when the source is unreachable |
+| **enrichment prose** | `.foxx/enrich/` | not corpus content — a written-*about*-the-corpus artifact the consumer authored and chose to commit
 
 **Diagram — Mermaid and its ASCII twin. Update both, always, together.**
 
@@ -133,7 +133,7 @@ on 2026-09-06 at Arpit's ruling.
 
 **3. An exception is per-source, declared, and readable in a committed line.** `keep=` is opt-in on a line the operator wrote, and so would be a committed copy if L3 is ever amended to build one. **A blanket exception is not an exception, it is a repeal.**
 
-**4. `.fux/acquired/` is a THIRD kind beside committed and derived** — gitignored like derived, but not rebuildable: a blob can only be re-*acquired*, and only while the source is reachable and auth holds.
+**4. `.foxx/acquired/` is a THIRD kind beside committed and derived** — gitignored like derived, but not rebuildable: a blob can only be re-*acquired*, and only while the source is reachable and auth holds.
 
 ### Consequences
 
@@ -165,8 +165,8 @@ on 2026-09-06 at Arpit's ruling.
 
 ```bash
 # no record property carries prose from a document body
-grep -rn '"body"\|"text"\|"excerpt"\|"snippet"' src/fux/schemas/index-record.schema.json
+grep -rn '"body"\|"text"\|"excerpt"\|"snippet"' src/foxx/schemas/index-record.schema.json
 # expect: no output
-git check-ignore -q .fux/acquired && echo IGNORED
+git check-ignore -q .foxx/acquired && echo IGNORED
 # expect: IGNORED
 ```

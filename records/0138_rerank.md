@@ -7,10 +7,10 @@ description: "BM25F is a bag of words and cannot see where terms are. The rerank
 status: accepted
 date: 2026-08-24
 feature: proximity reranking over the refer plane's passages, and the refusal that bounds it
-owns: [src/fux/query/rerank.py@84b1bdc19364, node/src/query/rerank.mjs@05a8c799df20]
+owns: [src/foxx/query/rerank.py@0c32326bba35, node/src/query/rerank.mjs@af35b1386b1a]
 laws: [L2, L4, L5]
 timestamp: 2026-08-24T00:00:00Z
-content_sha: 308066986dae866d3d5b19738cb1600a085b24d053935cb530a4beb9738b6b7d
+content_sha: b1aa3a3bb3fee67527d02062570ea45c1eaa01c2e078e4fdfbad75b1b4ac8959
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -18,12 +18,12 @@ content_sha: 308066986dae866d3d5b19738cb1600a085b24d053935cb530a4beb9738b6b7d
 **Owns** — the components this record decides:
 
 - [`node/src/query/rerank.mjs`](../node/src/query/rerank.mjs) · file
-- [`src/fux/query/rerank.py`](../src/fux/query/rerank.py) · file
+- [`src/foxx/query/rerank.py`](../src/foxx/query/rerank.py) · file
 
 **Describes** — reaches into, does not own:
 
-- [`src/fux/refer/_rescore.py`](../src/fux/refer/_rescore.py) · owned by [SR-REFER](0127_refer-plane.md)
-- [`src/fux/tune.py::Proximity`](../src/fux/tune.py) · owned by [SR-TUNE](0135_tuning.md)
+- [`src/foxx/refer/_rescore.py`](../src/foxx/refer/_rescore.py) · owned by [SR-REFER](0127_refer-plane.md)
+- [`src/foxx/tune.py::Proximity`](../src/foxx/tune.py) · owned by [SR-TUNE](0135_tuning.md)
 
 <!-- COMPONENTS-END -->
 
@@ -35,7 +35,7 @@ BM25F is a bag of words. It cannot see **where** the terms are, and some
 questions are entirely about that.
 
 ```console
-$ fux ask "what is the current decision for east west traffic" --top 2
+$ foxx ask "what is the current decision for east west traffic" --top 2
 # rerank_weight = 0            # rerank_weight = 1.0
 8.0130  ADR-0007 (superseded)  13.2718  ADR-0019 (current)
 6.6359  ADR-0019 (current)     11.7391  ADR-0007 (superseded)
@@ -92,7 +92,7 @@ flowchart LR
 the order they matter:
 
 **1a. It would break cross-machine determinism, which is the product.**
-[SR-GRAPH](0126_graph.md) proved fux's float arithmetic is byte-identical
+[SR-GRAPH](0126_graph.md) proved foxx's float arithmetic is byte-identical
 between x86-64 Linux and arm64 macOS — **for pure Python**. An ONNX runtime
 dispatches to different SIMD kernels per architecture and reduces GEMMs in a
 different order, so **two developers on the same commit would get different
@@ -100,7 +100,7 @@ orderings from the same index.** *Clone it and run the query* stops being true,
 and **the differential law loses its meaning**: there would be no single right
 answer for the accelerator and the scan to agree on.
 
-**1b. Optional-but-on breaks L5; optional-but-off is not a feature.** Either fux
+**1b. Optional-but-on breaks L5; optional-but-off is not a feature.** Either foxx
 fetches ~35 MB on first use — offline-by-default gone — or the lane ships dark
 and nothing is measured. **There is no third position.**
 
@@ -201,9 +201,9 @@ no text to rerank against. **Demoting it would make reachability a ranking
 signal**, which is the failure the refer plane's offline behaviour exists to
 avoid.
 
-⚠ **Import path moved 2026-08-27, behaviour unchanged.** `src/fux/query/rerank.py`
-now imports `chunk` from **`fux.text.chunk`**: the module was made private
-because `fux.refer` re-exported the `chunk` *function* over its own submodule of
+⚠ **Import path moved 2026-08-27, behaviour unchanged.** `src/foxx/query/rerank.py`
+now imports `chunk` from **`foxx.text.chunk`**: the module was made private
+because `foxx.refer` re-exported the `chunk` *function* over its own submodule of
 that name, a shape that had already cost four defects and silently narrowed L5's
 network import fence. The function, its signature and its output are untouched —
 see [SR-REFER](0127_refer-plane.md) decision 18 and
@@ -264,7 +264,7 @@ honest alternative to making somebody infer it.**
 
 **An out-parameter for the reason `rank()`'s `stats_out` is one**: every existing
 caller is unchanged, the differential law's two paths keep one signature, the
-dict is the caller's rather than this module's (fux runs threads), and nothing
+dict is the caller's rather than this module's (foxx runs threads), and nothing
 read back out of it can reach a score or an ordering.
 
 **The reranker holds no numeral** ([L12](0014_LAW-12-values-live-in-config.md) decision 6a, W-225 stage 5a, 2026-09-28). `_MIN_TERMS = 2` became the test it stood for (`<= 1` distinct terms has no proximity), and the sort key reads `constants.toml [ranking] score_digits`. No order moved.
@@ -313,7 +313,7 @@ weights and four depths, 0 divergent.
 record's changed** (W-140 row 2). It said the passage ordinal *"survives as
 `passage.ordinal` and in the `--json`/MCP payload"*; **`--json` did not carry it
 at all** (fixed — `Citation` gains `ordinal`, `answer.passages[]` emits it) and
-**MCP never can** — `fux_passage` reads a line span off disk and does no
+**MCP never can** — `foxx_passage` reads a line span off disk and does no
 chunking, so the clause is withdrawn. Recorded here because this record claims
 that file: **`passage_boost` and the uplift are untouched**, and a reader who
 sees the file move should not have to diff it to learn that.
@@ -333,7 +333,7 @@ sees the file move should not have to diff it to learn that.
 
 ### Reference (required)
 
-- The reranker — [`src/fux/query/rerank.py`](../src/fux/query/rerank.py);
+- The reranker — [`src/foxx/query/rerank.py`](../src/foxx/query/rerank.py);
   its tests — [`tests/query/test_rerank.py`](../tests/query/test_rerank.py).
 - The run — [`work/regression/2026-08-24-rerank-and-goldens/`](../work/regression/2026-08-24-rerank-and-goldens/);
   the re-measurement and the default's hold —
@@ -404,12 +404,12 @@ Reopen if that fraction grows, or if a tie is ever observed deciding a golden.
 
 ```bash
 # 2 — every path returns the documents it was given
-grep -n "def rerank" -A 40 src/fux/query/rerank.py | grep -c "append\|extend"
+grep -n "def rerank" -A 40 src/foxx/query/rerank.py | grep -c "append\|extend"
 # 0; the tests assert it directly
 pytest -q tests/query/test_rerank.py
 
 # 3 — the differential law at a non-zero weight
-diff <(fux ask "any query" --json --top 5) <(fux ask "any query" --json --top 5 --fast)
+diff <(foxx ask "any query" --json --top 5) <(foxx ask "any query" --json --top 5 --fast)
 
 # 4 — the marginal cost, at the design point
 work/regression/2026-08-24-rerank-and-goldens/
@@ -431,7 +431,7 @@ evidence.*
 
 **Code**
 
-- [`src/fux/query/rerank.py`](../src/fux/query/rerank.py)
+- [`src/foxx/query/rerank.py`](../src/foxx/query/rerank.py)
 - [`tests/query/test_rerank.py`](../tests/query/test_rerank.py)
 
 **Measured evidence**

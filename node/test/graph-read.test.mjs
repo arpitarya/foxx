@@ -1,13 +1,13 @@
-/** W-259 (Fork A) — Node reads `.fux/runtime/graph.json` when it is fresh.
+/** W-259 (Fork A) — Node reads `.foxx/runtime/graph.json` when it is fresh.
  *
  * Three things are held here, on a temporary root built from sixteen of this
- * repository's committed shards and planed by Node's own `fux build`:
+ * repository's committed shards and planed by Node's own `foxx build`:
  *
  * 1. **The read is the rebuild.** `planeFor` on a fresh plane returns the bytes
  *    `buildPlane(graphRecords(...))` returns, and every degraded state — stale,
  *    absent, torn, a foreign schema, no runtime at all — is a rebuild that
  *    answers the same, never an error (SR-NODE-SEARCH decision 9).
- * 2. **The switch is the arm's guarantee.** With `FUX_GRAPH_REBUILD=1` no verb
+ * 2. **The switch is the arm's guarantee.** With `FOXX_GRAPH_REBUILD=1` no verb
  *    that touches the graph opens `graph.json` — find, ask, explain, graph,
  *    path and both MCP tools — so the differential arm, which sets it on every
  *    Node process, never compares Python's plane with itself (N2).
@@ -41,7 +41,7 @@ const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
 /** A root with sixteen real shards, this repo's config, and a fresh plane. */
 function fixture() {
-  const root = mkdtempSync(join(tmpdir(), "fux-graph-read-"));
+  const root = mkdtempSync(join(tmpdir(), "foxx-graph-read-"));
   mkdirSync(indexDir(root), { recursive: true });
   for (const path of iterShardPaths(REPO).slice(0, 16)) {
     copyFileSync(path, join(indexDir(root), basename(path)));
@@ -53,13 +53,13 @@ function fixture() {
       copyFileSync(section, join(sectionsDir(root), basename(path)));
     }
   }
-  copyFileSync(join(REPO, "fux.toml"), join(root, "fux.toml"));
+  copyFileSync(join(REPO, "foxx.toml"), join(root, "foxx.toml"));
   // This repo's tune turns the graph tier on, which is what makes `ask` read.
   for (const name of ["tune.toml", "output.toml", "identifiers.toml", "formats.toml"]) {
-    mkdirSync(join(root, ".fux", "config"), { recursive: true });
-    copyFileSync(join(REPO, ".fux", "config", name), join(root, ".fux", "config", name));
+    mkdirSync(join(root, ".foxx", "config"), { recursive: true });
+    copyFileSync(join(REPO, ".foxx", "config", name), join(root, ".foxx", "config", name));
   }
-  copyFileSync(join(REPO, ".fux", "sources.yaml"), join(root, ".fux", "sources.yaml"));
+  copyFileSync(join(REPO, ".foxx", "sources.yaml"), join(root, ".foxx", "sources.yaml"));
   build(root);
   return root;
 }
@@ -104,7 +104,7 @@ function switched(fn) {
 const rebuilt = (root) => planeBytes(buildPlane(graphRecords(root)));
 
 test("the switch is the name constants.toml gives it", () => {
-  assert.equal(REBUILD_ENV, "FUX_GRAPH_REBUILD");
+  assert.equal(REBUILD_ENV, "FOXX_GRAPH_REBUILD");
 });
 
 test("a fresh plane is READ, once, and equals the rebuild byte for byte", () => {
@@ -112,7 +112,7 @@ test("a fresh plane is READ, once, and equals the rebuild byte for byte", () => 
     assert.equal(planeBytes(planeFor(ROOT)), rebuilt(ROOT));
   });
   assert.equal(reads, 1);
-  // And the file is what `fux build` wrote — the read is not reserializing itself.
+  // And the file is what `foxx build` wrote — the read is not reserializing itself.
   assert.equal(readFileSync(GRAPH, "utf8"), rebuilt(ROOT));
 });
 
@@ -126,7 +126,7 @@ test("with the switch set, the plane is rebuilt and graph.json is never opened",
 /** A throwaway copy of the fixture, freshly planed, for the states that damage it.
  *  Re-built rather than trusted: a copy's mtimes are not the stamp's. */
 function copyOf() {
-  const root = mkdtempSync(join(tmpdir(), "fux-graph-read-copy-"));
+  const root = mkdtempSync(join(tmpdir(), "foxx-graph-read-copy-"));
   cpSync(ROOT, root, { recursive: true });
   build(root);
   assert.equal(spied(() => planeFor(root)).reads, 1, "the copy's plane is not fresh — nothing below would be tested");
@@ -146,7 +146,7 @@ const DEGRADED = [
   }, 1],
   ["a foreign graph schema", (root) => {
     const path = join(runtimeDir(root), GRAPH_NAME);
-    writeFileSync(path, readFileSync(path, "utf8").replace(/"schema":"[^"]*"/, '"schema":"fux.graph.v0"'));
+    writeFileSync(path, readFileSync(path, "utf8").replace(/"schema":"[^"]*"/, '"schema":"foxx.graph.v0"'));
   }, 1],
   ["no runtime directory at all", (root) => rmSync(runtimeDir(root), { recursive: true }), 0],
 ];
@@ -167,7 +167,7 @@ for (const [name, damage, opens] of DEGRADED) {
   });
 }
 
-/** Every Node verb that touches the graph, as `fux.mjs::main` hands it over. */
+/** Every Node verb that touches the graph, as `foxx.mjs::main` hands it over. */
 function argsFor(verb, rest) {
   const args = { _: rest._, json: true, ...rest };
   applyOutputDefaults(verb, args, loadOutput(ROOT, { enabled: true }));
@@ -182,8 +182,8 @@ const [DOC_A, DOC_B] = (() => {
 const mcpCalls = () => {
   const out = [];
   for (const [name, args] of [
-    ["fux_search", { query: "graph plane", k: 5 }],
-    ["fux_related", { path: DOC_A }],
+    ["foxx_search", { query: "graph plane", k: 5 }],
+    ["foxx_related", { path: DOC_A }],
   ]) {
     out.push(JSON.stringify(handle(ROOT, {
       jsonrpc: "2.0", id: out.length + 1, method: "tools/call", params: { name, arguments: args },
@@ -199,7 +199,7 @@ const VERBS = [
   ["graph", () => runGraph(ROOT, { _: ["graph plane"], json: true })],
   ["graph --seed", () => runGraph(ROOT, { _: [], seed: [DOC_A], json: true })],
   ["path", () => runPath(ROOT, { _: [DOC_A, DOC_B], json: true, hops: 3 })],
-  ["mcp fux_search + fux_related", mcpCalls],
+  ["mcp foxx_search + foxx_related", mcpCalls],
 ];
 
 for (const [name, run] of VERBS) {

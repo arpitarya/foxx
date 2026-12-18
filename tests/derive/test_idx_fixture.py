@@ -13,7 +13,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from fux.derive import format as fmt
+from foxx.derive import format as fmt
 
 HERE = Path(__file__).parent
 

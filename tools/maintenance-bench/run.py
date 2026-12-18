@@ -7,7 +7,7 @@ this module may restate a threshold in looser words — the constants below are
 copied from it and are not to be edited to make a run pass.
 
 Both predictions are about a *real repository*, not about a function, so this
-harness builds throwaway git repositories, wires them with `fux hooks`, and
+harness builds throwaway git repositories, wires them with `foxx hooks`, and
 drives git itself. Nothing is mocked: the hooks that run are the hooks that
 ship, and the merge driver is invoked by git's own merge machinery.
 
@@ -71,22 +71,22 @@ R5_COMMIT_DOCS = 20
 #: **The repo's own venv first.** `shutil.which` on this machine finds a pyenv
 #: shim belonging to a different project, and measuring a different build than
 #: the one under test is the silent way to file a wrong number.
-MERGE_DRIVER = "fux-index"  # mirrors maintain.hooks.MERGE_DRIVER_NAME
+MERGE_DRIVER = "foxx-index"  # mirrors maintain.hooks.MERGE_DRIVER_NAME
 
-_LOCAL = ROOT / ".venv" / "bin" / "fux"
-FUX = str(_LOCAL) if _LOCAL.exists() else (shutil.which("fux") or str(_LOCAL))
+_LOCAL = ROOT / ".venv" / "bin" / "foxx"
+FOXX = str(_LOCAL) if _LOCAL.exists() else (shutil.which("foxx") or str(_LOCAL))
 
 _ENV = {
     **os.environ,
     "GIT_AUTHOR_NAME": "bench",
-    "GIT_AUTHOR_EMAIL": "bench@fux",
+    "GIT_AUTHOR_EMAIL": "bench@foxx",
     "GIT_COMMITTER_NAME": "bench",
-    "GIT_COMMITTER_EMAIL": "bench@fux",
+    "GIT_COMMITTER_EMAIL": "bench@foxx",
     # L4: no wall clock on the maintenance path, in the fixtures either.
     "GIT_AUTHOR_DATE": "2026-01-01T00:00:00Z",
     "GIT_COMMITTER_DATE": "2026-01-01T00:00:00Z",
     "SOURCE_DATE_EPOCH": "1767225600",
-    "PATH": str(Path(FUX).parent) + os.pathsep + os.environ.get("PATH", ""),
+    "PATH": str(Path(FOXX).parent) + os.pathsep + os.environ.get("PATH", ""),
 }
 
 
@@ -96,9 +96,9 @@ def git(repo: Path, *args: str, check: bool = True) -> subprocess.CompletedProce
     )
 
 
-def fux(repo: Path, *args: str) -> subprocess.CompletedProcess:
+def foxx(repo: Path, *args: str) -> subprocess.CompletedProcess:
     return subprocess.run(
-        [FUX, *args], cwd=repo, capture_output=True, text=True, encoding="utf-8", env=_ENV, check=False
+        [FOXX, *args], cwd=repo, capture_output=True, text=True, encoding="utf-8", env=_ENV, check=False
     )
 
 
@@ -118,10 +118,10 @@ def make_repo(directory: Path, docs: int) -> Path:
     (directory / "docs").mkdir(exist_ok=True)
     for i in range(docs):
         (directory / "docs" / f"doc-{i}.md").write_text(_doc(i), encoding="utf-8")
-    fux(directory, "setup")
+    foxx(directory, "setup")
     git(directory, "add", "-A")
     git(directory, "commit", "-qm", "corpus")
-    fux(directory, "ingest")
+    foxx(directory, "ingest")
     git(directory, "add", "-A")
     git(directory, "commit", "-qm", "index")
     return directory
@@ -134,7 +134,7 @@ def _commit_and_time(repo: Path, message: str) -> float:
     """Stage, commit, and return the wall-clock of the commit itself.
 
     The `git add` is deliberately *outside* the timer. Staging is the
-    developer's own action and happens whether or not fux is installed; what
+    developer's own action and happens whether or not foxx is installed; what
     the prediction is about is the cost the hook adds to the moment they press
     enter on `git commit`.
     """
@@ -166,7 +166,7 @@ def measure_r5(sizes: list[int], repeats: int) -> list[dict]:
     for size in sizes:
         with tempfile.TemporaryDirectory() as tmp:
             repo = make_repo(Path(tmp) / "repo", size)
-            fux(repo, "hooks", "--install")
+            foxx(repo, "hooks", "--install")
             _commit_and_time(repo, "wire the hooks")  # discarded warm-up
 
             for arm in ("edit", "add"):
@@ -204,7 +204,7 @@ def _branch_edit(repo: Path, branch: str, edits: dict[str, str]) -> None:
         (repo / name).write_text(text, encoding="utf-8")
     git(repo, "add", "-A")
     git(repo, "commit", "-qm", f"{branch} content")
-    fux(repo, "ingest")
+    foxx(repo, "ingest")
     git(repo, "add", "-A")
     git(repo, "commit", "-qm", f"{branch} index", check=False)
     git(repo, "checkout", "-q", "-")
@@ -227,10 +227,10 @@ def _make_wired_repo(tmp: str, treatment: bool) -> Path:
     against which "no conflict" means anything.
     """
     repo = make_repo(Path(tmp) / "repo", 100)
-    fux(repo, "hooks", "--install")
+    foxx(repo, "hooks", "--install")
     if not treatment:
         git(repo, "config", "--local", "--remove-section", f"merge.{MERGE_DRIVER}", check=False)
-    # `fux hooks` writes .gitattributes; it must be committed for git to consult
+    # `foxx hooks` writes .gitattributes; it must be committed for git to consult
     # it during a merge at all.
     git(repo, "add", "-A")
     git(repo, "commit", "-qm", "wire the merge driver", check=False)
@@ -244,7 +244,7 @@ def _run_tier(build, treatment: bool) -> dict:
         return {
             "conflicted": conflicted,
             "conflicting_paths": paths,
-            "machine_plane_conflicts": [p for p in paths if p.startswith(".fux/index")],
+            "machine_plane_conflicts": [p for p in paths if p.startswith(".foxx/index")],
         }
 
 
@@ -298,8 +298,8 @@ def _same_shard_pair(repo: Path) -> tuple[str, str]:
     shards touch two different files, and a textual merge would have coped.
     The driver earns its place only when both sides edit one shard.
     """
-    from fux.store.format import shard_for
-    from fux.store.reader import read_index
+    from foxx.store.format import shard_for
+    from foxx.store.reader import read_index
 
     by_shard: dict[str, list[str]] = {}
     for doc_id in read_index(repo):
@@ -321,7 +321,7 @@ def tier2(repo: Path, treatment: bool):
         # Both edits must survive: LWW picked the higher ver per line, not per
         # file. A "clean merge" that silently dropped one side would otherwise
         # read as a pass.
-        from fux.store.reader import read_index
+        from foxx.store.reader import read_index
 
         index = read_index(repo)
         assert index[first]["ver"] > 1 and index[second]["ver"] > 1, "an edit was lost"
@@ -341,7 +341,7 @@ def tier3(repo: Path, treatment: bool):
     git(repo, "checkout", "-q", "left")
     conflicted, paths = _merge(repo, "right")
     if treatment:
-        for shard in (repo / p for p in paths if p.startswith(".fux/index")):
+        for shard in (repo / p for p in paths if p.startswith(".foxx/index")):
             text = shard.read_text(encoding="utf-8", errors="replace")
             assert "<<<<<<< ours" in text and ">>>>>>> theirs" in text, "the driver picked a side"
     return conflicted, paths
@@ -365,7 +365,7 @@ def tier1(repo: Path, treatment: bool):
     The pair is found by hashing candidate names at run time, so nothing here
     depends on the corpus generator's ordering.
     """
-    from fux.store.format import shard_for
+    from foxx.store.format import shard_for
 
     target = shard_for("file:docs/doc-0.md")
     names = [
@@ -432,7 +432,7 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
 
     report: dict = {
-        "fux": FUX,
+        "foxx": FOXX,
         "engine_sha": _engine_sha(),
         "python": sys.version.split()[0],
         "platform": f"{os.uname().sysname} {os.uname().release} {os.uname().machine}",

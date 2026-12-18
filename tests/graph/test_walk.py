@@ -5,8 +5,8 @@ from __future__ import annotations
 from l12_fixtures import template_tune
 import pytest
 
-from fux.graph.model import Edge, Graph
-from fux.graph import walk as _walk
+from foxx.graph.model import Edge, Graph
+from foxx.graph import walk as _walk
 
 #: The template's `[graph]` — the walk has no defaults of its own (L12).
 _T = template_tune()
@@ -192,7 +192,7 @@ def test_a_bounded_search_reports_that_it_was_cut_short():
     *No route within N hops* asserts the search finished. *No route found in
     the first N expansions* does not. Returning the first when the second is
     true is a confident answer to a question that was never completed — and
-    `fux path` had already shipped this exact ambiguity once.
+    `foxx path` had already shipped this exact ambiguity once.
     """
     found, truncated = routes(_dense(8), "n0", "nope", hops=7, budget=50)
     assert truncated is True

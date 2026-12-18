@@ -1,5 +1,5 @@
-/** `fux answer` — one passage, cited, with its footing stated every time.
- *  Twin of `src/fux/query/__init__.py`'s `answer` half (R4's one-to-many).
+/** `foxx answer` — one passage, cited, with its footing stated every time.
+ *  Twin of `src/foxx/query/__init__.py`'s `answer` half (R4's one-to-many).
  *
  * ⚠ **W-306 (SR-LAW-15): a document turned off never reaches this verb.**
  * `runQuery` removes it before ranking returns, so this projection prints what
@@ -10,14 +10,14 @@
  * Ranks exactly as `ask` does with `top = 3`, then reads the cited documents
  * back from the source and says whether they still say what the index thinks.
  *
- * 🔴 **It never fetches.** A `url:` document reads `.fux/acquired/` or the
+ * 🔴 **It never fetches.** A `url:` document reads `.foxx/acquired/` or the
  * answer falls back to `source: "index"` — so this verb can emit
  * `as-ingested` and `unverified`, and never `current` or `stale`, for a URL.
  *
  * ⚠ **W-253 changed only `find` in the Python half of this one-to-many twin**
  * (`--under` boundary, `confidence` before `fused`); `answer` is unchanged.
  * **W-236 changed only `ask`'s half** (the `section` hit key, `--why`'s section
- * bit, `fux lexical` forcing `section_weight` off). `answer` ranks through
+ * bit, `foxx lexical` forcing `section_weight` off). `answer` ranks through
  * `runQuery`, so the best-section term reaches its ranking there, and it emits
  * no hit rows, so it has no `section` key to carry.
  *
@@ -26,12 +26,12 @@
  * it cites one passage as the current answer, and nothing pending is ever
  * presented as that. Unchanged here, on both readers.
  *
- * ⚠ **No observer hook on this reader.** Python calls `.fux/observers/` once a
+ * ⚠ **No observer hook on this reader.** Python calls `.foxx/observers/` once a
  * verb has fully rendered (`cli.main`); Node does not, and that is declared
  * rather than missing — SR-NODE-SEARCH decision 18. The reason is that this
  * reader has no single post-render dispatch point for every verb, so hosting
  * the hook would mean placing the call in five places where *after everything*
- * becomes five things to keep true. `.fux/observers/*.mjs` is reserved and
+ * becomes five things to keep true. `.foxx/observers/*.mjs` is reserved and
  * unread. **A repo with observers installed therefore records its Python runs
  * and not its Node runs**, which is this decision rather than a bug.
  */
@@ -104,7 +104,7 @@ function obtain(root, record, textGlobs) {
   }
   return {
     text: blob[0].toString("utf8"),
-    verdict: Verdict.asIngested(indexedSha, blob[1], "read from .fux/acquired/"),
+    verdict: Verdict.asIngested(indexedSha, blob[1], "read from .foxx/acquired/"),
     lineNumbers: false,
   };
 }

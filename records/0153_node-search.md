@@ -3,16 +3,16 @@ type: Standing Record
 kind: component
 name: SR-NODE-SEARCH
 title: "SR-NODE-SEARCH (0153) — the Node read plane: one index, two readers, three arms"
-description: "Why a Node reader exists, what it may and may not do, and the decisions that keep it from becoming a second product: the _format version policy, the never-fetch rule, the url: verdict asymmetry, the shared tool-description file, and the three places where Node is deliberately a SUBSET of Python rather than a copy — the derived graph plane, the accelerator label, and the decoder boundary. Decisions 13-16 carry the SHIPPING shape: the consumer gets a published artefact rather than source, built once at publish. Since W-292 (Arpit, 2026-10-21) that artefact ships on npm ONLY — `npm install fux-engine` is the one way to install the Node reader; decisions 13, 15 and 16 (vendoring into .fux/node/, monorepo wiring, the .fux/fux shim) are superseded and decision 14 is narrowed to npm."
+description: "Why a Node reader exists, what it may and may not do, and the decisions that keep it from becoming a second product: the _format version policy, the never-fetch rule, the url: verdict asymmetry, the shared tool-description file, and the three places where Node is deliberately a SUBSET of Python rather than a copy — the derived graph plane, the accelerator label, and the decoder boundary. Decisions 13-16 carry the SHIPPING shape: the consumer gets a published artefact rather than source, built once at publish. Since W-292 (Arpit, 2026-10-21) that artefact ships on npm ONLY — `npm install foxx` is the one way to install the Node reader; decisions 13, 15 and 16 (vendoring into .foxx/node/, monorepo wiring, the .foxx/foxx shim) are superseded and decision 14 is narrowed to npm."
 status: accepted
 amended: 2026-10-25
 date: 2026-09-12
-feature: "`node/` — the zero-dependency Node.js read plane, published as `fux-engine` and installed by `npm install fux-engine` alone (W-292), and held byte-equal to Python by the third arm of the differential law"
-owns: [node@abc46f166c0b, src/fux/store/nodebundle.py@4a729b4224cd]
+feature: "`node/` — the zero-dependency Node.js read plane, published as `foxx` and installed by `npm install foxx` alone (W-292), and held byte-equal to Python by the third arm of the differential law"
+owns: [node@cf7055f71400, src/foxx/store/nodebundle.py@fdda267601d9]
 laws: [L2, L4, L5, L6]
 ratifies: "Arpit, 2026-09-12 — R1-R6 in W-107, which closed the same day (archive/open/W-107-node-read-plane.md); and decisions 13-16, ruled the same day in the exchange recorded in work/open/W-149-the-consumer-gets-no-source.md §1. Arpit, 2026-10-21 (W-292) — the Node reader installs from npm only, superseding 13, 15 and 16 and narrowing 14"
 timestamp: 2026-09-12T00:00:00Z
-content_sha: 4a322919579f8258bcef3553eecddc5ef42644fc8d452ac4df6fc37495faadbe
+content_sha: 653b09b51a5b34d9f33e3c3f00baf37f3301b8b922dc2170528a3b3c95edda8d
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -20,13 +20,13 @@ content_sha: 4a322919579f8258bcef3553eecddc5ef42644fc8d452ac4df6fc37495faadbe
 **Owns** — the components this record decides:
 
 - [`node/`](../node) · dir
-- [`src/fux/store/nodebundle.py`](../src/fux/store/nodebundle.py) · file
+- [`src/foxx/store/nodebundle.py`](../src/foxx/store/nodebundle.py) · file
 
 **Describes** — reaches into, does not own:
 
-- [`src/fux/health.py::_node_reader`](../src/fux/health.py) · owned by [SR-DOCTOR](0152_doctor.md)
-- [`src/fux/setup.py::_remove_from_json_array,_remove_from_pnpm_yaml,_shim_is_fuxs,_unwire_workspace,_vendored_files,remove_vendored_reader`](../src/fux/setup.py) · owned by [SR-DOTFUX](0102_fux-directory.md)
-- [`src/fux/store/fuxdir.py::vendored_leftovers`](../src/fux/store/fuxdir.py) · owned by [SR-DOTFUX](0102_fux-directory.md)
+- [`src/foxx/health.py::_node_reader`](../src/foxx/health.py) · owned by [SR-DOCTOR](0152_doctor.md)
+- [`src/foxx/setup.py::_remove_from_json_array,_remove_from_pnpm_yaml,_shim_is_foxxs,_unwire_workspace,_vendored_files,remove_vendored_reader`](../src/foxx/setup.py) · owned by [SR-DOTFOXX](0102_foxx-directory.md)
+- [`src/foxx/store/foxxdir.py::vendored_leftovers`](../src/foxx/store/foxxdir.py) · owned by [SR-DOTFOXX](0102_foxx-directory.md)
 - [`tools/differential/node_arm.py::Arm,bundle_entry`](../tools/differential/node_arm.py) · owned by [SR-T1-ACCELERATOR](0110_accelerator.md)
 
 <!-- COMPONENTS-END -->
@@ -35,18 +35,18 @@ content_sha: 4a322919579f8258bcef3553eecddc5ef42644fc8d452ac4df6fc37495faadbe
 
 ## §1 — For humans
 
-**A fux index is a small, plain-text index committed to git.** Python writes
+**A foxx index is a small, plain-text index committed to git.** Python writes
 it. Until now Python was also the only thing that could read it, which made
-"clone and ask" a promise fux could only keep for people who had Python.
+"clone and ask" a promise foxx could only keep for people who had Python.
 
-`node/` is a second reader. It is published to npm as **`fux-engine`** and
-invoked as **`fux`**. 🔴 **`npm install fux-engine` is the only way to install
+`node/` is a second reader. It is published to npm as **`foxx`** and
+invoked as **`foxx`**. 🔴 **`npm install foxx` is the only way to install
 it** (Arpit, 2026-10-21, W-292): *"if somebody wants to install it, they can
 install it using npm … that will be the only way to install the node package
-for fux."* `fux setup` vendors nothing into `.fux/node/` and writes no
-`.fux/fux` shim any more, so **the old promise that a clone with nothing
+for foxx."* `foxx setup` vendors nothing into `.foxx/node/` and writes no
+`.foxx/foxx` shim any more, so **the old promise that a clone with nothing
 installed still answers is withdrawn** — Node needs one package install, which
-is package installation and not fux reaching the network (L5 is not engaged).
+is package installation and not foxx reaching the network (L5 is not engaged).
 
 **It is not a port in the usual sense.** A port is allowed to be different in
 ways nobody minds; this one is held byte-equal to Python by a third arm of the
@@ -54,13 +54,13 @@ differential law, and **every difference is a defect until
 [PRE-REGISTRATION-NODE](../work/benchmark/PRE-REGISTRATION-NODE.md) says
 otherwise.**
 
-**2026-09-21 — `src/fux/doctor.py` and `tests/test_node_twins.py` changed under
+**2026-09-21 — `src/foxx/doctor.py` and `tests/test_node_twins.py` changed under
 this record and NOTHING this record decides moved.** W-205 part 1 added a `meta
 fields` doctor row; `_node_reader` and `_installed_reader` are untouched.
 
 🔴 **The twin test gained a NARROWED entry, and it is this record's business to
 say why it is legitimate.** `decode/registry.mjs` is now narrowed to `claims`.
-`src/fux/decode/__init__.py` is the whole decoder plane — registry, consumer
+`src/foxx/decode/__init__.py` is the whole decoder plane — registry, consumer
 loader, binding resolution, and now the `META_FIELDS` claim — while
 `registry.mjs` answers one question the READER asks: *can Node read this document
 back as the index saw it.* **Node has no decoders and does not ingest**, so the
@@ -74,7 +74,7 @@ weakened** — the same resolution the L11 hook's prose collisions take.
 
 ## §2 — For agents
 
-⚠ **2026-09-15 — `store/fuxdir.py` and `doctor.py` changed under this record and
+⚠ **2026-09-15 — `store/foxxdir.py` and `doctor.py` changed under this record and
 NOTHING this record decides moved.** W-185 added `index/*.jsonl.tmp` to
 `_GITIGNORE` and an `index temp files ignored` row to `doctor`. This record
 describes `ensure_node_reader` and friends in the first file and `_node_reader`
@@ -126,7 +126,7 @@ because the fix ("upgrade the reader" versus "re-ingest") depends on which way
 round they are.
 
 **The vendored copy makes this unreachable in practice**, which is the real
-guard: `.fux/node/` is rewritten by `fux setup` whenever the engine version
+guard: `.foxx/node/` is rewritten by `foxx setup` whenever the engine version
 differs, so the reader in a repo is always the one that wrote the index. The
 npm copy is where the policy binds, because there a consumer picks versions.
 
@@ -134,7 +134,7 @@ npm copy is where the policy binds, because there a consumer picks versions.
 `node/`, no fetcher seam, and nothing to inject one through.
 
 - `file:` reads the working tree. **Reading your own checkout is not a fetch.**
-- `url:` reads `.fux/acquired/` if the blob was retained, else the answer falls
+- `url:` reads `.foxx/acquired/` if the blob was retained, else the answer falls
   back to `source: "index"`.
 
 **4. …so the `url:` verdict set is ASYMMETRIC with Python's, deliberately.**
@@ -152,7 +152,7 @@ mean different things in two runtimes, which is the one thing
 [SR-URL-FRESHNESS](0147_url-freshness.md) exists to prevent.
 
 **5. The MCP tool DESCRIPTIONS live in one file both runtimes read.**
-`node/mcp-tools.json`, read by `src/fux/mcp.py` and `node/src/verbs/mcp.mjs`.
+`node/mcp-tools.json`, read by `src/foxx/mcp.py` and `node/src/verbs/mcp.mjs`.
 
 A description is what an agent reads to decide whether to call a tool. Two
 hand-maintained copies would drift into **two different products wearing one
@@ -171,8 +171,8 @@ files and `tests/test_node_twins.py` is unchanged; the consumer receives one
 bundled artefact. The rule stands; its reach narrowed.
 
 ✅ **That test landed 2026-09-12: `tests/test_node_twins.py`.** The map is
-derived three ways in order — the path rule (`x/y.mjs` → `src/fux/x/y.py`, or
-`_y.py` for a private module), else a `src/fux/….py` path the module names in
+derived three ways in order — the path rule (`x/y.mjs` → `src/foxx/x/y.py`, or
+`_y.py` for a private module), else a `src/foxx/….py` path the module names in
 its own header, else the two-entry exemption set. **It also fails when a Python
 twin changes in the working tree and its `.mjs` does not** — which the
 differential arm structurally cannot catch, because a Node module nobody
@@ -195,7 +195,7 @@ forgotten — which is why there is one file and both suites read it.
 after it existed.** W-205 part 2 family (a) stepped the analyzer to `v3` — `-`,
 `.` and `/` became identifier separators alongside `_` — and the change is **two
 regexes in `analyze()` transcribed twice**, once in
-[`text/analyzer.py`](../src/fux/text/analyzer.py) and once in
+[`text/analyzer.py`](../src/foxx/text/analyzer.py) and once in
 `node/src/query/analyzer.mjs`. The shared fixture moved with it in one file, both
 suites read the new rows, and `ANALYZER_VERSION` in `node/src/store/format.mjs`
 was bumped in the same change, so a Node reader cannot be handed a v3 index while
@@ -227,17 +227,17 @@ exactly where the divergence risk concentrates:
   measured 2026-09-12: **30 of 324 ordered pairs disagree.** Every comparison
   on a doc id goes through `cmpCodePoints`.
 
-**8. ✅ Node reads `.fux/config/tune.toml` and `.fux/config/output.toml`. CLOSED 2026-09-12.**
+**8. ✅ Node reads `.foxx/config/tune.toml` and `.foxx/config/output.toml`. CLOSED 2026-09-12.**
 
 This decision was filed as a **gap, not a decision**: Node read neither file,
-so a consumer who ran `fux tune` got **a different ranked list from the same
-index at the same engine version**, with nothing saying so. `fux-engine` is on
-npm and `fux setup` vendors the reader into every consumer's `.fux/`, so the
+so a consumer who ran `foxx tune` got **a different ranked list from the same
+index at the same engine version**, with nothing saying so. `foxx` is on
+npm and `foxx setup` vendors the reader into every consumer's `.foxx/`, so the
 blast radius was every repository that had ever been tuned. Decision 2's
 `_format` refusal did not reach it: the versions agreed and the answer still
 differed.
 
-**Measured before and after**, on fux's own repo, whose tune sets
+**Measured before and after**, on foxx's own repo, whose tune sets
 `rerank_weight = 0.3`
 ([`2026-09-12-node-tune-and-surfaces`](../work/regression/2026-09-12-node-tune-and-surfaces/report.md)):
 
@@ -254,7 +254,7 @@ differed.
 | `node/src/config/tune.mjs` | the reader half of `tune.py`: the defaults, the closed key set, the validators and the error COLLECTION. Not the writer half — Node never writes this file |
 | `node/src/config/output.mjs` | `output_config.py`'s precedence chain and both closed key sets |
 | `node/src/query/rerank.mjs` | the proximity reranker, which reads document content and so lands with the refer plane |
-| `node/src/ingest/{sourcelist,yamlsubset,gitdir}.mjs` | the `archived:` declaration, read live from `.fux/sources.yaml` rather than trusted to the record's stamped property |
+| `node/src/ingest/{sourcelist,yamlsubset,gitdir}.mjs` | the `archived:` declaration, read live from `.foxx/sources.yaml` rather than trusted to the record's stamped property |
 | `node/src/query/run.mjs` | where they all enter — `find`, `ask`, `answer`, `graph` and the library export are projections of it |
 
 🔴 **The integer/float distinction is carried, and it is not pedantry.**
@@ -275,33 +275,33 @@ answer on the other, which the harness reports as a crash rather than a finding.
 ⚠ **`--no-tune` is a two-runtime flag now, or it is not the switch it claims to
 be.** [SR-TUNE](0135_tuning.md) decision 11 calls it the *"is it me or the
 config?"* switch; a flag that exists in one reader can only ask the question of
-that reader. `node/fux.mjs` parses it and `tools/differential/node_arm.py`
+that reader. `node/foxx.mjs` parses it and `tools/differential/node_arm.py`
 passes it **to both sides or to neither** — flipping only Python's would compare
-a tuned reader against an untuned one and file `.fux/config/tune.toml` as a
+a tuned reader against an untuned one and file `.foxx/config/tune.toml` as a
 transcription defect.
 
-**9. The graph lane is ASYMMETRIC: Python requires `fux build`, Node does not.**
+**9. The graph lane is ASYMMETRIC: Python requires `foxx build`, Node does not.**
 Found 2026-09-12.
 
-`graph/plane.py::load` reads the derived `.fux/runtime/graph.json` and
+`graph/plane.py::load` reads the derived `.foxx/runtime/graph.json` and
 **refuses** when it is absent or stale. Node rebuilds the same plane in memory
 from the committed records and answers either way.
 
 ✅ **Amended 2026-10-04 — Fork A, ruled by Arpit and BUILT (W-259): Node MAY
 read `graph.json` when it is fresh; it NEVER requires it.** *"go with the
 recommendation"* ([`compare/shared-runtime`](../work/compare/shared-runtime.compare.md)
-Fork A). `graph/plane.mjs::planeFor` reads `.fux/runtime/graph.json` when the
+Fork A). `graph/plane.mjs::planeFor` reads `.foxx/runtime/graph.json` when the
 accelerator's freshness test (`derive/accel.mjs::isFresh`, the transcription of
 the `accel.is_fresh` that `plane.py::load` reuses) says the plane is current,
 and rebuilds in memory exactly as below otherwise. The compose tier of
-`find`/`ask` (and so `fux_search`), `explain`, `graph` and `path` all take it.
+`find`/`ask` (and so `foxx_search`), `explain`, `graph` and `path` all take it.
 
 - **What did not move:** absent, stale, torn, unreadable or foreign-schema is a
   rebuild and never an error. Python still refuses there; that asymmetry is
   this decision and stays.
 - 🔴 **The differential arm never takes the read.** Both builders write the
   file, so Node reading it inside the arm compares Python with Python and
-  passes. `FUX_GRAPH_REBUILD=1` (`constants.toml [env] graph_rebuild`) forces
+  passes. `FOXX_GRAPH_REBUILD=1` (`constants.toml [env] graph_rebuild`) forces
   the rebuild, and the harness sets it on every Node process it starts
   ([SR-T1-ACCELERATOR](0110_accelerator.md) decision 19).
   `node/test/graph-read.test.mjs` and `tests/test_differential_arm.py` hold the
@@ -311,7 +311,7 @@ and rebuilds in memory exactly as below otherwise. The compose tier of
   the bytes being written are the ones already there (L4), so a concurrent
   reader can only see a prefix, which does not parse, and a failed parse is a
   rebuild. Under a stamp that does not match, nothing is read.
-- **Not taken:** `fux_related` builds a `Graph` from the records it already
+- **Not taken:** `foxx_related` builds a `Graph` from the records it already
   parsed and runs no community pass, so it has nothing to gain. The library's
   `Index._plane` is cached per `Index` and was never per query. Both match
   their Python twins.
@@ -324,8 +324,8 @@ and rebuilds in memory exactly as below otherwise. The compose tier of
   measured speed-up.
 
 **Node's behaviour is the right one for its audience and is kept.** The reader
-exists for a clone with no Python; `.fux/runtime/` is gitignored and is written
-by `fux build`, which is Python — so requiring it would make the Node reader
+exists for a clone with no Python; `.foxx/runtime/` is gitignored and is written
+by `foxx build`, which is Python — so requiring it would make the Node reader
 refuse precisely where it is the only reader present.
 
 **The rebuild reads two fields of each record, `id` and `edges`, and parses
@@ -362,7 +362,7 @@ never contained. Caught by comparing the two library surfaces on this repo:
 different locator in each runtime.
 
 **Porting the decoders is not the fix and never will be.** A consumer decoder
-is arbitrary Python in `.fux/decoders/` ([SR-DECODE](0139_decode.md)'s whole
+is arbitrary Python in `.foxx/decoders/` ([SR-DECODE](0139_decode.md)'s whole
 boundary) and there is no Node twin of a file the consumer wrote in another
 language; nor can `xlsx`, `pdf` or `docx` be transcribed safely, because a
 near-miss there produces *plausible* text.
@@ -374,8 +374,8 @@ it cannot reproduce.
 
 ⚠ **The question is asked the right way round.** Not *"does a decoder claim
 this extension?"* — which would need the built-in registry, every
-`.fux/decoders/*.py` and their precedence, all mirrored in JS and all able to
-drift — but *"is this document ALREADY TEXT?"*, which `.fux/config/formats.toml`'s
+`.foxx/decoders/*.py` and their precedence, all mirrored in JS and all able to
+drift — but *"is this document ALREADY TEXT?"*, which `.foxx/config/formats.toml`'s
 `include` list answers in committed bytes both runtimes read. A bound extension
 is never repeated in `include` ([SR-TYPES](0128_types-list.md) decision 12), so
 the two sets do not overlap and the complement is exact. **Under-claiming is the
@@ -392,9 +392,9 @@ a decoded document.
 **12. The MCP handlers read the argument names the SCHEMA advertises.**
 Found 2026-09-12, in a package already on npm.
 
-`node/mcp-tools.json` declares `path` for `fux_passage` and `fux_related`;
+`node/mcp-tools.json` declares `path` for `foxx_passage` and `foxx_related`;
 Node's handlers read `args.id`. Every conformant client therefore got an empty
-answer **from a server reporting success**. `fux_search` additionally returned
+answer **from a server reporting success**. `foxx_search` additionally returned
 five of the nine keys Python returns, and none of `ranked_by`, `confidence` or
 `next` — so the one key [SR-CONFIDENCE](0141_confidence.md) exists for was
 absent from the surface it exists to serve.
@@ -404,22 +404,22 @@ internally consistent, and the shared descriptions file held only the
 descriptions, not the handlers. `node_arm.py::compare_mcp` now drives both over
 one stdio session per run.
 
-🔴 **SUPERSEDED by W-292 (Arpit, 2026-10-21) — `fux setup` vendors nothing.**
+🔴 **SUPERSEDED by W-292 (Arpit, 2026-10-21) — `foxx setup` vendors nothing.**
 The rule this decision made — *the consumer gets build output, never source* —
 stands, and is L10's. What it built does not: neither shape is written, the
-`.fux/node/` payload and its prune are deleted (`ensure_node_reader`,
+`.foxx/node/` payload and its prune are deleted (`ensure_node_reader`,
 `_packaged_node_files`, `_prune_node_reader`, `node_shape`), and a consumer who
-wants the Node reader runs `npm install fux-engine`. **`fux setup` now REMOVES
+wants the Node reader runs `npm install foxx`. **`foxx setup` now REMOVES
 what an earlier setup wrote** — shape A's four files, or shape C's manifest, and
 only when that manifest is the one setup wrote; anything else under
-`.fux/node/` (a `node_modules/`, a stale `src/`) is kept and named
+`.foxx/node/` (a `node_modules/`, a stale `src/`) is kept and named
 (`setup.py::remove_vendored_reader`). **Ingest never runs it**, by
 constraint 1 of decision 15 below, which is the one clause of that decision
 still standing. `doctor`'s `node reader` row warns on a leftover and otherwise
 passes. The text below is what was ruled and built on 2026-09-12, kept as the
 reason the migration has the shape it has.
 
-**13. 🔴 The consumer gets NO SOURCE. `.fux/node/` carries a published
+**13. 🔴 The consumer gets NO SOURCE. `.foxx/node/` carries a published
 artefact, never a copy of `node/`.** RULED by Arpit 2026-09-12 and **BUILT the
 same day** (W-149, closed).
 
@@ -428,36 +428,36 @@ same day** (W-149, closed).
 
 Two shapes, both shipping, consuming the same published artefact:
 
-| | `.fux/node/` holds | offline | how it runs |
+| | `.foxx/node/` holds | offline | how it runs |
 |---|---|---|---|
-| **A**, the default | `package.json` · the bundled `fux.mjs` · `mcp-tools.json` · `README.md` | **yes** | the `.fux/fux` shim — decision 16 |
-| **C**, a monorepo | `package.json` only, declaring `fux-engine@<version>` | after install | the shim, which resolves the installed bin |
+| **A**, the default | `package.json` · the bundled `foxx.mjs` · `mcp-tools.json` · `README.md` | **yes** | the `.foxx/foxx` shim — decision 16 |
+| **C**, a monorepo | `package.json` only, declaring `foxx@<version>` | after install | the shim, which resolves the installed bin |
 
-**What shipped.** `fuxdir._packaged_node_files` returns the four-file payload;
+**What shipped.** `foxxdir._packaged_node_files` returns the four-file payload;
 `ensure_node_reader(root, shape=...)` writes the declared shape and
-`_prune_node_reader` deletes everything else under `.fux/node/`, **`node_modules/`
+`_prune_node_reader` deletes everything else under `.foxx/node/`, **`node_modules/`
 excepted** — that directory holds shape C's installed reader, and deleting it
 would leave a manifest pointing at nothing. **The shape is read back OFF the
-directory** (`node_shape`: shape C's manifest declares a `fux-engine`
+directory** (`node_shape`: shape C's manifest declares a `foxx`
 dependency and shape A's never does), so there is no fifth config file and a
 consumer who switches by hand gets the shape they actually created.
 
 **What it replaces:** `_packaged_node_files` walked the whole packaged tree, so
-`fux setup` wrote **47 files, 223 KB, 5 484 lines** into a consumer's git, and
+`foxx setup` wrote **47 files, 223 KB, 5 484 lines** into a consumer's git, and
 `ensure_node_reader` **pruned nothing** — every version bump re-diffed all of
 them. The consequence block below recorded the growth and asked no question of
 it; this is the answer.
 
 ⚠ **The prune is part of the decision, not a follow-up.** Without it, every
-repository that ever ran `fux setup` keeps its 37-47 stale files for good.
+repository that ever ran `foxx setup` keeps its 37-47 stale files for good.
 
 🔴 **And the VERSION is not a sufficient trigger for it — found by running the
-migration on fux's own repository, not by reading the code.**
-`ensure_node_reader` rewrote on a version difference, so a `.fux/node/` written
+migration on foxx's own repository, not by reading the code.**
+`ensure_node_reader` rewrote on a version difference, so a `.foxx/node/` written
 by *this* version before the payload changed shape kept its 44 modules: the
 version matched, nothing was rewritten, and the prune never ran. A consumer
 upgrading across a release is covered; **anyone tracking one alpha from git is
-not, and fux itself was not.** So the trigger is version **or shape or LAYOUT** —
+not, and foxx itself was not.** So the trigger is version **or shape or LAYOUT** —
 `_layout_is_stale` compares the file-name set against the shape's declared one,
 which is cheap enough for the head of every ingest because it builds nothing.
 ✅
@@ -468,15 +468,15 @@ tree goes and `node_modules/` stays. **The test that used to assert the opposite
 honest way to record that a decision reversed.
 
 🔴 **NARROWED by W-292 (Arpit, 2026-10-21): the bundle ships on npm ONLY** —
-`fux-engine` and the same bytes as `@fux-engine/reader`. No PyPI wheel carries
-it: `packages/layer_hook.py` no longer force-includes `fux/templates/node/`
-into `fux-writer`, and CI and `publish.yml` assert that no built wheel holds a
+`foxx` and the same bytes as `@foxx/reader`. No PyPI wheel carries
+it: `packages/layer_hook.py` no longer force-includes `foxx/templates/node/`
+into `foxx-writer`, and CI and `publish.yml` assert that no built wheel holds a
 `.mjs`. Everything else here stands — one build in `publish.yml`, the
 zero-dependency deterministic bundler, the version-parity check, *"it shouldn't
 be bundled at the consumer end"*. The bullets naming the wheel, `_node_source()`
 and `_packaged_node_files` describe code that is deleted.
 
-**14. 🔴 The bundle is built when fux PUBLISHES, and ships inside BOTH
+**14. 🔴 The bundle is built when foxx PUBLISHES, and ships inside BOTH
 distributions.** RULED by Arpit 2026-09-12 and **BUILT the same day**.
 
 > *"It should be bundled and then published in Python as well as in the npm
@@ -499,20 +499,20 @@ distributions.** RULED by Arpit 2026-09-12 and **BUILT the same day**.
   through does not hold the line, it just hides which side of it you are on.**
   ⚠ **One thing moved out of this repository and cannot be asserted from it.**
   The direct publish works only while `Allow npm publish` is ticked on the
-  `fux-engine` trusted publisher at npmjs.com. Untick it and the npm job fails
+  `foxx` trusted publisher at npmjs.com. Untick it and the npm job fails
   with a registry refusal that no diff in this tree explains. It is named here
   because it is now a precondition of a release succeeding, and the only
   written trace of it is this paragraph and the comment beside the step.
 - ✅ **This is why *"no build step — a build step is a dependency"* survives.**
   The line narrows to **the consumer's end**, which is the end it was ever
-  about. Fux's release has a bundler; nobody running `fux setup` does.
-- **The bundler is fux's own, zero-dependency, and deterministic** — same
+  about. Foxx's release has a bundler; nobody running `foxx setup` does.
+- **The bundler is foxx's own, zero-dependency, and deterministic** — same
   sources, byte-identical bundle. [L2](0004_LAW-2-zero-cost.md) would permit a
   third-party one; nothing needs it. ⚠ **Determinism here is a promise adopted
   voluntarily, not [L4](0006_LAW-4-deterministic.md) reaching a build
   artefact** — L4 binds the index. Stated so nobody later cites the wrong
   authority for it.
-  ✅ **What it is:** [`src/fux/store/nodebundle.py`](../src/fux/store/nodebundle.py),
+  ✅ **What it is:** [`src/foxx/store/nodebundle.py`](../src/foxx/store/nodebundle.py),
   ~300 lines of stdlib. Each source module becomes an **IIFE returning its
   exports**, emitted in topological order with a path tie-break; `node:` imports
   are hoisted and deduplicated; the entry's shebang moves to line 1.
@@ -521,7 +521,7 @@ distributions.** RULED by Arpit 2026-09-12 and **BUILT the same day**.
   `DEPTH` and `K` are each exported by two different modules — and a renaming
   bundler without a real JS parser is a silent-wrong-answer machine. So every
   form the tree does not use (`export default`, `export … from`, a bare package
-  import, a cycle, a builtin name bound two ways) raises `FuxError` **with the
+  import, a cycle, a builtin name bound two ways) raises `FoxxError` **with the
   offending line in it**. A dropped statement compiles and answers differently,
   which is the one failure mode a build step may never have.
   ✅ **And the test is on ANSWERS, not bytes** (`tests/test_node_bundle.py`):
@@ -530,28 +530,28 @@ distributions.** RULED by Arpit 2026-09-12 and **BUILT the same day**.
   across builds is asserted too, but it is the weaker claim.
 - 🔴 **A checkout has no bundle, and must not quietly fall back to the module
   tree.** `_node_source()` resolves `node/` beside `src/` when the wheel's
-  template is absent; there, `fux setup` **builds the bundle or refuses with a
+  template is absent; there, `foxx setup` **builds the bundle or refuses with a
   message saying so.** Silently vendoring `node/src/**` in development and the
   bundle in release is two products wearing one version.
   ✅ **Built both ways round.** In a checkout `_packaged_node_files` calls the
   bundler; in a release install it copies the payload — and if that payload ever
-  contains a `src/` file it **refuses**, naming L10, rather than writing fux's
+  contains a `src/` file it **refuses**, naming L10, rather than writing foxx's
   source into a repository.
   ✅ **The wheel gets it from a hatchling build HOOK**
-  ([`packages/layer_hook.py`](../packages/layer_hook.py) — fux-writer's wheel since W-282, the one that carries `fux setup`), not a static `force-include`: a
+  ([`packages/layer_hook.py`](../packages/layer_hook.py) — foxx-writer's wheel since W-282, the one that carries `foxx setup`), not a static `force-include`: a
   generated file cannot be named in an include list without somebody having
   remembered to generate it first. `pyproject.toml` no longer mentions
   `node/src` at all, which is this record's own veto check.
 - **The npm package's own shape changes with it** — `exports` leaves
   `./src/index.mjs`, `files` drops `"src"`. A published-surface change, so it
   lands in the next alpha rather than being back-fitted to `2.0.0-alpha.7`.
-  ✅ **Both now name `fux.mjs`, and one file therefore carries two surfaces.**
-  `node/fux.mjs` re-exports `open` and `Index` from `src/index.mjs` and runs
+  ✅ **Both now name `foxx.mjs`, and one file therefore carries two surfaces.**
+  `node/foxx.mjs` re-exports `open` and `Index` from `src/index.mjs` and runs
   `main()` **only when it is the program** — the standard ESM entry check,
   through `realpath` so a package manager's `.bin` symlink resolves to the same
   file. 🔴 **Unconditional invocation was safe while the library lived in a
   separate file and became a bug the moment one bundle served both**: `import
-  "fux-engine"` would have parsed the caller's `process.argv` and set their exit
+  "foxx"` would have parsed the caller's `process.argv` and set their exit
   code. Asserted directly, because nothing else would notice.
   ✅ **`mcp-tools.json` is now RESOLVED rather than addressed.** It sits two
   directories above `src/verbs/mcp.mjs` in this repo and beside the bundle in a
@@ -561,16 +561,16 @@ distributions.** RULED by Arpit 2026-09-12 and **BUILT the same day**.
   registry job exists, uploads it as an artifact, and stages npm from
   `node/dist` rather than from `node/`. `scripts/check-version-parity.py
   --with-bundle` asserts the built bundle's header and `VERSION` against
-  `src/fux/__init__.py` — the bundle is a **derivation**, so what is checked is
+  `src/foxx/__init__.py` — the bundle is a **derivation**, so what is checked is
   the derivation and not a fifth hand-written site.
 
-🔴 **SUPERSEDED by W-292 (Arpit, 2026-10-21) — fux wires no workspace.**
+🔴 **SUPERSEDED by W-292 (Arpit, 2026-10-21) — foxx wires no workspace.**
 `detect_workspace`, `wire_workspace`, `_yarn_berry_linker` and the splicers are
-deleted; `fux setup` never writes a consumer's root `package.json` or
-`pnpm-workspace.yaml` **except to take out the `.fux/node` entry an earlier
+deleted; `foxx setup` never writes a consumer's root `package.json` or
+`pnpm-workspace.yaml` **except to take out the `.foxx/node` entry an earlier
 setup added**, by the reverse, format-preserving splice
 (`setup.py::_unwire_workspace`). A team that wants the reader in its workspace
-adds `fux-engine` to its own manifest. **Constraint 1 survives and binds the
+adds `foxx` to its own manifest. **Constraint 1 survives and binds the
 migration**: the edit is `setup`'s alone, never an ingest's. The two probes stay
 filed as history; nothing cites them as in force.
 
@@ -591,8 +591,8 @@ Detected in this order, first hit wins — `setup.py::detect_workspace`:
 | root `package.json` `workspaces` array | **C**, npm / yarn 1 / bun |
 | none of the above | **A** |
 
-Then `.fux/node` is added to that manifest's workspace list and
-`.fux/node/package.json` declares `fux-engine@<version>`.
+Then `.foxx/node` is added to that manifest's workspace list and
+`.foxx/node/package.json` declares `foxx@<version>`.
 
 🔴 **THE ORDER ABOVE IS NOT THE ORDER THIS DECISION FIRST CARRIED, AND THE
 FIRST ONE WAS WRONG.** It read *"`workspaces` array → C"* **above** *"Berry →
@@ -607,11 +607,11 @@ the change that built it: the Berry test runs **first**, and
 ✅ **The probe settles the question this was gated on, and refutes the hazard as
 it was written.** *"Several package managers' glob handling skips
 dot-directories"* was **wrong**: npm, pnpm, yarn 1 and bun all accept
-`.fux/node` as a workspace project when it is declared — pnpm says so itself
+`.foxx/node` as a workspace project when it is declared — pnpm says so itself
 (`Scope: all 3 workspace projects` against `all 2` on the control).
 
 🔴 **And the control is what makes the wiring load-bearing:** a root manifest
-declaring only `packages/*` picks `.fux/node` up in **none** of the four. An
+declaring only `packages/*` picks `.foxx/node` up in **none** of the four. An
 existing monorepo does not acquire the reader by having workspaces. *"Set it up
 as well"* is the decision, not a courtesy.
 
@@ -619,7 +619,7 @@ as well"* is the decision, not a courtesy.
 [SR-FETCHER](0117_fetcher.md) decision 5, and W-86 fork E's refusal of decoder
 auto-detection, both govern **ingest** — where detection would make **the
 index** a function of the environment, which is what
-[L4](0006_LAW-4-deterministic.md) forbids. **`fux setup`'s scaffolding is not
+[L4](0006_LAW-4-deterministic.md) forbids. **`foxx setup`'s scaffolding is not
 the index.** Neither precedent reaches it and no law does; W-149 proposed
 *declared* on that mistaken reading and records the correction.
 
@@ -627,7 +627,7 @@ Four constraints the decision carries:
 
 1. ⚠ **The manifest edit belongs to `setup` ALONE.** `ensure_node_reader` runs
    at the head of **every ingest** via `ensure_layout`
-   ([SR-DOTFUX](0102_fux-directory.md)), whose own rule is that a no-op ingest
+   ([SR-DOTFOXX](0102_foxx-directory.md)), whose own rule is that a no-op ingest
    produces a no-op diff. An ingest that rewrites the consumer's
    `package.json` breaks it.
    ✅ **Enforced by STRUCTURE, not by a comment asking nobody to call it**:
@@ -636,8 +636,8 @@ Four constraints the decision carries:
    computes. `test_an_ingest_never_edits_the_consumers_manifest` asserts it
    where it could actually be violated.
 2. **The edit is format-preserving** — existing indent, key order and trailing
-   newline kept. This is fux's **first write to a file it does not own and a
-   team reviews**; `fux hooks` writes `.git/`, which is machinery. A one-line
+   newline kept. This is foxx's **first write to a file it does not own and a
+   team reviews**; `foxx hooks` writes `.git/`, which is machinery. A one-line
    addition arriving as a whole-file reformat is a bad diff in someone's PR.
    ✅ **A splice, never a re-serialize.** One array editor handles the JSON
    key (`"workspaces":`) and pnpm's bare one (`packages:`), plus the YAML block
@@ -645,17 +645,17 @@ Four constraints the decision carries:
    Asserted on 2-space, 4-space, tab, single-line and empty arrays.
 3. **Idempotent, and it says what it touched.** Re-running `setup` never adds
    the entry twice, and the run names the manifest it edited.
-   ✅ `fux setup` prints `monorepo detected: declared .fux/node in <manifest>`
+   ✅ `foxx setup` prints `monorepo detected: declared .foxx/node in <manifest>`
    and the install command for the manager whose lockfile is actually present.
 4. **Half-configured is not a state.** A monorepo detected but not safely
    editable — comments in the JSON, an unknown shape, a read-only file — gets
-   **shape A**, and `fux doctor` says why. A workspace stub with nothing
+   **shape A**, and `foxx doctor` says why. A workspace stub with nothing
    resolving it is worse than no workspace.
    ✅ Every refusal path carries its reason to the consumer's terminal, and
-   ⚠ **a manifest fux cannot PARSE but which names `workspaces` still counts as
+   ⚠ **a manifest foxx cannot PARSE but which names `workspaces` still counts as
    a monorepo** — returning "no monorepo" there would write shape A with nothing
    said about it. `doctor`'s `node reader` row additionally fails when a shape-C
-   manifest is declared and no `node_modules/.bin/fux` resolves anywhere the
+   manifest is declared and no `node_modules/.bin/foxx` resolves anywhere the
    shim would look, which is the half-configured state observed rather than
    assumed away.
 
@@ -663,31 +663,31 @@ Four constraints the decision carries:
 filed** ([`2026-09-12-yarn-berry-probe`](../work/regression/2026-09-12-yarn-berry-probe/report.md),
 Yarn 4.1.0). Two findings:
 
-- **`.fux/node` links in Berry too**, in both linkers — `yarn workspaces list`
+- **`.foxx/node` links in Berry too**, in both linkers — `yarn workspaces list`
   names it. The dot path is now fine in **five of five** managers, and W-149's
   hazard 3 is wrong in every one of them.
 - 🔴 **The boundary is the LINKER, not the manager.** `nodeLinker:
-  node-modules` hoists `fux` to the workspace **root** — rung 3, exactly where
+  node-modules` hoists `foxx` to the workspace **root** — rung 3, exactly where
   npm and yarn 1 put it — so shape C works unmodified. **PnP has no
   `node_modules` anywhere**, by design, so neither install rung resolves and
   shape A is required. ⚠ **Berry's default IS PnP**, so an unset key is read as
   PnP: guessing the other way would wire a workspace whose reader nothing can
-  resolve, which is constraint 4's state in a new costume. `corepack yarn fux`
+  resolve, which is constraint 4's state in a new costume. `corepack yarn foxx`
   is not a fallback either — under PnP a binary is reached through Yarn's own
   resolver, which a three-line `/bin/sh` shim cannot consult.
 
-🔴 **SUPERSEDED by W-292 (Arpit, 2026-10-21) — the `.fux/fux` shim is
+🔴 **SUPERSEDED by W-292 (Arpit, 2026-10-21) — the `.foxx/foxx` shim is
 retired**, not kept with rungs 2–3: its stated reason (*"a clone needs nothing
 installed at all"*) is what the ruling removed. The template
-`templates/fux-shim.sh.txt` is deleted; `fux setup` removes a shim whose bytes
-say setup wrote it and keeps any other `.fux/fux`, named. The entry point a
-README names is now the package's own `bin`: `npx fux …` after `npm install
-fux-engine`.
+`templates/foxx-shim.sh.txt` is deleted; `foxx setup` removes a shim whose bytes
+say setup wrote it and keeps any other `.foxx/foxx`, named. The entry point a
+README names is now the package's own `bin`: `npx foxx …` after `npm install
+foxx`.
 
-**16. 🔴 `.fux/fux` RESOLVES the binary in three rungs; it no longer assumes a
+**16. 🔴 `.foxx/foxx` RESOLVES the binary in three rungs; it no longer assumes a
 path.** RULED 2026-09-12 and **BUILT the same day**. Measured, same probe.
 
-| manager | root `node_modules/.bin/fux` | `.fux/node/node_modules/.bin/fux` |
+| manager | root `node_modules/.bin/foxx` | `.foxx/node/node_modules/.bin/foxx` |
 |---|---|---|
 | npm | present | absent |
 | yarn 1 | present | present |
@@ -697,13 +697,13 @@ path.** RULED 2026-09-12 and **BUILT the same day**. Measured, same probe.
 npm and yarn hoist the bin to the workspace root; **pnpm and bun do not.** So
 the shim tries, in order:
 
-1. `node .fux/node/fux.mjs` — shape A's vendored bundle
-2. `.fux/node/node_modules/.bin/fux` — pnpm, bun, yarn
-3. `node_modules/.bin/fux`, walking up to the workspace root — npm, yarn
+1. `node .foxx/node/foxx.mjs` — shape A's vendored bundle
+2. `.foxx/node/node_modules/.bin/foxx` — pnpm, bun, yarn
+3. `node_modules/.bin/foxx`, walking up to the workspace root — npm, yarn
 
 **The shim is therefore the one entry point correct in every shape, and the one
-a README may name.** Documenting `node_modules/.bin/fux` would be right for half
-the ecosystem and silently wrong for the other half. ✅ SR-DOTFUX's `fux` row
+a README may name.** Documenting `node_modules/.bin/foxx` would be right for half
+the ecosystem and silently wrong for the other half. ✅ SR-DOTFOXX's `foxx` row
 is amended with it, and both READMEs name the shim and nothing else.
 
 ✅ **Yarn Berry adds a row and changes no rung** — `node-modules` resolves at
@@ -712,9 +712,9 @@ failure message says so, and names the one-line `.yarnrc.yml` change that would
 make shape C available.
 
 
-**2026-09-14 — `src/fux/setup.py` changed under this record and NOTHING this record
-decides moved.** The scaffolded `fux.toml` moved into `templates/fux.toml.txt` and grew
-derived per-fetcher config tables ([SR-DOTFUX](0102_fux-directory.md)).
+**2026-09-14 — `src/foxx/setup.py` changed under this record and NOTHING this record
+decides moved.** The scaffolded `foxx.toml` moved into `templates/foxx.toml.txt` and grew
+derived per-fetcher config tables ([SR-DOTFOXX](0102_foxx-directory.md)).
 `detect_workspace`, `wire_workspace` and `_yarn_berry_linker` — the monorepo
 half of decision 15, which is what this record owns in that file — are
 untouched, and no byte of `node/` changed.
@@ -727,10 +727,10 @@ to be told *"not yours"* in writing.
 decision 9's, not a new one** (W-161).
 
 Node composes W-161's two tiers. It does **not** read Python's derived
-`.fux/runtime/graph.json` — it rebuilds the plane in memory from the committed
+`.foxx/runtime/graph.json` — it rebuilds the plane in memory from the committed
 records, exactly as `verbs/graph.mjs` already does, because decision 9 ruled
 that behaviour *"the right one for its audience"*: this reader exists for a
-clone with no Python, and `.fux/runtime/` is written by `fux build`, which is
+clone with no Python, and `.foxx/runtime/` is written by `foxx build`, which is
 Python.
 
 ⚠ *Amended 2026-10-04 by decision 9 (Fork A, W-259): Node now READS a fresh
@@ -752,7 +752,7 @@ here rather than left for the harness to discover"*. The first clause was the
 defect and the second is what it cost.
 
 🔴 **`node-arm.yml` runs the arm over THIS repo from a bare checkout**, not over
-a ladder rung. Nothing in that workflow ever built anything, so `.fux/runtime/`
+a ladder rung. Nothing in that workflow ever built anything, so `.foxx/runtime/`
 did not exist, Python had no tier, Node had one, and **all six matrix jobs went
 red at 44 of 202 discordant** — with the step's own comment attributing it to *"a
 Node transcription defect and nothing else"*. **Both readers were correct.** The
@@ -760,10 +760,10 @@ ladder's rungs are built; this repo was not, and the decision generalised from
 the corpus that happened to be fine to the one that gates a merge.
 
 ✅ **The gate, not a note:** every arm job in `ci.yml` (`node-arm.yml`
-until 2026-09-29) runs `fux build` before the arm, and
+until 2026-09-29) runs `foxx build` before the arm, and
 again after `adversarial_corpus.py` rewrites the index — **a STALE plane is the
 same as an absent one to `compose.py`**, so the rebuild has to follow every write
-to `.fux/index/`, not merely the checkout. Measured both ways at the fix: 44 of
+to `.foxx/index/`, not merely the checkout. Measured both ways at the fix: 44 of
 202 without it, **0 of 225 with it**.
 
 ⚠ **The general lesson is the one worth keeping.** A stated asymmetry does not
@@ -802,8 +802,8 @@ Python reads one JSON file. **Node's query latency is unmeasured**
 instrument does not exist), and this is now one more reason it should not stay
 that way. `[graph] ask_boost = false` and `ask_related = false` turn it off.
 
-**17b. `fux lexical` and `fux ask` are no longer the same call.** They were one
-function on this reader and equal by construction; `fux.mjs` now dispatches
+**17b. `foxx lexical` and `foxx ask` are no longer the same call.** They were one
+function on this reader and equal by construction; `foxx.mjs` now dispatches
 `ask` with `compose: true` and `lexical` with `compose: false`, and `runQuery`
 forces both tier booleans off on that argument rather than trusting the caller.
 **A repository whose `tune.toml` turns the tier on must not be able to make the
@@ -835,13 +835,13 @@ Python half **or** to be declared out of scope here, in the same change —
 **The reason is not effort.** Python has one post-render dispatch point for
 every verb, `cli.main`, and the hook's whole guarantee comes from sitting
 there: after the exit code is fixed, after stdout is flushed, after every write
-the verb makes. **This reader has no equivalent** — `fux.mjs` dispatches per
+the verb makes. **This reader has no equivalent** — `foxx.mjs` dispatches per
 verb and each verb writes and returns on its own path — so hosting the hook
 would mean either inventing that seam or placing the call in five places, where
 *after everything* becomes five things to keep true instead of one.
 
 **Building it twice before the first subscriber exists on either reader is the
-trade this refuses.** `.fux/observers/*.mjs` stays reserved and unread; a
+trade this refuses.** `.foxx/observers/*.mjs` stays reserved and unread; a
 subscriber that needs it on this reader is what makes the seam worth inventing,
 and this decision is what that change amends.
 
@@ -859,7 +859,7 @@ corpus** (W-168 step 1, 2026-09-15).
 the same anchor path their Python twins do: the byte regex over every line, the
 `at` fold on parsed lines, the second targeted pass through `recordFor`, `atf`
 and `alen` on every candidate, and `[bm25f] anchor` read out of
-`.fux/config/tune.toml`.
+`.foxx/config/tune.toml`.
 
 🔴 **The differential arm could not have caught a forgotten transcription
 here.** It answers *do the two readers disagree on this corpus?* — and a corpus
@@ -874,19 +874,19 @@ both; with it off, it is unreachable in both.
 `--json` with `ensure_ascii=True` and `JSON.stringify` does not. `score` after
 `round(9)`, decision 8a's tolerance.
 
-**19a. `SCHEMA_ID` moved to `fux.index.v3` on the Node side in the same
+**19a. `SCHEMA_ID` moved to `foxx.index.v3` on the Node side in the same
 change**, and **the vendored bundle had to be rebuilt or it would have refused
-this repository's index outright.** `.fux/node/fux.mjs` pins the schema string
+this repository's index outright.** `.foxx/node/foxx.mjs` pins the schema string
 it was bundled with, so a re-ingested corpus and a stale bundle are a hard
 refusal rather than a degradation — which is the right failure, and is the
 reason the bundle is regenerated in the same commit as the bump.
 
 ⚠ **That rebuild also carried W-161's `related` payload and W-176's `weak`
-steering into `.fux/node/`**, which had not been regenerated since. Stated here
+steering into `.foxx/node/`**, which had not been regenerated since. Stated here
 because a commit that says *anchor text* and moves 60 KB of bundle owes the
 reader the reason.
 
-⚠ **`node/src/ingest/sourcelist.mjs` reads the WHOLE `.fux/sources.yaml`,
+⚠ **`node/src/ingest/sourcelist.mjs` reads the WHOLE `.foxx/sources.yaml`,
 URL entries included** (W-294). Node never fetches (decision 3), so `fetch`,
 `keep`, `ttl` and `update` decide nothing there — but a reader that skipped the
 `urls:` half would accept a committed file Python refuses, and
@@ -946,7 +946,7 @@ port re-deriving the expression from the Python — which is how the two readers
 acquire two slightly different saturation denominators, on a branch no corpus in
 the test set exercises. `node --test` covers it through `scoreRecord`, which now
 calls it, so the transcription is not dead code even though the attribution is
-unported. ⚠ **`fux serve` is Python-only for the same reason `fux observe` is**
+unported. ⚠ **`foxx serve` is Python-only for the same reason `foxx observe` is**
 ([SR-SERVE](0158_serve.md)): it is a surface, not a reader, and the differential
 law reaches readers.
 
@@ -967,7 +967,7 @@ compares both readers' `ask` and `lexical` at the shipped value (`0.5` since
 `tests/test_node_config_parity.py` holds they resolve alike), at `0.0` and at `0.3`.
 
 **22. The intent prior is transcribed, not diverged** (W-168 step 9,
-2026-09-28). `node/src/query/intent.mjs` twins `src/fux/query/intent.py`, and
+2026-09-28). `node/src/query/intent.mjs` twins `src/foxx/query/intent.py`, and
 `Weighting`, `archivedRanking` and `tune.mjs` carry `doctype` and
 `intentWeight`. **Three defaults would have diverged, and each is closed in both
 readers the same way:** `toLowerCase` and `\s` reach non-ASCII characters, so
@@ -983,32 +983,32 @@ Node reads it from the same `tune.toml` key**; Node holds no default of its own
 
 **Where this record's fixed values live — [L12](0014_LAW-12-values-live-in-config.md), W-225, 2026-09-27.**
 Each name below keeps its spelling in code and holds no literal: it is read from
-[`src/fux/constants.toml`](../src/fux/constants.toml), and a missing key stops the
+[`src/foxx/constants.toml`](../src/foxx/constants.toml), and a missing key stops the
 process naming it ([SR-CONSTANTS](0159_constants.md)). **The values are unchanged** —
 this moved where they are written, not what they are.
 
-- `src/fux/doctor.py` — `PY_MIN` ← `[python] min`
-- `src/fux/store/fuxdir.py` — `FUX_DIR` ← `[fuxdir] dir`, `GENERATED_FILES` ← `[fuxdir] generated`, `CACHEDIR_SIGNATURE` ← `[fuxdir] cachedir_signature`, `NODE_DIR` ← `[bundle] dir`, `NODE_ENTRY` ← `[bundle] entry`, `NODE_SHIM` ← `[bundle] shim`, and three file bodies from `src/fux/templates/` ([L12](0014_LAW-12-values-live-in-config.md) decision 6b, R13, 2026-09-28): `_GITIGNORE` ← `[templates] gitignore` (`{planes}` filled from `DERIVED` and `ACQUIRED`), `_SHIM` ← `[templates] shim`, `CACHEDIR_TAG` ← `[templates] cachedir_tag` (`{signature}` filled from `[fuxdir] cachedir_signature`)
-- `src/fux/store/nodebundle.py` — `ENTRY` ← `[bundle] entry`, `SIDECARS` ← `[bundle] sidecars`
+- `src/foxx/doctor.py` — `PY_MIN` ← `[python] min`
+- `src/foxx/store/foxxdir.py` — `FOXX_DIR` ← `[foxxdir] dir`, `GENERATED_FILES` ← `[foxxdir] generated`, `CACHEDIR_SIGNATURE` ← `[foxxdir] cachedir_signature`, `NODE_DIR` ← `[bundle] dir`, `NODE_ENTRY` ← `[bundle] entry`, `NODE_SHIM` ← `[bundle] shim`, and three file bodies from `src/foxx/templates/` ([L12](0014_LAW-12-values-live-in-config.md) decision 6b, R13, 2026-09-28): `_GITIGNORE` ← `[templates] gitignore` (`{planes}` filled from `DERIVED` and `ACQUIRED`), `_SHIM` ← `[templates] shim`, `CACHEDIR_TAG` ← `[templates] cachedir_tag` (`{signature}` filled from `[foxxdir] cachedir_signature`)
+- `src/foxx/store/nodebundle.py` — `ENTRY` ← `[bundle] entry`, `SIDECARS` ← `[bundle] sidecars`
 
 <!-- L12-VALUES-END -->
 
-**`sourcesFile` is strict** ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 3b, 2026-09-27): `null` with no `fux.toml`, a `FuxError` in `config.py`'s words without `[sources] sources_file` or with either retired key (`dirs_file`, `urls_file`) — there is no fallback path. `node/test/config.test.mjs` holds all three cases ([SR-CONFIG](0113_config.md) decision 17).
+**`sourcesFile` is strict** ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 3b, 2026-09-27): `null` with no `foxx.toml`, a `FoxxError` in `config.py`'s words without `[sources] sources_file` or with either retired key (`dirs_file`, `urls_file`) — there is no fallback path. `node/test/config.test.mjs` holds all three cases ([SR-CONFIG](0113_config.md) decision 17).
 
-**`alreadyTextGlobs` stays tolerant of an absent `formats.toml`** ([L12](0014_LAW-12-values-live-in-config.md) decision 9b, W-225 stage 4a, 2026-09-27): the file is now required for `fux ingest`, but this read is on the query path, where the fallback costs a conservative skip and never a wrong citation ([SR-TYPES](0128_types-list.md) decision 14).
+**`alreadyTextGlobs` stays tolerant of an absent `formats.toml`** ([L12](0014_LAW-12-values-live-in-config.md) decision 9b, W-225 stage 4a, 2026-09-27): the file is now required for `foxx ingest`, but this read is on the query path, where the fallback costs a conservative skip and never a wrong citation ([SR-TYPES](0128_types-list.md) decision 14).
 
 **The three transcriptions hold no numeral** ([L12](0014_LAW-12-values-live-in-config.md) decision 6a, W-225 stage 5a, 2026-09-28). `hash/blake2b.mjs` reads RFC 7693's IV, message schedule, G steps, rotations and block layout from `constants.toml [blake2b]`, and does its carry, rotation and little-endian reads without a bare number. It matches `hashlib` and `node:crypto` on 154 inputs and is as fast as before (about 4 us per term key). `compat/pyfloat.mjs` reads CPython's `repr` thresholds from `[pyfloat]` and the sort-key resolution from `[ranking] score_digits`; it matches the old version on 2.4 million comparisons. `config/toml.mjs` cannot read the file it parses, so it measures its own tokens instead: TOML's escape widths are in its regexes, `Number` reads a `0x`/`0o`/`0b` prefix, and it exports `BOM`. It parses all 36 TOML inputs checked exactly as before.
 
-**The bundler holds no numeral**: its banner rules are `constants.toml [bundle] module_banner_width` and `surface_rule_width`, the import walk marks modules with two sets instead of `0/1/2`, and the checkout root is four `.parent`s up. HEAD's bundler and this one produce the same `fux.mjs` byte for byte. Node's verbs indent `--json` by `[json] indent`, and `store/reader.mjs`, `query/scan.mjs`, `refer/chunk.mjs`, `refer/source.mjs`, `correct.mjs` and `query/bm25f.mjs` lost their numerals as their Python twins did. ([L12](0014_LAW-12-values-live-in-config.md) decision 6a, W-225 stage 5c, 2026-09-28)
+**The bundler holds no numeral**: its banner rules are `constants.toml [bundle] module_banner_width` and `surface_rule_width`, the import walk marks modules with two sets instead of `0/1/2`, and the checkout root is four `.parent`s up. HEAD's bundler and this one produce the same `foxx.mjs` byte for byte. Node's verbs indent `--json` by `[json] indent`, and `store/reader.mjs`, `query/scan.mjs`, `refer/chunk.mjs`, `refer/source.mjs`, `correct.mjs` and `query/bm25f.mjs` lost their numerals as their Python twins did. ([L12](0014_LAW-12-values-live-in-config.md) decision 6a, W-225 stage 5c, 2026-09-28)
 
-**No decision here moved** ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 5e, 2026-09-28). A component this record owns or describes now reads a value from `fux.toml` or `constants.toml` that it held in code ([SR-CONFIG](0113_config.md) decision 18); every value is unchanged.
+**No decision here moved** ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 5e, 2026-09-28). A component this record owns or describes now reads a value from `foxx.toml` or `constants.toml` that it held in code ([SR-CONFIG](0113_config.md) decision 18); every value is unchanged.
 
-**Node's boolean defaults went with Python's** ([L12](0014_LAW-12-values-live-in-config.md) decision 6a R8, W-225 stage 6, 2026-09-28): `runQuery`, `runAsk`, `tiers`, `expand`/`ppr` and `OutputDefaults.resolve` take them explicitly, and `runQuery` throws on a missing one. `Index.ask`/`answer` read `.fux/config/output.toml [api]` ([SR-OUTPUT](0143_output-defaults.md) decision 25).
+**Node's boolean defaults went with Python's** ([L12](0014_LAW-12-values-live-in-config.md) decision 6a R8, W-225 stage 6, 2026-09-28): `runQuery`, `runAsk`, `tiers`, `expand`/`ppr` and `OutputDefaults.resolve` take them explicitly, and `runQuery` throws on a missing one. `Index.ask`/`answer` read `.foxx/config/output.toml [api]` ([SR-OUTPUT](0143_output-defaults.md) decision 25).
 
 **No decision here moved** ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 7, 2026-09-28). A component this record owns or describes now reads an artefact name or a format value from `constants.toml` that it spelled in code; every value is unchanged. The veto test `tests/test_l12_values_live_in_config.py` now holds the rest of its literals to `tests/l12_allow.toml`.
 
 
-**The Node reader analyzes every question with the repo's identifier families**, loaded by `identifiersFor(root)` from `.fux/config/identifiers.toml`, exactly as Python does; the twin is `node/src/query/identifiers.mjs`, held to Python's by one shared fixture ([SR-IDENTIFIERS](0160_identifiers.md)).
+**The Node reader analyzes every question with the repo's identifier families**, loaded by `identifiersFor(root)` from `.foxx/config/identifiers.toml`, exactly as Python does; the twin is `node/src/query/identifiers.mjs`, held to Python's by one shared fixture ([SR-IDENTIFIERS](0160_identifiers.md)).
 
 **`node/src/config/output.mjs`'s `CLI_VERBS` gains `identifiers` and `enrich`, and `doctor` gains `progress_threshold`** (W-238, 2026-09-29). All three are Python-only verbs, declared so that one committed `output.toml` validates the same way on both readers ([SR-OUTPUT](0143_output-defaults.md)). No Node verb's behaviour changed.
 
@@ -1035,10 +1035,10 @@ Ratified 2026-09-30 (Arpit); Tier 0 BUILT 2026-09-30, Tiers 1 and 2 BUILT 2026-1
     caller's. A function called without one makes its own, so no public
     signature changed meaning.
   - 🔴 **It is never module-level and never kept on a long-lived object
-    without a key** — `fux mcp` and a library `Index` outlive the index they
+    without a key** — `foxx mcp` and a library `Index` outlive the index they
     read, and `ingest` rewrites it under them. That is the one design
     constraint the item fixed. ⚠ **Amended 2026-10-04 (W-249,
-    [SR-MCP](0136_mcp.md) decision 13):** `fux mcp`'s `Resident` keeps ONE set
+    [SR-MCP](0136_mcp.md) decision 13):** `foxx mcp`'s `Resident` keeps ONE set
     per connection, re-keyed on `stamp.json` plus every shard's size and mtime
     before each tool call and dropped when either moves — the constraint's
     reason, met by a key instead of by discarding the set. A verb and a library
@@ -1055,8 +1055,8 @@ Ratified 2026-09-30 (Arpit); Tier 0 BUILT 2026-09-30, Tiers 1 and 2 BUILT 2026-1
     files ARE shards once a plane's stamp counts them.
   - Stdout byte-identical to the pre-Tier-0 reader on all nine pre-registered
     cells ([`2026-09-30-shared-runtime`](../work/regression/2026-09-30-shared-runtime/)).
-- **Tier 1 — ✅ built 2026-10-03.** Node answers from Python's `.fux/runtime/`
-  under `--fast` (and on `fux mcp`, as `mcp.py` does) when it is fresh, and from
+- **Tier 1 — ✅ built 2026-10-03.** Node answers from Python's `.foxx/runtime/`
+  under `--fast` (and on `foxx mcp`, as `mcp.py` does) when it is fresh, and from
   its scan otherwise — never an error. The scan stays the default, as in Python.
   - `node/src/derive/format.mjs` and `accel.mjs` transcribe `format.py` and
     `accel.py` ([SR-T1-ACCELERATOR](0110_accelerator.md) owns both twins): the
@@ -1068,7 +1068,7 @@ Ratified 2026-09-30 (Arpit); Tier 0 BUILT 2026-09-30, Tiers 1 and 2 BUILT 2026-1
   - Measured ([report](../work/regression/2026-09-30-shared-runtime/report.md)): Node-plane = Node-scan = Python-plane on
     candidates, `(n, total_wlen, df)` and order, 0 discordant on this repo,
     rung-10000 and the adversarial index; stdout identical on all nine cells.
-- **Tier 2 — ✅ built 2026-10-03.** Node gains `fux build` — **its first write
+- **Tier 2 — ✅ built 2026-10-03.** Node gains `foxx build` — **its first write
   verb**, and it has left the list of refused write verbs. It writes the plane
   Python writes, byte for byte, under the same lock
   (`maintain/runner.mjs`, [SR-LOCKS](0140_locks.md)). `ingest` stays
@@ -1092,15 +1092,15 @@ this decision and [PRE-REGISTRATION-NODE-2](../work/benchmark/PRE-REGISTRATION-N
 
 **No decision here moved** (W-254, 2026-10-04): the Node refer chunker gained the frontmatter unit and `answer`/`rerank` pass the flag ([SR-CHUNKING](0151_chunking.md) decision 7).
 
-**No decision here moved** (W-255, 2026-10-04): `fux.toml` and its template gained `[doctor] pii_rule_budget_ms` ([SR-CONFIG](0113_config.md), [SR-PII](0148_pii.md) decision 23); no other key moved.
+**No decision here moved** (W-255, 2026-10-04): `foxx.toml` and its template gained `[doctor] pii_rule_budget_ms` ([SR-CONFIG](0113_config.md), [SR-PII](0148_pii.md) decision 23); no other key moved.
 
 **No decision here moved** (W-248, 2026-10-04): `doctor.py` gained a `queue: no decoder` row; the `node reader` rows this record describes did not move.
 
-**No decision here moved** (W-262, 2026-10-05): `setup.py` stamps the decoder and fetcher copies it seeds and `doctor.py` gained a `seeded copies current` row (Arpit, W-251 #2). `.fux/node/` is not stamped and stays engine-owned and overwritten (SR-DOTFUX 6a); the `node reader` row and `detect_workspace`/`wire_workspace` did not move.
+**No decision here moved** (W-262, 2026-10-05): `setup.py` stamps the decoder and fetcher copies it seeds and `doctor.py` gained a `seeded copies current` row (Arpit, W-251 #2). `.foxx/node/` is not stamped and stays engine-owned and overwritten (SR-DOTFOXX 6a); the `node reader` row and `detect_workspace`/`wire_workspace` did not move.
 
 **No decision here moved** (W-262, 2026-10-05, #4): `index.mjs`'s `explain`/`graph`/`path` now return the CLI's `--json` payloads through `verbs/graph.mjs`'s exported builders ([SR-API](0154_api.md) decision 1); the library still rebuilds its plane in memory rather than reading `graph.json` (decision 9). New test `node/test/api-graph-parity.test.mjs`.
 
-**No decision here moved** (W-246, 2026-10-04): `node/mcp-tools.json`'s `fux_passage` and `fux_related` descriptions now name the fields their handlers emit, held equal to the Python literal.
+**No decision here moved** (W-246, 2026-10-04): `node/mcp-tools.json`'s `foxx_passage` and `foxx_related` descriptions now name the fields their handlers emit, held equal to the Python literal.
 
 **No decision here moved** (W-246, 2026-10-04): the Node output-config reader carries the new `[cli.answer] journal_max_bytes` key beside its Python twin.
 
@@ -1108,20 +1108,20 @@ this decision and [PRE-REGISTRATION-NODE-2](../work/benchmark/PRE-REGISTRATION-N
 
 **No decision here moved** (W-276, 2026-10-11): `doctor.py` gained a `git hooks` row (SR-MAINTENANCE decision 3a). The `node reader` rows this record describes did not move, and the Node reader installs no hooks.
 
-**No decision here moved** (W-274, 2026-10-11): `doctor.py` gained a `section records` row, and `config/tune.mjs` refuses `section_weight > 0` while `fux.toml [index] section_records = false`. That is the Python check transcribed under the differential law (SR-SECTIONS decision 11). The `node reader` rows did not move.
+**No decision here moved** (W-274, 2026-10-11): `doctor.py` gained a `section records` row, and `config/tune.mjs` refuses `section_weight > 0` while `foxx.toml [index] section_records = false`. That is the Python check transcribed under the differential law (SR-SECTIONS decision 11). The `node reader` rows did not move.
 
 
-**W-236 — section records (2026-10-10; branch `w236-sections`, unmerged).** The Node reader transcribes the whole plane: `section_weight` in `config/tune.mjs`, `Scoring.section`, the B2 term and `bestSection` in `rank.mjs`, the section pass in `scan.mjs`, and in the accelerator the section table, the postings, the widened ceiling and `isFresh` over section shards. The Node build writes `sections.json`, `sections/*.json` and `nsec` byte-identically to Python's. `fux lexical` forces the weight to `0.0`. The `section` hit key appears on `ask` only while the weight is on. `tests/query/test_sections_node_twin.py` holds Python and Node equal at `0.0`, `0.25` and `1.0`, on scan and `--fast` ([SR-SECTIONS](0161_sections.md)).
+**W-236 — section records (2026-10-10; branch `w236-sections`, unmerged).** The Node reader transcribes the whole plane: `section_weight` in `config/tune.mjs`, `Scoring.section`, the B2 term and `bestSection` in `rank.mjs`, the section pass in `scan.mjs`, and in the accelerator the section table, the postings, the widened ceiling and `isFresh` over section shards. The Node build writes `sections.json`, `sections/*.json` and `nsec` byte-identically to Python's. `foxx lexical` forces the weight to `0.0`. The `section` hit key appears on `ask` only while the weight is on. `tests/query/test_sections_node_twin.py` holds Python and Node equal at `0.0`, `0.25` and `1.0`, on scan and `--fast` ([SR-SECTIONS](0161_sections.md)).
 
 **W-269 — gain-only (2026-10-10; on a branch from `w236-sections`, unmerged).** `bestSection` became `sectionGain` in `rank.mjs`, transcribing `rank.py::_section_gain`: the best section's score minus the document scored as one unit, floored at zero, and zero without arithmetic for a sectionless document ([SR-SECTIONS](0161_sections.md) decision 5). Nothing else in the Node reader moved. The twin test holds the two readers equal as before.
 
-**No decision here moved** (W-279, 2026-10-13): `doctor.py`'s `register` row and the `.fux/README.md` template changed; `node/src/config/output.mjs` declares the Python-only `register` verb so `[cli.json] register` validates on both readers. The Node reader does not read the register and gains no verb. The register's shape is [SR-INGEST](0106_ingest.md) decision 22's.
+**No decision here moved** (W-279, 2026-10-13): `doctor.py`'s `register` row and the `.foxx/README.md` template changed; `node/src/config/output.mjs` declares the Python-only `register` verb so `[cli.json] register` validates on both readers. The Node reader does not read the register and gains no verb. The register's shape is [SR-INGEST](0106_ingest.md) decision 22's.
 
-**The Node reader twins W-287's refer-plane half** (2026-10-19): `refer/chunk.mjs` (pipe-less tables, `row` metadata), `refer/rescore.mjs` (`columnWeight`, three-field rows, the selector, the sheet locator, ties on `order_key`), `refer/assemble.mjs` (`cells`/`table`/`columns_matched`, `recordOf`), `verbs/answer.mjs` (the record keys and the text record) and `verbs/mcp.mjs` (`fux_passage`'s row). Held equal by `tests/refer/test_table_twins.py`; Node still declines a decoded document, so an `.xlsx` row is never cited from Node (decision 11).
+**The Node reader twins W-287's refer-plane half** (2026-10-19): `refer/chunk.mjs` (pipe-less tables, `row` metadata), `refer/rescore.mjs` (`columnWeight`, three-field rows, the selector, the sheet locator, ties on `order_key`), `refer/assemble.mjs` (`cells`/`table`/`columns_matched`, `recordOf`), `verbs/answer.mjs` (the record keys and the text record) and `verbs/mcp.mjs` (`foxx_passage`'s row). Held equal by `tests/refer/test_table_twins.py`; Node still declines a decoded document, so an `.xlsx` row is never cited from Node (decision 11).
 
-**No decision here moved** (W-289, 2026-10-20): module-level edits in three files this record describes by symbol — `setup.py` (no decoder or fetcher is seeded; `.fux/config/plugins.toml` is written), `health.py` (three plugin rows in `ROWS`) and `store/fuxdir.py` (the `plugins.toml` row) — left `detect_workspace`, `wire_workspace`, the `node reader` row and every `.fux/node/` writer untouched ([SR-PLUGINS](0165_plugins.md)). npm is unchanged: plugin packages are writer-side and Python only.
+**No decision here moved** (W-289, 2026-10-20): module-level edits in three files this record describes by symbol — `setup.py` (no decoder or fetcher is seeded; `.foxx/config/plugins.toml` is written), `health.py` (three plugin rows in `ROWS`) and `store/foxxdir.py` (the `plugins.toml` row) — left `detect_workspace`, `wire_workspace`, the `node reader` row and every `.foxx/node/` writer untouched ([SR-PLUGINS](0165_plugins.md)). npm is unchanged: plugin packages are writer-side and Python only.
 
-**W-289 phase 2 (2026-10-20) — no decision here moved.** `health.py`, `setup.py` and `store/fuxdir.py`, which this record describes, changed for [SR-PLUGINS](0165_plugins.md) — the doctor rows on the declaration, the types-file header, the `.fux/README.md` wording. The vendored Node reader and its shapes are untouched; Node still declines a decoded document rather than decoding it.
+**W-289 phase 2 (2026-10-20) — no decision here moved.** `health.py`, `setup.py` and `store/foxxdir.py`, which this record describes, changed for [SR-PLUGINS](0165_plugins.md) — the doctor rows on the declaration, the types-file header, the `.foxx/README.md` wording. The vendored Node reader and its shapes are untouched; Node still declines a decoded document rather than decoding it.
 
 **26. The merged query is transcribed, not diverged** (W-300, 2026-10-25;
 [SR-PKG-INDEX](0166_pkg-index.md) decision 10). `runQuery` takes `scope`
@@ -1134,18 +1134,18 @@ splits `scanCandidates` into `scanSegment` (raw totals) and adds `mergedHashes`,
 `IdentifierRules.digest`. **Decision 24's runtime reading is per segment**: each
 pinned segment is scanned through its own `Shards`, from its own runtime directory;
 the merged query never reads `--fast`'s plane, as in Python. `rank.mjs` copies a
-candidate's `package` onto the hit after `section`, and `ask` / `fux_search` read a
-package hit's record from its segment (`segments.mjs::rootFor`). `fux ask --scope`
-and `fux_search`'s `scope` default to `[scope] default`; `lexical` passes none; `answer` ranks at `[scope] default` and hands `obtain` a
+candidate's `package` onto the hit after `section`, and `ask` / `foxx_search` read a
+package hit's record from its segment (`segments.mjs::rootFor`). `foxx ask --scope`
+and `foxx_search`'s `scope` default to `[scope] default`; `lexical` passes none; `answer` ranks at `[scope] default` and hands `obtain` a
 record whose `id` is the hit's `pkg:` location (W-301). **Held equal** by `tests/test_pkg_merged_query.py` — `runQuery`,
-`fux ask --json` and `fux_search` against Python over the repository plus the
+`foxx ask --json` and `foxx_search` against Python over the repository plus the
 fixture segment, at every scope: ids, `package` and order exactly, scores at
 decision 1's `round(9)` (this fixture's `n = 3` is one of the inputs where
 `Math.log` and `math.log` differ by one ulp).
 
 **No change (W-307 phase 1, [SR-LAW-16](0018_LAW-16-a-checkout-answers-for-itself.md)).** The walk that skips another checkout is the writer's; Node does not ingest, and what it reads is the index of the checkout it is asked from.
 
-**Documents turned off (W-306, [SR-LAW-15](0017_LAW-15-off-means-off.md)).** `node/src/query/off.mjs` is the twin of `fux/off.py`: the same grammar, the same one `git config --list --show-origin` call, the same memory-only cache, the same pruning in rank, scan, accelerator, graph plane and MCP. `tests/query/test_off_node_twin.py` holds Python and Node to identical answers for plain, `for` and `unless` rules and for a missing email.
+**Documents turned off (W-306, [SR-LAW-15](0017_LAW-15-off-means-off.md)).** `node/src/query/off.mjs` is the twin of `foxx/off.py`: the same grammar, the same one `git config --list --show-origin` call, the same memory-only cache, the same pruning in rank, scan, accelerator, graph plane and MCP. `tests/query/test_off_node_twin.py` holds Python and Node to identical answers for plain, `for` and `unless` rules and for a missing email.
 
 **No change (W-307 phase 2, [SR-LAW-16](0018_LAW-16-a-checkout-answers-for-itself.md)).** The worktree register is the Python half's; the Node reader gains its twin in phase 5.
 
@@ -1155,13 +1155,13 @@ decision 1's `round(9)` (this fixture's `n = 3` is one of the inputs where
   `node/src/query/confidence.mjs`'s `answerable` is `this.band !== NONE`,
   matching `confidence.py` exactly ([SR-CONFIDENCE](0141_confidence.md)
   decision 3a, Arpit's ruling). `node/mcp-tools.json` carries the rewritten
-  `fux_search` description. **`failed` and the `WEAK` branch of `band` are
+  `foxx_search` description. **`failed` and the `WEAK` branch of `band` are
   untouched on both sides** — the ruling keeps the signal and drops only the
   refusal, so a twin that dropped the branch would have diverged from Python
   while still passing every differential corpus that misses a near-tie.
 
 - ⚠ **W-200 (2026-09-20) added the ingest provenance ledger**,
-  `.fux/runtime/ingest-log.jsonl` — one runtime line per consumed document
+  `.foxx/runtime/ingest-log.jsonl` — one runtime line per consumed document
   naming its decoder and, for a URL, its fetcher
   ([SR-INGEST](0106_ingest.md) decision 19). Nothing in `node/` reads or writes it — the Node plane reads an index and never builds one, so there is no twin to port and none is owed. **This record's decisions
   are unaffected**, and the line is here because the freshness gate asks a
@@ -1178,8 +1178,8 @@ decision 1's `round(9)` (this fixture's `n = 3` is one of the inputs where
   `JSON.stringify` and is this record's own known divergence, present in the
   confidence block too and **not W-140's**.
 
-- **`fux lexical` is ONE FUNCTION on this reader, and that is stronger than the
-  test that holds the Python pair equal** (2026-09-14, W-160). `fux.mjs`
+- **`foxx lexical` is ONE FUNCTION on this reader, and that is stronger than the
+  test that holds the Python pair equal** (2026-09-14, W-160). `foxx.mjs`
   dispatches `ask` and `lexical` to the same `runAsk`, so the freeze holds by
   construction here — decision 10's agreement-by-construction device applied to
   a verb rather than to bytes. Python has two entry points over one body, held
@@ -1212,8 +1212,8 @@ decision 1's `round(9)` (this fixture's `n = 3` is one of the inputs where
 
 - **`fetch_at_answer = false` COLLAPSES decision 4's asymmetry, from Python's
   side** (2026-09-14, W-174). `[sources.url] fetch_at_answer = false` tells
-  `fux answer` never to open a socket for `url:` documents; Python then does
-  exactly what decision 3 says Node always does — read `.fux/acquired/` if the
+  `foxx answer` never to open a socket for `url:` documents; Python then does
+  exactly what decision 3 says Node always does — read `.foxx/acquired/` if the
   blob was retained, fall back to the index if not — so for such a repo the
   table's two divergent rows go away: no `current`/`stale` on a URL from either
   reader, and no `cached` from either.
@@ -1226,11 +1226,11 @@ decision 1's `round(9)` (this fixture's `n = 3` is one of the inputs where
   that a consumer can now choose the symmetric half, and that choosing it costs
   them the strongest verdicts rather than buying them anything Node lacked.
 
-- **W-163's eight `fux doctor` rows changed `doctor.py` and changed NOTHING this
+- **W-163's eight `foxx doctor` rows changed `doctor.py` and changed NOTHING this
   record describes** (2026-09-14). Stated here because the freshness gate was
   right to ask and the answer is worth writing down rather than waving through.
 
-  `records/README.md` gives this record `src/fux/doctor.py::_node_reader,_installed_reader`
+  `records/README.md` gives this record `src/foxx/doctor.py::_node_reader,_installed_reader`
   — the `node reader` row and the PATH row's helper — and neither moved. What the
   gate saw is that the change **inserted 494 lines in one hunk**, which made
   `changed_symbols` return *"could not tell"*: a hunk that starts between two
@@ -1244,13 +1244,13 @@ decision 1's `round(9)` (this fixture's `n = 3` is one of the inputs where
 
 - **The no-match sentence moved to stderr in BOTH readers, in one change**
   (2026-09-14, W-165 fix 2). `decline()` in `node/src/verbs/find.mjs` is the twin
-  of `_decline()` in `src/fux/query/__init__.py`; `ask` and `answer` import it
+  of `_decline()` in `src/foxx/query/__init__.py`; `ask` and `answer` import it
   rather than each holding the literal, on both sides. Exit codes, wording and
-  `--json` are unchanged. **`fux graph` still writes it to stdout in both** —
+  `--json` are unchanged. **`foxx graph` still writes it to stdout in both** —
   named so the asymmetry is recorded rather than found.
 
   ⚠ **`tests/test_node_twins.py` did not catch a thing here, and the fix was to
-  narrow it.** `node/src/query/run.mjs` declares `src/fux/query/__init__.py` as
+  narrow it.** `node/src/query/run.mjs` declares `src/foxx/query/__init__.py` as
   its twin, and so do the three verb modules — a one-to-many mapping the record
   already had. A change to what a verb *prints* moves the Python module without
   touching anything `runQuery` mirrors, so the check reported `run.mjs` as behind
@@ -1259,34 +1259,34 @@ decision 1's `round(9)` (this fixture's `n = 3` is one of the inputs where
   said it mirrors: *"twin of the PURE half"*. **The three verb modules stay
   unnarrowed** — narrowing those too would leave the printing half unguarded,
   which is the failure this row exists to describe.
-- **`fux` names two binaries when both are installed globally.** `--version`
-  reports the runtime (`fux 2.0.0-alpha.7 (node 22.9.0)`), an unsupported verb
-  signposts the other, and `fux doctor` reports a node `fux` earlier on PATH.
+- **`foxx` names two binaries when both are installed globally.** `--version`
+  reports the runtime (`foxx 2.0.0-alpha.7 (node 22.9.0)`), an unsupported verb
+  signposts the other, and `foxx doctor` reports a node `foxx` earlier on PATH.
   ⚠ **Amended 2026-09-12 (Arpit): the global bin SHIPS.** This clause read
-  *"No global bin ships in the first npm release"* and `fux-engine`
+  *"No global bin ships in the first npm release"* and `foxx`
   **2.0.0-alpha.7 was published to npm on 2026-09-12 carrying
-  `bin: {"fux": "./fux.mjs"}`** — so the rule was already false when it was
+  `bin: {"foxx": "./foxx.mjs"}`** — so the rule was already false when it was
   read. Arpit ruled the bin stays rather than burning a version to remove it.
   ⚠ **`2.0.0` (2026-09-13) carries the same bin**, unchanged — the alpha line
   promoted, not re-decided.
   ✅ **All three mitigations now ship.** The clause was holding up the
-  `fux doctor` PATH row, deferred *because* nothing was going to shadow
-  Python's `fux`; that premise died with the clause and the row **landed the
-  same day** — `doctor._fux_on_path`, a `warn` that names the resolved path and
-  points at `fux --version`. It **reads the launcher and never executes it**:
+  `foxx doctor` PATH row, deferred *because* nothing was going to shadow
+  Python's `foxx`; that premise died with the clause and the row **landed the
+  same day** — `doctor._foxx_on_path`, a `warn` that names the resolved path and
+  points at `foxx --version`. It **reads the launcher and never executes it**:
   doctor does not run a binary the environment chose for it. Registered in
   [SR-DOCTOR](0152_doctor.md) §2.
 
   ⚠ **Amended 2026-09-14 (W-159): "reads the shim's SHEBANG" was the Unix
   half of the rule, stated as the whole of it.** npm writes no shebang on
-  Windows — it writes a `fux.cmd` whose body names `node` — so the sentence
+  Windows — it writes a `foxx.cmd` whose body names `node` — so the sentence
   described a mechanism that is absent on the platform where two globally
-  installed `fux` binaries are most likely. `_is_node_shim` reads both shapes.
+  installed `foxx` binaries are most likely. `_is_node_shim` reads both shapes.
 
   **The row covers Windows, macOS and Linux.** W-159 was filed believing it
   could not fire on Windows, on the evidence of a test skipped there. **That
   reading was wrong, and the correction is the finding**: `shutil.which` honours
-  PATHEXT, which is exactly how it resolves the `fux.cmd` npm installs. What
+  PATHEXT, which is exactly how it resolves the `foxx.cmd` npm installs. What
   could not be built on Windows was the *test's* extensionless shim — a fixture
   defect read back as a claim about the code it could not reach. The fixture is
   platform-shaped now and the skip is gone.
@@ -1295,13 +1295,13 @@ decision 1's `round(9)` (this fixture's `n = 3` is one of the inputs where
   read whatever `which` returned as text with `errors="replace"` and asked
   whether `node` appeared in the first 512 bytes. **A Windows console script is
   a `.exe`** — a small binary launcher — and three letters occurring by chance in
-  its bytes would have told someone their working Python `fux` was the Node
+  its bytes would have told someone their working Python `foxx` was the Node
   reader and only reads. A compiled binary is not a shim and is no longer read;
   `tests/test_doctor.py::test_a_compiled_launcher_is_never_read_as_text` pins it.
 
   ⚠ **`_is_node_shim` is split out so it can be tested on EVERY platform.**
-  Neither end-to-end shape is reachable on both — `which('fux')` finds
-  `fux.cmd` only on Windows and an extensionless `fux` only on Unix — so the
+  Neither end-to-end shape is reachable on both — `which('foxx')` finds
+  `foxx.cmd` only on Windows and an extensionless `foxx` only on Unix — so the
   row's own test exercises one shape per platform forever, and the half that was
   actually wrong would have stayed half-covered.
 - ✅ **The 47-file vendored tree is GONE as of 2026-09-12 — decisions 13-16
@@ -1309,13 +1309,13 @@ decision 1's `round(9)` (this fixture's `n = 3` is one of the inputs where
   measurement that produced the ruling rather than rewritten; **it describes
   what shipped until that day and is not a description of the current state.**
   What a consumer's tree holds now is **four files, 244 KB** in shape A
-  (`fux.mjs` · `package.json` · `mcp-tools.json` · `README.md`) or **one** in
-  shape C, and `fux setup` **prunes** whatever an older engine left behind.
+  (`foxx.mjs` · `package.json` · `mcp-tools.json` · `README.md`) or **one** in
+  shape C, and `foxx setup` **prunes** whatever an older engine left behind.
 - - **The vendored reader is 47 files / 336 KB** as of 2026-09-12, against the
   37 files / 196 KB W-107 measured before the config readers and the graph
   walk landed. ⚠ **Still ~3 % of this repo's 9.6 MB index and still smaller
-  than `.fux/decoders/`**, so R2's argument survives its own numbers — but a
-  consumer's `git status` now shows 47 new files after `fux setup`, and every
+  than `.foxx/decoders/`**, so R2's argument survives its own numbers — but a
+  consumer's `git status` now shows 47 new files after `foxx setup`, and every
   version bump re-diffs them. `_packaged_node_files` walks the directory, so
   nothing had to be updated for the new modules to ship; **that is also why
   nobody would have noticed the growth.**
@@ -1335,7 +1335,7 @@ decision 1's `round(9)` (this fixture's `n = 3` is one of the inputs where
   ANSWERS.
 - **The arm covers six surfaces since 2026-09-12, and it covered one before.**
   `find` and `ask` · `explain`/`graph`/`path` as whole parsed payloads ·
-  the MCP server over a real stdio session · `fux.api` against
+  the MCP server over a real stdio session · `foxx.api` against
   `node/src/index.mjs` · **the published bundle against the module tree**.
   Every one of the three defects in decisions 9-12 lived
   on a surface the arm did not reach, and each was found on the first run after
@@ -1344,17 +1344,17 @@ decision 1's `round(9)` (this fixture's `n = 3` is one of the inputs where
   declared out of scope, decision 25, not a gap the arm should pretend to close.
 - **The arm is green under a pre-registration that names its corpus** (W-252, 2026-10-04):
   [PRE-REG-NODE-3](../work/regression/2026-10-04-node-arm-2/PRE-REGISTRATION.md) fixes
-  `fux-lab` `rung-01000` and `rung-10000` (lab `ed46bfef`, rung heads `b73348d5` and
+  `foxx-lab` `rung-01000` and `rung-10000` (lab `ed46bfef`, rung heads `b73348d5` and
   `cac5699c`), re-ingested to index v7 in throwaway copies, and the
   [run](../work/regression/2026-10-04-node-arm-2/report.md) found 0 discordant of 801 on
   every pass and identical graph digests ([verdict](../work/regression/2026-10-04-node-arm-2/VERDICT.md),
   `informed`: parity, not quality). ⚠ **This sentence used to say the arm could not be
-  called green because "PRE-REGISTRATION-NODE §4 names `fux-playground`".** That was true of
+  called green because "PRE-REGISTRATION-NODE §4 names `foxx-playground`".** That was true of
   PRE-REGISTRATION-NODE only; PRE-REG-NODE-2 (2026-09-12) had already moved the corpora to
   the lab, so the premise was stale, and what the new document actually fixes is the index
   version, the six surfaces and the declared out-of-scope list.
-- **`node/src/overlay.mjs` (W-307 phase 3, [SR-WORKTREES](0167_worktrees.md)) — a NARROWED twin.** Node reads the overlay Python built — the stat manifest and the cache under `.fux/runtime/overlay/` — re-verifies every file they name by stat and hash, and folds the cached records into the scan loop; it cannot extract, so it cannot build one. An edit Python has not built a record for is declared on stderr and Node answers from the committed index; a file created since Python's last walk is not seen until a Python question has run. `tests/query/test_overlay_node_twin.py` holds both readers equal over a built overlay.
-- **`node/src/pending.mjs` (W-307 phase 4, [SR-WORKTREES](0167_worktrees.md)) — a NARROWED twin.** Node reads the caches Python's lane left under `.fux/runtime/overlay/pending/` (the manifest, the built records and `who.json`), re-verifies them against this checkout's index and scores with the same scan, so `ask --json`, `ask` and `fux_search` print the same `pending` entries. It has no register and cannot build a record: it shows the worktrees Python's last question found, and a worktree or file Python has not seen is not shown until a Python question has run. `--no-pending` is parsed. `tests/query/test_pending_node_twin.py` holds both readers equal.
+- **`node/src/overlay.mjs` (W-307 phase 3, [SR-WORKTREES](0167_worktrees.md)) — a NARROWED twin.** Node reads the overlay Python built — the stat manifest and the cache under `.foxx/runtime/overlay/` — re-verifies every file they name by stat and hash, and folds the cached records into the scan loop; it cannot extract, so it cannot build one. An edit Python has not built a record for is declared on stderr and Node answers from the committed index; a file created since Python's last walk is not seen until a Python question has run. `tests/query/test_overlay_node_twin.py` holds both readers equal over a built overlay.
+- **`node/src/pending.mjs` (W-307 phase 4, [SR-WORKTREES](0167_worktrees.md)) — a NARROWED twin.** Node reads the caches Python's lane left under `.foxx/runtime/overlay/pending/` (the manifest, the built records and `who.json`), re-verifies them against this checkout's index and scores with the same scan, so `ask --json`, `ask` and `foxx_search` print the same `pending` entries. It has no register and cannot build a record: it shows the worktrees Python's last question found, and a worktree or file Python has not seen is not shown until a Python question has run. `--no-pending` is parsed. `tests/query/test_pending_node_twin.py` holds both readers equal.
 
 ### Alternatives
 
@@ -1371,9 +1371,9 @@ decision 1's `round(9)` (this fixture's `n = 3` is one of the inputs where
   makes two implementations safe.
 
 ⚠ **Unchanged by W-220 (2026-09-23), and touched here only because the register
-says so.** That change edited one thing in `src/fux/store/fuxdir.py`: the
+says so.** That change edited one thing in `src/foxx/store/foxxdir.py`: the
 `runtime` kind's description string, which gained `runtime/inspect/`
-([SR-DOTFUX](0102_fux-directory.md); [SR-INSPECT](0156_inspect.md)).
+([SR-DOTFOXX](0102_foxx-directory.md); [SR-INSPECT](0156_inspect.md)).
 **It does not reach this record's claim on that file.**
 
 ## References
@@ -1388,13 +1388,13 @@ says so.** That change edited one thing in `src/fux/store/fuxdir.py`: the
   — decisions 15 and 16, measured across npm / pnpm / yarn 1 / bun. **A surface
   capture**, so no classification and no per-query rows; Yarn Berry is named as
   unmeasured in its §4
-- [`src/fux/store/nodebundle.py`](../src/fux/store/nodebundle.py) — the
+- [`src/foxx/store/nodebundle.py`](../src/foxx/store/nodebundle.py) — the
   bundler · [`packages/layer_hook.py`](../packages/layer_hook.py) — the wheels' build hook ·
   [`tests/test_node_bundle.py`](../tests/test_node_bundle.py) — equal
   ANSWERS, not equal bytes · [`tests/test_setup_workspace.py`](../tests/test_setup_workspace.py)
   — the detection table and the manifest diff
 - [`2026-09-12-yarn-berry-probe`](../work/regression/2026-09-12-yarn-berry-probe/report.md)
-  — decision 15's second probe: Berry links `.fux/node`, and `nodeLinker`
+  — decision 15's second probe: Berry links `.foxx/node`, and `nodeLinker`
   decides the shape. **A surface capture**, so no classification and no
   per-query rows
 - **W-149 is CLOSED** (2026-09-12) — decisions 13-16's build item. Its outcome
@@ -1407,7 +1407,7 @@ says so.** That change edited one thing in `src/fux/store/fuxdir.py`: the
   workspaces <https://pnpm.io/workspaces> · Yarn workspaces
   <https://yarnpkg.com/features/workspaces> · Bun workspaces
   <https://bun.com/docs/install/workspaces>
-- [SR-RANKING](0111_ranking.md) decision 8a · [SR-DOTFUX](0102_fux-directory.md) · [SR-MCP](0136_mcp.md) · [SR-URL-FRESHNESS](0147_url-freshness.md)
+- [SR-RANKING](0111_ranking.md) decision 8a · [SR-DOTFOXX](0102_foxx-directory.md) · [SR-MCP](0136_mcp.md) · [SR-URL-FRESHNESS](0147_url-freshness.md)
 - RFC 7693 (BLAKE2) <https://www.rfc-editor.org/rfc/rfc7693>
 - UAX #29, text segmentation <http://www.unicode.org/reports/tr29/>
 - Cormack, Clarke & Buettcher, *Reciprocal rank fusion*, SIGIR 2009

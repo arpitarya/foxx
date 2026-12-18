@@ -24,9 +24,9 @@ scratch directory, agrees on every manifest and every index root. So in place
 cost nothing in fidelity, and the rungs' git history survives.
 
 Before the run, `rung-01000` held an uncommitted Node reader bundle
-(`.fux/node/`) left over from alpha.2. The alpha.3 re-ingest rewrote it, and it
+(`.foxx/node/`) left over from alpha.2. The alpha.3 re-ingest rewrote it, and it
 is committed in that rung's index commit. Every rung also carries an untracked
-`fux.toml`, byte-identical across all eight. The run left those files as they
+`foxx.toml`, byte-identical across all eight. The run left those files as they
 were.
 
 ## 3 · What moved, and why

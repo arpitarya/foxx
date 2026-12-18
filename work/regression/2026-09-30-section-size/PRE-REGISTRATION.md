@@ -16,7 +16,7 @@ would write.
 
 ## 1 · What is measured
 
-For each rung of `~/my_programs/fux-lab/corpora/golden/` (seed, 100, 200, 500,
+For each rung of `~/my_programs/foxx-lab/corpora/golden/` (seed, 100, 200, 500,
 1 000, 2 000, 5 000, 10 000), with [`tools/section-size/measure.py`](../../../tools/section-size/measure.py):
 
 - **documents**: the records in the rung's committed index;
@@ -27,7 +27,7 @@ For each rung of `~/my_programs/fux-lab/corpora/golden/` (seed, 100, 200, 500,
 - **section-plane bytes**: the canonical encoding of every section record, plus
   one header line per non-empty section shard, sharded by the parent's id
   (decision 4), and the added `nsec` property on each multi-section document;
-- **doc-plane bytes**: the rung's committed `.fux/index/??.jsonl`, summed exactly
+- **doc-plane bytes**: the rung's committed `.foxx/index/??.jsonl`, summed exactly
   (not `du`);
 - **the largest single file** in either plane;
 - **zlib level 6 bytes** of both planes, as a stand-in for git's pack cost

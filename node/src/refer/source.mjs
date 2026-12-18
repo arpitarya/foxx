@@ -1,9 +1,9 @@
 /** Where a document's bytes come from — **the local checkout, and nothing
- *  else.** Twin of the `GIT` and `PKG` halves of `src/fux/acquire/source.py`.
+ *  else.** Twin of the `GIT` and `PKG` halves of `src/foxx/acquire/source.py`.
  *
  * 🔴 **Node never fetches, and this module is where that is enforced.** It
  * imports no transport and has no fetcher seam to inject one through. A `url:`
- * document reads `.fux/acquired/` if the blob is retained, and otherwise the
+ * document reads `.foxx/acquired/` if the blob is retained, and otherwise the
  * caller falls back to `source: "index"`.
  *
  * ⚠ **The pipe ruling does not reach here, and the reason is that Node does
@@ -54,7 +54,7 @@ function realOrSelf(path) {
 /** THE containment function — twin of `source.py::contain`: `base/rel` with
  *  `..` collapsed and links resolved, or `null` when it lands outside `base`.
  *  🔴 `relative`, not `startsWith(base + "/")` — the separator is `\` on
- *  Windows (the defect `fux_passage` once had). */
+ *  Windows (the defect `foxx_passage` once had). */
 export function contain(base, rel) {
   const anchor = realOrSelf(resolvePath(base));
   const target = realOrSelf(resolvePath(anchor, rel));
@@ -74,12 +74,12 @@ export function readLocal(root, relPath) {
   return [raw, contentSha(raw)];
 }
 
-/** The retained bytes for a URL, from `.fux/acquired/`, or `null`.
+/** The retained bytes for a URL, from `.foxx/acquired/`, or `null`.
  *  NOT rebuildable — only re-acquirable, and only while the source still
- *  exists, which is why the acquired plane has its own kind in `.fux/`. */
+ *  exists, which is why the acquired plane has its own kind in `.foxx/`. */
 export function fromAcquired(root, sha) {
   const path = join(
-    root, fixed("fuxdir", "dir"), fixed("acquired", "dir"), fixed("acquired", "objects_dir"),
+    root, fixed("foxxdir", "dir"), fixed("acquired", "dir"), fixed("acquired", "objects_dir"),
     sha.slice(0, fixed("radix", "hex_digits_per_byte")), sha,
   );
   for (const candidate of [path, path + ".md", path + ".txt", path + ".html"]) {

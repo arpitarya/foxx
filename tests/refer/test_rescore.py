@@ -7,14 +7,14 @@ import ast
 import inspect
 import sys
 
-from fux.text.chunk import Passage, chunk
-from fux.refer._rescore import rescore
+from foxx.text.chunk import Passage, chunk
+from foxx.refer._rescore import rescore
 
-# `fux.refer` re-exports the `rescore` *function*, which shadows the submodule
+# `foxx.refer` re-exports the `rescore` *function*, which shadows the submodule
 # of the same name on the package, so the module is taken from the registry.
-import fux.refer._rescore  # noqa: E402  (imported for the registry entry below)
+import foxx.refer._rescore  # noqa: E402  (imported for the registry entry below)
 
-rescore_mod = sys.modules["fux.refer._rescore"]
+rescore_mod = sys.modules["foxx.refer._rescore"]
 
 
 def _doc(text: str):
@@ -62,7 +62,7 @@ def test_it_reuses_the_index_scorer_rather_than_defining_a_second():
     """Two scorers is how the index and the refer plane end up disagreeing
     about what 'relevant' means — and the disagreement shows up as an answer
     whose top citation is not from the top document."""
-    from fux.query import bm25f
+    from foxx.query import bm25f
 
     # Identity, not a string match: this is the actual property — the passage
     # scorer and the index scorer are the same function object.

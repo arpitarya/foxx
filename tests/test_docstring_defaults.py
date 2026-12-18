@@ -47,7 +47,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-SRC = ROOT / "src" / "fux"
+SRC = ROOT / "src" / "foxx"
 
 #: A default **claimed** in a docstring. The word `default` is required, and
 #: that requirement is the whole design.
@@ -68,7 +68,7 @@ SRC = ROOT / "src" / "fux"
 #: say it is a claim.
 #:
 #: ⚠ **Stated limit:** a default described in free prose — *"the default is
-#: `.fux/fetchers/http.py`"* — is not matched. Matching it means parsing
+#: `.foxx/fetchers/http.py`"* — is not matched. Matching it means parsing
 #: English, and a checker that half-parses English fails on a comma.
 _PATTERNS = (
     # `key = value` … default    (the word within a short window after it)

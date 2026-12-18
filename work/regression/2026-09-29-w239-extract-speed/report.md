@@ -13,21 +13,21 @@ timestamp: 2026-09-29T00:00:00Z
 
 **A latency run, not a ranking run.** No golden question, key or score is
 involved. The change is required to leave every committed byte unchanged, and
-the equality check is a sha-256 over `.fux/index/` after a full ingest. It is
+the equality check is a sha-256 over `.foxx/index/` after a full ingest. It is
 **not a paired run** in SR-RS decision 22's sense (nothing is scored), and it
 files **no per-query rows** (there are no queries).
 
-- **Machine:** macOS, 10 cores, Python 3.14.3 (`fux`'s own `.venv`). The
+- **Machine:** macOS, 10 cores, Python 3.14.3 (`foxx`'s own `.venv`). The
   machine was shared with at least one other session: load average was 5.9–7.7
   during the first "before" runs and 2.2–2.6 afterwards. **That is why the
   10 000 pair was re-run back to back**, and only that pair is quoted as the
   speed-up.
 - **Before:** `HEAD` = `0980e962`'s `src/`, extracted with `git archive` and run
   with `PYTHONPATH`. **After:** the same tree plus the W-239 change.
-- **Corpora:** scratch copies of `fux-lab/corpora/golden-gen2/rung-01000` and
-  `rung-10000` under `fux-lab/scratch/w239/`, each given **this repo's
-  `.fux/identifiers.toml` (103 families)**, as the item requires. `fux doctor
-  --fix` was run on the copies, because the rungs' `fux.toml` predates keys the
+- **Corpora:** scratch copies of `foxx-lab/corpora/golden-gen2/rung-01000` and
+  `rung-10000` under `foxx-lab/scratch/w239/`, each given **this repo's
+  `.foxx/identifiers.toml` (103 families)**, as the item requires. `foxx doctor
+  --fix` was run on the copies, because the rungs' `foxx.toml` predates keys the
   current engine requires. The kept rungs were not touched.
 - **Harness:** `evidence/phase_times.py` calls `ingest.run(full=True)` in
   process and times each progress phase with `perf_counter`. It is measurement
@@ -71,7 +71,7 @@ excluded), using the repo's 103 families:
 ## Reproduce
 
 ```bash
-L=~/my_programs/fux-lab/scratch/w239      # the scratch rung copies
+L=~/my_programs/foxx-lab/scratch/w239      # the scratch rung copies
 E=work/regression/2026-09-29-w239-extract-speed/evidence
 S=$(mktemp -d); git archive 0980e962 src | tar -x -C $S
 PYTHONPATH=$S/src .venv/bin/python $E/phase_times.py $L/rung-10000   # before

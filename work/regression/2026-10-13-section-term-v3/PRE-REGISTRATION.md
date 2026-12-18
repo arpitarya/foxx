@@ -95,19 +95,19 @@ reader can weigh it.
    `rung-00100` is built at the seed's own size, generation 5's ruling applied
    again. Its own run directory files it.
 2. **The base:** a `cp -a` of generation 6's `rung-01000` to
-   `fux-lab/arms/runs/s7-base/rung-01000`; `fux doctor --fix` with the pinned
-   engine (every key it writes is recorded); `fux.toml [index] section_records
-   = true`; `fux ingest --full`.
-3. **The arms:** `fux-lab/arms/runs/s7/sw-<λ>/rung-01000` for λ ∈ {0.0, 0.5,
+   `foxx-lab/arms/runs/s7-base/rung-01000`; `foxx doctor --fix` with the pinned
+   engine (every key it writes is recorded); `foxx.toml [index] section_records
+   = true`; `foxx ingest --full`.
+3. **The arms:** `foxx-lab/arms/runs/s7/sw-<λ>/rung-01000` for λ ∈ {0.0, 0.5,
    1.0}, each a `cp -a` of the base; `diff -r` shows only the `section_weight`
    line.
 4. **G0's before-copy:** a `cp -a` of the same generation-6 `rung-01000` to
-   `fux-lab/arms/runs/s7-pre/rung-01000`, `fux ingest --full` with the
+   `foxx-lab/arms/runs/s7-pre/rung-01000`, `foxx ingest --full` with the
    pre-section engine (`main` at `dca6aaa4`, in its own worktree and venv).
 5. **Capture:** `tools/quality-controls/golden_run.py --rung rung-01000
-   --tree <copy> --sets 7-claude --arm sw-<λ> --engine-commit <pinned> --fux
+   --tree <copy> --sets 7-claude --arm sw-<λ> --engine-commit <pinned> --foxx
    <pinned>` per arm, unchanged; and once on the before-copy with
-   `--engine-commit dca6aaa4 --fux <main's fux>`.
+   `--engine-commit dca6aaa4 --foxx <main's foxx>`.
 6. **Gates**, before any score: `g0.py` on the two `0.0` captures, `g3.py`
    over the three arms, `g4.py` on the `sw-1.0` copy, W-236's `g1.py` on a
    `--full` copy of generation 6's **`rung-10000`** ingested by the pinned

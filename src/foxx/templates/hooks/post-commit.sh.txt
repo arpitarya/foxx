@@ -1,0 +1,2 @@
+
+foxx ingest --spawn-runner || { echo "foxx: the background re-index did not start (exit $?) - run 'foxx doctor'" >&2; exit 0; }

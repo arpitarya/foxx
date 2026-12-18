@@ -34,7 +34,7 @@ The ladder agreed with itself perfectly, and was wrong.
 
 | check | result |
 |---|---|
-| all eight rungs present in `fux-lab` | ✅ |
+| all eight rungs present in `foxx-lab` | ✅ |
 | every document on disk matches its manifest | ✅ 0 drifted, 0 missing of 18 820 |
 | nesting, rung N-1 ⊂ rung N | ✅ all seven steps |
 | `ladder_check.py` | ✅ *"8 rungs, manifests consistent and nesting verified"* |
@@ -72,14 +72,14 @@ for `ext/`, and editing them would have destroyed the one check worth making.
 
 | rung | documents | archived | superseded | `mtime` | `ask` | index format | seed files skipped |
 |---|---:|---:|---:|---:|---:|---|---:|
-| `rung-seed` | 20 | 5 | 4 | 20 / 20 | 3 results | `fux.index.v3` | 0 |
-| `rung-00100` | 100 | 13 | 12 | 100 / 100 | 3 results | `fux.index.v3` | 0 |
-| `rung-00200` | 200 | 23 | 22 | 200 / 200 | 3 results | `fux.index.v3` | 0 |
-| `rung-00500` | 500 | 53 | 52 | 500 / 500 | 3 results | `fux.index.v3` | 0 |
-| `rung-01000` | 1 000 | 103 | 102 | 1 000 / 1 000 | 3 results | `fux.index.v3` | 0 |
-| `rung-02000` | 2 000 | 203 | 202 | 2 000 / 2 000 | 3 results | `fux.index.v3` | 0 |
-| `rung-05000` | 5 000 | 503 | 502 | 5 000 / 5 000 | 3 results | `fux.index.v3` | 0 |
-| `rung-10000` | 10 000 | 1 003 | 1 002 | 10 000 / 10 000 | 3 results | `fux.index.v3` | 0 |
+| `rung-seed` | 20 | 5 | 4 | 20 / 20 | 3 results | `foxx.index.v3` | 0 |
+| `rung-00100` | 100 | 13 | 12 | 100 / 100 | 3 results | `foxx.index.v3` | 0 |
+| `rung-00200` | 200 | 23 | 22 | 200 / 200 | 3 results | `foxx.index.v3` | 0 |
+| `rung-00500` | 500 | 53 | 52 | 500 / 500 | 3 results | `foxx.index.v3` | 0 |
+| `rung-01000` | 1 000 | 103 | 102 | 1 000 / 1 000 | 3 results | `foxx.index.v3` | 0 |
+| `rung-02000` | 2 000 | 203 | 202 | 2 000 / 2 000 | 3 results | `foxx.index.v3` | 0 |
+| `rung-05000` | 5 000 | 503 | 502 | 5 000 / 5 000 | 3 results | `foxx.index.v3` | 0 |
+| `rung-10000` | 10 000 | 1 003 | 1 002 | 10 000 / 10 000 | 3 results | `foxx.index.v3` | 0 |
 
 **Every count is identical to 2026-09-12's** — the coverage files differ by zero
 lines. Declarations, archived-ness and supersession are properties of *which*
@@ -172,7 +172,7 @@ Shipped in this change:
 ./.venv/bin/python -m pytest -q tests/test_golden_ladder_seed.py
 ./.venv/bin/python tools/differential/ladder_check.py
 
-# the rebuild itself — needs ~/my_programs/fux-lab, ~26 min for all eight
+# the rebuild itself — needs ~/my_programs/foxx-lab, ~26 min for all eight
 ./.venv/bin/python work/regression/2026-09-15-ladder-seed-refresh/evidence/rebuild.py
 ```
 

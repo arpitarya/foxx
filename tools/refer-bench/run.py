@@ -9,7 +9,7 @@ constants below are copied from it and are not to be edited to make a run pass.
 
 Everything except a real corporate network. A `http.server` on `127.0.0.1`
 serves ten documents; the engine reaches them through **the consumer fetcher
-`fux setup` generates** (`.fux/fetchers/http.py`), so the measured path is the
+`foxx setup` generates** (`.foxx/fetchers/http.py`), so the measured path is the
 shipped one: socket, HTTP, the consumer's file, `urlsrc.sanitize`, the sha
 comparison, chunking, re-scoring and assembly.
 
@@ -26,7 +26,7 @@ The plane has two caches and they are not the same thing:
 | keyed by | `(loc, sha)` — content address | `loc` alone |
 | served | only when the sha is already known correct | before the sha is confirmed |
 
-**Cold** is a fresh `ARC` and an empty `.fux/runtime/fetch-cache/`, in a
+**Cold** is a fresh `ARC` and an empty `.foxx/runtime/fetch-cache/`, in a
 process that has already imported the engine — interpreter start-up is
 excluded, because the prediction is about a query on a running agent's path.
 **Warm** is the immediately following identical call. Cold first, in the same
@@ -39,7 +39,7 @@ arm: `local` 0 ms (the engine's own floor), **`internal` 100 ms — the judged
 arm**, `slow` 500 ms (a rate-limited or distant source).
 
 **The plane fetches serially.** `refer()` loops over candidates and there is no
-concurrency in `src/fux/refer/`; paper §8's P4 says "(k=10, parallel)" and that
+concurrency in `src/foxx/refer/`; paper §8's P4 says "(k=10, parallel)" and that
 parallelism is not built. The pre-registration says so in advance, so a cold
 number linear in `k x delay` is a known property rather than a surprise.
 
@@ -66,11 +66,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
-from fux.acquire import urlsrc  # noqa: E402
-from fux.refer import Policy, refer  # noqa: E402
-from fux.refer.arc import ARC  # noqa: E402
-from fux.acquire.freshness import ALWAYS  # noqa: E402
-from fux.store import read_index  # noqa: E402
+from foxx.acquire import urlsrc  # noqa: E402
+from foxx.refer import Policy, refer  # noqa: E402
+from foxx.refer.arc import ARC  # noqa: E402
+from foxx.acquire.freshness import ALWAYS  # noqa: E402
+from foxx.store import read_index  # noqa: E402
 
 #: The pre-registered bars. Do not edit these to make a run pass.
 R4_COLD_BUDGET_S = 3.0
@@ -86,8 +86,8 @@ ARMS = {"local": 0.0, "internal": 0.100, "slow": 0.500}
 #: measuring eviction rather than a warm path.
 ARC_BYTES = 8 * 1024 * 1024
 
-_LOCAL_FUX = ROOT / ".venv" / "bin" / "fux"
-FUX = str(_LOCAL_FUX) if _LOCAL_FUX.exists() else (shutil.which("fux") or str(_LOCAL_FUX))
+_LOCAL_FOXX = ROOT / ".venv" / "bin" / "foxx"
+FOXX = str(_LOCAL_FOXX) if _LOCAL_FOXX.exists() else (shutil.which("foxx") or str(_LOCAL_FOXX))
 
 QUERY = "rollout policy for the storage compaction service during a region failover"
 
@@ -177,18 +177,18 @@ def build_repo(directory: Path, port: int) -> Path:
     """A repo whose corpus is ten URL documents on the mock server."""
     directory.mkdir(parents=True, exist_ok=True)
     _run(["git", "init", "-q"], directory)
-    _run([FUX, "setup"], directory)
+    _run([FOXX, "setup"], directory)
 
     urls = "\n".join(f"http://127.0.0.1:{port}/doc-{i}" for i in range(K))
-    (directory / ".fux" / "sources" / "urls").write_text(
+    (directory / ".foxx" / "sources" / "urls").write_text(
         "# R4 bench corpus — the mock server\n" + urls + "\n", encoding="utf-8"
     )
     # `meta = "plain"`: the bench needs to read what it cited, and these are
     # localhost fixtures with no ACL to mismatch. ex-L5's default is untouched.
-    (directory / "fux.toml").write_text(
+    (directory / "foxx.toml").write_text(
         '[sources]\n\n[sources.url]\nmeta = "plain"\n', encoding="utf-8"
     )
-    _run([FUX, "update"], directory)  # W-63: `--refresh-urls` retired into this
+    _run([FOXX, "update"], directory)  # W-63: `--refresh-urls` retired into this
     return directory
 
 
@@ -222,7 +222,7 @@ def _p95(samples: list[float]) -> float:
 def measure_arm(root: Path, candidates, fetcher, arm: str, delay: float, pairs: int) -> dict:
     _Handler.delay = delay
     policy = Policy(mode=ALWAYS, cache_ttl_seconds=300)
-    cache_dir = root / ".fux" / "runtime" / "fetch-cache"
+    cache_dir = root / ".foxx" / "runtime" / "fetch-cache"
 
     cold, warm = [], []
     for _ in range(pairs):
@@ -288,7 +288,7 @@ def main(argv=None) -> int:
             # broken bench that runs in 1.3 ms and reports a comfortable pass.
             # The `verdict_labels_on_last_cold_call` field exists because that
             # is exactly what happened the first time this was run.
-            fetcher = urlsrc.load_fetcher(root, ".fux/fetchers/http.py").fetch
+            fetcher = urlsrc.load_fetcher(root, ".foxx/fetchers/http.py").fetch
 
             rows = []
             for arm in args.arms:
@@ -305,7 +305,7 @@ def main(argv=None) -> int:
     judged = next((r for r in rows if r["judged"]), None)
     report = {
         "engine_sha": _engine_sha(),
-        "fux": FUX,
+        "foxx": FOXX,
         "python": sys.version.split()[0],
         "platform": f"{os.uname().sysname} {os.uname().release} {os.uname().machine}",
         "pre_registration": "tools/refer-bench/PRE-REGISTRATION.md",

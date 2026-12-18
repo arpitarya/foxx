@@ -3,7 +3,7 @@ the *only* place the record states its metadata.
 
 Three failure classes are checked here, and each one has been paid for:
 
-1. **An unquoted value containing `: `.** `fux`'s own parser is permissive by
+1. **An unquoted value containing `: `.** `foxx`'s own parser is permissive by
    design (OKF §9) and read it happily; strict YAML — which is what GitHub,
    editors and every static-site generator use — refused the whole block. A
    record whose metadata is invisible to every tool but this one is broken even
@@ -24,7 +24,7 @@ what is true now; a correction appended under a false sentence leaves the false
 sentence in place, and an agent reading top-down acts on the first answer it
 finds.
 
-**No PyYAML** — the runtime is stdlib-only and this uses `fux.frontmatter`'s own
+**No PyYAML** — the runtime is stdlib-only and this uses `foxx.frontmatter`'s own
 definition of what must be quoted, which is the same rule its serializer
 applies.
 """
@@ -40,7 +40,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from fux import frontmatter as fm  # noqa: E402
+from foxx import frontmatter as fm  # noqa: E402
 
 RECORD_DIR = ROOT / "records"
 
@@ -134,7 +134,7 @@ def meta_of(path: Path) -> dict:
 def test_values_that_need_quoting_are_quoted(path: Path) -> None:
     """The break that made a record invisible to every tool but this one.
 
-    `fux.frontmatter._NEEDS_QUOTE_RE` is the project's own definition of a
+    `foxx.frontmatter._NEEDS_QUOTE_RE` is the project's own definition of a
     value its serializer would have to quote. A value on disk that matches it
     and is *not* quoted is exactly the case strict YAML rejects.
     """

@@ -8,27 +8,27 @@ own output tests nothing, and TREC's discipline (independent assessors,
 never the system under test) is the reason that rule exists.
 
 **This run's goldens were written by the agent, at Arpit's direct
-instruction, after the fux-playground redesign made "wait for a human to
+instruction, after the foxx-playground redesign made "wait for a human to
 write ~50 goldens" a plan with no corpus to write them against.** That is a
 real deviation from the written rule, and it is recorded here rather than
 left for a future reader to assume the rule was followed.
 
 **Why it is a smaller deviation than it could have been:** the goldens are
-not derived from what `fux` returned. They are derived from what the
+not derived from what `foxx` returned. They are derived from what the
 **generator planted** — a fact fixed in code (`make_graph_corpus.py`,
-`planted.json`) before any `fux` command ran against the corpus. The
+`planted.json`) before any `foxx` command ran against the corpus. The
 independence TREC's rule protects is independence from the *system under
 test's judgment of relevance* — not independence from any agent. Here, the
 "assessor" (this agent) decided the ground truth by constructing it, the
 same way the original playground and acme corpora were built by whoever
 wrote their generators. The construction and the check are genuinely
-different steps: `fux explain`/`fux path` were run once, before the goldens
+different steps: `foxx explain`/`foxx path` were run once, before the goldens
 file was finalized, **only to confirm the corpus's own markdown links
 resolved into edges** — a bug was found and fixed this way (relative links
-one directory too deep) — never to ask "what does fux think the answer is."
+one directory too deep) — never to ask "what does foxx think the answer is."
 
 **What would make this untrustworthy, and is not what happened:** if the
-"expected" node in a `graph` golden had been chosen by running `fux graph`
+"expected" node in a `graph` golden had been chosen by running `foxx graph`
 first and copying whatever it returned. That was not done — `expect_node` in
 every planted golden is the document the generator explicitly wrote a
 `supersedes`/`predecessor`/`superseded by` sentence about, decided before the
@@ -42,7 +42,7 @@ the check this analysis cannot perform on itself.
 
 ## Why 24 goldens, not ~50
 
-fux-playground's contract calls for ~50 queries because its 10-document
+foxx-playground's contract calls for ~50 queries because its 10-document
 corpus is *entirely* hand-planted hazards — every query is load-bearing.
 This corpus's 66 documents are mostly **generic background** (12 ADRs, 5
 runbooks, 8 guides, and so on) generated to give the graph lane real noise to
@@ -54,14 +54,14 @@ match a number from a different corpus's contract.
 **What this does not cover, stated rather than left implicit:** goldens
 against the 59 generic (non-planted) documents. A regression in ranking over
 those documents would not be caught by this golden set. `tests_e2e/eval/relational`
-(the small 5-doc fixture, 11/11) and fux-playground, if regraded, are the
+(the small 5-doc fixture, 11/11) and foxx-playground, if regraded, are the
 other nets; this run does not replace either.
 
 ## Reproduce
 
 ```bash
-cd ~/my_programs/fux-lab/graph-acceptance
-./setup.sh              # generate -> fux setup -> ingest -> build
+cd ~/my_programs/foxx-lab/graph-acceptance
+./setup.sh              # generate -> foxx setup -> ingest -> build
 python3 check_graph.py  # PASS / FAIL and per-golden detail
 ```
 

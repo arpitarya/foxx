@@ -3,7 +3,7 @@
 [SR-TUNE](../../records/0135_tuning.md) decision 1 states the membership
 test for a tune key as something mechanical rather than a matter of taste:
 
-> **does changing this value change a byte in `.fux/index/`? yes -> not a tune
+> **does changing this value change a byte in `.foxx/index/`? yes -> not a tune
 > key**
 
 Field weights failed that test until 2026-08-23. `wlen` — BM25F's length
@@ -34,11 +34,11 @@ import dataclasses
 from l12_fixtures import scoring, template_tune, write_config
 import pytest
 
-from fux.derive import accel, build
-from fux.query import scan
-from fux.query.bm25f import Scoring, derive_wlen
+from foxx.derive import accel, build
+from foxx.query import scan
+from foxx.query.bm25f import Scoring, derive_wlen
 FIELD_WEIGHTS = template_tune().field_weights
-from fux.store import TF_FIELDS, iter_shard_paths, term_hash, write_index
+from foxx.store import TF_FIELDS, iter_shard_paths, term_hash, write_index
 
 HEADING = TF_FIELDS.index("heading")
 BODY = TF_FIELDS.index("body")
@@ -98,7 +98,7 @@ def _index_bytes(root) -> bytes:
 
 
 def _runtime_bytes(root) -> bytes:
-    from fux.derive import format as fmt
+    from foxx.derive import format as fmt
 
     directory = fmt.runtime_dir(root)
     return b"".join(
@@ -116,8 +116,8 @@ def _weights(heading: float) -> Scoring:
 
 def _order(root, weights):
     """Rank by hand at `weights` — the read path with one substitution."""
-    from fux.query.bm25f import score_record
-    from fux.query.scan import query_term_hashes, scan_candidates
+    from foxx.query.bm25f import score_record
+    from foxx.query.scan import query_term_hashes, scan_candidates
 
     hashes = query_term_hashes("rollback")
     candidates, df, _ = scan_candidates(root, hashes, scoring=scoring())
@@ -189,7 +189,7 @@ def test_derive_wlen_reads_the_committed_counts(corpus):
     Guards against the obvious regression: someone re-committing a
     pre-weighted number under a new name.
     """
-    from fux.store import read_index
+    from foxx.store import read_index
 
     for record in read_index(corpus).values():
         flen = record["flen"]

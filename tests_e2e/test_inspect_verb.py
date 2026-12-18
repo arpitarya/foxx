@@ -1,4 +1,4 @@
-"""`fux inspect` on a PLANTED corpus — each lens must name its plant and
+"""`foxx inspect` on a PLANTED corpus — each lens must name its plant and
 nothing else.
 
 ⚠ **Named `test_inspect_verb.py`, not `test_inspect.py`.** `tests/` already has
@@ -74,7 +74,7 @@ _SUBJECTS = (
 
 def _run(cwd: Path, *args: str, check: bool = True) -> subprocess.CompletedProcess:
     return subprocess.run(
-        [sys.executable, "-m", "fux.cli", *args],
+        [sys.executable, "-m", "foxx.cli", *args],
         cwd=cwd,
         capture_output=True,
         text=True,
@@ -84,8 +84,8 @@ def _run(cwd: Path, *args: str, check: bool = True) -> subprocess.CompletedProce
 
 
 def _planted(root: Path) -> None:
-    (root / "fux.toml").write_text("[sources]\n", encoding="utf-8")
-    dirs = root / ".fux" / "sources" / "dirs"
+    (root / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
+    dirs = root / ".foxx" / "sources" / "dirs"
     dirs.parent.mkdir(parents=True, exist_ok=True)
     write_dirs(root, "docs\n")
     (config_file(root, "pii")).write_text("", encoding="utf-8")
@@ -153,7 +153,7 @@ def planted(tmp_path):
     _planted(tmp_path)
     setup = _run(tmp_path, "setup", "--no-agents", "--no-hooks", check=False)
     assert setup.returncode == 0, setup.stderr
-    # `fux setup` writes `.fux/sources/dirs` write-if-missing; the plant above
+    # `foxx setup` writes `.foxx/sources/dirs` write-if-missing; the plant above
     # already wrote it, so the value under test is the planted one.
     ingest = _run(tmp_path, "ingest", check=False)
     assert ingest.returncode == 0, ingest.stderr
@@ -247,7 +247,7 @@ def test_the_length_lens_reports_a_percentile_for_every_field(planted):
 def test_inspect_leaves_git_status_clean(planted):
     """Decision 15's whole claim. `inspect` reads the index and adds nothing a
     consumer would have to decide whether to commit."""
-    _run(planted, "add", "-A", check=False)  # no-op: `fux add` is the SOURCES verb
+    _run(planted, "add", "-A", check=False)  # no-op: `foxx add` is the SOURCES verb
     subprocess.run(["git", "add", "-A"], cwd=planted, check=True, capture_output=True)
     subprocess.run(
         ["git", "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "planted"],
@@ -265,7 +265,7 @@ def test_inspect_leaves_git_status_clean(planted):
     after = subprocess.run(
         ["git", "status", "--porcelain"], cwd=planted, capture_output=True, text=True, check=True
     ).stdout
-    assert after == "", f"`fux inspect` dirtied the tree:\n{after}"
+    assert after == "", f"`foxx inspect` dirtied the tree:\n{after}"
 
 
 def test_the_report_is_byte_identical_twice(planted):
@@ -276,7 +276,7 @@ def test_the_report_is_byte_identical_twice(planted):
     assert second.returncode == 0, second.stderr
     assert first.stdout == second.stdout
 
-    written = (planted / ".fux" / "runtime" / "inspect" / "report.md").read_text(encoding="utf-8")
+    written = (planted / ".foxx" / "runtime" / "inspect" / "report.md").read_text(encoding="utf-8")
     assert written in first.stdout
 
 
@@ -291,7 +291,7 @@ def test_a_rebuilt_dictionary_produces_the_same_report(planted):
 
 
 def test_every_finding_printed_carries_a_lever(planted):
-    from fux.inspect.lenses import LEVERS
+    from foxx.inspect.lenses import LEVERS
 
     payload = _report(planted)
     for section in ("boilerplate", "findability", "duplication", "coverage", "graph"):
@@ -315,12 +315,12 @@ def test_the_floors_print_the_word_provisional(planted):
 
 def test_inspect_refuses_nothing_and_reports_when_there_is_no_index(tmp_path):
     subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True, capture_output=True)
-    (tmp_path / ".fux" / "config").mkdir(parents=True, exist_ok=True)
+    (tmp_path / ".foxx" / "config").mkdir(parents=True, exist_ok=True)
     (config_file(tmp_path, "pii")).write_text("", encoding="utf-8")
     write_config(tmp_path)
     result = _run(tmp_path, "inspect", check=False)
     assert result.returncode == 1
-    assert "fux ingest" in result.stderr
+    assert "foxx ingest" in result.stderr
 
 
 # --------------------------------------------------------------------------
@@ -338,8 +338,8 @@ def test_the_dictionary_never_names_a_value_pii_toml_redacts(tmp_path):
     to the body and to the frontmatter title both.
     """
     subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True, capture_output=True)
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
-    sources = tmp_path / ".fux" / "sources"
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
+    sources = tmp_path / ".foxx" / "sources"
     sources.mkdir(parents=True)
     write_dirs(tmp_path, "docs\n")
     (config_file(tmp_path, "pii")).write_text(
@@ -362,7 +362,7 @@ def test_the_dictionary_never_names_a_value_pii_toml_redacts(tmp_path):
     report = _run(tmp_path, "inspect", "--retrieval-sample", "0", check=False)
     assert report.returncode == 0, report.stderr
 
-    dictionary = (tmp_path / ".fux" / "runtime" / "inspect" / "dictionary.json").read_text(
+    dictionary = (tmp_path / ".foxx" / "runtime" / "inspect" / "dictionary.json").read_text(
         encoding="utf-8"
     )
     assert "hunter2zzz" not in dictionary, "the local dictionary named a redacted value"

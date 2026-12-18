@@ -3,14 +3,14 @@ type: Standing Record
 kind: law
 name: SR-LAW-2
 title: "SR-LAW-2 (0004) — L2 — $0, FOSS-only"
-description: "Why fux costs nothing and depends on nothing anyone must buy; the 2026-09-06 amendment that withdrew the zero-dependency guarantee while hardening the money clause; and the 2026-10-19 amendment that lets the committed repository, never the machine, choose an opt-in package."
+description: "Why foxx costs nothing and depends on nothing anyone must buy; the 2026-09-06 amendment that withdrew the zero-dependency guarantee while hardening the money clause; and the 2026-10-19 amendment that lets the committed repository, never the machine, choose an opt-in package."
 status: accepted
 date: 2026-10-19
 feature: the rationale, history and reopen-trigger of L2
 owns: []
 laws: [L2]
 timestamp: 2026-10-19T00:00:00Z
-content_sha: eac35f35d10869f869a0be50031a694a68c452fc8aff8354e4dded4d11743c27
+content_sha: 91d46415286ed3cb604c2ca60c9e555d32e819d43bad388f769548abe8534c9a
 ---
 
 # SR-LAW-2 — L2 — $0, FOSS-only
@@ -26,7 +26,7 @@ content_sha: eac35f35d10869f869a0be50031a694a68c452fc8aff8354e4dded4d11743c27
 > [SR-LAW-0](0002_LAW-0-authority.md) decisions 1 and 5, on Arpit's ruling of
 > 2026-09-06. ⚠ **`CLAUDE.md` is not the source any more**; amend the law here.
 
-**The one-line case.** Fux must never be a purchase order. A tool that needs procurement does not get installed in the corporation it was built for, and a tool that phones a paid API cannot promise the data stayed put.
+**The one-line case.** Foxx must never be a purchase order. A tool that needs procurement does not get installed in the corporation it was built for, and a tool that phones a paid API cannot promise the data stayed put.
 
 **The handle:** *`$0`, FOSS-only — OSI-approved licences, shipped packaged* — the one-line form from [SR-LAWS](0001_LAWS.md)'s
 table. ⚠ **A handle is not the law**; read the law in §2 below.
@@ -46,14 +46,14 @@ table. ⚠ **A handle is not the law**; read the law in §2 below.
 | paid dependencies | implied by `$0` | **explicit, and now the law's whole subject** |
 | third-party runtime deps | forbidden | **permitted, and shipped in the default install** |
 | stdlib-only core | required | **removed** |
-| optional extras tier | not contemplated | **declined — fux ships packaged** |
+| optional extras tier | not contemplated | **declined — foxx ships packaged** |
 | numpy/pandas/scipy in harnesses | banned outright | **permitted** |
 | the zero-dependency guarantee | *"the product's central promise"* | **withdrawn** |
 
 ⚠ **Three things the amendment traded away, named at the moment it was made.**
 
 1. **The trivially auditable supply chain is gone.** Half of the enterprise claim survives — FOSS-only still means nothing to buy and nothing to procure. The other half does not: an auditor now reads a dependency tree instead of confirming there isn't one.
-2. **[L4](0006_LAW-4-deterministic.md) lost its accidental co-guard.** Two laws used to stand between fux and an embedding model: L2 made one uninstallable, L4 kept it off the maintenance path. **Only L4 remains, and L4 governs the maintenance path alone.** A model at *query* time is now held off by [SR-RERANK](0138_rerank.md)'s cross-machine determinism refusal — **a decision, and decisions are what an SR is designed to supersede.**
+2. **[L4](0006_LAW-4-deterministic.md) lost its accidental co-guard.** Two laws used to stand between foxx and an embedding model: L2 made one uninstallable, L4 kept it off the maintenance path. **Only L4 remains, and L4 governs the maintenance path alone.** A model at *query* time is now held off by [SR-RERANK](0138_rerank.md)'s cross-machine determinism refusal — **a decision, and decisions are what an SR is designed to supersede.**
 3. **Byte-identity became conditional.** It was free while every path was stdlib pinned by `requires-python`. It is now a function of dependency resolution on the maintenance path.
 
 ⚠ **What the amendment does NOT do.** It does not authorize a model — L4 is untouched. It does not make convenience a reason to add a dependency. It does not retire hand-rolled code that works. And it does not close the consumer decoder seam, which stands on a better ground than L2 ever gave it.
@@ -62,10 +62,10 @@ table. ⚠ **A handle is not the law**; read the law in §2 below.
 
 **Arpit, 2026-10-18, in Cowork, on W-282 (closed — [the layer map](README.md), [SR-WORK-RELEASE](0063_WORK-release.md) d15) F1** — asked whether L2's *one install* permits a reader-only and a writer-only package, and shown the sentence this amendment adds: *"For first one, go with the recommendation."*
 
-- **What it permits:** `fux-reader` (search and answers) and `fux-writer` (ingest and maintenance) as separate installs beside `fux-engine`, which still installs everything.
+- **What it permits:** `foxx-reader` (search and answers) and `foxx-writer` (ingest and maintenance) as separate installs beside `foxx`, which still installs everything.
 - **What it keeps:** inside any one package, nothing is optional. A role package is complete for its role, so no capability inside it depends on what somebody chose at install time.
-- **What it costs, named now:** a reader-only machine cannot `ingest`, and that is now lawful. The "one install" promise holds for `fux-engine` alone.
-- ⚠ **Still refused:** an optional extra on any package, such as the `fux-reader[postgres]` that index-stores §8 sketched.
+- **What it costs, named now:** a reader-only machine cannot `ingest`, and that is now lawful. The "one install" promise holds for `foxx` alone.
+- ⚠ **Still refused:** an optional extra on any package, such as the `foxx-reader[postgres]` that index-stores §8 sketched.
 
 ### ⚠ The 2026-10-19 amendment — the repository chooses, never the machine
 
@@ -77,9 +77,9 @@ this"*. Recorded here as that ruling.
 
 | clause | before | after |
 |---|---|---|
-| what ships in every install | everything: all 17 decoders, both fetchers | **the engine only** — `fux-core`, `fux-reader`, `fux-writer`, `fux-engine`; Markdown and prose need nothing more |
-| an opt-in capability | refused outright — *"no 'install this for PDFs'"* | **permitted when the COMMITTED repository chooses it** in `.fux/config/plugins.toml` |
-| a capability that depends on what a machine has installed | refused | **still refused** — an undeclared package never runs, and a declared one that is missing or differs stops fux |
+| what ships in every install | everything: all 17 decoders, both fetchers | **the engine only** — `foxx-core`, `foxx-reader`, `foxx-writer`, `foxx`; Markdown and prose need nothing more |
+| an opt-in capability | refused outright — *"no 'install this for PDFs'"* | **permitted when the COMMITTED repository chooses it** in `.foxx/config/plugins.toml` |
+| a capability that depends on what a machine has installed | refused | **still refused** — an undeclared package never runs, and a declared one that is missing or differs stops foxx |
 | an optional *extra* (`pkg[x]`) | refused | **still refused** |
 
 - **What the old form bought:** one install, nothing to choose, and therefore nothing to
@@ -87,7 +87,7 @@ this"*. Recorded here as that ruling.
   indexes because they had installed different things — there was nothing to install
   differently.
 - **What this trades, named now:** a fresh clone needs `pip install` of the declared set
-  before `fux` reads its formats, and every consumer meets that once, on the upgrade. The
+  before `foxx` reads its formats, and every consumer meets that once, on the upgrade. The
   guarantee the old form gave for free is now carried by a mechanism —
   **declared, pinned, refused loudly** (SR-PLUGINS P3, P4, P13) — and none of the three
   may be relaxed to a warning, because a warning is how two machines drift apart.
@@ -148,7 +148,7 @@ Amending a law needs Arpit's ruling, named in this record
 ([SR-LAW-0](0002_LAW-0-authority.md) decision 3).
 
 <!-- LAW-TEXT:BEGIN L2 -->
-- **L2** · **`$0`, FOSS-only.** Fux is zero-cost to run and carries no
+- **L2** · **`$0`, FOSS-only.** Foxx is zero-cost to run and carries no
   proprietary dependency: **no commercial licence, no paid or metered API, no
   subscription, no hosted model — ever.** Every dependency ships under an
   **OSI-approved licence**, identified by its **SPDX identifier**; permissive
@@ -162,10 +162,10 @@ Amending a law needs Arpit's ruling, named in this record
   **Dependencies ship packaged, and the repository chooses, never the
   machine.** No optional extras. **A capability may be opt-in only when the
   committed repository chooses it; no capability may depend on what a machine
-  happens to have installed.** **`fux-engine` is the one mandatory install;
-  `fux-reader` and `fux-writer` are role packages, each complete for its role;
+  happens to have installed.** **`foxx` is the one mandatory install;
+  `foxx-reader` and `foxx-writer` are role packages, each complete for its role;
   a decoder, fetcher or extension package runs only when the repository's
-  committed `.fux/config/plugins.toml` declares it, pinned, and one that is missing or
+  committed `.foxx/config/plugins.toml` declares it, pinned, and one that is missing or
   differs is refused loudly.**
   **Permission is not authorization:** the law permits a dependency, a record
   still decides one, and every runtime dependency is named by an accepted SR.
@@ -200,9 +200,9 @@ Two of them are worse than that: **BSL and SSPL convert on a timer or on a use c
 
 **The test is the OSI approved-licence list** — never the price, never a public repository, never the word "open" in a README. **Read the SPDX identifier, not the marketing.**
 
-**2. Dependencies ship packaged, and the repository chooses, never the machine.** No feature extras: an install-time choice is a support surface, not a feature — which is why the opt-in-extras form was put to Arpit and declined. **A capability may be opt-in only when the committed repository chooses it** — a decoder, fetcher or extension package declared in `.fux/config/plugins.toml`, pinned to a version and digest ([SR-PLUGINS](0165_plugins.md)). **No capability may depend on what a machine happens to have installed**: an undeclared package never runs, and a declared one that is missing or differs is a hard error naming the install line. `fux-engine` is the one mandatory install; Markdown and prose need nothing else.
+**2. Dependencies ship packaged, and the repository chooses, never the machine.** No feature extras: an install-time choice is a support surface, not a feature — which is why the opt-in-extras form was put to Arpit and declined. **A capability may be opt-in only when the committed repository chooses it** — a decoder, fetcher or extension package declared in `.foxx/config/plugins.toml`, pinned to a version and digest ([SR-PLUGINS](0165_plugins.md)). **No capability may depend on what a machine happens to have installed**: an undeclared package never runs, and a declared one that is missing or differs is a hard error naming the install line. `foxx` is the one mandatory install; Markdown and prose need nothing else.
 
-**3. Permission is not authorization.** The law permits a dependency; a record still decides one. **Every runtime dependency is named by an accepted SR that says what it does and what was measured without it.** A dependency with no record is a defect, exactly like an undeclared `.fux/` child.
+**3. Permission is not authorization.** The law permits a dependency; a record still decides one. **Every runtime dependency is named by an accepted SR that says what it does and what was measured without it.** A dependency with no record is a defect, exactly like an undeclared `.foxx/` child.
 
 **4. Dev, test and measurement tooling is under the same rule and nothing more.** FOSS, free, and numpy/pandas/scipy explicitly fine. ⚠ **This resolves a contradiction the previous form carried**: it said *"Dev/test tooling may use extras"* and then *"No numpy, pandas, or scipy anywhere, including in measurement harnesses."* Those two sentences fought, and nobody noticed for the life of the law.
 
@@ -216,7 +216,7 @@ Two of them are worse than that: **BSL and SSPL convert on a timer or on a use c
 
 ### Alternatives considered
 
-- **Keep stdlib-only and add opt-in extras** (`fux-engine[pdf]`). Put to Arpit 2026-09-06 and **declined** in favour of packaging. Its case was that the default install stays dependency-free, so both the promise and the audit pitch survive while decode unblocks. Its cost, and the stated reason for declining: an install-time choice becomes a support surface whose first question is *"which extras did you install?"*
+- **Keep stdlib-only and add opt-in extras** (`foxx[pdf]`). Put to Arpit 2026-09-06 and **declined** in favour of packaging. Its case was that the default install stays dependency-free, so both the promise and the audit pitch survive while decode unblocks. Its cost, and the stated reason for declining: an install-time choice becomes a support surface whose first question is *"which extras did you install?"*
 - **Retire L2 entirely.** Never on the table — Arpit held the money clause in both rulings.
 - **Keep L2 unchanged and hand-roll everything.** Rejected on measured cost: the image decoder is hand-rolled *because* Pillow was illegal, and the build was paying for the promise in codecs nobody wanted to write.
 
@@ -234,7 +234,7 @@ Two of them are worse than that: **BSL and SSPL convert on a timer or on a use c
 **Reopen if any of these becomes true:**
 
 1. **A dependency appears in `pyproject.toml` that no accepted record names.** Decision 3 failing.
-2. **A feature extra appears** under `[project.optional-dependencies]` other than `dev`, or **a package runs that `.fux/config/plugins.toml` does not declare, or runs although it differs from its pin**. Decision 2 failing — the second is SR-PLUGINS veto condition 1.
+2. **A feature extra appears** under `[project.optional-dependencies]` other than `dev`, or **a package runs that `.foxx/config/plugins.toml` does not declare, or runs although it differs from its pin**. Decision 2 failing — the second is SR-PLUGINS veto condition 1.
 3. **Two machines produce different root hashes from the same sources and the same commit** — the exposure named in Consequences arriving.
 4. **Anything proposes a paid service, model or library**, however small the price. That is not a reopen so much as a refusal, and it is the clause that never moved.
 
@@ -245,7 +245,7 @@ python - <<'PY'
 import tomllib, pathlib
 p = tomllib.loads(pathlib.Path("pyproject.toml").read_text())["project"]
 extras = {k for k in p.get("optional-dependencies", {}) if k != "dev"}
-assert not extras, f"L2: fux ships packaged; no feature extras. Found {sorted(extras)}"
+assert not extras, f"L2: foxx ships packaged; no feature extras. Found {sorted(extras)}"
 print("runtime deps:", p["dependencies"])
 PY
 # expect: no assertion, and every dep printed is named by an accepted record.

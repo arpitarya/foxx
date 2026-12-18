@@ -13,12 +13,12 @@ from __future__ import annotations
 
 import pytest
 
-from fux import refer as refer_mod
-from fux.acquire.freshness import Policy
+from foxx import refer as refer_mod
+from foxx.acquire.freshness import Policy
 from l12_fixtures import write_config, write_urls
-from l12_fixtures import template_fux_toml
+from l12_fixtures import template_foxx_toml
 
-_TIMEOUT = template_fux_toml()["refer"]["timeout_seconds"]
+_TIMEOUT = template_foxx_toml()["refer"]["timeout_seconds"]
 
 
 def eff(loc, policy, declared):
@@ -66,10 +66,10 @@ def test_ttl_zero_on_a_line_opts_that_url_out_entirely():
 
 
 def _repo(tmp_path, urls_line, source_ttl=None):
-    (tmp_path / ".fux" / "sources").mkdir(parents=True)
+    (tmp_path / ".foxx" / "sources").mkdir(parents=True)
     write_urls(tmp_path, urls_line + "\n")
     ttl_key = f'ttl = "{source_ttl}"\n' if source_ttl else ""
-    (tmp_path / "fux.toml").write_text("[sources.url]\n" + ttl_key)
+    (tmp_path / "foxx.toml").write_text("[sources.url]\n" + ttl_key)
     write_config(tmp_path)  # every other key from the template (SR-LAW-12)
     return tmp_path
 
@@ -91,31 +91,31 @@ def test_with_neither_declared_the_source_wide_key_is_refused_as_missing(tmp_pat
     no third layer left in code: a missing one is refused by name."""
     import re
 
-    from fux.errors import FuxError
+    from foxx.errors import FoxxError
 
     root = _repo(tmp_path, "https://x/a fetch=http decoder=prose")
-    path = root / "fux.toml"
+    path = root / "foxx.toml"
     path.write_text(re.sub(r"(?m)^ttl\s*=.*\n", "", path.read_text(), count=1))
-    with pytest.raises(FuxError, match=r"(?s)\[sources\.url\] ttl is missing.*fux doctor --fix"):
+    with pytest.raises(FoxxError, match=r"(?s)\[sources\.url\] ttl is missing.*foxx doctor --fix"):
         refer_mod._declared_ttls(root)
 
 
 def test_a_bad_source_wide_ttl_is_refused_by_the_SAME_grammar(tmp_path):
-    from fux.errors import FuxError
+    from foxx.errors import FoxxError
 
     root = _repo(tmp_path, "https://x/a fetch=http decoder=prose", source_ttl="1x")
-    with pytest.raises(FuxError, match="ttl"):
+    with pytest.raises(FoxxError, match="ttl"):
         refer_mod._declared_ttls(root)
 
 
 def test_a_repo_with_no_url_source_reads_nothing(tmp_path):
-    (tmp_path / "fux.toml").write_text("")
+    (tmp_path / "foxx.toml").write_text("")
     write_config(tmp_path)  # every key but `[sources.url]`, which it never adds
     assert refer_mod._declared_ttls(tmp_path) == {}
 
 
 def test_an_UNCONFIGURED_repo_reads_nothing_and_does_not_raise(tmp_path):
-    """⚠ **No `fux.toml` at all is not a malformed one.**
+    """⚠ **No `foxx.toml` at all is not a malformed one.**
 
     The loader's refusal is for a file that exists and is wrong. `refer()` is
     reachable from a library caller with no config, and the first version of
@@ -124,7 +124,7 @@ def test_an_UNCONFIGURED_repo_reads_nothing_and_does_not_raise(tmp_path):
     says it does not add. Four `tests/refer/test_fetchcache.py` tests went red
     on it. The malformed case above still refuses; only absence is tolerated.
     """
-    assert not (tmp_path / "fux.toml").exists()
+    assert not (tmp_path / "foxx.toml").exists()
     assert refer_mod._declared_ttls(tmp_path) == {}
 
 
@@ -137,7 +137,7 @@ def test_answer_built_its_policy_with_caching_off_so_every_ttl_was_dead():
     `answer_via_refer` constructed `Policy(mode=ALWAYS)` — `cache_ttl_seconds`
     at its default `0` — so `min(0, declared)` was `0` for every URL in every
     repo. `ttl=` was the knob this file exists to prove is not a lie, and it
-    was a lie everywhere `fux answer` ran, with the `cached` verdict
+    was a lie everywhere `foxx answer` ran, with the `cached` verdict
     unreachable by construction.
 
     Pinned by reading the source: a behavioural test would need a fetcher, a
@@ -145,7 +145,7 @@ def test_answer_built_its_policy_with_caching_off_so_every_ttl_was_dead():
     """
     import inspect
 
-    from fux.query import refer_answer
+    from foxx.query import refer_answer
 
     body = inspect.getsource(refer_answer.answer_via_refer)
     assert "cache_ttl_seconds=cache_ttl_seconds" in body, (
@@ -160,7 +160,7 @@ def test_the_caller_still_gets_no_cache_unless_it_asks():
     names `--cache-ttl`'s, which is 0 unless the flag is given."""
     import inspect
 
-    from fux.query.refer_answer import answer_via_refer
+    from foxx.query.refer_answer import answer_via_refer
 
     param = inspect.signature(answer_via_refer).parameters["cache_ttl_seconds"]
     assert param.default is inspect.Parameter.empty, "the TTL must be named, never defaulted"
@@ -168,8 +168,8 @@ def test_the_caller_still_gets_no_cache_unless_it_asks():
 
 def test_the_flag_is_parsed_by_the_source_lists_own_duration_parser():
     """One validator — `--ttl 1x` and `ttl=1x` must fail identically (decision 10)."""
-    from fux.errors import FuxError
-    from fux.query import _cache_ttl_of
+    from foxx.errors import FoxxError
+    from foxx.query import _cache_ttl_of
 
     class Args:
         cache_ttl = "15m"
@@ -179,7 +179,7 @@ def test_the_flag_is_parsed_by_the_source_lists_own_duration_parser():
     class Bad:
         cache_ttl = "1x"
 
-    with pytest.raises(FuxError, match="must be `0` or"):
+    with pytest.raises(FoxxError, match="must be `0` or"):
         _cache_ttl_of(Bad())
 
     class Absent:

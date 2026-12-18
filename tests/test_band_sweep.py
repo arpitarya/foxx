@@ -4,7 +4,7 @@
 wrong.**
 
 1. 🔴 **The replay is the ENGINE's band rule, not a copy of it.** `band_sweep`
-   reconstructs `fux.query.confidence.Confidence` from a captured block and
+   reconstructs `foxx.query.confidence.Confidence` from a captured block and
    varies one field. If it reimplemented the rule instead, the tool and the
    engine could disagree while both looked correct — and the disagreement would
    be read as a result, which is the restatement
@@ -22,7 +22,7 @@ wrong.**
    The tests below assert the delegation **and** the two properties the
    delegation must preserve.
 
-⚠ **Nothing here runs `fux` and nothing here reads a corpus.** The capture is a
+⚠ **Nothing here runs `foxx` and nothing here reads a corpus.** The capture is a
 subprocess loop; what is worth testing is the arithmetic that turns it into a
 decision.
 """
@@ -40,7 +40,7 @@ sys.path.insert(0, str(ROOT / "tools" / "quality-controls"))
 
 import band_sweep as bs  # noqa: E402
 
-from fux.query.confidence import Confidence
+from foxx.query.confidence import Confidence
 SEPARATION_FLOOR = template_tune().separation_floor
 
 

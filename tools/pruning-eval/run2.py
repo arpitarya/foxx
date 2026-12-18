@@ -30,7 +30,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "archive" / "v0.26" / "src"))
 
-from fux.index.bm25f import tokenize  # noqa: E402
+from foxx.index.bm25f import tokenize  # noqa: E402
 
 from pruning import arms, corpora, evalset, metrics, rerun  # noqa: E402
 
@@ -322,7 +322,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--corpus", nargs="+", default=["repodocs"], choices=corpora.CORPORA)
-    ap.add_argument("--work", type=Path, default=Path.home() / ".cache" / "fux-pruning-eval")
+    ap.add_argument("--work", type=Path, default=Path.home() / ".cache" / "foxx-pruning-eval")
     ap.add_argument("--per-doc", type=int, default=1, help="queries of each kind per document")
     ap.add_argument("--limit", type=int, default=0, help="cap the eval set (0 = no cap)")
     ap.add_argument("--floor", type=int, default=DEFAULT_FLOOR)

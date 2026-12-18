@@ -10,14 +10,14 @@
 <path d="M0,0 L10,5 L0,10" fill="none" stroke="#c2410c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
 </defs>
 <rect width="1180" height="2405" fill="#fcfcfb"/>
-<text x="46" y="52" font-size="23" fill="#14181f" font-weight="600">The algorithms inside fux</text>
+<text x="46" y="52" font-size="23" fill="#14181f" font-weight="600">The algorithms inside foxx</text>
 <text x="46" y="76" font-size="13" fill="#626b78" >Every indexing, scoring and graph algorithm that ships -- where it runs, what it computes, and which are on by default.</text>
-<text x="46" y="94" font-size="13" fill="#626b78" >3.0.0-alpha.10 + unreleased, index fux.index.v7, analyzer v3, runtime fux.runtime.v9.</text>
+<text x="46" y="94" font-size="13" fill="#626b78" >3.0.0-alpha.10 + unreleased, index foxx.index.v7, analyzer v3, runtime foxx.runtime.v9.</text>
 <rect x="866" y="24" width="274" height="102" rx="8" fill="#ffffff" stroke="#c9cfd8" stroke-width="1.2"/>
 <rect x="878" y="36" width="10" height="10" rx="2.5" fill="#eef3fd" stroke="#3d6df2" stroke-width="1.4"/>
 <text x="896" y="45" font-size="11" fill="#626b78" >committed -- written at ingest</text>
 <rect x="878" y="53" width="10" height="10" rx="2.5" fill="#eaf7f0" stroke="#1d8a5e" stroke-width="1.4"/>
-<text x="896" y="62" font-size="11" fill="#626b78" >derived -- fux build, rebuildable</text>
+<text x="896" y="62" font-size="11" fill="#626b78" >derived -- foxx build, rebuildable</text>
 <rect x="878" y="70" width="10" height="10" rx="2.5" fill="#ffffff" stroke="#c9cfd8" stroke-width="1.4"/>
 <text x="896" y="79" font-size="11" fill="#626b78" >query time -- nothing stored</text>
 <rect x="878" y="87" width="10" height="10" rx="2.5" fill="#fff4ec" stroke="#c2410c" stroke-width="1.4" stroke-dasharray="3 2"/>
@@ -43,7 +43,7 @@
 <text x="283" y="188" font-size="12.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">identifier families</text>
 <text x="283" y="210" font-size="10.5" fill="#4a5260" >Templates in identifiers.toml</text>
 <text x="283" y="225.5" font-size="10.5" fill="#4a5260" >([user] wins; [detected] written</text>
-<text x="283" y="241.0" font-size="10.5" fill="#4a5260" >by fux identifiers --write):</text>
+<text x="283" y="241.0" font-size="10.5" fill="#4a5260" >by foxx identifiers --write):</text>
 <text x="283" y="256.5" font-size="10.5" fill="#4a5260" >RF-{n} matched on the text:</text>
 <text x="283" y="272.0" font-size="10.5" fill="#14181f" font-family="ui-monospace, Menlo, monospace">RF 118 · rf118 · RF–118</text>
 <text x="283" y="287.5" font-size="10.5" fill="#4a5260" >-&gt; adds ONE canonical term</text>
@@ -61,7 +61,7 @@
 <text x="504" y="256.5" font-size="10.5" fill="#4a5260" >(decode/_markdown), stripped</text>
 <text x="504" y="272.0" font-size="10.5" fill="#4a5260" >from body; front-matter identity</text>
 <text x="504" y="287.5" font-size="10.5" fill="#4a5260" >values join a field (W-205)</text>
-<text x="504" y="303.0" font-size="10.5" fill="#4a5260" >ctx = pinned fux enrich text --</text>
+<text x="504" y="303.0" font-size="10.5" fill="#4a5260" >ctx = pinned foxx enrich text --</text>
 <text x="504" y="318.5" font-size="10.5" fill="#4a5260" >never generated inside ingest</text>
 <text x="504" y="334.0" font-size="10.0" fill="#8a93a0" >commits raw flen, never wlen:</text>
 <text x="504" y="349.5" font-size="10.0" fill="#8a93a0" >wlen = Σ wf·flen at query time</text>
@@ -98,12 +98,12 @@
 <path d="M812.0,404 L812.0,426" fill="none" stroke="#3d6df2" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a)"/>
 <path d="M1033.0,404 L1033.0,426" fill="none" stroke="#3d6df2" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a)"/>
 <rect x="46" y="428" width="1090" height="112" rx="8" fill="#eef3fd" stroke="#3d6df2" stroke-width="1.6"/>
-<text x="66" y="452" font-size="12.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">The committed store  .fux/index/  --  fux.index.v7</text>
+<text x="66" y="452" font-size="12.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">The committed store  .foxx/index/  --  foxx.index.v7</text>
 <text x="66" y="472" font-size="11" fill="#4a5260" >256 shards, shard = blake2b(id, 1 byte). One canonical JSONL line per document: sorted keys, no floats, no nulls, NFC. Postings: term hash -&gt; per-field tf</text>
 <text x="66" y="489" font-size="11" fill="#4a5260" >vector, trailing zeros omitted. Record keys: id src loc sha ver mode title phrases terms flen abbr edges archived superseded mtime. The shard header pins</text>
 <text x="66" y="506" font-size="11" fill="#4a5260" >analyzer v3 and the identifier-rules digest. Content is never committed (L3); a use record is never committed (L9).</text>
 <text x="66" y="526" font-size="10.5" fill="#8a93a0" >A committed per-document byte is a function of that document alone. Everything corpus-wide -- df, n, avg_wlen, the anchor fold, the abbr table, communities -- is a read-time fold.</text>
-<text x="46" y="576" font-size="11" fill="#9aa3af" font-weight="600" letter-spacing="1.1">2 - DERIVED PLANE: .fux/runtime/, GITIGNORED, REBUILT FROM THE SHARDS ALONE BY fux build</text>
+<text x="46" y="576" font-size="11" fill="#9aa3af" font-weight="600" letter-spacing="1.1">2 - DERIVED PLANE: .foxx/runtime/, GITIGNORED, REBUILT FROM THE SHARDS ALONE BY foxx build</text>
 <line x1="46" y1="586" x2="1136" y2="586" stroke="#e4e4e0" stroke-width="1"/>
 <rect x="46" y="596" width="262" height="178" rx="10" fill="#eaf7f0" stroke="#1d8a5e" stroke-width="1.6"/>
 <text x="62" y="622" font-size="12.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">T1 accelerator -- blocks</text>
@@ -141,11 +141,11 @@
 <text x="890" y="659.5" font-size="10.5" fill="#4a5260" >pairs, sorted. Committed nowhere.</text>
 <text x="890" y="675.0" font-size="10.5" fill="#4a5260" >The scan rebuilds the same table from the</text>
 <text x="890" y="690.5" font-size="10.5" fill="#4a5260" >shards, so --fast and --scan fold identically.</text>
-<text x="890" y="706.0" font-size="10.5" fill="#4a5260" >fux build runs in Python and in Node</text>
+<text x="890" y="706.0" font-size="10.5" fill="#4a5260" >foxx build runs in Python and in Node</text>
 <text x="890" y="721.5" font-size="10.5" fill="#4a5260" >(W-242 Tier 2), byte-identical; a plane of</text>
 <text x="890" y="737.0" font-size="10.0" fill="#8a93a0" >another schema or older than the last</text>
 <text x="890" y="752.5" font-size="10.0" fill="#8a93a0" >ingest is refused and rebuilt, never read.</text>
-<text x="46" y="810" font-size="11" fill="#9aa3af" font-weight="600" letter-spacing="1.1">3 - fux ask: THE QUERY PIPELINE, TOP TO BOTTOM</text>
+<text x="46" y="810" font-size="11" fill="#9aa3af" font-weight="600" letter-spacing="1.1">3 - foxx ask: THE QUERY PIPELINE, TOP TO BOTTOM</text>
 <line x1="46" y1="820" x2="1136" y2="820" stroke="#e4e4e0" stroke-width="1"/>
 <rect x="46" y="830" width="1090" height="82" rx="10" fill="#ffffff" stroke="#c9cfd8" stroke-width="1.4"/>
 <text x="66" y="855" font-size="12.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">① analyze the question</text>
@@ -189,7 +189,7 @@
 <path d="M591.0,1377 L591.0,1395" fill="none" stroke="#3d6df2" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a)"/>
 <rect x="46" y="1397" width="1090" height="46" rx="10" fill="#ffffff" stroke="#c9cfd8" stroke-width="1.4"/>
 <text x="66" y="1422" font-size="12.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">⑤ pin</text>
-<text x="1116" y="1422" font-size="10.5" fill="#8a93a0" font-weight="600" text-anchor="end">only with fux correct --pin</text>
+<text x="1116" y="1422" font-size="10.5" fill="#8a93a0" font-weight="600" text-anchor="end">only with foxx correct --pin</text>
 <text x="166" y="1422" font-size="11" fill="#4a5260" >A human-pinned doc for this exact question moves to #1 AFTER ranking, inserted if absent, score untouched (0.0 if never scored). Never a score.</text>
 <path d="M591.0,1445 L591.0,1463" fill="none" stroke="#3d6df2" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a)"/>
 <rect x="46" y="1465" width="1090" height="110" rx="10" fill="#eaf7f0" stroke="#1d8a5e" stroke-width="1.6"/>
@@ -208,8 +208,8 @@
 <text x="66" y="1677" font-size="10.5" fill="#8a93a0" >weak is a signal, not a refusal (W-214). missing names every absent term -- the field an agent should read first. ask and find fetch nothing, so verified = unverified.</text>
 <text x="66" y="1694" font-size="10.5" fill="#8a93a0" >A graph-lifted #1 may LOWER the band, never raise it. Both floors are published in the block. Nothing here can reach a score or an ordering.</text>
 <text x="46" y="1729" font-size="10.5" fill="#8a93a0" >Also at query time:  -q fuses several questions by RRF (k = 60) and score becomes an RRF score (fused: true).  Matched headings (§) are a display-only pick from phrases.</text>
-<text x="46" y="1746" font-size="10.5" fill="#8a93a0" >fux lexical = ①-⑤ with mined, intent and graph forced off -- the frozen baseline (SR-CLI d12).  find shares Tier A and never computes Tier B.  --fast changes speed, never a result.</text>
-<text x="46" y="1782" font-size="11" fill="#9aa3af" font-weight="600" letter-spacing="1.1">4 - fux answer: RANK LIKE ask (TOP 3), THEN RE-SCORE THE FETCHED BYTES</text>
+<text x="46" y="1746" font-size="10.5" fill="#8a93a0" >foxx lexical = ①-⑤ with mined, intent and graph forced off -- the frozen baseline (SR-CLI d12).  find shares Tier A and never computes Tier B.  --fast changes speed, never a result.</text>
+<text x="46" y="1782" font-size="11" fill="#9aa3af" font-weight="600" letter-spacing="1.1">4 - foxx answer: RANK LIKE ask (TOP 3), THEN RE-SCORE THE FETCHED BYTES</text>
 <line x1="46" y1="1792" x2="1136" y2="1792" stroke="#e4e4e0" stroke-width="1"/>
 <rect x="46.0" y="1802" width="251.5" height="162" rx="10" fill="#ffffff" stroke="#c9cfd8" stroke-width="1.6"/>
 <text x="62.0" y="1828" font-size="12.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">fetch + sha verdict</text>
@@ -217,7 +217,7 @@
 <text x="62.0" y="1865" font-size="10.5" fill="#4a5260" >[answer] candidates). file: reads</text>
 <text x="62.0" y="1880" font-size="10.5" fill="#4a5260" >the working tree; url: the consumer's</text>
 <text x="62.0" y="1895" font-size="10.5" fill="#4a5260" >fetcher, --cache-ttl cache (0 = off),</text>
-<text x="62.0" y="1910" font-size="10.5" fill="#4a5260" >or .fux/acquired/ retained bytes.</text>
+<text x="62.0" y="1910" font-size="10.5" fill="#4a5260" >or .foxx/acquired/ retained bytes.</text>
 <text x="62.0" y="1925" font-size="10.5" fill="#4a5260" >blake2b-20(raw bytes) vs indexed sha</text>
 <text x="62.0" y="1940" font-size="10.0" fill="#8a93a0" >current · stale · cached · as-ingested ·</text>
 <text x="62.0" y="1955" font-size="10.0" fill="#8a93a0" >unverified -- declared, never guessed</text>
@@ -257,7 +257,7 @@
 <text x="46" y="2000" font-size="11" fill="#9aa3af" font-weight="600" letter-spacing="1.1">5 - GRAPH VERBS AND INSPECTION: READ-ONLY, OUTSIDE ask's RANKING</text>
 <line x1="46" y1="2010" x2="1136" y2="2010" stroke="#e4e4e0" stroke-width="1"/>
 <rect x="46.0" y="2020" width="251.5" height="178" rx="10" fill="#eaf7f0" stroke="#1d8a5e" stroke-width="1.6"/>
-<text x="62.0" y="2046" font-size="12.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">fux explain</text>
+<text x="62.0" y="2046" font-size="12.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">foxx explain</text>
 <text x="62.0" y="2068" font-size="10.5" fill="#4a5260" >A doc's outbound edges</text>
 <text x="62.0" y="2083" font-size="10.5" fill="#4a5260" >(ref, tag, code, supersedes)</text>
 <text x="62.0" y="2098" font-size="10.5" fill="#4a5260" >and its community label from</text>
@@ -265,7 +265,7 @@
 <text x="62.0" y="2128" font-size="10.5" fill="#4a5260" >other members of that label.</text>
 <text x="62.0" y="2143" font-size="10.0" fill="#8a93a0" >no walk, no score</text>
 <rect x="325.5" y="2020" width="251.5" height="178" rx="10" fill="#eaf7f0" stroke="#1d8a5e" stroke-width="1.6"/>
-<text x="341.5" y="2046" font-size="12.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">fux graph</text>
+<text x="341.5" y="2046" font-size="12.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">foxx graph</text>
 <text x="341.5" y="2068" font-size="10.5" fill="#4a5260" >Seeds = lexical top 5 or --seed</text>
 <text x="341.5" y="2083" font-size="10.5" fill="#4a5260" >-&gt; the same lazy PPR walk, every</text>
 <text x="341.5" y="2098" font-size="10.5" fill="#4a5260" >kind unless --kinds; &lt;= 10 nodes</text>
@@ -274,7 +274,7 @@
 <text x="341.5" y="2143" font-size="10.5" fill="#14181f" font-family="ui-monospace, Menlo, monospace">1 / (1 + ln(1 + in-degree))</text>
 <text x="341.5" y="2158" font-size="10.0" fill="#8a93a0" >off here, ON inside ask's tier ⑥</text>
 <rect x="605.0" y="2020" width="251.5" height="178" rx="10" fill="#eaf7f0" stroke="#1d8a5e" stroke-width="1.6"/>
-<text x="621.0" y="2046" font-size="12.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">fux path</text>
+<text x="621.0" y="2046" font-size="12.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">foxx path</text>
 <text x="621.0" y="2068" font-size="10.5" fill="#4a5260" >Every simple DIRECTED route</text>
 <text x="621.0" y="2083" font-size="10.5" fill="#4a5260" >A -&gt; B, most reliable first,</text>
 <text x="621.0" y="2098" font-size="10.5" fill="#4a5260" >10 routes (path_limit):</text>
@@ -283,16 +283,16 @@
 <text x="621.0" y="2143" font-size="10.5" fill="#4a5260" >per search (fixed, not a knob);</text>
 <text x="621.0" y="2158" font-size="10.0" fill="#8a93a0" >exceeding it is reported, never absorbed</text>
 <rect x="884.5" y="2020" width="251.5" height="178" rx="10" fill="#ffffff" stroke="#c9cfd8" stroke-width="1.6"/>
-<text x="900.5" y="2046" font-size="12.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">fux inspect</text>
+<text x="900.5" y="2046" font-size="12.5" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">foxx inspect</text>
 <text x="900.5" y="2068" font-size="10.5" fill="#4a5260" >Read-only lenses over the shards:</text>
 <text x="900.5" y="2083" font-size="10.5" fill="#4a5260" >boilerplate (df share &gt;= 0.50); near-</text>
 <text x="900.5" y="2098" font-size="10.5" fill="#4a5260" >duplicates by MinHash (64 perms, 16</text>
 <text x="900.5" y="2113" font-size="10.5" fill="#4a5260" >bands x 4) -&gt; exact Jaccard &gt;= 0.80;</text>
 <text x="900.5" y="2128" font-size="10.5" fill="#4a5260" >title + heading probes in the top 10;</text>
 <text x="900.5" y="2143" font-size="10.5" fill="#4a5260" >families by heading skeleton (W-228);</text>
-<text x="900.5" y="2158" font-size="10.5" fill="#4a5260" >identifier families (fux identifiers).</text>
-<text x="900.5" y="2173" font-size="10.0" fill="#8a93a0" >report -&gt; .fux/runtime/inspect/; the</text>
-<text x="900.5" y="2188" font-size="10.0" fill="#8a93a0" >same lenses on fux serve's tabs</text>
+<text x="900.5" y="2158" font-size="10.5" fill="#4a5260" >identifier families (foxx identifiers).</text>
+<text x="900.5" y="2173" font-size="10.0" fill="#8a93a0" >report -&gt; .foxx/runtime/inspect/; the</text>
+<text x="900.5" y="2188" font-size="10.0" fill="#8a93a0" >same lenses on foxx serve's tabs</text>
 <text x="46" y="2234" font-size="11" fill="#9aa3af" font-weight="600" letter-spacing="1.1">NOT IN THE ENGINE -- SO DO NOT LOOK FOR THEM</text>
 <line x1="46" y1="2244" x2="1136" y2="2244" stroke="#e4e4e0" stroke-width="1"/>
 <text x="46" y="2258" font-size="10.5" fill="#c2410c" >Deleted: the dense/embedding lane and its score fusion (2026-08-25) · recency, superseded and archived multipliers (W-151, W-152) · RM3 -- failed twice, removed twice (W-224, W-237) ·</text>
@@ -300,7 +300,7 @@
 <text x="46" y="2294" font-size="10.5" fill="#8a93a0" >Never built: a cross-encoder reranker (refused on cross-machine determinism, SR-RERANK) · MMR (W-168 step 7, stopped at its gate) · SDM proximity (parked) · a separate exact-identifier</text>
 <text x="46" y="2311" font-size="10.5" fill="#8a93a0" >field (families replaced it, SR-IDENTIFIERS) · section records (W-236: SR-SECTIONS proposed, size measured, not built -- the chunker's sections are answer's passages, not index records).</text>
 <line x1="46" y1="2333" x2="1136" y2="2333" stroke="#e4e4e0" stroke-width="1"/>
-<text x="46" y="2351" font-size="10.5" fill="#8a93a0" >Drawn from the code, 2026-10-05. src/fux/query/, ingest/, derive/, graph/, inspect/, refer/, store/, templates/tune.toml.txt (shipped defaults, L12) and constants.toml (fixed values).</text>
+<text x="46" y="2351" font-size="10.5" fill="#8a93a0" >Drawn from the code, 2026-10-05. src/foxx/query/, ingest/, derive/, graph/, inspect/, refer/, store/, templates/tune.toml.txt (shipped defaults, L12) and constants.toml (fixed values).</text>
 <text x="46" y="2366" font-size="10.5" fill="#8a93a0" >SR-ASK · SR-RANKING · SR-POSTINGS · SR-T1-ACCELERATOR · SR-TUNE · SR-RERANK · SR-EXPAND · SR-CONFIDENCE · SR-GRAPH · SR-REFER · SR-IDENTIFIERS · SR-INSPECT ·</text>
 <text x="46" y="2381" font-size="10.5" fill="#8a93a0" >SR-PII · SR-ENRICH · SR-SECTIONS (proposed, not built). Siblings: architecture-ask.svg (the ask pipeline), architecture-answer.svg (the refer plane).</text>
 </svg>

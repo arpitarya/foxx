@@ -10,7 +10,7 @@ feature: the rationale, history and reopen-trigger of L5
 owns: []
 laws: [L5]
 timestamp: 2026-08-18T00:00:00Z
-content_sha: 0e76a918876a0771bd45ce2c6aeb191b623363b75f6476c1836ed856e2e99d9c
+content_sha: b5e9bebea6b9678dab7b5a055f5e0e0362bc1834b2cfa34b53e437156f4794fd
 ---
 
 # SR-LAW-5 — L5 — offline by default
@@ -37,23 +37,23 @@ table. ⚠ **A handle is not the law**; read the law in §2 below.
 
 | path | what it does |
 |---|---|
-| `fux add <URL>` | records the line **and fetches that one URL** |
-| `fux ingest` | re-reads what is already listed, **and goes out for the URLs known to be stale**. `--no-fetch` is the offline form, and it is what the git hooks run |
+| `foxx add <URL>` | records the line **and fetches that one URL** |
+| `foxx ingest` | re-reads what is already listed, **and goes out for the URLs known to be stale**. `--no-fetch` is the offline form, and it is what the git hooks run |
 
-⚠ **The second row said `fux update` until 2026-09-15**, when Arpit deleted that
-verb and moved its whole surface onto `fux ingest` ([SR-CLI](0101_cli-surface.md)
+⚠ **The second row said `foxx update` until 2026-09-15**, when Arpit deleted that
+verb and moved its whole surface onto `foxx ingest` ([SR-CLI](0101_cli-surface.md)
 decision 16, W-177). **Two things changed and neither is this law.** *Ingest of
 local directories* left the by-construction list above — the default verb can
 open a socket now — and the fence moved with it: the import test asserts that
-`fux ingest --no-fetch` imports no transport and opens none. **The law's own
+`foxx ingest --no-fetch` imports no transport and opens none. **The law's own
 text is untouched**, and §"The narrowing that already happened once" below is
 the record of why reading a count off this table is the mistake.
 
-**Network code lives outside the engine's packages.** The two shipped fetchers are their own distributions, `fux-fetcher-http` and `fux-fetcher-cdp`, which a repository runs only when its `.fux/config/plugins.toml` declares them and a URL line names one; a consumer's own fetcher lives in `.fux/fetchers/`. That is why the engine can keep zero network lines while URLs still work, and the import fence extends to the fetcher packages: no offline path executes one (`tests/test_plugin_fence.py`). It is a decision of [SR-CDP-FETCHER](0118_cdp-fetcher.md) and [SR-PLUGINS](0165_plugins.md) (W-289, ruled by Arpit 2026-10-19), not of this law — the law's text is untouched.
+**Network code lives outside the engine's packages.** The two shipped fetchers are their own distributions, `foxx-fetcher-http` and `foxx-fetcher-cdp`, which a repository runs only when its `.foxx/config/plugins.toml` declares them and a URL line names one; a consumer's own fetcher lives in `.foxx/fetchers/`. That is why the engine can keep zero network lines while URLs still work, and the import fence extends to the fetcher packages: no offline path executes one (`tests/test_plugin_fence.py`). It is a decision of [SR-CDP-FETCHER](0118_cdp-fetcher.md) and [SR-PLUGINS](0165_plugins.md) (W-289, ruled by Arpit 2026-10-19), not of this law — the law's text is untouched.
 
 ### ⚠ The narrowing that already happened once
 
-**Nine records and eleven module docstrings** had narrowed *"network access only inside explicit, fenced, opt-in paths"* down to `--refresh-urls` **specifically**. So when `fux add <URL>` arrived as a second fenced path, it read as an amendment to L5. **It was not.** The law says *paths*, plural, and the count was never part of it. The records were corrected and `CLAUDE.md` was not touched.
+**Nine records and eleven module docstrings** had narrowed *"network access only inside explicit, fenced, opt-in paths"* down to `--refresh-urls` **specifically**. So when `foxx add <URL>` arrived as a second fenced path, it read as an amendment to L5. **It was not.** The law says *paths*, plural, and the count was never part of it. The records were corrected and `CLAUDE.md` was not touched.
 
 **This is the restatement hazard in its purest form** — text that was true when written, became the thing everyone cited, and then made a legal new case look like a law change. It is why [SR-LAWS](0001_LAWS.md) forbids restating a law, and why the named paths live in [SR-CLI](0101_cli-surface.md) rather than here.
 
@@ -135,18 +135,18 @@ on 2026-09-06 at Arpit's ruling.
 
 **3. The law says *paths*, plural.** Adding a fenced path is not an amendment. **Narrowing the law to the paths that happen to exist today is a defect to fix on contact.**
 
-**4. `fux doctor` never fetches.** It is offline and read-only by contract — the one command that reads everything and changes nothing.
+**4. `foxx doctor` never fetches.** It is offline and read-only by contract — the one command that reads everything and changes nothing.
 
 ### Consequences
 
 - **Easier:** deployment in regulated and air-gapped environments, where *"it cannot reach the network"* is a checkbox somebody has to tick.
-- **Harder:** URL freshness needs a deliberate act. `ttl=` and the networked `fux ingest` exist because the law will not let staleness fix itself in the background.
+- **Harder:** URL freshness needs a deliberate act. `ttl=` and the networked `foxx ingest` exist because the law will not let staleness fix itself in the background.
 - ⚠ **L5 does not close the use-record gap.** [L9](0011_LAW-9-use-record.md)'s 2026-08-27 ratification dropped its transmission clause, and L5 is *offline by default* with an existing fenced path — a journal POSTed through that fence would not obviously violate it. **What holds is the code, not this law.**
 
 ### Alternatives considered
 
 - **A single networked path, so the law can name it.** Rejected: it is what nine records did by accident, and it made a legal second path look illegal.
-- **An HTTP client inside `src/fux/refer/`.** Rejected under this law and the adapter cap; it also duplicates a contract that already ships.
+- **An HTTP client inside `src/foxx/refer/`.** Rejected under this law and the adapter cap; it also duplicates a contract that already ships.
 - **Fetch quietly, without the stderr notice.** Rejected: the notice is the only way an operator learns the tool went out.
 
 ### Reference (required)
@@ -154,7 +154,7 @@ on 2026-09-06 at Arpit's ruling.
 - `CLAUDE.md` §Non-negotiable constraints — the normative text. Repo path: [`../../CLAUDE.md`](../CLAUDE.md)
 - [SR-CLI](0101_cli-surface.md) decision 1e — the named fenced paths, cited rather than restated
 - [SR-FETCHER](0117_fetcher.md) · [SR-CDP-FETCHER](0118_cdp-fetcher.md) — consumer-owned network code
-- [SR-PROVENANCE](0142_provenance.md) — `fux verify` never fetches
+- [SR-PROVENANCE](0142_provenance.md) — `foxx verify` never fetches
 
 ### Veto condition
 
@@ -165,6 +165,6 @@ on 2026-09-06 at Arpit's ruling.
 **How to check it:**
 
 ```bash
-grep -rn "urlopen\|socket\|http.client" src/fux --include='*.py' | grep -v "acquire/urlsrc.py\|acquire/source.py\|refer/"
+grep -rn "urlopen\|socket\|http.client" src/foxx --include='*.py' | grep -v "acquire/urlsrc.py\|acquire/source.py\|refer/"
 # expect: no output — the fence
 ```

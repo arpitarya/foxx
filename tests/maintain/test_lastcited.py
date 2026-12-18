@@ -12,8 +12,8 @@ import json
 
 import pytest
 
-from fux.store import lastcited
-from l12_fixtures import template_fux_toml, write_config
+from foxx.store import lastcited
+from l12_fixtures import template_foxx_toml, write_config
 
 
 @pytest.fixture
@@ -74,7 +74,7 @@ def test_no_answer_text_is_ever_stored(root):
     hazard that withdrew `answer --memo` (W-82 §6.0) has no surface here.
     """
     lastcited.remember(root, "why helix", {"a.md": "sha1"})
-    raw = (root / ".fux" / "runtime" / lastcited.LOG_NAME).read_text(encoding="utf-8")
+    raw = (root / ".foxx" / "runtime" / lastcited.LOG_NAME).read_text(encoding="utf-8")
     stored = json.loads(raw)
     for entry in stored.values():
         assert all(isinstance(v, str) for v in entry.values())
@@ -83,12 +83,12 @@ def test_no_answer_text_is_ever_stored(root):
 
 def test_the_query_text_is_not_written_to_disk(root):
     lastcited.remember(root, "a very distinctive secret question", {"a.md": "s"})
-    raw = (root / ".fux" / "runtime" / lastcited.LOG_NAME).read_text(encoding="utf-8")
+    raw = (root / ".foxx" / "runtime" / lastcited.LOG_NAME).read_text(encoding="utf-8")
     assert "distinctive" not in raw
 
 
 def test_every_corrupt_state_degrades_to_first_time(root):
-    directory = root / ".fux" / "runtime"
+    directory = root / ".foxx" / "runtime"
     directory.mkdir(parents=True)
     for bad in ("{not json", "[]", '{"k": "not a dict"}', ""):
         (directory / lastcited.LOG_NAME).write_text(bad, encoding="utf-8")
@@ -96,20 +96,20 @@ def test_every_corrupt_state_degrades_to_first_time(root):
 
 
 def test_remember_never_raises_on_an_unwritable_root(root, monkeypatch):
-    from fux.store import fuxdir
+    from foxx.store import foxxdir
 
     def boom(*_a, **_k):
         raise OSError("read-only file system")
 
-    monkeypatch.setattr(fuxdir, "derived_dir", boom)
+    monkeypatch.setattr(foxxdir, "derived_dir", boom)
     lastcited.remember(root, "q", {"a.md": "s"})  # no raise
 
 
 def test_the_store_is_bounded(root):
-    for n in range(template_fux_toml()["maintain"]["last_cited_max"] + 20):
+    for n in range(template_foxx_toml()["maintain"]["last_cited_max"] + 20):
         lastcited.remember(root, f"question {n}", {"a.md": "s"})
-    stored = json.loads((root / ".fux" / "runtime" / lastcited.LOG_NAME).read_text(encoding="utf-8"))
-    assert len(stored) <= template_fux_toml()["maintain"]["last_cited_max"]
+    stored = json.loads((root / ".foxx" / "runtime" / lastcited.LOG_NAME).read_text(encoding="utf-8"))
+    assert len(stored) <= template_foxx_toml()["maintain"]["last_cited_max"]
 
 
 def test_the_line_is_ascii_in_every_branch(root):

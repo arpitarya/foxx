@@ -3,15 +3,15 @@ type: Standing Record
 kind: component
 name: SR-REFER
 title: "SR-REFER (0127) — the refer plane: fetch from the source, verify by content, assemble under a byte budget"
-description: "Fux still does not fetch — the refer plane reuses the consumer-fetcher contract. Freshness is verified by content sha rather than by age. The answer limit is a byte budget, not k. A table row is scored by row and by column behind one key, shipped off (decision 28)."
+description: "Foxx still does not fetch — the refer plane reuses the consumer-fetcher contract. Freshness is verified by content sha rather than by age. The answer limit is a byte budget, not k. A table row is scored by row and by column behind one key, shipped off (decision 28)."
 status: accepted
 date: 2026-08-20
 amended: 2026-10-25
 feature: the refer plane — fetch, verify, chunk, re-score, assemble
-owns: [src/fux/refer@b49ff447327e, tools/refer-bench@971d72542a1f, tools/refer-budget-sweep@da100abfb8a5, node/src/refer/assemble.mjs@c87a7a3594a7, node/src/refer/rescore.mjs@eb08cb7e6d28, node/src/refer/source.mjs@4e34e6af732c, src/fux/acquire/source.py@c17e179f4853]
+owns: [src/foxx/refer@c7d4f4459851, tools/refer-bench@865c9cce4f07, tools/refer-budget-sweep@81fd2b92246d, node/src/refer/assemble.mjs@e516bf3a242c, node/src/refer/rescore.mjs@52e22e72f593, node/src/refer/source.mjs@b3f9d30e5b8a, src/foxx/acquire/source.py@ec698f1d3402]
 laws: [L2, L3, L4, L5]
 timestamp: 2026-08-21T00:00:00Z
-content_sha: 06fb5b39d3d7f2c6a311b84113048d6752e2df67793400914ceba5c871252030
+content_sha: 8b5b0e6ead2d144b8c955aeb380976715b7a65e1f72462b8258d971dc9f5b0df
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -21,8 +21,8 @@ content_sha: 06fb5b39d3d7f2c6a311b84113048d6752e2df67793400914ceba5c871252030
 - [`node/src/refer/assemble.mjs`](../node/src/refer/assemble.mjs) · file
 - [`node/src/refer/rescore.mjs`](../node/src/refer/rescore.mjs) · file
 - [`node/src/refer/source.mjs`](../node/src/refer/source.mjs) · file
-- [`src/fux/acquire/source.py`](../src/fux/acquire/source.py) · file
-- [`src/fux/refer/`](../src/fux/refer) · dir
+- [`src/foxx/acquire/source.py`](../src/foxx/acquire/source.py) · file
+- [`src/foxx/refer/`](../src/foxx/refer) · dir
 - [`tools/refer-bench/`](../tools/refer-bench) · dir
 - [`tools/refer-budget-sweep/`](../tools/refer-budget-sweep) · dir
 
@@ -38,10 +38,10 @@ fetch the cited documents, check they still say what the index thinks they say,
 cut them into passages, score those passages against the actual question, and
 hand back as much as fits in the caller's context window.
 
-**Fux still does not fetch.** The obvious way to build this is to put an HTTP
-client in `src/fux/refer/`. Instead the plane reuses the contract
+**Foxx still does not fetch.** The obvious way to build this is to put an HTTP
+client in `src/foxx/refer/`. Instead the plane reuses the contract
 [SR-FETCHER](0117_fetcher.md) already established: the consumer owns the
-fetcher file, fux calls it, and core holds zero network lines. **There is one
+fetcher file, foxx calls it, and core holds zero network lines. **There is one
 fetch mechanism in this engine, not two.**
 
 Two things in the design were forced by a measurement or by a file rather than
@@ -114,11 +114,11 @@ facts and from the fetcher contract that already ships.
 
 ### Decision
 
-**1. Fux does not fetch; the refer plane calls the consumer's fetcher.** The
+**1. Foxx does not fetch; the refer plane calls the consumer's fetcher.** The
 plane imports no transport — the fetcher is *injected* into `fetch_document`,
 never imported by it. A second fetch mechanism inside the refer plane would make
 [SR-FETCHER](0117_fetcher.md)'s veto fire on its own successor. A further
-adapter would be a third **template** under `src/fux/templates/`, not code in
+adapter would be a third **template** under `src/foxx/templates/`, not code in
 core.
 
 **2. A `url:` document is verified with the fetcher it was ingested with**,
@@ -132,10 +132,10 @@ copies would mark every URL document permanently stale** — a defect that
 presents as a working freshness feature. Asserted by *function identity*, not by
 a string match.
 
-**4. `max_age_seconds` is refused, and the refusal is the decision.** Fux
+**4. `max_age_seconds` is refused, and the refusal is the decision.** Foxx
 compares sanitized shas, so **age is the wrong question**: a ten-second-old
 unchanged document and a ten-day-old unchanged document are **the same object**
-to fux — an age bound would decline to reuse the second while reusing the first,
+to foxx — an age bound would decline to reuse the second while reusing the first,
 and nothing about the index differs between them.
 
 ⚠ **This refusal once rested on a different ground — *the record carries no
@@ -246,7 +246,7 @@ load-bearing:
 |---|---|
 | **`url:` ids only** | a `file:` change already has an event — git observes it and `post-commit` re-indexes, so recording it here would be a second write path into a flow that works |
 | **only `current is False`, never `None`** | `None` is *we did not look*, and marking those dirty would churn the list on exactly the days the network is bad |
-| **best-effort** | an unwritable `.fux/runtime/` must not fail an answer |
+| **best-effort** | an unwritable `.foxx/runtime/` must not fail an answer |
 
 ⚠ **It changes no byte of the bundle**, and a test asserts the emitted records
 are identical with the list empty and non-empty.
@@ -276,7 +276,7 @@ directions.**
   the record found nothing, and no test looked, because the assertion lives in
   the emitter and every test looked at the dataclass.
 - 🔴 **The MCP half was a RECORD defect and the sentence is withdrawn.**
-  `fux_passage` addresses a span by **line numbers against a file on disk**: it
+  `foxx_passage` addresses a span by **line numbers against a file on disk**: it
   does not chunk, so there is no passage and no ordinal for it to carry. The
   claim could not have been made true without redefining the tool, and saying
   *"and MCP payloads"* described a surface nobody had opened.
@@ -297,7 +297,7 @@ Renamed 2026-08-27 on Arpit's ruling — *remove the trap at the source.*
   callers use; the module is implementation. An underscore says what was already
   true and **no caller changed** — where renaming the export would have touched
   roughly thirty sites for the same result.
-- ⚠ **What this shape had already cost, unnoticed:** `fux.refer`'s shadow made
+- ⚠ **What this shape had already cost, unnoticed:** `foxx.refer`'s shadow made
   `tests/refer/test_refer_plane.py` feed **three functions** to
   `inspect.getsource` while believing it was scanning three modules for
   `urllib`/`socket` imports. **L5's network import fence silently stopped
@@ -305,7 +305,7 @@ Renamed 2026-08-27 on Arpit's ruling — *remove the trap at the source.*
   `getsource` works on a function too. A shadow does not have to break a test to
   cost you one.
 - **Gated by [`tests/test_no_shadowed_submodules.py`](../tests/test_no_shadowed_submodules.py)**,
-  which walks every package under `src/fux/` and carries a companion test
+  which walks every package under `src/foxx/` and carries a companion test
   proving it can see a planted shadow — this repo has recorded vacuous passes
   before.
 
@@ -319,10 +319,10 @@ ever wrong; two accepted records miscounted their own list**, which is the
 failure mode a record is least able to catch about itself.
 `as-ingested` joins `current`, `stale`, `unverified` and `cached`:
 the source could not be reached, but the passage still matches the bytes in
-`.fux/acquired/` that the record was built from.
+`.foxx/acquired/` that the record was built from.
 
 - **Both fallbacks live in `_obtain`, and there are exactly two** — the
-  policy-forbids-fetch branch, and the `FuxError` branch when a fetch was tried
+  policy-forbids-fetch branch, and the `FoxxError` branch when a fetch was tried
   and failed. Both call `source.from_acquired`, and both attach the original
   reason to the verdict so *why we could not look* survives.
 - **It is a real comparison, so it is not `unverified`; it says nothing about
@@ -353,8 +353,8 @@ the source could not be reached, but the passage still matches the bytes in
 - **The list is read once per `refer()` call and only when `policy.caches`**, so
   the default path opens no file.
 - ⚠ **An UNCONFIGURED repo declares nothing and is not a malformed one.**
-  `_declared_ttls` returns `{}` when there is no `fux.toml` at all; a
-  `fux.toml` that exists and is wrong still refuses, exactly as `fux ingest`
+  `_declared_ttls` returns `{}` when there is no `foxx.toml` at all; a
+  `foxx.toml` that exists and is wrong still refuses, exactly as `foxx ingest`
   does. The first version did not draw that line and turned *opting into
   caching* into a new way for `refer()` to raise — the precise new failure mode
   its own contract says it does not add.
@@ -395,7 +395,7 @@ of its own provisions stop being theoretical.**
 ⚠ **One `fetcher` for a multi-document call is a defect, and the caller fixes
 it, not this function.** `refer()` still takes one callable, so
 `query/refer_answer.py::_load_fetchers` hands it a **dispatcher keyed on the
-URL** — each document reaching the fetcher its own `.fux/sources.yaml` entry
+URL** — each document reaching the fetcher its own `.foxx/sources.yaml` entry
 names. Handing all three the first document's fetcher compares a rendered page
 against a shell and reports **a false staleness on every query**, which is the
 failure `acquire/source.py`'s own docstring names and the one thing this plane
@@ -562,7 +562,7 @@ is now load-bearing rather than cosmetic.
   line range means. That is the drift this file already paid for once with two
   private heading regexes.
 
-⚠ **Decisions 25–27 are history now.** `src/fux/text/chunk.py` moved to
+⚠ **Decisions 25–27 are history now.** `src/foxx/text/chunk.py` moved to
 [SR-CHUNKING](0151_chunking.md) on 2026-09-06, which owns what a passage IS —
 the fold rule, the universal table rule and the boundary ladder. They are kept
 here because they record why each behaviour exists; the current statement of it
@@ -571,14 +571,14 @@ is there.
 **`timeout_seconds` is enforced, and what it bounds is WAITING** (W-140 row 15,
 2026-09-11). It was validated at construction, stamped into every answer
 bundle, printed by `--audit` — and read by nothing. A consumer fetcher that
-blocked forever hung `fux answer` with no bound at all, behind a number that
+blocked forever hung `foxx answer` with no bound at all, behind a number that
 read as a guarantee.
 
 - **The fetch runs in a worker and the query stops waiting at the deadline.**
   Python cannot interrupt a blocking socket inside consumer code, so a deadline
   on the *wait* is the only honest mechanism; claiming to bound the fetch itself
   would be the same false guarantee in working code.
-- **A timeout raises `FuxError`, which is the path that already existed.** It
+- **A timeout raises `FoxxError`, which is the path that already existed.** It
   degrades exactly as a failed fetch does — `as-ingested` against retained
   bytes, `unverified` without them — rather than introducing a verdict nobody
   handles.
@@ -586,11 +586,11 @@ read as a guarantee.
   timeout fires, and its result is discarded.** `fetch_document` reads and
   returns, so a late arrival cannot race into an answer. A fetcher that leaks a
   thread per query is a fetcher problem, and `[sources.url.config]` is where it
-  is bounded — fux will not reach into consumer code to kill it.
+  is bounded — foxx will not reach into consumer code to kill it.
 
 **The never-branch is now REACHABLE from a repo's own config** (W-174,
 2026-09-14). Nothing in this plane changed: `_obtain`'s policy-forbids-fetch
-branch has always consulted `.fux/acquired/` and returned `as-ingested`, and
+branch has always consulted `.foxx/acquired/` and returned `as-ingested`, and
 `Policy(mode=NEVER)` has always existed. What changed is upstream —
 `query/refer_answer.py` no longer hard-codes `ALWAYS`, so
 `[sources.url] fetch_at_answer = false` selects the mode this plane already
@@ -650,7 +650,7 @@ scored differently in three ways, and every other passage exactly as before:
   (a record's field name) selects that column; the query's other terms are
   scored with the passage set's own BM25F against the selected cell(s) alone,
   and that score is added. The passage records `columns_matched`, which is the
-  cell `fux answer` prints first ([SR-ANSWER](0105_answer.md) decision 12).
+  cell `foxx answer` prints first ([SR-ANSWER](0105_answer.md) decision 12).
 - **B4/B5** as SR-TABULAR decision 9 defines them.
 
 **Why a lexical selector and not a parse.** *"owner of INC6014999"* names a
@@ -671,9 +671,9 @@ Found by that run's G0 gate on 2 of 102 questions, before any endpoint existed.
 
 **The refer plane holds no structural numeral**: `source.mjs` strips `file:`/`url:` by their length and fans acquired objects out by `[radix] hex_digits_per_byte`; the fetch cache's key width and the ARC ghost bound are `[refer] cache_key_hex` and `arc_ghost_bytes` ([SR-CACHE](0131_cache.md)). ([L12](0014_LAW-12-values-live-in-config.md) decision 6a, W-225 stage 5c, 2026-09-28)
 
-**The fetch cache is sized by `fux.toml [refer] fetch_cache_max_bytes`** ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 5e, 2026-09-28), which the refer plane reads and passes to `FetchCache`; it holds no default of its own ([SR-CONFIG](0113_config.md) decision 18).
+**The fetch cache is sized by `foxx.toml [refer] fetch_cache_max_bytes`** ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 5e, 2026-09-28), which the refer plane reads and passes to `FetchCache`; it holds no default of its own ([SR-CONFIG](0113_config.md) decision 18).
 
-**`Policy.timeout_seconds` has no default** ([L12](0014_LAW-12-values-live-in-config.md) decision 6a R8, W-225 stage 6, 2026-09-28): the caller passes `fux.toml [refer] timeout_seconds`.
+**`Policy.timeout_seconds` has no default** ([L12](0014_LAW-12-values-live-in-config.md) decision 6a R8, W-225 stage 6, 2026-09-28): the caller passes `foxx.toml [refer] timeout_seconds`.
 
 **No decision here moved** ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 7, 2026-09-28). A component this record owns or describes now reads an artefact name or a format value from `constants.toml` that it spelled in code; every value is unchanged. The veto test `tests/test_l12_values_live_in_config.py` now holds the rest of its literals to `tests/l12_allow.toml`.
 
@@ -689,12 +689,12 @@ PKG)`** is the set of strategies that read this machine's own files, and every
 branch of `_obtain` and `_readable` that used to ask *is this `GIT`?* now asks *is
 this local?*: a `pkg:` read happens under the `never` policy (decision 7's
 reason — reading what is installed is not going out), is never TTL-cached, never
-consults `.fux/acquired/`, is decoded by its suffix and chunked with
+consults `.foxx/acquired/`, is decoded by its suffix and chunked with
 frontmatter, and never marks a URL dirty. The bytes are read **in place**
 inside the installed package (L3) and hashed with `content_sha`, which is what
 the segment's record carries, so decision 5's comparison holds unchanged. The
 one containment function is `source.py::contain` (Node `source.mjs::contain`),
-shared with `fux_passage` ([SR-MCP](0136_mcp.md) decision 7). Node's `answer`
+shared with `foxx_passage` ([SR-MCP](0136_mcp.md) decision 7). Node's `answer`
 reads a `pkg:` location through `refer/pkgsrc.mjs::readPackage`, declining a
 type it cannot decode exactly as it does a `file:`.
 
@@ -732,7 +732,7 @@ type it cannot decode exactly as it does a `file:`.
 
 ### Alternatives considered
 
-- **An HTTP client in `src/fux/refer/`.** Rejected: L2, L5 and the adapter cap,
+- **An HTTP client in `src/foxx/refer/`.** Rejected: L2, L5 and the adapter cap,
   and it duplicates a contract that already exists and already ships.
 - **Age-based freshness.** Rejected on merit — decisions 4 and 5. Comparing shas
   answers the question exactly; age only approximates it.
@@ -756,13 +756,13 @@ type it cannot decode exactly as it does a `file:`.
 
 ### Reference (required)
 
-- The plane and its tests: [`src/fux/refer/`](../src/fux/refer/) ·
+- The plane and its tests: [`src/foxx/refer/`](../src/foxx/refer/) ·
   [`tests/refer/`](../tests/refer/); the benches this record owns:
   [`tools/refer-bench/`](../tools/refer-bench/) ·
   [`tools/refer-budget-sweep/`](../tools/refer-budget-sweep/).
 - The fetch contract this plane reuses rather than replaces:
-  [SR-FETCHER](0117_fetcher.md), and fux's ingest-side half at
-  [`src/fux/acquire/urlsrc.py`](../src/fux/acquire/urlsrc.py).
+  [SR-FETCHER](0117_fetcher.md), and foxx's ingest-side half at
+  [`src/foxx/acquire/urlsrc.py`](../src/foxx/acquire/urlsrc.py).
 - The record's field set, which is why decision 4 exists:
   [SR-RECORD](0109_index-record.md); the freshness fork it settles:
   [`work/compare/record-freshness.compare.md`](../archive/compare/record-freshness.compare.md).
@@ -790,7 +790,7 @@ cost on Windows, is stated once in
    ([R4-REFER](../work/regression/2026-08-20-refer-plane-r4/VERDICT.md)):
    cold p95 **1.113 s** vs a 3 s bar, warm p95 **0.016 s** vs 300 ms, on a
    100 ms mock source. ⚠ **The plane fetches serially, so the bound is a
-   statement about the source's latency at k=10, not about fux** — a source
+   statement about the source's latency at k=10, not about foxx** — a source
    slower than ~295 ms breaches it. **Re-check on any change to how `refer()`
    iterates candidates.**
 
@@ -799,23 +799,23 @@ cost on Windows, is stated once in
    with truncation wins.
 
    **Measured — neither branch, exactly.** Mean |delta| was 12.55 % in the
-   single-document condition (the one `fux answer` ships), so by the letter it
+   single-document condition (the one `foxx answer` ships), so by the letter it
    is **not** flat. But **every measured delta was negative or zero** — the
    greedy assembler never once beat plain top-k, losing by up to 35.5 % at
    realistic budgets and tying only once the per-document cap stopped binding.
    **Root cause: the cap bound even with a single candidate document**, which is
-   every real `fux answer` call. The score-per-byte packing itself was not
+   every real `foxx answer` call. The score-per-byte packing itself was not
    implicated.
 
    **Fixed by decision 12's second exemption**, in a separate change with its
-   own tests. On a real query `fux answer` assembles **6 passages / 6 991
+   own tests. On a real query `foxx answer` assembles **6 passages / 6 991
    bytes** where it assembled **3 / 3 492** against the same 8 000-byte budget:
 
    ```console
-   $ fux answer "what does the extracted ingest mode promise" --json   # before
+   $ foxx answer "what does the extracted ingest mode promise" --json   # before
    passages=3  bytes=3492
 
-   $ fux answer "what does the extracted ingest mode promise" --json   # after
+   $ foxx answer "what does the extracted ingest mode promise" --json   # after
    passages=6  bytes=6991
    ```
 
@@ -824,7 +824,7 @@ cost on Windows, is stated once in
    fails if it is reverted. **This condition does not reopen acceptance**: the
    finding was a defect in a constant's *scope*, not in the plane's shape.
 
-3. **`src/fux/` imports a network library anywhere.** That is decision 1 broken,
+3. **`src/foxx/` imports a network library anywhere.** That is decision 1 broken,
    and it is checkable in one command.
 
 4. **Anything downstream renders a `cached` or an `as-ingested` verdict as
@@ -865,7 +865,7 @@ uv run pytest -q tests/refer/test_refer_plane.py tests/refer/test_source.py
 uv run pytest -q tests/refer/test_fetchcache.py
 
 # 5 — which sources opted out of caching
-grep -rn 'no_cache' .fux/ fux.toml 2>/dev/null
+grep -rn 'no_cache' .foxx/ foxx.toml 2>/dev/null
 ```
 
 ---
@@ -883,9 +883,9 @@ evidence.*
 
 **Code**
 
-- [`src/fux/acquire/urlsrc.py`](../src/fux/acquire/urlsrc.py)
-- [`src/fux/refer/`](../src/fux/refer/)
-- `src/fux/store/displaycache.py` — **DELETED 2026-09-20 (W-194)**, named rather than linked
+- [`src/foxx/acquire/urlsrc.py`](../src/foxx/acquire/urlsrc.py)
+- [`src/foxx/refer/`](../src/foxx/refer/)
+- `src/foxx/store/displaycache.py` — **DELETED 2026-09-20 (W-194)**, named rather than linked
 - [`tests/refer/`](../tests/refer/)
 - [`tools/refer-bench/`](../tools/refer-bench/)
 - [`tools/refer-budget-sweep/`](../tools/refer-budget-sweep/)

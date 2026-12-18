@@ -59,7 +59,7 @@ def main() -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--corpus", nargs="+", default=["rfc", "repodocs"],
                     choices=corpora.CORPORA)
-    ap.add_argument("--work", type=Path, default=Path.home() / ".cache" / "fux-pruning-eval")
+    ap.add_argument("--work", type=Path, default=Path.home() / ".cache" / "foxx-pruning-eval")
     ap.add_argument("--out", type=Path, default=None)
     args = ap.parse_args()
 

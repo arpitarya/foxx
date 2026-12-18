@@ -1,5 +1,5 @@
 /** The five verdicts, and what each actually claims.
- *  Twin of `src/fux/acquire/freshness.py`, minus everything that fetches.
+ *  Twin of `src/foxx/acquire/freshness.py`, minus everything that fetches.
  *
  * 🔴 **Node never fetches** (W-107 R6), so only three of the five are
  * reachable here: `current`/`stale` from reading the local checkout, and
@@ -37,7 +37,7 @@ export class Verdict {
     return new Verdict({ indexedSha, fetchedSha, current: fetchedSha === indexedSha, note });
   }
 
-  /** We could not reach the source; the bytes came from `.fux/acquired/`.
+  /** We could not reach the source; the bytes came from `.foxx/acquired/`.
    *  A mismatch HERE is an index defect, not a stale source. */
   static asIngested(indexedSha, blobSha, note = "") {
     return new Verdict({

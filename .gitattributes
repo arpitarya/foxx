@@ -12,10 +12,10 @@
 *.docx binary
 *.bin binary
 
-# fux: the committed index merges line by line, never textually.
-.fux/index/*.jsonl merge=fux-index
-.fux/index/REGISTER merge=fux-index
-.fux/index/sections/*.jsonl merge=fux-index
+# foxx: the committed index merges line by line, never textually.
+.foxx/index/*.jsonl merge=foxx-index
+.foxx/index/REGISTER merge=foxx-index
+.foxx/index/sections/*.jsonl merge=foxx-index
 
 # lockmaster:begin — written by `lockmaster drivers` from lockmaster.toml [merge]; edit that, not this
 work/WORKLOG.md merge=lockmaster-append-newest-first

@@ -23,7 +23,7 @@ NOT do, item 5).
 | engine | `36c913c7` — the build, one commit for every arm |
 | index root | `17fe414e52d2…` on every arm copy, checked before the first call |
 | engine re-ingest check | a throwaway copy re-ingested at `36c913c7`: **0 shards written, same root**, so this engine produces the index the arms queried |
-| arm copies | `~/my_programs/fux-lab/arms/runs/rm3-<w>/rung-01000`, `cp -a` of the frozen rung; each `tune.toml` differs from the rung's **only** by `rm3_weight` |
+| arm copies | `~/my_programs/foxx-lab/arms/runs/rm3-<w>/rung-01000`, `cp -a` of the frozen rung; each `tune.toml` differs from the rung's **only** by `rm3_weight` |
 | harness | `golden_run.py --sets 2-u`, `ask --json --band --why --top 10` + `answer --json`, no `--expand` |
 | questions | 125 per arm; funnel gates captured on 125 of 125 in every arm |
 
@@ -73,7 +73,7 @@ scoring carve-out reads the key in the LOCKED state.
 ```bash
 # each arm: copy the frozen rung, add `rm3_weight = <w>` under [ranking], then
 python3 tools/quality-controls/golden_run.py --rung rung-01000 \
-    --tree ~/my_programs/fux-lab/arms/runs/rm3-<w>/rung-01000 \
+    --tree ~/my_programs/foxx-lab/arms/runs/rm3-<w>/rung-01000 \
     --evidence work/regression/2026-09-23-rm3/evidence/rm3-<w>/rung-01000 \
     --sets 2-u --arm rm3-<w>
 python3 work/regression/2026-09-23-rm3/evidence/describe.py

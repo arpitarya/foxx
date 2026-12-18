@@ -1,0 +1,2 @@
+
+foxx ingest --no-fetch 2>&1 | sed 's/^/foxx: /' || exit 0

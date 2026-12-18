@@ -28,7 +28,7 @@ version = 1
 #   1. Only the RATIO is identifiable. Chow's rule puts the optimal reject
 #      threshold at (C_r - C_c)/(C_e - C_c); absolute costs do not move the
 #      decision boundary.
-#   2. `t` is arguable and a weight is not. "How sure should fux be before it
+#   2. `t` is arguable and a weight is not. "How sure should foxx be before it
 #      cites?" is a question with a defensible answer. "What is a stale
 #      citation worth?" is not.
 #

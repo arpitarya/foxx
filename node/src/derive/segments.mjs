@@ -1,10 +1,10 @@
-/** A pinned index package's runtime: `.fux/runtime/pkg/<name>@<version>/` (W-299).
- *  Twin of `src/fux/derive/segments.py`.
+/** A pinned index package's runtime: `.foxx/runtime/pkg/<name>@<version>/` (W-299).
+ *  Twin of `src/foxx/derive/segments.py`.
  *
  * [SR-PKG-INDEX](../../../records/0166_pkg-index.md) decision 8. The segment is
  * verified first (`locateIndex` refuses a missing, other or drifted one before
  * a byte of it is read), then laid out as a repository — the shards in
- * `.fux/index/`, `identifiers.toml` in `.fux/config/`, `.fux/runtime/` built by
+ * `.foxx/index/`, `identifiers.toml` in `.foxx/config/`, `.foxx/runtime/` built by
  * `build.mjs`, and a `pin` stamp holding the pin digest, written last — so the
  * bytes are Python's for the same pin. Rebuilt when the pin digest changes,
  * untouched when it does not; a directory no pin names is removed.
@@ -16,19 +16,19 @@ import { copyFileSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, w
 import { dirname, join } from "node:path";
 import { fixed } from "../config/constants.mjs";
 import { indexes, locateIndex } from "../config/plugins.mjs";
-import { fuxDir } from "../store/fuxdir.mjs";
+import { foxxDir } from "../store/foxxdir.mjs";
 import { RUNTIME_DIR } from "./format.mjs";
 
 function exists(path) {
   try { statSync(path); return true; } catch { return false; }
 }
 
-/** `.fux/runtime/pkg/`. */
+/** `.foxx/runtime/pkg/`. */
 export function packagesDir(root) {
-  return join(fuxDir(root), RUNTIME_DIR, fixed("plugins.index", "runtime_child"));
+  return join(foxxDir(root), RUNTIME_DIR, fixed("plugins.index", "runtime_child"));
 }
 
-/** `.fux/runtime/pkg/<name>@<version>/` for one pin. */
+/** `.foxx/runtime/pkg/<name>@<version>/` for one pin. */
 export function segmentDir(root, pin) {
   return join(packagesDir(root), `${pin.name}@${pin.version}`);
 }

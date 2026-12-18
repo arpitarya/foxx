@@ -65,9 +65,9 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools" / "quality-controls"))
-LAB = Path.home() / "my_programs" / "fux-lab" / "corpora" / "golden"
-SCRATCH = Path.home() / "my_programs" / "fux-lab" / "corpora" / "golden-sweep"
-FUX = ROOT / ".venv" / "bin" / "fux"
+LAB = Path.home() / "my_programs" / "foxx-lab" / "corpora" / "golden"
+SCRATCH = Path.home() / "my_programs" / "foxx-lab" / "corpora" / "golden-sweep"
+FOXX = ROOT / ".venv" / "bin" / "foxx"
 QUESTIONS = ROOT / "work" / "golden" / "questions" / "questions.jsonl"
 
 #: The arms. The first is shipped; the last is the mechanism switched off.
@@ -79,7 +79,7 @@ from verdict import FLOOR_OF_ALL_FLOORS, line as vline, rule as vrule  # noqa: E
 def write_tune(root: Path, body: float) -> None:
     """Everything but `body` is left at the shipped weights, so the only thing
     varying across the arms is the field under test."""
-    (root / ".fux" / "config" / "tune.toml").write_text(
+    (root / ".foxx" / "config" / "tune.toml").write_text(
         "[bm25f]\n"
         f"body    = {body}\n"
         "heading = 3.0\n"
@@ -90,7 +90,7 @@ def write_tune(root: Path, body: float) -> None:
 
 
 def ask(root: Path, query: str, top: int) -> list[str]:
-    p = subprocess.run([str(FUX), "ask", query, "--json", "--top", str(top)],
+    p = subprocess.run([str(FOXX), "ask", query, "--json", "--top", str(top)],
                        cwd=str(root), text=True, capture_output=True, check=False)
     if p.returncode != 0 or not p.stdout.strip():
         return []
@@ -129,7 +129,7 @@ def main() -> int:
     # expectation is printed beside every arm rather than left for a reader to
     # work out.
     all_docs = [p for p in src.rglob("*") if p.is_file()
-                and ".fux" not in p.parts and ".git" not in p.parts]
+                and ".foxx" not in p.parts and ".git" not in p.parts]
     n_sib = sum(1 for p in all_docs if "sibling" in str(p.relative_to(src)))
     base = n_sib / len(all_docs)
     print(f"corpus {len(all_docs)} documents, {n_sib} ext/sibling = {base:.3f}")

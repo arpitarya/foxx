@@ -18,7 +18,7 @@ engine depends on:
 
 * **Pure.** ``select_top_k`` is a function of its arguments — no I/O, no
   globals, no clock, no randomness. It is written to be moved into
-  ``src/fux/ingest/`` unchanged.
+  ``src/foxx/ingest/`` unchanged.
 * **Deterministic.** Ties break lexicographically on the term, and scores are
   rounded to a fixed precision before ordering so that a last-ulp difference in
   ``math.log`` across platforms cannot reorder two otherwise-equal terms.

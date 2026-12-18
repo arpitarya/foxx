@@ -47,7 +47,7 @@ time it fires, it costs a query. The gate works; what it lets in does not.
 ## Why — and this is the part that outlives the number
 
 **The bundled embedding is a mean-pool of static token vectors.**
-`src/fux/embed/model.py::embed` tokenizes, looks each token up in a packed
+`src/foxx/embed/model.py::embed` tokenizes, looks each token up in a packed
 table, sums, and divides. **There are no transformer layers and no attention.**
 
 So the dense lane is **as order-blind as BM25F**. *"current"* and *"no longer

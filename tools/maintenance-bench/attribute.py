@@ -8,9 +8,9 @@ anecdote. So this splits the same commit into its parts, at the same sizes.
 | part | what it is | O(?) |
 |---|---|---|
 | `git` | the commit with **no hook installed** — git's own staging and tree write | corpus |
-| `ingest` | `fux ingest`, delta: parse + edges + write, extraction carried forward | corpus |
-| `derive` | `fux build`, the T1 accelerator + graph plane, rebuilt from the committed index | corpus |
-| `spawn` | `fux --version` — process start and interpreter import, paid once per hook | constant |
+| `ingest` | `foxx ingest`, delta: parse + edges + write, extraction carried forward | corpus |
+| `derive` | `foxx build`, the T1 accelerator + graph plane, rebuilt from the committed index | corpus |
+| `spawn` | `foxx --version` — process start and interpreter import, paid once per hook | constant |
 
 The point of the split is that **the three costs have different fixes**, and
 without knowing the mix you cannot tell which fix is worth having. It is run
@@ -33,7 +33,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
-from run import _ENV, FUX, R5_COMMIT_DOCS, _doc, fux, git, make_repo  # noqa: E402
+from run import _ENV, FOXX, R5_COMMIT_DOCS, _doc, foxx, git, make_repo  # noqa: E402
 
 
 def _time(fn) -> float:
@@ -45,7 +45,7 @@ def _time(fn) -> float:
 def attribute(size: int, repeats: int) -> dict:
     with tempfile.TemporaryDirectory() as tmp:
         repo = make_repo(Path(tmp) / "repo", size)
-        # No `fux hooks --install` here on purpose: each part is timed on its
+        # No `foxx hooks --install` here on purpose: each part is timed on its
         # own, so the hook would double-count the ingest and the derive.
         parts: dict[str, list[float]] = {"git": [], "ingest": [], "derive": [], "spawn": []}
         for round_no in range(repeats):
@@ -53,9 +53,9 @@ def attribute(size: int, repeats: int) -> dict:
                 (repo / "docs" / f"doc-{i}.md").write_text(_doc(i, round_no + 1), encoding="utf-8")
             git(repo, "add", "-A")
             parts["git"].append(_time(lambda: git(repo, "commit", "-qm", f"edit {round_no}")))
-            parts["ingest"].append(_time(lambda: fux(repo, "ingest", "--no-accelerator")))
-            parts["derive"].append(_time(lambda: fux(repo, "build")))
-            parts["spawn"].append(_time(lambda: fux(repo, "--version")))
+            parts["ingest"].append(_time(lambda: foxx(repo, "ingest", "--no-accelerator")))
+            parts["derive"].append(_time(lambda: foxx(repo, "build")))
+            parts["spawn"].append(_time(lambda: foxx(repo, "--version")))
             git(repo, "add", "-A")
             git(repo, "commit", "-qm", f"edit {round_no} (index)", check=False)
 
@@ -84,7 +84,7 @@ def main(argv=None) -> int:
             f"spawn {row['spawn_median_s']:>6.3f}s  = {row['sum_median_s']:>7.3f}s"
         )
 
-    payload = {"parts": rows, "commit_docs": R5_COMMIT_DOCS, "fux": FUX}
+    payload = {"parts": rows, "commit_docs": R5_COMMIT_DOCS, "foxx": FOXX}
     if args.out:
         args.out.mkdir(parents=True, exist_ok=True)
         (args.out / "attribution.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")

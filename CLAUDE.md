@@ -1,7 +1,7 @@
-# CLAUDE.md — coding-agent guide for the Fux engine (v0.30 rebuild)
+# CLAUDE.md — coding-agent guide for the Foxx engine (v0.30 rebuild)
 
-**fux is pronounced "fox".** It is the index for the playbook of how an AI agent
-should work. Fux ranks organizational knowledge — documentation, decisions, runbooks — from
+**foxx is pronounced "fox".** It is the index for the playbook of how an AI agent
+should work. Foxx ranks organizational knowledge — documentation, decisions, runbooks — from
 a **small index committed to git**, fetches content from the systems that own
 it, and verifies freshness at answer time. Agents get ranked, cited answers;
 nothing about the corpus is copied, and no model sits anywhere in the
@@ -10,7 +10,7 @@ maintenance path.
 **This is the second from-scratch rebuild.** The v0.19–0.26 substrate engine
 is archived at [`archive/v0.26/`](archive/v0.26/) — runnable, reference-only,
 never imported by new code. The architecture being built is **index-and-refer**,
-specified in [`docs/paper/the-fux-index-paper.md`](docs/paper/the-fux-index-paper.md).
+specified in [`docs/paper/the-foxx-index-paper.md`](docs/paper/the-foxx-index-paper.md).
 
 This file is binding. Read it, then
 [`work/INTERVIEW.md`](work/INTERVIEW.md) (start at the reset block), before
@@ -37,8 +37,8 @@ ln -sf ../../scripts/sr-guard.sh .git/hooks/commit-msg
 refuses it (SR-WORK-SESSION decision 15). Work goes through
 [lockmaster](https://github.com/arpitarya/lockmaster), which lands claimed
 paths one change at a time after the checks in [`lockmaster.toml`](lockmaster.toml), and
-**rebuilds `.fux/index` and `llms*.txt` in every landing** — so a change never
-claims `.fux/index`, and fux's own re-index hooks stay out of lockmaster's git steps:
+**rebuilds `.foxx/index` and `llms*.txt` in every landing** — so a change never
+claims `.foxx/index`, and foxx's own re-index hooks stay out of lockmaster's git steps:
 
 ```bash
 # `lockmaster` = PYTHONPATH=~/my_programs/lockmaster/src python3 -m lockmaster  (until it is on PyPI)
@@ -81,7 +81,7 @@ occurrence — [SR-WORK-SESSION](records/0060_WORK-session.md) decision 13.
 |---|---|
 | what to work on next | [`work/OPEN-WORK.md`](work/OPEN-WORK.md) — **the single live queue**, two lanes |
 | the spec for a milestone id | [the SR register](records/README.md) |
-| why the architecture is this shape | [`docs/paper/the-fux-index-paper.md`](docs/paper/the-fux-index-paper.md) |
+| why the architecture is this shape | [`docs/paper/the-foxx-index-paper.md`](docs/paper/the-foxx-index-paper.md) |
 | a closed decision + its reopen-trigger | [`work/compare/`](work/compare/README.md) |
 | the judgment behind the reset | [`work/INTERVIEW.md`](work/INTERVIEW.md) |
 | a word you don't recognise | [`docs/GLOSSARY.md`](docs/GLOSSARY.md) |
@@ -128,9 +128,9 @@ systems that own it; verify at answer time.
   `enriched` (opt-in, model-assisted,
   [SR-ENRICH](records/0137_enrich.md) — **accepted**: the name, the
   boundary and the record shape are ratified; **the build is not**).
-  **`fux enrich` is a different feature** and shipping it did not authorize
+  **`foxx enrich` is a different feature** and shipping it did not authorize
   the mode. The mode is never called `inferred` — `INFERRED` is the edge grade
-  for *model-derived*. **Enrichment never runs inside `fux ingest`** — it is its own command, its
+  for *model-derived*. **Enrichment never runs inside `foxx ingest`** — it is its own command, its
   output pinned and then ingested deterministically. That boundary is what
   keeps L4 true.
 
@@ -145,8 +145,8 @@ still unmeasured".
 
 **Out of scope until it has an SR and Arpit's sign-off:** anything from the
 archived build (the SQLite substrate, per-file cache, lean profile, state
-plane, `fux.lock`), further adapters beyond the capped three, MCP adapters
-beyond `fux mcp` itself (`fux mcp` shipped; the adapters are
+plane, `foxx.lock`), further adapters beyond the capped three, MCP adapters
+beyond `foxx mcp` itself (`foxx mcp` shipped; the adapters are
 [a proposal](work/proposals/mcp-adapters.md), not a backlog item), and every
 M8 item.
 
@@ -275,7 +275,7 @@ each to its record; that is all it does now.
 - **L14** · work/MACHINE.md's budget section is always followed — [SR-LAW-14](records/0016_LAW-14-machine-budget.md)
 - **L15** · a document turned off is never shown, anywhere — [SR-LAW-15](records/0017_LAW-15-off-means-off.md)
 - **L16** · a checkout answers for itself; another checkout's work is shown only as pending — [SR-LAW-16](records/0018_LAW-16-a-checkout-answers-for-itself.md)
-- **L17** · every fux command is documented, and the documentation is maintained in the same change — [SR-LAW-17](records/0019_LAW-17-the-docs-are-maintained.md)
+- **L17** · every foxx command is documented, and the documentation is maintained in the same change — [SR-LAW-17](records/0019_LAW-17-the-docs-are-maintained.md)
 
 <!-- LAWS:END -->
 
@@ -328,7 +328,7 @@ once in [SR-WORK-OKF](records/0061_WORK-okf.md), enforced by
   [SR-WORK-REGISTRY](records/0067_WORK-registry.md)'s, and
   the table is §3 of that record — `work/DOC-REGISTRY.md` is retired.
 
-**fux is pronounced "fox", and it is the index for the playbook of how an AI
+**foxx is pronounced "fox", and it is the index for the playbook of how an AI
 agent should work.** Every public doc says the first once near its top; the
 README sells the playbook, tells the story, then shows how to use it, and links
 out for the rest — [SR-WORK-DOCS](records/0059_WORK-docs.md) decision 15
@@ -467,7 +467,7 @@ is the surrounding process:
   the ladder, the rungs and what a result may claim are in
   [`work/golden/README.md`](work/golden/README.md).
 - 🔴 **The guards are the defence again, because there is something on disk.**
-  `.gitignore`; `/work/golden` in `.fux/.fuxignore`; `permissions.deny` in
+  `.gitignore`; `/work/golden` in `.foxx/.foxxignore`; `permissions.deny` in
   `.claude/settings.json`; `.claude/hooks/guard-golden-answer.sh`, which matches
   what a tool call *targets* and fails closed; the generated law block itself;
   and two tests — `test_golden_key_guards.py`, which fails if a guard stops
@@ -504,7 +504,7 @@ directories a session needs to find its way:
 work/        THE SHARED MEMORY between sessions — start at work/README.md
 records/     THE STANDING RECORDS — the register, the template, SR-LAW-0…SR-LAW-13
 docs/        WHAT THE PROJECT IS — the OKF bundle root, the glossary
-src/fux/     the engine — every component claimed in records/README.md
+src/foxx/     the engine — every component claimed in records/README.md
 node/        the Node read plane — authored .mjs; ONE bundled file ships (L10)
 tests/       the fast unit suite
 tests_e2e/   the package as a user — real CLI via subprocess
@@ -516,12 +516,12 @@ archive/     THE ONE ARCHIVE — everything retired, mirroring the live tree
 
 **Stated once in [SR-CLI](records/0101_cli-surface.md) decisions 4 and 5.**
 Catch and render only at the boundaries; internals keep raising; one flat
-`FuxError` and **no subclass hierarchy**. Exit codes are decision 5's — read
+`FoxxError` and **no subclass hierarchy**. Exit codes are decision 5's — read
 the record; this section states nothing of its own.
 
 ## Build & test
 
-**`fux-engine` 5.1.1 is the latest on PyPI and npm (4.1.1 was never released).** `src/fux/` is the live
+**`foxx` 5.1.1 is the latest on PyPI and npm (4.1.1 was never released).** `src/foxx/` is the live
 tree — one tree, four distributions (W-282) — `node/` is the Node reader, and how a release reaches each registry is
 [SR-WORK-RELEASE](records/0063_WORK-release.md)'s.
 
@@ -530,16 +530,16 @@ uv sync --extra dev
 uv run pytest -q tests                         # fast unit
 uv run pytest -q tests_e2e                     # the package as a user
 node --test node/test/*.test.mjs               # the Node reader's own units
-python -m fux.store.nodebundle node node/dist  # the published bundle (L10)
+python -m foxx.store.nodebundle node node/dist  # the published bundle (L10)
 ```
 
 **Two suites, both maintained**, and a feature is not done until both cover it
 and pass. **What a consumer is served is build output**
 ([L10](records/0012_LAW-10-bundled-output.md)): `node/` is authored `.mjs`, and
-one generated `fux.mjs` is what ships.
+one generated `foxx.mjs` is what ships.
 
 ⚠ **Two invocations that fail for reasons that are not failures** — the bare
-`node --test node/test`, and a hand-built test repo with no `.fux/pii.toml` —
+`node --test node/test`, and a hand-built test repo with no `.foxx/pii.toml` —
 are in [`work/MACHINE.md`](work/MACHINE.md) §Two test invocations, with what to
 type instead.
 
@@ -554,9 +554,9 @@ archive/v0.26/.venv/bin/python tools/pruning-eval/run.py --corpus acme orbit syn
 
 ## Package identity and release (do not change casually)
 
-**Distribution name `fux-engine`; import package `fux`; released on PyPI and on
-npm** — and since W-282 `fux-engine` depends on `fux-core`, `fux-reader` and
-`fux-writer`, built from the same tree by `records/README.md` §The layer map. How a release reaches both registries, where the version number lives and
+**Distribution name `foxx`; import package `foxx`; released on PyPI and on
+npm** — and since W-282 `foxx` depends on `foxx-core`, `foxx-reader` and
+`foxx-writer`, built from the same tree by `records/README.md` §The layer map. How a release reaches both registries, where the version number lives and
 what keeps its copies equal, and what the merge wall does and does not block are
 stated once in [SR-WORK-RELEASE](records/0063_WORK-release.md) — **read
 decisions 10–11 before merging anything.** The version's history is

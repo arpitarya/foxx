@@ -76,7 +76,7 @@ unbuilt and unmeasured.
 
 ## 5 · Specific improvements
 
-- **Build the offline declarer** as a skill in the `fux-enrich` mould: reads a
+- **Build the offline declarer** as a skill in the `foxx-enrich` mould: reads a
   scope, proposes `supersedes:` frontmatter diffs, **never writes source files
   itself** (they are consumer-owned), a human commits. ⚠ It must be graded
   blind, per W-78's proposed rule, or its number will be an upper bound.

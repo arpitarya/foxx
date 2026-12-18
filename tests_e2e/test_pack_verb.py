@@ -1,7 +1,7 @@
-"""`fux pack <outdir>` as a package author runs it -- the real CLI via subprocess.
+"""`foxx pack <outdir>` as a package author runs it -- the real CLI via subprocess.
 
 W-302, SR-PKG-INDEX: the verb copies the committed shards and the
-`identifiers.toml` in force into `<outdir>`, writes `fux-index.json`, and
+`identifiers.toml` in force into `<outdir>`, writes `foxx-index.json`, and
 refuses -- writing nothing -- on a dirty index, a foreign header, a `url:`
 record, or a missing `--content`. Its digest is `plugins.segment_digest`, the
 one the `kind = "index"` pin verifies.
@@ -21,15 +21,15 @@ from pathlib import Path
 import pytest
 from l12_fixtures import config_file, write_config, write_dirs
 
-from fux.constants import fixed
-from fux.plugins import segment_digest
+from foxx.constants import fixed
+from foxx.plugins import segment_digest
 
-SCHEMA = Path(__file__).resolve().parents[1] / "src" / "fux" / "schemas" / "fux-index.schema.json"
+SCHEMA = Path(__file__).resolve().parents[1] / "src" / "foxx" / "schemas" / "foxx-index.schema.json"
 
 
-def _fux(root: Path, *argv: str) -> subprocess.CompletedProcess:
+def _foxx(root: Path, *argv: str) -> subprocess.CompletedProcess:
     return subprocess.run(
-        [sys.executable, "-m", "fux.cli", *argv],
+        [sys.executable, "-m", "foxx.cli", *argv],
         capture_output=True, text=True, encoding="utf-8", cwd=root,
     )
 
@@ -45,15 +45,15 @@ def _repo(tmp_path: Path) -> Path:
     root = tmp_path / "docs-pkg"
     root.mkdir()
     _git(root, "init", "-q")
-    (root / "fux.toml").write_text("[sources]\n", encoding="utf-8")
-    (root / ".fux" / "sources").mkdir(parents=True)
+    (root / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
+    (root / ".foxx" / "sources").mkdir(parents=True)
     write_dirs(root, "docs\n")
     config_file(root, "pii").write_text("", encoding="utf-8")
     write_config(root)
     (root / "docs").mkdir()
     (root / "docs" / "rota.md").write_text("# Rota\n\nthe rota hands over Monday\n", encoding="utf-8")
     (root / "docs" / "runbook.md").write_text("# Runbook\n\nrestart the queue worker\n", encoding="utf-8")
-    ingest = _fux(root, "ingest", "--no-accelerator", "--no-progress")
+    ingest = _foxx(root, "ingest", "--no-accelerator", "--no-progress")
     assert ingest.returncode == 0, ingest.stderr
     _git(root, "add", "-A")
     _git(root, "commit", "-q", "-m", "docs and index")
@@ -61,7 +61,7 @@ def _repo(tmp_path: Path) -> Path:
 
 
 def _pack(root: Path, out: Path, *extra: str) -> subprocess.CompletedProcess:
-    return _fux(root, "pack", str(out), "--content", "acme-docs@1.2.0", *extra)
+    return _foxx(root, "pack", str(out), "--content", "acme-docs@1.2.0", *extra)
 
 
 def _tree(path: Path) -> dict[str, bytes]:
@@ -76,15 +76,15 @@ def test_pack_writes_the_segment_and_a_manifest_the_pin_would_verify(tmp_path):
     manifest = json.loads((out / fixed("plugins.index", "manifest")).read_text(encoding="utf-8"))
     assert manifest["content"] == {"npm": "acme-docs", "pypi": "acme-docs", "version": "1.2.0"}
     assert manifest["docs"] == 2
-    assert manifest["index_header"]["_format"].startswith("fux.index.")
+    assert manifest["index_header"]["_format"].startswith("foxx.index.")
     # The digest is the shared function's, over the outdir -- what W-299 verifies.
     assert manifest["digest"] == segment_digest(out)
     assert manifest["digest"].startswith(fixed("plugins", "digest_prefix"))
-    shards = sorted(p.name for p in (root / ".fux" / "index").glob("*.jsonl"))
+    shards = sorted(p.name for p in (root / ".foxx" / "index").glob("*.jsonl"))
     assert sorted(p.name for p in (out / "index").iterdir()) == shards
-    assert (out / "identifiers.toml").read_bytes() == (root / ".fux" / "config" / "identifiers.toml").read_bytes()
+    assert (out / "identifiers.toml").read_bytes() == (root / ".foxx" / "config" / "identifiers.toml").read_bytes()
     for name in shards:
-        assert (out / "index" / name).read_bytes() == (root / ".fux" / "index" / name).read_bytes()
+        assert (out / "index" / name).read_bytes() == (root / ".foxx" / "index" / name).read_bytes()
 
 
 def test_pack_is_deterministic_and_the_digest_ignores_the_manifest(tmp_path):
@@ -98,29 +98,29 @@ def test_pack_is_deterministic_and_the_digest_ignores_the_manifest(tmp_path):
     assert _tree(one) == _tree(two)
 
 
-def test_pack_writes_nothing_under_dot_fux(tmp_path):
+def test_pack_writes_nothing_under_dot_foxx(tmp_path):
     root = _repo(tmp_path)
-    before = _tree(root / ".fux")
+    before = _tree(root / ".foxx")
     assert _pack(root, tmp_path / "out").returncode == 0
-    assert _tree(root / ".fux") == before
-    refused = _pack(root, root / ".fux" / "pkg")
-    assert refused.returncode == 1 and ".fux" in refused.stderr
-    assert _tree(root / ".fux") == before
+    assert _tree(root / ".foxx") == before
+    refused = _pack(root, root / ".foxx" / "pkg")
+    assert refused.returncode == 1 and ".foxx" in refused.stderr
+    assert _tree(root / ".foxx") == before
 
 
 def test_pack_refuses_without_content(tmp_path):
     root = _repo(tmp_path)
     out = tmp_path / "out"
-    done = _fux(root, "pack", str(out))
+    done = _foxx(root, "pack", str(out))
     assert done.returncode == 1 and "--content" in done.stderr
     assert not out.exists()
-    bad = _fux(root, "pack", str(out), "--content", "no-version")
+    bad = _foxx(root, "pack", str(out), "--content", "no-version")
     assert bad.returncode == 1 and "NAME@VERSION" in bad.stderr and not out.exists()
 
 
 def test_pack_refuses_a_dirty_index(tmp_path):
     root = _repo(tmp_path)
-    runtime = root / ".fux" / "runtime"
+    runtime = root / ".foxx" / "runtime"
     runtime.mkdir(parents=True, exist_ok=True)
     (runtime / fixed("maintain", "dirty")).write_text("docs/rota.md\n", encoding="utf-8")
     out = tmp_path / "out"
@@ -132,7 +132,7 @@ def test_pack_refuses_a_dirty_index(tmp_path):
 def test_pack_refuses_uncommitted_shards(tmp_path):
     root = _repo(tmp_path)
     (root / "docs" / "new.md").write_text("# New\n\nfresh words here\n", encoding="utf-8")
-    assert _fux(root, "ingest", "--no-accelerator", "--no-progress").returncode == 0
+    assert _foxx(root, "ingest", "--no-accelerator", "--no-progress").returncode == 0
     out = tmp_path / "out"
     done = _pack(root, out)
     assert done.returncode == 1 and "uncommitted" in done.stderr
@@ -140,7 +140,7 @@ def test_pack_refuses_uncommitted_shards(tmp_path):
 
 
 def _recommit_with(root: Path, edit) -> None:
-    shard = next((root / ".fux" / "index").glob("*.jsonl"))
+    shard = next((root / ".foxx" / "index").glob("*.jsonl"))
     edit(shard)
     _git(root, "add", "-A")
     _git(root, "commit", "-q", "-m", "tamper")
@@ -176,7 +176,7 @@ def test_pack_refuses_a_url_record(tmp_path):
         shard.write_bytes(b"\n".join(lines))
 
     # Put a url: id in whichever shard actually holds a record.
-    for shard in sorted((root / ".fux" / "index").glob("*.jsonl")):
+    for shard in sorted((root / ".foxx" / "index").glob("*.jsonl")):
         if len(shard.read_bytes().split(b"\n")) > 2:
             edit(shard)
             break
@@ -190,7 +190,7 @@ def test_pack_refuses_a_url_record(tmp_path):
 
 def test_manifest_validates_against_the_index_schema(tmp_path):
     if not SCHEMA.is_file():
-        pytest.skip("src/fux/schemas/fux-index.schema.json is W-299's and does not exist yet")
+        pytest.skip("src/foxx/schemas/foxx-index.schema.json is W-299's and does not exist yet")
     root = _repo(tmp_path)
     out = tmp_path / "out"
     assert _pack(root, out).returncode == 0

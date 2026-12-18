@@ -3,7 +3,7 @@ type: Report
 run: 2026-09-15-runner-race-soak
 item: W-182
 classification: surface capture
-description: "104 deliberate trials walking a second commit across a live runner's lifetime. The stranding W-140 row 21 was waiting for did NOT reproduce, in 67 trials that landed inside the run. A DIFFERENT race did: git add -A dies on .fux/index/<shard>.jsonl.tmp, 2 of 8 at the early-delay step."
+description: "104 deliberate trials walking a second commit across a live runner's lifetime. The stranding W-140 row 21 was waiting for did NOT reproduce, in 67 trials that landed inside the run. A DIFFERENT race did: git add -A dies on .foxx/index/<shard>.jsonl.tmp, 2 of 8 at the early-delay step."
 filed: 2026-09-15
 ---
 
@@ -75,9 +75,9 @@ W-182 definition-of-done 2 forbids in a capture pass.**
 ## Result 2 — a DIFFERENT race, captured twice, with a mechanism
 
 ```
-git add -A exited 128: fatal: unable to stat '.fux/index/7c.jsonl.tmp':
+git add -A exited 128: fatal: unable to stat '.foxx/index/7c.jsonl.tmp':
   No such file or directory
-git add -A exited 128: fatal: unable to stat '.fux/index/a3.jsonl.tmp':
+git add -A exited 128: fatal: unable to stat '.foxx/index/a3.jsonl.tmp':
   No such file or directory
 ```
 
@@ -88,8 +88,8 @@ commit stages.
 
 **The mechanism, and nothing here is timing-dependent about it.**
 `store/writer.py::_atomic_write` writes `<shard>.jsonl.tmp` **beside** the shard
-and renames it. `.fux/index/` is a **committed** directory. The temp file is
-**neither tracked nor ignored** — `.fux/.gitignore` lists `runtime/`,
+and renames it. `.foxx/index/` is a **committed** directory. The temp file is
+**neither tracked nor ignored** — `.foxx/.gitignore` lists `runtime/`,
 `acquired/`, `__pycache__/`, `node/node_modules/` and `.doctor-probe`, and
 nothing else. So a concurrent `git add -A` lists the directory, sees the temp
 file, and fails to stat it after the rename.
@@ -112,7 +112,7 @@ the soak's, unedited.
 ```
 E  AssertionError: git add -A exited 128 in .../pytest-549/test_post_commit_defers_and_a_0
 E  stdout:
-E  stderr: fatal: unable to stat '.fux/index/ad.jsonl.tmp': No such file or directory
+E  stderr: fatal: unable to stat '.foxx/index/ad.jsonl.tmp': No such file or directory
 ```
 
 Full traceback: [`evidence/e2e-capture.txt`](evidence/e2e-capture.txt); the whole

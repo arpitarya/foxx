@@ -1,8 +1,8 @@
-/** `.fux/config/output.toml`, read — HOW a result is shown, never which documents
- *  come back. Twin of `src/fux/output_config.py`.
+/** `.foxx/config/output.toml`, read — HOW a result is shown, never which documents
+ *  come back. Twin of `src/foxx/output_config.py`.
  *
  * 🔴 **W-107 R5's last unbuilt read-path row**, and it is not cosmetic. Python
- * folds this file into `args` once, before dispatch, so `fux find rollback`
+ * folds this file into `args` once, before dispatch, so `foxx find rollback`
  * with no flags returns `[cli] top` results and Node returned five. Worse, the
  * file is the **SOLE SOURCE** of every key once it exists: Python **refuses**
  * when the file is present and does not set the key a verb asked for. A Node
@@ -19,14 +19,14 @@
  * every other key walks.
  *
  * **Every key comes from a file, never from code** (L12). In a repo it is
- * `.fux/config/output.toml`, and a missing file, table or key is an error naming it
- * and `fux doctor --fix`, in `output_config.py`'s words. `--no-output-config`
+ * `.foxx/config/output.toml`, and a missing file, table or key is an error naming it
+ * and `foxx doctor --fix`, in `output_config.py`'s words. `--no-output-config`
  * and a run outside any repo read the packaged template — inlined into the
  * bundle — which is the one home of every shipped rendering value.
  */
 import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { FuxError } from "../errors.mjs";
+import { FoxxError } from "../errors.mjs";
 import { BOM, parseToml, wasFloat } from "./toml.mjs";
 import { fixed } from "./constants.mjs";
 
@@ -36,13 +36,13 @@ const MAX_REPORTED = 10;
 const ROOTS = ["cli", "mcp", "api"];
 
 //: The closed key set per verb. ⚠ **`graph` has no `top` key** — it has no
-//: `--top` flag and reads `seed_depth`/`expand_limit` from `.fux/config/tune.toml`
+//: `--top` flag and reads `seed_depth`/`expand_limit` from `.foxx/config/tune.toml`
 //: instead; truncating a graph walk is a ranking change, which this file may
 //: not make. `json` is absent from every tuple: it is not a `[cli]` key, it is
 //: the question of WHICH chain the others walk.
 export const CLI_VERBS = {
   ask: ["band", "top", "explain", "sections", "max_headings"],
-  //: 🔴 **`ask`'s keys exactly.** `fux lexical` is frozen byte-identical to
+  //: 🔴 **`ask`'s keys exactly.** `foxx lexical` is frozen byte-identical to
   //: `ask` (SR-CLI decision 12), and a verb absent from this table has no key
   //: resolved at all — which on the Python side printed `ask` with `§` heading
   //: lines and `lexical` without them, from one ranking. Same table, same
@@ -58,22 +58,22 @@ export const CLI_VERBS = {
   daemon: [],
   //: `ingest` is PYTHON-ONLY as a verb (this reader never writes an index) and
   //: is declared for the same reason `inspect` and `correct` below are: this
-  //: table is what `.fux/config/output.toml` may SAY, not a verb list, so a repo whose
+  //: table is what `.foxx/config/output.toml` may SAY, not a verb list, so a repo whose
   //: file carries `[cli.json] ingest = true` must validate on both readers.
   //: ⚠ **It was `update: []` until 2026-09-15** — W-177 deleted that verb and
-  //: `fux ingest` absorbed `--check --json`, which is the key this row exists
+  //: `foxx ingest` absorbed `--check --json`, which is the key this row exists
   //: to make resolvable (SR-CLI decision 16).
   ingest: ["progress_threshold"],
   //: `inspect` is PYTHON-ONLY as a verb (its dictionary build re-tokenises
   //: the sources, which is an ingest-side job Node has no home for yet) and
   //: is still declared here, because this table is not a verb list — it is
-  //: what `.fux/config/output.toml` is allowed to say. A repo whose file carries
+  //: what `.foxx/config/output.toml` is allowed to say. A repo whose file carries
   //: `[cli.json] inspect = true` must VALIDATE on both readers, or the same
   //: committed config is legal for one and an error for the other.
   inspect: ["progress_threshold"],
   //: `correct` is PYTHON-ONLY as a verb (it writes committed files and this
   //: reader never writes) and is declared for the same reason `inspect` is:
-  //: this table is what `.fux/config/output.toml` may SAY, so a repo whose file
+  //: this table is what `.foxx/config/output.toml` may SAY, so a repo whose file
   //: carries `[cli.json] correct = true` must validate on both readers.
   correct: [],
   //: `register` is PYTHON-ONLY as a verb (W-279: it reads the ingest side's
@@ -81,7 +81,7 @@ export const CLI_VERBS = {
   //: repo whose file carries `[cli.json] register = true` must validate on both.
   register: [],
   //: PYTHON-ONLY verbs, declared for the reason `ingest` and `inspect` are:
-  //: this table is what `.fux/config/output.toml` may SAY, so a key they own must
+  //: this table is what `.foxx/config/output.toml` may SAY, so a key they own must
   //: validate on both readers (L12 added them, W-225).
   build: ["progress_threshold"],
   add: ["progress_threshold"],
@@ -93,8 +93,8 @@ export const CLI_VERBS = {
 };
 
 //: 🔴 **The one verb that reads ANOTHER verb's subtable**, and it is a fact
-//: about the freeze rather than a convenience (W-160). `fux lexical` is frozen
-//: byte-identical to `fux ask`, so a consumer's committed `output.toml` must
+//: about the freeze rather than a convenience (W-160). `foxx lexical` is frozen
+//: byte-identical to `foxx ask`, so a consumer's committed `output.toml` must
 //: not be able to make the two differ — `[cli.lexical] sections = false`
 //: beside `[cli.ask] sections = true` would do exactly that, silently, with
 //: both files valid. Giving `lexical` its own subtable would also have made
@@ -142,14 +142,14 @@ const TYPES = {
   max_headings: "int", progress_threshold: "int", journal_max: "int", journal_max_bytes: "int", port: "int",
 };
 
-//: The template `fux setup` writes (`src/fux/templates/output.toml.txt`) —
-//: read in a checkout, INLINED in the bundle (`@fux-inline`).
-const TEMPLATE_TEXT = /* @fux-inline src/fux/templates/output.toml.txt */ readFileSync(
-  new URL("../../../src/fux/templates/output.toml.txt", import.meta.url),
+//: The template `foxx setup` writes (`src/foxx/templates/output.toml.txt`) —
+//: read in a checkout, INLINED in the bundle (`@foxx-inline`).
+const TEMPLATE_TEXT = /* @foxx-inline src/foxx/templates/output.toml.txt */ readFileSync(
+  new URL("../../../src/foxx/templates/output.toml.txt", import.meta.url),
   "utf8",
 );
 const TEMPLATE_LABEL = "the packaged output.toml template (--no-output-config)";
-const FIX_HINT = "`fux doctor --fix` writes every missing key from the template `fux setup` uses";
+const FIX_HINT = "`foxx doctor --fix` writes every missing key from the template `foxx setup` uses";
 
 //: Refused by NAME with the reason, rather than reported as unknown.
 const REFUSED = {
@@ -182,7 +182,7 @@ class Collector {
     if (!this.errors.length) return;
     const shown = this.errors.slice(0, MAX_REPORTED);
     const more = this.errors.length - shown.length;
-    throw new FuxError(`${this.label}:\n  ` + shown.join("\n  ") +
+    throw new FoxxError(`${this.label}:\n  ` + shown.join("\n  ") +
       (more > 0 ? `\n  ... and ${more} more` : ""));
   }
 }
@@ -199,13 +199,13 @@ export class OutputDefaults {
    *  it selects which chain the others walk. */
   resolveJson(verb, cliValue = null) {
     if (!(verb in CLI_VERBS)) {
-      throw new FuxError(`no output defaults are declared for \`${verb}\` — known: ${Object.keys(CLI_VERBS).sort().join(", ")}`);
+      throw new FoxxError(`no output defaults are declared for \`${verb}\` — known: ${Object.keys(CLI_VERBS).sort().join(", ")}`);
     }
     if (cliValue !== null && cliValue !== undefined) return Boolean(cliValue);
     const perVerb = this.jsonVerb[subtableFor(verb)] ?? {};
     if ("enabled" in perVerb) return Boolean(perVerb.enabled);
     if ("enabled" in this.jsonShared) return Boolean(this.jsonShared.enabled);
-    throw new FuxError(`${this.source}:\n  [cli.json] enabled is missing\n  ${FIX_HINT}`);
+    throw new FoxxError(`${this.source}:\n  [cli.json] enabled is missing\n  ${FIX_HINT}`);
   }
 
   /** One precedence chain: **flag → json-verb → json-shared → cli-verb →
@@ -214,10 +214,10 @@ export class OutputDefaults {
   resolve(verb, key, cliValue, { asJson }) {
     const allowed = CLI_VERBS[verb];
     if (allowed === undefined) {
-      throw new FuxError(`no output defaults are declared for \`${verb}\` — known: ${Object.keys(CLI_VERBS).sort().join(", ")}`);
+      throw new FoxxError(`no output defaults are declared for \`${verb}\` — known: ${Object.keys(CLI_VERBS).sort().join(", ")}`);
     }
     if (!allowed.includes(key)) {
-      throw new FuxError(`\`${key}\` is not an output key for \`${verb}\` — it has: ${[...allowed].sort().join(", ")}`);
+      throw new FoxxError(`\`${key}\` is not an output key for \`${verb}\` — it has: ${[...allowed].sort().join(", ")}`);
     }
     if (cliValue !== null && cliValue !== undefined) return cliValue;
     const table = subtableFor(verb);
@@ -230,29 +230,29 @@ export class OutputDefaults {
     if (key in perVerb) return perVerb[key];
     if (key in this.cliShared) return this.cliShared[key];
     const where = verbOwning(key) === table ? `[cli.${table}]` : "[cli]";
-    throw new FuxError(`${this.source}:\n  ${where} ${key} is missing\n  ${FIX_HINT}`);
+    throw new FoxxError(`${this.source}:\n  ${where} ${key} is missing\n  ${FIX_HINT}`);
   }
 
   /** `[mcp]`'s own chain: **tool arg → `[mcp]` → bypass → error.**
    *  `[mcp]` inherits nothing from `[cli]` — the whole reason for two roots. */
   resolveMcp(key, toolValue = null) {
     if (!MCP_KEYS.includes(key)) {
-      throw new FuxError(`\`${key}\` is not an output key for \`mcp\` — it has: ${[...MCP_KEYS].sort().join(", ")}`);
+      throw new FoxxError(`\`${key}\` is not an output key for \`mcp\` — it has: ${[...MCP_KEYS].sort().join(", ")}`);
     }
     if (toolValue !== null && toolValue !== undefined) return toolValue;
     if (key in this.mcp) return this.mcp[key];
-    throw new FuxError(`${this.source}:\n  [mcp] ${key} is missing\n  ${FIX_HINT}`);
+    throw new FoxxError(`${this.source}:\n  [mcp] ${key} is missing\n  ${FIX_HINT}`);
   }
 
   /** `[api]`'s own chain: **argument → `[api]` → error.** Twin of
    *  `resolve_api`; inherits nothing from `[cli]`, for `[mcp]`'s reason. */
   resolveApi(key, argValue) {
     if (!API_KEYS.includes(key)) {
-      throw new FuxError(`\`${key}\` is not an output key for \`api\` — it has: ${[...API_KEYS].sort().join(", ")}`);
+      throw new FoxxError(`\`${key}\` is not an output key for \`api\` — it has: ${[...API_KEYS].sort().join(", ")}`);
     }
     if (argValue !== null && argValue !== undefined) return argValue;
     if (key in this.api) return this.api[key];
-    throw new FuxError(`${this.source}:\n  [api] ${key} is missing\n  ${FIX_HINT}`);
+    throw new FoxxError(`${this.source}:\n  [api] ${key} is missing\n  ${FIX_HINT}`);
   }
 }
 
@@ -346,17 +346,17 @@ function parseCliRoot(c, label, table, sharedOut, verbOut) {
 function rejectConflictMarkers(label, text) {
   for (const marker of ["<<<<<<<", "=======", ">>>>>>>"]) {
     if (text.split("\n").some((line) => line.startsWith(marker))) {
-      throw new FuxError(
-        `${label}: unresolved merge conflict markers — resolve the conflict before fux reads it`,
+      throw new FoxxError(
+        `${label}: unresolved merge conflict markers — resolve the conflict before foxx reads it`,
       );
     }
   }
 }
 
-/** Read `.fux/config/output.toml`. `enabled=false` is `--no-output-config`, and
+/** Read `.foxx/config/output.toml`. `enabled=false` is `--no-output-config`, and
  *  `root=null` is a run outside any repo: both read the packaged template. */
 export function loadOutput(root, { enabled }) {
-  if (enabled !== true && enabled !== false) throw new FuxError("loadOutput: `enabled` is required");
+  if (enabled !== true && enabled !== false) throw new FoxxError("loadOutput: `enabled` is required");
   if (!enabled || root === null || root === undefined) return template();
 
   const path = join(root, OUTPUT_NAME);
@@ -366,9 +366,9 @@ export function loadOutput(root, { enabled }) {
     if (!statSync(path).isFile()) throw new Error("not a file");
     text = readFileSync(path, "utf8");
   } catch {
-    throw new FuxError(
-      `${label} is missing - \`fux setup\` writes it, and \`fux doctor --fix\` ` +
-      "restores a deleted one. fux holds no copy of its values in code",
+    throw new FoxxError(
+      `${label} is missing - \`foxx setup\` writes it, and \`foxx doctor --fix\` ` +
+      "restores a deleted one. foxx holds no copy of its values in code",
     );
   }
   if (text.startsWith(BOM)) text = text.slice(BOM.length);
@@ -387,11 +387,11 @@ function parse(data, label) {
   // A file in the OLD flat layout parses cleanly under this grammar and would
   // mean something else — named, not shrugged at.
   if ("defaults" in data && !isTable(data.cli)) {
-    c.add("[defaults] is the old layout — output keys now live under [cli] (shared) or [cli.<verb>] (per verb). Run `fux output` for the new specimen.");
+    c.add("[defaults] is the old layout — output keys now live under [cli] (shared) or [cli.<verb>] (per verb). Run `foxx output` for the new specimen.");
   }
   for (const legacy of Object.keys(CLI_VERBS)) {
     if (legacy in data && !isTable(data.cli)) {
-      c.add(`[${legacy}] at the top level is the old layout — move it to [cli.${legacy}]. Run \`fux output\` for the new specimen.`);
+      c.add(`[${legacy}] at the top level is the old layout — move it to [cli.${legacy}]. Run \`foxx output\` for the new specimen.`);
     }
   }
 

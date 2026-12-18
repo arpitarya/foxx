@@ -37,10 +37,10 @@ PNG = b"\x89PNG\r\n\x1a\n" + b"\x00" * 64
 
 
 def _repo(tmp_path: Path, files: dict[str, bytes]) -> Path:
-    (tmp_path / "fux.toml").write_text(
-        '[sources]\nsources_file = ".fux/sources.yaml"\n', encoding="utf-8"
+    (tmp_path / "foxx.toml").write_text(
+        '[sources]\nsources_file = ".foxx/sources.yaml"\n', encoding="utf-8"
     )
-    (tmp_path / ".fux" / "config").mkdir(parents=True, exist_ok=True)
+    (tmp_path / ".foxx" / "config").mkdir(parents=True, exist_ok=True)
     write_dirs(tmp_path, "docs\n")
     (config_file(tmp_path, "pii")).write_text("[rules]\n", encoding="utf-8")
     write_config(tmp_path)
@@ -120,8 +120,8 @@ def test_the_harness_still_takes_a_weight_sweep_the_engine_accepts():
     import inspect
 
     import run as harness
-    from fux.derive import accel
-    from fux.query import scan
+    from foxx.derive import accel
+    from foxx.query import scan
 
     assert harness.WEIGHTS, "the weight sweep is empty — W-73's property is unchecked"
     kw = {"archived_dirs": frozenset(), "weighting": None, "scoring": None}

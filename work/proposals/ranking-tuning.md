@@ -1,7 +1,7 @@
 ---
 type: Proposal
 title: Ranking tuning, and the utility that would do it
-description: A research note on how a tuning capability could be built for fux — the knobs that exist, the three Fux laws that constrain any tuner, where judgments would live, and why the eval harness is worth more than the optimizer.
+description: A research note on how a tuning capability could be built for foxx — the knobs that exist, the three Foxx laws that constrain any tuner, where judgments would live, and why the eval harness is worth more than the optimizer.
 status: graduated
 timestamp: 2026-08-22T00:00:00Z
 ---
@@ -23,17 +23,17 @@ requests, not one, and the second is worth more than the first.
 > that a reader would be misled:
 >
 > 1. **"Exactly one of the twelve is configurable"** and the whole §2 knob
->    table. **SR-TUNE shipped 2026-08-24**: `.fux/tune.toml` exposes `k1`, `b`,
+>    table. **SR-TUNE shipped 2026-08-24**: `.foxx/tune.toml` exposes `k1`, `b`,
 >    the five field weights, four `[ranking]` knobs, six `[graph]`, four
->    `[refer]` and `[priority]`. `fux.toml [ranking]` now raises an error.
+>    `[refer]` and `[priority]`. `foxx.toml [ranking]` now raises an error.
 > 2. **§2.1's "field weights must be integers"**, with its quoted
 >    `AssertionError`. **Dissolved by W-73** — `mx` is a raw per-field `u16`
 >    count and the weights are carried at query time by `Scoring`.
 > 3. **The `--hybrid` row**, and §6/§11's *"the hybrid default … the one item
 >    with a decision waiting on it"*. **The dense lane was deleted 2026-08-25**;
 >    that trigger can never fire.
-> 4. ⚠ **The verb name is spent.** This note proposes `fux tune` for the
->    tuner; `fux tune` now exists and prints the tunables file. If this is ever
+> 4. ⚠ **The verb name is spent.** This note proposes `foxx tune` for the
+>    tuner; `foxx tune` now exists and prints the tunables file. If this is ever
 >    picked up it needs a different name.
 
 ## §1 — The headline, stated first
@@ -74,9 +74,9 @@ always find something.
 
 ## §2 — What is actually tunable today
 
-**Where these knobs would live is a separate proposal**, filed the same day on Arpit's instruction: [`tune-file-and-source-priority.md`](../../archive/proposals/tune-file-and-source-priority.md) — a `.fux/tune.toml` written by `fux setup`, plus per-source preference weights. It also carries the blocker both files run into (**W-73**): the accelerator prunes on unweighted bounds, so any weight other than `1.0` can make `--fast` and `--scan` disagree.
+**Where these knobs would live is a separate proposal**, filed the same day on Arpit's instruction: [`tune-file-and-source-priority.md`](../../archive/proposals/tune-file-and-source-priority.md) — a `.foxx/tune.toml` written by `foxx setup`, plus per-source preference weights. It also carries the blocker both files run into (**W-73**): the accelerator prunes on unweighted bounds, so any weight other than `1.0` can make `--fast` and `--scan` disagree.
 
-Every constant that changes a fux ranking, where it lives, and whether anything
+Every constant that changes a foxx ranking, where it lives, and whether anything
 can reach it:
 
 | knob | value | home | reachable? |
@@ -88,7 +88,7 @@ can reach it:
 | ~~`RRF_K`~~ | ~~60~~ | ~~`query/fuse.py`~~ | **deleted 2026-08-26 (W-79)** |
 | ~~`DENSE_WIDTH`~~ | ~~100~~ | ~~`query/hybrid.py`~~ | **deleted 2026-08-26 (W-79)** |
 | hybrid on/off | off | `query/__init__.py` | `--hybrid` flag |
-| `archived_weight` | 1.0 | `config.py` | **`fux.toml` `[ranking]`** |
+| `archived_weight` | 1.0 | `config.py` | **`foxx.toml` `[ranking]`** |
 | `DAMPING` | 0.85 | `graph/walk.py` | module constant |
 | `ITERATIONS` | 3 | `graph/walk.py` | module constant |
 | `LAZINESS` | 0.5 | `graph/walk.py` | module constant |
@@ -144,7 +144,7 @@ saturation value; it is the scale the weights forced.
 
 ---
 
-## §3 — The three Fux laws that shape any tuner
+## §3 — The three Foxx laws that shape any tuner
 
 | law | what it forbids | what it forces |
 |---|---|---|
@@ -154,7 +154,7 @@ saturation value; it is the scale the weights forced.
 
 Two more from the repo rather than the laws:
 
-- **SR-CLI veto 1** — `fux <verb> <subverb>` is forbidden. A tuner is one flat
+- **SR-CLI veto 1** — `foxx <verb> <subverb>` is forbidden. A tuner is one flat
   verb taking flags. Criterion's three baseline verbs become
   `--save-baseline` / `--baseline` / `--load-baseline`, which is fine.
 - **CLAUDE.md §Litmus measurement ceiling** — no measurement, threshold, budget
@@ -170,7 +170,7 @@ lab harnesses under exactly that separation.
 
 So the honest factoring is:
 
-- **the engine** ships `fux tune` with a stdlib grid, stdlib metrics, and a
+- **the engine** ships `foxx tune` with a stdlib grid, stdlib metrics, and a
   `--export-trec` that writes standard **qrels** and **run** files;
 - **the lab** does significance testing, plateau analysis and cross-validated
   model selection with `ranx` / `ir_measures` / `pytrec_eval`, which are
@@ -184,7 +184,7 @@ TREC formats, for the exporter:
 ```text
 qrels:  <qid> 0 <docno> <grade>            351 0 FR940104-0-00001 1
 run:    <qid> Q0 <docno> <rank> <score> <tag>
-                                            351 Q0 docs/index-format.md 1 4.0239 fux-default
+                                            351 Q0 docs/index-format.md 1 4.0239 foxx-default
 ```
 
 ---
@@ -192,12 +192,12 @@ run:    <qid> Q0 <docno> <rank> <score> <tag>
 ## §4 — Where judgments live
 
 This is the largest undecided question in the note, and it is a
-**SR-DOTFUX** question, not a ranking one: every child of `.fux/` is declared
+**SR-DOTFOXX** question, not a ranking one: every child of `.foxx/` is declared
 **committed** or **derived**, and judgments would be a new child.
 
 The case for **committed, one judgment per line**, on the sources-list grammar:
 
-- it is the same argument `.fux/sources/dirs` already won — a 5 000-entry file
+- it is the same argument `.foxx/sources/dirs` already won — a 5 000-entry file
   that diffs and merges line by line, loader-sorted so file order cannot change
   a committed byte;
 - a repo's relevance judgments are a **durable asset of that repo**, exactly
@@ -208,7 +208,7 @@ The case for **committed, one judgment per line**, on the sources-list grammar:
 Sketch, deliberately on the existing grammar rather than a new one:
 
 ```text
-# .fux/judgments — one judgment per line, loader-sorted
+# .foxx/judgments — one judgment per line, loader-sorted
 what is the committed index format :: docs/index-format.md 3
 what is the committed index format :: work/compare/index-format.compare.md 2
 how do URLs get fetched :: records/0117_fetcher.md 3
@@ -217,8 +217,8 @@ how do URLs get fetched :: records/0117_fetcher.md 3
 **The unresolved half is staleness.** A judgment names a path, and a path's
 content changes. A judgment recorded against a document whose `sha` has moved
 is a judgment about a document that no longer exists. Nobody in the surveyed
-tooling ships this; fux is unusually well placed to, because it already carries
-a per-document `sha` in the committed record. `fux doctor` reporting *"7 of 48
+tooling ships this; foxx is unusually well placed to, because it already carries
+a per-document `sha` in the committed record. `foxx doctor` reporting *"7 of 48
 judgments were made against content that has since changed"* is a capability
 none of Quepid, `_rank_eval`, or Search Relevance Workbench has.
 
@@ -231,10 +231,10 @@ column), `pytest-benchmark` (the gate), and OpenSearch's Search Relevance
 Workbench (coverage printed beside every metric).
 
 ```console
-$ fux tune                          # score the current config; no search
-$ fux tune --sweep k1,b             # grid, cross-validated, verdict at the end
-$ fux tune --check --fail-under ndcg@10:-2%    # the CI gate
-$ fux tune --export-trec runs/0007/            # hand off to the lab
+$ foxx tune                          # score the current config; no search
+$ foxx tune --sweep k1,b             # grid, cross-validated, verdict at the end
+$ foxx tune --check --fail-under ndcg@10:-2%    # the CI gate
+$ foxx tune --export-trec runs/0007/            # hand off to the lab
 ```
 
 **The report is the product**, and it looks like this:
@@ -297,7 +297,7 @@ most shipped tuners:
 
 **Bayesian optimisation / Optuna is rejected on cost regime, not on
 availability.** TPE and GP surrogates pay for themselves when one evaluation
-costs minutes; a fux evaluation costs milliseconds. It would be the wrong tool
+costs minutes; a foxx evaluation costs milliseconds. It would be the wrong tool
 even if L2 permitted it.
 
 ---
@@ -323,7 +323,7 @@ value:
 5. **k1/b** — last, for all of §1.
 
 And the thing the literature says would beat all five: **the tokenizer.**
-Trotman's stemming bought +0.038 MAP where parameter tuning bought ~0.001. Fux
+Trotman's stemming bought +0.038 MAP where parameter tuning bought ~0.001. Foxx
 indexes *code and technical prose*, where identifier splitting (camelCase,
 snake_case, dotted paths) is the analogue of stemming. If tuning is worth
 building for any reason, the strongest reason is that it gives you the
@@ -343,7 +343,7 @@ against it.
 ## §7 — The two traps that would make a tuner lie
 
 **1. Pooling bias, and it is acute here.** If judgments are built by *running
-fux and labelling what it returns*, the pool is drawn from one system at one
+foxx and labelling what it returns*, the pool is drawn from one system at one
 parameter setting. Tuning against that pool converges on whatever config most
 resembles the one that built the pool — a fixed point, not an optimum. Buckley
 et al. measured the general form: a run's score dropped **23 %** when its unique
@@ -359,7 +359,7 @@ demonstration — the same corpus yields **k1=0.82, b=0.68 optimising
 recall@1000** but **k1=0.60, b=0.62 optimising MRR@10**. Both correct, for
 different questions.
 
-For fux this is not hypothetical. The **refer plane re-scores fetched passages
+For foxx this is not hypothetical. The **refer plane re-scores fetched passages
 downstream**, so the index-side objective for `answer` is **recall@k of the
 candidate set**, not nDCG@10 of the index-side ranking. Vespa ships exactly
 this split — `VespaMatchEvaluator` measures the match phase alone, separately
@@ -374,8 +374,8 @@ Not the optimiser. The optimiser is a weekend.
 
 | asset | size |
 |---|---|
-| ~~`fux-playground` goldens~~ | ~~50 ranked queries, one gold doc each~~ — **retired 2026-09-11 by [SR-WORK-ENVIRONMENTS](../../records/0052_WORK-environments.md); this row is why the table's conclusion got worse, not better** |
-| `fux-lab/graph-acceptance` | 66 documents, 24 graded queries |
+| ~~`foxx-playground` goldens~~ | ~~50 ranked queries, one gold doc each~~ — **retired 2026-09-11 by [SR-WORK-ENVIRONMENTS](../../records/0052_WORK-environments.md); this row is why the table's conclusion got worse, not better** |
+| `foxx-lab/graph-acceptance` | 66 documents, 24 graded queries |
 | Sakai's requirement to detect Δ nDCG = 0.10 | **73 topics** |
 | the Δ actually on offer (§1) | ~0.005–0.016 |
 
@@ -391,7 +391,7 @@ Two consequences worth stating plainly:
   feature: it will produce a number, and the number will be noise wearing a
   decimal point.
 - The `query-log-pruning` proposal's observation applies here too — a per-repo
-  agent query log is an asset fux gets for free, and it is the only realistic
+  agent query log is an asset foxx gets for free, and it is the only realistic
   path to judgment counts in the hundreds. The two proposals share a
   prerequisite.
 
@@ -401,7 +401,7 @@ Two consequences worth stating plainly:
 
 | stage | what ships | why this order |
 |---|---|---|
-| **0** | `fux tune` with **no search** — evaluate the current config against committed judgments, print metrics + `Judged@k` | the instrument, alone. Useful the day judgments exist; useless to nobody. |
+| **0** | `foxx tune` with **no search** — evaluate the current config against committed judgments, print metrics + `Judged@k` | the instrument, alone. Useful the day judgments exist; useless to nobody. |
 | **1** | `--check --fail-under` — the CI gate against a committed baseline | the regression-gate value is independent of ever finding a better parameter |
 | **2** | `--export-trec` | hands significance and plateau analysis to the lab, at ~40 lines, with zero new imports |
 | **3** | `--sweep`, grid + CV + the verdict block | only worth building once stages 0–2 have shown the judgments can support a conclusion |
@@ -418,13 +418,13 @@ Named here so the cost is visible, not to pre-empt any of them:
 
 - **SR-CLI** — a new flat verb; a seventh group (`measure`?) or an argument
   for joining an existing one; veto 1 says flags, never a subverb.
-- **SR-DOTFUX** — `.fux/judgments` as a new **committed** child, declared.
+- **SR-DOTFOXX** — `.foxx/judgments` as a new **committed** child, declared.
 - **SR-RANKING** — every constant it currently states as a value becomes a
   value *with a provenance*; the integer-weight constraint (§2.1) and the
   identifiability pin (§2.2) belong in it.
 - **SR-T1-ACCELERATOR** — if fractional field weights are ever wanted, `mx`
   and the block-max invariant are its property.
-- **SR-CONFIG** — any knob promoted to `fux.toml`, following
+- **SR-CONFIG** — any knob promoted to `foxx.toml`, following
   `archived_weight`'s precedent of shipping at the value that changes nothing.
 - **SR-RS** — a sweep is a measurement: prediction id, frozen
   pre-registration, filed verdict, under the 10 000-document ceiling.
@@ -441,7 +441,7 @@ Named here so the cost is visible, not to pre-empt any of them:
 > was never the product and still is not. The file stays because three records
 > ground on §8; it archives when they repoint.
 
-**This graduates when there are ≥ 50 committed judgments on a fux corpus and a
+**This graduates when there are ≥ 50 committed judgments on a foxx corpus and a
 ranking decision waiting on them.** Not on a document count, not on a
 milestone.
 
@@ -449,7 +449,7 @@ The hybrid default (§6, item 1) is the candidate that would trip it first: it
 is a real fork, it is already measured once, and it is already waiting on
 evidence rather than on preference.
 
-**Until then the honest position is that fux has twelve untuned constants and
+**Until then the honest position is that foxx has twelve untuned constants and
 no instrument to tune them with — and that the instrument, not the tuning, is
 the thing worth building.**
 

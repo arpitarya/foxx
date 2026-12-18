@@ -62,7 +62,7 @@ retrieval is the step that hurts it.
 **The three ways out, none of them taken here:**
 
 1. **Demote the superseded document** — `[ranking] superseded_weight`, which
-   fux already ships. **Inert on this fixture** (§4 of the report): the
+   foxx already ships. **Inert on this fixture** (§4 of the report): the
    supersession is declared in prose, and `superseded_ids` reads a frontmatter
    `supersedes:` key, *declared never inferred*. The mechanism is right and the
    corpus does not use it.
@@ -80,11 +80,11 @@ part worth carrying forward.**
 
 **4.1 — Make the playground declare its supersession.** ADR-0019 states it in
 prose; the machine-readable form is a frontmatter `supersedes:` key. The fixture
-currently exercises none of fux's supersession machinery, which means
+currently exercises none of foxx's supersession machinery, which means
 `superseded_weight` has never been graded by anything.
 ⚠ Costs a re-sha of ADR-0019 and therefore a re-write of its enrichment in every
 arm — do it once, deliberately, not inside a comparison.
-*Repro:* add the key, `fux ingest --full`, confirm `superseded` is `true` on
+*Repro:* add the key, `foxx ingest --full`, confirm `superseded` is `true` on
 ADR-0007, then re-enrich and re-grade all arms.
 
 **4.2 — The blind-authorship rule, now with two data points behind it.** As

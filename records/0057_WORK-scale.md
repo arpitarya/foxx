@@ -3,14 +3,14 @@ type: Standing Record
 kind: process
 name: SR-WORK-SCALE
 title: "SR-WORK-SCALE (0057) — the 10 000-document ceiling"
-description: "Fux is built, measured and judged at 10 000 documents, and since 2026-08-22 that number is a ceiling on MEASUREMENT and on COMMITMENT, never on the design's reach. Above it: no threshold, budget, bound, veto, pre-registration or verdict, and no work blocked on one. Descriptions of how the design behaves at 10^5 stay and are not stale."
+description: "Foxx is built, measured and judged at 10 000 documents, and since 2026-08-22 that number is a ceiling on MEASUREMENT and on COMMITMENT, never on the design's reach. Above it: no threshold, budget, bound, veto, pre-registration or verdict, and no work blocked on one. Descriptions of how the design behaves at 10^5 stay and are not stale."
 status: accepted
 date: 2026-09-14
 feature: the design point, and the ceiling it puts on what may be measured and what may be promised
 owns: []
 laws: []
 timestamp: 2026-09-14T00:00:00Z
-content_sha: ecba5e30fb9fce1f1aa935b3683858ca86b919fe99b6bb4c5433d0abd158eaa5
+content_sha: 3503879f8e5fd7bf141dd04a9f8879974061d7ab8e32c13aa3019f7ba9d60acd
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -27,7 +27,7 @@ content_sha: ecba5e30fb9fce1f1aa935b3683858ca86b919fe99b6bb4c5433d0abd158eaa5
 > states no part of it. Before this record existed the rule lived in that file
 > alone, as ninety-three lines of prose nothing could check.
 
-**One number decides what fux is judged at: 10 000 documents** (Arpit,
+**One number decides what foxx is judged at: 10 000 documents** (Arpit,
 2026-08-21). Everything built here is designed, measured and ruled at that size.
 
 **Since 2026-08-22 the number is also a ceiling, and it binds two different
@@ -35,7 +35,7 @@ things.** It bars *measuring* above 10 000, and it bars *promising* anything
 above 10 000 — a threshold, a budget, a bound, a veto condition, a
 pre-registration. Those are the two failure modes that cost real work: a session
 with spare capacity running a 50 000-document bench nobody asked for, and a
-document quietly committing fux to a number no one will ever verify.
+document quietly committing foxx to a number no one will ever verify.
 
 **It does not touch the design.** A paragraph describing how the architecture
 behaves at 10⁵–10⁶ documents is a description, and descriptions stay. The whole
@@ -78,7 +78,7 @@ flowchart TD
 ### Context
 
 **The design point was 10⁵–10⁶ documents until 2026-08-21.** It was replaced by
-10 000 because that is the size fux is actually built and evaluated at, and the
+10 000 because that is the size foxx is actually built and evaluated at, and the
 gap between the two was being paid for twice: in measurement time at sizes
 nobody would ship against, and in written commitments nobody could keep.
 
@@ -101,7 +101,7 @@ a correct document to satisfy a rule that does not apply to it.
 
 ### Decision
 
-1. **The design point is 10 000 documents.** Fux is built, measured and judged
+1. **The design point is 10 000 documents.** Foxx is built, measured and judged
    at that size, and a feature holds up there or it does not hold up.
 
 2. **10 000 is a ceiling on MEASUREMENT.** Above it: do not measure, do not run
@@ -122,7 +122,7 @@ a correct document to satisfy a rule that does not apply to it.
 
 6. **The ceiling does not reach the design's reach.** Arpit, 2026-08-22: *"since
    we are limiting it till ten k, that does not mean that we need to update the
-   design. Later on, we will build it for fifty k, hundred k, and so on."* Fux is
+   design. Later on, we will build it for fifty k, hundred k, and so on."* Foxx is
    still architected to scale.
 
 7. **The test is applied per sentence: commitments go, descriptions stay.** Does
@@ -180,7 +180,7 @@ a correct document to satisfy a rule that does not apply to it.
     counts the merged corpus"*, W-299): the repository's documents plus every
     pinned index package's ([SR-PKG-INDEX](0166_pkg-index.md) decision 9). A
     repository of 6 000 documents pinning a 5 000-document package is above it,
-    and `fux doctor`'s `merged corpus` row says so.
+    and `foxx doctor`'s `merged corpus` row says so.
 
 ### Consequences
 
@@ -197,7 +197,7 @@ a correct document to satisfy a rule that does not apply to it.
 ### Alternatives considered
 
 - **Keep 10⁵–10⁶ as the design point.** Lost on cost: every gate becomes a
-  multi-hour run, and fux was measuring sizes no user had.
+  multi-hour run, and foxx was measuring sizes no user had.
 - **A ceiling on measurement only, leaving commitments alone.** Lost 2026-08-22
   in Arpit's own words — the promises were the more expensive half, because a
   written bound at 100k reads as a guarantee forever and nobody was going to
@@ -214,7 +214,7 @@ a correct document to satisfy a rule that does not apply to it.
 - [SR-RS](0133_predictions.md) — the prediction system: a frozen claim, the four
   ways one ends, and why a threshold may never move. The rule this record defers
   to for everything about an `R` id.
-- [`docs/paper/the-fux-index-paper.md`](../docs/paper/the-fux-index-paper.md)
+- [`docs/paper/the-foxx-index-paper.md`](../docs/paper/the-foxx-index-paper.md)
   §4, §8 — one keyspace (naming no corpus size, the worked example for decision
   7) and the falsifiable-prediction sequencing.
 - [`work/regression/2026-08-09-pruning-rerun/VERDICT.md`](../work/regression/2026-08-09-pruning-rerun/VERDICT.md)
@@ -253,5 +253,5 @@ evidence.*
 
 **Project docs**
 
-- [`docs/paper/the-fux-index-paper.md`](../docs/paper/the-fux-index-paper.md)
+- [`docs/paper/the-foxx-index-paper.md`](../docs/paper/the-foxx-index-paper.md)
 - [`tools/pruning-eval/PRE-REGISTRATION.md`](../tools/pruning-eval/PRE-REGISTRATION.md)

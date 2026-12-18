@@ -19,7 +19,7 @@ ball: cowork
 | 1 | Map what today's Python ingest is made of, and what blocks a Rust-only one | ~15 000 lines on the path; four hazards no earlier doc named (the regex dialect, float repr, Unicode version, JSON share) | ✅ 2026-10-26 |
 | 2 | Write the proposal: one Rust module behind PyO3, incremental from day one, Python decoders called back | [`rust-ingest-core.md`](../proposals/rust-ingest-core.md) | ✅ 2026-10-26 |
 | 3 | Arpit closes the eight forks R1–R8 (proposal §4) | the design is decided | ✅ ruled 2026-10-26 — [compare doc](../compare/rust-ingest-core.compare.md) |
-| 4 | Arpit creates the PyPI trusted publisher for `fux-native` (R8 = a) | wheels can be published from CI | ⏳ owed before the crate-and-wheels step publishes — filed with that step, not now |
+| 4 | Arpit creates the PyPI trusted publisher for `foxx-native` (R8 = a) | wheels can be published from CI | ⏳ owed before the crate-and-wheels step publishes — filed with that step, not now |
 | 5 | File the seven build steps (0–6) as their own items, each with its bar named before it runs; step 0 (measure on the Mac, Sonnet) first | work that can start | ⏳ next (Cowork) |
 
 **Arpit, 2026-10-26 (Cowork):** *"Okay, the core engine. Let's design for it
@@ -30,7 +30,7 @@ work item. Ask me if there are any blockers."*
 **Status 2026-10-26: RULED the same session** — R1 = a (straight to Rust) ·
 **R2/R3 = b (Python ingest KEPT as fallback and reference)** · R4 = a (text +
 JSON native) · R5 = both analyzers, held equal · R6 = a (`fancy-regex`) · R7 = a
-(runtime in Rust) · R8 = a (`fux-native`). Decision record:
+(runtime in Rust) · R8 = a (`foxx-native`). Decision record:
 [`rust-ingest-core.compare.md`](../compare/rust-ingest-core.compare.md). Next:
 file the build steps. No code, no record change.
 
@@ -41,7 +41,7 @@ deleted with a frozen byte oracle, kept as fallback, or deleted bare ·
 decoders go native (recommended: text formats + JSON) · **R5** Rust as Python's
 only analyzer, or writer-only · **R6** the PII/identifier/refusal regex dialect
 (`fancy-regex`, a new dialect, or redaction left in Python) · **R7** the runtime
-build in Rust or Python · **R8** a new `fux-native` distribution, or `fux-core`
+build in Rust or Python · **R8** a new `foxx-native` distribution, or `foxx-core`
 goes platform-specific.
 
 **Relation to W-268:** W-268 holds the goal (10 000 documents under a second)

@@ -8,10 +8,10 @@ status: accepted
 date: 2026-09-01
 amended: 2026-10-20
 feature: the freshness verdict vocabulary and the per-URL check interval
-owns: [src/fux/acquire/freshness.py@972f2be4435c, node/src/refer/freshness.mjs@108aa7da8d74]
+owns: [src/foxx/acquire/freshness.py@a2e437fe6c93, node/src/refer/freshness.mjs@761d7fc349ed]
 laws: [L3, L4, L5]
 timestamp: 2026-09-01T00:00:00Z
-content_sha: 533210752177058770783a548c095262b154cbb06f73dd9f125d152e28203977
+content_sha: 4c8c649257888f82a4ea0803981a483d7be52f253fdb0087474f07778f20322d
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -19,16 +19,16 @@ content_sha: 533210752177058770783a548c095262b154cbb06f73dd9f125d152e28203977
 **Owns** — the components this record decides:
 
 - [`node/src/refer/freshness.mjs`](../node/src/refer/freshness.mjs) · file
-- [`src/fux/acquire/freshness.py`](../src/fux/acquire/freshness.py) · file
+- [`src/foxx/acquire/freshness.py`](../src/foxx/acquire/freshness.py) · file
 
 **Describes** — reaches into, does not own:
 
 - [`node/src/refer/source.mjs`](../node/src/refer/source.mjs) · owned by [SR-REFER](0127_refer-plane.md)
-- [`src/fux/acquire/source.py`](../src/fux/acquire/source.py) · owned by [SR-REFER](0127_refer-plane.md)
-- [`src/fux/acquire/sourcelist.py`](../src/fux/acquire/sourcelist.py) · owned by [SR-SOURCES](0116_url-list.md)
-- [`src/fux/acquire/urlsrc.py`](../src/fux/acquire/urlsrc.py) · owned by [SR-FETCHER](0117_fetcher.md)
-- [`src/fux/config.py::UrlSource,_load_url_source`](../src/fux/config.py) · owned by [SR-CONFIG](0113_config.md)
-- [`src/fux/refer/__init__.py`](../src/fux/refer/__init__.py) · owned by [SR-REFER](0127_refer-plane.md)
+- [`src/foxx/acquire/source.py`](../src/foxx/acquire/source.py) · owned by [SR-REFER](0127_refer-plane.md)
+- [`src/foxx/acquire/sourcelist.py`](../src/foxx/acquire/sourcelist.py) · owned by [SR-SOURCES](0116_url-list.md)
+- [`src/foxx/acquire/urlsrc.py`](../src/foxx/acquire/urlsrc.py) · owned by [SR-FETCHER](0117_fetcher.md)
+- [`src/foxx/config.py::UrlSource,_load_url_source`](../src/foxx/config.py) · owned by [SR-CONFIG](0113_config.md)
+- [`src/foxx/refer/__init__.py`](../src/foxx/refer/__init__.py) · owned by [SR-REFER](0127_refer-plane.md)
 
 <!-- COMPONENTS-END -->
 
@@ -36,10 +36,10 @@ content_sha: 533210752177058770783a548c095262b154cbb06f73dd9f125d152e28203977
 
 ## §1 — For humans
 
-When fux quotes a `url:` document, the honest question is *how do you know that
-is still what the source says?* — and there is more than one true answer. Fux
-just looked and it matched. Fux just looked and it did **not** match. Fux looked
-recently. Fux could not look at all.
+When foxx quotes a `url:` document, the honest question is *how do you know that
+is still what the source says?* — and there is more than one true answer. Foxx
+just looked and it matched. Foxx just looked and it did **not** match. Foxx looked
+recently. Foxx could not look at all.
 
 Each of those is a different strength of claim, and the failure this record
 exists to prevent is a weaker one being reported as a stronger one. So they are
@@ -50,12 +50,12 @@ six distinct labels and nothing ever folds one into another:
 | `current` | fetched now; the source matches the index |
 | `stale` | fetched now; the source has changed |
 | `cached` | a copy fetched within the ttl matched; **we looked recently, not now** |
-| `as-ingested` | the source was unreachable, but the passage still matches the exact bytes the record was built from, held in `.fux/acquired/` |
+| `as-ingested` | the source was unreachable, but the passage still matches the exact bytes the record was built from, held in `.foxx/acquired/` |
 | `unverified` | we did not look, and have nothing to compare |
 | `as-ingested` *(mismatched)* | the retained bytes disagree with the index — an **index defect**, not a stale source |
 
 ⚠ **There are FIVE labels, and two other records said six** (W-140 row 1,
-corrected 2026-09-12). `Verdict.label` in `src/fux/acquire/freshness.py` — which
+corrected 2026-09-12). `Verdict.label` in `src/foxx/acquire/freshness.py` — which
 this record owns — returns `current` · `stale` · `cached` · `as-ingested` ·
 `unverified`, and `output.schema.json`'s enum has had exactly those five since it
 was written. **The off-by-one entered on the day `as-ingested` joined a
@@ -131,7 +131,7 @@ as_ingested('a','b')         as-ingested   False    source unreachable, AND the 
 
 Before this record, a `url:` citation could say four things, and the fourth was
 doing too much work. `unverified` meant *"we did not look"* — and it was also
-what fux said when it **tried** to look and could not: signed out, offline, the
+what foxx said when it **tried** to look and could not: signed out, offline, the
 host unreachable, the share link expired. Those are not the same, and the
 difference is not academic. A corpus where every URL sits behind a session
 degrades wholesale to `unverified` the moment that session lapses, and an agent
@@ -146,9 +146,9 @@ has ever been able to say. It needed a name that was neither `current` nor
 `unverified`, because it is neither.
 
 Separately, `ttl=` was added to the URL line grammar in the same work item, and
-**nothing consumed it.** It parsed, it validated, it round-tripped through `fux
+**nothing consumed it.** It parsed, it validated, it round-tripped through `foxx
 update`, and no code path turned it into a bound. That is precisely the failure
-[`freshness.py`](../src/fux/acquire/freshness.py) refused `max_age_seconds` over
+[`freshness.py`](../src/foxx/acquire/freshness.py) refused `max_age_seconds` over
 — *a knob that silently does nothing is the worst available outcome, because a
 caller passing it reasonably believes they bounded their staleness* — and
 shipping it that way would have contradicted the argument in the module's own
@@ -169,7 +169,7 @@ docstring.
 3. **`as-ingested` outranks `unverified` and is outranked by everything that
    reached the source.** The precedence in `Verdict.label` is `cached` →
    `as-ingested` → `unverified` → `current`/`stale`. `cached` sits above
-   `as-ingested` because a TTL hit means fux went out within the window; the
+   `as-ingested` because a TTL hit means foxx went out within the window; the
    retained-bytes comparison never went out at all.
 
 4. **`current` still records whether the shas agreed, on every verdict.** Both
@@ -272,11 +272,11 @@ docstring.
 13. **The URL list is read only when the caller has already opted into
     caching.** With the default policy nothing is opened, so the common path
     costs no file read and gains no new failure mode. When the caller *has*
-    opted in, a malformed URL list raises exactly as it does in `fux ingest` —
+    opted in, a malformed URL list raises exactly as it does in `foxx ingest` —
     a file that exists and is wrong is the case a loader refusal is for
-    ([SR-DOTFUX](0102_fux-directory.md)).
+    ([SR-DOTFOXX](0102_foxx-directory.md)).
 
-14. **`.fux/config/refusals.toml` and `.fux/acquired/` do not participate in a
+14. **`.foxx/config/refusals.toml` and `.foxx/acquired/` do not participate in a
     verdict.** A refusal is caught before the bytes are retained, so a refusal
     page can never become an `as-ingested` comparison.
 
@@ -284,7 +284,7 @@ docstring.
 retained bytes.** This is the whole record in one block:
 
 ```console
-$ # with .fux/acquired/ populated
+$ # with .foxx/acquired/ populated
   verdict : as-ingested
   current : True
   note    : https://intranet/deploy-runbook: fetcher raised RuntimeError: could not resolve host …
@@ -343,7 +343,7 @@ is prevented.
 
 ⚠ **`ttl` and `archived` answer different questions about the same URL, and
 2026-09-11 put them on adjacent lines** (W-126). `ttl` is this record's: **how
-long may this citation go unchecked** — a statement about fux's confidence in
+long may this citation go unchecked** — a statement about foxx's confidence in
 its own copy, resolved through three layers because a source can answer it for
 all its pages. `archived` is a statement about **the page's standing in the
 world**, resolved through two.
@@ -360,10 +360,10 @@ opposite of what a citation to a retired page needs.
 optional `validate` callable because a duration cannot be a closed enum — and
 `decoder` on the types list was the only other user.
 
-**`decoder`'s spec did not disappear, it went vestigial.** `.fux/sources/types`
-became `.fux/config/formats.toml` ([SR-TYPES](0128_types-list.md)
-decision 12), and `sourcelist.TYPES` survives only as the `fux add
---types` dispatch token and as the grammar `fux setup` reads when converting a
+**`decoder`'s spec did not disappear, it went vestigial.** `.foxx/sources/types`
+became `.foxx/config/formats.toml` ([SR-TYPES](0128_types-list.md)
+decision 12), and `sourcelist.TYPES` survives only as the `foxx add
+--types` dispatch token and as the grammar `foxx setup` reads when converting a
 legacy file. **So the typed-attribute machinery has exactly one live user, and
 it is this one** — if `ttl` ever leaves the line grammar, `Attribute.validate`
 has none, and whoever removes it should know that before deleting the seam.
@@ -378,8 +378,8 @@ rather than through a second copy ([SR-CONFIG](0113_config.md) decision 12).
 
     | attribute | when it acts | what it decides |
     |---|---|---|
-    | **`ttl=`** *(this record)* | **ask time** — inside `fux answer` | how long a citation may go **unchecked** before fux re-verifies it |
-    | **`update=`** ([SR-SOURCES](0116_url-list.md) decision 14) | **update time** — a networked `fux ingest`, `--refetch-all` included | whether fux goes back for the document **at all** |
+    | **`ttl=`** *(this record)* | **ask time** — inside `foxx answer` | how long a citation may go **unchecked** before foxx re-verifies it |
+    | **`update=`** ([SR-SOURCES](0116_url-list.md) decision 14) | **update time** — a networked `foxx ingest`, `--refetch-all` included | whether foxx goes back for the document **at all** |
 
     - **`ttl=0` is not `update=never`.** `ttl=0` means *check on every answer*
       — maximally networked. `update=never` means *never fetch again* —
@@ -397,14 +397,14 @@ rather than through a second copy ([SR-CONFIG](0113_config.md) decision 12).
 (W-140 row 15, 2026-09-11). `Policy.timeout_seconds` validated its value,
 travelled in `as_record()` and was read by nothing, so `mode = always` could
 hang a query forever. The verdicts here are unchanged: a timeout raises
-`FuxError` on the same path a failed fetch takes, which is `as-ingested`
+`FoxxError` on the same path a failed fetch takes, which is `as-ingested`
 against retained bytes and `unverified` without them —
 [SR-REFER](0127_refer-plane.md) carries the mechanism and what it does not
 promise.
 
 **`--cache-ttl` is how a caller asks, and until 2026-09-11 there was no way**
 (W-140 row 6). Decision 11 resolves the interval as `min(policy, declared)`
-*precisely* so a line can narrow and never widen — and `fux answer` built its
+*precisely* so a line can narrow and never widen — and `foxx answer` built its
 policy with the default `0`. `min(0, 86400)` is `0`, so **every `ttl=` in every
 repo was dead at ask time and the `cached` verdict was unreachable by
 construction.** The arithmetic was right and nothing could set its left operand.
@@ -431,7 +431,7 @@ a key-name gate could look like one. `ttl` is still validated by
 checks that the key *exists* on both sides, never what it *means*. A record could
 describe `ttl` as a byte count and the gate would stay green.
 
-⚠ **An unknown `fux.toml` key is now refused by name** (SR-CONFIG decision 14),
+⚠ **An unknown `foxx.toml` key is now refused by name** (SR-CONFIG decision 14),
 so a misspelled `tll = "1h"` fails loudly instead of leaving the source at the
 built-in default with nothing said.
 
@@ -450,7 +450,7 @@ table, and until 2026-09-14 the mode behind it was built and unreachable**
 `acquire/freshness.py` has shipped `Policy(mode=NEVER)` — *"do not fetch.
 Deterministic-replay mode"* — since the module existed, and
 `refer/__init__.py::_obtain`'s never-branch has always fallen back to
-`.fux/acquired/` and returned `as-ingested`. **`query/refer_answer.py`
+`.foxx/acquired/` and returned `as-ingested`. **`query/refer_answer.py`
 constructed `Policy(mode=ALWAYS, …)` literally**, so the third caller this
 record's own module docstring names — *"CI, or a replayed `--audit` bundle:
 **never**"* — had no way to ask for the behaviour written for it.
@@ -458,7 +458,7 @@ record's own module docstring names — *"CI, or a replayed `--audit` bundle:
 | attribute | when it acts | what it decides |
 |---|---|---|
 | **`ttl=`** | ask time | how long a citation may go **unchecked** |
-| **`update=`** ([SR-SOURCES](0116_url-list.md) decision 14) | update time | whether fux goes back for the document **at all** |
+| **`update=`** ([SR-SOURCES](0116_url-list.md) decision 14) | update time | whether foxx goes back for the document **at all** |
 | **`fetch_at_answer`** *(new)* | **ask time** | whether a socket may open **at all** |
 
 - **The name states its clock, which is the entire reason it is three words.**
@@ -483,7 +483,7 @@ record's own module docstring names — *"CI, or a replayed `--audit` bundle:
   blob, and a `file:` citation is untouched — reading the local checkout is not
   a fetch, which is why `--audit` can still quote the repository it audits.
 - **No retained bytes is DISCLOSED, never refused** (Arpit's ruling,
-  2026-09-14). `fux doctor`'s `pinned url bytes` row counts the listed URLs
+  2026-09-14). `foxx doctor`'s `pinned url bytes` row counts the listed URLs
   with no entry in `acquired/manifest.json` and warns. Refusing at load was the
   alternative and is the wrong shape: [SR-ACQUIRED](0145_acquired-plane.md)
   already resolves the equally lossy `update=never keep=false` pair as a
@@ -504,7 +504,7 @@ directions — so this record naming the key is not what creates it.
 ⚠ **The Node reader needs NOTHING, and the reason is worth stating rather than
 leaving as an absence.** W-174 was filed with *"does Node's refer plane fetch at
 all?"* as an open question, because `node/src/config/` reads `tune.toml` and
-`output.toml` and not `fux.toml`. It was settled by reading the plane:
+`output.toml` and not `foxx.toml`. It was settled by reading the plane:
 **Node never fetches** (W-107 R6), stated at the top of both
 `node/src/refer/source.mjs` (*"it imports no transport and has no fetcher seam
 to inject one through"*) and `node/src/refer/freshness.mjs`.
@@ -513,10 +513,10 @@ to inject one through"*) and `node/src/refer/freshness.mjs`.
 key does not diverge the two readers — it lets the Python reader be told to
 match. Under `false` the verdicts for a `url:` citation converge exactly:
 `as-ingested` with a retained blob, `unverified` without one, in both. A
-`fux.toml` read in `node/` would be work for no behaviour, and is not owed.
+`foxx.toml` read in `node/` would be work for no behaviour, and is not owed.
 
 
-**2026-09-14 — `src/fux/acquire/urlsrc.py` changed under this record and NOTHING this record
+**2026-09-14 — `src/foxx/acquire/urlsrc.py` changed under this record and NOTHING this record
 decides moved.** Per-fetcher `[sources.url.config]` resolution ([SR-CONFIG](0113_config.md)
 decision 8a). `UrlEntry.ttl` and its three-layer resolution are untouched, and
 so is decision 16's `fetch_at_answer`, which lives in `config.py` and
@@ -558,11 +558,11 @@ unchanged.
 
 **Where this record's fixed values live — [L12](0014_LAW-12-values-live-in-config.md), W-225, 2026-09-27.**
 Each name below keeps its spelling in code and holds no literal: it is read from
-[`src/fux/constants.toml`](../src/fux/constants.toml), and a missing key stops the
+[`src/foxx/constants.toml`](../src/foxx/constants.toml), and a missing key stops the
 process naming it ([SR-CONSTANTS](0159_constants.md)). **The values are unchanged** —
 this moved where they are written, not what they are.
 
-- `src/fux/config.py` — `CONFIG_NAME` ← `[files] config`, `FETCHERS_DIR` ← `[files] fetchers_dir`, `DEFAULT_TYPES_FILE` ← `[files] formats`, `LEGACY_TYPES_FILE` ← `[files] formats_legacy`
+- `src/foxx/config.py` — `CONFIG_NAME` ← `[files] config`, `FETCHERS_DIR` ← `[files] fetchers_dir`, `DEFAULT_TYPES_FILE` ← `[files] formats`, `LEGACY_TYPES_FILE` ← `[files] formats_legacy`
 
 <!-- L12-VALUES-END -->
 
@@ -570,11 +570,11 @@ this moved where they are written, not what they are.
 
 **No decision here moved** ([L12](0014_LAW-12-values-live-in-config.md) decision 6a, W-225 stage 5c, 2026-09-28). A component this record owns or describes lost a numeral — to `constants.toml` ([SR-CONSTANTS](0159_constants.md)) or to a refactor that removed it — and behaves byte-identically; JSON it prints is indented by `[json] indent`.
 
-**This record's reopen share (0.25) is `constants.toml [doctor] as_ingested_veto_share`** ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 5e, 2026-09-28) — fixed, so no consumer's `fux.toml` can move it. `fux doctor` quotes it from there.
+**This record's reopen share (0.25) is `constants.toml [doctor] as_ingested_veto_share`** ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 5e, 2026-09-28) — fixed, so no consumer's `foxx.toml` can move it. `foxx doctor` quotes it from there.
 
-**No decision here moved** ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 5f, 2026-09-28). `fux doctor`, which this record's checks run through, reads its acquired-plane warning share from `fux.toml [doctor] acquired_warn_share` ([SR-CONFIG](0113_config.md) decision 18); every threshold is unchanged.
+**No decision here moved** ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 5f, 2026-09-28). `foxx doctor`, which this record's checks run through, reads its acquired-plane warning share from `foxx.toml [doctor] acquired_warn_share` ([SR-CONFIG](0113_config.md) decision 18); every threshold is unchanged.
 
-**`Policy.timeout_seconds` has no default** ([L12](0014_LAW-12-values-live-in-config.md) decision 6a R8, W-225 stage 6, 2026-09-28): it is `fux.toml [refer] timeout_seconds`, passed by `fux answer`.
+**`Policy.timeout_seconds` has no default** ([L12](0014_LAW-12-values-live-in-config.md) decision 6a R8, W-225 stage 6, 2026-09-28): it is `foxx.toml [refer] timeout_seconds`, passed by `foxx answer`.
 
 **No decision here moved** ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 7, 2026-09-28). A component this record owns or describes now reads an artefact name or a format value from `constants.toml` that it spelled in code; every value is unchanged. The veto test `tests/test_l12_values_live_in_config.py` now holds the rest of its literals to `tests/l12_allow.toml`.
 
@@ -582,7 +582,7 @@ this moved where they are written, not what they are.
 
 **No decision here moved** (W-254, 2026-10-04): the refer seam passes the undecoded flag to the chunker; freshness decisions are untouched.
 
-**No decision here moved** (W-255, 2026-10-04): `fux.toml` and its template gained `[doctor] pii_rule_budget_ms` ([SR-CONFIG](0113_config.md), [SR-PII](0148_pii.md) decision 23); no other key moved.
+**No decision here moved** (W-255, 2026-10-04): `foxx.toml` and its template gained `[doctor] pii_rule_budget_ms` ([SR-CONFIG](0113_config.md), [SR-PII](0148_pii.md) decision 23); no other key moved.
 
 **No decision here moved** (W-248, 2026-10-04): in `urlsrc.py` the "nothing readable" skip reason is spelled from `decoders.reason_nothing_readable`; nothing this record decides moved.
 
@@ -599,7 +599,7 @@ this moved where they are written, not what they are.
 ### Consequences
 
 - ⚠ **W-200 (2026-09-20) added the ingest provenance ledger**,
-  `.fux/runtime/ingest-log.jsonl` — one runtime line per consumed document
+  `.foxx/runtime/ingest-log.jsonl` — one runtime line per consumed document
   naming its decoder and, for a URL, its fetcher
   ([SR-INGEST](0106_ingest.md) decision 19). It stamps rows with `run_seq`, **read** from `url-state.json` and never written there — this record's counter keeps its single writer. **This record's decisions
   are unaffected**, and the line is here because the freshness gate asks a
@@ -617,16 +617,16 @@ one-word edit on a line in a committed file, reviewable in a diff, rather than a
 caller-side argument nobody can see.
 
 **Harder.** Six labels is more than four, and every consumer of the bundle —
-`ask --why`, `answer --receipt`, `fux verify`, the MCP result, `output.schema.json`
+`ask --why`, `answer --receipt`, `foxx verify`, the MCP result, `output.schema.json`
 — has to know all six. The schema's enum is the machine-checked half of that;
 `tests/refer/test_refer_acquired.py::test_the_output_schema_carries_the_sixth_verdict`
 asserts the prose no longer says *four-state*.
 
 **Owed:** nothing is filed in the queue.
 
-- ~~**`fux doctor` does not report the `as-ingested` share.**~~ **Closed
+- ~~**`foxx doctor` does not report the `as-ingested` share.**~~ **Closed
   2026-09-05 (W-101).** `doctor.freshness_counts()` reports it, as the
-  `freshness verdicts` check and as `fux doctor --json`'s `freshness` block;
+  `freshness verdicts` check and as `foxx doctor --json`'s `freshness` block;
   both this record's veto and
   [SR-ACQUIRED](0145_acquired-plane.md)'s identical one can now be run.
   ⚠ **Over journalled answers only.** A freshness verdict exists at answer
@@ -666,12 +666,12 @@ asserts the prose no longer says *four-state*.
   may not be cited; **this block was still reciting it**, and W-206 found it.
 
   **What the refusal rests on now** is SR-REFER decision 4's own argument, which
-  never needed the absence of a timestamp: fux compares sanitized shas, so **age
+  never needed the absence of a timestamp: foxx compares sanitized shas, so **age
   is the wrong question** — a ten-second-old and a ten-day-old *unchanged*
   document are the same object, and an age bound would decline to reuse one
   while reusing the other with nothing about the index differing.
   ⚠ **And `mtime` still would not serve it**: it is git's commit time for the
-  document, not fux's record of when it last *looked*, so a knob keyed on it
+  document, not foxx's record of when it last *looked*, so a knob keyed on it
   answers *"how old is this document"* to a caller asking *"how stale is my
   answer"*. `ttl=` is not that knob wearing a new name — it bounds *how long a
   check may be skipped*, which is a wall-clock question the TTL store is already
@@ -683,10 +683,10 @@ asserts the prose no longer says *four-state*.
 
 ### Reference (required)
 
-- [`src/fux/acquire/freshness.py`](../src/fux/acquire/freshness.py) — the six labels, and the `max_age_seconds` refusal this record does not undo
-- [`src/fux/acquire/source.py`](../src/fux/acquire/source.py) — `from_acquired`, and decision 6's imported-never-reimplemented rule
+- [`src/foxx/acquire/freshness.py`](../src/foxx/acquire/freshness.py) — the six labels, and the `max_age_seconds` refusal this record does not undo
+- [`src/foxx/acquire/source.py`](../src/foxx/acquire/source.py) — `from_acquired`, and decision 6's imported-never-reimplemented rule
 - [`tests/refer/test_freshness_ttl.py`](../tests/refer/test_freshness_ttl.py) · [`tests/refer/test_refer_acquired.py`](../tests/refer/test_refer_acquired.py) · [`tests/refer/test_ttl_resolution.py`](../tests/refer/test_ttl_resolution.py) — 45 tests, including the four that pin decision 11's arithmetic
-- [`src/fux/doctor.py`](../src/fux/doctor.py) — `freshness_counts()` and `AS_INGESTED_VETO_SHARE`, this veto's instrument (W-101, 2026-09-05)
+- [`src/foxx/doctor.py`](../src/foxx/doctor.py) — `freshness_counts()` and `AS_INGESTED_VETO_SHARE`, this veto's instrument (W-101, 2026-09-05)
 - [SR-ACQUIRED](0145_acquired-plane.md) — the plane the fourth verdict reads from
 - [SR-CACHE](0131_cache.md) — the TTL store `ttl=` bounds, and the argument for keeping two caches provably separate
 
@@ -697,13 +697,13 @@ citations on a corpus whose sources are all reachable. That would mean the
 verdict is masking a broken fetch path rather than covering a rare one, and the
 fix is the fetch path, not a wider vocabulary.
 
-**How to check it:** `fux doctor --json` — the `as-ingested` count against total
+**How to check it:** `foxx doctor --json` — the `as-ingested` count against total
 verified citations.
 
 **Output (captured 2026-09-05, this repo, no journal yet):**
 
 ```console
-$ fux doctor --json | python -c "import json,sys; print(json.load(sys.stdin)['freshness'])"
+$ foxx doctor --json | python -c "import json,sys; print(json.load(sys.stdin)['freshness'])"
 {}
 ```
 
@@ -723,7 +723,7 @@ $ fux doctor --json | python -c "import json,sys; print(json.load(sys.stdin)['fr
 document is never listed here — the body may name one, but archive is not
 evidence.*
 
-**Records** — [SR-LAWS](0001_LAWS.md) · [SR-DOTFUX](0102_fux-directory.md) ·
+**Records** — [SR-LAWS](0001_LAWS.md) · [SR-DOTFOXX](0102_foxx-directory.md) ·
 [SR-SOURCES](0116_url-list.md) · [SR-FETCHER](0117_fetcher.md) ·
 [SR-REFER](0127_refer-plane.md) · [SR-CACHE](0131_cache.md) ·
 [SR-PROVENANCE](0142_provenance.md) · [SR-ACQUIRED](0145_acquired-plane.md) ·
@@ -731,13 +731,13 @@ evidence.*
 
 **Code**
 
-- [`src/fux/acquire/freshness.py`](../src/fux/acquire/freshness.py)
-- [`src/fux/acquire/source.py`](../src/fux/acquire/source.py)
-- [`src/fux/refer/__init__.py`](../src/fux/refer/__init__.py)
-- [`src/fux/acquire/sourcelist.py`](../src/fux/acquire/sourcelist.py)
-- [`src/fux/acquire/urlsrc.py`](../src/fux/acquire/urlsrc.py)
-- [`src/fux/config.py`](../src/fux/config.py)
-- [`src/fux/schemas/output.schema.json`](../src/fux/schemas/output.schema.json)
+- [`src/foxx/acquire/freshness.py`](../src/foxx/acquire/freshness.py)
+- [`src/foxx/acquire/source.py`](../src/foxx/acquire/source.py)
+- [`src/foxx/refer/__init__.py`](../src/foxx/refer/__init__.py)
+- [`src/foxx/acquire/sourcelist.py`](../src/foxx/acquire/sourcelist.py)
+- [`src/foxx/acquire/urlsrc.py`](../src/foxx/acquire/urlsrc.py)
+- [`src/foxx/config.py`](../src/foxx/config.py)
+- [`src/foxx/schemas/output.schema.json`](../src/foxx/schemas/output.schema.json)
 
 **Tests**
 

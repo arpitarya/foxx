@@ -1,5 +1,5 @@
 /** Which documents Node can read back as the index saw them.
- *  The reader's half of `src/fux/decode/__init__.py`.
+ *  The reader's half of `src/foxx/decode/__init__.py`.
  *
  * 🔴 **Node has no decoders, and until 2026-09-12 it did not know that.**
  * Python's refer plane runs a cited document's bytes back through the decoder
@@ -11,7 +11,7 @@
  * a different locator in each runtime.
  *
  * **Porting the decoders is not the fix and never will be.** A consumer
- * decoder is arbitrary Python in `.fux/decoders/`, loaded by path
+ * decoder is arbitrary Python in `.foxx/decoders/`, loaded by path
  * ([SR-DECODE]'s whole boundary), and there is no Node twin of a file the
  * consumer wrote in another language. Nor can a built-in be transcribed
  * safely: `xlsx`, `pdf` and `docx` are format work where a near-miss produces
@@ -28,9 +28,9 @@
  * ## The question is asked the RIGHT way round
  *
  * Not *"does a decoder claim this extension?"* — which would need the built-in
- * registry, every `.fux/decoders/*.py`, and their precedence, all mirrored in
+ * registry, every `.foxx/decoders/*.py`, and their precedence, all mirrored in
  * JS and all able to drift. Instead: *"is this document ALREADY TEXT?"*, which
- * `.fux/config/formats.toml`'s `include` list answers in committed bytes, written by
+ * `.foxx/config/formats.toml`'s `include` list answers in committed bytes, written by
  * the consumer and read by both runtimes. A bound extension is never repeated
  * in `include` (SR-TYPES decision 12), so the two sets do not overlap and the
  * complement is exact.
@@ -40,7 +40,7 @@ import { join } from "node:path";
 import { parseToml } from "../config/toml.mjs";
 import { fixed } from "../config/constants.mjs";
 
-//: The built-in `include` default, for a repo with no `.fux/config/formats.toml` —
+//: The built-in `include` default, for a repo with no `.foxx/config/formats.toml` —
 //: `acquire/gitdir.py::_PROSE_TYPES`. **Held equal to Python's by
 //: `tests/test_node_decode_boundary.py`**: a format that becomes prose on one
 //: side and not the other is a silent citation defect, which is the whole
@@ -70,11 +70,11 @@ export function globMatch(pattern, path) {
   return new RegExp(`^${out}$`).test(subject);
 }
 
-/** The `include` globs in force for this repo: `.fux/config/formats.toml`'s if it has
+/** The `include` globs in force for this repo: `.foxx/config/formats.toml`'s if it has
  *  one, the built-in default otherwise.
  *
  *  **An absent file never means "everything" and never means "nothing".**
- *  ⚠ Since W-225 stage 4a SR-TYPES makes the file REQUIRED and `fux ingest`
+ *  ⚠ Since W-225 stage 4a SR-TYPES makes the file REQUIRED and `foxx ingest`
  *  stops without it; this read stays tolerant because it is on the QUERY path,
  *  where the cost of the fallback is a conservative skip, never a wrong
  *  citation — the same tolerance Python's answer path extends. */

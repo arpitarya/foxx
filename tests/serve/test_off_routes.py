@@ -1,4 +1,4 @@
-"""`fux serve` and a document turned off (W-306 / SR-LAW-15 decision 3).
+"""`foxx serve` and a document turned off (W-306 / SR-LAW-15 decision 3).
 
 The explorer answers an off document as one that is not in the index: not in the
 document list, 404 on its X-ray and its probes, and absent from every report.
@@ -16,20 +16,20 @@ import urllib.request
 import pytest
 from l12_fixtures import config_file, sources_path, write_config, write_dirs
 
-from fux.serve import HOST, make_server
+from foxx.serve import HOST, make_server
 
 
 @pytest.fixture
 def server(tmp_path):
     subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True, capture_output=True)
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
     write_dirs(tmp_path, "docs\n")
     config_file(tmp_path, "pii").write_text("", encoding="utf-8")
     write_config(tmp_path)
     (tmp_path / "docs").mkdir()
     (tmp_path / "docs" / "open.md").write_text("# Open\n\nthe rota hands over Monday\n", encoding="utf-8")
     (tmp_path / "docs" / "secret.md").write_text("# Secret\n\nthe rota of salary bands\n", encoding="utf-8")
-    subprocess.run([sys.executable, "-m", "fux.cli", "ingest"], cwd=tmp_path, capture_output=True, text=True, check=True)
+    subprocess.run([sys.executable, "-m", "foxx.cli", "ingest"], cwd=tmp_path, capture_output=True, text=True, check=True)
     path = sources_path(tmp_path)
     path.write_text(path.read_text(encoding="utf-8").rstrip("\n") + "\n  off:\n    - docs/secret.md\n", encoding="utf-8")
     srv = make_server(port=0, root=tmp_path)

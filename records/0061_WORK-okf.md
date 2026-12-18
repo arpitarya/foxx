@@ -3,14 +3,14 @@ type: Standing Record
 kind: process
 name: SR-WORK-OKF
 title: "SR-WORK-OKF (0061) — the repo is an OKF knowledge bundle"
-description: "Fux's documentation follows Google's Open Knowledge Format v0.1: the bundle is docs/ + records/ + work/, rooted at docs/index.md, and every knowledge document in it carries a non-empty type. The ALL-CAPS exemption was retired 2026-09-12 because the spec never had one and 94 of 314 files failed a bar the repo was claiming."
+description: "Foxx's documentation follows Google's Open Knowledge Format v0.1: the bundle is docs/ + records/ + work/, rooted at docs/index.md, and every knowledge document in it carries a non-empty type. The ALL-CAPS exemption was retired 2026-09-12 because the spec never had one and 94 of 314 files failed a bar the repo was claiming."
 status: accepted
 date: 2026-09-14
 feature: conformance to the Open Knowledge Format, and the three declared boundaries of the bundle
-owns: [tests/test_okf_bundle.py@e403a2794596]
+owns: [tests/test_okf_bundle.py@6b0dbb2329dd]
 laws: []
 timestamp: 2026-09-14T00:00:00Z
-content_sha: ec041bb9874ae05e1966f3bf3f945dafde533eb1dbe80c1cd41030be9d4dd65f
+content_sha: da068aa5181d1c3b445039151d1009cc130ac916943a6939c74829a85d53f947
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -28,7 +28,7 @@ content_sha: ec041bb9874ae05e1966f3bf3f945dafde533eb1dbe80c1cd41030be9d4dd65f
 > **This record is the HOME of the bundle rule.** `CLAUDE.md` references it and
 > states none of it.
 
-**Fux's docs are not just markdown in directories — they are a declared
+**Foxx's docs are not just markdown in directories — they are a declared
 knowledge bundle** in Google's Open Knowledge Format (OKF v0.1), an open spec
 for knowledge as a directory of markdown files with YAML frontmatter. The point
 is that a consumer can walk the tree mechanically: one required field, `type`,
@@ -80,7 +80,7 @@ flowchart TD
 ### Context
 
 **The format was adopted to make the docs machine-walkable**, which is the same
-property fux sells: knowledge that a tool can enumerate, not prose a human has to
+property foxx sells: knowledge that a tool can enumerate, not prose a human has to
 find.
 
 **The bundle spanned one tree until 2026-08-18**, when it split into *what the

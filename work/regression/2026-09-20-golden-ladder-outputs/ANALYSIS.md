@@ -17,8 +17,8 @@ says so rather than choosing a plausible one.
 
 ## 1 · A filed run states a `b` its corpus contradicts — **Arpit's, not this session's**
 
-**What was observed.** The eight rung directories' `.fux/tune.toml` files each
-carry `b = 0.75`, written by `fux setup` on 2026-09-12, at one commit
+**What was observed.** The eight rung directories' `.foxx/tune.toml` files each
+carry `b = 0.75`, written by `foxx setup` on 2026-09-12, at one commit
 (`630fd3b`) in each rung's own git history, with a filesystem mtime of
 `Sep 15 23:07` and **no modification between then and today**.
 
@@ -33,7 +33,7 @@ in **both** its frozen pre-registration and its report, that it ranked at
 Three facts sit against that sentence:
 
 - the rung's own `tune.toml` held `0.75` before that run and holds it now,
-- `.fux/tune.toml` overrides the engine default, which is what
+- `.foxx/tune.toml` overrides the engine default, which is what
   [SR-TUNE](../../../records/0130_tuning.md) is for, and
 - [prompt 5](../../golden/prompts/5-claude-run.md)'s command line carries no
   `--no-tune`, the only flag that would have bypassed it.
@@ -67,9 +67,9 @@ is, and record it *beside* that run rather than inside it:
 **Reproduce the observation:**
 
 ```bash
-cd ~/my_programs/fux-lab/corpora/golden/rung-00100
-git log --format='%h %ad %s' --date=short -- .fux/tune.toml
-git show 630fd3b:.fux/tune.toml | grep '^b '
+cd ~/my_programs/foxx-lab/corpora/golden/rung-00100
+git log --format='%h %ad %s' --date=short -- .foxx/tune.toml
+git show 630fd3b:.foxx/tune.toml | grep '^b '
 ```
 
 **The generalisable half is already fixed.** This run's pre-registration writes

@@ -10,7 +10,7 @@ while demoting fewer correct answers than a coin withholding at the same rate?
 **A replay of stored fields, never a recomputation.** Every row of a W-213
 capture already carries the whole `confidence` block, `doc_coverage` included.
 The band at a candidate floor is the engine's OWN rule, reached by constructing
-`fux.query.confidence.Confidence` with a different `doc_coverage_floor` -- the
+`foxx.query.confidence.Confidence` with a different `doc_coverage_floor` -- the
 same seam `band_sweep.py` uses, imported from there so there is one copy of it.
 Nothing is re-ranked and no index is opened, because a number recomputed from a
 newer index is a different run called by the same name (W-256 Hazards).
@@ -43,7 +43,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from band_sweep import RETIRED, SETS, _load_scorer, read_jsonl  # noqa: E402
-from fux.query.confidence import GROUNDED, WEAK, Confidence  # noqa: E402
+from foxx.query.confidence import GROUNDED, WEAK, Confidence  # noqa: E402
 
 #: The candidate floors -- FIXED by the pre-registration, never chosen after a
 #: number. 0.0 is the shipped value (clause off) and is the reference band.

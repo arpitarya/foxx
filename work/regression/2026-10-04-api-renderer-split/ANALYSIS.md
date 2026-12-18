@@ -15,7 +15,7 @@ differential 0 of 225.
 
 `query.build_ask`, `build_find` and `build_answer` are the one place a payload
 is built. `cmd_ask`/`cmd_lexical`/`cmd_find`/`cmd_answer` render them, and
-`fux.api.Index.find/ask/answer` read them. Repro: the command block in the
+`foxx.api.Index.find/ask/answer` read them. Repro: the command block in the
 report.
 
 ## Where the builders deliberately differ from a pure split

@@ -21,12 +21,12 @@ next step is Arpit's (§4).
 | | |
 |---|---|
 | sequence | pre-registration `641ee38a` (bar + `decide.py`, frozen by hash) → capture at the same commit, 2026-09-28 15:13–15:16 |
-| engine | a detached worktree at `641ee38a` with its own venv, passed to the harness as `--fux` |
-| source rung | `fux-lab/corpora/golden/rung-01000` at `b73348d5`. **Not written to** |
-| base copy | `fux-lab/arms/runs/am-base/rung-01000`. **No re-ingest**: the engine read the rung's index as it stands |
+| engine | a detached worktree at `641ee38a` with its own venv, passed to the harness as `--foxx` |
+| source rung | `foxx-lab/corpora/golden/rung-01000` at `b73348d5`. **Not written to** |
+| base copy | `foxx-lab/arms/runs/am-base/rung-01000`. **No re-ingest**: the engine read the rung's index as it stands |
 | `doctor --fix` on the copy | template values only: `tune.toml` +28 lines, `formats.toml`, `output.toml`, `refusals.toml`, and a new `inspect.toml`. `anchor = 1.0` and `mined_weight = 0.5` were untouched. Diff: [`evidence/doctor-fix.diff`](evidence/doctor-fix.diff) |
 | arms | `am-{A,B,C}/rung-01000`, each a `cp -a` of the base. `diff -r` against `am-A` shows exactly one line: `mined_weight = 0.0` (B), `anchor = 0.0` (C). Base = A byte-for-byte |
-| harness | `golden_run.py --sets 4-claude --arm am-<X> --engine-commit 641ee38a --fux <pinned>`: 125/125 rows per arm, gates on all 125 |
+| harness | `golden_run.py --sets 4-claude --arm am-<X> --engine-commit 641ee38a --foxx <pinned>`: 125/125 rows per arm, gates on all 125 |
 
 ## 2 · Build check and precondition ([`evidence/describe.py`](evidence/describe.py) → `describe.json`)
 
@@ -78,13 +78,13 @@ pair's documents. The options, none of them taken here:
 
 ```bash
 git worktree add --detach <eng> 641ee38a && (cd <eng> && uv sync --extra dev)
-cp -a ~/my_programs/fux-lab/corpora/golden/rung-01000 ~/my_programs/fux-lab/arms/runs/am-base/rung-01000
-(cd ~/my_programs/fux-lab/arms/runs/am-base/rung-01000 && <eng>/.venv/bin/fux doctor --fix)
+cp -a ~/my_programs/foxx-lab/corpora/golden/rung-01000 ~/my_programs/foxx-lab/arms/runs/am-base/rung-01000
+(cd ~/my_programs/foxx-lab/arms/runs/am-base/rung-01000 && <eng>/.venv/bin/foxx doctor --fix)
 # am-A = cp -a base; am-B: mined_weight = 0.0; am-C: anchor = 0.0. Then, from <eng>:
 python tools/quality-controls/golden_run.py --rung rung-01000 \
-    --tree ~/my_programs/fux-lab/arms/runs/am-<X>/rung-01000 \
+    --tree ~/my_programs/foxx-lab/arms/runs/am-<X>/rung-01000 \
     --evidence work/regression/2026-09-28-anchor-mined/evidence/am-<X>/rung-01000 \
-    --sets 4-claude --arm am-<X> --engine-commit 641ee38a --fux <eng>/.venv/bin/fux
+    --sets 4-claude --arm am-<X> --engine-commit 641ee38a --foxx <eng>/.venv/bin/foxx
 python3 work/regression/2026-09-28-anchor-mined/evidence/describe.py
 ```
 

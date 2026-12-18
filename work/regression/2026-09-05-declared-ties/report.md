@@ -18,17 +18,17 @@ change is safe, and it means nothing here demonstrates the benefit either.
 |---|---|---|
 | the change, the harness and this report | Claude Code, this session | everything |
 | the playground query set | `tools/differential/queryset.py`, seeded, generated from the corpus's own vocabulary | no goldens involved |
-| the 10 000-document query set | `fux-benchmark`'s `pairs.jsonl`, pre-existing | — |
+| the 10 000-document query set | `foxx-benchmark`'s `pairs.jsonl`, pre-existing | — |
 
 **No blind option existed and none is claimed** — the measured quantity is *how
-often does fux tie*, which no judgment can contaminate.
+often does foxx tie*, which no judgment can contaminate.
 
 ## What was measured
 
 | corpus | queries | top-5 rows | rows marked `tie` | queries whose top-5 **order** differs from the old `id`-only key |
 |---|---|---|---|---|
-| `fux-playground` re-derived, 10 docs, **generated** queries | 668 | 2 450 | **0** (0.00 %) | **0** |
-| `fux-benchmark` `t10000`, **10 000 docs**, 240 `pairs.jsonl` | 240 | 1 200 | **3** (0.25 %) | **0** |
+| `foxx-playground` re-derived, 10 docs, **generated** queries | 668 | 2 450 | **0** (0.00 %) | **0** |
+| `foxx-benchmark` `t10000`, **10 000 docs**, 240 `pairs.jsonl` | 240 | 1 200 | **3** (0.25 %) | **0** |
 
 ## 🔴 Why zero, and why that is a fact about the CORPORA
 
@@ -38,7 +38,7 @@ The 4.38 % figure this change was motivated by comes from
 this machine.** Neither corpus available here reproduces that population, and
 both are inert for a second, structural reason:
 
-- **`fux-playground`**: all ten documents share **one** `mtime` (one commit) and
+- **`foxx-playground`**: all ten documents share **one** `mtime` (one commit) and
   **none** is superseded. Both signals are constant, so every tie falls through
   to `id`.
 - **`t10000`**: it is **not a git repository**, so `git_commit_times` returns
@@ -96,8 +96,8 @@ index's analyzer does.
 
 ```bash
 E=work/regression/2026-09-05-declared-ties/evidence
-python $E/tie_rate.py <corpus> <path-to>/fux/src generated /tmp/rows.csv <path-to>/fux/tools/differential
-python $E/tie_rate.py <corpus> <path-to>/fux/src <queries.jsonl> /tmp/rows.csv
+python $E/tie_rate.py <corpus> <path-to>/foxx/src generated /tmp/rows.csv <path-to>/foxx/tools/differential
+python $E/tie_rate.py <corpus> <path-to>/foxx/src <queries.jsonl> /tmp/rows.csv
 python tools/differential/run.py --root <corpus> --full --skipping both
 ```
 

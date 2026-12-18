@@ -15,8 +15,8 @@ from importlib import resources
 
 import pytest
 
-from fux.errors import FuxError
-from fux.store import canonical, recordschema, writer
+from foxx.errors import FoxxError
+from foxx.store import canonical, recordschema, writer
 from l12_fixtures import write_config
 
 
@@ -76,7 +76,7 @@ def test_display_fields_come_from_the_template():
 
 
 def test_carried_fields_come_from_the_template():
-    from fux.ingest.run import EXTRACTED_FIELDS
+    from foxx.ingest.run import EXTRACTED_FIELDS
 
     assert EXTRACTED_FIELDS == recordschema.carried_fields()
 
@@ -89,9 +89,9 @@ def test_edges_is_never_carried_forward():
 
 
 def test_the_template_schema_matches_the_index_schema():
-    """Two fux versions with different record shapes must never both call their
-    output `fux.index.v3`."""
-    from fux.store.format import SCHEMA_ID
+    """Two foxx versions with different record shapes must never both call their
+    output `foxx.index.v3`."""
+    from foxx.store.format import SCHEMA_ID
 
     assert recordschema.shape().schema == SCHEMA_ID
 
@@ -115,7 +115,7 @@ def test_every_field_ingest_writes_is_declared():
 def test_a_field_the_template_does_not_declare_is_refused():
     """It used to sail into the committed index and never be read again — no
     error, no test, a field that exists forever and means nothing."""
-    with pytest.raises(FuxError, match="not declared"):
+    with pytest.raises(FoxxError, match="not declared"):
         recordschema.build(id="file:a.md", titel="typo")
 
 
@@ -147,7 +147,7 @@ def test_a_well_formed_record_validates():
 def test_a_missing_required_field_is_named():
     record = _git_record()
     del record["sha"]
-    with pytest.raises(FuxError, match="sha"):
+    with pytest.raises(FoxxError, match="sha"):
         recordschema.validate(record)
 
 
@@ -158,29 +158,29 @@ def test_meta_and_title_h_are_refused_as_undeclared_fields():
     `title_h`. W-194 (Arpit, 2026-09-20) deleted both fields, so what is
     asserted now is the other half of the same property — **a record still
     carrying them does not validate.** Deleted, not deprecated: the
-    `fux update` precedent (W-177), no accept-and-ignore.
+    `foxx update` precedent (W-177), no accept-and-ignore.
     """
     for dead in ("meta", "title_h"):
         record = _git_record(id="url:https://x", src="url", loc="https://x")
         record[dead] = "anything"
-        with pytest.raises(FuxError, match=f"undeclared field.*{dead}"):
+        with pytest.raises(FoxxError, match=f"undeclared field.*{dead}"):
             recordschema.validate(record)
 
 
 def test_an_enum_outside_its_set_is_refused():
-    with pytest.raises(FuxError, match="src"):
+    with pytest.raises(FoxxError, match="src"):
         recordschema.validate(_git_record(src="ftp"))
 
 
 def test_a_bool_is_not_accepted_where_an_int_is_declared():
     """`bool` is an `int` subclass in Python, so a naive isinstance check lets
     `ver=True` through and writes `true` into a numeric field."""
-    with pytest.raises(FuxError, match="ver"):
+    with pytest.raises(FoxxError, match="ver"):
         recordschema.validate(_git_record(ver=True))
 
 
 def test_writing_false_where_the_template_says_omit_is_refused():
-    with pytest.raises(FuxError, match="OMITTED"):
+    with pytest.raises(FoxxError, match="OMITTED"):
         recordschema.validate(_git_record(archived=False))
 
 
@@ -193,12 +193,12 @@ def test_validate_is_not_called_on_the_write_path(tmp_path):
     Asserted by writing a record with an undeclared field — `validate` would
     reject it, and the writer does not.
     """
-    (tmp_path / "fux.toml").write_text("", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("", encoding="utf-8")
     record = _git_record()
     record["undeclared_but_harmless"] = "x"
     writer.write_index(tmp_path, [record])  # no raise
     write_config(tmp_path)
-    with pytest.raises(FuxError):
+    with pytest.raises(FoxxError):
         recordschema.validate(record)
 
 
@@ -208,7 +208,7 @@ def test_validate_is_not_called_on_the_write_path(tmp_path):
 def test_the_template_ships_in_the_package():
     """Not just present in the source tree — reachable through
     `importlib.resources`, which is how an installed wheel finds it."""
-    raw = (resources.files("fux.schemas") / recordschema.SCHEMA_NAME).read_text("utf-8")
+    raw = (resources.files("foxx.schemas") / recordschema.SCHEMA_NAME).read_text("utf-8")
     parsed = json.loads(raw)
     assert parsed["schema"] and parsed["fields"]
 
@@ -225,7 +225,7 @@ def test_both_examples_validate_against_the_schema():
     from importlib import resources
 
     raw = json.loads(
-        (resources.files("fux.schemas") / recordschema.SCHEMA_NAME).read_text("utf-8")
+        (resources.files("foxx.schemas") / recordschema.SCHEMA_NAME).read_text("utf-8")
     )
     for name, example in raw["examples"].items():
         record = {k: v for k, v in example.items() if not k.startswith("_")}
@@ -240,7 +240,7 @@ def test_the_examples_encode_to_real_committed_lines():
     from importlib import resources
 
     raw = json.loads(
-        (resources.files("fux.schemas") / recordschema.SCHEMA_NAME).read_text("utf-8")
+        (resources.files("foxx.schemas") / recordschema.SCHEMA_NAME).read_text("utf-8")
     )
     for example in raw["examples"].values():
         record = {k: v for k, v in example.items() if not k.startswith("_")}
@@ -254,12 +254,12 @@ def test_the_url_example_is_shaped_like_the_git_one():
     and nothing readable. W-194 deleted the fork, so the two examples now
     differ only in `src`, `loc` and the id — and this asserts exactly that,
     because an example that quietly kept a dead field is how a consumer learns
-    a shape fux no longer writes."""
+    a shape foxx no longer writes."""
     import json
     from importlib import resources
 
     raw = json.loads(
-        (resources.files("fux.schemas") / recordschema.SCHEMA_NAME).read_text("utf-8")
+        (resources.files("foxx.schemas") / recordschema.SCHEMA_NAME).read_text("utf-8")
     )
     url = {k: v for k, v in raw["examples"]["url"].items() if not k.startswith("_")}
     git = {k: v for k, v in raw["examples"]["git"].items() if not k.startswith("_")}
@@ -276,7 +276,7 @@ def test_the_git_example_omits_archived_rather_than_writing_false():
     from importlib import resources
 
     raw = json.loads(
-        (resources.files("fux.schemas") / recordschema.SCHEMA_NAME).read_text("utf-8")
+        (resources.files("foxx.schemas") / recordschema.SCHEMA_NAME).read_text("utf-8")
     )
     assert "archived" not in raw["examples"]["git"]
     assert "superseded" not in raw["examples"]["git"]

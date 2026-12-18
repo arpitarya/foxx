@@ -17,15 +17,15 @@ from pathlib import Path
 
 import pytest
 
-from fux import decode
-from fux.errors import FuxError
-from fux.acquire import sourcelist
-from fux.acquire import ingestlog
+from foxx import decode
+from foxx.errors import FoxxError
+from foxx.acquire import sourcelist
+from foxx.acquire import ingestlog
 from l12_fixtures import configured_root, write_plugins
 
 
 def _consumer(root, stem, body):
-    d = root / ".fux" / "decoders"
+    d = root / ".foxx" / "decoders"
     d.mkdir(parents=True, exist_ok=True)
     (d / f"{stem}.py").write_text(body, encoding="utf-8")
 
@@ -95,8 +95,8 @@ def test_a_decoders_binding_table_never_re_routes_a_NAME(tmp_path):
     **not** say *`decoder=json` means something else now* — the line is the most
     specific thing there is.
     """
-    (tmp_path / ".fux" / "config").mkdir(parents=True, exist_ok=True)
-    write_plugins(tmp_path, ["fux-decoder-json"])
+    (tmp_path / ".foxx" / "config").mkdir(parents=True, exist_ok=True)
+    write_plugins(tmp_path, ["foxx-decoder-json"])
     (config_file(tmp_path, "formats")).write_text(
         'include = ["*.md"]\n\n[decoders]\ngeojson = "json"\n', encoding="utf-8"
     )
@@ -128,7 +128,7 @@ def test_a_consumer_file_named_prose_is_refused(tmp_path):
         tmp_path, "prose",
         "EXTENSIONS = ('.prose',)\ndef decode(raw, rel_path):\n    return 'x'\n",
     )
-    with pytest.raises(FuxError) as excinfo:
+    with pytest.raises(FoxxError) as excinfo:
         decode.decoder_named("html", tmp_path)
     message = str(excinfo.value)
     assert "reserved name 'prose'" in message
@@ -139,7 +139,7 @@ def test_decode_with_keeps_decodes_loud_failure_split(tmp_path):
     """SR-DECODE decision 7's split must not be reimplemented twice.
 
     A malformed document is `DecodeFailed` — data, caught by the walker, never
-    fatal. A `FuxError` from inside a decoder still propagates.
+    fatal. A `FoxxError` from inside a decoder still propagates.
     """
     _consumer(
         tmp_path, "boom",

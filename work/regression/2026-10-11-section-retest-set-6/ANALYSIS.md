@@ -16,9 +16,9 @@ query (≈ 410 → 750 ms).
 **Cause (located, not fixed).** One `cProfile` of a `sw-2.0` call:
 `scan.py:_attach_sections` takes **0.38 s** cumulative, almost all of it
 ≈ 18 900 `json.loads` on section lines; `rank._section_gain`, the arithmetic
-itself, takes **0.08 s**. Each `fux ask` is a fresh process, so whatever the
+itself, takes **0.08 s**. Each `foxx ask` is a fresh process, so whatever the
 attachment parses it parses per query. The runtime section tables exist
-(`.fux/runtime/sections/`, `sections.json`), so this is the shipped path, not a
+(`.foxx/runtime/sections/`, `sections.json`), so this is the shipped path, not a
 missing build.
 
 **Change: none in this run.** The engine is frozen by the bar (`b4d961cd`), and
@@ -30,10 +30,10 @@ instead of parsing committed lines per query. It would need its own run.
 Repro:
 
 ```bash
-cd ~/my_programs/fux-lab/arms/runs/s6-lat/sw-2.0/rung-10000
-<b4d961cd venv>/bin/python -m cProfile -s cumtime -m fux.cli ask "cold store temperature excursion procedure" --json --top 10 | head -40
-python3 work/regression/2026-10-11-section-retest-set-6/evidence/latency.py --fux <b4d961cd fux> \
-  --arms ~/my_programs/fux-lab/arms/runs/s6-lat --questions work/golden/questions/set-6-claude.jsonl
+cd ~/my_programs/foxx-lab/arms/runs/s6-lat/sw-2.0/rung-10000
+<b4d961cd venv>/bin/python -m cProfile -s cumtime -m foxx.cli ask "cold store temperature excursion procedure" --json --top 10 | head -40
+python3 work/regression/2026-10-11-section-retest-set-6/evidence/latency.py --foxx <b4d961cd foxx> \
+  --arms ~/my_programs/foxx-lab/arms/runs/s6-lat --questions work/golden/questions/set-6-claude.jsonl
 ```
 
 ## 2 · Owed, unresolved here

@@ -1,7 +1,7 @@
 ---
 type: Regression Run
 name: w238-verb-latency
-description: "W-238 — which fux verbs are silent long enough to need a progress bar. At rung-10000 and on this repo: identifiers (2 s / 13 s), doctor (3 s / 14 s) and enrich --check (105 s for 300 enrichment files) do; explain, graph, path, ask, find, answer and enrich --plan finish in 0.13–0.9 s and do not."
+description: "W-238 — which foxx verbs are silent long enough to need a progress bar. At rung-10000 and on this repo: identifiers (2 s / 13 s), doctor (3 s / 14 s) and enrich --check (105 s for 300 enrichment files) do; explain, graph, path, ask, find, answer and enrich --plan finish in 0.13–0.9 s and do not."
 run: 2026-09-29-w238-verb-latency
 item: W-238
 classification: blind
@@ -25,7 +25,7 @@ decision 17). Nothing is scored and it is not a paired run, so it files
   `identifiers` and `doctor` decode documents and so gain a little from the
   registry cache.
 - **Corpora:** the scratch `rung-10000` copy that W-239 used
-  (`fux-lab/scratch/w239/`), after `fux build`, and this repo (1 851 records).
+  (`foxx-lab/scratch/w239/`), after `foxx build`, and this repo (1 851 records).
   No corpus in either place declares an enrich scope. So `enrich` was
   measured a second time on the copy, with `ext enrich=true` and 300
   synthetic enrichment files of 5 questions each. Both were removed
@@ -51,7 +51,7 @@ It was not timed separately.
 **Why `doctor` is slow:** almost all of it is one check.
 `identifier families current` re-runs the `inspect` identifier lens over every
 document: 45 of 48 s under the profiler on this repo
-(`evidence/profile-doctor-fux.txt`). `fux identifiers` runs the same lens,
+(`evidence/profile-doctor-foxx.txt`). `foxx identifiers` runs the same lens,
 which is why the two verbs get the same two phases.
 
 Raw numbers: `evidence/timings.txt`.
@@ -71,13 +71,13 @@ The same scratch copy, with each verb run under `--progress` and again under
 ## Reproduce
 
 ```bash
-cd ~/my_programs/fux-lab/scratch/w239/rung-10000   # a doctor --fix'd copy of golden-gen2/rung-10000
-F=~/my_programs/fux/.venv/bin/fux
+cd ~/my_programs/foxx-lab/scratch/w239/rung-10000   # a doctor --fix'd copy of golden-gen2/rung-10000
+F=~/my_programs/foxx/.venv/bin/foxx
 $F build
 time $F identifiers >/dev/null; time $F doctor >/dev/null
 time $F path seed/01-sop-temperature-excursion.md seed/03-postmortem-nagpur-vaccine-excursion.md >/dev/null
-# enrich --check: declare `ext  enrich=true` in .fux/sources/dirs, write
-# enrichment files for the MISSING rows `fux enrich` prints (the shape is in
+# enrich --check: declare `ext  enrich=true` in .foxx/sources/dirs, write
+# enrichment files for the MISSING rows `foxx enrich` prints (the shape is in
 # tests_e2e/test_progress_surface.py::_enrich_all), then:
 time $F enrich --check >/dev/null
 ```

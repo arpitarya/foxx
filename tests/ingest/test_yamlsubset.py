@@ -1,4 +1,4 @@
-"""The fux YAML subset, read (W-294 step 6) — what it reads and what it refuses.
+"""The foxx YAML subset, read (W-294 step 6) — what it reads and what it refuses.
 
 `acquire/yamlsubset.py` is hand-rolled because L2 rules out a YAML package. The
 differential test (`tests/test_sources_yaml_differential.py`) holds it equal to
@@ -15,10 +15,10 @@ from __future__ import annotations
 
 import pytest
 
-from fux.acquire import yamlsubset
-from fux.errors import FuxError
+from foxx.acquire import yamlsubset
+from foxx.errors import FoxxError
 
-ORIGIN = ".fux/sources.yaml"
+ORIGIN = ".foxx/sources.yaml"
 
 
 def _parse(text):
@@ -99,7 +99,7 @@ def test_every_node_carries_its_line():
     ],
 )
 def test_outside_the_subset_is_refused_naming_the_line(text, line, says):
-    with pytest.raises(FuxError) as exc:
+    with pytest.raises(FoxxError) as exc:
         _parse(text)
     message = str(exc.value)
     assert message.startswith(f"{ORIGIN}:{line}: "), message
@@ -108,11 +108,11 @@ def test_outside_the_subset_is_refused_naming_the_line(text, line, says):
 
 def test_a_tag_refusal_says_bang_is_not_an_exclusion_here():
     """`!work/golden` is the exact line a pre-W-294 `dirs` held. The refusal
-    has to send its author to `.fux/.fuxignore`, not just say "no tags"."""
-    with pytest.raises(FuxError, match=r"\.fux/\.fuxignore"):
+    has to send its author to `.foxx/.foxxignore`, not just say "no tags"."""
+    with pytest.raises(FoxxError, match=r"\.foxx/\.foxxignore"):
         _parse("paths:\n  include:\n    - !work/golden\n")
 
 
 def test_an_unclosed_quote_is_refused():
-    with pytest.raises(FuxError, match=rf"{ORIGIN}:2: a quoted value is not closed"):
+    with pytest.raises(FoxxError, match=rf"{ORIGIN}:2: a quoted value is not closed"):
         _parse("k:\n  - 'open\n")

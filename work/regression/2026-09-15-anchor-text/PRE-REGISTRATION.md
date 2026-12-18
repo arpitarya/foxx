@@ -143,7 +143,7 @@ arm has a number, and this file named no `k` until now.
 | harness | `tools/quality-controls/golden_run.py --sets 3-u`, `ask --json --band --why --top 10` + `answer --json`, one `--tree` copy per arm |
 | scoring | `just golden-score work/regression/2026-09-15-anchor-text`, **Arpit's hand** ([L11](../../../records/0012_LAW-11-sealed-answer-key.md)) |
 
-**Arm copies** are `cp -a` of the frozen rung, and each `.fux/tune.toml` differs
+**Arm copies** are `cp -a` of the frozen rung, and each `.foxx/tune.toml` differs
 from the rung's **only** on the `anchor` line. `anchor-0.0` is captured fresh as
 well: its ranked lists must equal the
 [generation-2 capture's](../2026-09-24-golden-gen2-rung-01000/evidence/handoff-set-3-u.jsonl)
@@ -246,10 +246,10 @@ a second cap mid-run.
 
 | corpus | may it produce the verdict? |
 |---|---|
-| **the golden ladder**, in `fux-lab` | ✅ **yes** — this is the verdict |
-| **fux's own `records/` + `work/` + `docs/`** | ❌ **no.** This repository is where the idea came from and it is unusually densely linked — `CLAUDE.md` alone writes ~80 `ref` edges. Reopen-trigger evidence only |
+| **the golden ladder**, in `foxx-lab` | ✅ **yes** — this is the verdict |
+| **foxx's own `records/` + `work/` + `docs/`** | ❌ **no.** This repository is where the idea came from and it is unusually densely linked — `CLAUDE.md` alone writes ~80 `ref` edges. Reopen-trigger evidence only |
 
-⚠ **Golden runs local-only** (Arpit, 2026-09-14, W-148 row 1): in `fux-lab`,
+⚠ **Golden runs local-only** (Arpit, 2026-09-14, W-148 row 1): in `foxx-lab`,
 by hand.
 
 ⚠ **Every number measured against today's key is `informed`**, not `blind`,
@@ -284,7 +284,7 @@ change**, an L3 byte-identity check on the committed index, and byte equality
 across all four surfaces (scan, accelerator, Node, bundle).
 
 ⚠ **`anchor` is a `[bm25f]` key, so defaulting it on changes every consumer's
-ranking on upgrade** unless their `tune.toml` pins it — and `fux setup` writes
+ranking on upgrade** unless their `tune.toml` pins it — and `foxx setup` writes
 every value out in full, so a repo that has run setup keeps `0.0` and a fresh
 clone gets the new one. **That divergence is the thing to state in the
 CHANGELOG**, and it is not a reason to skip the change.

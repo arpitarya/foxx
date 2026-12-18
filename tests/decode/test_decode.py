@@ -17,11 +17,11 @@ from pathlib import Path
 
 import pytest
 
-from fux import decode as decode_mod
-from fux.decode import claims, decode, registry
-from fux_decoder_html.html import html_to_markdown
-from fux.errors import FuxError
-from fux.ingest.parse import parse_document
+from foxx import decode as decode_mod
+from foxx.decode import claims, decode, registry
+from foxx_decoder_html.html import html_to_markdown
+from foxx.errors import FoxxError
+from foxx.ingest.parse import parse_document
 from l12_fixtures import configured_root
 
 #: The html decoder reads `[limits.html] charset_scan_bytes` (W-225 stage 5b),
@@ -91,7 +91,7 @@ def test_decoding_is_byte_identical_across_processes():
         """
         import sys, hashlib
         from pathlib import Path
-        from fux.decode import decode
+        from foxx.decode import decode
         raw = sys.stdin.buffer.read()
         out = decode(raw, "x.html", Path(sys.argv[1]))
         sys.stdout.write(hashlib.sha256(out.encode()).hexdigest())
@@ -130,7 +130,7 @@ def test_both_fetchers_now_share_one_conversion():
     """
     root = Path(__file__).resolve().parents[2]
     for name in ("http", "cdp"):  # their packages since W-289 (SR-PLUGINS P10)
-        source = (root / "packages" / f"fux-fetcher-{name}" / "src" / f"fux_fetcher_{name}" / "__init__.py").read_text()
+        source = (root / "packages" / f"foxx-fetcher-{name}" / "src" / f"foxx_fetcher_{name}" / "__init__.py").read_text()
         assert "class _MdParser" not in source, f"{name} still carries a copy of the parser"
         # W-86 P8 went further than P1: a fetcher no longer converts at all, so
         # it does not even import the converter. `fetch()` returns bytes and the
@@ -148,7 +148,7 @@ def test_the_shared_conversion_is_the_one_the_fetchers_call():
 
 
 def _write_consumer(root: Path, name: str, body: str) -> None:
-    directory = root / ".fux" / "decoders"
+    directory = root / ".foxx" / "decoders"
     directory.mkdir(parents=True, exist_ok=True)
     (directory / f"{name}.py").write_text(textwrap.dedent(body))
 
@@ -208,7 +208,7 @@ def test_a_missing_dependency_fails_loudly_and_names_it(tmp_path):
             return "never reached"
         """,
     )
-    with pytest.raises(FuxError) as exc:
+    with pytest.raises(FoxxError) as exc:
         registry(tmp_path)
     message = str(exc.value)
     assert "a_library_nobody_has" in message
@@ -229,7 +229,7 @@ def test_a_consumer_decoder_may_ask_for_a_path(tmp_path):
         EXTENSIONS = (".bin",)
 
         def decode(path, rel_path):
-            assert path.is_file(), "fux promised a real file"
+            assert path.is_file(), "foxx promised a real file"
             assert path.suffix == ".bin", "the suffix is kept for sniffing"
             return "# " + path.read_bytes().decode()
         """,
@@ -257,7 +257,7 @@ def test_the_temp_file_does_not_survive_the_call(tmp_path):
 
 def test_a_consumer_file_that_is_not_a_decoder_says_so(tmp_path):
     _write_consumer(tmp_path, "notadecoder", "VALUE = 1\n")
-    with pytest.raises(FuxError, match="defines no EXTENSIONS"):
+    with pytest.raises(FoxxError, match="defines no EXTENSIONS"):
         registry(tmp_path)
 
 
@@ -281,12 +281,12 @@ def test_a_decoder_that_explodes_skips_the_document_instead_of_the_run(tmp_path)
     assert parse_document(b"x", "a.boom", tmp_path) is None
 
 
-def test_decode_failed_is_not_a_fuxerror():
-    """`FuxError` is rendered at the CLI boundary as *the command failed*. One
+def test_decode_failed_is_not_a_foxxerror():
+    """`FoxxError` is rendered at the CLI boundary as *the command failed*. One
     unreadable file among ten thousand is not that, so the two must not share a
     type or a corrupt PDF would end an ingest.
     """
-    assert not issubclass(decode_mod.DecodeFailed, FuxError)
+    assert not issubclass(decode_mod.DecodeFailed, FoxxError)
 
 
 # -- the ingest seam --------------------------------------------------------

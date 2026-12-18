@@ -13,7 +13,7 @@ from __future__ import annotations
 from l12_fixtures import scoring
 import math
 
-from fux.query.bm25f import score_record
+from foxx.query.bm25f import score_record
 
 
 def test_single_occurrence_score_is_idf():

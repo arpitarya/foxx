@@ -19,7 +19,7 @@ timestamp: 2026-08-22T00:00:00Z
 | engine | `9bb870e+dirty` — the **working tree**, not the published wheel |
 | python | 3.14.2 |
 | surface | Darwin 25.3.0 arm64 — **the device, not the cloud** (deviation, §Deviations) |
-| lab environments | `~/my_programs/fux-lab/2026-08-22-r9-t2` (10 000) · `…-r9-t2-1k` (1 000) |
+| lab environments | `~/my_programs/foxx-lab/2026-08-22-r9-t2` (10 000) · `…-r9-t2-1k` (1 000) |
 | corpus | synthetic, `shared/generate/make_corpus.py --docs N --seed 0`, deterministic |
 | method | warm: 1 warm-up run, then the median of 3, per query — R3's method |
 
@@ -87,29 +87,29 @@ values to replace projections. Recorded in the report JSON under the key
    the cloud; no cloud runner was available. **The same deviation R3
    declared.** Absolute milliseconds are machine-specific; a 12× margin is not
    in question because of it.
-2. **The lab's `setup.sh` was not used.** It installs `fux-engine==0.33.0` from
+2. **The lab's `setup.sh` was not used.** It installs `foxx==0.33.0` from
    PyPI, and the pre-registration requires the working tree. The corpus
    generator was called directly and the repo ingested with the working-tree
-   `fux`.
-3. **A stray `.fux/` and `fux.toml` sit at the fux-lab root** from an earlier
-   session. `fux setup` run from a fresh `repo/` found *that* root instead and
+   `foxx`.
+3. **A stray `.foxx/` and `foxx.toml` sit at the foxx-lab root** from an earlier
+   session. `foxx setup` run from a fresh `repo/` found *that* root instead and
    reported "nothing to do" while writing nothing into the environment. Worked
-   around by writing `repo/fux.toml` first. **This is a live trap for any
+   around by writing `repo/foxx.toml` first. **This is a live trap for any
    future lab run** and is written up in [`ANALYSIS.md`](ANALYSIS.md).
 
 ## Reproduce
 
 ```bash
-cd ~/my_programs/fux-lab
+cd ~/my_programs/foxx-lab
 ./shared/new-env.sh 2026-08-22-r9-t2 10000 0
 cd 2026-08-22-r9-t2 && rm -rf repo
 python3 ../shared/generate/make_corpus.py --out . --docs 10000 --seed 0
-cd repo && printf '[sources]\n' > fux.toml     # pin the root; see deviation 3
-/path/to/fux/.venv/bin/fux setup && printf 'docs\n' > .fux/sources/dirs
-/path/to/fux/.venv/bin/fux ingest --no-progress
+cd repo && printf '[sources]\n' > foxx.toml     # pin the root; see deviation 3
+/path/to/foxx/.venv/bin/foxx setup && printf 'docs\n' > .foxx/sources/dirs
+/path/to/foxx/.venv/bin/foxx ingest --no-progress
 
-cd /path/to/fux
+cd /path/to/foxx
 .venv/bin/python tools/t2-eval/run.py \
-  --repo ~/my_programs/fux-lab/2026-08-22-r9-t2/repo --docs 10000 \
+  --repo ~/my_programs/foxx-lab/2026-08-22-r9-t2/repo --docs 10000 \
   --out work/regression/2026-08-22-r9-t2-at-10k/evidence
 ```

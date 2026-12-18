@@ -19,9 +19,9 @@ and the inertness half would pass for it too.
 from __future__ import annotations
 
 from l12_fixtures import template_tune
-from fux.graph.model import Edge, Graph
-from fux.graph import walk as _walk
-from fux.graph.walk import ALL_KINDS, link_idf
+from foxx.graph.model import Edge, Graph
+from foxx.graph import walk as _walk
+from foxx.graph.walk import ALL_KINDS, link_idf
 
 #: The template's `[graph]` walk — the walk has no defaults of its own (L12).
 _T = template_tune()

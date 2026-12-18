@@ -66,7 +66,7 @@ reading high"*) and the bare identifier alone.
 | `QCL-F-22` | 4 / 4 / 4 | body, `01-sop-temperature-excursion.md` — `f` and `22` are both common |
 | `SANDHU-EXC` | 2 / 4 / 4 | body — `sandhu` is in many documents |
 
-🔴 **Frontmatter is not indexed.** [`src/fux/ingest/parse.py`](../../../src/fux/ingest/parse.py)
+🔴 **Frontmatter is not indexed.** [`src/foxx/ingest/parse.py`](../../../src/foxx/ingest/parse.py)
 splits a document into `meta` and `body`, and the postings are built from
 `body`. So a `doc_id:` value — **the exact string a person types to ask for that
 document** — is in no posting list. Confirmed two ways on rung-00100:
@@ -108,6 +108,6 @@ nothing is ruled; it is a headroom measurement under SR-RS 22d.
 ## Reproduce
 
 [`evidence/repro.sh`](evidence/repro.sh) — copies the three rungs out of
-`fux-lab`, re-ingests each copy on this engine, runs the probe. Engine
-`7259bab7`, `fux 3.0.0-alpha.1`, from the Cowork bridge VM; rung-10000's
+`foxx-lab`, re-ingests each copy on this engine, runs the probe. Engine
+`7259bab7`, `foxx 3.0.0-alpha.1`, from the Cowork bridge VM; rung-10000's
 `build` takes ~4 minutes there.

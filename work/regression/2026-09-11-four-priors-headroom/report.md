@@ -11,7 +11,7 @@ date: 2026-09-11
 had to come first, and it FAILED.** No threshold is proposed, no verdict is
 filed, and nothing here rules on any default.
 
-**The finding in one line:** on the repaired `fux-playground`, `superseded_weight`,
+**The finding in one line:** on the repaired `foxx-playground`, `superseded_weight`,
 `archived_weight` and `recency_half_life_days` produce **byte-identical results at
 every value tested, including the extremes** — because the corpus declares none of
 the facts they act on. **The only prior that moves is `rerank_weight`, which Arpit
@@ -38,10 +38,10 @@ the absence of any document for the prior to act on.
   [ADR-0007](adr-0007-helix-mesh.md)"* and carries `title`, `tags` and `status`
   in its frontmatter — **and no `supersedes:` key**. `adr-0007` carries
   `status: superseded`, which nothing reads for this prior.
-  🔴 **`git log -S "supersedes:" -- docs/` in `fux-playground` returns nothing:
+  🔴 **`git log -S "supersedes:" -- docs/` in `foxx-playground` returns nothing:
   the corpus has NEVER carried the declaration**, on any branch, in its whole
   history.
-- **`archived_weight` reads `archived=true` on a `.fux/sources/dirs` line.** The
+- **`archived_weight` reads `archived=true` on a `.foxx/sources/dirs` line.** The
   playground's list is one line, `docs`, with no attribute — **0 documents
   declared archived**.
 - **`recency_half_life_days` reads the committed `mtime`.** All ten documents
@@ -50,7 +50,7 @@ the absence of any document for the prior to act on.
   enough apart in `mtime` for any half-life to reorder them. **Input present,
   variance absent.**
 
-`fux doctor` had already said the first two, and this run turns its count into a
+`foxx doctor` had already said the first two, and this run turns its count into a
 measurement:
 
 ```
@@ -165,26 +165,26 @@ The instrument does not exist. **Three ways to get one, and choosing is his:**
 
 | | |
 |---|---|
-| engine | `fux-engine` 2.0.0-alpha.7, fux `107b5d6` |
-| corpus | `fux-playground` `fece5a3`, `docs/` only — 10 documents, sha256 of sorted file digests `871c492f…` |
-| where | `~/my_programs/fux-lab/2026-09-11-four-priors-headroom` — a **copy**; `fux-playground` was not touched |
+| engine | `foxx` 2.0.0-alpha.7, foxx `107b5d6` |
+| corpus | `foxx-playground` `fece5a3`, `docs/` only — 10 documents, sha256 of sorted file digests `871c492f…` |
+| where | `~/my_programs/foxx-lab/2026-09-11-four-priors-headroom` — a **copy**; `foxx-playground` was not touched |
 | python | 3.14.3 · **os** Darwin arm64 |
 
 ## Reproduce
 
 ```bash
 # the corpus declares no supersession — the whole finding, in one command
-cd ~/my_programs/fux-playground
+cd ~/my_programs/foxx-playground
 git log --all -S "supersedes:" --oneline -- docs/     # empty, on every branch
 head -5 docs/adr-0019-calder-gateway.md                # prose says it; frontmatter does not
 
 # and the sweep that turns that into a measurement
-LAB=~/my_programs/fux-lab/2026-09-11-four-priors-headroom
+LAB=~/my_programs/foxx-lab/2026-09-11-four-priors-headroom
 git archive --format=tar fece5a3 -o /tmp/pg.tar && mkdir -p "$LAB" && tar -xf /tmp/pg.tar -C "$LAB"
 cd "$LAB"
 for v in 1.0 0.5 0.1 0.0; do
-  sed -i '' "s/^superseded_weight.*/superseded_weight       = $v/" .fux/tune.toml
-  /Users/arpitarya/my_programs/fux/.venv/bin/python check.py --rows "/tmp/sw-$v.jsonl" >/dev/null
+  sed -i '' "s/^superseded_weight.*/superseded_weight       = $v/" .foxx/tune.toml
+  /Users/arpitarya/my_programs/foxx/.venv/bin/python check.py --rows "/tmp/sw-$v.jsonl" >/dev/null
   echo "$v -> $(md5 -q /tmp/sw-$v.jsonl)"       # four identical digests
 done
 ```

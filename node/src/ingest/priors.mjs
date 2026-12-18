@@ -1,4 +1,4 @@
-/** The committed FACTS ranking reads. Twin of `src/fux/ingest/priors.py`.
+/** The committed FACTS ranking reads. Twin of `src/foxx/ingest/priors.py`.
  *
  * Only `supersededIds` has a Node twin: the git half (`git_commit_times`) is an
  * INGEST concern, and Node does not ingest. `mtime` and `superseded` arrive as

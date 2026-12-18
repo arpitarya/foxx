@@ -51,7 +51,7 @@ change, however small, so it belongs in its own change with a note in
 ## Finding 3 — `find`'s no-match line is prose on stdout (minor, arguable)
 
 `No confident matches.` goes to **stdout**, so a pipeline like
-`fux find … | xargs grep` receives it as if it were a path.
+`foxx find … | xargs grep` receives it as if it were a path.
 
 This is defensible: it is consistent across all three verbs, and `--json`'s
 `{"results": []}` is the machine-readable form. Sending it to stderr for `find`
@@ -72,7 +72,7 @@ for doing them soon.
 ## What this capture does not establish
 
 - **Nothing about ranking quality.** Five documents, hand-written, a handful of
-  queries. The graded corpus is `fux-playground`, and the measured verdicts
+  queries. The graded corpus is `foxx-playground`, and the measured verdicts
   live in [`../2026-08-12-m2-accelerator/`](../2026-08-12-m2-accelerator/report.md).
 - **Nothing about hybrid fusion.** §4 shows the flag changes the ranking; it is
   not evidence about which ranking is better, and the measured answer is net −6.

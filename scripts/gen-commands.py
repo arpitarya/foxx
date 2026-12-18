@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Generate `docs/commands.md` — every fux command, from the CLI itself.
+"""Generate `docs/commands.md` — every foxx command, from the CLI itself.
 
 **Why generated.** Law [L17](../records/0019_LAW-17-the-docs-are-maintained.md)
 says the command documentation is always maintained. A hand-written list of
 verbs and flags drifts the first time a session adds a flag and forgets the
 doc; a list *generated from the parser the CLI actually runs* cannot. So the
 facts — which verbs exist, their arguments, every flag and its help text — come
-from `fux.cli.build_parser()`, and the only hand-written parts are the page's
+from `foxx.cli.build_parser()`, and the only hand-written parts are the page's
 opening and the one-line *how it works* pointer, which live in this file.
 
 [`tests/test_commands_doc.py`](../tests/test_commands_doc.py) holds
@@ -38,7 +38,7 @@ OUT = ROOT / "docs" / "commands.md"
 #: A verb missing from here lands under "Other", and the test fails until it is
 #: placed, so a new verb is never silently filed in a catch-all.
 GROUPS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
-    ("Set up a repository", "Create the `.fux/` files, check health, and print the defaults you may paste into config.",
+    ("Set up a repository", "Create the `.foxx/` files, check health, and print the defaults you may paste into config.",
      ("setup", "doctor", "tune", "output", "observers", "hooks")),
     ("Say what to index", "Add or remove sources, build the index, and see what it holds.",
      ("add", "remove", "ingest", "build", "register", "identifiers", "inspect", "worktrees")),
@@ -46,9 +46,9 @@ GROUPS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
      ("ask", "lexical", "find", "answer", "verify")),
     ("Explore links between documents", "Follow the edges the index records between documents.",
      ("explain", "graph", "path")),
-    ("Improve answers", "Teach fux the words people ask with, and plan enrichment.",
+    ("Improve answers", "Teach foxx the words people ask with, and plan enrichment.",
      ("correct", "enrich")),
-    ("Serve fux to tools and agents", "Expose the index to coding agents, editors, browsers and llms.txt readers.",
+    ("Serve foxx to tools and agents", "Expose the index to coding agents, editors, browsers and llms.txt readers.",
      ("mcp", "lsp", "serve", "llms", "daemon")),
     ("Share an index", "Ship this repository's index inside a package, for other repositories to pin.",
      ("pack",)),
@@ -59,85 +59,85 @@ GROUPS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
 #: verb without one, which is what keeps "how to use it" from going missing
 #: when a verb is added.
 EXAMPLES: dict[str, tuple[str, ...]] = {
-    "setup": ("fux setup", "fux setup --no-agents --no-hooks"),
-    "doctor": ("fux doctor", "fux doctor --fix", "fux doctor --json"),
-    "tune": ("fux tune > /tmp/tune.toml   # compare with .fux/config/tune.toml",),
-    "output": ("fux output   # the output defaults, to paste into .fux/config/output.toml",),
-    "observers": ("fux observers init",),
-    "hooks": ("fux hooks", "fux hooks --status", "fux hooks --uninstall"),
+    "setup": ("foxx setup", "foxx setup --no-agents --no-hooks"),
+    "doctor": ("foxx doctor", "foxx doctor --fix", "foxx doctor --json"),
+    "tune": ("foxx tune > /tmp/tune.toml   # compare with .foxx/config/tune.toml",),
+    "output": ("foxx output   # the output defaults, to paste into .foxx/config/output.toml",),
+    "observers": ("foxx observers init",),
+    "hooks": ("foxx hooks", "foxx hooks --status", "foxx hooks --uninstall"),
     "add": (
-        "fux add docs",
-        "fux add https://wiki.example.com/runbook --http",
-        "fux add docs/old-runbook.md --off",
-        "fux add            # list everything that is indexed",
+        "foxx add docs",
+        "foxx add https://wiki.example.com/runbook --http",
+        "foxx add docs/old-runbook.md --off",
+        "foxx add            # list everything that is indexed",
     ),
-    "remove": ("fux remove docs/drafts", "fux remove docs/drafts --dry-run"),
-    "ingest": ("fux ingest", "fux ingest --check", "fux ingest --no-fetch", "fux ingest --list-skipped"),
-    "build": ("fux build   # rebuild the derived accelerator after an ingest",),
-    "register": ("fux register", "fux register --json"),
+    "remove": ("foxx remove docs/drafts", "foxx remove docs/drafts --dry-run"),
+    "ingest": ("foxx ingest", "foxx ingest --check", "foxx ingest --no-fetch", "foxx ingest --list-skipped"),
+    "build": ("foxx build   # rebuild the derived accelerator after an ingest",),
+    "register": ("foxx register", "foxx register --json"),
     "worktrees": (
-        "fux worktrees",
-        "fux worktrees --json",
-        "fux worktrees add ../fux-hotfix",
-        "fux worktrees add ~/fux-worktrees --dir",
-        "fux worktrees remove ../fux-hotfix",
+        "foxx worktrees",
+        "foxx worktrees --json",
+        "foxx worktrees add ../foxx-hotfix",
+        "foxx worktrees add ~/foxx-worktrees --dir",
+        "foxx worktrees remove ../foxx-hotfix",
     ),
-    "identifiers": ("fux identifiers", "fux identifiers --write"),
-    "inspect": ("fux inspect", "fux inspect --json --top 20"),
+    "identifiers": ("foxx identifiers", "foxx identifiers --write"),
+    "inspect": ("foxx inspect", "foxx inspect --json --top 20"),
     "ask": (
-        'fux ask "how do I rotate the API keys?"',
-        'fux ask "rotate keys" -q "key rotation runbook" --top 10',
-        'fux ask "who owns billing?" --why',
-        'fux ask "fees schedule" --scope packages',
+        'foxx ask "how do I rotate the API keys?"',
+        'foxx ask "rotate keys" -q "key rotation runbook" --top 10',
+        'foxx ask "who owns billing?" --why',
+        'foxx ask "fees schedule" --scope packages',
     ),
-    "lexical": ('fux lexical "rotate keys"   # the words-only baseline, same output shape as ask',),
-    "find": ('fux find "rate limits"', 'fux find "rate limits" --under docs/api --top 3'),
-    "answer": ('fux answer "what is the refund window?"', 'fux answer "refund window" --receipt --json > receipt.json'),
-    "verify": ("fux verify receipt.json", "fux verify receipt.json --rerun"),
-    "explain": ("fux explain docs/runbooks/oncall.md",),
-    "graph": ('fux graph "oncall escalation"', 'fux graph "oncall" --max-hops 2 --json'),
-    "path": ("fux path docs/a.md docs/b.md", "fux path docs/a.md docs/b.md --hops 3"),
+    "lexical": ('foxx lexical "rotate keys"   # the words-only baseline, same output shape as ask',),
+    "find": ('foxx find "rate limits"', 'foxx find "rate limits" --under docs/api --top 3'),
+    "answer": ('foxx answer "what is the refund window?"', 'foxx answer "refund window" --receipt --json > receipt.json'),
+    "verify": ("foxx verify receipt.json", "foxx verify receipt.json --rerun"),
+    "explain": ("foxx explain docs/runbooks/oncall.md",),
+    "graph": ('foxx graph "oncall escalation"', 'foxx graph "oncall" --max-hops 2 --json'),
+    "path": ("foxx path docs/a.md docs/b.md", "foxx path docs/a.md docs/b.md --hops 3"),
     "correct": (
-        'fux correct "how do I get prod access?" docs/access/production.md',
-        "fux correct --list",
+        'foxx correct "how do I get prod access?" docs/access/production.md',
+        "foxx correct --list",
     ),
-    "enrich": ("fux enrich --plan", "fux enrich --check"),
-    "mcp": ("fux mcp   # register this as an MCP server in your coding agent",),
-    "lsp": ("fux lsp   # run by the VS Code extension; any LSP client can start it",),
-    "serve": ("fux serve --open", "fux serve --port 8765"),
-    "llms": ("fux llms > llms.txt", "fux llms --full > llms-full.txt"),
-    "daemon": ("fux daemon start", "fux daemon status", "fux daemon stop"),
-    "pack": ("fux pack dist/fees-index --content fees-docs@2.3.0",),
+    "enrich": ("foxx enrich --plan", "foxx enrich --check"),
+    "mcp": ("foxx mcp   # register this as an MCP server in your coding agent",),
+    "lsp": ("foxx lsp   # run by the VS Code extension; any LSP client can start it",),
+    "serve": ("foxx serve --open", "foxx serve --port 8765"),
+    "llms": ("foxx llms > llms.txt", "foxx llms --full > llms-full.txt"),
+    "daemon": ("foxx daemon start", "foxx daemon status", "foxx daemon stop"),
+    "pack": ("foxx pack dist/fees-index --content fees-docs@2.3.0",),
 }
 
 #: Flags documented once, at the top, instead of on every command.
 COMMON_HELP = {
     "--json": "machine-readable output (JSON) instead of text, where the command offers it",
-    "--no-output-config": "ignore .fux/config/output.toml and use the template `fux setup` writes",
+    "--no-output-config": "ignore .foxx/config/output.toml and use the template `foxx setup` writes",
 }
 
 HEADER = """---
 type: Reference
-description: "Every fux command — what it does, its arguments and every flag — generated from the CLI itself by scripts/gen-commands.py, so it always matches the code (law L17)."
+description: "Every foxx command — what it does, its arguments and every flag — generated from the CLI itself by scripts/gen-commands.py, so it always matches the code (law L17)."
 ---
 
-<!-- GENERATED by scripts/gen-commands.py from fux.cli.build_parser(). Do not edit by hand:
+<!-- GENERATED by scripts/gen-commands.py from foxx.cli.build_parser(). Do not edit by hand:
      change the CLI (or the hand-written text in the generator), then run
      `python scripts/gen-commands.py --write`. tests/test_commands_doc.py holds it equal. -->
 
-# fux commands
+# foxx commands
 
-> **fux** is pronounced **"fox"**. It is the index for the playbook of how an AI agent should work.
+> **foxx** is pronounced **"fox"**. It is the index for the playbook of how an AI agent should work.
 
-**Every command fux has, generated from the CLI itself** — so this page always
+**Every command foxx has, generated from the CLI itself** — so this page always
 matches the code ([law L17](../records/0019_LAW-17-the-docs-are-maintained.md)).
 For *why* each command exists and how the pieces fit, read the
 [handbook](handbook.html); for five worked stories, read
-[how fux is used](how-fux-is-used.md).
+[how foxx is used](how-foxx-is-used.md).
 
-## How fux works, in one paragraph
+## How foxx works, in one paragraph
 
-fux ranks your documentation from **a small index committed to git** — words
+foxx ranks your documentation from **a small index committed to git** — words
 and statistics, never the documents' text. A question is ranked in that index;
 the best documents are then **fetched from where they live** (this repository,
 a URL, an installed package) and re-scored on their current bytes, and the
@@ -146,7 +146,7 @@ goes to the network unless you configured a URL source, and the same index,
 config and question always give the same answer.
 
 ```text
-  fux add / fux ingest  -->  .fux/index/ (committed)  -->  fux ask "question"
+  foxx add / foxx ingest  -->  .foxx/index/ (committed)  -->  foxx ask "question"
                                                              |
                                     fetch the top documents from their source
                                                              |
@@ -159,7 +159,7 @@ config and question always give the same answer.
 
 
 def _parser() -> argparse.ArgumentParser:
-    from fux import cli  # noqa: PLC0415 — the import is the point: the CLI is the source
+    from foxx import cli  # noqa: PLC0415 — the import is the point: the CLI is the source
 
     return cli.build_parser()
 
@@ -168,7 +168,7 @@ def _subparsers(parser: argparse.ArgumentParser) -> dict[str, argparse.ArgumentP
     for action in parser._actions:  # noqa: SLF001 — argparse exposes no public walk
         if isinstance(action, argparse._SubParsersAction):  # noqa: SLF001
             return dict(action.choices)
-    raise SystemExit("gen-commands: the fux parser has no subcommands")
+    raise SystemExit("gen-commands: the foxx parser has no subcommands")
 
 
 def _help_of(parser: argparse.ArgumentParser, verb: str) -> str:
@@ -184,14 +184,14 @@ def _clean(text: str | None, action: argparse.Action | None = None) -> str:
     text = " ".join((text or "").split())
     if action is not None and "%(" in text:
         try:
-            text = text % {**vars(action), "prog": "fux"}
+            text = text % {**vars(action), "prog": "foxx"}
         except (KeyError, TypeError, ValueError):
             pass
     return text.replace("|", "\\|")
 
 
 def _usage(name: str, sub: argparse.ArgumentParser) -> str:
-    parts = [f"fux {name}"]
+    parts = [f"foxx {name}"]
     for action in sub._actions:  # noqa: SLF001
         if action.option_strings or isinstance(action, argparse._HelpAction):  # noqa: SLF001
             continue
@@ -274,11 +274,11 @@ def render() -> str:
     for title, _blurb, verbs in GROUPS:
         present = [v for v in verbs if v in subs]
         if present:
-            out.append(f"- **{title}** — " + " · ".join(f"[`{v}`](#fux-{v})" for v in present))
+            out.append(f"- **{title}** — " + " · ".join(f"[`{v}`](#foxx-{v})" for v in present))
             placed += present
     other = sorted(set(subs) - set(placed))
     if other:
-        out.append("- **Other** — " + " · ".join(f"[`{v}`](#fux-{v})" for v in other))
+        out.append("- **Other** — " + " · ".join(f"[`{v}`](#foxx-{v})" for v in other))
     out.append("")
     sections = [(t, b, [v for v in vs if v in subs]) for t, b, vs in GROUPS]
     if other:
@@ -289,7 +289,7 @@ def render() -> str:
         out += [f"## {title}", "", blurb, ""]
         for verb in verbs:
             sub = subs[verb]
-            out += [f"### `fux {verb}`", "", _clean(_help_of(parser, verb)).replace("\\|", "|") + ".".rstrip(), ""]
+            out += [f"### `foxx {verb}`", "", _clean(_help_of(parser, verb)).replace("\\|", "|") + ".".rstrip(), ""]
             out += ["```text", _usage(verb, sub), "```", ""]
             examples = EXAMPLES.get(verb, ())
             if examples:
@@ -307,7 +307,7 @@ def render() -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="generate docs/commands.md from the fux CLI")
+    ap = argparse.ArgumentParser(description="generate docs/commands.md from the foxx CLI")
     mode = ap.add_mutually_exclusive_group(required=True)
     mode.add_argument("--write", action="store_true")
     mode.add_argument("--check", action="store_true")

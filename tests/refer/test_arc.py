@@ -7,8 +7,8 @@ import inspect
 
 import pytest
 
-from fux.refer import arc as arc_mod
-from fux.refer.arc import ARC
+from foxx.refer import arc as arc_mod
+from foxx.refer.arc import ARC
 
 
 def test_a_hit_returns_exactly_what_was_put():

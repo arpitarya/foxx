@@ -1,6 +1,6 @@
 """W-306 — the Node reader hides exactly what the Python reader hides.
 
-Same corpus, same `.fux/sources.yaml`, same git identity, both readers: the
+Same corpus, same `.foxx/sources.yaml`, same git identity, both readers: the
 parsed results must agree on membership, order and `round(9)` scores — with a
 plain rule, `for`, `unless`, a link-bearing corpus (anchor text from an off
 source goes silent) and the graph verb (an off document is not a node).
@@ -20,10 +20,10 @@ import pytest
 from l12_fixtures import sources_path
 
 import test_off as base
-from fux import off as off_mod
+from foxx import off as off_mod
 
 ENGINE = Path(__file__).resolve().parents[2]
-NODE_ENTRY = ENGINE / "node" / "fux.mjs"
+NODE_ENTRY = ENGINE / "node" / "foxx.mjs"
 
 pytestmark = pytest.mark.skipif(shutil.which("node") is None, reason="node is not on PATH on this machine")
 
@@ -40,7 +40,7 @@ def _run(argv: list[str], root: Path, *, node: bool) -> dict:
         cmd = ["node", str(NODE_ENTRY), *argv]
         env = os.environ
     else:
-        cmd = [sys.executable, "-m", "fux", *argv]
+        cmd = [sys.executable, "-m", "foxx", *argv]
         env = dict(os.environ, PYTHONPATH=str(ENGINE / "src"))
     proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", cwd=root, env=env)
     assert proc.returncode == 0, proc.stderr

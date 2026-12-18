@@ -1,6 +1,6 @@
 ---
 type: Note
-description: "W-257 DoD 3, stopped at a pre-registered STOP before any arm was scored. The full rung was authored (1,000 files, 5,620 questions; first-pass --check refused 837, reproduced line for line on the pinned engine). G0, G1, the archived gate and G3 pass. The placebo gate fails: placebo.py writes one word-matched line per file, the author's files have a median of 5 question lines, and the pre-registration says the run stops there and the gap goes to Arpit. A second issue goes with it: the author had no fux-enrich skill, so the questions are one per chunk and partly template-filled, unlike the pilot."
+description: "W-257 DoD 3, stopped at a pre-registered STOP before any arm was scored. The full rung was authored (1,000 files, 5,620 questions; first-pass --check refused 837, reproduced line for line on the pinned engine). G0, G1, the archived gate and G3 pass. The placebo gate fails: placebo.py writes one word-matched line per file, the author's files have a median of 5 question lines, and the pre-registration says the run stops there and the gap goes to Arpit. A second issue goes with it: the author had no foxx-enrich skill, so the questions are one per chunk and partly template-filled, unlike the pilot."
 run: 2026-10-10-enriched-rung
 item: W-257
 filed: 2026-10-10
@@ -20,28 +20,28 @@ holds). The frozen bar is [PRE-REGISTRATION.md](PRE-REGISTRATION.md), unchanged.
 ## What was handed in
 
 The blind author's report, relayed by Arpit in chat on 2026-10-10. Read from
-`~/my_programs/fux-lab/enrich-full-gen4/`:
+`~/my_programs/foxx-lab/enrich-full-gen4/`:
 
 | | |
 |---|---:|
 | documents planned · files written | 1,000 · 1,000 (all four scopes, `seed`, `seed/archive`, `ext`, `ext/archive`) |
 | questions | **5,620**, one per chunk. Per file: min 1 · median 5 · max 26 |
 | refused on the first pass ([`evidence/check-first-pass.txt`](evidence/check-first-pass.txt)) | **837 (14.9 %)**, in 357 files. One reason only: *"does not retrieve its document … wanted top 3"* |
-| file stamps | `model: claude-opus-5-5` on all 1,000 · `skill: fux-enrich` on all 1,000 (the pilot's were `fux-enrich@1`) |
+| file stamps | `model: claude-opus-5-5` on all 1,000 · `skill: foxx-enrich` on all 1,000 (the pilot's were `foxx-enrich@1`) |
 | wall clock · tokens (the author's report, not on disk) | ≈ 15.6 min (937 s) · ≈ 1.17 M subagent tokens over 11 authors + ≈ 110 k coordination |
 
 ## The engine and the arms built so far
 
-- **Engine:** `a07f9329` (`fux 3.0.0-alpha.11`), a detached worktree with its
+- **Engine:** `a07f9329` (`foxx 3.0.0-alpha.11`), a detached worktree with its
   own venv in the session scratchpad. `src/` last changed at `0fec04d1`
-  (2026-10-09 19:38). The author ran 2026-10-10 00:30–00:46 through the fux
+  (2026-10-09 19:38). The author ran 2026-10-10 00:30–00:46 through the foxx
   repo's editable install, so **the author's engine and this one are the same
   source**.
 - **Arms built:** `none`, `declared`, `unfiltered` under
-  `~/my_programs/fux-lab/arms/runs/w257/`, each a `cp -a` of `rung-01000` at
-  `e776146f`. `diff -r` (outside `.git/`) shows only `.fux/sources/dirs` between
-  `none` and `declared`, and only `.fux/enrich/` between `declared` and
-  `unfiltered`. `unfiltered/.fux/enrich/` is `diff -rq`-identical to the
+  `~/my_programs/foxx-lab/arms/runs/w257/`, each a `cp -a` of `rung-01000` at
+  `e776146f`. `diff -r` (outside `.git/`) shows only `.foxx/sources/dirs` between
+  `none` and `declared`, and only `.foxx/enrich/` between `declared` and
+  `unfiltered`. `unfiltered/.foxx/enrich/` is `diff -rq`-identical to the
   author's. Each was ingested `--full`.
 - `filtered`, `placebo`, `cov-25` and `cov-50` are **not built**.
 
@@ -50,7 +50,7 @@ The blind author's report, relayed by Arpit in chat on 2026-10-10. Read from
 | gate | result | evidence |
 |---|---|---|
 | **`archived` refusal** | **pass**: `--plan` with `enrich=true` beside `archived=true` plans all four scopes and 1,000 documents | [`evidence/plan-g-archived.txt`](evidence/plan-g-archived.txt) |
-| **G0**, declaration is a no-op | **pass**: the committed `.fux/index/` of `declared` is byte-identical to `none`'s and to the rung's (sha256 of the concatenated shards `49ddce51…` for all three). Ingest reads enrichment by document sha and never consults the declaration (`ingest/run.py` `_enrichment_for`) | below |
+| **G0**, declaration is a no-op | **pass**: the committed `.foxx/index/` of `declared` is byte-identical to `none`'s and to the rung's (sha256 of the concatenated shards `49ddce51…` for all three). Ingest reads enrichment by document sha and never consults the declaration (`ingest/run.py` `_enrichment_for`) | below |
 | **G1**, every file valid | **pass**: `--check` on the ingested `unfiltered` names no malformed file, no sha mismatch and no PII hit | [`evidence/check-g1-ingested.txt`](evidence/check-g1-ingested.txt) |
 | **G3**, the filter is visible | **pass**: 837 / 5,620 = **14.9 % ≥ 10 %** | `check-first-pass.txt` |
 | **placebo line count** | 🔴 **STOP**: see below | — |
@@ -75,7 +75,7 @@ not loosened to fit."*
 [`placebo.py`](../../../tools/quality-controls/placebo.py) matches **word
 count** and writes the body as **one line**. The author's files carry a median
 of 5 question lines (1–26). It also swaps its marker only for
-`skill: fux-enrich@1`, and these files say `skill: fux-enrich`, so every placebo
+`skill: foxx-enrich@1`, and these files say `skill: foxx-enrich`, so every placebo
 would keep the real stamp. The frontmatter is stripped before indexing, so that
 mislabels the file and changes no term. But it is a second defect in the same
 control.
@@ -86,10 +86,10 @@ stops"*, though, and does not split it. So nothing runs until Arpit rules.
 
 ## The second issue: the author ran without the skill
 
-The full-rung brief, like the pilot's, said *"Follow the fux-enrich skill
-(.claude/skills/fux-enrich; if absent, `fux enrich --help`)"*. The pilot had the
-skill (`fux-enrich@1`, 7.9 questions per document, hand-written). The full rung
-did not, because it is not in `fux-lab`. So:
+The full-rung brief, like the pilot's, said *"Follow the foxx-enrich skill
+(.claude/skills/foxx-enrich; if absent, `foxx enrich --help`)"*. The pilot had the
+skill (`foxx-enrich@1`, 7.9 questions per document, hand-written). The full rung
+did not, because it is not in `foxx-lab`. So:
 
 - **One question per chunk, by the author's own choice.** 5.6 per document
   overall, against the pilot's 7.9 and the pre-registration's framing of
@@ -123,10 +123,10 @@ same caveat as the pilot's.
 ## Repro
 
 ```bash
-F=<worktree at a07f9329>/.venv/bin/fux; A=~/my_programs/fux-lab/arms/runs/w257
+F=<worktree at a07f9329>/.venv/bin/foxx; A=~/my_programs/foxx-lab/arms/runs/w257
 (cd $A/declared && $F enrich --plan)                    # archived gate
 for a in none declared unfiltered; do (cd $A/$a && $F ingest --full); done
-for a in none declared; do cat $A/$a/.fux/index/*.jsonl | shasum -a 256; done   # G0
+for a in none declared; do cat $A/$a/.foxx/index/*.jsonl | shasum -a 256; done   # G0
 (cd $A/unfiltered && $F enrich --check)                 # G1 (761: ingested state)
-python3 -I tools/quality-controls/placebo.py $A/unfiltered/.fux/enrich /tmp/p  # one line per body
+python3 -I tools/quality-controls/placebo.py $A/unfiltered/.foxx/enrich /tmp/p  # one line per body
 ```

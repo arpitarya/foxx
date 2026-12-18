@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """N2: Node's in-memory graph plane against Python's `graph.json` bytes.
 
-W-107 Phase 3. **Node does not read Python's `.fux/runtime/graph.json` here** —
+W-107 Phase 3. **Node does not read Python's `.foxx/runtime/graph.json` here** —
 both sides rebuild the same graph from the same records, and the digests must be
 equal. Reading the derived file instead would prove nothing about whether the two
 implementations agree.
 
 ⚠ **Since W-259 (2026-10-04) the Node READER does read that file when it is
 fresh** (`graph/plane.mjs::planeFor`). This arm calls `buildPlane` directly, so
-it never reaches the read, and it still starts Node with `FUX_GRAPH_REBUILD=1`
+it never reaches the read, and it still starts Node with `FOXX_GRAPH_REBUILD=1`
 (`[env] graph_rebuild`) so that a later edit routing the snippet through
 `planeFor` cannot quietly turn N2 into Python against Python.
 """
@@ -33,11 +33,11 @@ sys.path.insert(0, str(ENGINE / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import rungs  # noqa: E402
-from fux.constants import fixed  # noqa: E402
-from fux.graph import community as community_mod  # noqa: E402
-from fux.graph import plane as plane_mod  # noqa: E402
-from fux.graph.model import Graph, edges_from_records  # noqa: E402
-from fux.store import reader  # noqa: E402
+from foxx.constants import fixed  # noqa: E402
+from foxx.graph import community as community_mod  # noqa: E402
+from foxx.graph import plane as plane_mod  # noqa: E402
+from foxx.graph.model import Graph, edges_from_records  # noqa: E402
+from foxx.store import reader  # noqa: E402
 
 NODE_SNIPPET = """
 const fs = require('fs');

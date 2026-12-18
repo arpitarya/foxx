@@ -17,25 +17,25 @@ before any arm past the gates was built). The gates before the arms:
 right.** No key reached this session, and it ran no scorer.
 
 ⚠ **Every verdict on this run carries amendment 1's sentence:** *doc2query as
-written by a blind author without the fux-enrich skill: one question per chunk,
+written by a blind author without the foxx-enrich skill: one question per chunk,
 template-filled on `ext`.*
 
 ## What ran
 
-- **Engine:** `a07f9329`, `fux 3.0.0-alpha.11`, a detached worktree with its
+- **Engine:** `a07f9329`, `foxx 3.0.0-alpha.11`, a detached worktree with its
   own venv. Every arm was ingested `--full` by it, and every harness call used it.
-- **Arms:** `~/my_programs/fux-lab/arms/runs/w257/<arm>/`, each a `cp -a` of
+- **Arms:** `~/my_programs/foxx-lab/arms/runs/w257/<arm>/`, each a `cp -a` of
   `rung-01000` at `e776146f`. `diff -rq` against `declared` (excluding `.git`,
-  `__pycache__`, `index` and `runtime`) shows only `.fux/enrich/`. `none`
-  differs from `declared` only in `.fux/sources/dirs`.
+  `__pycache__`, `index` and `runtime`) shows only `.foxx/enrich/`. `none`
+  differs from `declared` only in `.foxx/sources/dirs`.
   [`evidence/build_arms.py`](evidence/build_arms.py) built `filtered`,
   `placebo`, `cov-25` and `cov-50`.
-- **Harness:** `golden_run.py --rung rung-01000 --tree <arm> --fux <pinned>
+- **Harness:** `golden_run.py --rung rung-01000 --tree <arm> --foxx <pinned>
   --arm <arm> --engine-commit a07f9329 --sets 5-claude --evidence
   evidence/<arm>/rung-01000`. 90 questions × 2 calls per arm, 32–93 s each, on
   a shared machine.
 
-| arm | `.fux/enrich/` | index (sha256 of shards, 16) |
+| arm | `.foxx/enrich/` | index (sha256 of shards, 16) |
 |---|---|---|
 | `none` | — | `49ddce516fc976cb` |
 | `declared` | — | `49ddce516fc976cb` (= `none`: **G0**) |
@@ -91,7 +91,7 @@ template-filled on `ext`.*
 
 | artifact | author | could reach |
 |---|---|---|
-| the 5,620 questions | the blind full-rung author (11 subagents + a coordinator, `claude-opus-5-5`), launched by Arpit in `fux-lab`, 2026-10-10 00:30–00:46 | the rung copy's documents, by its prompt. **none** of queries, judgments or scores, by its own report and by nothing the environment can prove |
+| the 5,620 questions | the blind full-rung author (11 subagents + a coordinator, `claude-opus-5-5`), launched by Arpit in `foxx-lab`, 2026-10-10 00:30–00:46 | the rung copy's documents, by its prompt. **none** of queries, judgments or scores, by its own report and by nothing the environment can prove |
 | the bar and amendment 1 | Claude Code sessions, 2026-10-10 | the queries (`set-5-claude` is released text) and prior scores (counts). No key |
 | `placebo.py --per-line`, `build_arms.py`, `decide.py`, `tilt.py`, this capture | this session (Claude Code, Opus 5.5) | the queries, through the harness. No key, no score |
 
@@ -101,11 +101,11 @@ generalisation estimate** (SR-RS d13).
 ## Repro
 
 ```bash
-F=<worktree at a07f9329>/.venv/bin/fux; A=~/my_programs/fux-lab/arms/runs/w257
+F=<worktree at a07f9329>/.venv/bin/foxx; A=~/my_programs/foxx-lab/arms/runs/w257
 python3 -I work/regression/2026-10-10-enriched-rung/evidence/build_arms.py   # after none/declared/unfiltered (GATES.md)
 for a in none declared unfiltered filtered placebo cov-25 cov-50; do
   (cd $A/$a && $F ingest --full)
-  python3 -I tools/quality-controls/golden_run.py --rung rung-01000 --tree $A/$a --fux $F --arm $a \
+  python3 -I tools/quality-controls/golden_run.py --rung rung-01000 --tree $A/$a --foxx $F --arm $a \
     --engine-commit a07f9329 --sets 5-claude --evidence work/regression/2026-10-10-enriched-rung/evidence/$a/rung-01000
 done
 python3 -I work/regression/2026-10-10-enriched-rung/evidence/describe.py

@@ -20,9 +20,9 @@ planted to have no answer, each with a citation. Arm B reported
 including one at `coverage: 0.0009`, where essentially nothing matched.
 
 **Why this occurrence is different from the three before it.** The earlier ones
-(20/20 twice, 0/124 across five golden rungs) counted *that* fux answered. This
+(20/20 twice, 0/124 across five golden rungs) counted *that* foxx answered. This
 one carries, per question, **the word the engine itself said was missing** and
-the coverage it computed. That turns *"fux does not abstain"* into a testable
+the coverage it computed. That turns *"foxx does not abstain"* into a testable
 statement about a specific band: **`partial` with the distinguishing term in
 `missing` is the state that should be reachable by a refusal rule.**
 
@@ -33,8 +33,8 @@ decision 6 forbids a benchmark ruling one.
 **Repro:**
 
 ```bash
-cd ~/my_programs/fux-benchmark/runs/2026-09-13-benchmark-captures/work/B-docs-00100
-../../../../arms/B/venv/bin/fux answer "volume 10014" --json --band \
+cd ~/my_programs/foxx-benchmark/runs/2026-09-13-benchmark-captures/work/B-docs-00100
+../../../../arms/B/venv/bin/foxx answer "volume 10014" --json --band \
   | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d["confidence"])'
 # expect: band partial, answerable true, coverage ~0.0009, missing ["10014"]
 ```
@@ -70,7 +70,7 @@ a title selects 50: if `hit@1` rises, cause 1; if it stays at 0.12, cause 2.
 **Repro:**
 
 ```bash
-cd ~/my_programs/fux-benchmark
+cd ~/my_programs/foxx-benchmark
 python3 bin/bench.py prepare --run 2026-09-13-title-probe --corpus docs-10000
 python3 bin/bench.py hits    --run 2026-09-13-title-probe --corpus docs-10000
 # read the `title` rows of runs/2026-09-13-title-probe/rows/hits-docs-10000.jsonl
@@ -93,7 +93,7 @@ uninformative — that would be deleting a tripwire for being quiet.
 
 Arm B measured 72.6 ms against arm A's 51.3 ms on 100 documents. **Do not quote
 it.** Another session was working on this machine throughout, and
-[SETUP-BENCHMARK](../../setup/fux-benchmark.md) standing rule 0a records exactly
+[SETUP-BENCHMARK](../../setup/foxx-benchmark.md) standing rule 0a records exactly
 this: a loaded machine yields a clean, localised anomaly that reads like a
 finding. Interleaving `A B A B` protects the *difference*; it cannot rescue the
 absolute number, and a 40 % gap across a major version is large enough that it

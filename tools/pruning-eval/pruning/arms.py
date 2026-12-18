@@ -27,8 +27,8 @@ from __future__ import annotations
 from collections import Counter
 from collections.abc import Iterator
 
-from fux.config import BM25FParams
-from fux.index.bm25f import Searcher, path_tokens, tokenize
+from foxx.config import BM25FParams
+from foxx.index.bm25f import Searcher, path_tokens, tokenize
 
 from .kl_select import CollectionModel, build_collection_model, select_top_k
 

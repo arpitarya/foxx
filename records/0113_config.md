@@ -2,15 +2,15 @@
 type: Standing Record
 kind: component
 name: SR-CONFIG
-title: SR-CONFIG (0113) — fux.toml and every property in it
+title: SR-CONFIG (0113) — foxx.toml and every property in it
 description: "A deliberately tiny config: what each key does, why the surface is three tables, why three more are refused by name, and why one table is passed through unread."
 status: accepted
 date: 2026-08-18
-feature: "`fux.toml` — discovery, schema, validation, and the keys that are refused rather than ignored"
-owns: [src/fux/config.py@e47677f7b167, node/src/config/root.mjs@aab1cfcd6c25, node/test/config.test.mjs@6e3eebd5c8ee]
+feature: "`foxx.toml` — discovery, schema, validation, and the keys that are refused rather than ignored"
+owns: [src/foxx/config.py@4b49f165d36e, node/src/config/root.mjs@968d144d7eb1, node/test/config.test.mjs@8203de940d46]
 laws: [L5, ex-L5, L7]
 timestamp: 2026-08-18T00:00:00Z
-content_sha: 378d56dd99670445d6f8fd991734ffeaeb6fb13acfde788422f3a29404d808da
+content_sha: 58a3016630b8e8334095d8ed77f085edc88723bc1a8fa10fb8911fd6e64e265b
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -19,39 +19,39 @@ content_sha: 378d56dd99670445d6f8fd991734ffeaeb6fb13acfde788422f3a29404d808da
 
 - [`node/src/config/root.mjs`](../node/src/config/root.mjs) · file
 - [`node/test/config.test.mjs`](../node/test/config.test.mjs) · file
-- [`src/fux/config.py`](../src/fux/config.py) · file
+- [`src/foxx/config.py`](../src/foxx/config.py) · file
 
 <!-- COMPONENTS-END -->
 
-# SR-CONFIG — `fux.toml` and every property in it
+# SR-CONFIG — `foxx.toml` and every property in it
 
 ## §1 — For humans
 
-`fux.toml` is **policy. The source lists are the corpus.** That split is why
-the file is so small: what gets indexed lives in `.fux/sources.yaml`, and this
+`foxx.toml` is **policy. The source lists are the corpus.** That split is why
+the file is so small: what gets indexed lives in `.foxx/sources.yaml`, and this
 file only says how the engine behaves.
 
 **Every key is required** ([SR-LAW-12](0014_LAW-12-values-live-in-config.md),
-decision 17 below). Fux holds no copy of any value in code, so a missing key
-stops the run and names itself; `fux doctor --fix` writes it back from the
-template `fux setup` uses. **One table is the exception, and its absence is
+decision 17 below). Foxx holds no copy of any value in code, so a missing key
+stops the run and names itself; `foxx doctor --fix` writes it back from the
+template `foxx setup` uses. **One table is the exception, and its absence is
 itself the setting:** no `[sources.url]` means this repo fetches nothing.
 
 Three more properties of the schema are worth knowing before you read the table.
 
-**Every key fux reads is validated, loudly, with the file and the offending
+**Every key foxx reads is validated, loudly, with the file and the offending
 value named.** A typo is a stopped run, not a silent default — a misconfigured
 source that quietly indexes nothing looks exactly like a ranking problem, and
 costs a day to diagnose.
 
 **Exactly one table is deliberately *not* read: `[sources.url.config]`.** It is
-handed to your fetcher verbatim and fux never looks inside it. That is what
+handed to your fetcher verbatim and foxx never looks inside it. That is what
 stops one fetcher's vocabulary — `cdp_port`, `settle_ms` — from leaking into
-fux's schema and turning the adapter cap into a formality. Same discipline as
+foxx's schema and turning the adapter cap into a formality. Same discipline as
 PEP 518's `[tool.*]` tables.
 
 **Three tables are refused by name rather than ignored.** `[ranking]` and
-`[dense]` moved to `.fux/config/tune.toml`, and `[decode]` followed on 2026-09-11 (its
+`[dense]` moved to `.foxx/config/tune.toml`, and `[decode]` followed on 2026-09-11 (its
 `max_table_rows` now sits in tune.toml's `[index]`). A config carrying any of
 them stops the run with the new home in the message. A key that is quietly not read is worse than
 one that stops the run, because the reader believes their setting is in force
@@ -61,13 +61,13 @@ and diagnoses a ranking problem instead of a config one.
 
 ```mermaid
 flowchart TD
-    F["fux.toml"] --> S["[sources]"]
+    F["foxx.toml"] --> S["[sources]"]
     S --> D["sources_file — REQUIRED<br/>the one include list"]
     S --> U["[sources.url] — optional TABLE<br/>absent = fetch nothing"]
     U --> ME["keep · ttl · enrich · update<br/>source-wide LAYERS — a URL line wins"]
     U --> MP["max_parallel · sweep_minutes<br/>fetch_at_answer · acquired_max_bytes<br/>thin_words · thin_words_per_kb<br/>failing_streak · parallel_warn_at"]
     MP --> RQ["every key REQUIRED<br/>when the table is present"]
-    U --> RO["[sources.url.routes]<br/>optional map — fux reads it"]
+    U --> RO["[sources.url.routes]<br/>optional map — foxx reads it"]
     U --> CF["[sources.url.config]<br/>PASSED THROUGH, never read"]
     F --> I["[index]"]
     I --> SH["shards = 256 — REQUIRED<br/>a check; cannot set it"]
@@ -80,7 +80,7 @@ flowchart TD
     F --> AG["[agents]"]
     AG --> AI["install — REQUIRED<br/>claude · codex · copilot · kiro; [] = none"]
     F -.->|"REFUSED by name<br/>at any value"| RT["[ranking] · [dense] · [decode]"]
-    RT ==>|"the keys moved"| TU[".fux/config/tune.toml<br/>ORDERING — SR-TUNE"]
+    RT ==>|"the keys moved"| TU[".foxx/config/tune.toml<br/>ORDERING — SR-TUNE"]
     CF -.->|"verbatim"| MW["your fetcher's configure()"]
 ```
 
@@ -88,7 +88,7 @@ flowchart TD
 <summary><b>ASCII twin</b> — the same diagram, for terminals, diffs, and any reader without a Mermaid renderer</summary>
 
 ```text
-   fux.toml
+   foxx.toml
      |
      +-- [sources]                  every key REQUIRED
      |     +-- sources_file    path of the include list (paths + URLs)
@@ -101,21 +101,21 @@ flowchart TD
      |           +-- update        "auto" | "never"            -- a LAYER
      |           +-- fetch_at_answer  true | false
      |           +-- max_parallel  URLs fetched at once
-     |           +-- sweep_minutes `fux daemon` cadence
-     |           +-- acquired_max_bytes  the .fux/acquired/ bound
+     |           +-- sweep_minutes `foxx daemon` cadence
+     |           +-- acquired_max_bytes  the .foxx/acquired/ bound
      |           +-- thin_words, thin_words_per_kb  when a fetch is reported thin
      |           +-- failing_streak     failed runs before a URL is named
      |           +-- parallel_warn_at   max_parallel that earns a note
-     |           +-- [sources.url.routes]  optional map, READ by fux
+     |           +-- [sources.url.routes]  optional map, READ by foxx
      |           +-- [sources.url.config]  optional map,
-     |                 PASSED THROUGH VERBATIM -- fux never reads a key
+     |                 PASSED THROUGH VERBATIM -- foxx never reads a key
      |                        |
      |                        +--> your fetcher's configure(config)
      |
      +-- [index]
      |     +-- shards = 256   REQUIRED; a check, cannot change it
      |     +-- git_timeout_s  REQUIRED; the recency-prior `git log` bound
-     |     +-- section_records REQUIRED; true adds .fux/index/sections/
+     |     +-- section_records REQUIRED; true adds .foxx/index/sections/
      |
      +-- [observe]
      |     +-- max_ms         REQUIRED
@@ -135,7 +135,7 @@ flowchart TD
      +-- [decode]   REFUSED --+
                               |
                               v
-                 .fux/config/tune.toml   ORDERING, plus [index] -- SR-TUNE
+                 .foxx/config/tune.toml   ORDERING, plus [index] -- SR-TUNE
 ```
 
 </details>
@@ -146,24 +146,24 @@ Everything the loader reads, annotated:
 
 ```toml
 [sources]
-sources_file = ".fux/sources.yaml"     # paths and URLs, a file not an array
+sources_file = ".foxx/sources.yaml"     # paths and URLs, a file not an array
 
 [sources.url]                           # PRESENT: this repo fetches
-keep            = true                  # retain fetched bytes in .fux/acquired/
+keep            = true                  # retain fetched bytes in .foxx/acquired/
 ttl             = "24h"                 # ask-time: how long a citation may go unchecked
-enrich          = false                 # whether `fux enrich` plans work for these URLs
+enrich          = false                 # whether `foxx enrich` plans work for these URLs
 update          = "auto"                # update-time: "never" pins this source
-fetch_at_answer = true                  # ask-time: may `fux answer` open a socket
+fetch_at_answer = true                  # ask-time: may `foxx answer` open a socket
 max_parallel    = 4                     # URLs fetched at once
-sweep_minutes   = 60                    # how often `fux daemon` re-checks
-acquired_max_bytes = 2147483648         # the .fux/acquired/ bound
+sweep_minutes   = 60                    # how often `foxx daemon` re-checks
+acquired_max_bytes = 2147483648         # the .foxx/acquired/ bound
 thin_words        = 50                  # fewer decoded words than this ...
 thin_words_per_kb = 2.0                 # ... and fewer per KiB: reported thin
 failing_streak    = 5                   # failed runs before a URL is named
 parallel_warn_at  = 16                  # max_parallel that earns a note
 
 [sources.url.config.http]
-timeout_s = 30.0                        # the fetcher's vocabulary, never fux's
+timeout_s = 30.0                        # the fetcher's vocabulary, never foxx's
 
 [index]
 shards = 256                            # a check, cannot set it
@@ -171,7 +171,7 @@ git_timeout_s = 120                     # the recency-prior `git log` bound, sec
 section_records = false                 # true: ingest also writes the section plane
 
 [observe]
-max_ms = 50                             # the wait for one .fux/observers/ file
+max_ms = 50                             # the wait for one .foxx/observers/ file
 
 [maintain]
 daemon_poll_s   = 1.0                   # how often the daemon checks for `stop`
@@ -182,12 +182,12 @@ stop_every_docs = 64                    # ingest checks for `stop` per this many
 
 [refer]
 fetch_cache_max_bytes = 524288000       # the fetch cache's disk bound
-timeout_seconds       = 5               # how long `fux answer` waits for one fetch
+timeout_seconds       = 5               # how long `foxx answer` waits for one fetch
 
 [doctor]
 thin_url_share = 0.01                   # extracted/retained below this is thin ...
 thin_url_chars = 200                    # ... unless it extracted at least this much
-acquired_warn_share = 0.8               # warn once .fux/acquired/ passes this share of its bound
+acquired_warn_share = 0.8               # warn once .foxx/acquired/ passes this share of its bound
 pii_rule_budget_ms = 100.0              # warn when one PII rule takes longer than this on a stress string
 
 [agents]
@@ -197,13 +197,13 @@ install = ["claude", "codex", "copilot", "kiro"]  # [] = none
 A missing key, named — and a rejected one, named precisely rather than defaulted:
 
 ```console
-$ fux ingest
-error: /repo/fux.toml:
+$ foxx ingest
+error: /repo/foxx.toml:
   [observe] max_ms is missing
-  `fux doctor --fix` writes every missing key from the template `fux setup` uses
+  `foxx doctor --fix` writes every missing key from the template `foxx setup` uses
 # exit 1
-$ fux ingest
-error: /repo/fux.toml: [sources.url] ttl must be a duration like 15m, 1h or 7d (got 'soon')
+$ foxx ingest
+error: /repo/foxx.toml: [sources.url] ttl must be a duration like 15m, 1h or 7d (got 'soon')
 # exit 1
 ```
 
@@ -218,17 +218,17 @@ key; every key becomes a compatibility obligation; and a schema that knows
 about `cdp_port` has already absorbed one integration's vocabulary into the
 engine.
 
-Fux's adapter cap only survives if configuration stays small enough that
+Foxx's adapter cap only survives if configuration stays small enough that
 extending it is visibly a decision rather than a convenience.
 
 ### Decision
 
-**1. Root discovery: the nearest ancestor holding `fux.toml` or `.git`.**
-`fux.toml` wins when both are at the same level. Not finding a root is not an
+**1. Root discovery: the nearest ancestor holding `foxx.toml` or `.git`.**
+`foxx.toml` wins when both are at the same level. Not finding a root is not an
 error in the loader — the caller decides whether it is fatal, which is why
-`fux doctor` can report on a directory that `fux ask` refuses.
+`foxx doctor` can report on a directory that `foxx ask` refuses.
 
-**2. `fux.toml` is policy; the source list is the corpus.** `[sources]
+**2. `foxx.toml` is policy; the source list is the corpus.** `[sources]
 sources_file` says where the include list is — paths and URLs in one file
 ([SR-SOURCES](0116_url-list.md); decision 11a). Since
 [SR-LAW-12](0014_LAW-12-values-live-in-config.md) every key is required and
@@ -240,27 +240,27 @@ value is an error, not a silent override: the shard function is
 tree. The key exists so the number is *visible* rather than folklore.
 
 **4. `[sources.url]` is entirely optional.** Absent means no URL source, and
-`fux ingest` has nothing to do. **Its absence is the one absence L12 leaves
+`foxx ingest` has nothing to do. **Its absence is the one absence L12 leaves
 legal**, because it is a setting rather than a missing value (decision 17).
 
 **5. Neither the fetcher nor the source list has a default path.** `fetcher`
 was deleted by decision 16, and `sources_file` is required with the declared
-`.fux/` layout as its template value ([SR-DOTFUX](0102_fux-directory.md)).
+`.foxx/` layout as its template value ([SR-DOTFOXX](0102_foxx-directory.md)).
 
 ⚠ **This said *"a URL line carrying no `fetch=` means `fetch=http`"* until
 2026-09-12, and it contradicted the next paragraph** (W-140 row 10). A bare line
 takes **whatever `[sources.url] fetcher` names** — `urlsrc.resolve_urls` reads
-its *stem* — so in a repo configured with `fetcher = ".fux/fetchers/cdp.py"`, a
+its *stem* — so in a repo configured with `fetcher = ".foxx/fetchers/cdp.py"`, a
 bare line means `fetch=cdp`. The sentence was true only of a repo that had left
 the key alone, and false in exactly the case a consumer with a signed-in-Chrome
 fetcher is in. **The paragraph below always had it right**, which is the shape
 W-83 taught: a record contradicting itself inside one file passes every
-mechanical check fux has.
+mechanical check foxx has.
 
 **`fetcher` carries two things, deliberately.** It is the file used by a line
 that declares no `fetch=`, **and** its directory is where a `fetch=<name>`
 resolves — `<parent of fetcher>/<name>.py`. One key, so a consumer who keeps
-their fetchers somewhere other than `.fux/fetchers/` moves all of them at once
+their fetchers somewhere other than `.foxx/fetchers/` moves all of them at once
 and no line has to know. A second key naming the directory would be two values
 that must agree.
 
@@ -268,8 +268,8 @@ that must agree.
 decision read: *`meta` is `"hashed"` by default, `"plain"` by explicit opt-in.
 Hashed closes an ACL-mismatch leak, so the default is a safety property rather
 than a preference.* **The key is gone from `[sources.url]`, deleted outright on
-the `fux update` precedent (W-177)** — not accepted-and-ignored, not
-deprecated. A `fux.toml` still carrying it **fails to load with a named
+the `foxx update` precedent (W-177)** — not accepted-and-ignored, not
+deprecated. A `foxx.toml` still carrying it **fails to load with a named
 error**, because an unknown key in a committed config is a setting somebody
 believes is in force.
 
@@ -287,7 +287,7 @@ still holds for every `[sources.url]` key.
 | case | behaviour |
 |---|---|
 | `[sources.url]` live, `max_parallel` live | its value, validated |
-| `[sources.url]` live, `max_parallel` absent or commented | **`FuxError`**, naming the key; `fux doctor --fix` writes it (it quoted the line to paste until stage 3b) |
+| `[sources.url]` live, `max_parallel` absent or commented | **`FoxxError`**, naming the key; `foxx doctor --fix` writes it (it quoted the line to paste until stage 3b) |
 | `[sources.url]` absent entirely | **no error** — nothing fetches, so there is nothing to bound |
 
 **The third row is a drawn line, not an oversight.** A docs-only repo forced to
@@ -302,7 +302,7 @@ sockets opened at their own intranet — lands on a third party who never chose
 it.
 
 **Requiredness is also the migration path, and nothing else could have been.**
-`fux setup` is write-if-missing ([SR-DOTFUX](0102_fux-directory.md)), so a
+`foxx setup` is write-if-missing ([SR-DOTFOXX](0102_foxx-directory.md)), so a
 template change reaches **new repos only**. A loader error reaches existing
 ones, because it puts the key in front of the person on their next command with
 the value to type. A rewrite was refused: it would eat a consumer's
@@ -315,7 +315,7 @@ refusal** — Arpit's standing rule, *state the cost, don't clamp the knob*:
 |---|---|---|
 | `MAX_PARALLEL` in the fetcher module | **capability** | exceeding it is a correctness violation → **clamped down, loudly**, naming the module and the number |
 | `[sources.url] max_parallel` | **policy** | merely rude → **honoured, with a warning stating the cost**; never clamped down |
-| `max_parallel < 1` | **broken** | `FuxError` |
+| `max_parallel < 1` | **broken** | `FoxxError` |
 
 **The consumer's number, never the fetcher's ceiling.** A declaration answers
 *what is safe* — `http.py`'s `8` is a true statement about a fetcher that
@@ -333,19 +333,19 @@ that same budget, which is the case it exists for. The crawler literature's
 politeness constraint is per-host, and the common case at the design point is
 one wiki; shipping both now would mean picking a second default with no more
 evidence than the first. **A per-host key is promoted when a 429 attributable to
-fux's own parallelism against a real host is observed**, and not before — a host
+foxx's own parallelism against a real host is observed**, and not before — a host
 that answers 429 to every request (httpbin's `/status/429`) fires the letter of
 the trigger and not its spirit, and the 2026-08-27 run that hit one did not
 promote anything.
 
-⚠ **This key belongs here and not in `.fux/config/tune.toml`.** SR-TUNE's mechanical
-test is *does changing it change a byte in `.fux/index/`?* — and this does not,
+⚠ **This key belongs here and not in `.foxx/config/tune.toml`.** SR-TUNE's mechanical
+test is *does changing it change a byte in `.foxx/index/`?* — and this does not,
 so the test alone would misfile it. The second clause settles it: it is not a
 ranking value either. It is **operational**, so it sits beside the other
 `[sources.url]` keys.
 
 **8. `[sources.url.config]` is validated as *a table* and nothing more.** It is
-passed to the fetcher's `configure()` verbatim. Fux never reads a key inside it,
+passed to the fetcher's `configure()` verbatim. Foxx never reads a key inside it,
 and must never gain a reason to.
 
 **8a. 🔴 It has TWO LEVELS since 2026-09-14, because one level was broken for
@@ -359,7 +359,7 @@ knows `cdp_port`, `cdp_host`, `launch_chrome`, `load_timeout_s`. Only
 `fetcher_max_parallel` is shared. So in a repo loading both, `cdp_port` made
 every `http.py` fetch refuse and `timeout_s` made every `cdp.py` fetch refuse:
 **the sole configurable state was the empty table.** That is why the scaffolded
-`fux.toml` could only ever ship the block commented out — a fact visible in the
+`foxx.toml` could only ever ship the block commented out — a fact visible in the
 file for months and never traced to its cause.
 
 **The shape:**
@@ -373,9 +373,9 @@ file for months and never traced to its cause.
   `UrlSource.config_for` delegates to it, so the ingest path and the answer path
   cannot resolve a fetcher differently.
 - ⚠ **The adapter cap is NOT breached, and the distinction is exact.** Decision
-  8 forbids fux declaring a *key* — `cdp_port` must never appear in
+  8 forbids foxx declaring a *key* — `cdp_port` must never appear in
   `KNOWN_KEYS`, and `tests/test_config.py` asserts no `sources.url.config.*`
-  key is declared. What fux matches here is a **table name against a filename it
+  key is declared. What foxx matches here is a **table name against a filename it
   already knows**, which is the same information `fetch=<name>` resolution has
   used since [SR-FETCHER](0117_fetcher.md) decision 5. One naming rule, not two.
 - **Only the TOP level is namespaced.** Everything inside a fetcher's own table
@@ -386,12 +386,12 @@ file for months and never traced to its cause.
   config for one fetcher moves it one level, under that fetcher's name.
 - **A sub-table naming no fetcher is ignored by the loader and caught by
   `doctor`** — `fetcher config tables`. Deciding whether `wiki` is a typo means
-  listing `.fux/fetchers/`, which is a filesystem question and has no business
-  in a TOML parser. Refusing there would also make `fux.toml` unloadable on a
-  machine that has not run `fux setup`.
+  listing `.foxx/fetchers/`, which is a filesystem question and has no business
+  in a TOML parser. Refusing there would also make `foxx.toml` unloadable on a
+  machine that has not run `foxx setup`.
 
 **9. `[agents] install` is a closed, validated set** — `claude`, `codex`,
-`copilot`, `kiro` — naming which vendors `fux setup` writes policy renderings
+`copilot`, `kiro` — naming which vendors `foxx setup` writes policy renderings
 for ([SR-AGENT-POLICY](0132_agent-policy.md) decision 5). ⚠ **`codex` joined
 2026-09-06** ([SR-AGENT-POLICY](0132_agent-policy.md) decision 11): the set is
 open by construction, and **growing it is a config-schema change as well as an
@@ -406,7 +406,7 @@ asked for is simply never written and nothing says so.
 **`install` is required, and `[]` is a consumer who said no** — the durable
 form of `--no-agents`. ⚠ **Amended 2026-09-27 (W-225 stage 3b):** absent used
 to mean all four vendors, and *"absent and `[]` are deliberately different"*
-was this decision's point. Absent is now a missing key like any other; `fux
+was this decision's point. Absent is now a missing key like any other; `foxx
 doctor --fix` writes the template's list, which is the four vendors absent used
 to mean, so no repo's behaviour changes and the opt-out stays writable. **Order is normalised, not preserved**, so what gets written cannot
 depend on the order someone happened to list them in.
@@ -419,13 +419,13 @@ exists.
 | retired | says |
 |---|---|
 | `[sources.url] urls` | list each URL under `urls:` in the file `[sources] sources_file` names |
-| `[sources.url] middleware` | renamed to `fetcher`; move the file to `.fux/fetchers/` ([SR-FETCHER](0117_fetcher.md) decision 7) |
+| `[sources.url] middleware` | renamed to `fetcher`; move the file to `.foxx/fetchers/` ([SR-FETCHER](0117_fetcher.md) decision 7) |
 | `[sources] dirs` | list each path under `paths:` in the file `[sources] sources_file` names ([SR-SOURCES](0116_url-list.md)) |
-| `[sources] dirs_file` · `urls_file` | replaced by one `sources_file` (W-294); run `fux setup`, which converts both lists into `.fux/sources.yaml` (their `!` lines move to `.fux/.fuxignore`), writes the new key and deletes the old one |
+| `[sources] dirs_file` · `urls_file` | replaced by one `sources_file` (W-294); run `foxx setup`, which converts both lists into `.foxx/sources.yaml` (their `!` lines move to `.foxx/.foxxignore`), writes the new key and deletes the old one |
 | `[sources.url] urls_file` | URLs are listed under `urls:` in the file `[sources] sources_file` names |
-| `[ranking]` (whole table) | moved to `.fux/config/tune.toml`; run `fux setup` to write the file, move the keys across, delete the table ([SR-TUNE](0135_tuning.md) decision 7) |
-| `[decode]` (whole table) | moved to `.fux/config/tune.toml [index]` on 2026-09-11 (Arpit), beside `max_phrases`; move `max_table_rows` across and delete the table ([SR-TUNE](0135_tuning.md) decision 13) |
-| a policy file at `.fux/<name>.toml` | moved to `.fux/config/<name>.toml` (W-295); `fux setup` moves it, every other verb stops saying so ([SR-DOTFUX](0102_fux-directory.md) decision 11) |
+| `[ranking]` (whole table) | moved to `.foxx/config/tune.toml`; run `foxx setup` to write the file, move the keys across, delete the table ([SR-TUNE](0135_tuning.md) decision 7) |
+| `[decode]` (whole table) | moved to `.foxx/config/tune.toml [index]` on 2026-09-11 (Arpit), beside `max_phrases`; move `max_table_rows` across and delete the table ([SR-TUNE](0135_tuning.md) decision 13) |
+| a policy file at `.foxx/<name>.toml` | moved to `.foxx/config/<name>.toml` (W-295); `foxx setup` moves it, every other verb stops saying so ([SR-DOTFOXX](0102_foxx-directory.md) decision 11) |
 | `[dense]` (whole table) | **removed**, not relocated — the lane it configured no longer exists ([SR-ASK](0103_ask.md) decision 9). The error states the removal, the verdict behind it, and that ranking does not move, because `mode` defaulted to `off` |
 
 ⚠ **`[dense]` is the case worth noting.** It was retired to `tune.toml` and
@@ -447,21 +447,21 @@ set one of the keys.** Nothing migrates automatically, because a migrator would
 have to write TOML into a file this project promised never to rewrite. The error
 message is the migration instruction, which is the whole of what is offered.
 
-**11. Validation errors name the file and the offending value.** `FuxError` at
+**11. Validation errors name the file and the offending value.** `FoxxError` at
 the boundary, rendered by the CLI, exit 1. Numeric keys are validated as
 non-negative numbers with **`bool` rejected explicitly**, because `bool` is an
 `int` subclass in Python and `archived_weight = true` would otherwise parse
 silently as `1`.
 
 **11a. One key names the one source list: `[sources] sources_file`** (Arpit,
-2026-10-24, W-294). Paths and URLs are one kind of thing — what fux indexes —
-and live in one file, `.fux/sources.yaml`; exclusion is not in it, it is
-`.fux/.fuxignore`'s ([SR-FUXIGNORE](0144_fuxignore.md)).
+2026-10-24, W-294). Paths and URLs are one kind of thing — what foxx indexes —
+and live in one file, `.foxx/sources.yaml`; exclusion is not in it, it is
+`.foxx/.foxxignore`'s ([SR-FOXXIGNORE](0144_foxxignore.md)).
 
 - ⚠ **`[sources.url]`'s PRESENCE still enables URL ingestion.** The key names
   the list; it does not turn anything on. That separation is what the move
   makes visible rather than changing: a repo with no `[sources.url]` still
-  resolves a path — `fux add <URL>` needs one to write into — and still fetches
+  resolves a path — `foxx add <URL>` needs one to write into — and still fetches
   nothing.
 - `UrlSource.sources_file` carries the resolved value, so a call site holding
   only a `UrlSource` reads the same path as one holding the `Config`.
@@ -482,11 +482,11 @@ resolves all of them.
   decision 11: `bool` is an `int` subclass, so the check is on the type, not on
   truthiness.
 - ⚠ **`acquired_max_bytes` is the exception and has NO line-level layer.** It
-  bounds `.fux/acquired/` (SR-ACQUIRED decision 8) and it is a property of the
+  bounds `.foxx/acquired/` (SR-ACQUIRED decision 8) and it is a property of the
   disk the store sits on, not of one URL — a per-line override could only ever
   raise somebody else's bound. ⚠ **Amended 2026-09-27 (W-225 stage 3b):**
   `None` meant the store's own `DEFAULT_MAX_BYTES`, so raising it reached every
-  `fux.toml` unedited. That default was a value in code; the key is now
+  `foxx.toml` unedited. That default was a value in code; the key is now
   required with the table, the template writes 2 GiB, and a raised value ships
   with a migration line (SR-LAW-12 §Consequences).
 - ⚠ **`fetch_at_answer` is the SECOND key with no line-level layer** (W-174,
@@ -529,7 +529,7 @@ equals `config.py`'s `KNOWN_KEYS` / `OPAQUE_TABLES` / `REFUSED_KEYS` **in both
 directions** — a key here that nothing parses fails, and a key `config.py`
 parses that is missing here fails too.
 
-**Three sigils, and no fourth.** `+` a key fux reads · `*` a table fux passes
+**Three sigils, and no fourth.** `+` a key foxx reads · `*` a table foxx passes
 through without reading a key inside it · `-` a spelling refused **by name**,
 at any value, with an error naming the new home.
 
@@ -580,15 +580,15 @@ at any value, with an error naming the new home.
 
 ⚠ **`sources.url.config` is `*` and must never become a list of `+` rows.**
 Declaring `cdp_port` or `timeout_s` here would breach the adapter cap through the
-back door — one fetcher's vocabulary inside fux's config surface, which every
+back door — one fetcher's vocabulary inside foxx's config surface, which every
 future fetcher would then have to be argued against (decision 8). The sigil is
 the boundary.
 
 **14. An undeclared key is REFUSED, not ignored** (2026-09-12, W-122; the defect
-was [W-140](../work/OPEN-WORK.md) row 8). `fux.toml` silently ignored a
+was [W-140](../work/OPEN-WORK.md) row 8). `foxx.toml` silently ignored a
 misspelled key, so `sources_fil = "…"` left the consumer's setting inert with
 nothing said — the same failure mode as a key documented and never parsed, from
-the other end. `.fux/config/tune.toml` has rejected unknown tables and keys by name
+the other end. `.foxx/config/tune.toml` has rejected unknown tables and keys by name
 since it existed ([SR-TUNE](0135_tuning.md)), and this is that behaviour, here.
 
 ⚠ **It needed decision 13 first, and that is why it waited.** Rejecting a key
@@ -603,29 +603,29 @@ and the two are not the same shape** (Arpit, 2026-09-20, W-199).
 rows, so a repo still carrying it **fails to load by name**, with an error
 naming the key and its replacement. *"There is no default fetch. It is a
 mandatory argument. About backward compatibility, let it break."* Same shape as
-`fux update` (W-177) and `meta=` (W-194): no deprecation window, no lenient
+`foxx update` (W-177) and `meta=` (W-194): no deprecation window, no lenient
 read, a `CHANGELOG` entry under *Removed — BREAKING*.
 
 ⚠ **It did two jobs and only one of them survives.** `fetcher` was the
 source-wide default for `fetch=` **and** the thing whose parent directory
 located every fetcher file. The default is gone by ruling; the directory is now
-simply `.fux/fetchers/`, which is where [SR-DOTFUX](0102_fux-directory.md)
+simply `.foxx/fetchers/`, which is where [SR-DOTFOXX](0102_foxx-directory.md)
 declares it and where it always was. 🔴 **A consumer who had relocated their
 fetchers by pointing this key elsewhere loses that**, and the record says so
 rather than leaving them to find out — it was never documented as a relocation
 mechanism, but it worked as one.
 
 **16b. `routes` is a BINDING, and that is why it is `+` and not `*`.** It is a
-`dict[str, str]` — host pattern to fetcher stem — **read by fux**, validated at
+`dict[str, str]` — host pattern to fetcher stem — **read by foxx**, validated at
 load for the four shapes of [SR-FETCHER](0117_fetcher.md) decision 16c, with
 `re:` patterns compiled and anchored there. A bad pattern is a named error at
 load, not a surprise at fetch time.
 
 🔴 **Keep it in a different paragraph from `[sources.url.config]`, always.** That
-table is `*` — fux passes it through and reads no key inside it, because its
+table is `*` — foxx passes it through and reads no key inside it, because its
 contents are one fetcher's vocabulary and the adapter cap (decision 8) keeps
-them out of fux's surface. **`routes` is the opposite**: fux reads every key and
-every value, because deciding which fetcher retrieves a URL is fux's job.
+them out of foxx's surface. **`routes` is the opposite**: foxx reads every key and
+every value, because deciding which fetcher retrieves a URL is foxx's job.
 ⚠ **The two sit under the same `[sources.url]` prefix and a reader skimming for
 the adapter-cap argument will apply it to the wrong one** — which is why the
 sigils differ and why this paragraph exists.
@@ -648,7 +648,7 @@ already satisfies.
 
 ⚠ **Decisions 13–15 were recorded two commits before their code, which is the
 inverse of the failure Law zero guards.** `24c0a3d` (2026-09-12) landed this
-record; `6f518c6` then held `src/fux/config.py` and the deletion of
+record; `6f518c6` then held `src/foxx/config.py` and the deletion of
 `config.schema.json` back, on the reasoning that a session should not write a
 record out of someone else's diff. But the record was already written — so what
 the holdback produced was two commits in which **this record described a refusal
@@ -660,40 +660,40 @@ does**, and `tests/test_sr_freshness.py` sees neither — it checks that an owni
 record was *touched* in a change, never what the record says. This is the W-83
 shape with the two halves swapped, and it is unguarded for the same reason.
 
-**`[observe] max_ms`** (W-170) — how long fux waits for one `.fux/observers/`
+**`[observe] max_ms`** (W-170) — how long foxx waits for one `.foxx/observers/`
 file before abandoning it. Positive integer milliseconds, required; the template
-writes `50`. ⚠ **If `fux.toml` does not load, observers do not run** (W-225
+writes `50`. ⚠ **If `foxx.toml` does not load, observers do not run** (W-225
 stage 3b): they used to run on a bound of `50` held in `cli.py`.
 
-**It is in `fux.toml` and not in `.fux/config/tune.toml`** because it is not a ranking
+**It is in `foxx.toml` and not in `.foxx/config/tune.toml`** because it is not a ranking
 knob: it bounds what happens **after** the answer is rendered and cannot move a
 result. [SR-TUNE](0135_tuning.md) decision 1's boundary rule is about what
 changes an answer.
 
 ⚠ **It abandons, it does not kill** — [SR-OBSERVE](0157_observe.md) decision
-10b. Past the cap fux stops waiting; the observer may run until the process
+10b. Past the cap foxx stops waiting; the observer may run until the process
 exits, because Python cannot safely interrupt arbitrary consumer code.
 
 <!-- L12-NOTE-START -->
 
-**[L12](0014_LAW-12-values-live-in-config.md) (W-225, 2026-09-27).** `.fux/config/tune.toml` became mandatory
-in stage 2, `.fux/config/output.toml` in stage 3a, and `fux.toml` in stage 3b —
+**[L12](0014_LAW-12-values-live-in-config.md) (W-225, 2026-09-27).** `.foxx/config/tune.toml` became mandatory
+in stage 2, `.foxx/config/output.toml` in stage 3a, and `foxx.toml` in stage 3b —
 decision 17. The omit-to-inherit rule is gone.
 
 <!-- L12-NOTE-END -->
 
 **17. Every key is REQUIRED, and a missing one is named** ([SR-LAW-12](0014_LAW-12-values-live-in-config.md);
-W-225 stage 3b, 2026-09-27). `config.load` refuses a `fux.toml` lacking any of
+W-225 stage 3b, 2026-09-27). `config.load` refuses a `foxx.toml` lacking any of
 `[sources] sources_file`, `[index] shards`, `[observe] max_ms` or
 `[agents] install` — and, **when `[sources.url]` is present**, any of `keep ·
 ttl · enrich · update · fetch_at_answer · max_parallel · sweep_minutes ·
-acquired_max_bytes`. Every missing key is listed in **one** `FuxError`, after
+acquired_max_bytes`. Every missing key is listed in **one** `FoxxError`, after
 the retired and unknown keys have had their own messages, ending in the same
-sentence `tune.toml` and `output.toml` print: *`fux doctor --fix` writes every
-missing key from the template `fux setup` uses.*
+sentence `tune.toml` and `output.toml` print: *`foxx doctor --fix` writes every
+missing key from the template `foxx setup` uses.*
 
-- **The template is the one home.** `src/fux/templates/fux.toml.txt` writes
-  every value, and nothing in `src/fux/` or `node/src/` holds a copy. Deleted:
+- **The template is the one home.** `src/foxx/templates/foxx.toml.txt` writes
+  every value, and nothing in `src/foxx/` or `node/src/` holds a copy. Deleted:
   `config.DEFAULT_SWEEP_MINUTES`, `DEFAULT_DIRS_FILE`, `DEFAULT_URLS_FILE`;
   `daemon.DEFAULT_SWEEP_MINUTES`; `urlsrc.DEFAULT_MAX_PARALLEL`;
   `acquired.DEFAULT_MAX_BYTES`; every `Config`/`UrlSource` field default; the
@@ -701,16 +701,16 @@ missing key from the template `fux setup` uses.*
 - **Three absences stay legal, because each is a setting and not a value.**
   `[sources.url]` (absent = fetch nothing, decision 4) and its two maps,
   `[sources.url.routes]` and `[sources.url.config]` (absent = empty).
-  `setup.Mandatory` declares them — `present_only` and `never` — so `fux doctor
+  `setup.Mandatory` declares them — `present_only` and `never` — so `foxx doctor
   --fix` **never adds `[sources.url]`**: adding it would switch fetching on.
-- **`fux doctor --fix` inserts after the table's last key**, backing over a
+- **`foxx doctor --fix` inserts after the table's last key**, backing over a
   trailing comment block, because a comment above the next header belongs to
   that header.
 - ⚠ **Four behaviours changed for a repo that relied on an absence**, each
-  listed for Arpit in the classify compare doc: `fux daemon start` refuses a
+  listed for Arpit in the classify compare doc: `foxx daemon start` refuses a
   repo with no `[sources.url]` (it swept every 60 minutes on a constant);
-  `ask`/`find` stop on a present `fux.toml` that does not load (they dropped
-  archived demotion silently); observers are skipped when `fux.toml` does not
+  `ask`/`find` stop on a present `foxx.toml` that does not load (they dropped
+  archived demotion silently); observers are skipped when `foxx.toml` does not
   load; and `doctor`'s source-list rows read the configured `sources_file`.
 - **The Node reader checks only the `[sources]` keys it reads or replaced** —
   `sources_file`, and the two it replaced, `dirs_file` and `urls_file`, refused
@@ -720,30 +720,30 @@ missing key from the template `fux setup` uses.*
 
 **Where this record's fixed values live — [L12](0014_LAW-12-values-live-in-config.md), W-225, 2026-09-27.**
 Each name below keeps its spelling in code and holds no literal: it is read from
-[`src/fux/constants.toml`](../src/fux/constants.toml), and a missing key stops the
+[`src/foxx/constants.toml`](../src/foxx/constants.toml), and a missing key stops the
 process naming it ([SR-CONSTANTS](0159_constants.md)). **The values are unchanged** —
 this moved where they are written, not what they are.
 
 - `node/src/config/root.mjs` — `CONFIG_NAME` ← `[files] config`
-- `src/fux/config.py` — `CONFIG_NAME` ← `[files] config`, `FETCHERS_DIR` ← `[files] fetchers_dir`, `DEFAULT_TYPES_FILE` ← `[files] formats`, `LEGACY_TYPES_FILE` ← `[files] formats_legacy`
+- `src/foxx/config.py` — `CONFIG_NAME` ← `[files] config`, `FETCHERS_DIR` ← `[files] fetchers_dir`, `DEFAULT_TYPES_FILE` ← `[files] formats`, `LEGACY_TYPES_FILE` ← `[files] formats_legacy`
 
 <!-- L12-VALUES-END -->
 
 **18. Fifteen values that sat in code joined this file** ([SR-LAW-12](0014_LAW-12-values-live-in-config.md);
 W-225 stage 5e, 2026-09-28). The L12 classification homed each one here, and
-each keeps the number it had in code; the template writes it and `fux doctor
+each keeps the number it had in code; the template writes it and `foxx doctor
 --fix` fills it in an existing repo.
 
 | key | what it bounds | was |
 |---|---|---|
 | `[sources.url] thin_words`, `thin_words_per_kb` | when a fetch that decoded to little is REPORTED as thin (never dropped) | `urlsrc.THIN_DOCUMENT_WORDS`, `THIN_WORDS_PER_KB` |
-| `[sources.url] failing_streak` | failed runs in a row before `fux ingest` and `fux doctor` name a URL | `urlstate.FAILING_STREAK` |
+| `[sources.url] failing_streak` | failed runs in a row before `foxx ingest` and `foxx doctor` name a URL | `urlstate.FAILING_STREAK` |
 | `[sources.url] parallel_warn_at` | the `max_parallel` that earns a note; never a clamp | an inline `16` |
 | `[index] git_timeout_s` | ingest's one `git log` for recency priors | an inline `120` |
 | `[maintain] daemon_poll_s`, `runner_poll_s`, `stop_timeout_s` | how often and how long `stop` waits | `daemon.POLL_S`, `runner._POLL_S`, `STOP_TIMEOUT_S` |
 | `[maintain] last_cited_max`, `stop_every_docs` | remembered questions; documents between stop checks | `lastcited.MAX_QUESTIONS`, `run._STOP_EVERY` |
 | `[refer] fetch_cache_max_bytes` | the fetch cache's disk bound | `fetchcache.DEFAULT_MAX_BYTES` |
-| `[refer] timeout_seconds` | how long `fux answer` waits for one fetch under the `always` freshness policy | `Policy.timeout_seconds = 5` (stage 6) |
+| `[refer] timeout_seconds` | how long `foxx answer` waits for one fetch under the `always` freshness policy | `Policy.timeout_seconds = 5` (stage 6) |
 | `[doctor] thin_url_share`, `thin_url_chars` | where the url-extraction-depth row warns | `doctor.THIN_URL_SHARE`, `THIN_URL_CHARS` |
 | `[doctor] acquired_warn_share` | the share of `acquired_max_bytes` at which the acquired-plane row warns | an inline `0.8` (stage 5f) |
 | `[doctor] pii_rule_budget_ms` | the milliseconds one PII rule may take on a stress string before the `pii timing` row warns | none (W-255, 2026-10-04). ⚠ **A design default, not a measurement**: 100 ms is a hair above the shipped email rule's measured ~65 ms on a 10 000-character run on one developer machine, so the starter stays quiet on a normal machine and a rule roughly twice as slow warns. A different machine moves the number, which is why it is a tunable and the row is advisory |
@@ -765,29 +765,29 @@ each keeps the number it had in code; the template writes it and `fux doctor
 **`[index] section_records` — W-274, 2026-10-11 (Arpit).** A required boolean,
 `false` in the template. It decides whether ingest writes the section plane, so
 it decides committed bytes, and that is why it is here beside `shards` and not in
-`.fux/config/tune.toml`. What it means, the flip refusal and the mismatch error are
+`.foxx/config/tune.toml`. What it means, the flip refusal and the mismatch error are
 [SR-SECTIONS](0161_sections.md) decision 11's.
 
 ### Consequences
 
 - **The config fits on a screen**, so a new consumer reads all of it.
-- **The adapter cap holds at the schema level.** Adding a fetcher needs no fux
+- **The adapter cap holds at the schema level.** Adding a fetcher needs no foxx
   change at all — which is the property that makes "three adapters" a decision
   rather than a queue.
 - **`shards` is a documentation-only key**, which is unusual and mildly
   surprising. Worth the surprise: the alternative is folklore about where 256
   comes from.
 - **A third source-list path constant lives here, with no key at all.**
-  `DEFAULT_TYPES_FILE = ".fux/config/formats.toml"` joins `sources_file`
-  because paths have one home — but it has **no `fux.toml` key**, deliberately:
+  `DEFAULT_TYPES_FILE = ".foxx/config/formats.toml"` joins `sources_file`
+  because paths have one home — but it has **no `foxx.toml` key**, deliberately:
   the types list is optional, its absence is meaningful (the built-in default
   applies), and a key whose only job is to relocate an optional file is surface
   nobody asked for. Decided in [SR-TYPES](0128_types-list.md). ⚠ **It was
-  `.fux/sources/types` until 2026-09-11** (SR-TYPES decision 12);
+  `.foxx/sources/types` until 2026-09-11** (SR-TYPES decision 12);
   `LEGACY_TYPES_FILE` keeps the old path so every reader can refuse it by name.
 - 🔴 **`[sources] types_file` is refused by name, since 2026-09-11.** Found the
   same day: `config.schema.json` advertised the key — default
-  `.fux/sources/types`, *"OPTIONAL. Absent means…"* — while this record said no
+  `.foxx/sources/types`, *"OPTIONAL. Absent means…"* — while this record said no
   key exists and `load()` never read one. A consumer who set it got silence and
   the default path. The schema entry is deleted and the key is now a loud error
   in `load()`, the same treatment `[sources] dirs` gets; held by
@@ -795,16 +795,16 @@ it decides committed bytes, and that is why it is here beside `shards` and not i
 - ⚠ **The directory list was include-only, with no exclusions, when this was
   written** — so committed measurement evidence under `work/regression/`
   contaminated the corpus it measures. **No longer true (corrected 2026-09-14):**
-  [`.fux/.fuxignore`](0144_fuxignore.md) excludes; what remains owed is
-  that `fux remove` still writes `!` where `.fuxignore` is the stated home
-  ([SR-FUXIGNORE](0144_fuxignore.md) Consequences).
+  [`.foxx/.foxxignore`](0144_foxxignore.md) excludes; what remains owed is
+  that `foxx remove` still writes `!` where `.foxxignore` is the stated home
+  ([SR-FOXXIGNORE](0144_foxxignore.md) Consequences).
 - ⚠ **`[sources.url]` now ships live in a scaffolded repo, and one behaviour
-  changes with it.** `fux add <URL>` used to record the line and print *"no
-  `[sources.url]` in fux.toml, so nothing can fetch this line yet"*; in a repo
+  changes with it.** `foxx add <URL>` used to record the line and print *"no
+  `[sources.url]` in foxx.toml, so nothing can fetch this line yet"*; in a repo
   scaffolded after `max_parallel` became required, it fetches. **The gate did
   not disappear — it moved to where it always really was:**
-  `.fux/sources.yaml` lists no URL, and the only thing that puts an address in it is
-  an explicit `fux add <URL>`. **L5's *explicit, fenced, opt-in* is satisfied by
+  `.foxx/sources.yaml` lists no URL, and the only thing that puts an address in it is
+  an explicit `foxx add <URL>`. **L5's *explicit, fenced, opt-in* is satisfied by
   the verb, not by a commented table** — and a table you must uncomment before
   the tool works is friction, not a fence. The refusal branch stays for repos
   that genuinely have no `[sources.url]`.
@@ -812,18 +812,18 @@ it decides committed bytes, and that is why it is here beside `shards` and not i
   every mechanical check will pass.** This record once stated *"`None` means
   whatever the fetcher declares"* four paragraphs above *"default `4` when a
   fetcher declares more"*; the code implemented the second sentence's opposite,
-  and an unconfigured `fux ingest` opened eight concurrent connections to one
+  and an unconfigured `foxx ingest` opened eight concurrent connections to one
   intranet host. **The freshness gate checks that a record was *touched*, never
   that it is *coherent*.** That is the reason this record carries no amendment
   layers at all.
 
 ### Alternatives considered
 
-- **Configure in `pyproject.toml` under `[tool.fux]`.** Rejected: fux indexes
+- **Configure in `pyproject.toml` under `[tool.foxx]`.** Rejected: foxx indexes
   repositories that are not Python projects, and half of them have no
   `pyproject.toml`.
 - **Read `cdp_port` and friends directly**, so the CDP template needs no
-  `configure()`. Rejected explicitly: it puts one fetcher's vocabulary in fux's
+  `configure()`. Rejected explicitly: it puts one fetcher's vocabulary in foxx's
   schema and breaches the adapter cap through the back door.
 - **Make `shards` configurable.** Rejected until measured. It is a
   format-affecting constant.
@@ -837,7 +837,7 @@ it decides committed bytes, and that is why it is here beside `shards` and not i
 - **URLs as a TOML array.** Rejected on diff and merge behaviour at enterprise
   scale — the reason the retired key errors loudly today.
 - **Ship `max_parallel` commented out with a default.** Rejected: a consumer
-  opening `fux.toml` would see a comment about a number rather than a number,
+  opening `foxx.toml` would see a comment about a number rather than a number,
   which exposes nothing. A required key is what puts it in front of them.
 - **A per-host concurrency key alongside the per-fetcher one.** Rejected for
   now under decision 7a: it means picking a second default with no more evidence
@@ -846,15 +846,15 @@ it decides committed bytes, and that is why it is here beside `shards` and not i
 ### Reference (required)
 
 - The loader and every validation message —
-  [`src/fux/config.py`](../src/fux/config.py); the `[sources.url]` dataclass
+  [`src/foxx/config.py`](../src/foxx/config.py); the `[sources.url]` dataclass
   docstring is the normative statement of the opaque-table rule; the resolver —
   `resolve_parallel` in
-  [`acquire/urlsrc.py`](../src/fux/acquire/urlsrc.py); the written template —
-  `_CONFIG` in [`setup.py`](../src/fux/setup.py).
+  [`acquire/urlsrc.py`](../src/foxx/acquire/urlsrc.py); the written template —
+  `_CONFIG` in [`setup.py`](../src/foxx/setup.py).
 - A real config and the errors it produces —
   [`work/regression/2026-08-18-ingest-and-index/`](../work/regression/2026-08-18-ingest-and-index/report.md) §6
   and its [fixture](../work/regression/2026-08-19-w54/evidence/fixture.sh),
-  which builds a repo from nothing with `fux setup` and runs the whole URL path
+  which builds a repo from nothing with `foxx setup` and runs the whole URL path
   offline.
 - The opaque-table discipline this copies — PEP 518 `[tool.*]`:
   https://peps.python.org/pep-0518/#tool-table
@@ -862,7 +862,7 @@ it decides committed bytes, and that is why it is here beside `shards` and not i
 
 ### Veto condition
 
-**Reopen this decision if** fux ever reads a key inside `[sources.url.config]`,
+**Reopen this decision if** foxx ever reads a key inside `[sources.url.config]`,
 if a fourth top-level table appears, or if a source cannot be expressed without
 a new engine-level key.
 
@@ -870,26 +870,26 @@ a new engine-level key.
 
 ```bash
 # 1. the opaque table is still opaque — this is the adapter cap, at the schema level
-grep -rn 'config\[' src/fux/ | grep -v 'test'
-# expect: no output. Fux validates that it is a table and passes it on.
+grep -rn 'config\[' src/foxx/ | grep -v 'test'
+# expect: no output. Foxx validates that it is a table and passes it on.
 
 # 2. the config surface has not grown
-grep -n -A6 '^REQUIRED_KEYS' src/fux/config.py
+grep -n -A6 '^REQUIRED_KEYS' src/foxx/config.py
 # expect exactly four tables: sources, index, observe, agents.
 # A FIFTH top-level table is the veto; a new key inside these four is not.
 
 # 3. the retired tables still error rather than being silently ignored
-grep -n 'ranking' src/fux/config.py
-# expect: the refusal, naming .fux/config/tune.toml. Deleting it does not restore the
-# keys — it makes a stale fux.toml quietly index-and-rank the wrong way.
+grep -n 'ranking' src/foxx/config.py
+# expect: the refusal, naming .foxx/config/tune.toml. Deleting it does not restore the
+# keys — it makes a stale foxx.toml quietly index-and-rank the wrong way.
 
 # 4. every rejected value still names the file and the value
-fux ingest 2>&1 | head -1
-# on a bad key, expect: error: <path>/fux.toml: <what> must be <what> (got <value>)
+foxx ingest 2>&1 | head -1
+# on a bad key, expect: error: <path>/foxx.toml: <what> must be <what> (got <value>)
 
 # 5. no value is held in code (decision 17, SR-LAW-12)
-grep -nE 'DEFAULT_(SWEEP_MINUTES|MAX_PARALLEL|MAX_BYTES|DIRS_FILE|URLS_FILE)\s*=' src/fux/ -r
-# expect: no output. The template is the one home of every fux.toml value.
+grep -nE 'DEFAULT_(SWEEP_MINUTES|MAX_PARALLEL|MAX_BYTES|DIRS_FILE|URLS_FILE)\s*=' src/foxx/ -r
+# expect: no output. The template is the one home of every foxx.toml value.
 ```
 
 ---
@@ -901,7 +901,7 @@ grep -nE 'DEFAULT_(SWEEP_MINUTES|MAX_PARALLEL|MAX_BYTES|DIRS_FILE|URLS_FILE)\s*=
 document is never listed here — the body may name one, but archive is not
 evidence.*
 
-**Records** — [SR-LAWS](0001_LAWS.md) · [SR-DOTFUX](0102_fux-directory.md) ·
+**Records** — [SR-LAWS](0001_LAWS.md) · [SR-DOTFOXX](0102_foxx-directory.md) ·
 [SR-ASK](0103_ask.md) · [SR-FETCHER](0117_fetcher.md) ·
 [SR-HTTP-FETCHER](0119_http-fetcher.md) · [SR-SOURCES](0116_url-list.md) ·
 [SR-TYPES](0128_types-list.md) · [SR-AGENT-POLICY](0132_agent-policy.md) ·
@@ -909,10 +909,10 @@ evidence.*
 
 **Code**
 
-- [`src/fux/config.py`](../src/fux/config.py)
-- [`src/fux/acquire/urlsrc.py`](../src/fux/acquire/urlsrc.py)
-- [`src/fux/setup.py`](../src/fux/setup.py)
-- [`src/fux/tune.py`](../src/fux/tune.py)
+- [`src/foxx/config.py`](../src/foxx/config.py)
+- [`src/foxx/acquire/urlsrc.py`](../src/foxx/acquire/urlsrc.py)
+- [`src/foxx/setup.py`](../src/foxx/setup.py)
+- [`src/foxx/tune.py`](../src/foxx/tune.py)
 - [`tests/ingest/test_url_parallel.py`](../tests/ingest/test_url_parallel.py)
 - [`tests/test_setup.py`](../tests/test_setup.py)
 

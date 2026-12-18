@@ -48,7 +48,7 @@ Not for `superseded_weight`, not for `archived_weight`, not for
 26 probes on the frozen golden ladder, **13 current-seeking and 13
 history-seeking**, with truth read off the corpus's own declarations — a
 `supersedes:` key in frontmatter, an `archived=true` line in
-`.fux/sources/dirs`. **No answer key is involved**, so this verdict does not
+`.foxx/sources/dirs`. **No answer key is involved**, so this verdict does not
 wait on [W-145](../../open/W-145-codex-regenerates-the-key.md).
 
 Full tables in [`report.md`](report.md) §1. The shape, on every knob:
@@ -133,7 +133,7 @@ because the bias was pushing against it.
 ## Reproduce
 
 ```bash
-cd ~/my_programs/fux
+cd ~/my_programs/foxx
 for k in superseded_weight archived_weight recency_half_life_days rerank_weight; do
   .venv/bin/python tools/quality-controls/priors_sweep.py --rung rung-seed --knob $k
 done

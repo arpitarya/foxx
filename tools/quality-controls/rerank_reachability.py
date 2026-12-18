@@ -26,7 +26,7 @@ Five criteria, all at baseline:
 | `answer_top_overlap` | `answer` | the criterion that returned 4 hits in 538 |
 | `answer_best_nonsource_overlap` | `answer` | **the proposed repair**, one level down |
 
-⚠ **Writes nothing** — no `.fux/tune.toml`, no index. It is safe on a live tree,
+⚠ **Writes nothing** — no `.foxx/tune.toml`, no index. It is safe on a live tree,
 which is the point: nothing here depends on a scratch copy.
 """
 
@@ -46,7 +46,7 @@ LOCATOR = re.compile(r":L(\d+)-L(\d+)$")
 
 def run(tree: Path, *args: str) -> dict | None:
     out = subprocess.run(
-        [sys.executable, "-m", "fux.cli", *args], cwd=tree, capture_output=True, text=True
+        [sys.executable, "-m", "foxx.cli", *args], cwd=tree, capture_output=True, text=True
     )
     try:
         return json.loads(out.stdout)

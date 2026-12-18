@@ -17,14 +17,14 @@ from types import SimpleNamespace
 
 import pytest
 
-from fux import plugins, store as store_mod
-from fux.constants import fixed
-from fux.errors import FuxError
-from fux.ingest.run import run as ingest
-from fux.query import build_ask, run_query
-from fux.query import scan as scan_mod
-from fux.query.bm25f import derive_wlen
-from fux.schema import load as load_schema
+from foxx import plugins, store as store_mod
+from foxx.constants import fixed
+from foxx.errors import FoxxError
+from foxx.ingest.run import run as ingest
+from foxx.query import build_ask, run_query
+from foxx.query import scan as scan_mod
+from foxx.query.bm25f import derive_wlen
+from foxx.schema import load as load_schema
 from l12_fixtures import config_file, template_tune, write_config, write_dirs
 
 ENGINE = Path(__file__).resolve().parents[1]
@@ -55,7 +55,7 @@ def _fresh_cache():
 
 def _repo(root: Path, files: dict[str, str], *, keep: list[str] | None = None) -> Path:
     root.mkdir(parents=True, exist_ok=True)
-    (root / "fux.toml").write_text("[sources]\n", encoding="utf-8")
+    (root / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
     config_file(root, "pii").write_text("", encoding="utf-8")
     write_dirs(root, "docs\n")
     write_config(root)
@@ -73,7 +73,7 @@ def _repo(root: Path, files: dict[str, str], *, keep: list[str] | None = None) -
 
 
 def _pack(author: Path, out: Path) -> Path:
-    """The segment `fux pack` would write (W-302), laid out by hand."""
+    """The segment `foxx pack` would write (W-302), laid out by hand."""
     plugins.reset()
     ingest(author, refresh_urls=False, full=False)
     (out / "index").mkdir(parents=True)
@@ -82,13 +82,13 @@ def _pack(author: Path, out: Path) -> Path:
     shutil.copyfile(author / fixed("files", "identifiers"), out / "identifiers.toml")
     header = json.loads(sorted((out / "index").iterdir())[0].read_bytes().split(b"\n", 1)[0])
     manifest = {
-        "fux_version": "5.0.0",
+        "foxx_version": "5.0.0",
         "index_header": header,
         "content": {"npm": "acme-docs", "pypi": "acme-docs", "version": VERSION},
         "docs": plugins.segment_docs(out),
         "digest": plugins.segment_digest(out),
     }
-    load_schema(fixed("schema_files", "fux_index")).validate(manifest)
+    load_schema(fixed("schema_files", "foxx_index")).validate(manifest)
     (out / fixed("plugins.index", "manifest")).write_text(json.dumps(manifest), encoding="utf-8")
     return out
 
@@ -237,7 +237,7 @@ def test_a_package_hit_names_its_own_title_and_record(consumer):
 
 
 def test_an_unknown_scope_is_refused():
-    with pytest.raises(FuxError, match="scope must be one of"):
+    with pytest.raises(FoxxError, match="scope must be one of"):
         scan_mod.segments_for(Path("."), "everything")
 
 
@@ -257,10 +257,10 @@ def test_a_foreign_analyzer_stops_the_query_naming_the_package(tmp_path, segment
         encoding="utf-8",
     )
     root = _consume(tmp_path, foreign, monkeypatch)
-    with pytest.raises(FuxError) as caught:
+    with pytest.raises(FoxxError) as caught:
         _query(root, "widget rollback", ALL)
     assert NAME in str(caught.value) and "foreign segment" in str(caught.value)
-    from fux.derive import segments
+    from foxx.derive import segments
 
     assert not segments.packages_dir(root).exists() or not any(segments.packages_dir(root).iterdir())
 
@@ -285,13 +285,13 @@ def test_a_family_identifier_matches_only_when_hashed_under_the_packages_rules(t
     assert [(r.id, r.package) for r in results] == [("file:docs/incident.md", NAME)]
 
 
-# -- d10 on the agent surface: `scope` on fux_search -----------------------------------
+# -- d10 on the agent surface: `scope` on foxx_search -----------------------------------
 
 
-def test_fux_search_takes_scope_and_names_the_package(consumer):
-    from fux import mcp
+def test_foxx_search_takes_scope_and_names_the_package(consumer):
+    from foxx import mcp
 
-    tool = next(t for t in mcp.TOOLS if t["name"] == "fux_search")
+    tool = next(t for t in mcp.TOOLS if t["name"] == "foxx_search")
     scope = tool["inputSchema"]["properties"]["scope"]
     assert scope["enum"] == [REPO, PACKAGES, ALL] and scope["default"] == fixed("scope", "default")
     assert len(mcp.TOOLS) == 3
@@ -361,14 +361,14 @@ def _shape(hits: list[dict]) -> list:
 
 @pytest.mark.skipif(not HAS_NODE, reason="node is not on PATH")
 @pytest.mark.parametrize("scope", [None, REPO, PACKAGES])
-def test_fux_search_answers_identically_on_both_readers(consumer, scope):
-    """`fux_search(scope)`: same hits, same keys — `package` only on a package
+def test_foxx_search_answers_identically_on_both_readers(consumer, scope):
+    """`foxx_search(scope)`: same hits, same keys — `package` only on a package
     hit — and the same order, in Python and in Node."""
-    from fux import mcp
+    from foxx import mcp
 
     call = {"query": "widget rollback", "k": 10, **({"scope": scope} if scope else {})}
     py = mcp._search(consumer, call, top=5, max_headings=3)
-    message = {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "fux_search", "arguments": call}}
+    message = {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "foxx_search", "arguments": call}}
     script = (
         "import { handle } from " + json.dumps((ENGINE / "node" / "src" / "verbs" / "mcp.mjs").as_uri()) + ";"
         f"console.log(JSON.stringify(handle(process.cwd(), {json.dumps(message)}, 5, 3).result.structuredContent));"
@@ -386,10 +386,10 @@ def test_fux_search_answers_identically_on_both_readers(consumer, scope):
 @pytest.mark.skipif(not HAS_NODE, reason="node is not on PATH")
 @pytest.mark.parametrize("scope", [None, REPO, PACKAGES])
 def test_ask_json_answers_identically_on_both_readers(consumer, scope):
-    """`fux ask --json [--scope]` on the Node CLI against `build_ask` in Python."""
+    """`foxx ask --json [--scope]` on the Node CLI against `build_ask` in Python."""
     flag = [] if scope is None else ["--scope", scope]
     out = subprocess.run(
-        ["node", str(ENGINE / "node" / "fux.mjs"), "ask", "widget", "rollback", "--json", "--top", "10", *flag],
+        ["node", str(ENGINE / "node" / "foxx.mjs"), "ask", "widget", "rollback", "--json", "--top", "10", *flag],
         cwd=consumer, capture_output=True, text=True, encoding="utf-8",
     )
     assert out.returncode == 0, out.stderr
@@ -405,8 +405,8 @@ def test_ask_json_answers_identically_on_both_readers(consumer, scope):
 
 
 def _py_answer(root: Path, query: str) -> dict:
-    from fux.api import _Args
-    from fux.query import build_answer
+    from foxx.api import _Args
+    from foxx.query import build_answer
 
     args = _Args(query=query, json=True, band=False, no_refer=False, audit=False, receipt=False, top=None)
     return build_answer(root, args).payload
@@ -423,7 +423,7 @@ def test_answer_reads_a_package_winner_inside_the_installed_docs_package(consume
 def test_answer_cites_the_same_package_location_on_both_readers(consumer):
     query = "run the zarquon migration in reverse"
     out = subprocess.run(
-        ["node", str(ENGINE / "node" / "fux.mjs"), "answer", *query.split(), "--json"],
+        ["node", str(ENGINE / "node" / "foxx.mjs"), "answer", *query.split(), "--json"],
         cwd=consumer, capture_output=True, text=True, encoding="utf-8",
     )
     assert out.returncode == 0, out.stderr

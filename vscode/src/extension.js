@@ -1,15 +1,15 @@
-// Fux for VS Code (W-286, SR-VSCODE) — the index in the editor, two ways:
+// Foxx for VS Code (W-286, SR-VSCODE) — the index in the editor, two ways:
 //
-// - **MCP.** Every workspace folder holding `.fux/index/` gets `fux mcp`
-//   registered through VS Code's own MCP API, so agent mode sees fux_search,
-//   fux_passage and fux_related with no `.vscode/mcp.json` to write.
-// - **LSP.** The same folders run `fux lsp`: workspace symbols are a fux
+// - **MCP.** Every workspace folder holding `.foxx/index/` gets `foxx mcp`
+//   registered through VS Code's own MCP API, so agent mode sees foxx_search,
+//   foxx_passage and foxx_related with no `.vscode/mcp.json` to write.
+// - **LSP.** The same folders run `foxx lsp`: workspace symbols are a foxx
 //   search, a link shows its target's state on hover, Find All References is
 //   the document's backlinks, and a link to an archived or superseded document
 //   is a warning.
 //
-// Neither starts anything fux does not already ship: both are `fux` verbs, so
-// the extension holds no index logic and needs `fux` on PATH (`fux.command`).
+// Neither starts anything foxx does not already ship: both are `foxx` verbs, so
+// the extension holds no index logic and needs `foxx` on PATH (`foxx.command`).
 "use strict";
 
 const fs = require("fs");
@@ -17,8 +17,8 @@ const path = require("path");
 const vscode = require("vscode");
 const { LspClient } = require("./client");
 
-const SECTION = "fux";
-const MCP_PROVIDER = "fux";
+const SECTION = "foxx";
+const MCP_PROVIDER = "foxx";
 const MARKDOWN = { scheme: "file", language: "markdown" };
 
 let output;
@@ -35,9 +35,9 @@ function settings() {
   };
 }
 
-function fuxFolders() {
+function foxxFolders() {
   return (vscode.workspace.workspaceFolders || []).filter(
-    (f) => f.uri.scheme === "file" && fs.existsSync(path.join(f.uri.fsPath, ".fux", "index")),
+    (f) => f.uri.scheme === "file" && fs.existsSync(path.join(f.uri.fsPath, ".foxx", "index")),
   );
 }
 
@@ -60,9 +60,9 @@ function registerMcp(context) {
       provideMcpServerDefinitions: () => {
         const { command, mcp } = settings();
         if (!mcp) return [];
-        return fuxFolders().map((folder) => {
+        return foxxFolders().map((folder) => {
           const server = new vscode.McpStdioServerDefinition(
-            `fux · ${folder.name}`, command, ["mcp"], {}, version(context),
+            `foxx · ${folder.name}`, command, ["mcp"], {}, version(context),
           );
           server.cwd = folder.uri;
           return server;
@@ -107,7 +107,7 @@ async function startClient(context, folder) {
   const client = LspClient.spawn(command, ["lsp"], folder.uri.fsPath);
   client.on("log", (line) => output.appendLine(line));
   client.on("exit", (code) => {
-    output.appendLine(`fux lsp (${folder.name}) exited: ${code}`);
+    output.appendLine(`foxx lsp (${folder.name}) exited: ${code}`);
     if (clients.get(folder.uri.toString()) === client) clients.delete(folder.uri.toString());
   });
   client.on("textDocument/publishDiagnostics", (p) => {
@@ -119,10 +119,10 @@ async function startClient(context, folder) {
   });
   clients.set(folder.uri.toString(), client);
   try {
-    await client.start(folder.uri.toString(), { name: "fux-vscode", version: version(context) });
+    await client.start(folder.uri.toString(), { name: "foxx-vscode", version: version(context) });
   } catch (err) {
     clients.delete(folder.uri.toString());
-    output.appendLine(`fux lsp did not start in ${folder.name}: ${err.message} — is \`${command}\` on PATH? (setting fux.command)`);
+    output.appendLine(`foxx lsp did not start in ${folder.name}: ${err.message} — is \`${command}\` on PATH? (setting foxx.command)`);
     return;
   }
   for (const doc of vscode.workspace.textDocuments) {
@@ -132,7 +132,7 @@ async function startClient(context, folder) {
 
 async function startAll(context) {
   if (!settings().lsp) return;
-  await Promise.all(fuxFolders().map((f) => startClient(context, f)));
+  await Promise.all(foxxFolders().map((f) => startClient(context, f)));
 }
 
 async function stopAll() {
@@ -205,7 +205,7 @@ function registerLsp(context) {
 
 function searchCommand() {
   const pick = vscode.window.createQuickPick();
-  pick.placeholder = "Search the fux index — a question, not a file name";
+  pick.placeholder = "Search the foxx index — a question, not a file name";
   pick.matchOnDescription = true;
   let timer;
   pick.onDidChangeValue((value) => {
@@ -233,17 +233,17 @@ function searchCommand() {
 }
 
 async function activate(context) {
-  output = vscode.window.createOutputChannel("Fux");
+  output = vscode.window.createOutputChannel("Foxx");
   context.subscriptions.push(output);
   registerMcp(context);
   registerLsp(context);
   context.subscriptions.push(
-    vscode.commands.registerCommand("fux.search", searchCommand),
-    vscode.commands.registerCommand("fux.restart", async () => {
+    vscode.commands.registerCommand("foxx.search", searchCommand),
+    vscode.commands.registerCommand("foxx.restart", async () => {
       await stopAll();
       await startAll(context);
     }),
-    vscode.commands.registerCommand("fux.showOutput", () => output.show()),
+    vscode.commands.registerCommand("foxx.showOutput", () => output.show()),
     vscode.workspace.onDidChangeWorkspaceFolders(async () => {
       await stopAll();
       await startAll(context);

@@ -1,4 +1,4 @@
-/** The pending lane, read. Twin of `src/fux/pending.py` — **NARROWED**, and
+/** The pending lane, read. Twin of `src/foxx/pending.py` — **NARROWED**, and
  *  `tests/test_node_twins.py` says so.
  *
  * **Owned by [SR-WORKTREES](../../records/0167_worktrees.md)** (W-307 phase 4,
@@ -7,7 +7,7 @@
  * results: the asking checkout's ranking is the same with and without it.
  *
  * ⚠ **Node has no worktree register and cannot build a record.** It reads what
- * Python's lane left under `.fux/runtime/overlay/pending/<key>/`: the manifest
+ * Python's lane left under `.foxx/runtime/overlay/pending/<key>/`: the manifest
  * and the built records for that worktree's changed files, and `who.json`, which
  * names the worktree (path, branch, label, where lockmaster keeps its change
  * files). Each cache is re-verified exactly as the checkout's own overlay is

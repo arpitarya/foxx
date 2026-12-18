@@ -4,20 +4,20 @@ import re
 
 import pytest
 
-from fux import setup as setup_mod
-from fux.config import load
-from fux.errors import FuxError
-from fux.acquire import sourcesfile
-from fux.acquire.sourcesfile import archived_paths, source_paths
+from foxx import setup as setup_mod
+from foxx.config import load
+from foxx.errors import FoxxError
+from foxx.acquire import sourcesfile
+from foxx.acquire.sourcesfile import archived_paths, source_paths
 from l12_fixtures import write_config, write_dirs
 
 
 def _write(tmp_path, text, *, fill=True):
-    """Write `fux.toml` as the test states it, then — unless `fill=False` —
+    """Write `foxx.toml` as the test states it, then — unless `fill=False` —
     every OTHER key from the template (SR-LAW-12, W-225 stage 3b), so a test of
     one key never spells the rest and never states a value the template holds.
     Present keys are never changed by the fill."""
-    (tmp_path / "fux.toml").write_text(text, encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text(text, encoding="utf-8")
     if fill:
         write_config(tmp_path)
 
@@ -30,12 +30,12 @@ def _template(table, key):
 
 
 def _full_config_without(tmp_path, table, key):
-    """A complete `fux.toml` from the template, with exactly one key removed —
+    """A complete `foxx.toml` from the template, with exactly one key removed —
     how an inverted default test states "this key is absent"."""
     import re
 
     _write(tmp_path, "[sources]\n[sources.url]\n")
-    path = tmp_path / "fux.toml"
+    path = tmp_path / "foxx.toml"
     text = path.read_text(encoding="utf-8")
     stripped = re.sub(rf"(?m)^{re.escape(key)}\s*=.*\n", "", text, count=1)
     assert stripped != text, f"template has no {key} line"
@@ -43,14 +43,14 @@ def _full_config_without(tmp_path, table, key):
 
 
 def _missing(table, key):
-    return rf"(?s)\[{re.escape(table)}\] {key} is missing.*fux doctor --fix"
+    return rf"(?s)\[{re.escape(table)}\] {key} is missing.*foxx doctor --fix"
 
 
 SOURCES = sourcesfile.FILE
 
 
 def _write_dirs(tmp_path, lines):
-    """The `paths:` half of `.fux/sources.yaml`, from the retired line grammar
+    """The `paths:` half of `.foxx/sources.yaml`, from the retired line grammar
     a reader of these cases already knows (W-294)."""
     write_dirs(tmp_path, "".join(f"{line}\n" for line in lines))
 
@@ -69,22 +69,22 @@ def test_loads_minimal_config(tmp_path):
 
 
 def test_a_config_with_no_sources_table_at_all_is_refused_naming_its_keys(tmp_path):
-    """⚠ **Inverted by W-225 stage 3b** (SR-LAW-12). This asserted *"`fux.toml`
+    """⚠ **Inverted by W-225 stage 3b** (SR-LAW-12). This asserted *"`foxx.toml`
     is policy: every key in it has a default"* — a file with no `[sources]`
     loaded and resolved its list path to a path held in code. No key has a
     default now: each missing one is named, with the command that writes it.
     Since W-294 `[sources]` has ONE key, `sources_file`."""
     _write(tmp_path, "[index]\nshards = 256\n", fill=False)
-    with pytest.raises(FuxError, match=_missing("sources", "sources_file")):
+    with pytest.raises(FoxxError, match=_missing("sources", "sources_file")):
         load(tmp_path)
 
 
 def test_an_omitted_shards_is_refused_not_defaulted(tmp_path):
     """⚠ **Inverted by W-225 stage 3b** (SR-LAW-12). This asserted that an
     omitted `[index] shards` defaulted to 256. The count is fixed in
-    `constants.toml`; `fux.toml` must still state it, and silence is an error."""
+    `constants.toml`; `foxx.toml` must still state it, and silence is an error."""
     _full_config_without(tmp_path, "index", "shards")
-    with pytest.raises(FuxError, match=_missing("index", "shards")):
+    with pytest.raises(FoxxError, match=_missing("index", "shards")):
         load(tmp_path)
 
 
@@ -95,18 +95,18 @@ def test_explicit_matching_shards_ok(tmp_path):
 
 def test_non_256_shards_rejected(tmp_path):
     _write(tmp_path, "[sources]\n[index]\nshards = 16\n")
-    with pytest.raises(FuxError, match="must be 256"):
+    with pytest.raises(FoxxError, match="must be 256"):
         load(tmp_path)
 
 
 def test_missing_config_file(tmp_path):
-    with pytest.raises(FuxError, match="no fux.toml"):
+    with pytest.raises(FoxxError, match="no foxx.toml"):
         load(tmp_path)
 
 
 def test_invalid_toml(tmp_path):
     _write(tmp_path, "not valid [[[ toml")
-    with pytest.raises(FuxError, match="invalid TOML"):
+    with pytest.raises(FoxxError, match="invalid TOML"):
         load(tmp_path)
 
 
@@ -117,14 +117,14 @@ def test_the_retired_dirs_key_errors_with_instructions(tmp_path):
     # It names the KEY that holds the list's path, not a path — since W-225
     # stage 3b there is no default path in code for it to name.
     _write(tmp_path, '[sources]\ndirs = ["docs", "README.md"]\n')
-    with pytest.raises(FuxError, match=r"`\[sources\] sources_file` names"):
+    with pytest.raises(FoxxError, match=r"`\[sources\] sources_file` names"):
         load(tmp_path)
 
 
 def test_an_empty_retired_dirs_key_errors_too(tmp_path):
     """A retired key is retired whatever its value — never a silent no-op."""
     _write(tmp_path, "[sources]\ndirs = []\n")
-    with pytest.raises(FuxError, match="is not a TOML key any more"):
+    with pytest.raises(FoxxError, match="is not a TOML key any more"):
         load(tmp_path)
 
 
@@ -135,7 +135,7 @@ def test_sources_file_is_configurable(tmp_path):
 
 def test_sources_file_must_be_a_path(tmp_path):
     _write(tmp_path, "[sources]\nsources_file = 7\n")
-    with pytest.raises(FuxError, match="sources_file must be a path"):
+    with pytest.raises(FoxxError, match="sources_file must be a path"):
         load(tmp_path)
 
 
@@ -144,8 +144,8 @@ def test_the_two_retired_list_keys_error_with_instructions(tmp_path, retired):
     """W-294: `dirs_file` + `urls_file` became one `sources_file`. Each old key
     is refused by name with the one command that converts — never read, never
     silently ignored (SR-CONFIG decision 10)."""
-    _write(tmp_path, f'[sources]\n{retired} = ".fux/sources/x"\n')
-    with pytest.raises(FuxError, match=rf"\[sources\] {retired} was replaced by \[sources\] sources_file.*fux setup"):
+    _write(tmp_path, f'[sources]\n{retired} = ".foxx/sources/x"\n')
+    with pytest.raises(FoxxError, match=rf"\[sources\] {retired} was replaced by \[sources\] sources_file.*foxx setup"):
         load(tmp_path)
 
 
@@ -160,7 +160,7 @@ def test_the_path_lists_sort_and_comments_are_presentation(tmp_path):
 def test_a_path_listed_twice_is_a_merge_mistake_not_a_dedupe(tmp_path):
     """W-294: the file is hand-edited, and a silent dedupe hides a merge mistake."""
     _write_sources(tmp_path, "paths:\n  include:\n    - work\n    - docs\n    - work\n")
-    with pytest.raises(FuxError, match=r"sources\.yaml:5: `work` is listed twice"):
+    with pytest.raises(FoxxError, match=r"sources\.yaml:5: `work` is listed twice"):
         source_paths(tmp_path, SOURCES)
 
 
@@ -179,23 +179,23 @@ def test_archived_is_declared_and_never_derived_from_the_path(tmp_path):
 
 def test_a_missing_manifest_fails_loudly_naming_setup(tmp_path):
     _write(tmp_path, "[sources]\n")
-    with pytest.raises(FuxError, match=r"\.fux/sources\.yaml not found.*fux setup"):
+    with pytest.raises(FoxxError, match=r"\.foxx/sources\.yaml not found.*foxx setup"):
         source_paths(tmp_path, load(tmp_path).sources_file)
 
 
 def test_a_leftover_legacy_list_is_refused_rather_than_guessed_around(tmp_path):
-    """No reader for the old paths beyond `fux setup`'s conversion (W-294)."""
+    """No reader for the old paths beyond `foxx setup`'s conversion (W-294)."""
     _write_dirs(tmp_path, ["docs"])
     legacy = tmp_path / sourcesfile.LEGACY_DIRS
     legacy.parent.mkdir(parents=True, exist_ok=True)
     legacy.write_text("docs\n!work/golden\n", encoding="utf-8")
-    with pytest.raises(FuxError, match=r"\.fux/sources/dirs still exists.*fux setup"):
+    with pytest.raises(FoxxError, match=r"\.foxx/sources/dirs still exists.*foxx setup"):
         source_paths(tmp_path, SOURCES)
 
 
 # -- the ranking keys left this file (SR-TUNE decision 7) ------------------
 #
-# `[ranking]` and `[dense]` moved to `.fux/config/tune.toml` on 2026-08-24. Their
+# `[ranking]` and `[dense]` moved to `.foxx/config/tune.toml` on 2026-08-24. Their
 # validation moved with them (`tests/test_tune.py`); what stays here is the
 # refusal, because a silently ignored key is worse than one that errors — the
 # reader believes their setting is in force. Same shape as the
@@ -204,7 +204,7 @@ def test_a_leftover_legacy_list_is_refused_rather_than_guessed_around(tmp_path):
 
 def test_a_retired_ranking_table_names_its_new_home(tmp_path):
     _write(tmp_path, "[sources]\n[ranking]\narchived_weight = 0.5\n")
-    with pytest.raises(FuxError, match=r"\[ranking\] moved to \.fux/config/tune\.toml"):
+    with pytest.raises(FoxxError, match=r"\[ranking\] moved to \.foxx/config/tune\.toml"):
         load(tmp_path)
 
 
@@ -212,11 +212,11 @@ def test_a_dense_table_names_its_REMOVAL_not_a_forwarding_address(tmp_path):
     """`[dense]` was retired twice, and the second time it stopped existing.
 
     2026-08-24 moved it to `tune.toml`; 2026-08-25 deleted the lane outright.
-    A `fux.toml` old enough to still carry it would otherwise be forwarded to a
+    A `foxx.toml` old enough to still carry it would otherwise be forwarded to a
     table that is also gone, which is a worse answer than no answer.
     """
     _write(tmp_path, '[sources]\n[dense]\nmode = "gated"\n')
-    with pytest.raises(FuxError, match="REMOVED on 2026-08-25"):
+    with pytest.raises(FoxxError, match="REMOVED on 2026-08-25"):
         load(tmp_path)
 
 
@@ -228,7 +228,7 @@ def test_an_empty_retired_table_is_refused_too(tmp_path):
     outcome the retirement exists to prevent.
     """
     _write(tmp_path, "[sources]\n[ranking]\n")
-    with pytest.raises(FuxError, match=r"\[ranking\] moved to \.fux/config/tune\.toml"):
+    with pytest.raises(FoxxError, match=r"\[ranking\] moved to \.foxx/config/tune\.toml"):
         load(tmp_path)
 
 
@@ -250,17 +250,17 @@ def test_archived_paths_is_only_the_declared_ones(tmp_path):
     assert archived_paths(tmp_path, SOURCES) == ["old/frozen-docs"]
 
 
-def test_a_bang_entry_is_refused_naming_fuxignore(tmp_path):
+def test_a_bang_entry_is_refused_naming_foxxignore(tmp_path):
     """W-294 step 2: `!` left the source list. Under `paths:` it is a YAML tag,
-    refused by the subset with the message that names `.fux/.fuxignore`."""
+    refused by the subset with the message that names `.foxx/.foxxignore`."""
     _write_sources(tmp_path, "paths:\n  archived:\n    - old\n    - !old/keep\n")
-    with pytest.raises(FuxError, match=r"sources\.yaml:4: .*exclusions live in \.fux/\.fuxignore"):
+    with pytest.raises(FoxxError, match=r"sources\.yaml:4: .*exclusions live in \.foxx/\.foxxignore"):
         archived_paths(tmp_path, SOURCES)
 
 
 def test_a_quoted_bang_entry_is_refused_too(tmp_path):
     _write_sources(tmp_path, "paths:\n  include:\n    - '!old/keep'\n")
-    with pytest.raises(FuxError, match=r"sources\.yaml:3: .*`!old/keep` starts with `!`.*`/old/keep`"):
+    with pytest.raises(FoxxError, match=r"sources\.yaml:3: .*`!old/keep` starts with `!`.*`/old/keep`"):
         source_paths(tmp_path, SOURCES)
 
 
@@ -281,7 +281,7 @@ def test_an_absent_acquired_max_bytes_is_refused_not_deferred(tmp_path):
     (`acquired.DEFAULT_MAX_BYTES`, deleted). The template now holds the one
     value, and a `[sources.url]` without the key is refused by name."""
     _full_config_without(tmp_path, "sources.url", "acquired_max_bytes")
-    with pytest.raises(FuxError, match=_missing("sources.url", "acquired_max_bytes")):
+    with pytest.raises(FoxxError, match=_missing("sources.url", "acquired_max_bytes")):
         load(tmp_path)
 
 
@@ -294,21 +294,21 @@ def test_acquired_max_bytes_refuses_a_bool_and_a_non_integer(tmp_path):
     # `bool` is an `int` subclass, so `true` would otherwise parse as 1 -- a
     # one-byte cap that evicts the entire store. Same trap as decision 11.
     _write(tmp_path, _URL_SOURCE + "acquired_max_bytes = true\n")
-    with pytest.raises(FuxError, match="acquired_max_bytes must be an integer"):
+    with pytest.raises(FoxxError, match="acquired_max_bytes must be an integer"):
         load(tmp_path)
     _write(tmp_path, _URL_SOURCE + 'acquired_max_bytes = "2GB"\n')
-    with pytest.raises(FuxError, match="acquired_max_bytes must be an integer"):
+    with pytest.raises(FoxxError, match="acquired_max_bytes must be an integer"):
         load(tmp_path)
 
 
 def test_acquired_max_bytes_refuses_zero_and_points_at_the_real_knob(tmp_path):
     """Retaining nothing is `keep = false`, not a zero-byte store."""
     _write(tmp_path, _URL_SOURCE + "acquired_max_bytes = 0\n")
-    with pytest.raises(FuxError, match="keep = false"):
+    with pytest.raises(FoxxError, match="keep = false"):
         load(tmp_path)
 
 
-# -- [decode] moved to .fux/config/tune.toml [index] (2026-09-11) -------------------
+# -- [decode] moved to .foxx/config/tune.toml [index] (2026-09-11) -------------------
 
 
 def _repo(tmp_path, extra: str = "") -> Path:
@@ -319,38 +319,38 @@ def _repo(tmp_path, extra: str = "") -> Path:
 def test_a_decode_table_refuses_and_names_its_new_home(tmp_path):
     """`[decode] max_table_rows` lived here 2026-09-06 -> 2026-09-11. A key that
     is quietly not read is a setting its author believes is in force."""
-    from fux.config import load
+    from foxx.config import load
 
-    with pytest.raises(FuxError, match=r"\[decode\] moved to \.fux/config/tune\.toml"):
+    with pytest.raises(FoxxError, match=r"\[decode\] moved to \.foxx/config/tune\.toml"):
         load(_repo(tmp_path, "\n[decode]\nmax_table_rows = 250\n"))
 
 
 def test_config_no_longer_carries_the_index_limits(tmp_path):
-    from fux.config import load
+    from foxx.config import load
 
     config = load(_repo(tmp_path))
     for gone in ("max_table_rows", "max_phrases"):
         assert not hasattr(config, gone), f"{gone} should live in tune.toml [index]"
 
 
-def test_the_scaffolded_fux_toml_has_no_decode_table():
+def test_the_scaffolded_foxx_toml_has_no_decode_table():
     import tomllib
 
-    from fux import setup
+    from foxx import setup
 
     assert "decode" not in tomllib.loads(setup.config_text())
 
 
 def test_a_types_file_key_is_refused_by_name(tmp_path):
     """`config.schema.json` advertised `[sources] types_file` and nothing read it;
-    the types list is always `.fux/config/formats.toml` (SR-TYPES decision 12)."""
+    the types list is always `.foxx/config/formats.toml` (SR-TYPES decision 12)."""
     import pytest
 
-    from fux.config import load
-    from fux.errors import FuxError
+    from foxx.config import load
+    from foxx.errors import FoxxError
 
-    (tmp_path / "fux.toml").write_text('[sources]\ntypes_file = "x"\n', encoding="utf-8")
-    with pytest.raises(FuxError, match="types_file is not a key"):
+    (tmp_path / "foxx.toml").write_text('[sources]\ntypes_file = "x"\n', encoding="utf-8")
+    with pytest.raises(FoxxError, match="types_file is not a key"):
         load(tmp_path)
 
 
@@ -362,7 +362,7 @@ def test_an_absent_fetch_at_answer_is_refused_not_defaulted(tmp_path):
     meant `true`. The template states `true` now, and a `[sources.url]` that
     omits the key is refused by name rather than read as the old default."""
     _full_config_without(tmp_path, "sources.url", "fetch_at_answer")
-    with pytest.raises(FuxError, match=_missing("sources.url", "fetch_at_answer")):
+    with pytest.raises(FoxxError, match=_missing("sources.url", "fetch_at_answer")):
         load(tmp_path)
 
 
@@ -375,7 +375,7 @@ def test_fetch_at_answer_rejects_a_non_bool(tmp_path):
     """Type, not truthiness — SR-CONFIG decision 11. `"false"` is a string and
     would otherwise be truthy, which is the opposite of what was typed."""
     _write(tmp_path, '[sources]\n[sources.url]\nfetch_at_answer = "false"\n')
-    with pytest.raises(FuxError, match="fetch_at_answer must be true or false"):
+    with pytest.raises(FoxxError, match="fetch_at_answer must be true or false"):
         load(tmp_path)
 
 
@@ -388,7 +388,7 @@ def test_fetch_at_answer_has_no_line_level_layer(tmp_path):
     would give one URL a policy the bundle's single recorded mode cannot
     express.
     """
-    from fux.acquire.urlsrc import UrlEntry
+    from foxx.acquire.urlsrc import UrlEntry
 
     assert not hasattr(UrlEntry, "fetch_at_answer")
 
@@ -397,7 +397,7 @@ def test_a_misspelled_fetch_at_answer_is_refused_by_name(tmp_path):
     """The whole point of the declared key list: a typo cannot restore the
     default silently, leaving a consumer believing they are offline."""
     _write(tmp_path, "[sources]\n[sources.url]\nfetch_at_anwser = false\n")
-    with pytest.raises(FuxError, match="not a fux.toml key"):
+    with pytest.raises(FoxxError, match="not a foxx.toml key"):
         load(tmp_path)
 
 
@@ -414,7 +414,7 @@ def test_sources_file_is_carried_onto_the_url_source(tmp_path):
 
 def test_sources_file_resolves_without_a_sources_url_table(tmp_path):
     """It names the manifest; `[sources.url]` is what turns fetching ON. A repo
-    with no `[sources.url]` still has a path — `fux add <URL>` needs one."""
+    with no `[sources.url]` still has a path — `foxx add <URL>` needs one."""
     _write(tmp_path, "[sources]\n")
     config = load(tmp_path)
     assert config.url is None
@@ -423,7 +423,7 @@ def test_sources_file_resolves_without_a_sources_url_table(tmp_path):
 
 def test_the_old_url_table_spelling_is_refused_by_name(tmp_path):
     _write(tmp_path, '[sources]\n[sources.url]\nurls_file = "x"\n')
-    with pytest.raises(FuxError, match=r"\[sources\.url\] urls_file is retired.*fux setup"):
+    with pytest.raises(FoxxError, match=r"\[sources\.url\] urls_file is retired.*foxx setup"):
         load(tmp_path)
 
 
@@ -447,12 +447,12 @@ def test_a_fetcher_gets_the_shared_keys_and_only_its_own(tmp_path):
     `http.py` refuse and `timeout_s` made `cdp.py` refuse. A repo using both
     could configure neither."""
     url = _two_level(tmp_path)
-    assert url.config_for(".fux/fetchers/http.py") == {"shared": 1, "timeout_s": 5.0}
-    assert url.config_for(".fux/fetchers/cdp.py") == {"shared": 1, "cdp_port": 9333}
+    assert url.config_for(".foxx/fetchers/http.py") == {"shared": 1, "timeout_s": 5.0}
+    assert url.config_for(".foxx/fetchers/cdp.py") == {"shared": 1, "cdp_port": 9333}
 
 
 def test_a_fetcher_with_no_table_of_its_own_still_gets_the_shared_keys(tmp_path):
-    assert _two_level(tmp_path).config_for(".fux/fetchers/wiki.py") == {"shared": 1}
+    assert _two_level(tmp_path).config_for(".foxx/fetchers/wiki.py") == {"shared": 1}
 
 
 def test_a_per_fetcher_value_wins_over_a_shared_one(tmp_path):
@@ -478,18 +478,18 @@ def test_only_the_TOP_level_is_namespaced(tmp_path):
     assert load(tmp_path).url.config_for("http.py") == {"nested": {"deep": [1, 2]}}
 
 
-def test_fux_still_reads_no_KEY_inside_the_table(tmp_path):
-    """The adapter cap holds. Fux matches a TABLE NAME against a filename it
+def test_foxx_still_reads_no_KEY_inside_the_table(tmp_path):
+    """The adapter cap holds. Foxx matches a TABLE NAME against a filename it
     already knows; it never declares or validates a key inside."""
-    from fux.config import KNOWN_KEYS
+    from foxx.config import KNOWN_KEYS
 
     assert not [k for k in KNOWN_KEYS if k.startswith("sources.url.config.")]
     _write(
         tmp_path,
         "[sources]\n[sources.url]\n"
-        "[sources.url.config.http]\nsomething_fux_never_heard_of = true\n",
+        "[sources.url.config.http]\nsomething_foxx_never_heard_of = true\n",
     )
-    assert load(tmp_path).url.config_for("http.py") == {"something_fux_never_heard_of": True}
+    assert load(tmp_path).url.config_for("http.py") == {"something_foxx_never_heard_of": True}
 
 
 def test_the_agents_value_is_the_templates_and_code_holds_none(tmp_path):
@@ -502,11 +502,11 @@ def test_the_agents_value_is_the_templates_and_code_holds_none(tmp_path):
     template states the full list, and an absent `[agents] install` is refused."""
     import dataclasses
 
-    from fux.config import KNOWN_AGENTS, Config
+    from foxx.config import KNOWN_AGENTS, Config
 
     assert Config.__dataclass_fields__["agents"].default is dataclasses.MISSING
     assert tuple(_template("agents", "install")) == KNOWN_AGENTS
     assert "codex" in KNOWN_AGENTS
     _full_config_without(tmp_path, "agents", "install")
-    with pytest.raises(FuxError, match=_missing("agents", "install")):
+    with pytest.raises(FoxxError, match=_missing("agents", "install")):
         load(tmp_path)

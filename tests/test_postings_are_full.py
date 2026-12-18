@@ -15,7 +15,7 @@ output). Two layers:
    of every document has its hash in that document's committed `terms`, with a
    non-zero tf. Extra terms are allowed (front-matter identity values, identifier
    families); a MISSING term is the pruning defect.
-2. **Runtime.** After `fux build`, every distinct term, asked as a one-word query on
+2. **Runtime.** After `foxx build`, every distinct term, asked as a one-word query on
    BOTH read paths (scan, and the accelerator), returns every document that
    carries it. A posting that exists in the shard but not in the derived plane is
    the same defect one layer down.
@@ -31,12 +31,12 @@ from __future__ import annotations
 from l12_fixtures import config_file
 import pytest
 
-from fux import store
-from fux.derive import build
-from fux.ingest.run import run
-from fux.query import run_query
-from fux.text.tokenize import tokenize, tokenize_pairs
-from fux.store import term_hash
+from foxx import store
+from foxx.derive import build
+from foxx.ingest.run import run
+from foxx.query import run_query
+from foxx.text.tokenize import tokenize, tokenize_pairs
+from foxx.store import term_hash
 from l12_fixtures import write_config, write_dirs
 
 DOCS = {
@@ -67,9 +67,9 @@ def _fields(rel: str, text: str) -> list[str]:
 @pytest.fixture(scope="module")
 def repo(tmp_path_factory):
     root = tmp_path_factory.mktemp("full-postings")
-    (root / ".fux" / "sources").mkdir(parents=True)
+    (root / ".foxx" / "sources").mkdir(parents=True)
     write_dirs(root, "docs\n")
-    (root / "fux.toml").write_text("[sources]\n", encoding="utf-8")
+    (root / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
     (config_file(root, "pii")).write_text("", encoding="utf-8")
     write_config(root)
     for rel, text in DOCS.items():

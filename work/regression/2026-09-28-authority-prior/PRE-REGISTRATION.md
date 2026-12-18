@@ -56,7 +56,7 @@ Arpit on 2026-09-28**: *"Rule A3 · S2 · L1"*.
 | the prior | the final score is multiplied by `1 + authority_weight · f`, where `[priority]` and `intent_weight` are applied | one multiplicative prior, as step 9's |
 | the key | **`[ranking] authority_weight`**, default **`0.0`**. At `0.0`, `Weighting` stays trivial, the counts are never read, and ranking is **byte-identical** to the engine before the key existed, asserted by a test | step 9's `0.0` precedent |
 | the bound | the accelerator's `maximum` includes the supremum `1 + authority_weight` ([SR-T1-ACCELERATOR](../../../records/0110_accelerator.md) veto 5); scan = accelerator asserted at every arm value | veto 5 binds whatever multiplier arrives next |
-| `fux lexical` | **never applies it** ([SR-CLI](../../../records/0101_cli-surface.md) decision 12) | the frozen baseline |
+| `foxx lexical` | **never applies it** ([SR-CLI](../../../records/0101_cli-surface.md) decision 12) | the frozen baseline |
 | `--why` | `authority` {authors, commits, factor} on a document it moves; **absent when off** | as `intent` is |
 | Node | `node/` reads the same two fields and applies it identically, in the same change | the differential law |
 
@@ -73,10 +73,10 @@ on top of steps 1, 4 and 9 as shipped.
 🔴 **One re-ingested copy, never the rung itself.** L1 puts two new fields on
 `M/`, so the rung's index must be rebuilt.
 
-1. `cp -a` the step-9 base copy (`fux-lab/arms/runs/ip-base/rung-01000`, rung
+1. `cp -a` the step-9 base copy (`foxx-lab/arms/runs/ip-base/rung-01000`, rung
    head `b73348d5`) to `arms/runs/au-base/rung-01000`.
 2. Set `intent_weight = 0.1`, as the `ip-0.1` arm did.
-3. Run `fux ingest --full` with the build's engine.
+3. Run `foxx ingest --full` with the build's engine.
 4. `cp -a` the base once per arm, and change only `authority_weight`.
 
 Every arm resolves all 125 questions against **one** index root at **one**
@@ -186,7 +186,7 @@ tagged and untagged; `hit@10` in both arms; and headroom from the baseline arm
 ## If it passes
 
 The first clearing value ships as the `[ranking] authority_weight` default, in
-the template `fux setup` writes. [SR-RANKING](../../../records/0111_ranking.md),
+the template `foxx setup` writes. [SR-RANKING](../../../records/0111_ranking.md),
 [SR-TUNE](../../../records/0135_tuning.md), [SR-INGEST](../../../records/0106_ingest.md)
 (the `M/` fields), [SR-ASK](../../../records/0103_ask.md) and
 [SR-NODE-SEARCH](../../../records/0153_node-search.md) are amended **in the same

@@ -41,7 +41,7 @@ reaches the scorer at all; folding three other priors in would measure their sum
 the five field weights stay where they ship.
 
 Usage:
-    python3 tools/quality-controls/anchor_probe.py --corpus <fux-lab>/corpora/golden \
+    python3 tools/quality-controls/anchor_probe.py --corpus <foxx-lab>/corpora/golden \
         --rungs rung-seed rung-01000 --rows evidence/anchor-rows.jsonl
 """
 
@@ -81,7 +81,7 @@ def anchor_inventory(rung: Path) -> dict:
     """
     docs = edges = bearing = 0
     kinds: dict[str, int] = {}
-    for shard in sorted((rung / ".fux" / "index").glob("*.jsonl")):
+    for shard in sorted((rung / ".foxx" / "index").glob("*.jsonl")):
         for line in shard.read_text(encoding="utf-8").splitlines():
             if not line.strip():
                 continue
@@ -105,11 +105,11 @@ def rank(rung: Path, question: str, weight: float, k: int) -> list[tuple[str, fl
     baseline's average would score a system nobody could ship. That is the M1
     pruning gate's recorded error and it is not repeated here.
     """
-    from fux.query.bm25f import Scoring, score_record
-    from fux.tune import load as _load_tune
+    from foxx.query.bm25f import Scoring, score_record
+    from foxx.tune import load as _load_tune
 
     DEFAULT_SCORING = _load_tune(Path('.'), enabled=False).scoring  # the template's (L12)
-    from fux.query.scan import query_term_hashes, scan_candidates
+    from foxx.query.scan import query_term_hashes, scan_candidates
 
     scoring = Scoring(
         k1=DEFAULT_SCORING.k1,

@@ -38,10 +38,10 @@ valuable judgement, but not the state of play.
 ### 🟢 2026-10-26 (latest) — INGEST GOES RUST; PYTHON KEPT AS THE FALLBACK (W-305 RULED)
 
 - **Arpit's direction (Cowork):** design the core engine to be built on Rust; the whole ingest path runs only in Rust and Python's ingest is replaced. That reverses W-268's F1 = S1 and F3 = P1, ruled the day before. F2 (Rust + PyO3, no consumer installs Rust) stands.
-- **Filed:** [proposal](proposals/rust-ingest-core.md) + **W-305**. One PyO3 module in a new `fux-native` platform-wheel distribution; incremental from day one; Python decoders called back, JSON ported (~39 % of fux's own corpus).
+- **Filed:** [proposal](proposals/rust-ingest-core.md) + **W-305**. One PyO3 module in a new `foxx-native` platform-wheel distribution; incremental from day one; Python decoders called back, JSON ported (~39 % of foxx's own corpus).
 - **New blocker no earlier doc named:** the shipped `pii.toml` template uses look-around and back-references, which Rust's `regex` crate cannot compile — fork R6.
-- **Ruled (Arpit, same session):** straight to Rust, incremental built in · **Python ingest KEPT as fallback and reference** (against the recommendation — so P1 stands and two engines are held equal) · text + JSON native · both analyzers held equal · `fancy-regex` · runtime build in Rust · new `fux-native`. [compare doc](compare/rust-ingest-core.compare.md).
-- **Order now:** Cowork files W-305's seven build steps, step 0 (Sonnet, measure on the Mac) first. Arpit's PyPI trusted publisher for `fux-native` is owed before the wheels step publishes.
+- **Ruled (Arpit, same session):** straight to Rust, incremental built in · **Python ingest KEPT as fallback and reference** (against the recommendation — so P1 stands and two engines are held equal) · text + JSON native · both analyzers held equal · `fancy-regex` · runtime build in Rust · new `foxx-native`. [compare doc](compare/rust-ingest-core.compare.md).
+- **Order now:** Cowork files W-305's seven build steps, step 0 (Sonnet, measure on the Mac) first. Arpit's PyPI trusted publisher for `foxx-native` is owed before the wheels step publishes.
 
 ### 🟢 2026-10-25 — W-300 RULED PASS; `scope = all` KEPT; THE RIGHT TEST IS W-303, THE RELEASE IS W-304
 
@@ -53,47 +53,47 @@ valuable judgement, but not the state of play.
 ### 🔴 2026-10-25 — THE INBOX DOCKET: ONE CLOSED, FOUR RULED; 4.1.1 IS THE NEXT RELEASE
 
 - **Ruled (Arpit, Cowork docket):** W-292 closed — the two SR-LAW-10 edits confirmed as built. W-293 step 6a → Claude Code merges the CI steps into the *current* workflow files (the 10-21 chat copies would delete W-292's `.mjs` check). W-289 → the release goes out as **4.1.1, no 5.0.0**. W-258 → §1 + §2 run when he has time; §3 parked as B-274. W-268 → S1 (incremental Python, then Rust) + P1 (Python fallback).
-- **Found:** the 14 plugin projects on PyPI pin `fux-core==4.1.1`, which is not on PyPI (latest 4.1.0) — they do not install until 4.1.1 is published.
-- **Order now:** W-293 (agent) → Claude Code folds CHANGELOG `[Unreleased]` into `[4.1.1]` → Arpit publishes 4.1.1 (brings `fux-decoder-json`). W-268's steps to file (Cowork).
+- **Found:** the 14 plugin projects on PyPI pin `foxx-core==4.1.1`, which is not on PyPI (latest 4.1.0) — they do not install until 4.1.1 is published.
+- **Order now:** W-293 (agent) → Claude Code folds CHANGELOG `[Unreleased]` into `[4.1.1]` → Arpit publishes 4.1.1 (brings `foxx-decoder-json`). W-268's steps to file (Cowork).
 
-### 🟢 2026-10-21 — WHAT FUX TOOK FROM CODELAW (W-293)
+### 🟢 2026-10-21 — WHAT FOXX TOOK FROM CODELAW (W-293)
 
 - **Asked (Arpit):** survey codelaw, then build the tiny fixes, the release safety, the text/design changes and a CI wheel cache.
 - **Built:** law gate, install smoke, withdrawal script, wheel cache (SR-WORK-RELEASE d17–20); one SR guard (`sr-guard.sh` → `tests/sr_lib.py`); `CLAUDE.md` carries one line per law and L11 whole (SR-LAW-0 d5).
 - **Standing:** a session acting on a law opens its record — `CLAUDE.md` no longer carries the text, except L11's. A release that half-publishes is withdrawn whole with `scripts/withdraw.sh`, by Arpit.
 
-### 🟢 2026-10-19 — THREE NEW SURFACES: `fux llms`, `fux lsp`, THE VS CODE EXTENSION (W-284 · W-285 · W-286)
+### 🟢 2026-10-19 — THREE NEW SURFACES: `foxx llms`, `foxx lsp`, THE VS CODE EXTENSION (W-284 · W-285 · W-286)
 
 - **Asked (Arpit):** llms.txt + llms-full.txt, and MCP + LSP for VS Code — research, file items, build, close, release.
-- **Built:** both verbs are Python, stdlib, reader layer, siblings of `fux mcp`; the extension is dependency-free (hand-rolled LSP client), one bundled file, a `.vsix` attached to the GitHub release — no Marketplace listing (needs Arpit's publisher). The forks and their reopen-triggers: [`editor-and-llms-surfaces.compare.md`](compare/editor-and-llms-surfaces.compare.md).
-- **Standing:** this repo's `llms.txt` / `llms-full.txt` are a generated view held by `tests/test_llms.py` — retitling a listed document or editing its `description:` means `fux ingest` then `just llms`.
+- **Built:** both verbs are Python, stdlib, reader layer, siblings of `foxx mcp`; the extension is dependency-free (hand-rolled LSP client), one bundled file, a `.vsix` attached to the GitHub release — no Marketplace listing (needs Arpit's publisher). The forks and their reopen-triggers: [`editor-and-llms-surfaces.compare.md`](compare/editor-and-llms-surfaces.compare.md).
+- **Standing:** this repo's `llms.txt` / `llms-full.txt` are a generated view held by `tests/test_llms.py` — retitling a listed document or editing its `description:` means `foxx ingest` then `just llms`.
 
 ### 🟢 2026-10-18 — 4.0.1 ON ALL SIX NAMES; W-282 AND W-283 CLOSED
 
-- fux is four PyPI packages (`fux-core`, `fux-reader`, `fux-writer`, `fux-engine`) and two npm names (`fux-engine`, `@fux-engine/reader`), all at 4.0.1, published by `publish.yml`. 4.0.0 was finished by hand-triggered single-job re-runs.
+- foxx is four PyPI packages (`foxx-core`, `foxx-reader`, `foxx-writer`, `foxx`) and two npm names (`foxx`, `@foxx/reader`), all at 4.0.1, published by `publish.yml`. 4.0.0 was finished by hand-triggered single-job re-runs.
 - **For the next new distribution:** PyPI keeps one pending publisher per identical config, and while one exists the minted token covers only that pending project; every project sharing a workflow must carry an identical publisher (environment included) or PyPI may mint a token for another's. Archived W-283 has the whole account.
 
 ### 🔴 2026-10-18 — v4.0.0 RELEASED: NPM LIVE, PYPI WAITS ON ARPIT'S REGISTRY STEPS (W-283)
 
-- npm `fux-engine` 4.0.0 is `latest`. PyPI refused the three new names (*"Non-user identities cannot create new projects"* — no pending publishers), so fux-engine 4.0.0 was **skipped by the guard** and PyPI's latest is an intact 3.0.1. `@fux-engine/reader`: no org yet.
+- npm `foxx` 4.0.0 is `latest`. PyPI refused the three new names (*"Non-user identities cannot create new projects"* — no pending publishers), so foxx 4.0.0 was **skipped by the guard** and PyPI's latest is an intact 3.0.1. `@foxx/reader`: no org yet.
 - **Next:** Arpit does W-283 steps 1–3; then `gh run rerun 39115990157 --failed` publishes the rest. Do **not** cut another release for it.
 
 ### 🔴 2026-10-18 — W-282 STEP 2: FOUR DISTRIBUTIONS FROM ONE TREE; THE RELEASE WAITS ON ARPIT (W-283)
 
-- **Built:** `fux-core` / `fux-reader` / `fux-writer` under `packages/`, the root as `fux-engine`; each wheel's files come from [the layer map](../records/README.md) via `packages/layer_hook.py`. `cli.py` is core and runs verbs by layer (`VERBS`); doctor is split by layer with one row order (`health.ROWS`). Step 1 is commit `1cce3ac4`; Step 2 is the commit after it.
-- **Departures, both deliberate:** `fux` ships in fux-core and `fux-merge-index` in fux-writer (not fux-engine); the Node bundle rides fux-writer only. One owning wheel per file, or an uninstall deletes another package's file.
+- **Built:** `foxx-core` / `foxx-reader` / `foxx-writer` under `packages/`, the root as `foxx`; each wheel's files come from [the layer map](../records/README.md) via `packages/layer_hook.py`. `cli.py` is core and runs verbs by layer (`VERBS`); doctor is split by layer with one row order (`health.ROWS`). Step 1 is commit `1cce3ac4`; Step 2 is the commit after it.
+- **Departures, both deliberate:** `foxx` ships in foxx-core and `foxx-merge-index` in foxx-writer (not foxx); the Node bundle rides foxx-writer only. One owning wheel per file, or an uninstall deletes another package's file.
 - **Evidence:** the engine's output is unchanged (worktree comparison, every query and `--help`); each wheel installs and works alone offline (`tests_e2e/test_role_packages.py`); all suites green.
-- 🔴 **Waits on Arpit — W-283 (closed — [SR-WORK-RELEASE](../records/0063_WORK-release.md) d15):** PyPI pending publishers for the three new names, the `@fux-engine` npm org, the first `@fux-engine/reader` publish, then *"release 4.0.0"*. **Until a release, the three PyPI names are unreserved** — a pending publisher reserves them.
-- ⚠ **Development install changed:** `pip install -e ".[dev]"` alone no longer resolves (fux-engine pins the role packages); use `uv sync --extra dev` or the four-package pip line in SR-WORK-RELEASE d15.
+- 🔴 **Waits on Arpit — W-283 (closed — [SR-WORK-RELEASE](../records/0063_WORK-release.md) d15):** PyPI pending publishers for the three new names, the `@foxx` npm org, the first `@foxx/reader` publish, then *"release 4.0.0"*. **Until a release, the three PyPI names are unreserved** — a pending publisher reserves them.
+- ⚠ **Development install changed:** `pip install -e ".[dev]"` alone no longer resolves (foxx pins the role packages); use `uv sync --extra dev` or the four-package pip line in SR-WORK-RELEASE d15.
 
 ### 🟢 2026-10-18 — W-282 STEP 1: READER AND WRITER NO LONGER IMPORT EACH OTHER
 
 - **Asked:** *"implement W282."* Step 1 (the untangle) is done in the working tree, **uncommitted** — Cowork's own W-282 filing was still staged in the same files, so Arpit commits.
-- **The map:** every file under `src/fux/` is core, reader, writer or engine — [`records/README.md` §The layer map](../records/README.md), held by `tests/test_package_layers.py` (it reads the map from the record and fails on any crossing; a planted reader→writer import fails it).
-- **The moves:** two new core packages — `text/` (analyzer, identifiers, stem, tokenize, mined, chunk) and `acquire/` (source lists, dir walk, decoder digest, URL fetch and state, refusals, freshness, source, PII, ingest ledger); `store/` gained the dirty set, last-cited file, write lock and the read halves of `correct`/`enrich`; `inspect_config.py` and `stdio.py` at the root; `Scoring`/`Proximity` into `tune.py`; `fux build` into `derive/`.
-- **Three guarded imports, listed in the record:** `fux.open` (lazy, PEP 562), the post-ingest runtime build, and `enrich --check`'s ranker. Each works where the other layer is installed and degrades by name where it is not.
+- **The map:** every file under `src/foxx/` is core, reader, writer or engine — [`records/README.md` §The layer map](../records/README.md), held by `tests/test_package_layers.py` (it reads the map from the record and fails on any crossing; a planted reader→writer import fails it).
+- **The moves:** two new core packages — `text/` (analyzer, identifiers, stem, tokenize, mined, chunk) and `acquire/` (source lists, dir walk, decoder digest, URL fetch and state, refusals, freshness, source, PII, ingest ledger); `store/` gained the dirty set, last-cited file, write lock and the read halves of `correct`/`enrich`; `inspect_config.py` and `stdio.py` at the root; `Scoring`/`Proximity` into `tune.py`; `foxx build` into `derive/`.
+- **Three guarded imports, listed in the record:** `foxx.open` (lazy, PEP 562), the post-ingest runtime build, and `enrich --check`'s ranker. Each works where the other layer is installed and degrades by name where it is not.
 - **Evidence:** 50/50 `ask`/`find`/`answer`/`lexical`/`graph --json` byte-identical on this repo's index (the final code run against the baseline's documents in a worktree). Units 7 164 pass; e2e 176; Node 241. The one red unit is the Node-twin working-tree check, which clears at commit.
-- **Next:** 🟢 W-282 Step 2, packaging (Sonnet) — and the item's "Carried into Step 2" list: the `-m fux.cli` relaunches, the doctor split, and verb placements that differ from the diagram.
+- **Next:** 🟢 W-282 Step 2, packaging (Sonnet) — and the item's "Carried into Step 2" list: the `-m foxx.cli` relaunches, the doctor split, and verb placements that differ from the diagram.
 
 ### 🟢 2026-10-18 — EVERY WORK ITEM SAYS WHO FILED IT AND WHO LAST UPDATED IT
 
@@ -105,40 +105,40 @@ valuable judgement, but not the state of play.
 
 ### 🔴 2026-10-18 — W-282 FILED: THE READER / WRITER / CORE PACKAGE SPLIT
 
-- **Arpit:** *"Research and put this in work item. We are going to build it out"* — index-stores §8: `fux-core`, `fux-reader` (Python + Node), `fux-writer` (Python only), `fux-engine` unchanged. Filed as W-282 (closed — [the layer map](../records/README.md), [SR-WORK-RELEASE](../records/0063_WORK-release.md) d15), 🔴; the database store stays B-272.
-- **Research changed the shape:** §8's *"the split already exists in the module tree"* is wrong — 86 reader→writer and 36 writer→reader imports. `derive/` is the reader's; `answer` needs decoders, fetchers and PII; PEP 420 clashes with `fux/__init__.py`; `@fux` on npm is another account's; the three PyPI names are free.
-- **Ruled later the same day:** F1 — SR-LAW-2 amended: *`fux-engine` is the one install; `fux-reader` and `fux-writer` are role packages*; CLAUDE.md regenerated. F4 — npm scope `@fux`, first package `@fux/fux-reader` (the registry shows `@fux` owned by npm user `fux`, not `aarya11`: Arpit to confirm before release). F3 parked by him as a blocker, the store kept in B-272.
-- **F2 ruled (a):** the reader's `answer` is exactly today's — refer included, same output, a test compares it with `fux-engine`.
-- **F4 re-ruled:** `@fux` is another person's npm user account (checked in his browser); the scope is **`@fux-engine`**, first package **`@fux-engine/reader`**.
-- **F3 ruled:** split first; index-stores.md is rewritten after it lands. Package names final: PyPI `fux-engine`, `fux-core`, `fux-reader`, `fux-writer`; npm `fux-engine`, `@fux-engine/reader`.
-- **Next:** 🟢 W-282 Step 1, the untangle behind a layer test (Claude Code, Opus). Arpit creates the `@fux-engine` npm org before Step 3.
+- **Arpit:** *"Research and put this in work item. We are going to build it out"* — index-stores §8: `foxx-core`, `foxx-reader` (Python + Node), `foxx-writer` (Python only), `foxx` unchanged. Filed as W-282 (closed — [the layer map](../records/README.md), [SR-WORK-RELEASE](../records/0063_WORK-release.md) d15), 🔴; the database store stays B-272.
+- **Research changed the shape:** §8's *"the split already exists in the module tree"* is wrong — 86 reader→writer and 36 writer→reader imports. `derive/` is the reader's; `answer` needs decoders, fetchers and PII; PEP 420 clashes with `foxx/__init__.py`; `@foxx` on npm is another account's; the three PyPI names are free.
+- **Ruled later the same day:** F1 — SR-LAW-2 amended: *`foxx` is the one install; `foxx-reader` and `foxx-writer` are role packages*; CLAUDE.md regenerated. F4 — npm scope `@foxx`, first package `@foxx/foxx-reader` (the registry shows `@foxx` owned by npm user `foxx`, not `aarya11`: Arpit to confirm before release). F3 parked by him as a blocker, the store kept in B-272.
+- **F2 ruled (a):** the reader's `answer` is exactly today's — refer included, same output, a test compares it with `foxx`.
+- **F4 re-ruled:** `@foxx` is another person's npm user account (checked in his browser); the scope is **`@foxx`**, first package **`@foxx/reader`**.
+- **F3 ruled:** split first; index-stores.md is rewritten after it lands. Package names final: PyPI `foxx`, `foxx-core`, `foxx-reader`, `foxx-writer`; npm `foxx`, `@foxx/reader`.
+- **Next:** 🟢 W-282 Step 1, the untangle behind a layer test (Claude Code, Opus). Arpit creates the `@foxx` npm org before Step 3.
 
 ### 🔴 2026-10-13 — W-278 CAPTURED: EVERY GATE PASS, LATENCY +49.5 ms; ARPIT SCORES
 
 - **Arpit, in this session:** *own-match only* — a section is scored as a short document only if one of the query's terms is in its **own** body or heading; a match through the parent's title/path/ctx alone gains nothing (SR-SECTIONS d5).
-- **Built `08ef6293`** (Claude Code, Opus 5.5): `rank._section_gain` + `rank.mjs` = the third form; `section_weight` ∈ [0, 1] (`_fraction`); `sec_*` stats gone (`fux.runtime.v11`).
+- **Built `08ef6293`** (Claude Code, Opus 5.5): `rank._section_gain` + `rank.mjs` = the third form; `section_weight` ∈ [0, 1] (`_fraction`); `sec_*` stats gone (`foxx.runtime.v11`).
 - 🔴 **Latency was the hard part.** A byte-pattern read of the committed section plane still **failed, +190 ms** (25 MB of section shards is as big as the document plane). **The scan now reads sections from the derived plane when the runtime is fresh**, the committed plane otherwise (SR-SECTIONS d7): **+68.6 ms, PASS** at gen-5 `rung-10000`. Cost, named in d7: on the default path the scan and the accelerator share their section source.
 - **Bar frozen `2ac82d3b`**: L13 defaults on `set-7-claude`, decided `sw-1.0`, `sw-0.5` reported; G0/G1/G3/G4, G5 descriptive. Node: `isFresh` moved to `derive/fresh.mjs`, because the bundle refuses the cycle.
-- **Captured:** gen-6 ladder rebuilt (8/8 frozen; gen 5 at `fux-lab/corpora/golden-gen5/`; rung-10000 stalled 12 h on gpg commit signing → [W-281](open/W-281-capture-harness-speed.md)). G0/G1/G3/G4 PASS; latency +49.5 ms; rank 1 moved on **7 of 165** at `sw-1.0`, all incoming ~2 000-token manuals (G5). Seven moves cap the slice's wins at 7, so a FAIL: no gain is live.
+- **Captured:** gen-6 ladder rebuilt (8/8 frozen; gen 5 at `foxx-lab/corpora/golden-gen5/`; rung-10000 stalled 12 h on gpg commit signing → [W-281](open/W-281-capture-harness-speed.md)). G0/G1/G3/G4 PASS; latency +49.5 ms; rank 1 moved on **7 of 165** at `sw-1.0`, all incoming ~2 000-token manuals (G5). Seven moves cap the slice's wins at 7, so a FAIL: no gain is live.
 - **Next:** 🔴 Arpit `just golden-score work/regression/2026-10-13-section-term-v3` → a session that did **not** capture runs `decide.py` (this one built engine, bar, ladder and capture).
 
 
-### 🟢 2026-10-13 — W-279 CLOSED: THE REGISTER IS `fux.register.v2`, AND `fux register [--json]` PRINTS IT FROM THE INDEX
+### 🟢 2026-10-13 — W-279 CLOSED: THE REGISTER IS `foxx.register.v2`, AND `foxx register [--json]` PRINTS IT FROM THE INDEX
 
 - Built as filed: SR-INGEST d22 rewritten in place (22c the three doctor states, 22d the verb), SR-CLI decision 18, `constants.toml [register]`; `register.py` renders v2 and reads by header (`v2` · `old` · `missing`), keeps a key it does not know and refuses one it does not state; a URL row's decoder and `fetch=` come from the committed list, so an offline and a networked ingest write the same bytes; the merge driver keeps both header lines; the X-ray, explorer and facts read the v2 row. This repository re-ingested (2 371 rows, 606 `archived=true`).
 - **Judgement worth keeping:** three readers of the register were missed by a grep for `import register` and found by the suite — grep for the call (`register.read(`), not the import. The whole index plane was committed with the register, so the two agree at HEAD; the other session's in-flight regression folder was left out.
 - **Open:** the section-split tail key (`sections=<n>` or per-section line starts) is Arpit's pick and lands with W-273 phase 2 — W-273's item file carries it; nothing on the inbox because nothing waits on it yet.
 
-### 🟢 2026-10-13 — W-266 RULED: THE REGISTER BECOMES S1 + `fux register --json` → W-279
+### 🟢 2026-10-13 — W-266 RULED: THE REGISTER BECOMES S1 + `foxx register --json` → W-279
 
 - Research in chat on this repo's 2 363-row register: two constant columns, two decoder grammars, a positional reader, no format marker, `archived=true` missing, and SR-INGEST d22 naming a column (`outcome`) the file never carried. Alternatives to TSV weighed (sources grammar — breaks on paths with spaces; JSONL; TOML/YAML; Markdown/CSV; an indented tree; two files; no file).
-- **Arpit:** *"s1 + fux register --json"* — one committed human file (`# fux.register.v2`, `loc` ⇥ `sha` ⇥ `decoder` ⇥ `k=v` tail), the machine's view a derived verb. [W-279](../archive/open/W-279-register-v2.md) filed 🟢 (Opus); W-266 archived. A section-split tail key is his pending pick, after W-273 phase 2.
+- **Arpit:** *"s1 + foxx register --json"* — one committed human file (`# foxx.register.v2`, `loc` ⇥ `sha` ⇥ `decoder` ⇥ `k=v` tail), the machine's view a derived verb. [W-279](../archive/open/W-279-register-v2.md) filed 🟢 (Opus); W-266 archived. A section-split tail key is his pending pick, after W-273 phase 2.
 - **Owed:** `git rm work/open/W-266-register-structure.md`.
 
 ### 🟢 2026-10-11 — THE GREEN ITEMS: W-276 ✓ · W-274 ✓
 
-- **W-276:** the post-commit hook had re-indexed nothing since 2026-10-04: a pyenv shim passed `command -v fux` and exited 127. Hooks now pin the interpreter that installed them and print one line whenever they cannot run. `fux doctor` → `git hooks`. **After moving or rebuilding the venv, run `fux hooks --install`.** The merge driver is still resolved on PATH, and SR-MAINTENANCE d3a names that gap.
-- **W-274:** `fux.toml [index] section_records`, **off by default** (SR-SECTIONS d11). Any section experiment must set it `true` **and** run `fux ingest --full`, because `section_weight > 0` with it off is a hard error. A lab arm built before today has no key and must gain it, or `fux doctor --fix` writes `false`.
+- **W-276:** the post-commit hook had re-indexed nothing since 2026-10-04: a pyenv shim passed `command -v foxx` and exited 127. Hooks now pin the interpreter that installed them and print one line whenever they cannot run. `foxx doctor` → `git hooks`. **After moving or rebuilding the venv, run `foxx hooks --install`.** The merge driver is still resolved on PATH, and SR-MAINTENANCE d3a names that gap.
+- **W-274:** `foxx.toml [index] section_records`, **off by default** (SR-SECTIONS d11). Any section experiment must set it `true` **and** run `foxx ingest --full`, because `section_weight > 0` with it off is a hard error. A lab arm built before today has no key and must gain it, or `foxx doctor --fix` writes `false`.
 - **Owed by someone:** Cowork's W-270 closure is uncommitted, including its `git rm work/open/W-270-section-retest-set-6.md`.
 
 ### 🔴 2026-10-11 — SECTIONS RULED: THE MAX FORM (W-278) ON RE-AMENDED DATA (W-277); W-270 CLOSED
@@ -169,7 +169,7 @@ valuable judgement, but not the state of play.
 
 - Arpit's ruling after W-236's FAIL: try the gain-only term. **SR-SECTIONS d5 amended**, the bar **frozen** ([pre-registration](regression/2026-10-10-section-gain-only/PRE-REGISTRATION.md)), **built** on both readers on branch `claude/gracious-galileo-aqrg8b`, unmerged.
 - A sectionless document now gains exactly zero (unit-tested on scan and accelerator); G3 tests the same on the rung.
-- **Next:** capture needs `fux-lab` on Arpit's machine; then 🔴 he scores; a non-capturing session decides. A PASS still waits on the 8.0× size ruling before any merge.
+- **Next:** capture needs `foxx-lab` on Arpit's machine; then 🔴 he scores; a non-capturing session decides. A PASS still waits on the 8.0× size ruling before any merge.
 
 ### 🔴 2026-10-10 — W-236 CLOSED: SECTION RECORDS FAIL (DRIFT), PARKED
 
@@ -181,7 +181,7 @@ valuable judgement, but not the state of play.
 
 - The full rung (5,620 questions, 837 refused first pass) hit the pre-registered placebo STOP. **Arpit: *"go with the recommended approach."*** [Amendment 1](regression/2026-10-10-enriched-rung/AMENDMENT.md) (`79bc22ea`): `placebo.py --per-line`, and the rung accepted as authored without the skill (stated on every verdict). `decide.py` and `tilt.py` were frozen in the same commit.
 - **Captured** on `a07f9329`: G0–G3 pass; `none` = the 2026-10-09 capture 90/90 ([report](regression/2026-10-10-enriched-rung/report.md)). **In flight:** 🔴 Arpit scores. Then a session that did NOT capture decides.
-- **Lesson:** `fux-lab` has no fux-enrich skill, so a blind author cannot follow it ([ANALYSIS §2](regression/2026-10-10-enriched-rung/ANALYSIS.md)).
+- **Lesson:** `foxx-lab` has no foxx-enrich skill, so a blind author cannot follow it ([ANALYSIS §2](regression/2026-10-10-enriched-rung/ANALYSIS.md)).
 
 ### 🔴 2026-10-10 — W-236 BUILT, GATED, CAPTURED: ARPIT SCORES
 
@@ -221,16 +221,16 @@ valuable judgement, but not the state of play.
 - **Closed:** W-261 (every component record owns a file; strong rule gated), W-262 (all six W-251 rulings, incl. `find --no-archived` and the breaking library payload change).
 - **W-240:** the ladder is rebuilt on 94 seeds ([run](regression/2026-10-05-ladder-gen4-rebuild/report.md)); **gen-3 numbers are not comparable**. Next: phase-5 baseline of `set-5-claude` by a session that did not rebuild, then Arpit scores.
 - **To Arpit:** W-264 (the 6 s was a regression, fixed; a cache would save ≤ 1 s — retire?), W-228 (`misfit_floor` off PROVISIONAL?).
-- **Released as 3.0.0-alpha.11** (Arpit: *"commit everything and publish a new version"*), with Cowork's eleven redrawn diagrams. Next agent item: W-250 (`fux hooks` here).
+- **Released as 3.0.0-alpha.11** (Arpit: *"commit everything and publish a new version"*), with Cowork's eleven redrawn diagrams. Next agent item: W-250 (`foxx hooks` here).
 
 ### 🟢 2026-10-05 — ELEVEN GREEN ITEMS BUILT OR MEASURED; THE OPUS REVIEW SENT SR-RS d12 BACK
 
 - Arpit (Claude Code): *"implement everything that is green one after the other till the closure."* Each item went to a subagent on the model its file names; this session reviewed every diff, re-ran the three suites, and closed it by path.
-- **Closed:** W-253 (3.0 clean-ups), W-254 (frontmatter is its own passage), W-255 (PII ReDoS linter + `doctor` timing), W-245 (~40 stale record sentences), W-247 (CLI renders `fux.api`'s payload, 537/537 byte-identical), W-248 (enrich reads the decoder queue — B-270: queued enrichment reaches no index), W-249 (resident index for `mcp`/`serve`, keyed on stamp + shard stats), W-246 (22 gates), W-252 (Node arm PASS 0/801 on lab rungs), W-256 (loopback PASS; two results → W-260). **W-259** built and measured (the read NULL at 9.5 %; one-build-per-process 1.575× → W-243 step 1 STOP); its closure waits on the concurrent session's staged queue.
+- **Closed:** W-253 (3.0 clean-ups), W-254 (frontmatter is its own passage), W-255 (PII ReDoS linter + `doctor` timing), W-245 (~40 stale record sentences), W-247 (CLI renders `foxx.api`'s payload, 537/537 byte-identical), W-248 (enrich reads the decoder queue — B-270: queued enrichment reaches no index), W-249 (resident index for `mcp`/`serve`, keyed on stamp + shard stats), W-246 (22 gates), W-252 (Node arm PASS 0/801 on lab rungs), W-256 (loopback PASS; two results → W-260). **W-259** built and measured (the read NULL at 9.5 %; one-build-per-process 1.575× → W-243 step 1 STOP); its closure waits on the concurrent session's staged queue.
 - **The Opus review of W-251 §4:** every line applied except **#15, SR-RS d12 — returned to §3**: the narrowing Arpit declined in person; a fired reopen-trigger does not say who closes the question.
 - **Gates added this session:** `sr-owns.py --write` and `gen-components.py --write` refuse over untracked files (the third and fourth occurrence of one class, SR-WORK-OWNERSHIP d13b); an `inspect` hash-seed tie fixed (L4).
 - **Findings for Arpit:** B-270 (enrichment for unreadable docs), B-271 (SR-LAWS d7's withdrawn phrase — a Law record), the lab's committed rungs are index v5 and refused by this engine (every run used migrated copies), and `redact` costs 6 s of a 10 s delta at rung-10000 against W-239's 0.97 s (W-260 §2).
-- **Left:** W-250 (`fux hooks` here) — **deliberately not run while another session has 128 `.fux/index` shards staged**: its post-commit hook spawns a detached re-index that would race that work.
+- **Left:** W-250 (`foxx hooks` here) — **deliberately not run while another session has 128 `.foxx/index` shards staged**: its post-commit hook spawns a detached re-index that would race that work.
 
 ### 🔴 2026-10-04 — W-251 RULED BY DELEGATION: 13 OF 24 FORKS SETTLED, 3 IN PART, 10 LEFT THAT ARE HIS; SIX ITEMS FILED
 
@@ -243,14 +243,14 @@ valuable judgement, but not the state of play.
 ### 🔴 2026-10-03 — THE BACKLOG AUDIT: 100 ROWS CLOSED BY EVIDENCE, 7 ITEMS FILED, 24 FORKS TO ARPIT
 
 - Arpit asked (Cowork): *"Review open work and backlog. Ratify whatever you can … create proposal documents with ratified or recommended approach. Create a compare if needed."* Four parallel audits read every `B-nnn` against its citation; the ruling session re-read a sample of each.
-- **Queue:** W-225 🟢 (the W-228 hold was stale — its code landed 2026-09-28); **W-244 ruled by delegation** — prune at the `!`-exclude, fix the walking tests, no number reclassified; a second walk-shaped instance (this session's `du`) declared. **Filed:** W-245 (stale record sentences), W-246 (16 tests + 5 doctor rows), W-247 (renderer split), W-248 (enrich reads the queue), W-249 (resident index), W-250 (`fux hooks` here), W-252 (Node arm pre-registration 2); **W-251** is the inbox row — 24 forks, a recommendation each.
+- **Queue:** W-225 🟢 (the W-228 hold was stale — its code landed 2026-09-28); **W-244 ruled by delegation** — prune at the `!`-exclude, fix the walking tests, no number reclassified; a second walk-shaped instance (this session's `du`) declared. **Filed:** W-245 (stale record sentences), W-246 (16 tests + 5 doctor rows), W-247 (renderer split), W-248 (enrich reads the queue), W-249 (resident index), W-250 (`foxx hooks` here), W-252 (Node arm pre-registration 2); **W-251** is the inbox row — 24 forks, a recommendation each.
 - **Backlog:** 218 → 129 rows. Three compare docs (`cli-library-parity`, `consumer-template-refresh`, `query-side-lens`) and one proposal (`measurement-plan-2026-10`). `ranking-tuning` marked `graduated`.
 - **Next:** Arpit — W-251 §3 line by line, prompt 13 (W-228); agents — any 🟢 (W-242 closed in a concurrent session the same evening).
 
 ### 🔴 2026-09-30 — W-168 STEP 8 AND W-237 CAPTURED FOR ARPIT; W-236 PART A DESIGNED
 
 - **W-168 step 8** (authority prior) and **W-237** (RM3, grounded-gated) are built off at `0.0` in both readers, and five arms of each are captured on `set-4-claude`, not scored ([step 8](regression/2026-09-28-authority-prior/report.md) · [W-237](regression/2026-09-30-rm3-grounded/report.md)).
-- ⚠ **The index format is now `fux.index.v6`** (step 8's two `M/` counts): every v5 index needs `fux ingest --full`, including ladder rungs. It is unreleased.
+- ⚠ **The index format is now `foxx.index.v6`** (step 8's two `M/` counts): every v5 index needs `foxx ingest --full`, including ladder rungs. It is unreleased.
 - **W-236 Part A:** [SR-SECTIONS](../records/0161_sections.md) proposed; section records would roughly **double the index** (+98.4 % at rung-10000). Part B waits on W-240.
 - **Next:** 🔴 Arpit's two `just golden-score` runs; then a non-capturing session decides each (step 8 still needs its `decide.py`).
 
@@ -280,8 +280,8 @@ valuable judgement, but not the state of play.
 
 ### 🟢 2026-09-28 — W-233 SHIPPED: IDENTIFIER FAMILIES, MEASURED PASS
 
-- `.fux/identifiers.toml` families add one canonical term per match on both readers, so `RF 118`, `rf118` and `RF–118` are `rf-118`. [SR-IDENTIFIERS](../records/0160_identifiers.md) holds the design; the [verdict](regression/2026-09-28-identifier-families/VERDICT.md) is net +25 / +88 / +105 with 0 broken, and an empty file is byte-identical.
-- It is a new required file (L12): `fux doctor --fix` writes it, so the next release's CHANGELOG carries it under Breaking.
+- `.foxx/identifiers.toml` families add one canonical term per match on both readers, so `RF 118`, `rf118` and `RF–118` are `rf-118`. [SR-IDENTIFIERS](../records/0160_identifiers.md) holds the design; the [verdict](regression/2026-09-28-identifier-families/VERDICT.md) is net +25 / +88 / +105 with 0 broken, and an empty file is byte-identical.
+- It is a new required file (L12): `foxx doctor --fix` writes it, so the next release's CHANGELOG carries it under Breaking.
 - **Next:** nothing on W-233. The document-side ID shapes wait for the next generation of test data.
 
 ### 🟢 2026-09-28 — W-168 STEP 9 SHIPPED: `intent_weight = 0.1`
@@ -325,15 +325,15 @@ valuable judgement, but not the state of play.
 
 ### 🟢 2026-09-28 — W-229, W-228 AND W-231 LANDED; W-230 IS A FRESH SESSION'S
 
-- **W-229** (`9a4d3d3f`): every `fux inspect` lens has an Index-tab card; `/inspect/diff`; a parity test.
+- **W-229** (`9a4d3d3f`): every `foxx inspect` lens has an Index-tab card; `/inspect/diff`; a parity test.
 - **W-228** (`79e564bb`): the `families` lens. DoD 11 (golden seed families + a rung) waits on W-230.
 - **W-231** (`cc1aef52`): law **L1** — a retired SR is archived; ex-SR-LAW-5 moved to `archive/records/`.
 - **W-230 / W-227:** Arpit ruled the traversal hook is `100644` (never fired live since W-223); a FRESH session commits the exec bit, a `100755` gate, the uncommitted hardening, and runs the live probe. **Until then no session runs a recursive walk that can reach `work/`.**
 - **W-225 stage 5** is next for agents: 1 206 scanner sites (inline 524, module 427, param 88, class 75, path 53, get 39) across 150 files — a multi-session refactor with byte-equality gates.
 
-### 🟢 2026-09-28 — W-225 STAGE 4c: `.fux/inspect.toml`; STAGES 1–4 DONE
+### 🟢 2026-09-28 — W-225 STAGE 4c: `.foxx/inspect.toml`; STAGES 1–4 DONE
 
-- Nineteen inspect/explorer values now in `.fux/inspect.toml` ([SR-INSPECT](../records/0156_inspect.md) decision 23); no value moved.
+- Nineteen inspect/explorer values now in `.foxx/inspect.toml` ([SR-INSPECT](../records/0156_inspect.md) decision 23); no value moved.
 - **Next:** W-227 hardening (ruled 2026-09-27), then W-225 stage 5 (R7 numerals → `constants.toml`).
 
 ### 🟢 2026-09-27 — W-225 STAGE 4a: DECODER CAPS IN `formats.toml`; THE FILE IS REQUIRED
@@ -343,9 +343,9 @@ valuable judgement, but not the state of play.
 - **4b landed too:** `refusals.toml [scan]` holds the two scan bounds; the file stays optional ([SR-REFUSAL](../records/0146_refusals.md) decision 9a).
 - **Next:** 4c `inspect.toml` waits on the Words session.
 
-### 🟢 2026-09-27 — W-225 STAGE 3b: `fux.toml` IS STRICT; W-226 CLOSED; 🔴 W-227 DECLARED
+### 🟢 2026-09-27 — W-225 STAGE 3b: `foxx.toml` IS STRICT; W-226 CLOSED; 🔴 W-227 DECLARED
 
-- **`fux.toml`** now requires every key; `[sources.url]` stays optional as a table (absence = fetch nothing) and `doctor --fix` never adds it. [SR-CONFIG](../records/0113_config.md) decision 17. 120/120 outputs byte-identical.
+- **`foxx.toml`** now requires every key; `[sources.url]` stays optional as a table (absence = fetch nothing) and `doctor --fix` never adds it. [SR-CONFIG](../records/0113_config.md) decision 17. 120/120 outputs byte-identical.
 - **Four behaviour changes** await Arpit's review in [the compare doc](compare/l12-classify.compare.md) §"Where the build departed".
 - 🔴 **[W-227](../archive/open/W-227-l11-breach-2026-09-27.md)**: an L11 traversal (recursive grep with `work` as a root; nothing printed) that the W-223 guard did not stop. Arpit rules the cost and whether a session may harden the guard.
 - **Next:** W-225 stage 4. W-168's phase-5 run of `set-4-claude`, by a session other than W-227's.
@@ -387,7 +387,7 @@ valuable judgement, but not the state of play.
   Shipped per §If it passes, in one change: the default on both engines, SR-TUNE
   17/17a, SR-RANKING 12c–12d, SR-INGEST 17e, L4 byte-identity, four surfaces,
   and the CHANGELOG.
-- ⚠ **Upgrade divergence:** a repo that ran `fux setup` keeps `0.0`, and that
+- ⚠ **Upgrade divergence:** a repo that ran `foxx setup` keeps `0.0`, and that
   includes this one. `--no-tune` no longer turns anchor off.
 - **Next:** step 4's pre-registration (abbreviations).
 
@@ -424,9 +424,9 @@ valuable judgement, but not the state of play.
 ### 🔴 2026-09-24 — W-220 SHIPPED, W-215 CLOSED; W-168 waits on one endpoint ruling (Claude Code, Opus)
 
 - ✅ **W-220 is built and closed** ([archive](../archive/open/W-220-index-xray.md)):
-  - `fux inspect` gained per-document facts, title probes (the new headline),
+  - `foxx inspect` gained per-document facts, title probes (the new headline),
     identity / segments / chunks / triage, and `--diff`;
-  - `fux serve` has Ask · Documents · Index tabs, computed on the fly.
+  - `foxx serve` has Ask · Documents · Index tabs, computed on the fly.
   - Records: SR-INSPECT decisions 17–22 and SR-SERVE decision 15.
   - ⚠ **No lever it found is applied.** Shared titles (526 docs here), word-cut
     passages (16 202) and page chrome are each a future item, measured on golden
@@ -472,7 +472,7 @@ valuable judgement, but not the state of play.
    is a **published signal, not a refusal**, `answerable` is `band != none`
    again, and the band, the floor and `failed: ["separation"]` are all still
    emitted so a consumer can implement the old abstention itself.
-   🔴 **So fux abstains only when nothing scored at all — the W-48/W-176 gap is
+   🔴 **So foxx abstains only when nothing scored at all — the W-48/W-176 gap is
    open again, knowingly**, and **any filed number that counted abstentions
    describes the pre-2026-09-22 semantics.** If you are looking for where to
    improve the engine it is still here and not in BM25F, and the nearest
@@ -487,7 +487,7 @@ valuable judgement, but not the state of play.
    **No agent runs those three or touches the state file.** `just golden-state`
    is safe for anyone. ⚠ **The tree may be unlocked when you arrive**: check, and
    if it is, `.claude/settings.json` is modified and **must not be committed**.
-5. ⚠ **`fux serve` exists** — a local page that renders `ask --json --why` and
+5. ⚠ **`foxx serve` exists** — a local page that renders `ask --json --why` and
    computes nothing ([SR-SERVE](../records/0158_serve.md)). And **`--why` now
    carries per-term `contribution` and `rerank_uplift`**, so
    `score = Σcontribution × uplift × multiplier` is printed rather than inferred.
@@ -505,7 +505,7 @@ valuable judgement, but not the state of play.
    W-205 part 2 family (a) merged on Arpit's 2026-09-21 ruling: `-`, `.` and `/`
    are identifier separators exactly as `_` was, so a token carries its whole
    form beside its parts. **Any index written before today is refused by name**
-   — `fux ingest --full` is the migration. It shipped on **correctness**, not on
+   — `foxx ingest --full` is the migration. It shipped on **correctness**, not on
    a number: the [VERDICT](regression/2026-09-21-identifier-analyzer/VERDICT.md)
    is INCONCLUSIVE and stays so, and **no document may cite its nets as a
    ranking win**. [SR-RANKING](../records/0111_ranking.md) decision 9 carries the
@@ -515,7 +515,7 @@ valuable judgement, but not the state of play.
 2. 🔴 **A gate built against one field of a header is a gate against one bug.**
    `test_own_index_is_current_format.py` was written on 2026-09-21 for exactly
    the class *"the engine moved and the committed index did not"*, checked
-   `_format` **only**, and stayed green on 2026-09-22 while `fux ask` on this
+   `_format` **only**, and stayed green on 2026-09-22 while `foxx ask` on this
    repository refused its own index on `analyzer`. It now parametrises over every
    field of `HEADER`. **Third occurrence of that class.**
 3. ⚠ **Writing prose that names the sealed-key directory goes through
@@ -555,7 +555,7 @@ moved.** W-206: **compare 24 → 8, proposals 17 → 10**. Sixteen and six went 
 1. 🔴 **Archiving a doc can break a frozen verdict three directories away**, and
    **`test_doc_links` cannot see it** — `work/regression/**` is frozen-by-law
    and exempt. **Only the whole suite catches it.** Twice in two sessions now.
-2. ⚠ **`src/fux/decode/*.py` are VERSIONED.** A docstring edit bumps the
+2. ⚠ **`src/foxx/decode/*.py` are VERSIONED.** A docstring edit bumps the
    decoder's version and invalidates carry-forward for every document of that
    type in every repo. `csv.py` keeps a stale link on purpose.
 3. ⚠ **`work/DOC-REGISTRY.md` rule 1 forbids a row pointing into `archive/`**,
@@ -582,7 +582,7 @@ moved.** W-206: **compare 24 → 8, proposals 17 → 10**. Sixteen and six went 
    fails to parse. A host map lives in `[sources.url.routes]`; a fetcher may
    claim hosts with `ROUTES`, **read with `ast` and never imported**. **Two
    patterns matching one host is a hard error**, never a guessed order.
-   ⚠ **`fux hooks` must be re-run on any repo whose merge driver was registered
+   ⚠ **`foxx hooks` must be re-run on any repo whose merge driver was registered
    before today** — the driver takes `%P` now, and an old registration will
    refuse the new committed `REGISTER` rather than merge it.
 3. 🔴 **There are THREE identifier defects, not two.** W-202's fixture found the
@@ -596,7 +596,7 @@ moved.** W-206: **compare 24 → 8, proposals 17 → 10**. Sixteen and six went 
 4. ⚠ **A spec's own claims about the tree are claims.** Four of W-199's were
    wrong and every one was caught by a test rather than by review — the register
    conflicting on merge, the `outcome` column that could not survive its own L4
-   rule, `fux add` re-routing an existing pin, and a doctor detail that crashes a
+   rule, `foxx add` re-routing an existing pin, and a doctor detail that crashes a
    Windows console. **Read a definition of done as a hypothesis.**
 
 ⚠ **Superseded 2026-09-22 — W-205 is CLOSED**, both parts; see §1's head. The
@@ -625,7 +625,7 @@ they are not.**
 **Four things a session arriving cold most needs from that run:**
 
 1. 🔴 **A rung directory can silently override the engine's ranker.** Every rung
-   held `b = 0.75` in its own `.fux/tune.toml`, written by `fux setup` on
+   held `b = 0.75` in its own `.foxx/tune.toml`, written by `foxx setup` on
    2026-09-12 — **W-144's upgrade trap, observed in the wild.** Phase A set all
    eight to HEAD's measured `0.15` and said so before the first call. **Check
    the corpus's `tune.toml`, never the engine default, before claiming what a
@@ -649,7 +649,7 @@ they are not.**
 
 **Immediate next step: W-204 phase B** — read phase A's ✅ banner in the item
 first; it lists three things B inherits, including that the `v1.0.0` and
-`v2.0.1` arms **require** the `fux.toml` key HEAD refuses, so the arms cannot
+`v2.0.1` arms **require** the `foxx.toml` key HEAD refuses, so the arms cannot
 share one.
 
 ### 🔴 THE QUEUE HAS NO GREEN ROWS LEFT (2026-09-20)
@@ -668,9 +668,9 @@ require.
 
 **Three things a new session most needs to know from that work:**
 
-1. 🔴 **`fux.index` is `v4` and law `ex-L5` is RETIRED.** `meta` and `title_h` no
+1. 🔴 **`foxx.index` is `v4` and law `ex-L5` is RETIRED.** `meta` and `title_h` no
    longer exist; a URL record carries a plain `title` and `phrases` like any
-   other. **A v3 index is refused by name** — `fux ingest` then `fux build`.
+   other. **A v3 index is refused by name** — `foxx ingest` then `foxx build`.
    The ACL-mismatch leak ex-L5 closed is an **accepted, documented exposure**
    ([ex-SR-LAW-5](../archive/records/0007_LAW-5-hashed-meta.md), superseded). **Ten live
    laws, twelve numbers.**
@@ -727,12 +727,12 @@ number.**
 - ⚠ **`key_version 1` carries no difficulty band**, so prompt 6E step 7 is
   unsatisfiable — [W-195 → W-204](regression/2026-09-22-golden-final-score/FINAL-SCORE.md). **The band is
   computed from the key by Arpit or Codex, never by a Claude session**, and never
-  from `type` or from fux's own results.
+  from `type` or from foxx's own results.
 
 ### 3.0.0-alpha.0 is MERGED and RELEASED — the branch is gone (2026-09-17, Claude Code)
 
 - **`release/3.0.0-alpha.0` is merged into `main`** as `92922855`
-  (PR [#48](https://github.com/arpitarya/fux/pull/48), 81 commits, 1 007 files)
+  (PR [#48](https://github.com/arpitarya/foxx/pull/48), 81 commits, 1 007 files)
   and **published**: tag `v3.0.0-alpha.0`, PyPI `3.0.0a0`, npm
   `3.0.0-alpha.0` under tag **`alpha`**. `latest` stays at `2.0.1` on both
   registries, which is what a pre-release is for. **Two sections below are
@@ -750,15 +750,15 @@ number.**
   that lives at npmjs.com rather than in this tree held. The `2.0.0` and
   `2.0.1` staging backlog it warned about is also gone.
 - 🔴 **A two-strikes candidate turned out not to be a defect at all.** npm's
-  `"bin[fux]" script name fux.mjs was invalid and removed` warning has now
-  fired on three releases — but the registry carries `{"fux": "fux.mjs"}` on
-  `2.0.1` and `3.0.0-alpha.0` alike, and `npm install` links a `fux` binary
-  that runs. **npm normalised `./fux.mjs`; it never removed the entry.** Two
+  `"bin[foxx]" script name foxx.mjs was invalid and removed` warning has now
+  fired on three releases — but the registry carries `{"foxx": "foxx.mjs"}` on
+  `2.0.1` and `3.0.0-alpha.0` alike, and `npm install` links a `foxx` binary
+  that runs. **npm normalised `./foxx.mjs`; it never removed the entry.** Two
   sessions had recorded it as a defect from the log line alone. **Check the
   artefact, not the warning** — and dropping the `./` in `node/package.json`
   would silence it, which this session deliberately did not do mid-release.
-- **Verified black-box, not from CI:** `fux --version` → `fux 3.0.0-alpha.0`;
-  `fux update` → `invalid choice: 'update'` (the headline break); the npm
+- **Verified black-box, not from CI:** `foxx --version` → `foxx 3.0.0-alpha.0`;
+  `foxx update` → `invalid choice: 'update'` (the headline break); the npm
   tarball is the four-file bundle with **no `src/`**, which is
   [L10](../records/0012_LAW-10-bundled-output.md) holding at the registry.
 
@@ -773,17 +773,17 @@ number.**
   `inverse`, `placebo`, `verbose` **and `dump`**. Range `{0.4→0.3→0.2→0.15}`,
   descending, first-that-clears, and every other step: **unchanged**. Next is a
   **re-frozen** `PRE-REGISTRATION.md` in a new `<date>-b-sweep-2/` stating the
-  reclassification's reason, then the run in `fux-lab`. Step 1 (`verbose`) is ✅.
+  reclassification's reason, then the run in `foxx-lab`. Step 1 (`verbose`) is ✅.
 - **W-193 ruled — option 1, leave `2` to argparse.** SR-CLI decision 5 is amended
-  to *fux produces `0`, `1`, `130`; argparse produces `2` for a usage error before
+  to *foxx produces `0`, `1`, `130`; argparse produces `2` for a usage error before
   the boundary*, and the **strict-mode reservation on `2` is retired**. CHANGELOG
-  must name the `fux update` → `fux ingest` rename **and** the `2` a consumer will
+  must name the `foxx update` → `foxx ingest` rename **and** the `2` a consumer will
   see, so a pipeline can tell a rename from an outage. No `src/` change expected;
   if one is needed, stop and re-inbox.
 - Nothing in the queue waits on Arpit. The next gate is **W-136 phase 5** — prompt
   5 (run both sets), then scoring in a chat Arpit attends.
 
-### The `fux.toml` audit — and a config table that was unusable for months (2026-09-14, Cowork)
+### The `foxx.toml` audit — and a config table that was unusable for months (2026-09-14, Cowork)
 
 - **`[sources] urls_file`** now sits beside `dirs_file`; `[sources.url]
   urls_file` is refused by name. The move makes an always-true separation
@@ -801,11 +801,11 @@ number.**
   shared level plus `[sources.url.config.<fetcher stem>]`, with the scaffolded
   sub-tables **derived from the fetchers by `ast`** (never executed — `cdp.py`
   carries network code).
-- **The adapter cap is intact and the distinction is exact:** fux matches a
+- **The adapter cap is intact and the distinction is exact:** foxx matches a
   **table name** against a filename it already knows (`fetch=<name>`'s own
   rule). It still declares no key inside, and a test asserts that.
-- **`.env`/environment beat `fux.toml`** for every `cdp.py` key
-  (`FUX_CDP_PORT`, …). `fux.toml` is committed; one port pins every clone.
+- **`.env`/environment beat `foxx.toml`** for every `cdp.py` key
+  (`FOXX_CDP_PORT`, …). `foxx.toml` is committed; one port pins every clone.
 - ⚠ **`Config.agents` defaulted to three vendors of four.** Dead and wrong —
   the worse half, because a stale default reads as authority.
 - ⚠ **Contract change:** a `dict` at the top of `[sources.url.config]` no
@@ -814,7 +814,7 @@ number.**
 ### `fetch_at_answer` — the never-fetch mode now has a selector, W-174 SHIPPED (2026-09-14, Cowork)
 
 - **`[sources.url] fetch_at_answer`**, bool, default `true`. `false` pins every
-  `url:` citation to `.fux/acquired/` at answer time: no fetcher loaded, no
+  `url:` citation to `.foxx/acquired/` at answer time: no fetcher loaded, no
   `connect()`, no socket, verdict `as-ingested`. Built, tested (12 unit + 3
   e2e), eight records amended, W-174 archived. **Not committed** — see the
   concurrency note below.
@@ -831,17 +831,17 @@ number.**
   of decision 15's table and states all three.
 - **Two wrong sentences were found by reading the records under the code.**
   SR-ACQUIRED claimed `update=never keep=true` meant *"no socket opens"* — never
-  true. The `fux-config` guide told agents unknown `fux.toml` keys were
+  true. The `foxx-config` guide told agents unknown `foxx.toml` keys were
   *"silently ignored"* — wrong since SR-CONFIG decision 14. Both corrected here.
 - **Node is settled and owes nothing:** it never fetches (W-107 R6), so it has
   always behaved as `fetch_at_answer = false`; under `false` the two readers'
   `url:` verdicts converge exactly.
-- **Three follow-on rulings by Arpit, same day, on the scaffolded `fux.toml`:**
+- **Three follow-on rulings by Arpit, same day, on the scaffolded `foxx.toml`:**
   `fetch_at_answer` and `update` are written **live with their defaults** (they
   had both been commented), and the starter is now a real template file,
-  `src/fux/templates/fux.toml.txt`, read like `pii.toml.txt` and the fetchers.
+  `src/foxx/templates/foxx.toml.txt`, read like `pii.toml.txt` and the fetchers.
 - 🔴 **The live-keys ruling generalises, and the rule is worth carrying:** a
-  `fux.toml` key whose **value domain is closed and small** — `meta`,
+  `foxx.toml` key whose **value domain is closed and small** — `meta`,
   `update`, `fetch_at_answer` — is written out with its default, because the
   written line is the complete menu and nobody greps a record for a flag they
   do not know exists. A key whose default is a **number that may rise** —
@@ -864,7 +864,7 @@ number.**
 
 ### The backlog was swept: four new 🟢 items, three stale sentences fixed (2026-09-14, Cowork)
 
-- **W-163** (eight `fux doctor` rows), **W-164** (four small gates), **W-165**
+- **W-163** (eight `foxx doctor` rows), **W-164** (four small gates), **W-165**
   (three CLI honesty fixes), **W-166** (carry-forward invalidation) — all
   promoted from `BACKLOG.md`, all 🟢 `agent`, each with a handoff. **Six 🟢
   items now sit in the queue with W-160 and W-162**; nothing agent-side is
@@ -882,19 +882,19 @@ released.** Kept as the plan it was — what it says about *what was intended*
 is still true; what it says about the live state is not.
 
 - **Branch `release/3.0.0-alpha.0`** off `main`. **The version is NOT bumped** —
-  `src/fux/__init__.py` and the three Node sites move together under
+  `src/foxx/__init__.py` and the three Node sites move together under
   `check-version-parity.py`, and that is Claude Code's first commit on the branch.
 - **Ratified by Arpit, filed as accepted:** [ask-graph-expansion](../archive/compare/ask-graph-expansion.compare.md)
-  — `fux lexical` and `fux graph --seed` are atoms, `ask` = their composition,
+  — `foxx lexical` and `foxx graph --seed` are atoms, `ask` = their composition,
   a *boosted* tier and a labelled *related* tier, `answer` reads `ask`, Node
   gains the graph plane → **W-160** (atoms, 🟢) and **W-161** (the composed
-  `ask`, 🔴 blocked on W-156). [fux-correct](../archive/compare/fux-correct.compare.md) —
+  `ask`, 🔴 blocked on W-156). [foxx-correct](../archive/compare/fux-correct.compare.md) —
   a human question line on the enrichment file, rare `--pin`, eval row, guide
   skill + agent steering → **W-162** (🟢).
 - **Proposed, not ruled:** [abstention-gates](compare/abstention-gates.compare.md)
   (which gates; **the shape is ruled**: a gate chain, every signal returned,
   `output.toml` decides visibility), [search-improvements-v3](proposals/search-improvements-v3.md)
-  (ten ideas, each graduates alone), [fux-inspect](../archive/proposals/fux-inspect.md).
+  (ten ideas, each graduates alone), [foxx-inspect](../archive/proposals/fux-inspect.md).
 - **Standing constraint on all of it:** every ranking change lands behind
   **W-156** and needs golden questions that exercise it (SR-RS d23). Link-
   dependent and unanswerable questions in the key are **Codex's hands**.
@@ -936,7 +936,7 @@ law did not.**
 🔴 **Two findings this session produced that nobody asked for:**
 
 1. **The abstention shape, fourth occurrence, first instrument that names the
-   missing term.** Both fux versions answered **10 of 10** planted
+   missing term.** Both foxx versions answered **10 of 10** planted
    unanswerables, `band: "partial"`, `answerable: true`, with the absent word in
    `missing` — one at `coverage: 0.0009`. Still not adjudicated; *does `weak`
    imply `answerable: false`?* is in `BLOCKED.json`.
@@ -1008,7 +1008,7 @@ full definition of done and is 🟢 for Claude Code.
   `git log -S "supersedes:"` is empty across the playground's whole history.
 - 🔴 **The open question is bigger than the knob:** will anyone ever write
   `supersedes:`? If not, the concept wants re-examining, perhaps behind a
-  `fux link --supersedes` verb. Separate item, Arpit's call.
+  `foxx link --supersedes` verb. Separate item, Arpit's call.
 - ⚠ **A `grep -r` across `work/` matched the golden answer key.** Path only —
   no question or answer text. Exclude `work/golden` from every recursive search.
 
@@ -1029,7 +1029,7 @@ full definition of done and is 🟢 for Claude Code.
 
 ### `owns` carries a content hash, and SR-LAW-10 is 0011 (2026-09-13, Cowork)
 
-- **`owns: [src/fux/query/rank.py@d95543ea8d13]`** on every record.
+- **`owns: [src/foxx/query/rank.py@d95543ea8d13]`** on every record.
   `scripts/sr-owns.py --write` stamps it, **then** `sr-hash.py --write` — the
   order matters, because stamping a claim changes the record.
   [SR-WORK-OWNERSHIP](../records/0054_WORK-ownership.md) decision 13.
@@ -1133,11 +1133,11 @@ decision 11.
 - **What did NOT move:** `archive/` (untouched, links dangle by design),
   `archive/v0.26-docs/adr/` (frozen, keeps `ADR-NNNN`), `work/regression/`,
   the sealed `work/golden/` data, and WORKLOG history.
-- ⚠ **`.fux/index/` is stale until a re-ingest** — every indexed path changed.
+- ⚠ **`.foxx/index/` is stale until a re-ingest** — every indexed path changed.
 - ⚠ **Three lessons, all caught only by running the suites.** A substring rename
   is not a rename (`docs/adr` matched the fixture `docs/adr-storage.md`, 17 files
   corrupted); reversing a bad rename by suffix is worse than the bad rename (it
-  wrote a SyntaxError into `src/fux/enrich.py`) — **rebuild from HEAD through one
+  wrote a SyntaxError into `src/foxx/enrich.py`) — **rebuild from HEAD through one
   canonical transform instead**; and a comment-only change to a twinned module
   trips `test_node_twins`, which is correct, so the twins gained the record their
   Python half already cites, **from the ownership table**.
@@ -1170,12 +1170,12 @@ indirectly dependent on a date gate carries 🟣.**
 ### The consumer gets no source — BUILT and CLOSED (2026-09-12, Claude Code)
 
 ✅ **W-149 is closed and [L10](../records/0012_LAW-10-bundled-output.md) is
-satisfied.** What a consumer's `.fux/node/` holds is **one generated `fux.mjs`**
+satisfied.** What a consumer's `.foxx/node/` holds is **one generated `foxx.mjs`**
 plus `package.json`, `mcp-tools.json` and a README (shape A), or a **workspace
 manifest alone** (shape C); the bundler is
-[`src/fux/store/nodebundle.py`](../src/fux/store/nodebundle.py), the wheel gets
-it from [`packages/layer_hook.py`](../packages/layer_hook.py) (fux-writer's wheel since W-282), npm gets the same artefact from
-one build in `publish.yml`, and `fux setup` **prunes** whatever an older engine
+[`src/foxx/store/nodebundle.py`](../src/foxx/store/nodebundle.py), the wheel gets
+it from [`packages/layer_hook.py`](../packages/layer_hook.py) (foxx-writer's wheel since W-282), npm gets the same artefact from
+one build in `publish.yml`, and `foxx setup` **prunes** whatever an older engine
 left behind. Outcome and evidence: [`IMPLEMENTATION.md`](IMPLEMENTATION.md).
 
 **The two things a next session should carry from it, neither of them code:**
@@ -1197,17 +1197,17 @@ makes the shape make sense.
 
 ### The rulings, as they were made (2026-09-12, Cowork)
 
-**Arpit, 2026-09-12, two rulings in one exchange.** A consumer's `.fux/node/`
+**Arpit, 2026-09-12, two rulings in one exchange.** A consumer's `.foxx/node/`
 carries **no `src/` tree** — it gets bundled executable code, run by `npx` or by
-adding `.fux` as a monorepo workspace. And the load-bearing half: **the bundling
-happens when fux publishes, never on the consumer's machine** — one artefact,
+adding `.foxx` as a monorepo workspace. And the load-bearing half: **the bundling
+happens when foxx publishes, never on the consumer's machine** — one artefact,
 shipped inside both the PyPI wheel and the npm tarball.
 
 **Why that second sentence settles rather than forces three collisions:**
 
 - `node/README.md`'s *"no build step — a build step is a dependency"* survives,
-  narrowed to **the consumer's end**. Fux's release has a bundler; the person
-  running `fux setup` does not.
+  narrowed to **the consumer's end**. Foxx's release has a bundler; the person
+  running `foxx setup` does not.
 - The offline promise — *"a clone with nothing installed still answers"*, which
   [SR-NODE-SEARCH](../records/0153_node-search.md) decision 2 leans on —
   survives under shape A.
@@ -1222,8 +1222,8 @@ the old tree on the version difference (`node_modules/` excepted, because in
 shape C that holds the installed reader).
 
 ✅ **Third ruling, same exchange: the monorepo is AUTO-DETECTED and wired up** —
-`.fux/node` added to the consumer's workspace list, `fux-engine@<version>`
-declared in `.fux/node/package.json`. **Built 2026-09-12** — detection is
+`.foxx/node` added to the consumer's workspace list, `foxx@<version>`
+declared in `.foxx/node/package.json`. **Built 2026-09-12** — detection is
 `setup.py::detect_workspace`, and the manifest edit is a format-preserving
 splice that lives in `setup.py` so `ensure_layout` structurally cannot reach it.
 
@@ -1232,7 +1232,7 @@ precedent** — worth knowing, because the wrong version of this rule is easy to
 inherit. [SR-FETCHER](../records/0117_fetcher.md) decision 5 and W-86 fork E
 govern **ingest**, where detection makes the *index* a function of the
 environment and [L4](../records/0006_LAW-4-deterministic.md) forbids it.
-**`fux setup`'s scaffolding is not the index.** Neither precedent reached this,
+**`foxx setup`'s scaffolding is not the index.** Neither precedent reached this,
 and the ruling trades away nothing a law protects.
 
 ✅ **MEASURED the same day** —
@@ -1240,38 +1240,38 @@ and the ruling trades away nothing a law protects.
 four throwaway monorepos, one per package manager, two arms each.
 
 🔴 **The hazard this was gated on was WRONG, and that is the lesson worth
-keeping.** It predicted dot-directory globbing would break a `.fux/node`
+keeping.** It predicted dot-directory globbing would break a `.foxx/node`
 workspace. **All four accept it when declared** — pnpm says so itself
 (`Scope: all 3 workspace projects` against `all 2` on the control). A hazard
 written from plausibility budgeted a session's caution against nothing; **the
 two real findings only appeared because it was probed rather than reasoned
 about:**
 
-1. **`packages/*` picks `.fux/node` up in NONE of the four.** An existing
-   monorepo does not acquire the reader by having workspaces, so `fux setup`
+1. **`packages/*` picks `.foxx/node` up in NONE of the four.** An existing
+   monorepo does not acquire the reader by having workspaces, so `foxx setup`
    writing the entry is required — Arpit's *"set it up as well"* is the
    decision, not a courtesy.
-2. **npm and yarn hoist the `fux` bin to the workspace root; pnpm and bun do
-   not.** So `.fux/fux` becomes a **three-rung resolver** and is the only entry
-   point correct in every shape. Documenting `node_modules/.bin/fux` would be
+2. **npm and yarn hoist the `foxx` bin to the workspace root; pnpm and bun do
+   not.** So `.foxx/foxx` becomes a **three-rung resolver** and is the only entry
+   point correct in every shape. Documenting `node_modules/.bin/foxx` would be
    right for half the ecosystem.
 
 ✅ **Yarn Berry is MEASURED — the owed second probe is filed**
 ([`2026-09-12-yarn-berry-probe`](regression/2026-09-12-yarn-berry-probe/report.md),
-Yarn 4.1.0). `.fux/node` links in Berry too, so the dot path is fine in **five
+Yarn 4.1.0). `.foxx/node` links in Berry too, so the dot path is fine in **five
 of five** managers; the boundary is the **linker**. `nodeLinker: node-modules`
-hoists the `fux` bin to the workspace root — rung 3, shape C works. **PnP has no
+hoists the `foxx` bin to the workspace root — rung 3, shape C works. **PnP has no
 `node_modules` at all, and PnP is Berry's default**, so an unset key must be
-read as PnP or fux would wire a workspace nothing can resolve.
+read as PnP or foxx would wire a workspace nothing can resolve.
 
 ⚠ **And still true:** `ensure_node_reader` runs at the head of **every** ingest
-via `ensure_layout` ([SR-DOTFUX](../records/0102_fux-directory.md)), so the
+via `ensure_layout` ([SR-DOTFOXX](../records/0102_foxx-directory.md)), so the
 manifest edit belongs to `setup` alone or a no-op ingest starts rewriting a file
-fux does not own.
+foxx does not own.
 
 ✅ **The records were AHEAD of the code for one day, and the markers are now
 flipped.** SR-NODE-SEARCH decisions 13-16 said **RULED / NOT BUILT**; they say
-BUILT, in the change that built them, along with SR-DOTFUX's three rows,
+BUILT, in the change that built them, along with SR-DOTFOXX's three rows,
 SR-LAW-10's decision 8, SR-DOCTOR's `node reader` row,
 SR-T1-ACCELERATOR's decision 14 (five surfaces → six) and notes in
 SR-ACQUIRED and SR-PII. ⚠ **The exposure `643305b` recorded stands as a
@@ -1292,7 +1292,7 @@ surfaces.** [SR-NODE-SEARCH](../records/0153_node-search.md) is
 🔴 **The headline is not the tune fix. It is what the tune fix exposed.**
 
 The previous session found that the differential arm's Python side called
-`scan.ask` while `fux find` calls `run_query`, so **both readers were ignoring
+`scan.ask` while `foxx find` calls `run_query`, so **both readers were ignoring
 the same files**. Closing that meant building `config/{toml,tune,output}.mjs`
 and `query/rerank.mjs` — 90 of 174 discordant on this repo went to 0 of 199,
 and both golden rungs are 0 of 775.
@@ -1304,8 +1304,8 @@ nothing else**. Four more surfaces had been transcribed and never checked, and
 | surface | what was wrong |
 |---|---|
 | `explain` · `graph` · `path` | different key names in all three; Node ran its own breadth-first walk where Python runs a PPR-lite expansion |
-| `mcp` | handlers read `args.id` where the schema advertises `path` — **every conformant client got an empty result reported as success, in a package already on npm**; `fux_search` returned no `confidence` |
-| `fux.api` | **a Python defect**: ranked without its own tune file (`graph plane` 6.392573 against the CLI's 8.310345) |
+| `mcp` | handlers read `args.id` where the schema advertises `path` — **every conformant client got an empty result reported as success, in a package already on npm**; `foxx_search` returned no `confidence` |
+| `foxx.api` | **a Python defect**: ranked without its own tune file (`graph plane` 6.392573 against the CLI's 8.310345) |
 | `answer` | cited `path:L20-L28` **into text the index never held** — Python decodes a document before chunking and Node has no decoders |
 
 **What a next session should take from this**, because it generalises past
@@ -1333,7 +1333,7 @@ nothing else**. Four more surfaces had been transcribed and never checked, and
 ⚠ **Four obligations did NOT close** and are
 W-148 (closed 2026-09-15), `lane: arpit`: CI cannot
 reach a golden corpus (three routes, none chosen), Node's latency has no
-instrument (`fux-benchmark` unbuilt), `log-probe.yml` has never run, and
+instrument (`foxx-benchmark` unbuilt), `log-probe.yml` has never run, and
 SR-API's renderer split is staged. **Two are his calls.**
 
 ⚠ **Nothing claims `N5 passes`** — one machine, Node 24, and PRE-REG-NODE-2 §2
@@ -1407,28 +1407,28 @@ ordering that covers the first five. **Phase 4 covers five rungs, not eight.**
 
 ---
 
-### Fux has a second reader, and an importable Python surface (2026-09-12, Claude Code)
+### Foxx has a second reader, and an importable Python surface (2026-09-12, Claude Code)
 
 **W-107 Phases 1a-4 landed.** `node/` reads an index Python wrote — 36 files,
-no dependencies, no build step — and `from fux import open` makes the read
+no dependencies, no build step — and `from foxx import open` makes the read
 verbs importable. Both are recorded:
 [SR-NODE-SEARCH](../records/0153_node-search.md) and
 [SR-API](../records/0154_api.md).
 
 **The shape to carry forward, in four sentences.**
 
-1. **`.fux/node/` is the FOURTH `.fux/` shape** — committed, engine-owned, and
+1. **`.foxx/node/` is the FOURTH `.foxx/` shape** — committed, engine-owned, and
    **overwritten on a version difference**, not write-if-missing
-   ([SR-DOTFUX](../records/0102_fux-directory.md) decision 6a). Nobody edits
+   ([SR-DOTFOXX](../records/0102_foxx-directory.md) decision 6a). Nobody edits
    a vendored reader; a stale one is a wrong answer.
-2. **`ensure_layout` writes it, so every `fux ingest` does** — which is why the
+2. **`ensure_layout` writes it, so every `foxx ingest` does** — which is why the
    overwrite is conditional on the version: a committed directory must produce
    a no-op diff on a no-op run.
 3. **The wheel carries `node/` by hatchling `force-include`, file by file.**
-   There is no second copy in `src/fux/templates/`. ⚠ **It does not surface in
-   an editable install**, so `fuxdir._node_source()` falls back to the
+   There is no second copy in `src/foxx/templates/`. ⚠ **It does not surface in
+   an editable install**, so `foxxdir._node_source()` falls back to the
    checkout's `node/`.
-4. **Node enforces the `.fux/pii.toml` gate** (O1, Arpit 2026-09-12). A reader
+4. **Node enforces the `.foxx/pii.toml` gate** (O1, Arpit 2026-09-12). A reader
    that answered where the CLI refuses is a divergence in the product.
 
 🔴 **The one thing to read before touching N4.** Node's scan measures **p95
@@ -1453,7 +1453,7 @@ running the thing in a scratch clone and a clean venv, not by reading it.**
 thirteen record/code disagreements.** What a successor needs, in order of how
 much it would cost to rediscover:
 
-1. 🔴 **`fux-playground` is gone as an instrument, and its replacement does not
+1. 🔴 **`foxx-playground` is gone as an instrument, and its replacement does not
    exist yet.** W-138 rewrote ~40 artifacts to SR-WORK-ENVIRONMENTS. The honest state: the golden
    ladder is the only quality instrument, **its questions carry no rank
    contract**, so `recall@k`, W-97's veto leg and the differential law's graded
@@ -1466,12 +1466,12 @@ much it would cost to rediscover:
    fails outright. That is deliberate: the veto's own `grep` cannot tell naming
    from reading, and half the remaining mentions are measured provenance that
    `forward only` protects.
-3. **The benchmark is being rebuilt to SR-WORK-ENVIRONMENTS's shape in `~/my_programs/fux-benchmark`** —
+3. **The benchmark is being rebuilt to SR-WORK-ENVIRONMENTS's shape in `~/my_programs/foxx-benchmark`** —
    its own generator (`bin/gen_corpus.py`, deterministic, verified byte-identical
    from a clean tree), seven **nested, hardlinked** corpora 100 → 10 000 of
    ~1 000-line documents, a 60-query fixed set **with no answer key**, and
    `bin/bench.py prepare | nullcontrol | latency | rankdiff | file`. **Arm A is
-   `fux-engine==1.0.0` from PyPI; arm B is the live tree, editable.**
+   `foxx==1.0.0` from PyPI; arm B is the live tree, editable.**
 4. ⚠ **W-140's thirteen record/code disagreements are closed, and the split is
    the lesson: SEVEN were the record's fault and SIX were the code's.** Anyone
    assuming *"the code is right, fix the docs"* would have been wrong half the
@@ -1483,12 +1483,12 @@ much it would cost to rediscover:
    reproduced. Row 19's first diagnosis was wrong and cost two sessions. **Do
    not guess it.**
 6. ✅ **W-147 is RULED (2026-09-13, Arpit): the journal has TWO consent
-   surfaces and both stay** — `fux answer --journal` and a committed
+   surfaces and both stay** — `foxx answer --journal` and a committed
    `[cli.answer] journal = true`. *"I need the flag as well as output TOML
    configuration."* A committed line is more reviewable than a typed flag: git,
    code review, no terminal to watch. **`tune.toml` is refused as the home**
    (ranking file, not a journalling file) and **always-on-by-default is still
-   refused** — an opt-in somebody committed is not a default fux picked.
+   refused** — an opt-in somebody committed is not a default foxx picked.
    SR-PROVENANCE decision 10 and SR-OUTPUT decision 22 are both amended, and
    `journal` is now a **declared exception** to SR-OUTPUT decision 2's boundary
    rule rather than an instance of it. **SHIPPED the same day** — both surfaces
@@ -1497,8 +1497,8 @@ much it would cost to rediscover:
    [`archive/open/`](../archive/open/W-147-the-journal-consent-surface.md)).
 7. ⚠ **A renumber repoints the records and forgets the tree — twice now**
    (2026-09-11, 2026-09-13). The second left ~300 dead `NNNN_slug.md`
-   citations: 40 in `src/fux/` docstrings, 24 in the agent skills, 11 in
-   `tests/`, 5 in the decoders `fux setup` writes into a consumer's repo. **CI
+   citations: 40 in `src/foxx/` docstrings, 24 in the agent skills, 11 in
+   `tests/`, 5 in the decoders `foxx setup` writes into a consumer's repo. **CI
    was green through both.** All repointed 2026-09-13 and now gated by
    `tests/test_record_paths_resolve.py` ([SR-WORK-OWNERSHIP](../records/0054_WORK-ownership.md)
    decision 15). 🔴 **`work/regression/` is FROZEN and must never be
@@ -1534,8 +1534,8 @@ much it would cost to rediscover:
    and do not wait on W-145. **When a question can be posed against a
    declaration rather than a judgement, pose it that way** — it is the difference
    between a result today and a result after someone else's quota returns.
-5. ⚠ **Name your endpoint.** The document plane (`fux ask`'s ranked list) and the
-   passage plane (`fux answer`) disagree about supersession. A sweep that does
+5. ⚠ **Name your endpoint.** The document plane (`foxx ask`'s ranked list) and the
+   passage plane (`foxx answer`) disagree about supersession. A sweep that does
    not say which it measures averages two different things.
 6. ⚠ **Two controls turned out to test the wrong mechanism, and that is the
    session's most transferable finding.** W-142's heading control: turning the
@@ -1552,7 +1552,7 @@ much it would cost to rediscover:
 ### The sealed golden benchmark is real test data now — five frozen rungs (2026-09-12, Claude Code)
 
 **W-136 phases 2 and 4 are done to rung 1 000.** `work/golden/ladder/` carries
-the manifests; the corpora live in `~/my_programs/fux-lab/corpora/golden/`, one
+the manifests; the corpora live in `~/my_programs/foxx-lab/corpora/golden/`, one
 self-contained git repo per rung with its own committed index.
 
 **Why this matters more than the numbers it produced.** Before this, every
@@ -1579,7 +1579,7 @@ the counts are read back out of the built index, not asserted from the sources.
    contaminated. That is the one measurement this ladder produces that nobody
    has to caveat.
 4. ⚠ **Name your endpoint before you sweep `superseded_weight`.** The document
-   plane inverts a declared pair about half the time; `fux answer` recovers the
+   plane inverts a declared pair about half the time; `foxx answer` recovers the
    same question. They are different answers to different questions and averaging
    them measures neither.
 5. ⚠ **`rung-seed` saturates** — with only seed documents present, every top-1 is
@@ -1606,7 +1606,7 @@ touches; none of them is waiting on a sweep:
 
 1. **The paper's §4 keyspace does not exist.** `L/ P/ D/ V/ E/ M/` in a
    content-addressed MST, BIC postings, MPH+EF, 32-byte vectors -- none of it
-   shipped. What exists is `.fux/index/{00..ff}.jsonl`, flat and doc-major.
+   shipped. What exists is `.foxx/index/{00..ff}.jsonl`, flat and doc-major.
    **Nothing at the point of reading says so.** The new detailed diagram says
    it; the paper still does not.
 2. **SR-RANKING §1's diagram shows the pre-W-111 two-key sort**
@@ -1615,7 +1615,7 @@ touches; none of them is waiting on a sweep:
 3. **SR-REFER decision 6 still says "the verdict is four-state"** while a later
    decision in the same record adds `as-ingested` (shipped 2026-09-01).
    `Confidence.verified`'s docstring carries the same omission.
-4. **SR-DOTFUX's Mermaid says `sources/ -- dirs - urls - types`** while its own
+4. **SR-DOTFOXX's Mermaid says `sources/ -- dirs - urls - types`** while its own
    ASCII twin says `formats.toml`. The two halves of a diagram whose stated rule
    is *update both, always, together* have drifted.
 
@@ -1633,19 +1633,19 @@ shipped features in it, which is exactly the failure this rule exists to stop.
 
 ### Positioning is settled, and the proposal's own framing was the defect (2026-09-12, Cowork)
 
-**What fux is, in the words that shipped:** *A search index for your written
+**What foxx is, in the words that shipped:** *A search index for your written
 knowledge — decisions, runbooks, specs, wiki pages — committed to git and read
 by agents.*
 
 - **Do not reintroduce *code*, *codebase*, or *organization* into the pitch.**
   All three are struck, by Arpit, on the record.
-  - *code* — fux's corpus is written knowledge; a repository is one place it can
-    live, **not what fux is about**. Even the fix *"the documents around your
+  - *code* — foxx's corpus is written knowledge; a repository is one place it can
+    live, **not what foxx is about**. Even the fix *"the documents around your
     code"* was rejected: it keeps code as the reference point, which is the same
     misfiling in a quieter voice.
   - *organization* — *"I want even people who are not part of an organization to
     use it as well."* Second person covers a solo user and a company at once.
-- **The counterweight has exactly two homes**, deliberately: the last *Why fux*
+- **The counterweight has exactly two homes**, deliberately: the last *Why foxx*
   bullet in `README.md` (**It indexes documents, not code**) and the
   **Documents, not code** glossary entry. It is not in the tagline and not in
   the lede — a denial in the opening sentence keeps the association alive.
@@ -1695,7 +1695,7 @@ by agents.*
 - **Both 🔴 are gone**: no `url:` citation had *ever* been verified live (the refer plane rejected the fetcher contract's tuple and fell back to honest-looking verdicts), and a frontmatter `title:` carried PII into the committed index while the body beside it read `[PII:email]`. Twelve rows closed in nine commits; **6 code rows and all 13 record/code disagreements remain**.
 - 🔴 **The pattern worth carrying:** the defects that survived longest were the ones whose failure mode *looked like a working feature* — a fallback verdict, a true status report, a true summary of the wrong selection, a number stamped into every receipt and read by nothing. **A test that asserts an outcome cannot see these; only a test that asserts the mechanism can.**
 - ⚠ **I was wrong once and the record says so.** Row 19's first gate blamed a background re-index; the test was actually asserting `ver == 2`, a count of re-index passes, not a property of the merge. Two sessions suspected the merge driver because the failing assertion sat under it.
-- **Row 8 moved to W-122** rather than being fixed: unknown-`fux.toml`-key rejection needs a key set, which is W-122's gate R-2, and a second hand-written set is the duplicate that item exists to remove.
+- **Row 8 moved to W-122** rather than being fixed: unknown-`foxx.toml`-key rejection needs a key set, which is W-122's gate R-2, and a second hand-written set is the duplicate that item exists to remove.
 - **Row 20 filed:** the freshness gate's `describes` relation is per-file, so changing one function demanded no-op lines in three unrelated records — twice in one session.
 
 ### Four priors ruled (b); SR-RS decision 23 (2026-09-11, Cowork)
@@ -1704,13 +1704,13 @@ by agents.*
 
 ### Operating guides on four vendors — SR-AGENT-POLICY decision 15 (2026-09-11, Cowork; committed `4d243e3`)
 
-- **`fux setup` now writes 71 agent files, not 18** (84 until W-141 merged Codex's and Copilot's skills): ten guide skills on every vendor's skill surface, 21 path-scoped pointers (Kiro/Claude/Copilot), five Kiro auto guides. Roster: `setup.GUIDE_SKILLS`, `PATH_SCOPED_TOPICS`, `AUTO_GUIDE_TOPICS`. Gates: `tests/test_setup_agents_guides.py`.
+- **`foxx setup` now writes 71 agent files, not 18** (84 until W-141 merged Codex's and Copilot's skills): ten guide skills on every vendor's skill surface, 21 path-scoped pointers (Kiro/Claude/Copilot), five Kiro auto guides. Roster: `setup.GUIDE_SKILLS`, `PATH_SCOPED_TOPICS`, `AUTO_GUIDE_TOPICS`. Gates: `tests/test_setup_agents_guides.py`.
 - 🔴 **Guides name workarounds for defects** (W-140). Fixing a defect without editing its guide ships a lie in the wheel — 15g, unenforced, and **exercised nine times on 2026-09-11**: every closed row deleted a workaround from a shipped skill.
-- **Codex and Copilot share `.agents/skills/`** (W-141, closed 2026-09-12, SR-AGENT-POLICY decision 16) — one tuple, `setup.SHARED_SKILLS`, in both rows; `.codex/skills/` and `.github/skills/` are no longer written, so the outside set is **71** files, not 84. ⚠ Consumer repos set up earlier keep their old folders; `fux setup` never deletes.
+- **Codex and Copilot share `.agents/skills/`** (W-141, closed 2026-09-12, SR-AGENT-POLICY decision 16) — one tuple, `setup.SHARED_SKILLS`, in both rows; `.codex/skills/` and `.github/skills/` are no longer written, so the outside set is **71** files, not 84. ⚠ Consumer repos set up earlier keep their old folders; `foxx setup` never deletes.
 
 ### SR-WORK-ENVIRONMENTS — each sibling environment has one job (2026-09-11, Cowork)
 
-- 🔴 **`fux-playground` is Arpit's hands only** — no agent, tool, test or run uses it. **`fux-lab`** runs every measurement on golden test data ≤ 10 000. **`fux-benchmark`** only times queries and keeps ranked lists, current build vs newest previous-major release. Law text: CLAUDE.md SR-WORK-ENVIRONMENTS; rationale SR-WORK-ENVIRONMENTS (`0011`).
+- 🔴 **`foxx-playground` is Arpit's hands only** — no agent, tool, test or run uses it. **`foxx-lab`** runs every measurement on golden test data ≤ 10 000. **`foxx-benchmark`** only times queries and keeps ranked lists, current build vs newest previous-major release. Law text: CLAUDE.md SR-WORK-ENVIRONMENTS; rationale SR-WORK-ENVIRONMENTS (`0011`).
 - Reconciliation is W-138 (~40 artifacts + guard test); the benchmark build is W-139. Filed playground runs stand.
 - **OPEN-WORK ratified against SR-WORK-ENVIRONMENTS:** W-115, W-97, the heading control, W-106, W-112 and W-107's measured arms all wait on W-136's golden ladder. **W-136 phase 1 (Arpit runs Codex) is the single biggest unblock.**
 
@@ -1728,33 +1728,33 @@ by agents.*
 ### Four inbox rows ruled; three are now Claude Code's (2026-09-11, Cowork)
 
 - **W-132** — `RULE-SINCE` moves to HEAD (Arpit: stop auditing old commits). Fires SR-WORK-OWNERSHIP veto 6 by ruling; the file-scoped `describes` over-firing stays.
-- **W-118** — `fux-decoder` + `fux-usage` to `.github/skills/`; Claude, Kiro, Codex already have them.
+- **W-118** — `foxx-decoder` + `foxx-usage` to `.github/skills/`; Claude, Kiro, Codex already have them.
 - **W-133** — re-run the blind `unanswerable` set; answer TRUE/FALSE, no threshold. The gating question returns to the inbox after.
 - **W-121** — closed; evidence kept, recorded in SR-TABULAR.
-- **W-134** — fux-playground repaired on Arpit's ruling (`3b4d275`: `docs` back in the source list, goldens saved); left is a current index + `check.py --rows`.
+- **W-134** — foxx-playground repaired on Arpit's ruling (`3b4d275`: `docs` back in the source list, goldens saved); left is a current index + `check.py --rows`.
 - **Enrichment re-run question** — closed; the lesson is in §4.
 - **W-135** — Arpit ratified the headroom obligation: per endpoint and direction, observed vs proven, 0 → Inconclusive, no minimum, dated test. SR-RS is written in W-135's change, not before.
 - **7 `partial` goldens** — resolved by a third blind annotator ([run](regression/2026-09-11-third-annotator/report.md)): annotator 2's set on all 7; W-134 flips them to `complete`.
-- **Inbox is one ruling:** W-87 Part B → accept R-11 or not. W-116's `fux-lab` blocker was stale; it is agent work behind W-134.
+- **Inbox is one ruling:** W-87 Part B → accept R-11 or not. W-116's `foxx-lab` blocker was stale; it is agent work behind W-134.
 - **Order:** W-132 → W-118; W-133 and W-134 independent. OPEN-WORK rule 9: no git housekeeping in the queue.
 
-### `.fux/pii.toml` is REQUIRED now (2026-09-11, Cowork — W-128 + W-129, uncommitted)
+### `.foxx/pii.toml` is REQUIRED now (2026-09-11, Cowork — W-128 + W-129, uncommitted)
 
 - **Every command but `setup`/`tune`/`output` refuses in a repo without it**; `doctor` runs and fails the row. Rule and exemptions: [SR-PII](../records/0148_pii.md) decision 17 — do not restate them.
-- **Writing a test that builds a repo by hand?** Write `.fux/pii.toml` (empty is fine) or ingest and every CLI verb refuse.
+- **Writing a test that builds a repo by hand?** Write `.foxx/pii.toml` (empty is fine) or ingest and every CLI verb refuse.
 - **Rules may name a checksum** (`validate = "luhn" | "verhoeff"`), a closed engine set — decision 16. **The starter covers US and Canadian identifiers** (SSN, ITIN, MBI, SIN on; EIN, postal code, NANP phone off) — decision 12a. Allowlists, shared packs and path scoping were offered and not chosen.
 - ⚠ W-128's code rode into `fa47760` unannounced; its records and all of W-129 are uncommitted.
 
-### W-130 landed: the types list is `.fux/formats.toml` (2026-09-11, Cowork)
+### W-130 landed: the types list is `.foxx/formats.toml` (2026-09-11, Cowork)
 
-- **What changed:** `include` + `[decoders]` in `.fux/formats.toml` replaced the
-  line-grammar `.fux/sources/types` — [SR-TYPES](../records/0128_types-list.md)
+- **What changed:** `include` + `[decoders]` in `.foxx/formats.toml` replaced the
+  line-grammar `.foxx/sources/types` — [SR-TYPES](../records/0128_types-list.md)
   decision 12, committed in `607ca88` as `types.toml` and **renamed to
   `formats.toml` the same day** on Arpit's ruling (uncommitted). `types.toml` was
   never pushed, so it has no refusal path.
-- ⚠ **The old `.fux/sources/types` is refused everywhere**, and `fux setup`
-  converts it. A session that meets *"moved to .fux/formats.toml"* in another repo
-  runs `fux setup` and deletes the old file — it does not re-create `sources/types`.
+- ⚠ **The old `.foxx/sources/types` is refused everywhere**, and `foxx setup`
+  converts it. A session that meets *"moved to .foxx/formats.toml"* in another repo
+  runs `foxx setup` and deletes the old file — it does not re-create `sources/types`.
 - ⚠ **Code names did not change**: `typesfile.py`, `read_types`, `--types`,
   SR-TYPES. Only the file on disk is `formats.toml`.
 - **Verified in the Cowork container on the Mac's tree after the rename:** 3208
@@ -1763,8 +1763,8 @@ by agents.*
 
 ### `[index]` in tune.toml: `max_phrases` (12 -> 32) and `max_table_rows` (2026-09-11, latest — uncommitted)
 
-- **Ruling (Arpit):** both index limits live in `.fux/tune.toml [index]`, not
-  `fux.toml`. It is the **declared exception** to SR-TUNE decision 1 — ingest
+- **Ruling (Arpit):** both index limits live in `.foxx/tune.toml [index]`, not
+  `foxx.toml`. It is the **declared exception** to SR-TUNE decision 1 — ingest
   reads it via `tune.index_limits()` only, `--no-tune` does not reach it, and
   the boundary test asserts it DOES move bytes. SR-TUNE decision 13.
 - **Default `max_phrases = 32`** — display only; measured on this repo's 563
@@ -1776,21 +1776,21 @@ by agents.*
 - **Not done, and why:** uncommitted (the freshness gate will also want
   SR-ACQUIRED / SR-URL-FRESHNESS, which describe `config.py`); `pii-digest`'s
   write-before-extract exposure filed, not fixed; this repo's index needs one
-  `fux ingest` on a Python ≥ 3.11 machine.
-- **Lesson:** a recommended fux.toml table was checked against the code and
+  `foxx ingest` on a Python ≥ 3.11 machine.
+- **Lesson:** a recommended foxx.toml table was checked against the code and
   not against SR-CONFIG's veto list — the veto was already breached. **Read the
   veto conditions of the record that owns a file before proposing a new key in it.**
 
-### W-101 landed: `fux doctor` closed FIVE gaps, and two accepted vetoes can now be run (2026-09-05, latest)
+### W-101 landed: `foxx doctor` closed FIVE gaps, and two accepted vetoes can now be run (2026-09-05, latest)
 
 **The agent lane was not idle, so the session did not stop at the inbox.**
-One pass at [`doctor.py`](../src/fux/doctor.py) — see
+One pass at [`doctor.py`](../src/foxx/doctor.py) — see
 [IMPLEMENTATION](IMPLEMENTATION.md) for the table and the evidence.
 
 🔴 **The one that mattered most: the `as-ingested` share.** It is the **veto
 check of two ACCEPTED records** ([SR-ACQUIRED](../records/0145_acquired-plane.md),
 [SR-URL-FRESHNESS](../records/0147_url-freshness.md)), both of which named
-`fux doctor --json` as how to run it and neither of which could be run at all.
+`foxx doctor --json` as how to run it and neither of which could be run at all.
 `doctor.freshness_counts()` and the new `freshness` block close that; both
 records' debt paragraphs are rewritten with a captured output block.
 
@@ -1804,7 +1804,7 @@ the tests and both records keep them apart.
 
 1. **A check that fires on a healthy repo is a check people learn to skip.**
    The binding check reported *27 of 36 bindings match no document* on this
-   repo — every one correct, because `fux setup` writes the whole built-in
+   repo — every one correct, because `foxx setup` writes the whole built-in
    table. One line (only bindings that differ from the built-in default for
    their extension) is the whole difference between a check and a wall.
 2. **Absent is never zero.** *"No ingest has recorded counts"*, *"no networked
@@ -1845,7 +1845,7 @@ five things, the `mtime` check included), the glibc `log` probe on a CI
 runner, the `idf` widening, the lab emitter, W-97's two harness blockers, the
 `heading` control, W-96's paragraph.
 
-⚠ **`fux-playground` is in a staged half-state** — the index staged as
+⚠ **`foxx-playground` is in a staged half-state** — the index staged as
 deletions, nothing committed since 2026-08-20. Only Arpit decides commit or
 restore; R-11 says so. **Nothing from this session is committed either.**
 
@@ -1883,7 +1883,7 @@ features**:
 
 ⚠ **And one that is not fixed:** a corpus copied out of its git repository
 **loses the entire recency prior** — `t10000`'s 10 000 documents have no
-`mtime` at all. Nothing reports it; `fux doctor` does not check it.
+`mtime` at all. Nothing reports it; `foxx doctor` does not check it.
 
 ### Before that: search v3 was ratified and W-108 landed (2026-09-05)
 
@@ -1893,7 +1893,7 @@ measurements, no product code) → **W-107 Phases 1–4** → **W-109** → **W-
 **W-111** → **W-112** (only on a W-106 PASS *and* his ruling on the compare doc
 it requires).
 
-**W-108 is done and measured** — `fux answer` refers the top 3.
+**W-108 is done and measured** — `foxx answer` refers the top 3.
 [13 fixed / 0 broken](regression/2026-09-05-answer-top3/report.md) on the 43
 graded queries, answer recall `0.4341 → 0.8256`, `ask` byte-identical. **Read
 the three costs before you touch this verb**: +157 % assembled bytes on 43/43,
@@ -1907,8 +1907,8 @@ the three costs before you touch this verb**: +157 % assembled bytes on 43/43,
    was **not defaulted**. It is in `Blocked on Arpit`. It does **not** block
    Phase 0 — the item's own order is *measure → pre-register → pick*, and the
    discordant count is what he picks from.
-2. 🔴 **`fux-playground` is empty.** `.fux/index/`, `.fux/sources/dirs`'
-   directory entries and `.fux/enrich/` are all gone (W-87 Part B, blocked since
+2. 🔴 **`foxx-playground` is empty.** `.foxx/index/`, `.foxx/sources/dirs`'
+   directory entries and `.foxx/enrich/` are all gone (W-87 Part B, blocked since
    2026-08-27). **No session can reproduce
    [`2026-08-28-first-recall`](regression/2026-08-28-first-recall/report.md)'s
    absolute numbers.** W-108's run worked around it by re-deriving the corpus in
@@ -1934,7 +1934,7 @@ is worth knowing that the failure was in the *file*, not in the ruling.
 requires and that **did not exist in the file** until 2026-09-01. Two rows are
 new and both are genuinely his:
 
-1. **The ETag acceptance criterion** — *"`fux update` with a matching ETag
+1. **The ETag acceptance criterion** — *"`foxx update` with a matching ETag
    performs no body download"* is **unmet as written**: CDP interception is at
    the response stage, so the body has already transferred. `validate()` saves
    the decode and the shard comparison, not bandwidth
@@ -1951,14 +1951,14 @@ new and both are genuinely his:
 carrying four things — and its first is the **veto check for TWO accepted
 records** ([SR-ACQUIRED](../records/0145_acquired-plane.md),
 [SR-URL-FRESHNESS](../records/0147_url-freshness.md)), so until it lands
-neither veto can be run at all. **The `.fux/enrich/` redaction hole is closed** —
+neither veto can be run at all. **The `.foxx/enrich/` redaction hole is closed** —
 see the section below.
 
 ### The most recent change: the wedged session's work was VERIFIED, and two runs came out of it (2026-09-02)
 
 **Read this first if you are picking up cold.** W-102, W-103, W-104 and W-105
 were written on 2026-09-01 in a session **whose shell failed on its first
-command and never recovered** — no pytest, no `fux`, no git, no Chrome. That
+command and never recovered** — no pytest, no `foxx`, no git, no Chrome. That
 session did the one thing that made it recoverable: it wrote its claims down as
 a punch-list (`work/VERIFY-2026-09-01.md`) and refused to call anything done.
 **All four are now verified on a working shell and closed**; the punch-list is
@@ -1978,7 +1978,7 @@ change they cover is invisible to CI:
    existed for some time. A reader who checked that claim would have raised the
    number, and that reader's run is the `pre-w105` arm.
 2. [`2026-09-02-enrich-pii-leak`](regression/2026-09-02-enrich-pii-leak/report.md)
-   — the W-102 leak **reproduced through `fux find`** rather than argued from
+   — the W-102 leak **reproduced through `foxx find`** rather than argued from
    the code: an address in an enrichment body made the document come back, on a
    document whose own body had been redacted a phase earlier. Closed, with a
    positive control proving enrichment vocabulary still ranks.
@@ -2053,7 +2053,7 @@ the marker that says "settled" is exactly what stops the next reader checking.**
 The measurement that overturned it took one session. The instruction not to
 re-litigate had stood since the item was filed.
 
-**What Phase 1 shipped** — `src/fux/templates/cdp.py.txt`, rewritten in the
+**What Phase 1 shipped** — `src/foxx/templates/cdp.py.txt`, rewritten in the
 middle, contract and transport unchanged:
 - `Fetch.enable(requestStage: "Response")` → `Page.navigate` → `requestPaused`
   → `getResponseBody`. **`Page.navigate` is dispatched WITHOUT awaiting its
@@ -2071,7 +2071,7 @@ middle, contract and transport unchanged:
   never cited.**
 
 🔴 **Two things a next session owes Arpit rather than deciding.**
-1. **An acceptance criterion is unmet as written**: *"`fux update` with a
+1. **An acceptance criterion is unmet as written**: *"`foxx update` with a
    matching ETag performs no body download."* Interception is at the response
    stage, so the body has already transferred — `validate()` saves the decode
    and the shard comparison, **not bandwidth**. Written into SR-CDP-FETCHER
@@ -2092,7 +2092,7 @@ middle, contract and transport unchanged:
 ⚠ **BREAKING, and it reaches every consumer:** `settle_ms` is removed from
 `[sources.url.config]` — there is no render step left to settle. It raises a
 message naming the retirement rather than falling into the generic unknown-key
-list. And ⚠ **`fux setup` is write-if-missing, so a repo with a hand-edited
+list. And ⚠ **`foxx setup` is write-if-missing, so a repo with a hand-edited
 `cdp.py` gets nothing** — Phase 1 does not reach them. This repo's own copy was
 byte-identical to the old template (verified before writing) and was synced.
 
@@ -2105,23 +2105,23 @@ the code, fix the docstring.** Done. And
 `owns: []` — **a record claims what the table gives it today.**
 
 **Suite: 2647 unit passed, 2 skipped, 74 e2e passed** (2026-09-01, after the
-red-suite sweep below). `fux doctor` green.
+red-suite sweep below). `foxx doctor` green.
 
 ### Alongside that: the types file became the decoder map (W-99, 2026-09-01, Cowork)
 
 **Landed in the working tree, in parallel with the W-98 work above.** Different
 files, one overlap (`sources.py`).
 
-`.fux/sources/types` lines now carry `decoder=<module stem>`, and dispatch
+`.foxx/sources/types` lines now carry `decoder=<module stem>`, and dispatch
 resolves it. `registry()` applies the binding **over** both built-in
 `EXTENSIONS` and consumer-module precedence, and `_bind` **checks** it: a
 missing module, or one whose `EXTENSIONS` does not claim the extension, stops
 the run.
 
 **Why it exists.** *"Which decoder reads `.csv`"* used to be a property of the
-code on a machine. Two clones with different `.fux/decoders/` could commit
+code on a machine. Two clones with different `.foxx/decoders/` could commit
 different indexes from the same sources, with nothing recording which decoder
-ran. It is now a committed line that fux verifies.
+ran. It is now a committed line that foxx verifies.
 
 ⚠ **It reverses a settled rule** — `types` had no attributes, deliberately,
 since 2026-08-20; `sourcelist.parse`'s own error text still says *"Adding one is
@@ -2131,7 +2131,7 @@ property is it** — the directory's (still refused, veto 1) or the extension's.
 
 **Five records touched**: SR-TYPES d11 + **11a**, SR-DECODE d13,
 SR-URL-LIST d12 narrowed (an attribute at an *empty* default is omitted),
-SR-CLI and SR-DOTFUX annotated. Four of them because four components changed.
+SR-CLI and SR-DOTFOXX annotated. Four of them because four components changed.
 
 ⚠ **Decision 11a was written hours after 11, because 11 refused its own main
 use case.** `*.geojson decoder=jsondoc` — a new extension on an existing
@@ -2156,7 +2156,7 @@ reasoning, not a run.
 
 ### Before that: the version benchmark ran, and the ruler was what broke (W-93, 2026-08-28)
 
-**`fux-engine 1.0.0` vs working-tree `HEAD`, executed end to end.** Filed at
+**`foxx 1.0.0` vs working-tree `HEAD`, executed end to end.** Filed at
 [`regression/2026-08-28-benchmark-v1-vs-head/`](regression/2026-08-28-benchmark-v1-vs-head/report.md),
 classified **`informed`**, seven verdicts.
 
@@ -2211,7 +2211,7 @@ said so before the run. Whoever writes the generator and reads a score is
 **A decision was reversed, and the reversal is only safe because of the second
 half of it.**
 
-- **What shipped.** `.fux/tune.toml` gains `[confidence]` —
+- **What shipped.** `.foxx/tune.toml` gains `[confidence]` —
   `separation_floor` (default `0.1`) and `doc_coverage_floor` (default `0.0`).
   Ruled by Arpit in Cowork. **This reverses SR-CONFIDENCE decision 7**, which
   had refused exactly this; decision 7 is kept in the record, quoted, with the
@@ -2233,7 +2233,7 @@ half of it.**
   is the precedent: it can silently reweight a whole corpus and ships with a
   warning, not a lock.
 
-- ⚠ **SR-WORK-QUALITY decision 6's binding now has a hole.** Fux does not get to
+- ⚠ **SR-WORK-QUALITY decision 6's binding now has a hole.** Foxx does not get to
   pick a second abstention threshold. A *consumer* now can. Accepted rather
   than argued away: the engine default stays bound to `t = 0.75`, and a local
   value is published as local.
@@ -2258,11 +2258,11 @@ half of it.**
   the Cowork container: **145 passed vs a 135 baseline**. `tests_e2e/` and the
   rest of `tests/` did **not** run. **Run them before committing.**
 
-### Before that: P3 passed, and a decoy caught fux believing itself (2026-08-27)
+### Before that: P3 passed, and a decoy caught foxx believing itself (2026-08-27)
 
 **One gate closed, one defect found, and the finding matters more than the gate.**
 
-**W-87 P3 is `PASS`** — 19/19 sanitized shas unchanged across two `fux update`
+**W-87 P3 is `PASS`** — 19/19 sanitized shas unchanged across two `foxx update`
 runs over 19 real documentation URLs, against a frozen `≥ 80 %`. **Fork 3's gate
 clears and W-87 P4 is unblocked.** ⚠ *Cleared is not decided*: the fetcher
 contract's fifth function is still Arpit's. ⚠ The spec **named no interval**, so
@@ -2296,7 +2296,7 @@ environment — decision 15 says sealing *shrinks* the visible set and whoever
 builds it must resolve that tension rather than inherit it. On 50 goldens both
 halves end up too small.
 
-⚠ **And the blocker on all of P1 was false again** — *"needs `fux-playground`,
+⚠ **And the blocker on all of P1 was false again** — *"needs `foxx-playground`,
 not on the build machine"*. It was on the machine; two of three were built within
 the hour. **That is the third time in two sessions that a recorded blocker
 evaporated on contact with a shell.**
@@ -2310,7 +2310,7 @@ false, and the reason generalises.**
 
 `OPEN-WORK.md` was headed *"Blocked on an environment that does not exist on the
 build machine"* and listed six items. **Both environments were on the machine
-the whole time** — `~/my_programs/fux-lab` and `~/my_programs/fux-playground`,
+the whole time** — `~/my_programs/foxx-lab` and `~/my_programs/foxx-playground`,
 the latter still holding its 50 goldens and grading 41/50. The section was
 written by sessions that had no shell and could not look. **It had been holding
 R10, the confidence plane's gate.**
@@ -2328,7 +2328,7 @@ between fetches, on a server nobody here controls.
   `16:52:55Z` *Bargilt Iron Ore Mine*, one sweep interval, no command typed.
   That is the whole substance of W-82 ruling 3.
 - **The rate-limit path fired for the first time ever** against a real 429 —
-  `fux doctor`: `rate-limited by httpbin.org x8`.
+  `foxx doctor`: `rate-limited by httpbin.org x8`.
 - ⚠ **Proxy and SSO remain uncovered** and need a corporate network. **Ruling 3
   is now held on a JUDGEMENT, not on evidence** — the recommendation is that it
   may land, and the call is Arpit's.
@@ -2415,7 +2415,7 @@ pid and freed the lock
   been swept. **That is Arpit's call.**
 
 **One queue claim was wrong and measurement is how it was caught.** *"Four hook
-tests go green-by-vacuity without `fux` on `PATH`"* → re-run with
+tests go green-by-vacuity without `foxx` on `PATH`"* → re-run with
 `PATH=/usr/bin:/bin`: **4 failed, 9 passed.** Exactly **one** was vacuous, and it
 is the one whose every assertion is that something is ABSENT. **Prefer measuring
 a claim about the test suite over reading one.**
@@ -2427,12 +2427,12 @@ sanity-check is still open and still his.
 
 ---
 
-### Before that: the skip list is COMMITTED, in `.fux/.fuxignore` (W-93, 2026-08-27)
+### Before that: the skip list is COMMITTED, in `.foxx/.foxxignore` (W-93, 2026-08-27)
 
-**Read this before touching ingest: `fux ingest` now writes a committed file
+**Read this before touching ingest: `foxx ingest` now writes a committed file
 that is also its own input.** Two delimited blocks at the top of
-`.fux/.fuxignore` hold every path the run did not index and why;
-`.fux/runtime/skipped` is deleted on every run. Ruled by Arpit on 2026-08-27.
+`.foxx/.foxxignore` hold every path the run did not index and why;
+`.foxx/runtime/skipped` is deleted on every run. Ruled by Arpit on 2026-08-27.
 
 **How it stays safe.** The blocks are written **first**, above every
 hand-written line — last match wins in this file, so a block written last would
@@ -2445,10 +2445,10 @@ suppresses the generated lines it covers** — `__pycache__/` and `*.py[cod]`
 collapse 257 of this repo's 599, leaving 342.
 
 ⚠ **The cost, and it is not a bug to be fixed: a generated line DECIDES, so it
-FREEZES.** Widen `.fux/sources/types` and the listed `.py` files stay out. Write
+FREEZES.** Widen `.foxx/sources/types` and the listed `.py` files stay out. Write
 content into a file listed as `empty` and it stays out. **Arpit was told this
 before he chose it and chose it anyway** — it is what "put the list in
-`.fuxignore`" means, and the alternative is a file whose name is a lie. It is
+`.foxxignore`" means, and the alternative is a file whose name is a lie. It is
 made **loud**, not undone: `gitdir.would_index` re-checks every generated line
 each run and warns on stderr, naming the edit that fixes it. Do not "fix" the
 freeze.
@@ -2464,17 +2464,17 @@ read the request as a diagnosis to verify, verified it, found it wrong, and
 shipped something else that was correct and beside the point. **Checking was
 right; substituting was not.** See §4.
 
-### Before that: `fux ingest` counts what it did not index in TWO numbers (W-93 pass 1, 2026-08-27)
+### Before that: `foxx ingest` counts what it did not index in TWO numbers (W-93 pass 1, 2026-08-27)
 
 **Small change, and the reason it is at the top is the reasoning, not the size.**
 Arpit saw `ingested 632 docs …, 599 skipped` on this repo and said the skipped
-files *"should get added into `.fuxignore`, not skipped"*.
+files *"should get added into `.foxxignore`, not skipped"*.
 
 **Reading the walker first is what saved it.** `gitdir.walk_sources` records an
-**ignored** file as skipped too, so moving 599 paths into `.fuxignore` would have
+**ignored** file as skipped too, so moving 599 paths into `.foxxignore` would have
 changed the reason string and left the count at 599. And per-file lines would
 have frozen a **derived** verdict — `not an indexed file type` comes from the
-type allowlist, and `.fuxignore` **outranks** the allowlist, so 274 frozen `.py`
+type allowlist, and `.foxxignore` **outranks** the allowlist, so 274 frozen `.py`
 paths would silently survive the day a `.py` decoder lands.
 
 **The defect was the count, not the files.** 598 of the 599 were the allowlist
@@ -2483,15 +2483,15 @@ over two populations is a number nobody reads by the second run — the same
 failure W-88's skip notice was written for, arrived at from the other side.
 
 **So [SR-INGEST](../records/0106_ingest.md) gained decision 15:** a skip
-carries its class — `POLICY` (a committed list said no) or `UNREADABLE` (fux
+carries its class — `POLICY` (a committed list said no) or `UNREADABLE` (foxx
 opened it and could not read it) — **assigned where the skip is made, never
 parsed back out of the reason string**, and the summary counts them separately.
-`--list-skipped` and `.fux/runtime/skipped` are deliberately unchanged, because
+`--list-skipped` and `.foxx/runtime/skipped` are deliberately unchanged, because
 things pipe them.
 
-⚠ **The open fork this surfaced, and it is Arpit's:** fux's walker reads **no
+⚠ **The open fork this surfaced, and it is Arpit's:** foxx's walker reads **no
 `.gitignore`** and has no prune, so it enumerates 257 untracked `__pycache__`
-artifacts on every run. Making `.fuxignore` prune the walk saves real work
+artifacts on every run. Making `.foxxignore` prune the walk saves real work
 **and** collides with reported-never-silently-dropped. Not filed as a `W-nn` —
 the queue is human-blocked and this session was not going to invent scope.
 
@@ -2502,20 +2502,20 @@ Ruled by Arpit on 2026-08-27, closing W-89.
 
 > **L9** · *A use record never leaves the machine.*
 >
-> ⚠ **This handle changed on 2026-08-27, the day L9 was written**: it read *"What fux retains about use is hashed, bounded, and local"* until Arpit reverted the hashing, the size bound and the stdout prohibition hours later. Plaintext queries and answers are legal; what survives is the confinement. Read the law where it is stated — [SR-LAW-9](../records/0011_LAW-9-use-record.md) §2 (it lived in `CLAUDE.md` until 2026-09-12).
+> ⚠ **This handle changed on 2026-08-27, the day L9 was written**: it read *"What foxx retains about use is hashed, bounded, and local"* until Arpit reverted the hashing, the size bound and the stdout prohibition hours later. Plaintext queries and answers are legal; what survives is the confinement. Read the law where it is stated — [SR-LAW-9](../records/0011_LAW-9-use-record.md) §2 (it lived in `CLAUDE.md` until 2026-09-12).
 
-- **Every one of L2–L7 governs what fux does to documents.** L9 is the first law
-  about what fux retains of *people using it*. L3 governs **corpus content**, and
+- **Every one of L2–L7 governs what foxx does to documents.** L9 is the first law
+  about what foxx retains of *people using it*. L3 governs **corpus content**, and
   a query is not content however precisely it describes one — that was the gap.
 - **Normative text is `CLAUDE.md` §Non-negotiable constraints**, as always. The
   handle, the reasoning and the limits are
   [SR-LAWS](../records/0001_LAWS.md) **decision 8**. Both changed in one commit,
   which SR-LAWS decision 4 requires — **if you find them committed separately,
   that is the defect, not a style question.**
-- **L9 forbids nothing fux does today.** Verified against the code *before* the
+- **L9 forbids nothing foxx does today.** Verified against the code *before* the
   text was written: `store/lastcited.py` hashes the query key
   (`sha256[:16]` of the normalised text), bounds the store at `MAX_QUESTIONS = 256`,
-  writes into gitignored `.fux/runtime/`, never raises, and reports on **stderr**
+  writes into gitignored `.foxx/runtime/`, never raises, and reports on **stderr**
   so stdout stays byte-identical.
 - ⚠ **The thing most likely to be misread.** L9 does **not** make the use record
   private. `last-cited.json` maps each hashed key to the locators that answered
@@ -2527,7 +2527,7 @@ Ruled by Arpit on 2026-08-27, closing W-89.
   existed as [SR-WORK-QUALITY](../records/0056_WORK-quality.md) decision 11 — and
   an SR is a thing another SR may supersede. Meanwhile
   [`proposals/ranking-tuning.md`](proposals/ranking-tuning.md) §8 calls a per-repo
-  query log *"an asset fux gets for free"*. **The pull toward building one is
+  query log *"an asset foxx gets for free"*. **The pull toward building one is
   documented and growing**, which is OPEN-WORK rule 6's damage-that-accrues.
 
 **W-89 is closed** — outcome in [`IMPLEMENTATION.md`](IMPLEMENTATION.md). ⚠ Its
@@ -2598,18 +2598,18 @@ its subject (`codes.jsonl`, the dense lane) was deleted, and that closes the
 2026-08-25 finding that the status vocabulary has no value for *a record whose
 subject ceased to exist*. **The answer was archival, not a fourth status.**
 
-### The change before it: fux states how much it believes its own answer (2026-08-27)
+### The change before it: foxx states how much it believes its own answer (2026-08-27)
 
 **[SR-CONFIDENCE](../records/0141_confidence.md) (`0045`, ⏳ proposed) is the
 runtime half of the quality contract below.** Every answer now carries four
 signals (`coverage` idf-weighted · `separation` · `verified` · `support`), a
 `band`, and an `answerable` boolean — on `ask`/`find`/`answer` in `--json`, on
-**stderr** in text mode, and on the `fux_search` MCP result. State is
+**stderr** in text mode, and on the `foxx_search` MCP result. State is
 [W-90](../archive/open/W-90-the-confidence-plane.md).
 
 **Five things a session arriving cold will otherwise get wrong:**
 
-1. ⚠ **`SEPARATION_FLOOR` is a PROXY, not fux's own threshold.** SR-WORK-QUALITY
+1. ⚠ **`SEPARATION_FLOOR` is a PROXY, not foxx's own threshold.** SR-WORK-QUALITY
    decision 6 froze `t = 0.75` hours earlier; two abstention thresholds
    governing one decision is drift. **R10 must find the `separation` at which
    `P(correct) = t`.** If you find yourself picking a floor because it makes
@@ -2637,7 +2637,7 @@ signals (`coverage` idf-weighted · `separation` · `verified` · `support`), a
 
 ### The change before it: the quality contract is declared (2026-08-27)
 
-**Fux now says what a quality number means, for the first time.**
+**Foxx now says what a quality number means, for the first time.**
 [SR-WORK-QUALITY](../records/0056_WORK-quality.md) (`0044`, accepted) ratifies
 W-87 Phase 0 — all six forks, on Arpit's ruling.
 
@@ -2650,7 +2650,7 @@ W-87 Phase 0 — all six forks, on Arpit's ruling.
    because a number came out badly, stop** — that is veto condition 3 and it
    voids decision 6.
 2. ⚠ **`nDCG` is a diagnostic here, not the headline, and it is not a style
-   preference.** Two conditions hold in fux — a reranker discards the retriever's
+   preference.** Two conditions hold in foxx — a reranker discards the retriever's
    ordering, and LLM attention is U-shaped — so a decaying discount asserts a
    value curve the consumer does not have. If either condition stops being true,
    veto condition 1 fires and the classical metrics come back.
@@ -2669,8 +2669,8 @@ detail file with no index row.
 
 ### The change before it: W-86 closed — the decoder plane, complete (2026-08-26)
 
-**Fux reads thirty extensions now, not six.** Sixteen built-in decoders, all
-stdlib, no dependency added; `fux setup` copies them into `.fux/decoders/` and
+**Foxx reads thirty extensions now, not six.** Sixteen built-in decoders, all
+stdlib, no dependency added; `foxx setup` copies them into `.foxx/decoders/` and
 **the copy is what runs**. Consumer decoders may bring dependencies the runtime
 may not — [SR-DECODE](../records/0139_decode.md) is the record, and the
 detail file is archived at
@@ -2680,11 +2680,11 @@ detail file is archived at
 **Four things a session arriving cold will otherwise get wrong:**
 
 1. ⚠ **The enrichment queue is written and nothing reads it.** That is **fork
-   G**, deliberately open — `fux enrich` derives scope from a declared `dirs`
+   G**, deliberately open — `foxx enrich` derives scope from a declared `dirs`
    line, and a decoder returning `None` is a *discovered* need. Different
    origins; merging them amends an accepted record. It is not a bug.
 2. ⚠ **`DEFAULT_TYPES` is derived from BUILT-IN decoders only.** A default that
-   grew when a consumer dropped a `logdoc.py` into `.fux/decoders/` would mean
+   grew when a consumer dropped a `logdoc.py` into `.foxx/decoders/` would mean
    **adding a decoder silently starts indexing a new file type**. Pinned by a
    test.
 3. ⚠ **A bare `str` from a fetcher is still accepted**, as a transition ramp.
@@ -2696,19 +2696,19 @@ detail file is archived at
    `ParsedDoc` is reopening a decision, not filling a gap.
 
 **Three forks moved into the archive with the item** — F (a docstring decoder
-for source files), G (above), I (`fux decoder` as its own verb). Each returns
+for source files), G (above), I (`foxx decoder` as its own verb). Each returns
 as a **new item with a new id** if wanted.
 
 ### The change before it: W-86 filed — the decoder plane (2026-08-26)
 
-**No code moved. Three findings did.** Arpit asked whether fux could interpret
+**No code moved. Three findings did.** Arpit asked whether foxx could interpret
 PDFs, decks, spreadsheets, JSON and YAML;
 [W-86](../archive/open/W-86-the-decoder-plane.md) is the plan, and
 [`compare/index-lock.compare.md`](../archive/compare/index-lock.compare.md) is the lock
 fork he told the session to research and call itself.
 
 1. **The decoder plane already exists, in the wrong place, twice.**
-   `.fux/fetchers/http.py:69` is an HTML→Markdown decoder; `cdp.py:282` carries
+   `.foxx/fetchers/http.py:69` is an HTML→Markdown decoder; `cdp.py:282` carries
    the same `_MdParser` marked *"Kept identical to…"*, tested by nothing.
    Neither is reachable from the git-dir walker — **a local `.html` on disk is
    never decoded.** A session that starts by *writing* an HTML decoder has
@@ -2718,7 +2718,7 @@ fork he told the session to research and call itself.
    of six allowed types have had every heading land in the body field since the
    allowlist shipped. That is P0 — a correctness fix, not a new capability.
 3. **The index lock exists; its scope is the gap.** `runner.py::acquire` has
-   **one caller**, the background runner. A foreground `fux ingest` evicts the
+   **one caller**, the background runner. A foreground `foxx ingest` evicts the
    runner and then writes holding nothing. ⚠ Read from call sites, **not
    reproduced.**
 
@@ -2733,9 +2733,9 @@ split, 2026-08-26.
 consumer add the dependencies — unless the consumer adds the dependencies,
 that feature won't be available."* This looked like an L2 amendment and is not
 one: [SR-ENRICH](../records/0137_enrich.md) decision 1 already states the
-pattern as a table — network I/O → `.fux/fetchers/`, model calls → the
-consumer's agent — and **this is its third row, `.fux/decoders/<name>.py`.**
-L2 constrains the runtime fux ships; consumer code is not that. ⚠ **The
+pattern as a table — network I/O → `.foxx/fetchers/`, model calls → the
+consumer's agent — and **this is its third row, `.foxx/decoders/<name>.py`.**
+L2 constrains the runtime foxx ships; consumer code is not that. ⚠ **The
 binding objection was L4, not L2** — a decoder that ran whenever its library
 imported would make two developers with identical sources produce different
 root hashes, so the set is **declared, not detected**, and a machine that
@@ -2762,18 +2762,18 @@ proposes "just add line numbers to `ask`", that is the fence it is crossing.
 
 **What shipped was already in the index.** `phrases` — the document's headings,
 extracted at ingest since M2 — were rendered by `answer --no-refer` alone.
-[`query/headings.py`](../src/fux/query/headings.py) now selects the ones
-matching the query and `ask` (text), `ask/find --json` and MCP `fux_search`
+[`query/headings.py`](../src/foxx/query/headings.py) now selects the ones
+matching the query and `ask` (text), `ask/find --json` and MCP `foxx_search`
 render them. **Display-only, after `run_query` returns** — the position
 `_resolve_title` occupies under P5, which is what keeps the differential law
 intact. `find`'s piped stdout is byte-identical.
 
-⚠ **The defect it found is the one to carry forward:** `fux_search`'s **MCP
+⚠ **The defect it found is the one to carry forward:** `foxx_search`'s **MCP
 tool description** claimed *"line-range citations"* it has never returned — the
 identical wrong claim commit `ad95a24` had fixed in `docs/guide.html` earlier
 the same day, surviving in the machine-facing copy. **Tool descriptions are
 documentation compiled into the package and no gate reads them.**
-`fux_passage`'s and `fux_related`'s are still unchecked.
+`foxx_passage`'s and `foxx_related`'s are still unchecked.
 
 ⚠ **Not committed.** A concurrent session was mid-rename in the tree
 (`store/recordshape.py` → `recordschema.py`); a W-84 commit would have swept a
@@ -2815,7 +2815,7 @@ and **nothing notices**.
 
 ### The most recent change: the embedding model was DELETED (2026-08-25)
 
-**Arpit removed the embedding model and the entire dense lane.** `src/fux/embed/`
+**Arpit removed the embedding model and the entire dense lane.** `src/foxx/embed/`
 (including a 7.9 MB `model.bin`), `query/dense.py`, `derive/dense.py`, the
 committed per-chunk `vectors` field, `[dense]` and **`ask --hybrid`**. Cause:
 [DENSE-CHUNK](regression/2026-08-24-dense-lane-gate/VERDICT.md) measured
@@ -2825,14 +2825,14 @@ carrying it: the **wheel was 97 % model** (6.84 MB -> 233 KB), the committed
 index **-22.6 %**, a full ingest **6.8x** faster
 ([run](regression/2026-08-25-model-removal/report.md)).
 
-**Fux is now lexical-only, with no bundled model and no path to a semantic lane
+**Foxx is now lexical-only, with no bundled model and no path to a semantic lane
 that does not start by re-adding a dependency.** That is the state of play; the
 sections below that describe a dense lane are history and are marked.
 
 ### Before that: `v2.0.0-alpha.0`, and the records caught up to it (2026-08-24)
 
 **`v2.0.0-alpha.0` is released.** It is a **pre-release on purpose**: the
-committed record shape moved to `fux.index.v2` (five-field BM25F, `flen`
+committed record shape moved to `foxx.index.v2` (five-field BM25F, `flen`
 replacing `wlen`, the `code` field dropped) and the analyzer to `v2`, so it
 ships ahead of a stable `2.0.0` to give the migration a soak. **All four new
 records — SR-TUNE, SR-MCP, SR-ENRICH, SR-RERANK — are `status: proposed`.**
@@ -2845,7 +2845,7 @@ Ratifying them is a separate, human step and it is owed.
 **What the 2026-08-24 audit found, and it is the thing to carry forward.**
 `tests/test_sr_freshness.py` **passed throughout W-76 while sixteen records
 went stale**, because ownership is **directory-level**: rewriting the scorer
-under `src/fux/query/` satisfied the check by touching **SR-ASK**, while
+under `src/foxx/query/` satisfied the check by touching **SR-ASK**, while
 **SR-RANKING**, whose entire subject is that scorer, was never opened. *The
 check is not wrong; it is narrower than it reads.* Deciding whether a record
 may declare *"I describe this component even though I do not own it"* is
@@ -2862,14 +2862,14 @@ rule.
 ### Before that: two releases, and the queue is nearly empty (2026-08-21)
 
 **`v0.35.0` is released and live on PyPI**, verified black-box from the
-published wheel — a clean venv, `pip install fux-engine==0.35.0`, then `add` /
-`remove` / `update --check` / `ask`. `fux url` answers `invalid choice`, which
+published wheel — a clean venv, `pip install foxx==0.35.0`, then `add` /
+`remove` / `update --check` / `ask`. `foxx url` answers `invalid choice`, which
 is the retirement working. `v0.34.0` (the graph, refer and maintenance planes,
 delta ingest) shipped the same day, ahead of it.
 
 | what landed | where |
 |---|---|
-| **W-63 — the source verbs** `fux add` / `remove` / `update` over all three source lists; `fux url` deleted; `ingest --refresh-urls` hidden for one release | `v0.35.0` |
+| **W-63 — the source verbs** `foxx add` / `remove` / `update` over all three source lists; `foxx url` deleted; `ingest --refresh-urls` hidden for one release | `v0.35.0` |
 | **W-64 — the progress plane** on `ingest.run()` / `derive.build()`; stderr-only, TTY-gated, counts not clocks, stdout byte-identical with the bar on or off | `v0.35.0` |
 | **scan-by-default** — `ask`/`find`/`answer`/`graph` take the reference scan unless `--fast`; three e2e tests had gone **vacuous** at the flip | `v0.35.0` |
 | **PRIORITY P1–P7**, then `PRIORITY.md` archived — ordering lives in `OPEN-WORK.md` only | `1fc51a7`…`1a8ce1a` |
@@ -2944,12 +2944,12 @@ condition open**, which is Arpit's call and not the same as measured.
 
 ### Before that: delta ingest, and a veto that fired (2026-08-20)
 
-**`fux ingest` no longer re-extracts what did not change.** SR-INGEST
+**`foxx ingest` no longer re-extracts what did not change.** SR-INGEST
 decision **1b**: an unchanged content `sha` keeps its `title`, `phrases`,
 `terms`, `wlen` and `code`; **edges still re-resolve every run**, because they
 are the one field the rest of the corpus can change without this document
 changing. **22.7× at 1 000 documents, 26.4× at 5 000, byte-identical** to a
-full run; `fux ingest --full` re-extracts regardless.
+full run; `foxx ingest --full` re-extracts regardless.
 
 **Read this as a worked example of how a veto condition is supposed to work.**
 The record said re-extraction happens every run *and named the measurement that
@@ -2979,7 +2979,7 @@ a verdict, a hold lifted, or fifty goldens written by hand.
 | W-46 · W-48 — two query defects | SR-CLI · SR-ASK · SR-ANSWER | n/a |
 | **M3** the graph lane | [SR-GRAPH](../records/0126_graph.md) ✅ | **no** — W-57 |
 | **M4 core** the refer plane | [SR-REFER](../records/0127_refer-plane.md) ✅ (2026-08-21, veto 2 open) | **partly** — R4 passed; the budget sweep is W-59 |
-| W-45 + W-55 — what fux indexes | [SR-DIR-LIST](../archive/records/0120_dir-list.md) · [SR-TYPES](../records/0128_types-list.md) ✅ | **no** — rides with W-52 |
+| W-45 + W-55 — what foxx indexes | [SR-DIR-LIST](../archive/records/0120_dir-list.md) · [SR-TYPES](../records/0128_types-list.md) ✅ | **no** — rides with W-52 |
 | W-56 — both lab environments | SETUP-LAB · SETUP-PLAYGROUND | rebuilt, under git |
 | **M5** maintenance | [SR-MAINTENANCE](../records/0129_hooks.md) ✅ · [SR-MERGE-DRIVER](../records/0130_merge-driver.md) ✅ | **ruled, not passed** — W-66 builds it, W-67 repairs R6's instrument |
 | W-60 — the TTL fetch cache | [SR-REFER](../records/0127_refer-plane.md) 5a-5c ✅ | n/a |
@@ -3002,9 +3002,9 @@ M6. Both harnesses exist
 ([`tools/maintenance-bench/`](../tools/maintenance-bench/run.py), the rebuilt
 lab).
 
-**`fux` is fourteen flat verbs now** — `setup` `doctor` `ingest` `build`
+**`foxx` is fourteen flat verbs now** — `setup` `doctor` `ingest` `build`
 `add` `remove` `update` `ask` `find` `answer` `explain` `graph` `path` `hooks`
-— plus a separate `fux-merge-index` console script, because git invokes a merge
+— plus a separate `foxx-merge-index` console script, because git invokes a merge
 driver as a bare command. **`url` was deleted outright at `v0.35.0`** (four
 days old, pre-1.0). **Still no subcommand tree.**
 
@@ -3015,13 +3015,13 @@ the reason is that the measuring environments are gone.**
 
 - **M3, the graph lane, shipped** ([SR-GRAPH](../records/0126_graph.md),
   accepted). `explain` / `graph` / `path`; communities by **unseeded** label
-  propagation in a **derived** plane (`.fux/runtime/graph.json`); PPR-lite with
+  propagation in a **derived** plane (`.foxx/runtime/graph.json`); PPR-lite with
   a **lazy** walk. The archived relational eval passes on the new kernel,
   11/11, its corpus copied live into `tests_e2e/eval/`.
 - **M4's core shipped** ([SR-REFER](../records/0127_refer-plane.md),
   **⏳ proposed, not accepted**). `source` · `freshness` · `arc` · `chunk` ·
   `rescore` · `assemble`. **No verb exposes it** — deliberately.
-- **`fux-lab` and `fux-playground` do not exist on this machine**
+- **`foxx-lab` and `foxx-playground` do not exist on this machine**
   ([W-56](../archive/open/W-56-sibling-environments-missing.md)). The lab is the one the
   standing obligation says is never deleted; the playground held **50 graded
   goldens with one local commit and no remote**. Between them they are the
@@ -3056,22 +3056,22 @@ the reason is that the measuring environments are gone.**
   real, and with no current victim because this repo does not use URL ingest —
   closed in five commits, each with its records. Evidence:
   [`regression/2026-08-19-w54/`](regression/2026-08-19-w54/report.md).
-- **Both source lists are files now.** `.fux/sources/dirs` and
-  `.fux/sources/urls`, one entry per line, **one parser**
-  ([`acquire/sourcelist.py`](../src/fux/acquire/sourcelist.py)). `[sources] dirs`
+- **Both source lists are files now.** `.foxx/sources/dirs` and
+  `.foxx/sources/urls`, one entry per line, **one parser**
+  ([`acquire/sourcelist.py`](../src/foxx/acquire/sourcelist.py)). `[sources] dirs`
   and `[sources.url] middleware` are retired keys that stop the run with
   instructions — **two breaking changes**, both cheapest now.
-- **Two new verbs, eight in total.** `fux setup` writes the files a consumer
-  owns (write-if-missing, from wheel package data); `fux url` records a URL with
+- **Two new verbs, eight in total.** `foxx setup` writes the files a consumer
+  owns (write-if-missing, from wheel package data); `foxx url` records a URL with
   every attribute stated and **never fetches**. SR-CLI's mental model is now
   four groups — lifecycle / write / sources / read — because the *count* was
   never the model. **"No subcommand tree" is the constraint that survived.**
 - **`title_h` carries an `h:` prefix.** That was the defect with a measured
-  cost: the ex-L5 `hashed` default wrote an index no `fux build` would accept, so
+  cost: the ex-L5 `hashed` default wrote an index no `foxx build` would accept, so
   27.2 ms became 4 248.8 ms. **Fixed in the field's shape, never in the
   accelerator invariant.** No `_format` or `analyzer` bump — the reasoning is
   [SR-INDEX-LIFECYCLE](../records/0108_index-lifecycle.md) decision 9, and
-  the migration is `fux ingest --refresh-urls`.
+  the migration is `foxx ingest --refresh-urls`.
 - **`archived=` is parsed and deliberately unread.** SR-ARCHIVED-CONTENT decision 5
   was amended to split the file from the signal: parsing a declaration nothing
   reads cannot be wrong, and changing what a verb says about a document needs
@@ -3080,7 +3080,7 @@ the reason is that the measuring environments are gone.**
 ### Before that
 
 - **M0, M1 and M2 have shipped.** `v0.32.0` is on PyPI (2026-08-13, verified
-  black-box from the published wheel). `fux ingest` / `build` / `ask` / `find`
+  black-box from the published wheel). `foxx ingest` / `build` / `ask` / `find`
   / `answer` work end to end, with the derived T1 accelerator on warm queries.
 - **R1 · R2 (3/3) · R3 all PASS.** R3's number: worst-case warm p95 **27.2 ms**
   on 8 870 RFCs against a pre-registered 150 ms bar.
@@ -3134,7 +3134,7 @@ the reason is that the measuring environments are gone.**
   ([`regression/2026-08-18-query-verbs/`](regression/2026-08-18-query-verbs/report.md)).
   The earlier three were re-indexed to 0007–0009 to seat them at the numbers
   Arpit chose; **no prose moved**, because records are cited by name.
-- **Four more records landed 2026-08-18, all ⏳ proposed:** [SR-DOTFUX](../records/0102_fux-directory.md), [SR-INGEST](../records/0106_ingest.md), [SR-URL-INGEST](../records/0107_url-ingest.md), [SR-INDEX-LIFECYCLE](../records/0108_index-lifecycle.md) — written from a captured session in [`regression/2026-08-18-ingest-and-index/`](regression/2026-08-18-ingest-and-index/report.md). **They retire nothing yet**: three predecessors are unratified, so W-30/W-31 gate the swap.
+- **Four more records landed 2026-08-18, all ⏳ proposed:** [SR-DOTFOXX](../records/0102_foxx-directory.md), [SR-INGEST](../records/0106_ingest.md), [SR-URL-INGEST](../records/0107_url-ingest.md), [SR-INDEX-LIFECYCLE](../records/0108_index-lifecycle.md) — written from a captured session in [`regression/2026-08-18-ingest-and-index/`](regression/2026-08-18-ingest-and-index/report.md). **They retire nothing yet**: three predecessors are unratified, so W-30/W-31 gate the swap.
 - **The v0.30 record set is archived** (2026-08-18, Arpit's instruction, all
   five at once). `work/adr/` no longer exists, and on 2026-09-06 the archived
   records were deleted outright — the successors in
@@ -3146,9 +3146,9 @@ the reason is that the measuring environments are gone.**
 ## 2 · In flight, and the immediate next step
 
 *Updated **2026-10-25** (Cowork, Opus 5.5) — maintainer line: this session. **W-300 ruled PASS and closed**; next: **W-304** (release, Claude Code) and **W-303** (the right test of the merged query, Cowork research).*
-*Updated **2026-10-25** (Cowork, Opus 5.5) — maintainer line: this session. **W-298 filed** (research): packages ship their own fux index and one query searches many; codelaw's rule packs are the first consumer. Its step 1 is a 20-intent spike, bar 16 of 20, set before the run.*
+*Updated **2026-10-25** (Cowork, Opus 5.5) — maintainer line: this session. **W-298 filed** (research): packages ship their own foxx index and one query searches many; codelaw's rule packs are the first consumer. Its step 1 is a 20-intent spike, bar 16 of 20, set before the run.*
 *Updated **2026-10-20** (Cowork, Opus 5.5) — maintainer line: this session. **W-290: the front-door docs landed** (README on 4.1.0, CONTRIBUTING, SECURITY, CODE_OF_CONDUCT); 🔴 Arpit places the `.github/` templates. ⚠ 4.1.1 is cut, not released — say 4.1.0 until the release.*
-*Updated **2026-10-20** (Claude Code, Opus 5.5) — maintainer line: this session. **W-288 and W-289 are built on `main`, unreleased**; W-289 waits on Arpit for 15 PyPI trusted publishers and two rulings (its §Decisions for Arpit). ⚠ A worktree's commits fire the post-commit hook with the MAIN checkout's venv, which writes a stale-format `.fux/index/` into the worktree — never stage it there.*
+*Updated **2026-10-20** (Claude Code, Opus 5.5) — maintainer line: this session. **W-288 and W-289 are built on `main`, unreleased**; W-289 waits on Arpit for 15 PyPI trusted publishers and two rulings (its §Decisions for Arpit). ⚠ A worktree's commits fire the post-commit hook with the MAIN checkout's venv, which writes a stale-format `.foxx/index/` into the worktree — never stage it there.*
 
 *Updated **2026-09-12** (Claude Code, Opus) — maintainer line: this session.*
 *Updated **2026-09-13** (Cowork, Opus) — maintainer line: this session.*
@@ -3156,7 +3156,7 @@ the reason is that the measuring environments are gone.**
 
 *Updated **2026-09-20** (Claude Code, Opus 5) — maintainer line: this session.*
 *Updated **2026-09-24** (Claude Code, Opus 5.5) — maintainer line: this session. The live next step is §1's newest block: two rulings for Arpit, and his `just golden-score`.*
-*Updated **2026-09-27** (Claude Code, Opus 5.5) — maintainer line: this session. **W-168's generation-3 ladder is rebuilt** — 8/8 frozen at `80495b44` ([report](regression/2026-09-27-ladder-gen3-rebuild/report.md)). Next: a phase-5 run of `set-4-claude`; run `fux doctor --fix` on the rung first, because W-225 stage 2 requires every `tune.toml` key.*
+*Updated **2026-09-27** (Claude Code, Opus 5.5) — maintainer line: this session. **W-168's generation-3 ladder is rebuilt** — 8/8 frozen at `80495b44` ([report](regression/2026-09-27-ladder-gen3-rebuild/report.md)). Next: a phase-5 run of `set-4-claude`; run `foxx doctor --fix` on the rung first, because W-225 stage 2 requires every `tune.toml` key.*
 
 *Updated **2026-09-28** (Claude Code, Opus 5.5) — maintainer line: this session. **W-168 step 8 is pre-registered** ([bar](regression/2026-09-28-authority-prior/PRE-REGISTRATION.md)); the immediate next step is its build (Opus), off at `0.0`. Step 7 STOPped.*
 
@@ -3171,8 +3171,8 @@ A's. **Its pre-registration can now name the sha phase A froze**
 (`538f34978141a54b28b78b7ea76d36969cf63aa0`), which is what it was waiting on.
 🔴 **Read phase A's ✅ banner in the item before starting** — it lists three
 things B inherits, the sharpest being that `v1.0.0` and `v2.0.1` **require** the
-`fux.toml` key HEAD refuses by name, so **the three arms cannot share a
-`fux.toml`** and the arms manifest has to record one per arm.
+`foxx.toml` key HEAD refuses by name, so **the three arms cannot share a
+`foxx.toml`** and the arms manifest has to record one per arm.
 
 **Phase A is DONE and filed** —
 [`2026-09-20-golden-ladder-outputs`](regression/2026-09-20-golden-ladder-outputs/report.md).
@@ -3204,9 +3204,9 @@ session would remember is gone:
   only) · 2 Codex writes set 1 · 3 Claude writes set 2 · 4 corpus, blind ·
   5 run + **hand-off** · 6 Codex scores. `RETIRED-codex-release.md` is kept and
   must not be run.
-- 🔴 **Prompt 5's hand-off is the design.** It carries what fux **answered and
+- 🔴 **Prompt 5's hand-off is the design.** It carries what foxx **answered and
   cited**, not only what it ranked, and Arpit walks it to Codex. **The only place
-  a golden answer and a fux answer ever meet is a chat he is sitting in.**
+  a golden answer and a foxx answer ever meet is a chat he is sitting in.**
 - 🔴 **Law [L11](../records/0013_LAW-11-sealed-answer-key.md) closes every agent
   out of a key file and closes Claude out of a paste too.** The one exception is
   **authoring set 2**, one handoff wide: that session writes no file, hands the
@@ -3215,7 +3215,7 @@ session would remember is gone:
   That is an assumption filed as SR-LAW-11 decision 7, not Arpit's ruling.
 - **Difficulty is a count now, not a label** — `tools/golden-difficulty/`,
   `d ≤ 1` / `2` / `≥ 3`, unanswerable floored at hard, plus a per-rung distractor
-  count. 🔴 Never derived from fux's own results. **The bands are movable only
+  count. 🔴 Never derived from foxx's own results. **The bands are movable only
   until a number is scored against them** (SR-RS 10b).
 - **Superseded 2026-09-15: he ran both.** Set 1 (Codex, 125 questions) and set 2
   (Claude, 124) are in the tree — **staged, his to commit** — questions-only, and
@@ -3230,7 +3230,7 @@ W-160 and W-162 shipped, and the release is on both registries.
 
 - **W-160** is the first build item on `release/3.0.0-alpha.0` — the two atoms
   and the Node graph plane; **not a ranking change**, so nothing gates it.
-- **W-162** (`fux correct`) is the second; also ungated.
+- **W-162** (`foxx correct`) is the second; also ungated.
 - **W-161** waits on W-156 and on W-160. Do not start it.
 - **Immediate next step:** bump the version on the branch (all four sites,
   parity green), then W-160.
@@ -3287,7 +3287,7 @@ byte-equal by [`tests/test_claude_md_laws.py`](../tests/test_claude_md_laws.py).
 - **A key is real only if it is in its record's declared `keys` block.**
   [`tests/test_sr_config_keys.py`](../tests/test_sr_config_keys.py) holds
   SR-CONFIG ↔ `config.py` and SR-TUNE ↔ `tune.py` equal in both directions, and
-  **an unknown `fux.toml` key is now refused by name** rather than ignored.
+  **an unknown `foxx.toml` key is now refused by name** rather than ignored.
 - **[W-146](../archive/open/W-146-the-rest-of-l0.md) is what is left**, and it is Arpit's: the
   26-row inventory naming eleven `CLAUDE.md` sections that are technical and
   unhoused, plus two rulings — whether `SR-WORK-QUEUE` is written, and how far
@@ -3297,7 +3297,7 @@ byte-equal by [`tests/test_claude_md_laws.py`](../tests/test_claude_md_laws.py).
 ### Where the queue stands, 2026-09-11
 
 **Seven items closed in one session** (`77ec3a1`…`bc70055`): W-132, W-118, the
-`fux doctor` `[OK]`-on-a-broken-config defect, W-135, W-113, W-134, W-133.
+`foxx doctor` `[OK]`-on-a-broken-config defect, W-135, W-113, W-134, W-133.
 **3 267 unit + 80 e2e green.** Details in `IMPLEMENTATION.md`'s 2026-09-11 entry.
 
 🔴 **TWO THINGS ARE WAITING ON ARPIT, and both are new today:**
@@ -3317,7 +3317,7 @@ byte-equal by [`tests/test_claude_md_laws.py`](../tests/test_claude_md_laws.py).
 ### The immediate next step
 
 **W-116** — the W-115 measurement. **Both of its stated blockers were stale**:
-`fux-lab` was never missing, and the playground now has a current index and a
+`foxx-lab` was never missing, and the playground now has a current index and a
 rows writer. It is a paired before/after run someone can start today.
 🔴 **Compute its headroom FIRST** — the four-priors probe is the standing proof
 that *"this corpus can see the change"* is a thing to establish, not assume.
@@ -3329,11 +3329,11 @@ that *"this corpus can see the change"* is a thing to establish, not assume.
   `doctor.py` now demands **one** record instead of eight. ⚠ **The over-firing
   itself is NOT fixed** — key-scoped `describes` was declined, twice, and stays
   the real answer if a third file trips it.
-- 🔴 **`fux setup` never rewrites an existing file, so this repo's own agent
+- 🔴 **`foxx setup` never rewrites an existing file, so this repo's own agent
   renderings were hand-editable with nothing comparing them — and two had
   drifted.** One shipped a decoder guide missing its chunking section to every
   user for days. Now gated. **Edit the template, delete the rendering, re-run
-  `fux setup`** — never the other way round.
+  `foxx setup`** — never the other way round.
 - ⚠ **A filed run that records no corpus hash cannot be paired against a later
   one.** It bit twice on 2026-09-11. Both new runs record one; nothing else does.
 
@@ -3370,7 +3370,7 @@ not a session blocker, just unclosed.
 | item | what it needs | filed |
 |---|---|---|
 | **W-82** | 27 forks, none of which an agent may default | 2026-08-26 |
-| **W-87** | ✅ Phase 0 ruled. P1–P5 need **environments, not decisions** — `fux-playground`, a real URL corpus, a 3.11+ install | 2026-08-27 |
+| **W-87** | ✅ Phase 0 ruled. P1–P5 need **environments, not decisions** — `foxx-playground`, a real URL corpus, a 3.11+ install | 2026-08-27 |
 | **W-89** | does **L3** reach a query log? A gap in the laws | 2026-08-27 |
 
 **The immediate next step: nothing here is agent-closable.** Under CLAUDE.md
@@ -3423,13 +3423,13 @@ it and **deliberately removed rather than shipped red**, because it could not
 tell the two apart. Both readings are written out in W-77.
 
 - **W-75 was filed 2026-08-22** under a new
-  **SR-URL-INGEST · SR-FETCHER** group: [nothing in fux can learn that a URL
+  **SR-URL-INGEST · SR-FETCHER** group: [nothing in foxx can learn that a URL
   changed](../archive/open/W-82-the-consolidated-build.md), spec in
   [W-82 §3](../archive/open/W-82-the-consolidated-build.md), two forks split
   out to [W-82 §4.1](../archive/open/W-82-the-consolidated-build.md)
   and [W-82 §4.2](../archive/open/W-82-the-consolidated-build.md).
   **A file change is an event; a URL change is not** — `post-commit` re-indexes
-  a changed repo document, a changed URL waits for a human to type `fux update`,
+  a changed repo document, a changed URL waits for a human to type `foxx update`,
   and nothing reports how long ago that was. Two reframes carry the argument:
   *answer* freshness is already shipped, so a stale `url:` record costs
   **recall, not correctness**; and a **detector** and a **clock** are different
@@ -3444,7 +3444,7 @@ tell the two apart. Both readings are written out in W-77.
   thread pool produces plausible documents attributed to the wrong URLs — it
   passes every determinism check.
 - **The queue's second item — W-74, filed 2026-08-22** under a new
-  **SR-RS** group: [fux has no contract for what *right* means](../archive/open/W-82-the-consolidated-build.md),
+  **SR-RS** group: [foxx has no contract for what *right* means](../archive/open/W-82-the-consolidated-build.md),
   spec in [W-82 §5.2](../archive/open/W-82-the-consolidated-build.md).
   SR-RS governs *how* a claim is frozen and is silent on *what quantity is
   worth freezing*, so every quality number this project has produced carries an
@@ -3472,8 +3472,8 @@ tell the two apart. Both readings are written out in W-77.
      about whether it may be.
 - **The maintenance plane is built, not just described.** W-66's four phases
   landed: `post-commit` defers to a detached one-shot runner behind a pid lock,
-  the stop is cooperative and fires only before `write_index`, `fux ingest`
-  takes over, `fux doctor` reports the runner and gained `--json`. **This is
+  the stop is cooperative and fires only before `write_index`, `foxx ingest`
+  takes over, `foxx doctor` reports the runner and gained `--json`. **This is
   the change that answers R5's failure** — commit cost is git's cost and
   constant in the corpus, asserted end to end at 50 vs 800 documents.
 - **M6's largest deliverable was measured and declined.** R9 puts warm
@@ -3489,11 +3489,11 @@ tell the two apart. Both readings are written out in W-77.
   bytes-bound and shows the full 170× gap), and a density correction lands
   within 15 % of R3 — but **nobody has measured T1 on real prose at 10 000
   documents**, that corpus does not exist, and it is recorded as owed.
-- **Two traps found in the lab, both still live.** A stray `.fux/` and
-  `fux.toml` sit at the **fux-lab root**, so `fux setup` in a fresh
+- **Two traps found in the lab, both still live.** A stray `.foxx/` and
+  `foxx.toml` sit at the **foxx-lab root**, so `foxx setup` in a fresh
   `<env>/repo/` resolves to the lab root and reports "nothing to do" while
-  writing nothing — write `repo/fux.toml` first. And every environment
-  `new-env.sh` scaffolds pins `fux-engine==0.33.0` from PyPI, which is neither
+  writing nothing — write `repo/foxx.toml` first. And every environment
+  `new-env.sh` scaffolds pins `foxx==0.33.0` from PyPI, which is neither
   current nor the working tree a tier measurement wants.
 - **R6 no longer rests on a reading.** W-67 re-specified tier 1 to hash-select
   a shared shard and re-ran: **PASS**. SR-MERGE-DRIVER's veto 2 is spent.
@@ -3509,33 +3509,33 @@ tell the two apart. Both readings are written out in W-77.
   W-64 both landed in it; their rows are deleted, their detail files are in
   `archive/open/`, and their outcomes are rows in
   [`IMPLEMENTATION.md`](IMPLEMENTATION.md).
-- **What W-63 delivered.** `fux add` / `fux remove` / `fux update` over all
-  three source lists, dispatching on the entry. `fux url` deleted;
+- **What W-63 delivered.** `foxx add` / `foxx remove` / `foxx update` over all
+  three source lists, dispatching on the entry. `foxx url` deleted;
   `ingest --refresh-urls` hidden for one release. Both `ingest/run.py`
   defects fixed: **a de-listed URL now leaves the index on an offline run**
   (deletion never needed the network) and a carried record's edges are
   re-checked rather than trusted. Nine records updated; surface captured at
   [`regression/2026-08-21-source-verbs`](regression/2026-08-21-source-verbs/report.md).
 - **The one defect the release itself shipped, and its gate.** A `→` in
-  `fux add`'s rejection message crashed both Windows CI arms — `cp1252` cannot
+  `foxx add`'s rejection message crashed both Windows CI arms — `cp1252` cannot
   encode it, so `print()` raised and the verb exited non-zero. **Second
-  occurrence of the class** (`fux doctor`'s checkmarks, `v0.30.0`), so under
+  occurrence of the class** (`foxx doctor`'s checkmarks, `v0.30.0`), so under
   the two-strikes rule it became `tests/test_windows_console_safe.py` in the
   change that recorded it. **CI caught what nine local runs could not** — read
   the Windows arms before calling a release green.
 - **L5 now has two named networked paths, and its text did not change.**
-  `fux add <URL>` (scoped to that URL) and `fux update`. The law already read
+  `foxx add <URL>` (scoped to that URL) and `foxx update`. The law already read
   *"paths"*, plural; what was wrong was the eleven records and docstrings that
   narrowed it to `--refresh-urls`, and those were corrected. **If you are
   tempted to edit CLAUDE.md's L5, don't** — it is agent-steering text, it is
   Arpit's to ratify, and in this case it was already right.
 - **Concurrent sessions are not hypothetical here — they bit twice on
-  2026-08-21.** First `src/fux/cli.py` was overwritten by another session and
+  2026-08-21.** First `src/foxx/cli.py` was overwritten by another session and
   W-64's wiring vanished from it. Then a peer session and this one **deadlocked
   over who committed first**, each waiting for the other, neither able to see
   it from its own side. Both were resolved by `SendMessage`. **Re-read a
   shared file immediately before editing it**, prefer `Edit` over `Write` under
-  `src/fux/` and `work/*.md`, and check `.claude/.locks/*/owner` before
+  `src/foxx/` and `work/*.md`, and check `.claude/.locks/*/owner` before
   concluding a file is free.
 - **Capturing a surface is not paperwork — it found four defects here.** Three
   were in the change being captured, and every one did something defensible
@@ -3557,7 +3557,7 @@ tell the two apart. Both readings are written out in W-77.
 - **W-26 (M6) is the agent lane, and it is startable.** Its DoD wants every R
   prediction to carry *a measured value or an honest failure record*, and all
   three now do. R7 is M6's own measurement, not a precondition for it. **What it
-  inherits: 47.6 % of R5's failing 44 s is `fux build`** — the derived plane M6
+  inherits: 47.6 % of R5's failing 44 s is `foxx build`** — the derived plane M6
   is about to add a third tier to. Measure a tier's rebuild cost before choosing
   its default.
 - **Both of R5's calls were ruled on 2026-08-22 and the inbox is empty.** The
@@ -3575,7 +3575,7 @@ tell the two apart. Both readings are written out in W-77.
   2. ~~**The external-validation half of W-62**~~ — **withdrawn 2026-08-22 by
      Arpit**, who took parts 1 and 2 personally (*"that's on me, I'll own it"*).
      Its README half was completed the same day. **The question it asked is
-     still unanswered** — whether Fux wins on private organisational documents
+     still unanswered** — whether Foxx wins on private organisational documents
      is untested — so a future reader should not read this closure as evidence
      either way. See [`archive/open/`](../archive/open/W-62-measure-against-the-outside-world.md),
      named and not cited.
@@ -3621,8 +3621,8 @@ tell the two apart. Both readings are written out in W-77.
   set with expected live-vs-archived answers. Nobody owns writing it. They
   resume when it exists, **not because they look ready**.
 - **Three findings from W-54's run are not filed as items** and are named in
-  its [ANALYSIS.md](regression/2026-08-19-w54/ANALYSIS.md): `fux doctor` should
-  check the source lists, the generated `.fux/README.md` does not mention
+  its [ANALYSIS.md](regression/2026-08-19-w54/ANALYSIS.md): `foxx doctor` should
+  check the source lists, the generated `.foxx/README.md` does not mention
   `dirs`, and the duplicated HTML→markdown pass is accepted rather than a
   defect. The first should ride with W-44.
 
@@ -3689,12 +3689,12 @@ The ones that would change how a successor acts, newest first. Add to this list
 when a session produces a lesson; do not let it become a changelog.
 
 - **Placing a module in a layer places its package too** (2026-10-18, W-282).
-  `import fux.query.tokenize` runs `fux/query/__init__.py` — the whole ranker —
+  `import foxx.query.tokenize` runs `foxx/query/__init__.py` — the whole ranker —
   so a shared module cannot stay under a heavy package `__init__` and be
   "core" by relabelling. Count the ancestors as imports; move the module.
-  ⚠ **And an import walk sees only imports**: `python -m fux.cli` relaunched
+  ⚠ **And an import walk sees only imports**: `python -m foxx.cli` relaunched
   from the writer crosses into the engine and no AST gate notices.
-- **A comment edit in `.fux/decoders/` re-extracts its whole format**
+- **A comment edit in `.foxx/decoders/` re-extracts its whole format**
   (2026-10-18, W-282). The consumer-decoder digest is the file's sha, so
   syncing a docstring into this repo's decoder copies moved the digest of 958
   documents. It is deterministic and the post-commit re-ingest absorbs it, but
@@ -3713,7 +3713,7 @@ when a session produces a lesson; do not let it become a changelog.
   (2026-09-12). `6f518c6` held four source files back on the reasoning that their
   five owning records were untouched and a session must not write a record out of
   someone else's diff. **The premise was false**: the records had already landed in
-  `24c0a3d` — SR-CONFIG decisions 13/14/15, SR-DOTFUX's `.agents/skills` and
+  `24c0a3d` — SR-CONFIG decisions 13/14/15, SR-DOTFOXX's `.agents/skills` and
   Node-vendoring text, the `keep`/`ttl`/`enrich` key rows. What was missing was the
   code, so for two commits five accepted records described a refusal the engine did
   not perform. **`tests/test_sr_freshness.py` cannot see this**, in either
@@ -3724,7 +3724,7 @@ when a session produces a lesson; do not let it become a changelog.
   halves swapped; first occurrence, so no gate.
 - **A symptom worked around per-arm is an engine defect hiding** (2026-08-28 →
   2026-09-05, W-110). `placebo-and-seal` saw *"0 changed, 10 carried forward"* with
-  every arm identical, and wiped `.fux/index` per arm to get on with the run — so
+  every arm identical, and wiped `.foxx/index` per arm to get on with the run — so
   the incremental-ingest reuse defect shipped for another week. **When a harness
   needs a workaround to make arms differ, stop and file the cause before the run.**
   The audit that closed the related question: `--full` empties reuse, so no
@@ -3745,7 +3745,7 @@ when a session produces a lesson; do not let it become a changelog.
   — and by nothing mechanical, because `test_sr_freshness.py` proves a record
   was *touched*, never that it is *true*.
 - **Verifying a request is not the same as answering it** (2026-08-27, W-93).
-  Arpit asked for the skip list to be written into `.fuxignore`. The walker said
+  Arpit asked for the skip list to be written into `.foxxignore`. The walker said
   his stated *mechanism* would not reduce the count — true — so the session
   shipped a different, correct change instead and reported it as done. He came
   back with the same sentence. **A wrong diagnosis inside a request does not
@@ -3753,13 +3753,13 @@ when a session produces a lesson; do not let it become a changelog.
   wants, and build that. The second pass took two questions and got it right.
 - **Read the code before agreeing with the remedy, even when the person asking
   owns the repo** (2026-08-27, W-93 pass 1). *"The skipped files should get added into
-  `.fuxignore`"* is a reasonable read of `599 skipped` and it does not work:
+  `.foxxignore`"* is a reasonable read of `599 skipped` and it does not work:
   the walker counts an ignored file as skipped, so the count would not have
   moved. The observation was right, the diagnosis was one layer off, and the
   only way to know was `gitdir.walk_sources`. **A remedy that sounds right is
   not a verified one; the fix is usually adjacent to the one proposed.**
 - **A count over two populations is the same failure as a wall of text**
-  (2026-08-27, W-93). W-88 stopped `fux ingest` printing 599 identical lines
+  (2026-08-27, W-93). W-88 stopped `foxx ingest` printing 599 identical lines
   nobody read; the number those lines were replaced by was *also* unread,
   because 598 of it was a list working as designed. **When suppressing output,
   check that what survives still separates "we chose not to" from "we could
@@ -3878,10 +3878,10 @@ when a session produces a lesson; do not let it become a changelog.
   `work/` without anyone noticing the contradiction — including the
   session that wrote both files. **When restructuring, re-read the rules the old
   structure encoded**, and prefer a check over a memory.
-- **A permissive parser hides a broken file** (2026-08-18). `fux.frontmatter`
+- **A permissive parser hides a broken file** (2026-08-18). `foxx.frontmatter`
   is permissive on purpose (OKF §9) and read a record whose YAML was invalid;
   every other tool in the world refused it. **Validate against the strictest
-  consumer, not your own.** The check now uses fux's own quoting rule to
+  consumer, not your own.** The check now uses foxx's own quoting rule to
   predict what strict YAML will reject.
 - **A rule in prose is a rule that gets skipped** (2026-08-18). "No behaviour
   change without its SR" had been written in `CLAUDE.md` for weeks. Replayed
@@ -3893,7 +3893,7 @@ when a session produces a lesson; do not let it become a changelog.
 - **Documenting a surface walks paths nobody walks** (2026-08-18). Writing
   SR-CLI meant running every verb and flag, which immediately surfaced W-46 —
   `ask --hybrid` crashing on a source install. The guard for that exact case
-  was written and dead: it caught `FuxError, ImportError, FileNotFoundError`,
+  was written and dead: it caught `FoxxError, ImportError, FileNotFoundError`,
   and the real failure is an `AttributeError` from a documented `None` return.
   It survived because it cannot reproduce where the model bundle is present,
   which is every machine here.
@@ -3911,9 +3911,9 @@ when a session produces a lesson; do not let it become a changelog.
   `stash` and `reset --hard` all fail there. On that surface there is no undo —
   a bad bulk edit is fixed by editing forward. Details in [`MACHINE.md`](MACHINE.md).
 - **An ignore rule is the silent failure mode** of putting committed and derived
-  planes under one dotdir. The repo's own `.gitignore` carried a `.fux/*`
+  planes under one dotdir. The repo's own `.gitignore` carried a `.foxx/*`
   blanket that would have eaten `sources/` and `fetchers/` with no error —
-  which is why `fux doctor` now asserts `git check-ignore` on the index.
+  which is why `foxx doctor` now asserts `git check-ignore` on the index.
 - **Fetcher tunables are an opaque table.** Typing `cdp_port`/`settle_ms`
   into `config.py` would have breached the adapter cap through the back door.
   `[sources.url.config]` is passed verbatim and never read — PEP 518 `[tool.*]`
@@ -3952,22 +3952,22 @@ it is no longer the state of play. Read this block, then read the rest as
 Arpit's direction — URL ingestion through a **consumer-owned fetcher
 file** (SR-URL-INGEST, ⏳ proposed;
 a CDP template ported from the archived `render="cdp"` path, now at
-`.fux/fetchers/cdp.py`). The judgment worth inheriting: the adapter cap
+`.foxx/fetchers/cdp.py`). The judgment worth inheriting: the adapter cap
 survives by making URL fetch *configuration plus consumer code*, never core
-code — `src/fux/` still has zero network lines; hashed meta got its first
+code — `src/foxx/` still has zero network lines; hashed meta got its first
 real exercise; offline ingest carries `url:` records forward byte-identically
 because the writer's implicit-deletion rule would otherwise eat them.
 
-**Update (2026-08-11, Claude Code):** `.fux/` is now a **declared layout**
-(SR-DOTFUX, ⏳ proposed) — every child is
+**Update (2026-08-11, Claude Code):** `.foxx/` is now a **declared layout**
+(SR-DOTFOXX, ⏳ proposed) — every child is
 committed or derived, and the URL source moved fully inside it. Two pieces of
 judgment to inherit. First, **an ignore rule is the silent failure mode** of
 putting committed and derived planes under one dotdir; the repo's own
-`.gitignore` already carried a `.fux/*` blanket that would have eaten
-`sources/` and `fetchers/` with no error, which is why `fux doctor` now
+`.gitignore` already carried a `.foxx/*` blanket that would have eaten
+`sources/` and `fetchers/` with no error, which is why `foxx doctor` now
 asserts `git check-ignore` on the index. Second, **fetcher tunables are an
 opaque table**: typing `cdp_port`/`settle_ms` into `config.py` would have put
-one fetcher's vocabulary into fux's schema and breached the adapter cap
+one fetcher's vocabulary into foxx's schema and breached the adapter cap
 through the back door. `[sources.url.config]` is passed verbatim and never
 read — the PEP 518 `[tool.*]` discipline. Hold that line for every future
 fetcher. Maintainers of this doc so
@@ -3978,7 +3978,7 @@ Claude (Cowork, claude-opus-5).
 **Update (2026-08-12, Claude Code):** Phase 0 of the v0.32.0 open-items
 program cleared the backlog; **R2 is 3/3 PASS**. Three pieces of judgment to
 inherit. First, **an unindexed source is not a ranking failure** — R2-Q3 had
-been "failing" since M1 for want of one line in `fux.toml`, and SR-RECORD was
+been "failing" since M1 for want of one line in `foxx.toml`, and SR-RECORD was
 right to diagnose it and *decline to fix it*, because moving the archived doc
 set was Arpit's call; the restraint is why the eventual fix was one line
 instead of an argument. Second, **the fix bought a new problem and it was
@@ -4041,7 +4041,7 @@ Claude Opus 5 (1M context).
   [`archive/v0.26-implemented/PLAN-v0.26.md`](../archive/v0.26-implemented/PLAN-v0.26.md).
 
 - The replacement architecture is **index-and-refer**, specified in
-  [`paper/the-fux-index-paper.md`](../docs/paper/the-fux-index-paper.md): rank from a
+  [`paper/the-foxx-index-paper.md`](../docs/paper/the-foxx-index-paper.md): rank from a
   small index committed to git; fetch content from the systems that own it;
   verify at answer time.
 
@@ -4072,7 +4072,7 @@ the majority of the code for a minority of the value.
    [the SR register](../records/README.md) §"What survives" is the whole of what comes forward,
    and it comes forward *with its tests*.
 
-2. **"Index", not "db".** A council ruling. What Fux commits is an index —
+2. **"Index", not "db".** A council ruling. What Foxx commits is an index —
    statistics that make documents findable. It does not hold content.
 
 3. **Content is never durable outside its source** except under explicit
@@ -4096,7 +4096,7 @@ the majority of the code for a minority of the value.
 committed index cannot be small and the architecture is falsified. So M1 runs
 *before* anything is built on it, including the package scaffold, against a
 threshold pre-registered in the [handoff](../archive/v0.30-rev1-planning/v0.30.0-m0-m1-gate-handoff.md)
-§5.4 and [paper §8](../docs/paper/the-fux-index-paper.md).
+§5.4 and [paper §8](../docs/paper/the-foxx-index-paper.md).
 
 **Moving that threshold after seeing the numbers is the single worst thing a
 successor can do here.** A recorded negative that saves months of building is
@@ -4128,7 +4128,7 @@ mentioned below. Treat them as archived history.
 
 **Q: In one breath — what is this repo?**
 
-Fux. A `$0`, stdlib-only, deterministic knowledge engine: the *why* behind code,
+Foxx. A `$0`, stdlib-only, deterministic knowledge engine: the *why* behind code,
 written as version-controlled rules bound to the exact lines they explain, read by
 agents before they touch anything, and checked deterministically — never by a model
 — so the reason can't be deleted by someone confident and can't silently go stale.
@@ -4140,7 +4140,7 @@ Jira, Confluence, SRs — and never deviate from it. The references must be
 accessible to agents. None of the rules gets broken."* Two refinements that matter:
 enforcement must not stop at pass/fail — a blocking finding must *tell the agent how
 to fix it* (the loop); and everything built must be usable first-hand in **Anton**
-(AlphaForge, his trading app — Fux's pilot, "instance zero") before any external
+(AlphaForge, his trading app — Foxx's pilot, "instance zero") before any external
 claim. He dogfoods before he sells. Respect that ordering.
 
 **Q: What's the state of play?**
@@ -4148,14 +4148,14 @@ claim. He dogfoods before he sells. Respect that ordering.
 This is a **from-scratch rebuild** (July 2026). The previous build reached ~0.18.0,
 pursued the full vision at once (graph, recall, verify, MCP, memory, federation),
 and did not work as a whole — it is preserved under `archive/` for reference only.
-Package skeleton is up (src/ layout, hatchling, v0.19.0, CLI + FuxError stubs, smoke
+Package skeleton is up (src/ layout, hatchling, v0.19.0, CLI + FoxxError stubs, smoke
 tests). **Pivot (July 20):** the rule engine is *held*. The first thing being built
 is a **CLI that answers natural-language questions over documents in a defined set of
 folders** — Arpit's own idea for instance-zero utility. Three design forks are
 written up as compare docs in `work/compare/` (engine, output format, ingest
 strategy) and are **awaiting Arpit's verdict** before any build. The engine fork also
 decides whether `$0`/no-LLM/deterministic still binds this tool — do not assume; read
-`work/compare/query-engine.compare.md`. The old strategic layer (Fux Fleet,
+`work/compare/query-engine.compare.md`. The old strategic layer (Foxx Fleet,
 federation, the deferred Plane) is *not* carried forward — reviving anything out of
 scope requires an SR and Arpit's sign-off.
 
@@ -4170,25 +4170,25 @@ static embeddings (Model2Vec/Potion-class, distilled offline, quantized) fused w
 RRF → v3 agent-facing ask/reply/explain. Output: passages default, `--answer` is
 **extractive** (bundled embeddings + TextRank), never generative — a ≤10 MB model
 cannot write faithful prose, so we *select and order source sentences*. Ingest:
-two-tier `fux ingest` (inferred default, advanced on demand / agent-triggered), a
-manifest of inferred files, `fux.toml` mapping file types → source dirs. This is the
+two-tier `foxx ingest` (inferred default, advanced on demand / agent-triggered), a
+manifest of inferred files, `foxx.toml` mapping file types → source dirs. This is the
 new "state of play"; the rule engine remains held. Later same day: **numpy resolved
 out** (pure-stdlib inference; candidate-only ranking makes it fast enough); ingest
 extended with per-file **traceability frontmatter** (the hand-rolled frontmatter
 parser's first dogfood — the held core sneaks back in through provenance), a
-library-first `fux.ingest` API + agent skill, and fenced link/attachment crawling.
-CLI naming `fux ask`/`find`/`answer` — **accepted 2026-07-21**. Same day: CDP
+library-first `foxx.ingest` API + agent skill, and fenced link/attachment crawling.
+CLI naming `foxx ask`/`find`/`answer` — **accepted 2026-07-21**. Same day: CDP
 rendered-page ingestion accepted (`render = "cdp"`, hand-rolled RFC 6455 WebSocket
 client on stdlib, user's own Chrome — never bundle a browser); numpy-vendoring
 disproven with evidence (C extensions, platform wheels — see packaged-model doc), so
 pure-stdlib inference is final; and a new fork opened + proposed:
-**agent integration** — `fux init-agents` generating AGENTS.md (the Linux Foundation
+**agent integration** — `foxx init-agents` generating AGENTS.md (the Linux Foundation
 standard most agents read) + CLAUDE.md/copilot-instructions/`.kiro/steering/`
 pointers, plus Claude Code `UserPromptSubmit` and Kiro hooks for enforced injection;
 MCP noted as "better later," deferred behind an SR. Agent-integration **accepted 2026-07-21** with a twist the research earned: skills are
 now an open standard (Agent Skills / SKILL.md, 32+ tools incl. Copilot and Kiro), so
-**one skill file replaces the old build's per-platform skillgen** — ship `fux-query` +
-`fux-ingest` skills once. Setup: single **`fux setup`** (renamed from `fux init` at
+**one skill file replaces the old build's per-platform skillgen** — ship `foxx-query` +
+`foxx-ingest` skills once. Setup: single **`foxx setup`** (renamed from `foxx init` at
 Arpit's call; interactive wizard + full flag coverage + `-y`, idempotent). The last
 sub-decisions were then **resolved with research** (see query-engine compare doc):
 no bundled reranker — RRF only (cross-attention needs ~80 MB models, 8× over budget;
@@ -4205,11 +4205,11 @@ and by the generated agent instructions; and CLAUDE.md carries a standing rule t
 **auto-fold durable session knowledge into itself** — its scope section now states
 the full decided design. Process additions (2026-07-21): **proposal docs** (`work/proposals/` — parked ideas,
 graduate when picked up), **implemented docs archive to `archive/`**, and —
-significant — **OKF conformance**: Fux follows Google's Open Knowledge Format v0.1
+significant — **OKF conformance**: Foxx follows Google's Open Knowledge Format v0.1
 (markdown + frontmatter bundles; required `type`; index.md; log.md; permissive
-consumption). Fux's substrate was already OKF-shaped, so this is near-free interop
+consumption). Foxx's substrate was already OKF-shaped, so this is near-free interop
 with every OKF consumer — and strategic validation that markdown+frontmatter
-knowledge bundles are becoming the industry standard Fux bet on. Final layer (2026-07-21): **the git-corpus bet** — Arpit's framing, now design: the
+knowledge bundles are becoming the industry standard Foxx bet on. Final layer (2026-07-21): **the git-corpus bet** — Arpit's framing, now design: the
 ingest cache is a long-term, git-versioned knowledge corpus feeding product
 development (validated by the Knowledge-as-Code pattern and Karpathy's LLM-Wiki
 paradigm; no competitor versions knowledge). Deterministic diff-friendly cache
@@ -4264,20 +4264,20 @@ for a very large-scale project inside a corporation.** Consequences: the
 knowledge substrate (SQLite, one-kernel, graph) is the default next phase, not a
 wait-for-pain contingency; enterprise inputs (proxy/SSO ingest, Windows fleets,
 air-gap installs, access boundaries, audit) are design requirements; the
-audit-evidence-trail proposal gains priority; and Fux's laws re-read as its
+audit-evidence-trail proposal gains priority; and Foxx's laws re-read as its
 enterprise sales story ($0 = auditable supply chain, offline = no data egress,
 deterministic = compliance-grade). Anton stays a convenient small testbed only.
 
 **Q: Phase 4 — where does it stand (2026-07-22)?**
 
 **Shipped: v0.23.0, SRs 0008–0011, M1–M8 all green.** The substrate is real —
-SQLite store, committed `fux.lock` + `.fux/state/`, one-kernel `retrieve()` with
-explain/graph/path/cat, FuxVec dense-global, full/lean profiles, `db pull`.
+SQLite store, committed `foxx.lock` + `.foxx/state/`, one-kernel `retrieve()` with
+explain/graph/path/cat, FoxxVec dense-global, full/lean profiles, `db pull`.
 Parity held: all six v0.22 goldens are byte-identical through the kernel
 re-plumb, and `--lexical-only` still measures exactly 0.762/0.952/0.833.
 
 The engine got measurably better, not just bigger: **hit@5 0.952 → 1.000, MRR
-0.833 → 0.873**, because FuxVec's full-corpus scan removed the candidate-only
+0.833 → 0.873**, because FoxxVec's full-corpus scan removed the candidate-only
 ceiling SR 0006 had recorded as unfixable-by-design.
 
 Three things a successor should know about *how* it went, because they are the
@@ -4303,12 +4303,12 @@ process working rather than luck:
 **Q: Phase 5 — where does it stand (2026-07-22)?**
 
 **Shipped: v0.24.0, SR 0012, M1–M6 all green.** Debug & observability: a
-hand-rolled, stdout-safe emitter (`fux.debug`) behind `[debug]` in fux.toml
-with `--debug[=LEVEL]`/`FUX_DEBUG` precedence; `dbg()`/`timer()` calls at every
-pipeline stage; `fux doctor` (seven groups, exit 0/1, every failing check
-names the fix command); `fux why` (single-document negative-result verdict,
+hand-rolled, stdout-safe emitter (`foxx.debug`) behind `[debug]` in foxx.toml
+with `--debug[=LEVEL]`/`FOXX_DEBUG` precedence; `dbg()`/`timer()` calls at every
+pipeline stage; `foxx doctor` (seven groups, exit 0/1, every failing check
+names the fix command); `foxx why` (single-document negative-result verdict,
 reading its dense/graph evidence straight from `kernel.retrieve()` so it can
-never disagree with a real query); a third skill, `fux-debug`, plus a
+never disagree with a real query); a third skill, `foxx-debug`, plus a
 one-line escalation pointer in the other two.
 
 The gate that mattered: **the stdout-purity test was written at M1, before any
@@ -4318,7 +4318,7 @@ held through all five milestones without a single stdout leak — the discipline
 (`dbg()` is a no-op until `is_enabled()` says otherwise, and every write target
 is stderr or an explicit file) did what it was designed to do.
 
-One deliberate scope line: `fux doctor`'s "Chrome for CDP" check is
+One deliberate scope line: `foxx doctor`'s "Chrome for CDP" check is
 binary-presence only, not a live port probe — `import socket` outside
 `ingest/` trips the standing network-fence test, and that fence is worth
 keeping over one doctor check's completeness. See SR 0012's "owed" section.
@@ -4431,13 +4431,13 @@ investigate the metric that *didn't* move.
 1. **The hand-rolled frontmatter parser + validator** (once built) — that is the
    zero-dependency guarantee. Do not swap in PyYAML/jsonschema.
 2. **The `$0` law.** No maintenance path may ever call an LLM — not once.
-3. **The single `FuxError`.** Flat by design; no exception hierarchy.
-4. **The df sidecar** (`.fux/state/df/`). It looks like redundant statistics you
+3. **The single `FoxxError`.** Flat by design; no exception hierarchy.
+4. **The df sidecar** (`.foxx/state/df/`). It looks like redundant statistics you
    could recompute. You cannot — it is the *only* reason lean rankings are
    provably identical to full rather than approximately so, and deleting it
    silently downgrades a guarantee to a hope. See SR 0008.
 5. **The early return when BM25F finds zero candidates.** It looks like it is
-   blocking FuxVec's rescue path. It is not — it is what keeps "No confident
+   blocking FoxxVec's rescue path. It is not — it is what keeps "No confident
    matches" reachable, since a binary prefilter always has a nearest neighbour.
    Measured: noise scores 0.23–0.26 cosine against a true rescue's 0.34, so no
    floor separates them. This exact mistake was made and reverted during M5;
@@ -4481,10 +4481,10 @@ knowledge substrate (v0.23.0, SRs 0008–0011): escalated the DoD-7 conflict
 rather than redefining it, mutation-tested the parity claims that resulted, and
 recorded what the 100k benchmark exposed but did not fix (query-at-scale).
 · Claude Sonnet 5, 2026-07-22 — built phase 5, debug & observability (v0.24.0,
-SR 0012): the emitter, `fux doctor`, `fux why`, and the `fux-debug` skill; kept
+SR 0012): the emitter, `foxx doctor`, `foxx why`, and the `foxx-debug` skill; kept
 the stdout-purity gate green from M1's empty emitter through M6's fully
 instrumented pipeline.
-· Claude Opus 4.8 (Cowork), 2026-07-22 — ran the fux-lab conformance scaling
+· Claude Opus 4.8 (Cowork), 2026-07-22 — ran the foxx-lab conformance scaling
 curve (1k→5k→10k, 0.23.0) and filed it into `work/proposals/hybrid-degrades-at-scale.md`.
 Finding: the 1k "hybrid 4× worse" gap is not stable — it closes with scale as
 lexical collapses toward hybrid; leans corpus-artifact (B) but does not settle

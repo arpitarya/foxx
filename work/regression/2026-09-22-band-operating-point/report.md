@@ -15,13 +15,13 @@ classification: informed
 `c2f92638`, **an identifier and not a threshold**, before the primary rung was
 captured.
 
-**Engine:** `7d41fdab`, `fux-engine 3.0.0-alpha.2`. **Data:** the three
+**Engine:** `7d41fdab`, `foxx 3.0.0-alpha.2`. **Data:** the three
 **retired** question sets, 373 questions, on eight rungs — **2 992 rows**.
 
 ## What was run
 
 Eight rungs of the golden ladder rebuilt as **one arm** with HEAD's own engine
-(`arm_corpus.py`, `fux-lab/arms/runs/w213-head/`), then one `ask --json --band
+(`arm_corpus.py`, `foxx-lab/arms/runs/w213-head/`), then one `ask --json --band
 --why --top 10` and one `answer --json` per question, **storing the whole
 `confidence` block** rather than its verdict.
 
@@ -153,7 +153,7 @@ asked for.
   three sets agreeing in direction is `p = 0.25` on a sign test alone. **The
   supported claim is: no evidence the abstention is better than chance, with the
   point estimate on the wrong side of it everywhere.**
-- 🔴 **Not that fux's answers are good or bad.** `evidence_quoted` is a
+- 🔴 **Not that foxx's answers are good or bad.** `evidence_quoted` is a
   normalised substring test, named a proxy everywhere it appears.
 - **Nothing about a blind measurement.** There is none and there cannot be one
   on retired data.
@@ -163,7 +163,7 @@ asked for.
 **The proxy must under-detect correctness at the same rate on both sides of the
 gate.** A uniform under-detection cancels in a comparison *between* the answered
 and withheld groups, which is why the group comparison survives a bias that
-would wreck an absolute rate. **If fux paraphrases more on high-separation
+would wreck an absolute rate. **If foxx paraphrases more on high-separation
 queries than on low-separation ones, that cancellation fails.** It is unmeasured
 and is the first thing a judged arm should check.
 
@@ -186,7 +186,7 @@ and is the first thing a judged arm should check.
   every arm — the arms differ only in a threshold applied offline to one
   capture — so it cannot bias the paired test. It does limit what the result
   generalises to.
-- ⚠ **`fux answer` returns text on every call**, including the 749 the band
+- ⚠ **`foxx answer` returns text on every call**, including the 749 the band
   withheld on. That is what makes Result 2 computable at all: the suppressed
   answer exists and can be scored.
 
@@ -211,7 +211,7 @@ generalisation estimate** and may not be compared with a blind run.
 ```console
 $ for r in seed 00100 00200 00500 01000 02000 05000 10000; do \
     .venv/bin/python tools/quality-controls/arm_corpus.py \
-      --rung rung-$r --arm w213-head --fux "$PWD/.venv/bin/fux"; done
+      --rung rung-$r --arm w213-head --foxx "$PWD/.venv/bin/foxx"; done
 $ .venv/bin/python tools/quality-controls/band_sweep.py capture \
     --arm w213-head --out work/regression/2026-09-22-band-operating-point/evidence
 $ .venv/bin/python tools/quality-controls/band_sweep.py sweep \

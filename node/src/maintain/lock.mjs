@@ -1,6 +1,6 @@
-/** The index write lock. Twin of `src/fux/store/lock.py` (SR-LOCKS, W-261).
+/** The index write lock. Twin of `src/foxx/store/lock.py` (SR-LOCKS, W-261).
  *
- * W-242 Tier 2 made Node a WRITER of the derived plane (`fux build`), so it must
+ * W-242 Tier 2 made Node a WRITER of the derived plane (`foxx build`), so it must
  * exclude a Python `ingest` or `build` running on the same tree, and be excluded
  * by them, through the file alone ([SR-LOCKS](../../../records/0140_locks.md)):
  *
@@ -18,17 +18,17 @@
  */
 import { closeSync, openSync, readFileSync, unlinkSync, writeSync } from "node:fs";
 import { join } from "node:path";
-import { FuxError } from "../errors.mjs";
+import { FoxxError } from "../errors.mjs";
 import { fixed } from "../config/constants.mjs";
 import { pyDumps } from "../compat/pyjson.mjs";
 import { derivedDir } from "../store/cachedir.mjs";
-import { fuxDir } from "../store/fuxdir.mjs";
+import { foxxDir } from "../store/foxxdir.mjs";
 import { RUNTIME_DIR } from "../derive/format.mjs";
 
 export const LOCK_NAME = fixed("maintain", "write_lock");
 const LOCK_MODE = fixed("maintain", "lock_mode");
 
-export function lockPath(root) { return join(fuxDir(root), RUNTIME_DIR, LOCK_NAME); }
+export function lockPath(root) { return join(foxxDir(root), RUNTIME_DIR, LOCK_NAME); }
 
 /** The pid recorded in the lock, `null` when none, `-1` when unparseable. */
 export function holder(root) {
@@ -51,13 +51,13 @@ export function acquire(root) {
     fd = openSync(join(directory, LOCK_NAME), "wx", LOCK_MODE);
   } catch (err) {
     if (err.code === "EEXIST") {
-      throw new FuxError(
-        `another fux process is writing this index (lock: ${lockPath(root)}). ` +
-        "Wait for it, or - if you are certain no fux process is running - " +
+      throw new FoxxError(
+        `another foxx process is writing this index (lock: ${lockPath(root)}). ` +
+        "Wait for it, or - if you are certain no foxx process is running - " +
         "delete that file and re-run",
       );
     }
-    throw new FuxError(
+    throw new FoxxError(
       `cannot create the index write lock at ${lockPath(root)}: ${err.message}. ` +
       "Writing without it could corrupt the index if a second process starts",
     );

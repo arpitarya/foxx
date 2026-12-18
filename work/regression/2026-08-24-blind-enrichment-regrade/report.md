@@ -1,7 +1,7 @@
 ---
 type: Report
 name: 2026-08-24-blind-enrichment-regrade
-description: "The blind enrichment re-grade. Enrichment written by an author who has not seen the goldens is worth +1 on fux-playground's 50 queries, against +9 for the enrichment written by an author who had."
+description: "The blind enrichment re-grade. Enrichment written by an author who has not seen the goldens is worth +1 on foxx-playground's 50 queries, against +9 for the enrichment written by an author who had."
 timestamp: 2026-08-24T00:00:00Z
 ---
 
@@ -27,16 +27,16 @@ Three arms, same corpus, same engine, same goldens, one variable.
 
 | | |
 |---|---|
-| corpus | `fux-playground`, 10 documents, Calder Group / Helix |
+| corpus | `foxx-playground`, 10 documents, Calder Group / Helix |
 | goldens | 50 ranked queries, `goldens/queries.jsonl`, unmodified |
-| engine | `fux-engine` 2.0.0-alpha.1 (this tree) |
-| index | migrated `fux.index.v1` -> `v2` by `fux ingest --full` before the first arm |
+| engine | `foxx` 2.0.0-alpha.1 (this tree) |
+| index | migrated `foxx.index.v1` -> `v2` by `foxx ingest --full` before the first arm |
 | tune | `[ranking] rerank_weight = 1.0`, the playground's own setting, in **all three arms** |
 
 **The blind protocol, stated so it can be judged rather than trusted.** The
 blind arm's enrichment was written by a **separate agent with a fresh
 context**, given the ten corpus documents and
-[the authoring skill](../../../src/fux/templates/agents/ENRICH-SKILL.md), and
+[the authoring skill](../../../src/foxx/templates/agents/ENRICH-SKILL.md), and
 **forbidden** from reading `goldens/`, the previous enrichment, `check.py`,
 `README.md` (which quotes the old numbers), or the committed index — and from
 running any ranking command, so it could not evaluate its own work and iterate
@@ -84,10 +84,10 @@ into contention.
 ## Reproduce
 
 ```bash
-# in a checkout of fux-playground, with fux 2.0.0-alpha.1 installed editable
-fux ingest --full && fux build && python check.py          # the arm as committed
-mv .fux/enrich .fux/enrich-aside && mkdir .fux/enrich
-fux ingest --full && fux build && python check.py          # the unenriched arm
-cp <this run>/evidence/blind-enrichment/*.md .fux/enrich/
-fux ingest --full && fux build && python check.py          # the blind arm
+# in a checkout of foxx-playground, with foxx 2.0.0-alpha.1 installed editable
+foxx ingest --full && foxx build && python check.py          # the arm as committed
+mv .foxx/enrich .foxx/enrich-aside && mkdir .foxx/enrich
+foxx ingest --full && foxx build && python check.py          # the unenriched arm
+cp <this run>/evidence/blind-enrichment/*.md .foxx/enrich/
+foxx ingest --full && foxx build && python check.py          # the blind arm
 ```

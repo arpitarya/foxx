@@ -1,4 +1,4 @@
-"""`fux serve` as a user runs it — a real process, a real socket, a real page.
+"""`foxx serve` as a user runs it — a real process, a real socket, a real page.
 
 ⚠ **Named `test_serve_verb.py`, not `test_serve.py`.** Neither test tree carries
 an `__init__.py`, so two modules sharing a basename make `pytest tests tests_e2e`
@@ -46,18 +46,18 @@ def _free_port() -> int:
 
 @pytest.fixture
 def corpus(tmp_path: Path) -> Path:
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
-    fux = tmp_path / ".fux"
-    (fux / "sources").mkdir(parents=True)
-    write_dirs(fux.parent, "docs\n")
-    (config_file(fux.parent, "pii")).write_text("", encoding="utf-8")
-    write_config((fux).parent)
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
+    foxx = tmp_path / ".foxx"
+    (foxx / "sources").mkdir(parents=True)
+    write_dirs(foxx.parent, "docs\n")
+    (config_file(foxx.parent, "pii")).write_text("", encoding="utf-8")
+    write_config((foxx).parent)
     docs = tmp_path / "docs"
     docs.mkdir()
     for name, body in DOCS.items():
         (docs / name).write_text(body, encoding="utf-8")
     subprocess.run(
-        [sys.executable, "-m", "fux.cli", "ingest"],
+        [sys.executable, "-m", "foxx.cli", "ingest"],
         cwd=tmp_path, capture_output=True, text=True, check=True,
     )
     return tmp_path
@@ -73,14 +73,14 @@ def served(corpus):
     """
     port = _free_port()
     proc = subprocess.Popen(
-        [sys.executable, "-m", "fux.cli", "serve", "--port", str(port)],
+        [sys.executable, "-m", "foxx.cli", "serve", "--port", str(port)],
         cwd=corpus, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
     )
     base = f"http://127.0.0.1:{port}"
     deadline = time.monotonic() + 30
     while time.monotonic() < deadline:
         if proc.poll() is not None:
-            pytest.fail(f"fux serve exited {proc.returncode}: {proc.stderr.read()}")
+            pytest.fail(f"foxx serve exited {proc.returncode}: {proc.stderr.read()}")
         try:
             with urllib.request.urlopen(base + "/health", timeout=1):
                 break
@@ -89,7 +89,7 @@ def served(corpus):
     else:  # pragma: no cover - only on a machine that never came up
         proc.kill()
         out, err = proc.communicate()
-        pytest.fail(f"fux serve never answered /health\nstdout: {out}\nstderr: {err}")
+        pytest.fail(f"foxx serve never answered /health\nstdout: {out}\nstderr: {err}")
     try:
         yield base, proc
     finally:
@@ -109,7 +109,7 @@ def _get(base: str, path: str) -> str:
 def test_the_verb_starts_and_serves_its_page(served):
     base, _ = served
     page = _get(base, "/")
-    assert "<title>fux — explorer</title>" in page
+    assert "<title>foxx — explorer</title>" in page
     assert "<script>" in page and "src=" not in page.split("<script>")[0][-200:]
 
 

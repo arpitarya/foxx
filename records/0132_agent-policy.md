@@ -2,23 +2,23 @@
 type: Standing Record
 kind: component
 name: SR-AGENT-POLICY
-title: "SR-AGENT-POLICY (0132) — Fux ships the policy its consumers need to read it correctly"
-description: "Fux's readers are AI agents, and an engine whose output is misread is an engine that does not work. Fux emits intent-neutral facts and ships one canonical policy rendered into each agent's native format, installed by fux setup from a declaration, never from detection, and never clobbering a file the consumer owns."
+title: "SR-AGENT-POLICY (0132) — Foxx ships the policy its consumers need to read it correctly"
+description: "Foxx's readers are AI agents, and an engine whose output is misread is an engine that does not work. Foxx emits intent-neutral facts and ships one canonical policy rendered into each agent's native format, installed by foxx setup from a declaration, never from detection, and never clobbering a file the consumer owns."
 status: accepted
 amended: 2026-10-20
 date: 2026-08-22
-feature: the agent-facing policy and skill artifacts Fux ships, and their installer
-owns: [src/fux/templates/agents@f0deef46086f]
+feature: the agent-facing policy and skill artifacts Foxx ships, and their installer
+owns: [src/foxx/templates/agents@87f97bf18545]
 laws: [L2, L6]
 timestamp: 2026-08-22T00:00:00Z
-content_sha: a1af0ded3e019859d4d21ccb5af64b048e88b50b2c24b29ee40d283454e623ff
+content_sha: 8ee9ef1de075945814fb4959fe086177313f2dce16568779fc4fe46ad9b4b0af
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
 
 **Owns** — the components this record decides:
 
-- [`src/fux/templates/agents/`](../src/fux/templates/agents) · dir
+- [`src/foxx/templates/agents/`](../src/foxx/templates/agents) · dir
 
 <!-- COMPONENTS-END -->
 
@@ -26,27 +26,27 @@ content_sha: a1af0ded3e019859d4d21ccb5af64b048e88b50b2c24b29ee40d283454e623ff
 
 ## §1 — For humans
 
-**Fux's readers are agents.** That is the product's whole premise, and it has a
+**Foxx's readers are agents.** That is the product's whole premise, and it has a
 consequence worth writing down: **an engine whose output is systematically
 misread is an engine that does not work**, however correct its index.
 Correctness that does not survive the reader is not correctness.
 
 The concrete case is archived documents.
-[SR-ARCHIVED-CONTENT](0134_archived-content.md) decision 7 makes Fux state a
+[SR-ARCHIVED-CONTENT](0134_archived-content.md) decision 7 makes Foxx state a
 **fact** — *this document is retired* — and deliberately **states no
 conclusion**, because the right conclusion depends on why the question was
 asked. That is the honest design, and it leaves a gap: *somebody* has to supply
 the conclusion.
 
-**This record says who: the consuming agent, using policy Fux ships.**
+**This record says who: the consuming agent, using policy Foxx ships.**
 
 ```mermaid
 flowchart LR
-    S[".fux/sources.yaml<br/>archived: declared"] --> I["ingest"]
+    S[".foxx/sources.yaml<br/>archived: declared"] --> I["ingest"]
     I --> R["record<br/>archived: true"]
     R --> O["ask · find · answer<br/>the FACT, no conclusion"]
     O --> A["the agent"]
-    P["fux setup<br/>writes the policy + the skills"] --> A
+    P["foxx setup<br/>writes the policy + the skills"] --> A
     A --> ANS["an answer that<br/>knows what retired means"]
 ```
 
@@ -54,39 +54,39 @@ flowchart LR
 <summary><b>ASCII twin</b> — the same diagram, for terminals, diffs, and any reader without a Mermaid renderer</summary>
 
 ```text
-  .fux/sources.yaml (archived:) --> ingest --> record: archived: true
+  .foxx/sources.yaml (archived:) --> ingest --> record: archived: true
                                                         |
                                                         v
                                     ask . find . answer  =  THE FACT
                                                         |    (no conclusion)
-   fux setup  --> policy + skill files -------------------+--> the agent
+   foxx setup  --> policy + skill files -------------------+--> the agent
                   (Claude . Codex . Copilot . Kiro)      |
                                                          v
                                         an answer that knows what retired means
 
-  Fux states what IS. The agent decides what to DO. Neither alone is the mechanism.
+  Foxx states what IS. The agent decides what to DO. Neither alone is the mechanism.
 ```
 
 </details>
 
 ### Examples
 
-**What `fux setup` writes, and what it says about it:**
+**What `foxx setup` writes, and what it says about it:**
 
 ```console
-$ fux setup                       # abridged: the usage/decoder/enrich skills
-  wrote fux.toml                  # are written too, one folder each
-  wrote .fux/sources.yaml
-  wrote .claude/skills/fux-archived-results/SKILL.md
-  wrote .agents/skills/fux-usage/SKILL.md
-  wrote .github/agents/fux.agent.md
-  wrote .github/instructions/fux-archived-results.instructions.md
-  wrote .kiro/steering/fux-archived-results.md
+$ foxx setup                       # abridged: the usage/decoder/enrich skills
+  wrote foxx.toml                  # are written too, one folder each
+  wrote .foxx/sources.yaml
+  wrote .claude/skills/foxx-archived-results/SKILL.md
+  wrote .agents/skills/foxx-usage/SKILL.md
+  wrote .github/agents/foxx.agent.md
+  wrote .github/instructions/foxx-archived-results.instructions.md
+  wrote .kiro/steering/foxx-archived-results.md
   wrote AGENTS.md
 
-  note: everything after .fux/sources.yaml is OUTSIDE .fux/ — it teaches
+  note: everything after .foxx/sources.yaml is OUTSIDE .foxx/ — it teaches
         Claude, Codex, Copilot and Kiro how to read this index. Turn them off
-        with [agents] install = [] in fux.toml, or `fux setup --no-agents`.
+        with [agents] install = [] in foxx.toml, or `foxx setup --no-agents`.
 ```
 
 **The announcement is the safeguard, not a courtesy.** These land in directories
@@ -97,23 +97,23 @@ on a repository they share with a team.
 **Opting out is a declaration, and it persists:**
 
 ```console
-$ fux setup --no-agents
-  wrote fux.toml          # [agents] install = []
-  wrote .fux/sources.yaml
+$ foxx setup --no-agents
+  wrote foxx.toml          # [agents] install = []
+  wrote .foxx/sources.yaml
 ```
 
 ---
 
 ### Amendment 2026-09-12 — the usage renderings no longer say "codebase"
 
-**What changed.** `USAGE-SKILL.md`, `fux-usage.instructions.md` and
-`fux.agent.md` said *"this codebase's history or design"*. They now say
+**What changed.** `USAGE-SKILL.md`, `foxx-usage.instructions.md` and
+`foxx.agent.md` said *"this codebase's history or design"*. They now say
 *"this project's"*.
 
-**Why.** Fux's corpus is written knowledge — decisions, runbooks, specs, wiki
-pages — and a repository is one place it can live, not what fux is about.
+**Why.** Foxx's corpus is written knowledge — decisions, runbooks, specs, wiki
+pages — and a repository is one place it can live, not what foxx is about.
 *"Codebase"* named the wrong thing and was one of the six surfaces that keep
-fux misfiled next to AST/code-graph tools (Arpit's ruling, from
+foxx misfiled next to AST/code-graph tools (Arpit's ruling, from
 [`work/proposals/positioning-documents-not-code.md`](../archive/proposals/positioning-documents-not-code.md)).
 
 **`policy-version` stays at 1, deliberately.** Decision 8's version exists to
@@ -128,7 +128,7 @@ change that is not a policy change. **A version bump means the rules moved.**
 
 ### Context
 
-Fux indexes retired documentation deliberately — it is the honest answer to
+Foxx indexes retired documentation deliberately — it is the honest answer to
 *"why does this look the way it does"* — and marks it rather than hiding it. The
 disclaimer is **intent-neutral**: it says what archived *is* and stops, because
 the same document is **the answer** to a history question, **misleading** to an
@@ -141,11 +141,11 @@ refuses to collapse *we did not look* into *we looked and it was fine*, because
 **three callers want three different answers from the same index.**
 
 So the policy lives with the caller. **The question this record answers is
-whether Fux ships it.**
+whether Foxx ships it.**
 
 ### Decision
 
-**1. Fux ships agent policy, and it is a product decision rather than a
+**1. Foxx ships agent policy, and it is a product decision rather than a
 convenience.** A tool whose stated audience is agents, that emits a fact no
 agent knows how to read, has shipped half a feature. **The measured case is this
 repository's own**: *"what is the ingest cache"* returned **5/5 archived**
@@ -155,7 +155,7 @@ citations.
 
 **2. One canonical policy, carried as a VERBATIM block, not as a restatement.**
 `templates/agents/POLICY.md` is the source of truth, and its rules live between
-`<!-- fux:policy:begin v1 -->` and `<!-- fux:policy:end v1 -->`. **Every policy
+`<!-- foxx:policy:begin v1 -->` and `<!-- foxx:policy:end v1 -->`. **Every policy
 rendering includes that block byte for byte.** Format-native framing may
 surround it — a Kiro table, a Copilot heading, a skill's worked example — but the
 block itself may not be reworded, reordered, or partially included.
@@ -204,13 +204,13 @@ question.
 **4. Copilot gets an agent and instructions, and they are not alternatives.**
 The **agent** fires when selected or routed to; the **instructions** (`applyTo:`)
 fire on every matching request. ⚠ **The gap between them is the dangerous case**:
-someone runs `fux ask` in a terminal, pastes the output into chat, and the agent
+someone runs `foxx ask` in a terminal, pastes the output into chat, and the agent
 was never invoked — but the archived results are still there. Ambient
 instructions cover that. Ship both.
 
 **5. Installed from a DECLARATION, never from detection — and the declaration
-ships COMPLETE.** `fux setup` installs all three vendors by default, and
-`fux.toml` carries
+ships COMPLETE.** `foxx setup` installs all three vendors by default, and
+`foxx.toml` carries
 
 ```toml
 [agents]
@@ -221,7 +221,7 @@ install = ["claude", "copilot", "kiro"]
 type allowlist gets, for the same reason: **a default a user can read and edit
 in a file they own is a different thing from a default buried in the engine.**
 
-**Detection is refused.** Fux never sniffs for `.kiro/` or `.github/` and infers
+**Detection is refused.** Foxx never sniffs for `.kiro/` or `.github/` and infers
 intent — that is precisely the derivation
 [SR-SOURCES](0116_url-list.md) refuses for `archived`, and the
 reasoning transfers unchanged: **a heuristic is exact for the repo it was
@@ -234,21 +234,21 @@ exists, so the policy layer would be present in the product and absent in every
 repository — and **the failure it prevents is silent**: an agent confidently
 citing a deleted design, with a correct-looking citation.
 
-**6. `setup` writes outside `.fux/`, and must SAY so — loudly, every time.**
-Everything else `fux setup` writes lives in fux's own territory. These land in
+**6. `setup` writes outside `.foxx/`, and must SAY so — loudly, every time.**
+Everything else `foxx setup` writes lives in foxx's own territory. These land in
 **`.github/`, `.kiro/` and `.claude/`, which belong to GitHub, AWS and
 Anthropic.**
 
 Because decision 5 makes the install default-on, **the announcement is the
 entire remaining safeguard**, and it is therefore mandatory rather than
-nice-to-have. `setup` names every path it wrote outside `.fux/`, and names the
+nice-to-have. `setup` names every path it wrote outside `.foxx/`, and names the
 key that turns them off. **`--no-agents` is the one-shot escape; `install = []`
 is its durable form.**
 
 ⚠ **The cost this carries, stated rather than discovered.** Three of the
 renderings are **ambient** — Copilot's two `instructions/` files (`applyTo:
 "**"`) and Kiro's steering (`inclusion: always`) enter *every* request in that
-repository, for every developer, whether or not they are using Fux at that
+repository, for every developer, whether or not they are using Foxx at that
 moment. **That is a standing context tax imposed by a tool they installed for
 something else.** Two things keep it defensible and both are obligations:
 **the ambient renderings stay short — growth is a regression, not an
@@ -269,10 +269,10 @@ is theirs and stays; a file three versions behind is at least **identifiable**.
 
 | the guidance… | ships as | because |
 |---|---|---|
-| must shape an answer the agent is *already* giving — the archived-results stance | **steering**, `inclusion: always` / `applyTo: "**"` | an agent not thinking about Fux still must not cite a retired design as evidence. **If it has to be *loaded* to apply, it does not apply** |
-| is consulted *while doing a thing* — how to invoke Fux, how to write a decoder | **skill**, progressive disclosure | there is no reason to tax an interaction that never touches Fux |
+| must shape an answer the agent is *already* giving — the archived-results stance | **steering**, `inclusion: always` / `applyTo: "**"` | an agent not thinking about Foxx still must not cite a retired design as evidence. **If it has to be *loaded* to apply, it does not apply** |
+| is consulted *while doing a thing* — how to invoke Foxx, how to write a decoder | **skill**, progressive disclosure | there is no reason to tax an interaction that never touches Foxx |
 
-**The test to apply:** *does an agent that has never heard of Fux still need this
+**The test to apply:** *does an agent that has never heard of Foxx still need this
 sentence to avoid being wrong?* Yes → steering. No → skill.
 
 ⚠ **This is a rule because the tax is not optional on every vendor.** Kiro CLI
@@ -289,7 +289,7 @@ explicit globs) or description-scoped (Kiro `inclusion: auto`) — on the
 conditions decision 15 names and `tests/test_setup_agents_guides.py` holds.
 
 **9a. A skill that writes committed code must never be ambient on any surface.**
-`fux-enrich` and `fux-decoder` write into committed directories and change what
+`foxx-enrich` and `foxx-decoder` write into committed directories and change what
 is indexed, so they ship to **skill** surfaces only and to no ambient one. **A
 Kiro skill is progressive-disclosure; only Kiro *steering* is ambient**, which
 is what admits Kiro while still excluding Copilot's `instructions/`.
@@ -298,7 +298,7 @@ is what admits Kiro while still excluding Copilot's `instructions/`.
 decision read *"the two skill surfaces — Claude and Kiro"*, which was a count of
 what existed in August, quietly doing the work of a rule. There are now **four**
 (`.claude/skills`, `.kiro/skills`, `.codex/skills`, `.github/skills`), and
-`fux-enrich` had reached only the first. ⚠ **Since 2026-09-12 (decision 16)
+`foxx-enrich` had reached only the first. ⚠ **Since 2026-09-12 (decision 16)
 they are three directories serving four vendors** — `.claude/skills`,
 `.kiro/skills`, and `.agents/skills` for Codex and Copilot together. **Read 9a as a predicate on the
 surface, never as a list of vendors.**
@@ -306,22 +306,22 @@ surface, never as a list of vendors.**
 **10. One template may map to two destinations, and that is stronger than a
 conformance test.** Kiro implements the same open Agent Skills standard Claude
 does, so the identical `USAGE-SKILL.md` bytes are written to both
-`.claude/skills/fux-usage/SKILL.md` and `.kiro/skills/fux-usage/SKILL.md`.
+`.claude/skills/foxx-usage/SKILL.md` and `.kiro/skills/foxx-usage/SKILL.md`.
 **That is agreement by construction**, strictly stronger than decision 2's
 conformance test asserting two separately-maintained files still match.
 
-**11. `fux-usage` teaches a four-rung invocation ladder, and the ladder is
+**11. `foxx-usage` teaches a four-rung invocation ladder, and the ladder is
 gated.** ⚠ **The defect it closes was live and in this record's own templates.**
-`fux.agent.md` read *"If `fux` is not installed or there is no index, say so and
-fall back to ordinary search."* But `fux` is a **console script** — on `PATH`
-only where its installing environment's `bin/` is — so in any repo whose fux
+`foxx.agent.md` read *"If `foxx` is not installed or there is no index, say so and
+fall back to ordinary search."* But `foxx` is a **console script** — on `PATH`
+only where its installing environment's `bin/` is — so in any repo whose foxx
 lives in an unactivated `.venv/`, an agent got `command not found`, concluded
 *not installed*, and **silently used grep** while the engine sat there and the
 committed index sat beside it. **It did not error. It degraded, and the
 degradation read exactly like an honest answer.**
 
-The ladder is `fux` → `uv run fux` → `./.venv/bin/fux` (`.venv\Scripts\fux.exe`
-on Windows) → `python -m fux`, probed with `--version` and cached for the
+The ladder is `foxx` → `uv run foxx` → `./.venv/bin/foxx` (`.venv\Scripts\foxx.exe`
+on Windows) → `python -m foxx`, probed with `--version` and cached for the
 session. Three rules are gated by
 [`tests/test_setup_agents_usage.py`](../tests/test_setup_agents_usage.py):
 
@@ -333,16 +333,16 @@ session. Three rules are gated by
    introduces, which is why it is a test and not a sentence.**
 
 ⚠ **Rung 4 is the spelling a human guesses, not the one that happened to work
-first.** An agent reporting *"I tried `python -m fux.cli`"* has named something
-no reader recognises as the obvious attempt. `fux.cli` still works and is what
+first.** An agent reporting *"I tried `python -m foxx.cli`"* has named something
+no reader recognises as the obvious attempt. `foxx.cli` still works and is what
 `tests_e2e/` spawns; it is simply no longer what the ladder teaches.
 
-**12. `fux-usage` states which verb yields a line range.** `ask` and `find` are
+**12. `foxx-usage` states which verb yields a line range.** `ask` and `find` are
 document-level (`docs/mesh.md`); `answer` is span-level
 (`docs/mesh.md:L10-L13`).
 
-⚠ **Omitting it produced a wrong conclusion in the field**: a user ran `fux ask`,
-saw no line numbers, and reported that fux does not return them. It does — from
+⚠ **Omitting it produced a wrong conclusion in the field**: a user ran `foxx ask`,
+saw no line numbers, and reported that foxx does not return them. It does — from
 `answer`. **A feature that is built, tested and undocumented is
 indistinguishable from one that does not exist.** And it is L5 showing through
 the surface rather than an oversight worth designing away: a line range can only
@@ -360,13 +360,13 @@ is what makes the retry safe to recommend to an agent.
 does not know the slot exists re-runs the same failing question.
 [SR-EXPAND](0149_expand.md).
 
-⚠ **The `fux-enrich` skill was re-aimed at doc2query on 2026-09-05** (W-110):
+⚠ **The `foxx-enrich` skill was re-aimed at doc2query on 2026-09-05** (W-110):
 its body is now **five to ten questions a searcher would type**, one per line,
 and no summary. Prose was measured at **+1 fixed / −1 broken** and the break was
 context prose carrying currency words into a superseded record.
 
 **This is a skill change with a mechanical partner**, which is new for this
-record's subject: `fux enrich --check` now *tests* what the skill asks for —
+record's subject: `foxx enrich --check` now *tests* what the skill asks for —
 a question that does not retrieve its own document in the top 3 is refused by
 name. The skill and the check say the same thing, and only one of them can be
 ignored.
@@ -390,11 +390,11 @@ Its always-on context is the repo-root `AGENTS.md` and nothing else. So:
 | rendering | ships to Codex as | because |
 |---|---|---|
 | the archived-results policy | **`AGENTS.md`**, which already carries the verbatim block | decision 9: *if it has to be loaded to apply, it does not apply* — and a skill is loaded |
-| the operating manual (`fux-usage`) | `.agents/skills/fux-usage/` | consulted while doing a thing |
-| the decoder guide (`fux-decoder`) | `.agents/skills/fux-decoder/` | decision 9a — a committed-write skill gets skill surfaces only |
-| `fux-enrich` | `.agents/skills/fux-enrich/` | ⚠ *"nothing"* when written; [SR-ENRICH](0137_enrich.md) decision 10 was extended to every skill surface on 2026-09-06, and this row was stale until 2026-09-12 |
+| the operating manual (`foxx-usage`) | `.agents/skills/foxx-usage/` | consulted while doing a thing |
+| the decoder guide (`foxx-decoder`) | `.agents/skills/foxx-decoder/` | decision 9a — a committed-write skill gets skill surfaces only |
+| `foxx-enrich` | `.agents/skills/foxx-enrich/` | ⚠ *"nothing"* when written; [SR-ENRICH](0137_enrich.md) decision 10 was extended to every skill surface on 2026-09-06, and this row was stale until 2026-09-12 |
 
-**There is deliberately no `.agents/skills/fux-archived-results/`.** Writing one
+**There is deliberately no `.agents/skills/foxx-archived-results/`.** Writing one
 would put the policy on a surface that has to be invoked, in the one vendor
 where nothing else covers it.
 
@@ -411,33 +411,33 @@ line, in the vendor least able to notice. `AGENTS_MD_VENDORS = ("codex",)` names
 the exception, and two tests hold both directions: Codex alone gets the root
 file, and a `["claude"]` declaration still does not.
 
-**13. ⚠ "claude-only" describes what fux WRITES, never what another agent
+**13. ⚠ "claude-only" describes what foxx WRITES, never what another agent
 READS — and that gap is now real, not theoretical.** GitHub Copilot reads
 project skills from `.github/skills`, `.agents/skills` **and `.claude/skills`**.
 So in any repository where both `claude` and `copilot` install — the default —
-**Copilot loads all four Claude skills, `fux-enrich` included**: the one
+**Copilot loads all four Claude skills, `foxx-enrich` included**: the one
 [SR-ENRICH](0137_enrich.md) decision 10 confined to a single surface.
 
-**Nothing fux can do closes this.** The path is Anthropic's convention, another
-vendor chose to read it, and moving `fux-enrich` out of `.claude/skills/` would
+**Nothing foxx can do closes this.** The path is Anthropic's convention, another
+vendor chose to read it, and moving `foxx-enrich` out of `.claude/skills/` would
 break it for the vendor it was written for. **Recorded, not fixed.**
 
 ⚠ **Decision 16 turns a second cross-read to use.** Copilot also reads
 `.agents/skills`, which is Codex's only skill directory — so since 2026-09-12
-fux writes Copilot's own skills there rather than to `.github/skills`, and a
+foxx writes Copilot's own skills there rather than to `.github/skills`, and a
 default install shows Copilot **two** same-name copies, not three.
 
 ⚠ **Superseded in effect by decision 14, not in substance.** Copilot now gets
-its **own** `fux-enrich` rendering, so the cross-read is no longer how it
+its **own** `foxx-enrich` rendering, so the cross-read is no longer how it
 reaches the skill — but the cross-read itself is unchanged, and every future
-per-vendor confinement still has to be written as a claim about fux's writes.
+per-vendor confinement still has to be written as a claim about foxx's writes.
 
 ⚠ **The exposure is bounded, and saying how is the point.** A Copilot-loaded
 skill is **progressive-disclosure, not ambient**, so decision 9a's actual hazard
 — a committed-write skill entering *every* request — **has not occurred.** What
-changed is only the confinement's reach: it was always a claim about fux's
+changed is only the confinement's reach: it was always a claim about foxx's
 writes, and it now has to be read that way rather than as a claim about which
-agents can invoke `fux enrich`.
+agents can invoke `foxx enrich`.
 
 
 **14. Copilot gets `.github/skills/`, and the fork closed A rather than C**
@@ -452,24 +452,24 @@ and the doc's own crux is weaker than it was written:**
   doc treated the collision as *unknown behaviour*; the honest bound is
   narrower: the only failure mode left is a **hard duplicate-name error**, not
   divergent instructions. That is a materially smaller risk than *"unknown"*,
-  and saying so is a correction to fux's own filed reasoning.
+  and saying so is a correction to foxx's own filed reasoning.
 - **C leaves a real hole.** `install = ["copilot"]` **without** `claude` gets an
   agent file, two ambient instruction files, and **no skills at all** — and C
   was correct only *because* `claude` usually installs, which is an assumption
   about the filesystem in all but name. Decision 5 refuses exactly that.
 
-**What shipped on 2026-09-06 was `fux-enrich` only**, because that ruling named
-it — leaving `fux-decoder` and `fux-usage` with no `.github/skills/` rendering.
+**What shipped on 2026-09-06 was `foxx-enrich` only**, because that ruling named
+it — leaving `foxx-decoder` and `foxx-usage` with no `.github/skills/` rendering.
 
 **14a. The asymmetry is CLOSED: all three skills reach all four surfaces**
 (Arpit, 2026-09-11 — *yes*, for Claude, Copilot, Kiro and Codex). Decision 14
 widens to the full set, on its own reasoning rather than a new one: the
 byte-identity argument and the `install = ["copilot"]` hole were never specific
-to `fux-enrich`, and holding two skills back on a ruling that had simply not
+to `foxx-enrich`, and holding two skills back on a ruling that had simply not
 been asked about them was the sentence, not the argument.
 
-- ⚠ **`fux-usage` is ADDITIVE for Copilot, not a replacement.** Copilot already
-  gets it ambiently as `.github/instructions/fux-usage.instructions.md`
+- ⚠ **`foxx-usage` is ADDITIVE for Copilot, not a replacement.** Copilot already
+  gets it ambiently as `.github/instructions/foxx-usage.instructions.md`
   (`applyTo: "**"`), which is short prose. The skill is the
   progressive-disclosure operating manual the other three vendors get. **Both
   ship**; dropping either would leave Copilot the one vendor missing one of
@@ -494,21 +494,21 @@ template, N destinations"* is only true if nobody edits a rendering, and
 `_write_if_missing` never rewrites a file that exists, so this repo's own copies
 were editable by hand with nothing comparing them.
 
-- **`fa47760` edited `.claude/skills/fux-decoder/SKILL.md` in place** — adding
+- **`fa47760` edited `.claude/skills/foxx-decoder/SKILL.md` in place** — adding
   the chunking contract, correcting the decoder count, renaming the worked
-  example — and **none of it reached the template**. Every `fux setup` from then
+  example — and **none of it reached the template**. Every `foxx setup` from then
   until 2026-09-11 shipped a decoder guide with no section on how a decoder's
   headings become citable passages.
-- **`.github/agents/fux.agent.md` had drifted the other way**: the template
+- **`.github/agents/foxx.agent.md` had drifted the other way**: the template
   gained the command-resolution ladder and this repo's committed copy, already
   present, never received it.
 - **Found by writing the check, not by reading the file** —
   `test_this_repos_own_agent_files_still_match_the_templates_that_ship`, added
   in this change. It is the **second strike** on skill-roster drift (the first
-  being `fux-enrich` on one surface while its twin was on three), so it is
+  being `foxx-enrich` on one surface while its twin was on three), so it is
   gated in the change that records it, per CLAUDE.md.
 - **The repair direction is one-way and the test says so in its message:** edit
-  the template, delete the rendering, re-run `fux setup`.
+  the template, delete the rendering, re-run `foxx setup`.
 
 
 **15. Operating guides for every job the CLI supports, on every vendor — as
@@ -531,31 +531,31 @@ the drift test) and the hook is **executable or inert**.
 
 | kind | count | destinations | loads |
 |---|---|---|---|
-| **guide skills** — `fux-search`, `fux-answer`, `fux-graph`, `fux-index`, `fux-maintain`, `fux-mcp`, `fux-sources`, `fux-config`, `fux-fetcher`, `fux-pii`, `fux-inspect`, `fux-correct`, `fux-serve` | 13 templates | every vendor's skill surface, byte-identical (decision 10) — three directories since decision 16 | on a description match, or when invoked |
-| **path-scoped pointers** — `sources`, `decoder`, `enrich`, `fetcher`, `pii`, `config`, `index` | 7 topics × 3 templates | `.kiro/steering/fux-<t>-files.md` (`fileMatch`), `.claude/rules/fux-<t>-files.md` (`paths:`), `.github/instructions/fux-<t>-files.instructions.md` (`applyTo:` explicit globs) | when the agent works on that plane's own files under `.fux/` or `fux.toml` |
-| **Kiro auto guides** — `usage`, `search`, `answer`, `graph`, `mcp` | 5 templates | `.kiro/steering/fux-<t>-guide.md` (`inclusion: auto`) | on a description match |
+| **guide skills** — `foxx-search`, `foxx-answer`, `foxx-graph`, `foxx-index`, `foxx-maintain`, `foxx-mcp`, `foxx-sources`, `foxx-config`, `foxx-fetcher`, `foxx-pii`, `foxx-inspect`, `foxx-correct`, `foxx-serve` | 13 templates | every vendor's skill surface, byte-identical (decision 10) — three directories since decision 16 | on a description match, or when invoked |
+| **path-scoped pointers** — `sources`, `decoder`, `enrich`, `fetcher`, `pii`, `config`, `index` | 7 topics × 3 templates | `.kiro/steering/foxx-<t>-files.md` (`fileMatch`), `.claude/rules/foxx-<t>-files.md` (`paths:`), `.github/instructions/foxx-<t>-files.instructions.md` (`applyTo:` explicit globs) | when the agent works on that plane's own files under `.foxx/` or `foxx.toml` |
+| **Kiro auto guides** — `usage`, `search`, `answer`, `graph`, `mcp` | 5 templates | `.kiro/steering/foxx-<t>-guide.md` (`inclusion: auto`) | on a description match |
 
-`fux-usage` stays the router and gains a *which skill next* table.
+`foxx-usage` stays the router and gains a *which skill next* table.
 `setup.GUIDE_SKILLS`, `PATH_SCOPED_TOPICS` and `AUTO_GUIDE_TOPICS` are the
 roster; `AGENT_FILES` expands them, so the table is still the whole of the
 routing.
 
-⚠ **`fux-serve` joined on 2026-09-22 ([SR-SERVE](0158_serve.md)), the SECOND
-guide whose verb writes nothing at all**, and it takes `fux-inspect`'s
-treatment for `fux-inspect`'s reasons: **no path-scoped pointer and no Kiro auto
+⚠ **`foxx-serve` joined on 2026-09-22 ([SR-SERVE](0158_serve.md)), the SECOND
+guide whose verb writes nothing at all**, and it takes `foxx-inspect`'s
+treatment for `foxx-inspect`'s reasons: **no path-scoped pointer and no Kiro auto
 guide.** There is no committed file it governs for a pointer to match on, and a
 description-triggered load would have an agent volunteering ranking critiques
 unasked — which is the failure mode a read-only inspection guide is closest to.
 ⚠ **Its skill carries the same *propose the lever, never apply it* rule
-`fux-inspect` and `fux-correct` carry**, and it needs it more than either: the
+`foxx-inspect` and `foxx-correct` carry**, and it needs it more than either: the
 served page prints a lever beside **every single result**, and each one changes
 what the index holds for everybody on the repository.
 
-⚠ **`fux-inspect` joined on 2026-09-14 ([SR-INSPECT](0156_inspect.md)), and it
+⚠ **`foxx-inspect` joined on 2026-09-14 ([SR-INSPECT](0156_inspect.md)), and it
 is the first guide whose verb writes nothing at all** — not a committed file,
 not a gitignored one a consumer decides about. It still gets **no path-scoped
 pointer and no Kiro auto guide**, and the reasons are 15d's two halves read the
-other way round: a pointer fires while an agent is in one of fux's own committed
+other way round: a pointer fires while an agent is in one of foxx's own committed
 files and `inspect` touches none, and an auto guide fires on a description
 match, which would have an agent volunteering critiques of a corpus nobody
 asked it about. **A read-only verb is not automatically ambient-safe**, which is
@@ -571,14 +571,14 @@ exact match — for prose that has no verbatim block.
 inclusion-mode support, all twelve Kiro pointers are ambient.** Kiro's steering
 page still says inclusion modes are not supported on the CLI; the Kiro CLI 3.0
 feature page says front-matter inclusion modes now are. **Both are cited, and
-fux cannot tell which one a consumer runs.** On an older CLI that is roughly
+foxx cannot tell which one a consumer runs.** On an older CLI that is roughly
 10 KB entering every request, beside the ~3 KB policy file — decision 6's tax,
-four times larger, paid by developers who may not be using fux. **The byte bound
+four times larger, paid by developers who may not be using foxx. **The byte bound
 is what keeps it from growing; the announcement is what makes it visible;
 `[agents] install` without `kiro` is the way out.**
 *Measured 2026-10-04: the twelve pointers in `.kiro/steering/` total 10 985 B;
 the way out remains `[agents] install` without `kiro`. A per-CLI-version switch
-was considered and refused (W-251 §4 #20): fux cannot observe the CLI version
+was considered and refused (W-251 §4 #20): foxx cannot observe the CLI version
 (decision 5), no `--agents` flag exists, and a vendor-version enum in
 `KNOWN_AGENTS` is the catalogue-that-rots this record's argument against detection rejects
 (decision 5, §Alternatives).*
@@ -589,26 +589,26 @@ edits nothing; a path match fires only while an agent is already in that plane's
 files. The **skills** stay skill-surface-only, so decision 9a and vetoes 5b and 7
 hold for every skill template unchanged.
 
-**`index` and `maintain` get no auto guide either**, for the same reason: `fux
-setup` and `fux ingest` write the committed index and `fux hooks` edits
+**`index` and `maintain` get no auto guide either**, for the same reason: `foxx
+setup` and `foxx ingest` write the committed index and `foxx hooks` edits
 `.gitattributes`. Found by review before shipping, when the first roster had
 both as auto guides and the test's committed-write set had silently left them
 out — `WRITES_COMMITTED` in the test now names them.
 
 ⚠ **This is the one place decision 9a's line is crossed, and it is crossed by
-ruling.** On a Kiro CLI that ignores `fileMatch`, the `fux-decoder-files` and
-`fux-enrich-files` pointers enter every request. What bounds it: they carry no
+ruling.** On a Kiro CLI that ignores `fileMatch`, the `foxx-decoder-files` and
+`foxx-enrich-files` pointers enter every request. What bounds it: they carry no
 procedure, they say *only when a human asked*, and they are byte-bounded.
 
 **15e. Codex gets every guide skill and no pointer.** It has no path-scoped
 surface: its always-on context is `AGENTS.md`, and a nested `AGENTS.md` loads
-only on the path from the working directory up, so one under `.fux/` would
+only on the path from the working directory up, so one under `.foxx/` would
 almost never load. `AGENTS.md` is **not** grown to list the guides — veto 6.
 
 **15f. The guides are a SECOND pinned exemption from decision 2's block check**
 (`OPERATING_GUIDES` in `tests/test_agent_policy_agreement.py`), kept apart from
 `NOT_A_POLICY_RENDERING` so neither list absorbs the other. Each guide points at
-`fux-archived-results`; none carries the block.
+`foxx-archived-results`; none carries the block.
 
 **15g. ⚠ The guides describe behaviour other records own, and the drafting
 proved the risk is live.** A skill is for a consumer who has no `records/`, so
@@ -617,10 +617,10 @@ it states behaviour rather than linking a record — the same shape
 from the code, not from the records**, and cross-checking them turned up
 disagreements between records and code, and defects in the code, filed in
 `work/OPEN-WORK.md` rather than papered over here. Where a guide names a
-workaround for a defect (`fux add <URL> --no-update`, `fux ingest --failed`, a
+workaround for a defect (`foxx add <URL> --no-update`, `foxx ingest --failed`, a
 URL citation the shipped fetchers cannot verify), **fixing the defect must edit
 the guide in the same change** — the templates ship in the same wheel as the
-code. `tests/test_guide_flags_exist.py` now enforces the flag half (W-246, 2026-10-04): every `fux <verb> --flag` a guide names must parse against the real argparse parser, so a removed workaround flag reddens the guide. It proves the token exists, not that the prose around it is still true; that sentence stays the guard.
+code. `tests/test_guide_flags_exist.py` now enforces the flag half (W-246, 2026-10-04): every `foxx <verb> --flag` a guide names must parse against the real argparse parser, so a removed workaround flag reddens the guide. It proves the token exists, not that the prose around it is still true; that sentence stays the guard.
 
 ⚠ **Exercised for the first time on 2026-09-11**, the day the guides shipped.
 W-140 row 1 — the refer plane rejecting the fetcher contract's tuple — was
@@ -632,17 +632,17 @@ its *"file paths are not redacted"* names the note ingest prints. Rows 3 and 4
 followed: `SOURCES-SKILL.md` had told readers to pin a URL in **two steps** and
 to work around `--failed` by hand, and both workarounds are gone with the
 defects that caused them. Row 13 took `CONFIG-SKILL.md` and all three
-config pointers: *"`fux doctor` has no row for `tune.toml`"* became the row's
+config pointers: *"`foxx doctor` has no row for `tune.toml`"* became the row's
 name, which is the shape a guide should have had from the start — a workaround
 is a defect with a sentence wrapped around it. Row 12 did the same to
-`GRAPH-SKILL.md`: *"run `fux explain` on both ends first"* was a procedure that
+`GRAPH-SKILL.md`: *"run `foxx explain` on both ends first"* was a procedure that
 existed only because `path` did not check its own arguments.
 
 Row 9 took `MAINTAIN-SKILL.md`'s *"even though the refusal message says to
-re-run it"* — a guide explaining that fux's own error was wrong.
+re-run it"* — a guide explaining that foxx's own error was wrong.
 
 Row 17 took `FETCHER-SKILL.md`'s *"two shipped starter rules refuse real pages
-on common wikis"* — a guide warning consumers about fux's own shipped policy,
+on common wikis"* — a guide warning consumers about foxx's own shipped policy,
 which is the clearest possible statement that the policy was wrong.
 
 Row 5 took `SOURCES-SKILL.md`'s *"a source-wide `meta`, `keep`, `ttl`,
@@ -660,7 +660,7 @@ that could not be read by a machine.
 
 ⚠ **Thirteen guide edits in two days, every one of them deleting a workaround.** That
 is 15g working, and it is also the measurement of how much of a freshly written
-guide is describing defects rather than behaviour. **`fux setup` does not rewrite a rendering that already
+guide is describing defects rather than behaviour. **`foxx setup` does not rewrite a rendering that already
 exists**, so refreshing them is a copy, not a re-run of setup; a session that
 edits a template and stops has left this repo's own copies stating the old
 behaviour.
@@ -679,7 +679,7 @@ naming a skill its vendor gets.
 
 🔴 **Veto 3 fired.** Codex's skills page lists repository skills at
 `.agents/skills` — in the working directory, its parents, and the repo root —
-and **does not list `.codex/skills`**, where fux had written every Codex skill
+and **does not list `.codex/skills`**, where foxx had written every Codex skill
 since decision 11.
 
 **What each vendor reads, as its docs state on 2026-09-12:**
@@ -699,7 +699,7 @@ since decision 11.
   `["copilot"]`-alone hole stays closed.
 - **A path two vendors share is written once.** `_write_agents` skips a path an
   earlier vendor wrote in the same run, so the announcement names it once and
-  `report.kept` never calls fux's own fresh file *yours*.
+  `report.kept` never calls foxx's own fresh file *yours*.
 - **A shared path must map to one template**, or install order would decide
   which vendor's file a repository gets.
 
@@ -718,7 +718,7 @@ since decision 11.
   [`copilot-skill-surface`](../archive/compare/copilot-skill-surface.compare.md)'s
   reopen-trigger — an **observed** duplicate-name error — is unchanged.
 - ⚠ **Existing repositories keep their old `.codex/skills/` and
-  `.github/skills/`.** `fux setup` is write-if-missing and never deletes, so a
+  `.github/skills/`.** `foxx setup` is write-if-missing and never deletes, so a
   re-run adds `.agents/skills/` beside them, and Copilot can then see **four**
   copies until the consumer deletes the retired folders. The CHANGELOG says so;
   **nothing mechanical flags it.**
@@ -741,15 +741,15 @@ row still fails even though Copilot writes the same paths.
 `CONFIG-SKILL.md` and `ANSWER-SKILL.md`, edited as **templates** and re-rendered
 to all three skill surfaces, per decision 15.
 
-- `fux-config` gains `fetch_at_answer`, a three-row table separating it from
+- `foxx-config` gains `fetch_at_answer`, a three-row table separating it from
   `ttl` and `update=never`, and the `--no-refer` distinction.
-- `fux-answer` gains the sentence that matters at citation time: under
+- `foxx-answer` gains the sentence that matters at citation time: under
   `fetch_at_answer = false`, **`as-ingested` is the normal verdict and the
   source was never asked**, so an agent must not report it as unreachable.
-- 🔴 **A live defect went with it.** `fux-config` told agents *"any other
+- 🔴 **A live defect went with it.** `foxx-config` told agents *"any other
   unknown key is silently ignored"* — wrong since
   [SR-CONFIG](0113_config.md) decision 14 made unknown keys refuse by name. An
-  agent reading it would have assured a consumer that a typo in `fux.toml` was
+  agent reading it would have assured a consumer that a typo in `foxx.toml` was
   harmless. Fixed in the same change as the feature, which is the rule.
 
 **The three search guides carry the two-tier `ask`** (W-161).
@@ -764,7 +764,7 @@ the part its own reader will get wrong:
 | **graph** | `ask` already walks one hop, so check `related` first; `graph` is for the other edge kinds, more hops, or seeds you name — and the two are **different walks** |
 
 ⚠ **All four copies move together.** The template under
-[`src/fux/templates/agents/`](../src/fux/templates/agents/) is the source, and
+[`src/foxx/templates/agents/`](../src/foxx/templates/agents/) is the source, and
 `.claude/`, `.agents/` and `.kiro/` are checked byte-equal against it by
 `tests/test_setup_agents.py`. Editing one copy and shipping is the drift that
 test exists for — and it caught exactly that here, three times, once per
@@ -772,12 +772,12 @@ directory.
 
 
 ⚠ **Two shipped skills changed with the surface, twice in one day**
-(2026-09-15). `fux-sources` and `fux-maintain` follow W-177 (`fux update` is
-deleted; a bare `fux ingest` fetches and `--no-fetch` is the offline form), and
-`fux-sources` and `fux-fetcher` follow W-178 (`fetch=` is a name, not an enum).
+(2026-09-15). `foxx-sources` and `foxx-maintain` follow W-177 (`foxx update` is
+deleted; a bare `foxx ingest` fetches and `--no-fetch` is the offline form), and
+`foxx-sources` and `foxx-fetcher` follow W-178 (`fetch=` is a name, not an enum).
 
 🔴 **A skill that describes a deleted verb is worse than one that describes
-nothing**, because an agent acts on it: `fux update --check` in a pipeline is a
+nothing**, because an agent acts on it: `foxx update --check` in a pipeline is a
 non-zero exit that reads as the runner breaking, not as a rename. The templates
 are the source and this repository's own `.claude/`, `.agents/` and `.kiro/`
 copies are rendered from them —
@@ -796,24 +796,24 @@ that there is **no `decoder` key and never was**. All three re-copied byte-for-
 byte into `.claude/`, `.agents/` and `.kiro/`.
 
 ⚠ **Decision 15's 500-character description budget bit immediately**: naming the
-new attribute took `fux-sources` to 518, and the fix was to *compress the whole
+new attribute took `foxx-sources` to 518, and the fix was to *compress the whole
 sentence* rather than to drop the new fact — `test_setup_agents_guides.py` is the
 gate, and it is the trap that decision warns about.
 
-**`fux-serve`'s description names five tabs** (2026-09-27): the explorer gained a Words tab ([SR-SERVE](0158_serve.md)), and the description was re-trimmed to the 500-character listing budget in all four copies; no policy rendering changed.
+**`foxx-serve`'s description names five tabs** (2026-09-27): the explorer gained a Words tab ([SR-SERVE](0158_serve.md)), and the description was re-trimmed to the 500-character listing budget in all four copies; no policy rendering changed.
 
 
-The shipped `fux-inspect`, `fux-serve` and `fux-config` skills name identifier families ([SR-IDENTIFIERS](0160_identifiers.md)): the `identifiers` lens, the explorer's sixth tab, and `.fux/config/identifiers.toml` with its `fux identifiers --write` verb — each marked as an index change an agent proposes and never runs unasked.
+The shipped `foxx-inspect`, `foxx-serve` and `foxx-config` skills name identifier families ([SR-IDENTIFIERS](0160_identifiers.md)): the `identifiers` lens, the explorer's sixth tab, and `.foxx/config/identifiers.toml` with its `foxx identifiers --write` verb — each marked as an index change an agent proposes and never runs unasked.
 
 **The INDEX and ENRICH skills name the new progress bars** (W-238, 2026-09-29): `doctor` and `identifiers` paint `read`/`detect`, and `enrich --check` paints `check`, all on stderr and silenced by `--no-progress` ([SR-CLI](0101_cli-surface.md) decision 17). One line each, in the templates and in this repo's three installed copies. No policy moved.
 
-**No decision here moved** (W-262 #3, 2026-10-05): the `fux-search` skill template (`SEARCH-SKILL.md`) and the Kiro steering guide name `find --no-archived`, the filter [SR-FIND](0104_find.md) decision 7 gained; the repo's installed copies were refreshed byte-equal.
+**No decision here moved** (W-262 #3, 2026-10-05): the `foxx-search` skill template (`SEARCH-SKILL.md`) and the Kiro steering guide name `find --no-archived`, the filter [SR-FIND](0104_find.md) decision 7 gained; the repo's installed copies were refreshed byte-equal.
 
-**No decision here moved** (W-273 phase 2, 2026-10-13): the `fux-config` skill's `section_records` row names `section_weight = 1.0` as the measured value to set with it (W-278, ruled ship as an opt-in pair).
+**No decision here moved** (W-273 phase 2, 2026-10-13): the `foxx-config` skill's `section_records` row names `section_weight = 1.0` as the measured value to set with it (W-278, ruled ship as an opt-in pair).
 
-**No decision here moved** (W-289, 2026-10-20): the `fux-fetcher`, `fux-index` and `fux-sources` skill templates say a fetcher is a file in `.fux/fetchers/` or a declared fetcher package, that `fux setup` writes `.fux/config/plugins.toml` and no decoder or fetcher, and name `fux setup --pin` and the `seeded copies removable` row ([SR-PLUGINS](0165_plugins.md)); the repo's installed copies were refreshed byte-equal. The `fux-decoder` skill's stamp paragraph is SR-DECODE's and moves with W-289 phase 2.
+**No decision here moved** (W-289, 2026-10-20): the `foxx-fetcher`, `foxx-index` and `foxx-sources` skill templates say a fetcher is a file in `.foxx/fetchers/` or a declared fetcher package, that `foxx setup` writes `.foxx/config/plugins.toml` and no decoder or fetcher, and name `foxx setup --pin` and the `seeded copies removable` row ([SR-PLUGINS](0165_plugins.md)); the repo's installed copies were refreshed byte-equal. The `foxx-decoder` skill's stamp paragraph is SR-DECODE's and moves with W-289 phase 2.
 
-**W-289 phase 2 (2026-10-20) — no decision here moved.** The `fux-decoder-files` steering, rule and instructions renderings (and the `fux-decoder` skill, SR-DECODE's) now say a file in `.fux/decoders/` runs instead of the declared package's module of the same name, rather than that the copies there are what run.
+**W-289 phase 2 (2026-10-20) — no decision here moved.** The `foxx-decoder-files` steering, rule and instructions renderings (and the `foxx-decoder` skill, SR-DECODE's) now say a file in `.foxx/decoders/` runs instead of the declared package's module of the same name, rather than that the copies there are what run.
 
 ### Consequences
 
@@ -821,7 +821,7 @@ The shipped `fux-inspect`, `fux-serve` and `fux-config` skills name identifier f
   here.** `weak` stopped being a refusal ([SR-CONFIDENCE](0141_confidence.md)
   decision 3a, Arpit's ruling), so every surface that told an agent to abstain
   on it had to say something else: `SEARCH-SKILL`, `ANSWER-SKILL`, `MCP-SKILL`,
-  `SERVE-SKILL`, both `fux-search` and `fux-answer` commands, both Copilot
+  `SERVE-SKILL`, both `foxx-search` and `foxx-answer` commands, both Copilot
   prompts, both Kiro steering guides, the output style and the ambient
   `AGENTS.md`. **Decision 2's verbatim policy block was not touched** — the
   archived-results policy has nothing to do with the band — so the
@@ -831,43 +831,43 @@ The shipped `fux-inspect`, `fux-serve` and `fux-config` skills name identifier f
   are rendered from one template each rather than written per vendor.
 
 - ✅ **The retired skill folders are REPORTED (2026-09-14, W-163).**
-  `fux doctor`'s `retired agent folders` row names `.codex/skills/` and
+  `foxx doctor`'s `retired agent folders` row names `.codex/skills/` and
   `.github/skills/` when a repo set up before decision 16 still has them.
   🔴 **The DUPLICATE is the defect, not the unread folder.** Copilot reads
   `.agents/skills/` **and** `.github/skills/`, so every skill appears twice and
   the older copy is free to disagree with the newer one while both read as
   correct. **Delete is the whole remedy**, which is why this is a row and not a
-  rewrite: the folder may hold files fux never wrote, and removing a directory it
-  did not create is not something `fux setup` has ever been allowed to do.
+  rewrite: the folder may hold files foxx never wrote, and removing a directory it
+  did not create is not something `foxx setup` has ever been allowed to do.
 
-- ⚠ **Fux owns FOUR third-party formats it does not control.** This is a real
+- ⚠ **Foxx owns FOUR third-party formats it does not control.** This is a real
   maintenance liability and it is not hypothetical: **between drafting these
   files and revising them — inside one working session — GitHub's recommended
   surface moved from instructions to custom agents.** It moved again by
   2026-09-06: Copilot and Codex both added Agent Skills, which is what made
   decision 11 cheap and decision 13 true. Decisions 2, 7 and 8 are
   the mitigations; none of them makes the liability go away.
-- **`fux setup` gains a flag** ([SR-CLI](0101_cli-surface.md)'s surface to
+- **`foxx setup` gains a flag** ([SR-CLI](0101_cli-surface.md)'s surface to
   record) and a second *kind* of output
-  ([SR-DOTFUX](0102_fux-directory.md)'s scaffolding contract to widen). Both
+  ([SR-DOTFOXX](0102_foxx-directory.md)'s scaffolding contract to widen). Both
   are amended by this record rather than claimed — **`setup.py` itself stays
-  with SR-DOTFUX, because one component is owned once.**
+  with SR-DOTFOXX, because one component is owned once.**
 - 🔴 **A per-vendor confinement is only as strong as the vendor's read paths,
-  and fux controls none of them.** Decision 13 is the first instance; it will
+  and foxx controls none of them.** Decision 13 is the first instance; it will
   not be the last, because every vendor that adopts Agent Skills has an
   incentive to read the other vendors' directories too. **Any future record that
-  wants a skill on one surface only must state what it is confining — fux's
+  wants a skill on one surface only must state what it is confining — foxx's
   write, not the reader's reach.**
-- **The policy is prose, and prose is not enforceable.** Fux cannot verify that
-  an agent obeyed it. What Fux can do — and decision 2's test does — is
+- **The policy is prose, and prose is not enforceable.** Foxx cannot verify that
+  an agent obeyed it. What Foxx can do — and decision 2's test does — is
   guarantee every agent was *told the same thing*.
 - **`--json` is the stable contract, the prose is not.** Every rendering says
   *branch on the `archived` boolean, never on the note's wording*, so a future
   reword cannot break a consumer.
-- ⚠ **Two things this record states that fux cannot enforce.** Kiro **custom
+- ⚠ **Two things this record states that foxx cannot enforce.** Kiro **custom
   agents load neither skills nor steering by default** — they need explicit
   `resources` — so a consumer on a custom agent receives none of these files
-  **and gets no error**. Fux cannot write someone's agent config, so the skill
+  **and gets no error**. Foxx cannot write someone's agent config, so the skill
   body says it instead. And a skill's `compatibility` frontmatter field is **a
   declaration nothing checks**, so the ladder lives in the body; putting it only
   in `compatibility` would repeat the *knob that cannot work* failure this
@@ -878,23 +878,23 @@ The shipped `fux-inspect`, `fux-serve` and `fux-config` skills name identifier f
 | | why not |
 |---|---|
 | **Document the policy, ship nothing** | every user writes their own, most write none, and the failure is silent — an agent confidently citing a deleted design |
-| **`fux ask --intent=build`** | rejected in [SR-ARCHIVED-CONTENT](0134_archived-content.md) decision 7: the stance list is open, and it puts policy inside an engine whose argument is that it ships facts |
+| **`foxx ask --intent=build`** | rejected in [SR-ARCHIVED-CONTENT](0134_archived-content.md) decision 7: the stance list is open, and it puts policy inside an engine whose argument is that it ships facts |
 | **One file for all agents** | a real convention and worth watching, but Claude skills and Kiro steering both need their own frontmatter to load at all. **A shared file that no tool loads natively is a file nobody reads** |
 | **Detect installed agents and write accordingly** | derivation, not declaration — decision 5. Exact for the repo it was written against, a silent convention everywhere else |
 | **Opt-in behind a flag** | **drafted this way and overruled.** A flag nobody knows about means the policy layer exists in the product and in no repository, and the failure it prevents is *silent*. The trust concern the flag answered is instead met by decision 6's mandatory announcement plus `--no-agents` |
 | **Generate the renderings from the canonical policy** | a handful of short files do not earn a generator; decision 2's conformance test buys the same guarantee at a fraction of the machinery |
 | **Ship the skills as steering too, "so they always apply"** | rejected under decision 9a: a skill that writes committed code and changes ranking must never enter every request |
-| **Write `.github/skills/fux-decoder/` now that Copilot has a skill surface** | ✅ **ACCEPTED BY RULING, 2026-09-11** — see decision 14a. It was deferred here, not rejected: Copilot already reads `.claude/skills` (decision 13), so this writes a *second* copy under one `name:`, and whether that collides is still **not known**. What changed is not that evidence — it is Arpit's ruling that the `install = ["copilot"]` hole outweighs an unmeasured duplicate-name risk whose worst case is a hard error, not divergent instructions. `fux-usage` came with it. [`copilot-skill-surface`](../archive/compare/copilot-skill-surface.compare.md)'s reopen-trigger — an **observed** error — is unchanged and still live |
+| **Write `.github/skills/foxx-decoder/` now that Copilot has a skill surface** | ✅ **ACCEPTED BY RULING, 2026-09-11** — see decision 14a. It was deferred here, not rejected: Copilot already reads `.claude/skills` (decision 13), so this writes a *second* copy under one `name:`, and whether that collides is still **not known**. What changed is not that evidence — it is Arpit's ruling that the `install = ["copilot"]` hole outweighs an unmeasured duplicate-name risk whose worst case is a hard error, not divergent instructions. `foxx-usage` came with it. [`copilot-skill-surface`](../archive/compare/copilot-skill-surface.compare.md)'s reopen-trigger — an **observed** error — is unchanged and still live |
 | **Keep Codex in `.codex/skills/`, or write both that and `.agents/skills/`** | rejected in decision 16 (W-141): Codex's docs list only `.agents/skills`, a skill that never loads fails silently, and a second directory would show Copilot three copies |
 | **Give Codex its own `AGENTS.md` template** | it already has the right one. `AGENTS.md` is vendor-neutral by W-82 ruling 16 and carries the verbatim block; a Codex-specific copy would be a second rendering of a policy that has exactly one |
 
-**2026-10-13 — `fux-index` and `fux-usage` gain the register (W-279).** The
-`fux-index` guide's doctor table takes the `register` row's three states, its
-commit list names `.fux/index/REGISTER` beside the shards, and a new section
-teaches `fux register [--json]` — a read-only verb that prints the register's
-rows from the index ([SR-CLI](0101_cli-surface.md) decision 18). `fux-usage`'s
-*which skill next* table routes the verb to `fux-index`. **No path-scoped
-pointer and no Kiro auto guide**, for `fux-inspect`'s and `fux-serve`'s reason
+**2026-10-13 — `foxx-index` and `foxx-usage` gain the register (W-279).** The
+`foxx-index` guide's doctor table takes the `register` row's three states, its
+commit list names `.foxx/index/REGISTER` beside the shards, and a new section
+teaches `foxx register [--json]` — a read-only verb that prints the register's
+rows from the index ([SR-CLI](0101_cli-surface.md) decision 18). `foxx-usage`'s
+*which skill next* table routes the verb to `foxx-index`. **No path-scoped
+pointer and no Kiro auto guide**, for `foxx-inspect`'s and `foxx-serve`'s reason
 in 15a: the verb writes nothing, and a read-only verb is not ambient-safe. The
 three vendor copies in this repository are re-copied byte for byte (decision 10).
 
@@ -903,13 +903,13 @@ three vendor copies in this repository are re-copied byte for byte (decision 10)
 - The fact this policy interprets —
   [SR-ARCHIVED-CONTENT](0134_archived-content.md) decisions 6 and 7.
 - The precedent for caller-owned policy — [SR-REFER](0127_refer-plane.md) and
-  [`src/fux/acquire/freshness.py`](../src/fux/acquire/freshness.py): *three
+  [`src/foxx/acquire/freshness.py`](../src/foxx/acquire/freshness.py): *three
   callers want three different answers from the same index, and no single
   engine-wide policy is right for more than one of them.*
-- The installer this extends — [`src/fux/setup.py`](../src/fux/setup.py)
+- The installer this extends — [`src/foxx/setup.py`](../src/foxx/setup.py)
   (`run()`, `_write_if_missing`, `template_bytes`, and the per-vendor mapping);
   the artifacts themselves —
-  [`src/fux/templates/agents/`](../src/fux/templates/agents/).
+  [`src/foxx/templates/agents/`](../src/foxx/templates/agents/).
 - The scoped-pointer surfaces decision 15 writes to — Claude Code path-scoped
   rules (`.claude/rules/`, `paths:`) <https://code.claude.com/docs/en/memory>;
   Copilot path-specific instructions (`applyTo:`, comma-separated globs)
@@ -941,7 +941,7 @@ three vendor copies in this repository are re-copied byte for byte (decision 10)
   <https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills> ·
   <https://code.visualstudio.com/docs/copilot/customization/agent-skills>
 - The gate decision 12 changed —
-  [`src/fux/setup.py`](../src/fux/setup.py) (`AGENTS_MD_VENDORS`, and the
+  [`src/foxx/setup.py`](../src/foxx/setup.py) (`AGENTS_MD_VENDORS`, and the
   `installing == KNOWN_AGENTS or …` branch in `run()`), held by
   `test_codex_alone_still_gets_the_root_agents_file` and
   `test_a_partial_declaration_without_codex_writes_no_root_agents_file`.
@@ -950,7 +950,7 @@ three vendor copies in this repository are re-copied byte for byte (decision 10)
 
 **Reopen this decision if any of these becomes true:**
 
-1. **`fux setup` writes an agent file without naming it in its output**, or
+1. **`foxx setup` writes an agent file without naming it in its output**, or
    without naming how to turn it off. Since decision 5 makes the install
    default-on, **the announcement is the only safeguard left.**
 2. **`install = []` or `--no-agents` still writes an agent file.** The opt-out is
@@ -963,30 +963,30 @@ three vendor copies in this repository are re-copied byte for byte (decision 10)
 4. **The verbatim block differs by a byte** between the canonical policy and any
    non-exempt rendering — reworded, reordered, partially included, or absent.
    **An exact match is the only check that can detect it.**
-5. **Fux infers which agents to install from the filesystem** — decision 5 is
+5. **Foxx infers which agents to install from the filesystem** — decision 5 is
    declared-never-derived.
-5a. **A vendor is added to `KNOWN_AGENTS` whose ambient plane fux does not
+5a. **A vendor is added to `KNOWN_AGENTS` whose ambient plane foxx does not
    write** — decision 12's failure mode, generalised. `AGENTS_MD_VENDORS` is the
    list of vendors for which the root file *is* the plane; a fifth vendor with
    neither its own ambient rendering nor a row there installs skills and no
    policy, silently. **The question to ask of any new vendor: where does the
    archived-results block reach it?**
-5b. **`fux-enrich` or `fux-decoder` becomes AMBIENT on any surface, on any
-   vendor** — including through a read path fux does not write (decision 13).
+5b. **`foxx-enrich` or `foxx-decoder` becomes AMBIENT on any surface, on any
+   vendor** — including through a read path foxx does not write (decision 13).
    The confinement was never about which agent can invoke it; it is about a
    committed-write skill entering every request. **That, and only that, is the
    line**, and 2026-09-06 is when the roster stopped standing in for it.
-   ⚠ **One exception, by ruling (decision 15d):** the `fux-decoder-files` and
-   `fux-enrich-files` POINTERS are ambient on a Kiro CLI without inclusion modes.
+   ⚠ **One exception, by ruling (decision 15d):** the `foxx-decoder-files` and
+   `foxx-enrich-files` POINTERS are ambient on a Kiro CLI without inclusion modes.
    A pointer that gains a procedure, or loses its `fileMatch`, fires this veto.
 5c. **A committed-write skill reaches a skill surface its twin does not, with
-   no record naming the exception.** `fux-enrich` shipped to one surface while
-   `fux-decoder` shipped to three, for weeks, inside a record that had
+   no record naming the exception.** `foxx-enrich` shipped to one surface while
+   `foxx-decoder` shipped to three, for weeks, inside a record that had
    **written the gap down** — and nothing failed, because an omission has no
    test. **A stated gap is not a closed one.**
 6. **An ambient rendering grows.** They enter *every* request in a consumer's
    repository. **Growth is a regression**, because the cost is paid by developers
-   who may not be using Fux at that moment — on every prompt, forever.
+   who may not be using Foxx at that moment — on every prompt, forever.
    (Decision 15's scoped pointers are held by 6a instead: they are not ambient
    where a vendor honours their scope, and bounded where it does not.)
 6a. **A scoped pointer grows past its bound, loses its scope, or starts carrying
@@ -997,7 +997,7 @@ three vendor copies in this repository are re-copied byte for byte (decision 10)
    decision 9a. It concerns SKILL templates; a committed-write topic's pointer is
    held by 5b's exception and 6a.
 8. **The policy tells an agent what the answer is, rather than how to read the
-   fact.** The moment a rendering encodes Fux's opinion about a *document*
+   fact.** The moment a rendering encodes Foxx's opinion about a *document*
    rather than about *what archived means*, **the engine has smuggled the intent
    taxonomy back in through the policy layer.**
 
@@ -1016,24 +1016,24 @@ uv run pytest -q tests/test_setup_agents.py -k "announces or optout"
 uv run pytest -q tests/test_agent_policy_agreement.py
 
 # 5 — no filesystem sniffing decides what gets installed
-grep -rn "\.kiro\|\.github\|\.claude" src/fux/setup.py
+grep -rn "\.kiro\|\.github\|\.claude" src/foxx/setup.py
 # expect: only literal write targets, never an exists() branch that selects one
 
 # 6 — the ambient renderings have not grown
-wc -c src/fux/templates/agents/fux-archived-results.instructions.md \
-      src/fux/templates/agents/fux-usage.instructions.md \
-      src/fux/templates/agents/steering-fux-archived-results.md
+wc -c src/foxx/templates/agents/foxx-archived-results.instructions.md \
+      src/foxx/templates/agents/foxx-usage.instructions.md \
+      src/foxx/templates/agents/steering-foxx-archived-results.md
 
 # 6a — the scoped pointers: bounded, scoped, one body per topic
 uv run pytest -q tests/test_setup_agents_guides.py
 
 # 7 — the code-writing skills ship to skill surfaces only
-grep -n 'ENRICH-SKILL\|DECODER-SKILL' src/fux/setup.py
+grep -n 'ENRICH-SKILL\|DECODER-SKILL' src/foxx/setup.py
 # expect: only as `/skills/<name>/SKILL.md` rows (the skill surfaces)
 
 # 8 — read the renderings. Each rule must be about how to READ the archived
 #     flag, never about which document is right.
-ls src/fux/templates/agents/
+ls src/foxx/templates/agents/
 ```
 
 ---
@@ -1046,16 +1046,16 @@ document is never listed here — the body may name one, but archive is not
 evidence.*
 
 **Records** — [SR-CLI](0101_cli-surface.md) ·
-[SR-DOTFUX](0102_fux-directory.md) · [SR-SOURCES](0116_url-list.md) ·
+[SR-DOTFOXX](0102_foxx-directory.md) · [SR-SOURCES](0116_url-list.md) ·
 [SR-REFER](0127_refer-plane.md) ·
 [SR-ARCHIVED-CONTENT](0134_archived-content.md) ·
 [SR-ENRICH](0137_enrich.md) · [SR-DECODE](0139_decode.md)
 
 **Code**
 
-- [`src/fux/acquire/freshness.py`](../src/fux/acquire/freshness.py)
-- [`src/fux/setup.py`](../src/fux/setup.py)
-- [`src/fux/templates/agents/`](../src/fux/templates/agents/)
+- [`src/foxx/acquire/freshness.py`](../src/foxx/acquire/freshness.py)
+- [`src/foxx/setup.py`](../src/foxx/setup.py)
+- [`src/foxx/templates/agents/`](../src/foxx/templates/agents/)
 - [`tests/test_setup_agents.py`](../tests/test_setup_agents.py)
 - [`tests/test_setup_agents_usage.py`](../tests/test_setup_agents_usage.py)
 

@@ -3,7 +3,7 @@ type: Report
 run: 2026-09-15-ladder-reingest
 item: W-186
 classification: surface capture
-description: "All eight golden rungs re-ingested at fux.index.v3 and re-stamped. Every rung had been unreadable by HEAD; every rung now answers. No document moved — the manifests are untouched and the per-document check is clean on all eight."
+description: "All eight golden rungs re-ingested at foxx.index.v3 and re-stamped. Every rung had been unreadable by HEAD; every rung now answers. No document moved — the manifests are untouched and the per-document check is clean on all eight."
 filed: 2026-09-15
 ---
 
@@ -15,13 +15,13 @@ verdict.
 
 ## What was wrong, on all eight rungs
 
-Three refusals, in the order a plain `fux ask` hits them:
+Three refusals, in the order a plain `foxx ask` hits them:
 
 | # | refusal | landed |
 |---|---|---|
-| 1 | `.fux/tune.toml`: `[ranking] archived_weight` (with `superseded_weight` and `recency_half_life_days`) | W-151/W-152, **2026-09-13** |
-| 2 | `fux.toml`: `[sources.url] urls_file` moved to `[sources]` | W-164, **2026-09-14** |
-| 3 | `.fux/index/*.jsonl` declares `fux.index.v2`; the engine writes `v3` | W-168 step 1, **2026-09-15** |
+| 1 | `.foxx/tune.toml`: `[ranking] archived_weight` (with `superseded_weight` and `recency_half_life_days`) | W-151/W-152, **2026-09-13** |
+| 2 | `foxx.toml`: `[sources.url] urls_file` moved to `[sources]` | W-164, **2026-09-14** |
+| 3 | `.foxx/index/*.jsonl` declares `foxx.index.v2`; the engine writes `v3` | W-168 step 1, **2026-09-15** |
 
 **All three on all eight** — `rung-seed` · `00100` · `00200` · `00500` · `01000`
 · `02000` · `05000` · `10000`. Checked, not inferred.
@@ -39,8 +39,8 @@ the rung's own index — do not re-ingest; check the engine version matches
 record, and say so in the report."* This is that, on eight rungs.
 
 Per rung: the three retired `[ranking]` keys deleted, `urls_file` moved up one
-level, `fux ingest --full`, the rung committed, the stamp rewritten, then
-`rungs.verify(documents_too=True)` and one real `fux ask`.
+level, `foxx ingest --full`, the rung committed, the stamp rewritten, then
+`rungs.verify(documents_too=True)` and one real `foxx ask`.
 
 | rung | documents | ingest | verify | `ask` |
 |---|---|---|---|---|
@@ -69,8 +69,8 @@ different session — and it is clean on all eight.
 
 ## 🔴 The stamp gained a field, because the version alone was a false match
 
-The engine that wrote these indexes reports **`fux 2.0.1`**. `fux-engine 2.0.1`
-is published on PyPI and npm, and it writes **`fux.index.v2`**. `fux.index.v3`
+The engine that wrote these indexes reports **`foxx 2.0.1`**. `foxx 2.0.1`
+is published on PyPI and npm, and it writes **`foxx.index.v2`**. `foxx.index.v3`
 sits under `[Unreleased]` in the changelog, which is the normal shape — the
 version bumps at release.
 

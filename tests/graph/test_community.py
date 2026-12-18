@@ -10,8 +10,8 @@ from __future__ import annotations
 
 import pytest
 
-from fux.graph.community import MAX_SWEEPS, assign
-from fux.graph.model import Edge, Graph
+from foxx.graph.community import MAX_SWEEPS, assign
+from foxx.graph.model import Edge, Graph
 
 
 def _clique(prefix: str, size: int, grade: int = 10) -> list[Edge]:
@@ -75,7 +75,7 @@ def test_no_randomness_is_imported_at_all():
     import ast
     import inspect
 
-    from fux.graph import community
+    from foxx.graph import community
 
     tree = ast.parse(inspect.getsource(community))
     imported = {

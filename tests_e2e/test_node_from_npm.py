@@ -1,11 +1,11 @@
-"""The Node reader as a consumer installs it: `npm install fux-engine` (W-292).
+"""The Node reader as a consumer installs it: `npm install foxx` (W-292).
 
-Arpit, 2026-10-21: *"`npm install fux-engine` … will be the only way to install
-the node package for fux."* So this is the one Node install path, exercised end
-to end: Python's `fux setup` + `fux ingest` make a repository (and write no
+Arpit, 2026-10-21: *"`npm install foxx` … will be the only way to install
+the node package for foxx."* So this is the one Node install path, exercised end
+to end: Python's `foxx setup` + `foxx ingest` make a repository (and write no
 Node), the published payload is built exactly as `publish.yml` builds it and
 packed with `npm pack`, `npm install` puts the tarball into the repository, and
-`npx fux find …` answers from the index.
+`npx foxx find …` answers from the index.
 
 **No network** (L5): the tarball is a local file, the package has no
 dependencies, and both npm calls run `--offline`. Skipped where `node` or `npm`
@@ -23,7 +23,7 @@ from pathlib import Path
 
 import pytest
 
-from fux.store import nodebundle
+from foxx.store import nodebundle
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -51,12 +51,12 @@ def _env(tmp: Path) -> dict:
     return env
 
 
-def _fux(cwd: Path, *args: str) -> subprocess.CompletedProcess:
-    return subprocess.run([sys.executable, "-m", "fux.cli", *args], cwd=cwd,
+def _foxx(cwd: Path, *args: str) -> subprocess.CompletedProcess:
+    return subprocess.run([sys.executable, "-m", "foxx.cli", *args], cwd=cwd,
                           capture_output=True, text=True, encoding="utf-8")
 
 
-def test_npm_install_fux_engine_then_npx_fux_answers(tmp_path):
+def test_npm_install_foxx_engine_then_npx_foxx_answers(tmp_path):
     env = _env(tmp_path)
 
     # 1. A repository, made the way a consumer makes one.
@@ -65,10 +65,10 @@ def test_npm_install_fux_engine_then_npx_fux_answers(tmp_path):
     subprocess.run(["git", "init", "-q"], cwd=repo, check=True, capture_output=True)
     (repo / "docs" / "retry.md").write_text("# Retry policy\n\nhow we roll back a release\n",
                                             encoding="utf-8")
-    setup = _fux(repo, "setup", "--no-agents")
+    setup = _foxx(repo, "setup", "--no-agents")
     assert setup.returncode == 0, setup.stderr
-    assert not (repo / ".fux" / "node").exists() and not (repo / ".fux" / "fux").exists()
-    ingest = _fux(repo, "ingest")
+    assert not (repo / ".foxx" / "node").exists() and not (repo / ".foxx" / "foxx").exists()
+    ingest = _foxx(repo, "ingest")
     assert ingest.returncode == 0, ingest.stderr
 
     # 2. The published payload, built as publish.yml builds it, then packed.
@@ -77,18 +77,18 @@ def test_npm_install_fux_engine_then_npx_fux_answers(tmp_path):
     (dist / "package.json").write_bytes((ROOT / "node" / "package.json").read_bytes())
     packed = _npm("pack", "--offline", "--pack-destination", str(tmp_path), cwd=dist, env=env)
     assert packed.returncode == 0, packed.stderr
-    tarball = next(tmp_path.glob("fux-engine-*.tgz"))
+    tarball = next(tmp_path.glob("foxx-*.tgz"))
 
-    # 3. `npm install fux-engine` — from the tarball, offline.
+    # 3. `npm install foxx` — from the tarball, offline.
     (repo / "package.json").write_text(json.dumps({"name": "consumer", "private": True}) + "\n",
                                        encoding="utf-8")
     installed = _npm("install", "--offline", "--no-save", str(tarball), cwd=repo, env=env)
     assert installed.returncode == 0, installed.stderr
-    assert (repo / "node_modules" / "fux-engine" / "fux.mjs").is_file()
-    assert not (repo / "node_modules" / "fux-engine" / "src").exists(), "L10: no source tree"
+    assert (repo / "node_modules" / "foxx" / "foxx.mjs").is_file()
+    assert not (repo / "node_modules" / "foxx" / "src").exists(), "L10: no source tree"
 
-    # 4. `npx fux find …` answers, from a subdirectory too (findRoot walks up).
+    # 4. `npx foxx find …` answers, from a subdirectory too (findRoot walks up).
     for cwd in (repo, repo / "docs"):
-        found = _npm("exec", "--offline", "--no", "--", "fux", "find", "retry", cwd=cwd, env=env)
+        found = _npm("exec", "--offline", "--no", "--", "foxx", "find", "retry", cwd=cwd, env=env)
         assert found.returncode == 0, found.stderr
         assert "docs/retry.md" in found.stdout

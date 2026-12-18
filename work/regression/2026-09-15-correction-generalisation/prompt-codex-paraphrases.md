@@ -13,7 +13,7 @@ generalisation — it measures copying, and it measures it as a pass.
 
 **Run it once per arm**, in the order
 [the pre-registration](PRE-REGISTRATION.md) freezes: **(iii) Codex end-to-end
-first** (it has no upstream), then (ii) fux's own tree, then (i) dogfood.
+first** (it has no upstream), then (ii) foxx's own tree, then (i) dogfood.
 
 🔴 **The blindness clause is stated in the prompt below, not assumed.** It is the
 one property no later check can recover: if the paraphraser saw the correction,
@@ -37,7 +37,7 @@ prompt before writing anything.
 
 ## The claim being tested
 
-`fux correct "<a question a person actually asked>" <the document that answers
+`foxx correct "<a question a person actually asked>" <the document that answers
 it>` appends that question to the document, so the index carries it. The claim —
 and the entire reason this design was chosen over a per-question pin — is that it
 helps **other phrasings of the same question**, not just the one that was typed.
@@ -53,9 +53,9 @@ or any score.**
 
 - **Do not open the document** the question is about. Not to check, not to
   confirm a term, not once.
-- **Do not read `.fux/enrich/`**, and do not read any file containing the marker
-  `fux correct` writes.
-- **Do not run `fux ask`, `fux find` or `fux answer`** on these questions. A
+- **Do not read `.foxx/enrich/`**, and do not read any file containing the marker
+  `foxx correct` writes.
+- **Do not run `foxx ask`, `foxx find` or `foxx answer`** on these questions. A
   ranked list tells you which words win, which is the thing under test.
 - **If you have already seen the corrected document** for a given question in
   this session, **say so and skip that question.** A skipped question costs one
@@ -71,7 +71,7 @@ Skip this section for arms (i) and (ii); their corrections already exist.
 
 1. Pick a corpus **no Claude session has graded**. State which, in block 1.
 2. Find **12 real failures**: questions a person would plausibly ask, where
-   `fux ask` does **not** return the right document in the top 3. Real, found by
+   `foxx ask` does **not** return the right document in the top 3. Real, found by
    running the engine — not invented to be hard.
 3. For each, record the question, the document that *should* have won, and the
    rank it actually got.

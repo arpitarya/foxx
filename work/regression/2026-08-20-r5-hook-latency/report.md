@@ -14,7 +14,7 @@ one verdict per prediction, sharing one harness and one raw report.
   uncommitted while it ran). `src/` last changed in `3a9aabc`, before this run
   and before R4's, so all three measurements describe the same engine.
 - **Surface:** Darwin 25.3.0 arm64, Python 3.14.2. Latency is **not comparable
-  across machines** (fux-lab TEST-PLAN §2).
+  across machines** (foxx-lab TEST-PLAN §2).
 - **Reproduce:** [`evidence/reproduce.sh`](evidence/reproduce.sh) — offline,
   ~30 min; the 100 000-document corpus is the long pole.
 - **Raw:** [`evidence/report.json`](evidence/report.json) ·
@@ -26,7 +26,7 @@ one verdict per prediction, sharing one harness and one raw report.
 ## 1 · The numbers
 
 What is timed is **`git commit` itself**, on a repository whose `post-commit`
-hook was installed by `fux hooks --install` — so git's own work, the hook's
+hook was installed by `foxx hooks --install` — so git's own work, the hook's
 process spawn, the interpreter start, the ingest and the derived build are all
 inside it. Five commits per row after a discarded warm-up; judged on the
 maximum, median beside it.

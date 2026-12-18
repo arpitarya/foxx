@@ -16,7 +16,7 @@ things that held at 32 broke at 6.
    archived=true` whenever there is any ext. A source line naming a missing
    directory is a hard ingest error.
    - **Change:** [`build_from_worktree.py`](evidence/build_from_worktree.py)
-     wraps the builder's `run()`. Just before `.fux/` is first staged, it drops
+     wraps the builder's `run()`. Just before `.foxx/` is first staged, it drops
      that one line, only when the directory is absent.
    - The README's declaration rule cannot be met by a directory that does not
      exist. Every rung that has the directory gets byte-identical config.
@@ -36,9 +36,9 @@ things that held at 32 broke at 6.
    - `python3 evidence/make_golden_ext_gen4.py --check-closure` verifies that
      every prefix from 1 to 10 000 is supersedes-closed.
 
-Neither change touches fux-lab. ⚠ **The generator's own `--check` covers only
+Neither change touches foxx-lab. ⚠ **The generator's own `--check` covers only
 ext counts 80, 180, 480 and 980, so it could not catch the second break.** Folding
-the reorder and an every-prefix closure check into fux-lab's generator is owed.
+the reorder and an every-prefix closure check into foxx-lab's generator is owed.
 That is a lab change for a session that may commit there.
 
 ## 2 · Archived exceeds superseded by one above rung-00100
@@ -86,7 +86,7 @@ rungs**, and the controls are **0/3 flagged on 8/8**. The `misfit_share` flag (f
 keep the floor and drop it to descriptive only if it ever flags a healthy rung,
 and it has not. **The proposal for Arpit:**
 - **(a)** take `misfit_floor` 0.20 off PROVISIONAL unchanged, the value in
-  `inspect.toml` and the `provisional` marker in `src/fux/inspect/__init__.py`; or
+  `inspect.toml` and the `provisional` marker in `src/foxx/inspect/__init__.py`; or
 - **(b)** keep it provisional until §3's knife-edge is fixed, because from
   rung-01000 up most listed misfits are that artefact.
 
@@ -124,7 +124,7 @@ gen-3 ladder names `golden-gen3/` and is never differenced against this one.
 
 ## Reproduce
 
-    # the ladder (fux-lab's builder + generator unmodified; ~35 min)
+    # the ladder (foxx-lab's builder + generator unmodified; ~35 min)
     for r in rung-seed:94 rung-00100:100 rung-00200:200 rung-00500:500 \
              rung-01000:1000 rung-02000:2000 rung-05000:5000 rung-10000:10000; do
       .venv/bin/python work/regression/2026-10-05-ladder-gen4-rebuild/evidence/build_from_worktree.py \
@@ -132,10 +132,10 @@ gen-3 ladder names `golden-gen3/` and is never differenced against this one.
     done
     uv run pytest -q tests/test_golden_ladder_seed.py
     uv run python tools/differential/ladder_check.py
-    uv run python tools/quality-controls/ref_edge_census.py --corpora ~/my_programs/fux-lab/corpora/golden
+    uv run python tools/quality-controls/ref_edge_census.py --corpora ~/my_programs/foxx-lab/corpora/golden
     # the lens against the planted misfits (scratch copies)
     bash work/regression/2026-10-05-ladder-gen4-rebuild/evidence/families_check.sh "$PWD" <scratch> \
       rung-seed rung-00100 rung-00200 rung-00500 rung-01000 rung-02000 rung-05000 rung-10000
     # the leak search
     uv run python work/regression/2026-10-05-ladder-gen4-rebuild/evidence/new_seed_name_leaks.py . \
-      ~/my_programs/fux-lab/corpora/golden/rung-10000
+      ~/my_programs/foxx-lab/corpora/golden/rung-10000

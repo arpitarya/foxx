@@ -51,7 +51,7 @@ _SKIP_PARTS = frozenset({"archive", ".venv", "node_modules", ".git", "site-packa
 def _gen():
     """`scripts/gen-laws.py` as a module. Imported by path because `scripts/` is
     not a package and must not become one for one test."""
-    spec = importlib.util.spec_from_file_location("fux_gen_laws", GENERATOR)
+    spec = importlib.util.spec_from_file_location("foxx_gen_laws", GENERATOR)
     assert spec and spec.loader
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

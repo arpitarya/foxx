@@ -12,7 +12,7 @@ filed: 2026-09-28
 > 🔴 **OUTCOME, 2026-10-03: FAIL (drift), removed.** Every weight netted +1 to +3
 > at rank 1 and lost 2 · 4 · 4 · 10 baseline rank-1 hits ([verdict](../regression/2026-09-28-authority-prior/VERDICT.md)).
 > Arpit ruled option (c): the prior's code and the two `M/` counts are gone, and
-> the index format moved to `fux.index.v7`
+> the index format moved to `foxx.index.v7`
 > ([SR-TUNE](../../records/0135_tuning.md) d15d). The document below is the
 > ruling as it was made.
 
@@ -166,7 +166,7 @@ clause above is what tests it.
 - `authors` and `commits` on each git-sourced `M/` record: SR-INGEST amended, and
   the one `git log` call gains `%aE`. A non-git or shallow source gets no counts,
   so `f = 0`, which is the same as off.
-- `fux ask --why` names `authority` {authors, commits, factor} when it moves a
+- `foxx ask --why` names `authority` {authors, commits, factor} when it moves a
   score, and is absent when off, as `intent` is.
 - **The pre-registration** fixes arms `{0.1, 0.2, 0.3, 0.5}` against `0.0` (step
   9's ladder), the first to clear. It also carries the pool of 8 and the

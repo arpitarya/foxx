@@ -1,11 +1,11 @@
 ---
 type: Glossary
-description: "Recurring terms in the fux repo, defined once, alphabetical."
+description: "Recurring terms in the foxx repo, defined once, alphabetical."
 ---
 
 # Glossary
 
-> **fux** is pronounced **"fox"**. It is the index for the playbook of how an AI agent should work.
+> **foxx** is pronounced **"fox"**. It is the index for the playbook of how an AI agent should work.
 
 *Alphabetical. Each entry is short and links to the doc that owns the detail.
 New recurring term in the repo → new entry here, same change (registry
@@ -13,14 +13,14 @@ trigger).*
 
 > **Scope: v0.30, the index-and-refer rebuild.** The v0.19–0.26 substrate
 > engine's vocabulary (cache, lean profile, state plane, df sidecar, fidelity
-> tiers, `fux.lock`, mirror tier…) is **archived, not current** — it is
+> tiers, `foxx.lock`, mirror tier…) is **archived, not current** — it is
 > defined in [`archive/v0.26-docs/`](../archive/v0.26-docs/) and survives here
 > only where v0.30 still uses the word. When an archived term and a v0.30
 > term collide, the v0.30 meaning wins and the entry says so.
 
 ---
 
-**Acquired plane** — `.fux/acquired/`: the bytes a fetch returned, kept. A
+**Acquired plane** — `.foxx/acquired/`: the bytes a fetch returned, kept. A
 third category beside committed and derived — **gitignored like derived, and
 not rebuildable**, because a blob can only be re-*acquired*, and only while the
 source still exists. It is what lets a `url:` citation be verified with no
@@ -41,7 +41,7 @@ and the cap is a decision, not a backlog. MCP is the endgame and is parked as
 [`archive/v0.26-docs/adr/`](../archive/v0.26-docs/adr/) and are always cited
 as "archived SR-NNNN". See [CLAUDE.md](../CLAUDE.md), [adr/README](../records/README.md).
 
-**Agent surface** — Any file fux writes into a consumer's repository that an AI
+**Agent surface** — Any file foxx writes into a consumer's repository that an AI
 coding agent reads or runs. Classified by **what it does**, never by which
 vendor reads it: **instructing** (skills · steering · rules · instructions ·
 `agents` files — prose an agent may or may not load), **acting** (hooks ·
@@ -72,8 +72,8 @@ on disk. Megiddo & Modha, FAST 2003 (paper ref [11]). See
 
 **Atom (a ranking atom)** — A named, single-purpose ranking component with a
 frozen output contract, kept separate so a composed verb can be built out of
-atoms and still be attributable. Fux has two:
-[`fux lexical`](#lexical-the-verb) — the words alone — and `fux graph --seed`,
+atoms and still be attributable. Foxx has two:
+[`foxx lexical`](#lexical-the-verb) — the words alone — and `foxx graph --seed`,
 the walk from given seeds. **The point of an atom is the baseline**: once `ask`
 composes stages, a comparison needs an arm that cannot quietly acquire one.
 See [SR-CLI](../records/0101_cli-surface.md) decisions 12–13.
@@ -102,7 +102,7 @@ scorer both arms of the [pruning eval](#pruning-eval-the-gate) run through.
 the corpus**, so `idf(df, n)` is at most `ln 2` ≈ 0.69 and it separates almost
 nothing. Named as a *share* rather than as an IDF floor on purpose: an absolute
 floor moves with `n`, so the same word would be boilerplate on one rung of a
-corpus and not the next. `fux inspect`'s first lens names them — `tldr`,
+corpus and not the next. `foxx inspect`'s first lens names them — `tldr`,
 `status`, `owner`, a template heading — and reports the share of **postings**
 they carry, because a handful of such terms can be most of the index's bytes.
 See [SR-INSPECT](../records/0156_inspect.md) decisions 6 and 8.
@@ -116,7 +116,7 @@ re-derived transiently from fetched bytes at answer time. Ported at
 **`code` (edge kind)** — An [edge](#edge-grade-extracted--inferred) whose
 source is **a backtick-quoted path that resolves to another indexed document** —
 `ingest/edges.py` matches the span against ingested document paths and nothing
-else. **It is a link, not parsed code**: fux runs no parser over source files,
+else. **It is a link, not parsed code**: foxx runs no parser over source files,
 so a `code` edge never means a symbol, an import or a call. The name is a
 historical carry-over and is a known misnomer; a rename to `path` would change
 a committed record field and is owned by
@@ -125,7 +125,7 @@ a committed record field and is owned by
 **Column selector** — W-287's B3: a query word that is a word of a table
 column's NAME selects that column, and the query's other words are scored
 against the selected cell alone, so *"status open"* prefers the row whose Status
-cell says `open`. The selected column is printed first in `fux answer` (`<-
+cell says `open`. The selected column is printed first in `foxx answer` (`<-
 asked`). Lexical and deterministic; behind `[ranking] table_column_weight`,
 shipped off. [SR-REFER](../records/0127_refer-plane.md) decision 28.
 
@@ -147,17 +147,17 @@ has multiple viable options: debate, matrix, grounded references, a proposed
 verdict Arpit accepts or overrides, and a **reopen-trigger**. Verdict-first by
 convention. Lives in [`work/compare/`](../work/compare/README.md).
 
-**Content-never-durable (the law)** — v0.30's founding constraint: Fux keeps
+**Content-never-durable (the law)** — v0.30's founding constraint: Foxx keeps
 **no durable copy of source content**, only the [index](#index-not-a-db) and
 the [ledger](#ledger-l). The only exceptions are declared per source on a
 committed line the operator wrote, and none is built as a committed copy today
 ([`snapshot`](#snapshot-mode) was the reserved name for one and is retired). This is what
 makes the committed artifact small, ACL-safe, and never stale-by-accumulation.
-See [CLAUDE.md §Non-negotiable constraints](../CLAUDE.md), named by [SR-LAWS](../records/0001_LAWS.md), [paper §3](paper/the-fux-index-paper.md).
+See [CLAUDE.md §Non-negotiable constraints](../CLAUDE.md), named by [SR-LAWS](../records/0001_LAWS.md), [paper §3](paper/the-foxx-index-paper.md).
 
-**Decoder extension** <a id="decoder-extension"></a> — A versioned shared module under `src/fux/decode/ext/`
-— or, for `table` since W-289 phase 2, in the `fux-extension-table`
-[plugin package](#plugin-package) (`fux_extension_table.table`) —
+**Decoder extension** <a id="decoder-extension"></a> — A versioned shared module under `src/foxx/decode/ext/`
+— or, for `table` since W-289 phase 2, in the `foxx-extension-table`
+[plugin package](#plugin-package) (`foxx_extension_table.table`) —
 that a decoder calls to do part of its work: `table` (the one table emitter),
 `ooxml`, `xml`, `zip`, `markdown` (the heading grammar), `limits` (the caps
 seam). It has no [suffix](#suffix) and is never chosen by the registry. A
@@ -165,7 +165,7 @@ decoder names the ones it calls in `USES`, and each one's `VERSION` rides in
 that decoder's reuse key — `docx@2+table@1+ooxml@1+…` — so a fix to shared
 code re-extracts exactly the documents it can change. ⚠ **Always the two-word
 form in prose**: a decoder's `EXTENSIONS` are its suffixes, and the
-consumer's *extension points* are `.fux/decoders/` and `.fux/fetchers/` (L10).
+consumer's *extension points* are `.foxx/decoders/` and `.foxx/fetchers/` (L10).
 See [SR-DECODE](../records/0139_decode.md) decision 24.
 
 **Determinism** — Same sources → byte-identical index and root hash; same
@@ -174,10 +174,10 @@ path, sorted walks, stable serialization, no set-iteration-order dependence.
 The property behind goldens, merge safety, and the audit story.
 
 **Accelerator (T1)** — The **derived** term-major index under
-`.fux/runtime/`, built from the committed shards alone and never committed.
+`.foxx/runtime/`, built from the committed shards alone and never committed.
 Blocked postings (128 per line) plus a fixed-width binary
 [offset table](#offset-table); it makes warm `ask` fast and is bound by the
-[differential law](#differential-law). Deleting it costs a `fux build` and
+[differential law](#differential-law). Deleting it costs a `foxx build` and
 nothing else. Tier T1 in [SR-POSTINGS](../records/0112_postings.md) — the fork was argued in
 [`index-format`](../archive/compare/index-format.compare.md), **archived 2026-09-20**, and the
 decision lives in the record
@@ -223,41 +223,41 @@ pruning is forbidden ([P1-RERUN](../work/regression/2026-08-09-pruning-rerun/VER
 worst case is doing the scan's work, never a wrong answer.
 
 **Declared (a plugin package)** — Named, with its version and digest, in the
-committed `.fux/config/plugins.toml` ([SR-PLUGINS](../records/0165_plugins.md) P2).
+committed `.foxx/config/plugins.toml` ([SR-PLUGINS](../records/0165_plugins.md) P2).
 Only a declared [plugin package](#plugin-package) runs; one that is installed
 and not declared is never consulted, and one that is declared and missing or
-different from its pin stops fux with the install line. The opposite of
-*detected*: fux never decides what runs from what a machine has installed
+different from its pin stops foxx with the install line. The opposite of
+*detected*: foxx never decides what runs from what a machine has installed
 ([SR-LAW-2](../records/0004_LAW-2-zero-cost.md) decision 2).
 
-**Derived plane** — A child of the [`.fux` directory](#fux-directory) that is
+**Derived plane** — A child of the [`.foxx` directory](#foxx-directory) that is
 **rebuildable and gitignored**: `runtime/` (M2's accelerator segments, and
 M4's fetch cache nested inside it at `runtime/fetch-cache/`). Created through
 `derived_dir()`, which drops a [`CACHEDIR.TAG`](https://bford.info/cachedir/)
-so backup tools skip it, and named explicitly in `.fux/.gitignore`. Opposite
+so backup tools skip it, and named explicitly in `.foxx/.gitignore`. Opposite
 of a *committed plane* (`index/`, `sources.yaml`, `fetchers/`). See
-[SR-DOTFUX](../records/0102_fux-directory.md).
+[SR-DOTFOXX](../records/0102_foxx-directory.md).
 
 **Doc-id** — A document's integer identity inside the wire index, assigned in
 **ledger sort order**. Not an arbitrary counter: sort order clusters related
 documents, which is the compression lever the [BIC](#bic-binary-interpolative-coding)
 size model assumes (paper Figure 4).
 
-**Documents, not code** — What fux indexes, stated once so the question has a
+**Documents, not code** — What foxx indexes, stated once so the question has a
 live answer. Three facts:
 
-- **Fux has no code-analysis layer** — no AST, no symbol table, no call graph.
+- **Foxx has no code-analysis layer** — no AST, no symbol table, no call graph.
   `src/` imports no parser and declares no parsing dependency (`dependencies = []`).
 - **Source files are not indexed by default.** No source-code extension is on
   `DEFAULT_TYPES` (`acquire/gitdir.py`); adding `src/` to
-  [`.fux/sources.yaml`](#fux-directory) still reports *not an indexed file type*
+  [`.foxx/sources.yaml`](#foxx-directory) still reports *not an indexed file type*
   per file. Indexing code is opt-in, and even then it is indexed **as text**.
 - **What looks like code analysis is not.** The [`code` edge kind](#code-edge-kind)
   is a backtick-quoted path to another indexed document.
 
-**Consequence:** fux's corpus is written knowledge — decisions, runbooks,
+**Consequence:** foxx's corpus is written knowledge — decisions, runbooks,
 specs, wiki pages, policies — wherever it lives. A repository is one place it
-can live, not what fux is about. Pair fux with a code-graph tool when you want
+can live, not what foxx is about. Pair foxx with a code-graph tool when you want
 code structure. The v0.1–v0.26 engine *did* parse code (stdlib `ast`, a
 tree-sitter extra, call edges) — that is why old tags, package pages and
 crawler caches still say so, and why this entry exists.
@@ -278,7 +278,7 @@ expansion, model-inferred edges, summaries. Two rules keep the laws intact —
 outputs are **pinned** into the index with provenance and re-read forever
 (never re-generated on a query path), and they carry a grade below
 deterministic signal wherever they compete, and **enrichment never runs inside
-`fux ingest`** — it is its own command, pinned then ingested. Contrast
+`foxx ingest`** — it is its own command, pinned then ingested. Contrast
 [extracted mode](#extracted-mode). Named and fenced by
 [SR-ENRICH](../records/0137_enrich.md) (the contract, ratified 2026-08-19 as
 SR-ENRICHED and folded in here when that record was superseded on 2026-08-27 —
@@ -312,19 +312,19 @@ archived *fidelity* vocabulary and is **not** a valid v0.30 mode value.
 (`tools/synth_corpus.py`, deterministic, Zipfian vocabulary + real link
 structure, **no human relevance judgments** — see
 [pruning eval](#pruning-eval-the-gate) for how that is handled). The realistic
-two live in the fux-lab environment, generated deterministically from a seed.
+two live in the foxx-lab environment, generated deterministically from a seed.
 
-**`.fux` directory** — Fux's directory inside the consumer's repo. Every
+**`.foxx` directory** — Foxx's directory inside the consumer's repo. Every
 child is **declared** as committed or [derived](#derived-plane): `index/`
 (the wire index), `sources.yaml` (the include list — paths and URLs),
 `fetchers/` (consumer-owned code) and two generated files — a
 self-describing `README.md` and a `.gitignore` naming **only** the derived
-dirs, never `*`. Both are write-if-missing; anything undeclared is a `fux
-doctor` warning. See [SR-DOTFUX](../records/0102_fux-directory.md).
+dirs, never `*`. Both are write-if-missing; anything undeclared is a `foxx
+doctor` warning. See [SR-DOTFOXX](../records/0102_foxx-directory.md).
 
 **Findability** — Whether any query can reach a document at all —
 retrievability in the IR literature (Azzopardi, de Rijke and Balog, SIGIR
-2007), and the one property of an index that matters before ranking does. Fux
+2007), and the one property of an index that matters before ranking does. Foxx
 answers it two ways and keeps them apart: **exhaustively**, by whether a
 document carries any [distinctive term](#boilerplate-term) at all, and by
 **sample**, by whether a document comes back in the top 3 for its own most
@@ -333,19 +333,19 @@ healthy or not** — a fingerprint is built from a document's own rarest terms
 and its path is part of its indexed vocabulary — so it is reported and carries
 no floor. See [SR-INSPECT](../records/0156_inspect.md) decisions 7 and 9a.
 
-**Fux-benchmark** — The two-version timing harness
-(`~/my_programs/fux-benchmark/`): its own corpora, a fixed query set with no
+**Foxx-benchmark** — The two-version timing harness
+(`~/my_programs/foxx-benchmark/`): its own corpora, a fixed query set with no
 answer key, and every run timing each query and keeping the ranked list it
 returned so the next run has something to compare against. It never judges
 quality — that is the lab's. See
-[SETUP-BENCHMARK](../work/setup/fux-benchmark.md) and
+[SETUP-BENCHMARK](../work/setup/foxx-benchmark.md) and
 [SR-WORK-ENVIRONMENTS](../records/0052_WORK-environments.md).
 
-**Boosted tier** <a id="boosted-tier"></a> — `fux ask`'s main result list
+**Boosted tier** <a id="boosted-tier"></a> — `foxx ask`'s main result list
 after W-161: the documents BM25F retrieved, **re-ordered** by
 `RRF(lexical rank, PPR rank)` over a walk out of the query's own top-k. A row
 the walk reached carries `boosted`; a row it **moved** also carries a `route`
-like `#7 -> #2 via graph`. 🔴 **It is the one list fux prints that may not be
+like `#7 -> #2 via graph`. 🔴 **It is the one list foxx prints that may not be
 monotone in its own score** — the order is a rank fusion and the number is
 still BM25F — and the per-row marker is what makes that legible rather than
 mysterious. Distinct from the [related tier](#related-tier), which is not a
@@ -353,16 +353,16 @@ result list at all. Both ship on and **unmeasured**; the frozen bar is
 [`2026-09-14-graph-ask`](../work/regression/2026-09-14-graph-ask/PRE-REGISTRATION.md).
 See [SR-ASK](../records/0103_ask.md) decision 13.
 
-**Fux-lab** — The scratch measurement environment (`~/my_programs/fux-lab/`),
+**Foxx-lab** — The scratch measurement environment (`~/my_programs/foxx-lab/`),
 one directory per environment, each with its own venv and baselines, and the
 [golden ladder](../work/golden/README.md) as its corpus. It commits nothing; its
 **evidence is filed** into [`work/regression/`](../work/regression/README.md),
 which is a repo law. What it may measure and how large a corpus it may use are
-[SR-WORK-ENVIRONMENTS](../records/0052_WORK-environments.md)'s. See [SETUP-LAB](../work/setup/fux-lab.md).
+[SR-WORK-ENVIRONMENTS](../records/0052_WORK-environments.md)'s. See [SETUP-LAB](../work/setup/foxx-lab.md).
 
-**`fux lexical` (the verb)** <a id="lexical-the-verb"></a> — BM25F over the
+**`foxx lexical` (the verb)** <a id="lexical-the-verb"></a> — BM25F over the
 committed index, then the proximity reranker, then RRF over any `-q`
-phrasings. **No graph stage, ever.** It WAS byte-identical to `fux ask`; W-161
+phrasings. **No graph stage, ever.** It WAS byte-identical to `foxx ask`; W-161
 gave `ask` a [boosted tier](#boosted-tier) and the two parted, which is exactly
 what this verb exists for. **Frozen**: a future component added to the lexical
 core becomes a new verb or a tunable, never a change to this one — and a repo
@@ -371,20 +371,20 @@ verdict and the stable arm of the Python/Node differential law — which is wort
 a verb precisely because `ask --scan` stops meaning *the words alone* the moment
 `ask` grows a stage. See [SR-CLI](../records/0101_cli-surface.md) decision 12.
 
-**Related tier** <a id="related-tier"></a> — `fux ask`'s second list
+**Related tier** <a id="related-tier"></a> — `foxx ask`'s second list
 (W-161): documents the walk reached that **no query word matched at all**, so
 BM25F could not have retrieved them at any depth. Each row carries the `route`
 it was reached by (`#2 via ref` — the best-ranked result that links to it, and
 the edge kind). 🔴 **Never counted as an answer, never in the confidence band,
 never merged into `results`** — a document with no lexical match sitting among
 real matches *looks like* a match, and the label is the only thing keeping
-`ask` honest about what it **found** versus what it **followed**. `fux answer`
+`ask` honest about what it **found** versus what it **followed**. `foxx answer`
 does fetch them and re-score on the bytes, because the refer plane reads the
 document rather than the index. Absent (not `[]`) when the tier did not run.
-`fux find` never has one — it pipes bare paths. See
+`foxx find` never has one — it pipes bare paths. See
 [SR-ASK](../records/0103_ask.md) decision 13.
 
-**FuxVec** — The from-scratch stdlib dense engine: sign-quantizes a 256-dim
+**FoxxVec** — The from-scratch stdlib dense engine: sign-quantizes a 256-dim
 int8 embedding into a **256-bit code** (32 B/doc), scans by Hamming distance,
 re-scores the top candidates with exact int8 cosine. Becomes the `V/` plane at
 [M3](../archive/open/W-23-m3-graph-lane.md). Ported from archived ADR-0010.
@@ -399,10 +399,10 @@ mode. Lives in [`archive/handoff/`](../archive/README.md).
 given **rank**, and optionally documents that must not outrank them. Ranks are
 the contract; scores are never asserted, because a score is an implementation
 detail and a rank is what a user experiences. A golden is written by reading the
-corpus and **never** derived from what fux returned — the TREC `qrels`
+corpus and **never** derived from what foxx returned — the TREC `qrels`
 discipline. The schema is
 [`tools/quality/goldens.py`](../tools/quality/goldens.py). ⚠ **The fifty that
-this term was coined for lived in the [playground](#playground-fux-playground)
+this term was coined for lived in the [playground](#playground-foxx-playground)
 and are retired** ([SR-WORK-ENVIRONMENTS](../records/0052_WORK-environments.md), 2026-09-11); the live
 question set is the sealed [golden ladder](../work/golden/README.md), whose
 questions carry **no** rank contract, because its key is sealed.
@@ -418,13 +418,13 @@ treated as zero. **Zero headroom in a direction makes a null *Inconclusive*, not
 *no detected change*.** There is deliberately no minimum. See
 [SR-RS](../records/0133_predictions.md) decision 22.
 
-**Hashed meta (`meta = hashed`)** — 🔴 **REMOVED in fux 3.x (W-194, Arpit,
+**Hashed meta (`meta = hashed`)** — 🔴 **REMOVED in foxx 3.x (W-194, Arpit,
 2026-09-20), together with law ex-L5.** It was the **default** for every non-git
 source: the record stored a title *hash* and no readable `title` or `phrases`,
 closing the ACL-mismatch leak where a repo-cloner without source access could
 learn that a document exists and what it is called. `plain` was the opt-in,
 enforced at write time. **Every record now commits readable display text**, and
-that leak is an **accepted, documented exposure** — use `.fux/config/pii.toml` to keep
+that leak is an **accepted, documented exposure** — use `.foxx/config/pii.toml` to keep
 a value out of the committed index, or do not index the page.
 `meta=` in a URL line or in `[sources.url]` is now a **named load error**, not
 an ignored key. See [ex-SR-LAW-5](../archive/records/0007_LAW-5-hashed-meta.md)
@@ -440,11 +440,11 @@ make a hub weightless and turn *widely cited* into *ignored*. **Ships off
 [SR-GRAPH](../records/0126_graph.md) decision 15.
 
 **Identifier family** — A template such as `RF-{n}` in
-`.fux/config/identifiers.toml` that keeps an ID whole however it is typed: `RF 118`,
+`.foxx/config/identifiers.toml` that keeps an ID whole however it is typed: `RF 118`,
 `rf118`, `RF–118` and `RF-0118` each add the one term `rf-118`, in a document at
 ingest and in a question at query time, beside the analyzer's own terms.
 `[user]` is hand-written and wins; `[detected]` is written only by
-`fux identifiers --write` from an inspect lens. An empty file changes nothing.
+`foxx identifiers --write` from an inspect lens. An empty file changes nothing.
 See [SR-IDENTIFIERS](../records/0160_identifiers.md).
 
 **Impact quantization** — Storing each posting's precomputed score
@@ -452,7 +452,7 @@ contribution as a **4-bit** bucket against a global scale recorded in the
 segment header, instead of a raw term frequency. Trades a small ranking
 approximation for a large size win and a cheaper query loop.
 
-**Index (not a "db")** — The council's binding vocabulary ruling: what Fux
+**Index (not a "db")** — The council's binding vocabulary ruling: what Foxx
 commits is an **index** — statistics that make documents *findable*. It is not
 a database, because it does not hold the content. Say "index"; do not say
 "db", "store", or "substrate" for the committed artifact.
@@ -465,7 +465,7 @@ pays a query-speed tax and the runtime format never pays a clone tax.
 **Intent prior** — A question's opening cue (*how do I*, *why was*, *what
 is*) read by a fixed lexicon, and the document of the matching type —
 procedure, decision, reference, declared by a `[doctype]` path glob in
-`.fux/config/tune.toml` — scaled by `1 + [ranking] intent_weight`. **Built 2026-09-28
+`.foxx/config/tune.toml` — scaled by `1 + [ranking] intent_weight`. **Built 2026-09-28
 (W-168 step 9); the weight defaults to the measured `0.1`, and the table ships
 empty, so it runs only where types are declared.** See
 [SR-RANKING](../records/0111_ranking.md) decision 13 and
@@ -486,7 +486,7 @@ Document-centric, so every document keeps *some* postings (unlike term-centric
 pruning, which can empty a document entirely). Büttcher & Clarke, CIKM 2006
 (ref [1]). Measured by [M1](../work/IMPLEMENTATION.md).
 
-**Language server (`fux lsp`)** — The index served to an editor over the
+**Language server (`foxx lsp`)** — The index served to an editor over the
 Language Server Protocol: workspace symbols are a ranked search, hover on a
 link describes its target, references are backlinks, and a link to an archived
 or superseded document is a warning. Any LSP client can run it; the
@@ -494,7 +494,7 @@ or superseded document is a warning. Any LSP client can run it; the
 [SR-LSP](../records/0163_lsp.md).
 
 **Layer (core / reader / writer / engine)** — Which distribution a file under
-`src/fux/` ships in once fux is split (W-282). **core** is shared and has no
+`src/foxx/` ships in once foxx is split (W-282). **core** is shared and has no
 verbs; **reader** ranks and answers, refer included; **writer** ingests and
 keeps the index current; **engine** is the CLI and the verbs that need both.
 Reader and writer never import each other except through a listed, guarded
@@ -505,11 +505,11 @@ map](../records/README.md).
 document — [locator](#locator), `sha@index` (the content hash *as indexed*),
 `mode`, version info. It answers *what is in the corpus, from where,
 at which version* without holding any content, and its sort order defines
-[doc-ids](#doc-id). Replaces the archived `fux.lock`.
+[doc-ids](#doc-id). Replaces the archived `foxx.lock`.
 
 **llms.txt / llms-full.txt** — A Markdown map of a project for a language
 model ([llmstxt.org](https://llmstxt.org/)); the *full* form appends the
-documents' text. `fux llms` prints both from the index, to stdout only, and
+documents' text. `foxx llms` prints both from the index, to stdout only, and
 this repository commits its own pair at the root.
 [SR-LLMS](../records/0162_llms.md).
 
@@ -518,39 +518,39 @@ path + blob sha for git, a URL for HTTP, a page id + version for Confluence.
 What an [adapter](#adapter) needs to fetch the bytes back.
 
 **Fetcher (URL)** — The **consumer's own** Python file, committed at
-`.fux/fetchers/cdp.py`, that turns a URL into markdown. Fux imports it by
-path — under `fux add <URL>`, `fux ingest`, and **`fux answer`**, which
+`.foxx/fetchers/cdp.py`, that turns a URL into markdown. Foxx imports it by
+path — under `foxx add <URL>`, `foxx ingest`, and **`foxx answer`**, which
 verifies a `url:` citation against its source unless
 [`fetch_at_answer`](#fetch-at-answer) is off — and calls
 `configure(config)` / `connect()` / `fetch(url)` / `close()`. Every socket in
-the system lives here, outside `src/fux/`, which is how the
+the system lives here, outside `src/foxx/`, which is how the
 [`$0`](#0-the-zero-dollar-law) offline-by-default laws survive URL ingestion.
 Tunables arrive through the opaque `[sources.url.config]` table, never as
-typed keys in fux's schema.
+typed keys in foxx's schema.
 
 **And the line names a decoder too** — see [the pipe](#the-pipe). A fetcher
 retrieves; it never converts.
 
 **The set is open.** `fetch=<name>` on a URL line resolves to
-`.fux/fetchers/<name>.py`, so a fetcher you write is a fetcher fux can use —
-no engine change and no release, exactly as `.fux/decoders/` already works
+`.foxx/fetchers/<name>.py`, so a fetcher you write is a fetcher foxx can use —
+no engine change and no release, exactly as `.foxx/decoders/` already works
 (**fetchers and decoders are one consumer-plane pattern**). The line grammar
 validates the *shape* of the name and never imports the module to check it:
 importing a fetcher runs code that may open a browser, and reading a config
-file may not do that. `fux doctor`'s `fetcher bindings` row reports a name with
+file may not do that. `foxx doctor`'s `fetcher bindings` row reports a name with
 no file. See [SR-SOURCES](../records/0116_url-list.md) decision 15,
 [SR-URL-INGEST](../records/0107_url-ingest.md),
-[SR-DOTFUX](../records/0102_fux-directory.md).
+[SR-DOTFOXX](../records/0102_foxx-directory.md).
 
 **Route · pin · claim · register** — The four words W-199 added on 2026-09-20,
 and they are one mechanism plus its bookkeeping.
 
 - **Pin** — the `fetch=<stem>` a URL line **states**. It is mandatory on every
-  line and it beats everything: `fux add` resolves a stem once and writes it
+  line and it beats everything: `foxx add` resolves a stem once and writes it
   down, so **a route changed later does not move an existing line**. That cost
-  is Arpit's ruling, not an oversight, and `fux doctor`'s `pinned fetchers` row
+  is Arpit's ruling, not an oversight, and `foxx doctor`'s `pinned fetchers` row
   is where it becomes visible.
-- **Route** — an entry in `fux.toml`'s `[sources.url.routes]`: a host pattern
+- **Route** — an entry in `foxx.toml`'s `[sources.url.routes]`: a host pattern
   to a fetcher stem. Four shapes — `example.com`, `*.example.com` (⚠ **not** the
   apex), `example.com:8443`, and `re:<regex>`, compiled and anchored at load.
   🔴 **Two patterns matching one host is a hard error naming both**: between two
@@ -562,12 +562,12 @@ and they are one mechanism plus its bookkeeping.
 - 🔴 **There is no default layer.** `[sources.url] fetcher` was deleted; a URL
   that resolves to nothing is an error naming the hosts tried and the stems on
   disk.
-- **Register** — `.fux/index/REGISTER`, **committed** beside the index: a
-  `# fux.register.v2` format line carrying `rules=`, a column header, then one
+- **Register** — `.foxx/index/REGISTER`, **committed** beside the index: a
+  `# foxx.register.v2` format line carrying `rules=`, a column header, then one
   sorted line per indexed document — `loc` ⇥ `sha` ⇥ `decoder`, plus a `k=v`
   tail (`archived=true`, `fetch=<name>`) only where it holds a value
   ([SR-INGEST](../records/0106_ingest.md) decision 22, shape ruled 2026-10-13).
-  `fux register [--json]` prints the same rows from the index, for a machine.
+  `foxx register [--json]` prints the same rows from the index, for a machine.
   Distinct from W-200's gitignored per-run ledger: the ledger answers *"what did
   this ingest do?"*, the register answers *"what is in here, and what read
   it?"*. Bound by [L4](../records/0006_LAW-4-deterministic.md) — no clock, no
@@ -584,23 +584,23 @@ fetcher retrieves bytes, a decoder turns them into Markdown, and the URL line
 names both**.
 
 ```text
-URL line ──fetch=cdp──▶ .fux/fetchers/cdp.py ──bytes──▶ .fux/decoders/xlsx.py ──Markdown──▶ fux ingest
+URL line ──fetch=cdp──▶ .foxx/fetchers/cdp.py ──bytes──▶ .foxx/decoders/xlsx.py ──Markdown──▶ foxx ingest
            decoder=xlsx                                 (chosen by the LINE)
 ```
 
 - **`decoder=<stem>` is mandatory on every URL line**, with no default and no
   `[sources.url]` layer. A **file**'s extension picks its decoder; a **URL** has
   no trustworthy extension — `?download=1`, `/export`, an
-  `application/octet-stream` — so fux used to guess from the `Content-Type`,
+  `application/octet-stream` — so foxx used to guess from the `Content-Type`,
   then the URL, then fall back to prose, **on every ingest**. The line replaces
   the guess with a declaration.
-- **Observed once, declared forever.** `fux add`'s single fenced fetch is where
+- **Observed once, declared forever.** `foxx add`'s single fenced fetch is where
   the type is seen; it writes the stem it resolved and **refuses** when nothing
   claims that format, rather than writing a line it cannot ingest. Ingest never
   reads a header for routing again — which moves a heuristic out of the
   maintenance path and into a diffable line ([L4](#l3-deterministic)).
 - **`decoder=prose`** is the one reserved word, for bytes that are already text.
-  It names a branch and no module, so `.fux/decoders/prose.py` is refused.
+  It names a branch and no module, so `.foxx/decoders/prose.py` is refused.
 - **The line wins over the header, silently** — the line is the human's word and
   the header is the server's. Where the two disagree about a format with a
   signature, the **magic floor refuses the response**, which is the check
@@ -611,7 +611,7 @@ URL line ──fetch=cdp──▶ .fux/fetchers/cdp.py ──bytes──▶ .fux
   hand-edited. Arpit's ruling: *"Nothing needs to be done. It is a breaking
   change. That's all."*
 
-`fux doctor` reports what it cannot fix: `url decoders` (a stem naming no
+`foxx doctor` reports what it cannot fix: `url decoders` (a stem naming no
 module) and `observed types` (a declared stem disagreeing with the last
 retained response).
 
@@ -620,10 +620,10 @@ See [SR-SOURCES](../records/0116_url-list.md) decision 17,
 [SR-DECODE](../records/0139_decode.md) decision 21,
 [SR-URL-INGEST](../records/0107_url-ingest.md) decision 6a.
 
-**`fetch_at_answer`** — The `fux.toml` boolean that decides whether
-`fux answer` may open a socket **at all**. `true` (the default) is the
+**`fetch_at_answer`** — The `foxx.toml` boolean that decides whether
+`foxx answer` may open a socket **at all**. `true` (the default) is the
 verifying path: fetch each `url:` citation and compare shas. `false` pins every
-one of them to `.fux/acquired/` — no fetcher is loaded, no
+one of them to `.foxx/acquired/` — no fetcher is loaded, no
 `connect()` runs, and the verdict is `as-ingested` against the retained bytes
 (or `unverified` with none). **Not `--no-refer`**, which turns the refer plane
 off entirely, and **not `update=never`**, which is the update-time clock. See
@@ -635,7 +635,7 @@ carries one side, the other side is added at `[ranking] mined_weight`. Ingest
 commits each document's pairs as hashes on its own record (`abbr`); the table
 is folded at read time. **Built 2026-09-27 (W-168 step 4), off at `0.0`,
 unmeasured.** Unlike [RM3](#rm3-pseudo-relevance-feedback), nothing is borrowed
-from fux's own ranking. See [SR-EXPAND](../records/0149_expand.md) decision 18.
+from foxx's own ranking. See [SR-EXPAND](../records/0149_expand.md) decision 18.
 
 **MPH (minimal perfect hash)** — A collision-free term→slot map at ~2–3
 bits/key, the planned `D/` dictionary upgrade (~15 MB saving at 10⁶ docs — **deferred-target arithmetic**; the design point is 10 000 since 2026-08-21).
@@ -666,14 +666,14 @@ is 10 000 documents (W-65, 2026-08-22). Listed: P1 pruning holds quality · P2 w
 ≤ 300 ms @1M · P4 cold external answer ≤ 3 s · P5 clone→first answer ≤ 5 min ·
 P6 concurrent-ingest merges cleanly · P7 20-doc commit re-indexes < 1 s.
 Status lives in [OPEN-WORK §2](../work/OPEN-WORK.md). See
-[paper §8](paper/the-fux-index-paper.md).
+[paper §8](paper/the-foxx-index-paper.md).
 
 **Planes (`L/ P/ D/ V/ E/ M/`)** — The six key ranges of the
 [keyspace](#keyspace-one-mst): ledger, postings, dictionary+df, dense codes,
 edges, doc meta. "Plane" is a *namespace inside one tree*, not a separate
 file or store.
 
-**Pin (a correction pin)** — `fux correct --pin` forcing one document to #1
+**Pin (a correction pin)** — `foxx correct --pin` forcing one document to #1
 for **one exact question**, matched on the analyzed form. Solr's
 `QueryElevationComponent` is the precedent, and the brittleness is the point: a
 pin fixes one phrasing, which is why the [correction](#correction)'s body line —
@@ -682,19 +682,19 @@ Applied **after** the ranking and after the reranker, so it never enters a
 score and `--why` still shows the ranking that actually ran; a pinned document
 the ranking never returned is inserted with `score: 0.0`, which is the honest
 number. **Suspended** when its document's content sha moves, until a human
-`fux correct --reaffirm`s it — `fux doctor`'s `correction pins` row names every
+`foxx correct --reaffirm`s it — `foxx doctor`'s `correction pins` row names every
 suspended one, because suspension is silent at query time. See
 [SR-ENRICH](../records/0137_enrich.md) decision 19a.
 
 **Plugin package** — A separately published distribution that adds one
-capability to fux — a decoder (`fux-decoder-pdf`), a fetcher
-(`fux-fetcher-cdp`) or an extension (`fux-extension-table`) — named
-`fux-<kind>-<subject>` and imported by exactly one name,
-`fux_<kind>_<subject>`. Only `fux-engine` is mandatory; a repository runs a
+capability to foxx — a decoder (`foxx-decoder-pdf`), a fetcher
+(`foxx-fetcher-cdp`) or an extension (`foxx-extension-table`) — named
+`foxx-<kind>-<subject>` and imported by exactly one name,
+`foxx_<kind>_<subject>`. Only `foxx` is mandatory; a repository runs a
 plugin package only when it is [declared](#declared-a-plugin-package)
 ([SR-PLUGINS](../records/0165_plugins.md), W-289). The fifteen first-party
-ones ship on fux's own version. **Every decoder fux ships is in one** since
-W-289 phase 2 — `fux.decode.pdf` is `fux_decoder_pdf.pdf` — and with no
+ones ship on foxx's own version. **Every decoder foxx ships is in one** since
+W-289 phase 2 — `foxx.decode.pdf` is `foxx_decoder_pdf.pdf` — and with no
 declaration a repository reads Markdown and plain text only.
 
 **PPR-lite** — Personalized PageRank restricted to the seed neighbourhood
@@ -708,9 +708,9 @@ expectation is **unchanged** — it still states what a correct engine should
 do — but a named, understood gap does not redden the suite. A known failure
 that starts passing is reported as **XPASS** and *fails* the run, so a closed
 gap gets recorded deliberately instead of drifting. Borrowed from pytest.
-See [SETUP-PLAYGROUND](../work/setup/fux-playground.md).
+See [SETUP-PLAYGROUND](../work/setup/foxx-playground.md).
 
-**Playground (`fux-playground`)** — A **separate sibling repository** that is
+**Playground (`foxx-playground`)** — A **separate sibling repository** that is
 Arpit's sandbox, and nothing else. Who may touch it and what it may be used for
 are stated by [SR-WORK-ENVIRONMENTS](../records/0052_WORK-environments.md); this entry does not restate
 them. It holds ten fictional internal-developer-platform documents, ten URLs
@@ -721,16 +721,16 @@ corpus and its only ranking regression net** — fifty
 documents, tools and plans used it as an instrument. That job is gone, the
 numbers it produced stand as filed, and the reconciliation is W-138. Replaced
 `examples/playground/`, deleted 2026-08-12. See
-[SETUP-PLAYGROUND](../work/setup/fux-playground.md).
+[SETUP-PLAYGROUND](../work/setup/foxx-playground.md).
 
 **Provenance — TWO things with this name, and they are opposites.**
 
-1. **Answer receipts** (`fux answer --receipt`, `fux.query.provenance`,
+1. **Answer receipts** (`foxx answer --receipt`, `foxx.query.provenance`,
    SR-PROVENANCE) — how an *answer* was produced and what it left out. It
    records what somebody **asked**, so
    [L9](../records/0011_LAW-9-use-record.md) governs it.
-2. **The ingest ledger** (`.fux/runtime/ingest-log.jsonl`,
-   `fux.acquire.ingestlog`, W-200) — one line per document the last ingest
+2. **The ingest ledger** (`.foxx/runtime/ingest-log.jsonl`,
+   `foxx.acquire.ingestlog`, W-200) — one line per document the last ingest
    consumed: which decoder read it and at what version, which fetcher retrieved
    it, from which bytes, and with what outcome. It records what **ingest** did
    and nothing about a query, so **L9 does not reach it — and it must never
@@ -779,7 +779,7 @@ first pass — it FAILED a third time, with no gain, and was REMOVED again on
 
 **RRF (Reciprocal Rank Fusion)** — How lexical, dense and graph rankings
 combine: each contributes `1/(k + rank)`, k=60, summed — ranks, not scores, so
-there is no calibration problem. *This is Fux's reranking layer*; a
+there is no calibration problem. *This is Foxx's reranking layer*; a
 cross-encoder reranker was researched and rejected as ~8× over the size budget.
 Ported at [M4](../archive/open/W-24-m4-refer-plane.md) from archived ADR-0007.
 
@@ -792,23 +792,23 @@ the [wire format](#wire-format). See
 — argued in [`storage-architecture`](../archive/compare/storage-architecture.compare.md),
 **archived 2026-09-20**.
 
-**Serve (the fux explorer)** — `fux serve`: a **local** page, on `127.0.0.1`
+**Serve (the foxx explorer)** — `foxx serve`: a **local** page, on `127.0.0.1`
 and nowhere else, that takes a question and shows the ranked documents with the
 hood open — which word earned which part of each score, which links moved a
 result, the [confidence band](#confidence-band), and one lever per finding.
 🔴 **It computes nothing.** `GET /ask` returns the byte-identical stdout of
-`fux ask --json --why --band`, because the route runs that command; a second
+`foxx ask --json --why --band`, because the route runs that command; a second
 ranker in a browser is the restatement [L0](../records/0002_LAW-0-authority.md)
-forbids. Distinct from [`fux inspect`](#lever), which reports the shape of a
-whole corpus rather than the story of one question, and from `fux mcp`, which
+forbids. Distinct from [`foxx inspect`](#lever), which reports the shape of a
+whole corpus rather than the story of one question, and from `foxx mcp`, which
 hands results to a *machine*. No route writes a committed byte and every lever
 is a proposal. **Five tabs** — Ask, Answer (since 2026-09-27: the one passage
-`fux answer --json --band` would cite, byte-identical too), Documents (one
+`foxx answer --json --band` would cite, byte-identical too), Documents (one
 document's X-ray, computed on the click, browsed from a searchable register
 list), Words (since 2026-09-27: every term with its `df` and `idf`, a question
 as the analyzer reads it, where a term lives — sorted on the server) and Index (the whole corpus, worst first, with
 [title probes](#title-probe) streamed in behind) — and the server calls
-`fux inspect`'s library for the last two. See [SR-SERVE](../records/0158_serve.md).
+`foxx inspect`'s library for the last two. See [SR-SERVE](../records/0158_serve.md).
 
 **Snapshot (mode)** — ⚠ **Retired 2026-10-04** (Arpit, W-251 #25): the name
 L3 once gave its one exception — a per-source *committed* copy of content, for
@@ -831,13 +831,13 @@ a filled-in template reorders its sections and is still the same template.
 Distinct from a **near-duplicate pair**, which is two documents whose *term
 sets* overlap at Jaccard ≥ 0.80: a family shares its shape and differs in its
 content, and reporting them as one finding would hide the difference that
-decides the remedy. `fux inspect`'s fourth lens names both. See
+decides the remedy. `foxx inspect`'s fourth lens names both. See
 [SR-INSPECT](../records/0156_inspect.md) decision 6.
 
 **Title probe** — A document's own title, and each of its headings, asked as a
 real `ask`. The bar is *does the document come back in the top ten?* — the
 question a person typing that title is asking. It replaced self-retrieval as
-`fux inspect`'s findability headline, because self-retrieval asks for a
+`foxx inspect`'s findability headline, because self-retrieval asks for a
 document's rarest terms and a path is unique by construction, so it read 100 %
 on every corpus. A data file is held to two bars side by side: **identifiable**
 (no other document shares its title) and **reachable** (its title probe finds
@@ -846,8 +846,8 @@ documents whose title also appears in their body. See
 [SR-INSPECT](../records/0156_inspect.md) decision 19.
 
 **Seed (graph)** — A node the PPR walk starts from. Either the top-k of a
-query's ranking (`fux graph "<q>"`) or documents named by hand
-(`fux graph --seed <id>…`), and the two are the same walk: **the query form is
+query's ranking (`foxx graph "<q>"`) or documents named by hand
+(`foxx graph --seed <id>…`), and the two are the same walk: **the query form is
 DEFINED as the seed form over the query's top-k.** Mass follows **argument
 order** for named seeds, the same rank-mass rule the query form applies to a
 ranked top-k. ⚠ A hand-named seed reports `rank` and `"score": null` — there is
@@ -855,7 +855,7 @@ no ranking behind it, so there is no score. See
 [SR-GRAPH](../records/0126_graph.md) decision 13.
 
 **TTL fetch cache** — *Time-to-live.* The on-disk, **gitignored**, per-machine
-store at `.fux/runtime/fetch-cache/` that answers *"do I need to fetch this at
+store at `.foxx/runtime/fetch-cache/` that answers *"do I need to fetch this at
 all?"*: an entry fetched less than `cache_ttl_seconds` ago is served without
 going out to the source. Keyed on `locator` **alone** — unlike
 [ARC](#arc-adaptive-replacement-cache), whose key carries the content sha — so
@@ -880,23 +880,23 @@ location. See [SR-CACHE](../records/0131_cache.md) decision 7,
 [SR-REFER](../records/0127_refer-plane.md) decision 6.
 
 **URL source (`[sources.url]`)** — The `src: "url"` ingestion path: URLs are
-read from the `urls:` of the committed `.fux/sources.yaml` (one entry per URL), fetched through
+read from the `urls:` of the committed `.foxx/sources.yaml` (one entry per URL), fetched through
 the consumer's [fetcher](#fetcher-url), and indexed exactly like repo
-files. ⚠ **Until fux 3.x they were indexed with
+files. ⚠ **Until foxx 3.x they were indexed with
 [hashed meta](#hashed-meta-meta--hashed) by default**; W-194 removed that, so a
 URL record carries a readable `title` and `phrases` exactly as a repo file does.
-Fux ships
+Foxx ships
 **no** URL adapter — the adapter cap is untouched, because the fetching code
-is the consumer's. Fetching happens only under `fux add <URL>` or `fux ingest`;
-`fux ingest --no-fetch` carries every `url:` record forward byte-identically and
+is the consumer's. Fetching happens only under `foxx add <URL>` or `foxx ingest`;
+`foxx ingest --no-fetch` carries every `url:` record forward byte-identically and
 opens no socket. See [SR-URL-INGEST](../records/0107_url-ingest.md).
 
-**Use record (the law, L9)** — Anything durable fux keeps about **someone using
+**Use record (the law, L9)** — Anything durable foxx keeps about **someone using
 it**, as opposed to about the corpus: query keys, citation history, counters. L9
 requires every one of them to be **hashed at write time, bounded in size,
 confined to gitignored runtime state, and absent from any committed byte, from
 stdout, and from the network.** Today there is exactly one — `last-cited.json`,
-written by [`store/lastcited.py`](../src/fux/store/lastcited.py): 256
+written by [`store/lastcited.py`](../src/foxx/store/lastcited.py): 256
 `sha256[:16]` question keys, so the query text never lands on disk. ⚠ **A hashed
 key is not anonymity** — the value is the locators that answered, so the file
 still says which documents are asked about and how often; those locators are
@@ -919,17 +919,17 @@ handoff (OKF `log.md` style, newest first) so a new chat picks up cold.
 Distinct from [OPEN-WORK.md](#open-workmd) (live state) and
 [INTERVIEW.md](../work/INTERVIEW.md) (succession judgment).
 
-**`write.lock` (the index mutex)** — `.fux/runtime/write.lock`: the **one**
+**`write.lock` (the index mutex)** — `.foxx/runtime/write.lock`: the **one**
 mutex over the committed index. A pid in JSON, created with
-`O_CREAT|O_EXCL`, gitignored, held by every command that writes `.fux/index/`
+`O_CREAT|O_EXCL`, gitignored, held by every command that writes `.foxx/index/`
 and by **no** read verb. Named `write.lock` rather than `index.lock` because
 git keeps one of those in the same repository. Its stop files
 (`runner.stop`, `daemon.stop`) and `daemon.pid` are **not** locks — they are
 how a holder is asked to release. See [SR-LOCKS](../records/0140_locks.md); and note
-that `fux.lock` — the archived engine's committed state plane — is retired and
+that `foxx.lock` — the archived engine's committed state plane — is retired and
 not the same object.
 
-**`$0` (the zero-dollar law)** — Fux's founding constraint: no third-party
+**`$0` (the zero-dollar law)** — Foxx's founding constraint: no third-party
 runtime dependencies, no API spend, no model in the maintenance path.
 Retrieval and enforcement must be free, offline, and auditable forever. In
 enterprise terms this is a feature, not an ascetic preference: a trivially

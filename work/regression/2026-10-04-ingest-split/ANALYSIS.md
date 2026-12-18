@@ -24,8 +24,8 @@ of the non-extract time (2.3-3.2 s). The heaviest segment on every delta is the
   redaction counts feed a census. The delta therefore pays it in full.
 - ⚠ **W-239 measured `redact` at 0.97 s on the same rung.** This copy's is
   about 6x that. The difference is the configuration under it - W-239's copies
-  carried that day's setup and this copy was migrated by `fux doctor --fix`
-  from the lab's v5 `fux.toml`, which wrote `.fux/pii.toml` from the shipped
+  carried that day's setup and this copy was migrated by `foxx doctor --fix`
+  from the lab's v5 `foxx.toml`, which wrote `.foxx/pii.toml` from the shipped
   template - so the rule set run over 10 000 documents is probably not the
   same. **I did not isolate this**; whether it is the rule count, a regex, or a
   genuine regression since 2026-09-29 is a question for a follow-up, not a
@@ -68,8 +68,8 @@ frozen rule was applied to the engine as it stood at `a935d511`, and that
 engine did spend 6 s. Evidence in [`evidence/w264/`](evidence/w264/microbench.txt).
 
 - **The rule set is the same.** W-239's own scratch copy
-  (`fux-lab/scratch/w239/rung-10000`, read-only) and this run's generation-3
-  copy carry byte-identical `.fux/pii.toml` (10 rules, the shipped template,
+  (`foxx-lab/scratch/w239/rung-10000`, read-only) and this run's generation-3
+  copy carry byte-identical `.foxx/pii.toml` (10 rules, the shipped template,
   unchanged since 2026-09-13). The guess in the bullet above is wrong.
 - **The corpus is the same cost.** Body-only redaction over the two
   generations: 3.09 s (gen 2) against 3.43 s (gen 3), 8.81 M and 8.88 M

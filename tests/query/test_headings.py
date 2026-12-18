@@ -1,8 +1,8 @@
 """W-84 — `ask` is heading-level: the sections that match, never a line range.
 
 The unit under test is `query/headings.py::headings_for`, plus the two surfaces
-that render it (`fux ask` in text and `--json`) and the one that must **not**
-change (`fux find`'s piped stdout).
+that render it (`foxx ask` in text and `--json`) and the one that must **not**
+change (`foxx find`'s piped stdout).
 
 **What these tests are really guarding** is that this stays display-only. It
 runs on the already-unified result list, exactly like `_resolve_title` (P5), so
@@ -20,9 +20,9 @@ import json as json_mod
 
 import pytest
 
-from fux.query import cmd_ask
-from fux.query.find import cmd_find
-from fux.query import headings as _headings
+from foxx.query import cmd_ask
+from foxx.query.find import cmd_find
+from foxx.query import headings as _headings
 from l12_fixtures import cli_args, shipped_output
 
 #: The shipped `[cli] max_headings` (L12: no copy in code).
@@ -31,8 +31,8 @@ MAX_HEADINGS = shipped_output()["max_headings"]
 
 def headings_for(record, query, *, limit=MAX_HEADINGS):
     return _headings.headings_for(record, query, limit=limit)
-from fux.text.tokenize import tokenize
-from fux.store import content_sha, term_hash, write_index
+from foxx.text.tokenize import tokenize
+from foxx.store import content_sha, term_hash, write_index
 from l12_fixtures import write_config
 
 DOC_ID = "file:docs/mesh.md"
@@ -185,7 +185,7 @@ def test_a_record_with_no_phrases_yields_no_headings(tmp_path):
 
 
 def test_ask_text_prints_matched_headings_under_the_citation(tmp_path, monkeypatch, capsys):
-    monkeypatch.setattr("fux.query.find_root", lambda: _corpus(tmp_path))
+    monkeypatch.setattr("foxx.query.find_root", lambda: _corpus(tmp_path))
     assert cmd_ask(_args()) == 0
     lines = capsys.readouterr().out.splitlines()
 
@@ -196,15 +196,15 @@ def test_ask_text_prints_matched_headings_under_the_citation(tmp_path, monkeypat
 
 
 def test_ask_text_prints_no_heading_lines_when_none_match(tmp_path, monkeypatch, capsys):
-    monkeypatch.setattr("fux.query.find_root", lambda: _corpus(tmp_path))
+    monkeypatch.setattr("foxx.query.find_root", lambda: _corpus(tmp_path))
     record = _record(phrases=["Overview", "Deploying the mesh"])
-    monkeypatch.setattr("fux.query.find_root", lambda: _corpus(tmp_path, record))
+    monkeypatch.setattr("foxx.query.find_root", lambda: _corpus(tmp_path, record))
     assert cmd_ask(_args()) == 0
     assert capsys.readouterr().out.count("\n") == 1
 
 
 def test_ask_json_carries_headings(tmp_path, monkeypatch, capsys):
-    monkeypatch.setattr("fux.query.find_root", lambda: _corpus(tmp_path))
+    monkeypatch.setattr("foxx.query.find_root", lambda: _corpus(tmp_path))
     assert cmd_ask(_args(json=True)) == 0
     result = json_mod.loads(capsys.readouterr().out)["results"][0]
     assert result["headings"] == [
@@ -217,9 +217,9 @@ def test_ask_json_carries_headings(tmp_path, monkeypatch, capsys):
 
 def test_the_headings_key_is_present_even_when_empty(tmp_path, monkeypatch, capsys):
     """An absent key is a trap, not a signal (W-48): a caller cannot tell
-    'nothing matched' from 'this fux does not do headings'."""
+    'nothing matched' from 'this foxx does not do headings'."""
     record = _record(phrases=["Overview"])
-    monkeypatch.setattr("fux.query.find_root", lambda: _corpus(tmp_path, record))
+    monkeypatch.setattr("foxx.query.find_root", lambda: _corpus(tmp_path, record))
     assert cmd_ask(_args(json=True)) == 0
     assert json_mod.loads(capsys.readouterr().out)["results"][0]["headings"] == []
 
@@ -228,13 +228,13 @@ def test_find_stdout_is_untouched(tmp_path, monkeypatch, capsys):
     """`find` exists to be piped. A `§` line on its stdout would be read as a
     filename — the same argument SR-ARCHIVED-CONTENT decision 3 made for the
     archived marker."""
-    monkeypatch.setattr("fux.query.find_root", lambda: _corpus(tmp_path))
+    monkeypatch.setattr("foxx.query.find_root", lambda: _corpus(tmp_path))
     assert cmd_find(_args()) == 0
     assert capsys.readouterr().out == "docs/mesh.md\n"
 
 
 def test_find_json_carries_headings_because_it_shares_as_dict(tmp_path, monkeypatch, capsys):
-    monkeypatch.setattr("fux.query.find_root", lambda: _corpus(tmp_path))
+    monkeypatch.setattr("foxx.query.find_root", lambda: _corpus(tmp_path))
     assert cmd_find(_args(json=True)) == 0
     payload = json_mod.loads(capsys.readouterr().out)
     assert payload["results"][0]["headings"] == [
@@ -252,11 +252,11 @@ def test_headings_do_not_change_the_ranking(tmp_path, monkeypatch, capsys):
     them removed. That is the whole claim: this is display, applied after
     `run_query` returns, on a list both candidate generators already agree on.
     """
-    monkeypatch.setattr("fux.query.find_root", lambda: _corpus(tmp_path))
+    monkeypatch.setattr("foxx.query.find_root", lambda: _corpus(tmp_path))
     assert cmd_ask(_args(json=True)) == 0
     with_headings = json_mod.loads(capsys.readouterr().out)["results"]
 
-    monkeypatch.setattr("fux.query.find_root", lambda: _corpus(tmp_path, _record(phrases=[])))
+    monkeypatch.setattr("foxx.query.find_root", lambda: _corpus(tmp_path, _record(phrases=[])))
     assert cmd_ask(_args(json=True)) == 0
     without = json_mod.loads(capsys.readouterr().out)["results"]
 
@@ -270,7 +270,7 @@ def test_headings_do_not_change_the_ranking(tmp_path, monkeypatch, capsys):
 def test_sections_false_removes_the_marker_lines_from_text(tmp_path, monkeypatch, capsys):
     """The whole point of the key: `ask` still answers, the citation line a
     reader copies is byte-identical, and only the `§` lines are gone."""
-    monkeypatch.setattr("fux.query.find_root", lambda: _corpus(tmp_path))
+    monkeypatch.setattr("foxx.query.find_root", lambda: _corpus(tmp_path))
     assert cmd_ask(_args(sections=True)) == 0
     with_lines = capsys.readouterr().out.splitlines()
 
@@ -289,7 +289,7 @@ def test_sections_false_drops_the_json_headings_key_entirely(tmp_path, monkeypat
     """Arpit ruled text AND json, 2026-08-28. Absent means NOT ASKED FOR —
     `confidence`-under-`--band`'s shape, not W-48's trap, because `[]` still
     means *nothing matched* and only the consumer can produce this state."""
-    monkeypatch.setattr("fux.query.find_root", lambda: _corpus(tmp_path))
+    monkeypatch.setattr("foxx.query.find_root", lambda: _corpus(tmp_path))
     assert cmd_ask(_args(json=True, sections=False)) == 0
     result = json_mod.loads(capsys.readouterr().out)["results"][0]
     assert "headings" not in result
@@ -300,12 +300,12 @@ def test_sections_false_drops_the_json_headings_key_entirely(tmp_path, monkeypat
 def test_find_is_not_reachable_by_the_sections_key(tmp_path, monkeypatch, capsys):
     """`sections` is declared for `ask` only, so `[cli] sections = false` can
     never reach `find` — the schema decides, not the table (SR-OUTPUT)."""
-    from fux.output_config import CLI_VERBS
+    from foxx.output_config import CLI_VERBS
 
     assert "sections" in CLI_VERBS["ask"]
     assert "sections" not in CLI_VERBS["find"]
 
-    monkeypatch.setattr("fux.query.find_root", lambda: _corpus(tmp_path))
+    monkeypatch.setattr("foxx.query.find_root", lambda: _corpus(tmp_path))
     assert cmd_find(_args(json=True, sections=False)) == 0
     payload = json_mod.loads(capsys.readouterr().out)
     assert payload["results"][0]["headings"], "find's payload is unchanged"

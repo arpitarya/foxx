@@ -18,7 +18,7 @@ Five sources, per the M2 design:
 2. **Multi-term combinations** by fixed stride over the sorted vocabulary —
    rare+rare, rare+common, common+common.
 3. **Hand-written goldens** supplied by the caller — whichever set the caller
-   has. (It was `fux-playground`'s 50 until SR-WORK-ENVIRONMENTS retired those on 2026-09-11;
+   has. (It was `foxx-playground`'s 50 until SR-WORK-ENVIRONMENTS retired those on 2026-09-11;
    this module never knew where they came from, and still does not.)
 4. **The frozen R2 questions.**
 5. **Adversarial literals** — empty, stopword-only, single character, non-NFC
@@ -35,10 +35,10 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
-from fux.config import load
-from fux.acquire.sourcesfile import source_paths
-from fux.acquire.gitdir import WalkedFile, walk_sources
-from fux.text.tokenize import tokenize
+from foxx.config import load
+from foxx.acquire.sourcesfile import source_paths
+from foxx.acquire.gitdir import WalkedFile, walk_sources
+from foxx.text.tokenize import tokenize
 
 #: The three questions frozen in the M1 handoff §9, before the engine existed.
 R2_QUESTIONS = (

@@ -6,22 +6,22 @@ title: SR-ANSWER (0105) — the answer verb
 description: The single best answer the index can give — a fetched, re-scored passage with a fresh sha, or the index's own structure when the source is unreachable. No model, ever, on this path.
 status: accepted
 date: 2026-08-18
-feature: "`fux answer` — one answer, its footing stated, and the report of what changed since the question was last asked"
-owns: [src/fux/query/refer_answer.py@5068425dc3d7]
+feature: "`foxx answer` — one answer, its footing stated, and the report of what changed since the question was last asked"
+owns: [src/foxx/query/refer_answer.py@0742b4817935]
 laws: [L2, L3, L4]
 timestamp: 2026-08-21T00:00:00Z
-content_sha: 02738484c3a9d85bc10919c34a2383877601814711b6140939ca4072f689794d
+content_sha: dde61dc5573ecbc83666afe983d97740d579a4503b77597052deffd0b1a503d9
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
 
 **Owns** — the components this record decides:
 
-- [`src/fux/query/refer_answer.py`](../src/fux/query/refer_answer.py) · file
+- [`src/foxx/query/refer_answer.py`](../src/foxx/query/refer_answer.py) · file
 
 **Describes** — reaches into, does not own:
 
-- [`src/fux/query/__init__.py`](../src/fux/query/__init__.py) · owned by [SR-ASK](0103_ask.md)
+- [`src/foxx/query/__init__.py`](../src/foxx/query/__init__.py) · owned by [SR-ASK](0103_ask.md)
 
 <!-- COMPONENTS-END -->
 
@@ -51,7 +51,7 @@ Neither was taken.
 
 ```mermaid
 flowchart TD
-    Q["fux answer 'question'"] --> R["the same run_query as ask,<br/>top = ANSWER_TOP (3, fixed)"]
+    Q["foxx answer 'question'"] --> R["the same run_query as ask,<br/>top = ANSWER_TOP (3, fixed)"]
     R --> H{"a hit?"}
     H -->|no| N["No confident matches.<br/>exit 0, source: index"]
     H -->|yes| W["the top 3 records"]
@@ -69,7 +69,7 @@ flowchart TD
 <summary><b>ASCII twin</b> — the same diagram, for terminals, diffs, and any reader without a Mermaid renderer</summary>
 
 ```text
-   fux answer "question"
+   foxx answer "question"
           |
           v
    the same run_query as ask,  top = ANSWER_TOP (3, fixed; still no --top flag)
@@ -102,7 +102,7 @@ flowchart TD
 ### Examples
 
 ```console
-$ fux answer "why did pruning fail"
+$ foxx answer "why did pruning fail"
 ---
 title: Why pruning failed
 ---
@@ -117,10 +117,10 @@ The gate measured static pruning twice and it did not preserve candidate recall.
 `"source"` is the machine-readable form of that trailing line:
 
 ```console
-$ fux answer "why did pruning fail" --json | tail -1
+$ foxx answer "why did pruning fail" --json | tail -1
   "source": "refer"
 
-$ fux answer "why did pruning fail" --no-refer --json | tail -1
+$ foxx answer "why did pruning fail" --no-refer --json | tail -1
   "source": "index"
 ```
 
@@ -216,7 +216,7 @@ lost** — it survives as `passage.ordinal` and in the **`--json` payload**,
 because it is stable across a reflow that moves every line number.
 
 ⚠ **Corrected 2026-09-12 (W-140 row 2).** This said *"and MCP payloads"*, and
-`fux_passage` has no ordinal to carry — it reads a line span off disk and never
+`foxx_passage` has no ordinal to carry — it reads a line span off disk and never
 chunks. **The `--json` half was true of the record and false of the code** until
 the same change: `answer.passages[]` now emits `ordinal`, pinned through the
 CLI by `tests_e2e/test_verbs.py::test_every_passage_carries_its_ordinal`.
@@ -233,7 +233,7 @@ the positional locator ([SR-REFER](0127_refer-plane.md) decision 28a).
 last asked.** The comparison that needs — *did the cited bytes move?* — is
 already performed on every call by the refer plane; what is remembered is only
 the previous answer's `(loc, sha)` pairs, in gitignored
-`.fux/runtime/last-cited.json`.
+`.foxx/runtime/last-cited.json`.
 
 ⚠ **It is a report, not a memo. No answer is stored and nothing is replayed.**
 Every answer is recomputed on freshly fetched bytes. **A `--memo` flag was
@@ -326,11 +326,11 @@ under this repo's floors before anything renders — never under a value in code
 
 **Where this record's fixed values live — [L12](0014_LAW-12-values-live-in-config.md), W-225, 2026-09-27.**
 Each name below keeps its spelling in code and holds no literal: it is read from
-[`src/fux/constants.toml`](../src/fux/constants.toml), and a missing key stops the
+[`src/foxx/constants.toml`](../src/foxx/constants.toml), and a missing key stops the
 process naming it ([SR-CONSTANTS](0159_constants.md)). **The values are unchanged** —
 this moved where they are written, not what they are.
 
-- `src/fux/query/__init__.py` — `OUTPUT_SCHEMA` ← `[schema_files] output`, `ANSWER_TOP` ← `[answer] candidates`
+- `src/foxx/query/__init__.py` — `OUTPUT_SCHEMA` ← `[schema_files] output`, `ANSWER_TOP` ← `[answer] candidates`
 
 <!-- L12-VALUES-END -->
 
@@ -341,7 +341,7 @@ this moved where they are written, not what they are.
 | `--json` | machine-readable; `{answer, citation, source}` |
 | `--fast` / `--scan` | as on `ask`; the path can never change the answer |
 | `--no-refer` | skip the refer plane; answer from the index's own structure |
-| `--no-tune` | ignore `.fux/config/tune.toml` |
+| `--no-tune` | ignore `.foxx/config/tune.toml` |
 
 No `--top` and no `--explain`. The verb returns one answer; **how many
 documents it reads to build one is `ANSWER_TOP` = 3 and is not a flag**
@@ -352,7 +352,7 @@ documents it reads to build one is `ANSWER_TOP` = 3 and is not a flag**
 Verbatim, captured against the fixture.
 
 ```console
-$ fux answer "why did pruning fail"
+$ foxx answer "why did pruning fail"
 ---
 title: Why pruning failed
 ---
@@ -365,7 +365,7 @@ The gate measured static pruning twice and it did not preserve candidate recall.
 ```
 
 ```console
-$ fux answer "why did pruning fail" --json
+$ foxx answer "why did pruning fail" --json
 {
   "answer": {
     "passages": [
@@ -387,7 +387,7 @@ $ fux answer "why did pruning fail" --json
 ```
 
 ```console
-$ fux answer "why did pruning fail" --no-refer
+$ foxx answer "why did pruning fail" --no-refer
 Why pruning failed
   - Why pruning failed
 
@@ -399,11 +399,11 @@ Why pruning failed
 **No match — refer has nothing to refer to:**
 
 ```console
-$ fux answer "zzz nonexistent term"
+$ foxx answer "zzz nonexistent term"
 No confident matches.
 # exit 0
 
-$ fux answer "zzz nonexistent term" --json
+$ foxx answer "zzz nonexistent term" --json
 {
   "answer": null,
   "citation": null,
@@ -416,7 +416,7 @@ $ fux answer "zzz nonexistent term" --json
 Expanding a question's vocabulary produces one answer to one question, which is
 decision 4; fusing two phrasings produces an answer to a set, which is not.
 [SR-EXPAND](0149_expand.md) decision 12 records the split, and `--expand` is
-recorded verbatim in the receipt so `fux verify --rerun` replays it rather than
+recorded verbatim in the receipt so `foxx verify --rerun` replays it rather than
 re-running a different query and reporting `drifted`.
 
 ⚠ **`answer` is unchanged by W-111 (2026-09-05), and inherits one thing.**
@@ -439,7 +439,7 @@ verb's fetching path** (W-140 rows 6 and 7, 2026-09-11).
   `ttl=` dead and the `cached` verdict unreachable —
   [SR-URL-FRESHNESS](0147_url-freshness.md) carries the arithmetic and why the
   default stays `0`.
-- 🔴 **`fux verify --rerun` called this verb's refer path, which fetches**,
+- 🔴 **`foxx verify --rerun` called this verb's refer path, which fetches**,
   breaking [SR-PROVENANCE](0142_provenance.md) decision 14 — Arpit's ruling
   that verify never goes to the network. The rerun re-ranks from the committed
   index alone now, and a receipt from a refer answer is `unverifiable` rather
@@ -469,7 +469,7 @@ here**; what belongs to this record is the seam:
   `print()`.
 
 
-**2026-09-14 — `src/fux/query/refer_answer.py` changed under this record and NOTHING this record
+**2026-09-14 — `src/foxx/query/refer_answer.py` changed under this record and NOTHING this record
 decides moved.** `_load_fetchers` passes `config.url.config_for(entry.fetcher_path)` to
 `configure()` rather than the whole table ([SR-CONFIG](0113_config.md) decision
 8a) — a one-line change that keeps this module's resolution identical to
@@ -504,7 +504,7 @@ code path by which it could, which is a stronger guarantee than a rule.
 
 
 ⚠ **Unchanged by W-210 (2026-09-22).** That change edited `_compose`,
-`_maybe_rerank` and `_derivation_for` in `src/fux/query/__init__.py` to hand the
+`_maybe_rerank` and `_derivation_for` in `src/foxx/query/__init__.py` to hand the
 proximity reranker's per-document uplift through the caller's **trace** dict for
 `--why` ([SR-RERANK](0138_rerank.md) decision 10;
 [SR-PROVENANCE](0142_provenance.md) decision 17). No emitted shape, no printer
@@ -520,7 +520,7 @@ shipped at `0.0`, so `answer` cites what it cited before the key existed.
 document `answer` cites as it moves `ask`'s #1. At the default `0.0` nothing is
 read and `answer` is byte-identical.
 
-**A present `fux.toml` that does not load now stops `answer`** ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 3b, 2026-09-27): the archived declaration is read through `config.load`, which names every missing key; only an absent `fux.toml` is still tolerated ([SR-ASK](0103_ask.md), [SR-CONFIG](0113_config.md) decision 17).
+**A present `foxx.toml` that does not load now stops `answer`** ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 3b, 2026-09-27): the archived declaration is read through `config.load`, which names every missing key; only an absent `foxx.toml` is still tolerated ([SR-ASK](0103_ask.md), [SR-CONFIG](0113_config.md) decision 17).
 
 **No decision here moved** ([L12](0014_LAW-12-values-live-in-config.md) decision 6a, W-225 stage 5c, 2026-09-28). A component this record owns or describes lost a numeral — to `constants.toml` ([SR-CONSTANTS](0159_constants.md)) or to a refactor that removed it — and behaves byte-identically; JSON it prints is indented by `[json] indent`.
 
@@ -530,14 +530,14 @@ and `[doctype]` declares types, the candidate list `answer` cites from is the
 re-ordered one. The weight defaults to `0.1` since 2026-09-28, but `[doctype]`
 ships empty, so by default nothing here changes.
 
-**`fux answer` passes `fux.toml [refer] timeout_seconds` into its freshness `Policy`** ([L12](0014_LAW-12-values-live-in-config.md) decision 6a R8, W-225 stage 6, 2026-09-28); `Policy` holds no timeout of its own ([SR-CONFIG](0113_config.md) decision 18).
+**`foxx answer` passes `foxx.toml [refer] timeout_seconds` into its freshness `Policy`** ([L12](0014_LAW-12-values-live-in-config.md) decision 6a R8, W-225 stage 6, 2026-09-28); `Policy` holds no timeout of its own ([SR-CONFIG](0113_config.md) decision 18).
 
 
-The question `fux answer` ranks is analyzed with the repo's identifier families, as `ask`'s is ([SR-IDENTIFIERS](0160_identifiers.md)); refer's passage re-score is not — it analyzes the question and the passage in one function, on analyzer v3's terms, and is self-consistent either way.
+The question `foxx answer` ranks is analyzed with the repo's identifier families, as `ask`'s is ([SR-IDENTIFIERS](0160_identifiers.md)); refer's passage re-score is not — it analyzes the question and the passage in one function, on analyzer v3's terms, and is self-consistent either way.
 
 **No decision here moved** (W-253, 2026-10-04): `find --under` became a component boundary and `find --json` now writes `confidence` before `fused`, per [SR-FIND](0104_find.md) decisions 7 and Consequences and [SR-CLI](0101_cli-surface.md).
 
-**No decision here moved** (W-247, 2026-10-04): `cmd_answer` renders `build_answer`'s result, and `fux.api.Index.answer` reads the same builder instead of capturing the CLI's stdout. The text and `--json` output are byte-identical.
+**No decision here moved** (W-247, 2026-10-04): `cmd_answer` renders `build_answer`'s result, and `foxx.api.Index.answer` reads the same builder instead of capturing the CLI's stdout. The text and `--json` output are byte-identical.
 
 **No decision here moved** (W-261, 2026-10-05): `find`'s code moved out of `query/__init__.py`, which this record describes, into `query/find.py` (SR-FIND's). `cmd_answer`, `ANSWER_TOP` and both printers are untouched.
 
@@ -563,7 +563,7 @@ question, three candidates, the refer/index fork) are unchanged.
 - ⚠ **W-194 (2026-09-20) moved a component this record describes, and changed
   nothing it decides.** Hashed display meta was deleted outright: `meta` and
   `title_h` left the record shape, `store/displaycache.py` and
-  `assert_meta_policy` were deleted, `fux.index` stepped to **v4**, and law ex-L5
+  `assert_meta_policy` were deleted, `foxx.index` stepped to **v4**, and law ex-L5
   retired ([ex-SR-LAW-5](../archive/records/0007_LAW-5-hashed-meta.md), superseded). What moved under `query/__init__.py` is `_resolve_title` / `_title_from` — the P5 display-title lookup, now a no-op because every record carries a readable `title`. `cmd_answer`, the refer/index fork and `_freshness_of` are untouched.
   **This record's decisions are unaffected**, and the line is here because the
   freshness gate asks a describer to say so rather than to be silent.
@@ -573,7 +573,7 @@ question, three candidates, the refer/index fork) are unchanged.
   refer plane did; it names no document, no path and no span. A subscriber can
   see that freshness is degrading across a corpus and cannot see which page.
 
-- **A `fux correct --pin` reaches `answer`, not only `ask`** (2026-09-14,
+- **A `foxx correct --pin` reaches `answer`, not only `ask`** (2026-09-14,
   W-162). `answer` calls `run_query`, and the pin is applied inside it — so a
   pinned question's answer is **quoted from the pinned document**, with its
   line range and its freshness verdict, exactly as any other citation. That is
@@ -639,12 +639,12 @@ question, three candidates, the refer/index fork) are unchanged.
   abstention was implemented and nothing gates on the band
   ([SR-CONFIDENCE](0141_confidence.md) decision 14); what changed is that the
   number is now true.
-- **`fux verify --rerun` retrieves `ANSWER_TOP` too.** A rerun that retrieved a
+- **`foxx verify --rerun` retrieves `ANSWER_TOP` too.** A rerun that retrieved a
   different number of candidates than the answer did is not a rerun, and would
   have reported `drifted` on every multi-document answer while being right
   about nothing.
 - **Freshness overlay (W-307 phase 3, [SR-WORKTREES](0167_worktrees.md)).** The `sha` each candidate is referred with comes from `_record_for`, which reads the overlay this checkout's last question computed: an edited document is cited at its edited hash and verifies `current`, so the verdict agrees with the ranking. Nothing in `cmd_answer`'s own flow moved.
-- **No pending lane on `answer` (W-307 phase 4, [SR-WORKTREES](0167_worktrees.md)).** `answer` cites one passage as the current answer, and nothing another worktree has changed and not merged is ever presented as that — so it carries no lane on either reader. `ask` and `fux_search` do (SR-WORKTREES decision 16).
+- **No pending lane on `answer` (W-307 phase 4, [SR-WORKTREES](0167_worktrees.md)).** `answer` cites one passage as the current answer, and nothing another worktree has changed and not merged is ever presented as that — so it carries no lane on either reader. `ask` and `foxx_search` do (SR-WORKTREES decision 16).
 
 ### Alternatives considered
 
@@ -667,11 +667,11 @@ question, three candidates, the refer/index fork) are unchanged.
 
 ### Reference (required)
 
-- The verb — [`src/fux/query/__init__.py`](../src/fux/query/__init__.py)
+- The verb — [`src/foxx/query/__init__.py`](../src/foxx/query/__init__.py)
   (`cmd_answer`, `_phrases_for`, `_print_refer_answer`, `_print_index_answer`);
   its docstring is the normative statement of the no-model rule on this path.
 - The refer wiring —
-  [`src/fux/query/refer_answer.py`](../src/fux/query/refer_answer.py)
+  [`src/foxx/query/refer_answer.py`](../src/foxx/query/refer_answer.py)
   (`answer_via_refer`, the per-URL fetcher resolution that mirrors
   `acquire/urlsrc.py`'s own); the plane it calls —
   [SR-REFER](0127_refer-plane.md).
@@ -701,7 +701,7 @@ the default, silently reverting the common case without a decision recorded for
 it; `ask`/`find` gain the same fetch-and-re-score wiring without their own
 record entry (decision 4 scopes this record to `answer` alone, on purpose);
 `"source"` stops being present on every `--json` branch; **`ANSWER_TOP` becomes
-a flag or a `.fux/` key** (decision 11 refuses a knob, and a knob is how the
+a flag or a `.foxx/` key** (decision 11 refuses a knob, and a knob is how the
 fetch count becomes a per-repo surprise against someone else's source system);
 or **a passage stops naming the document it came from** (decision 12 — the
 moment `answer.passages[]` loses `id`/`loc`/`sha`, a multi-document answer is
@@ -711,26 +711,26 @@ mis-attributing again).
 
 ```bash
 # 1. no model, and no synthesis, on this path
-grep -rnE 'summar|generate|llm|model' src/fux/query/__init__.py src/fux/query/refer_answer.py
+grep -rnE 'summar|generate|llm|model' src/foxx/query/__init__.py src/foxx/query/refer_answer.py
 # expect: no output beyond the phrase "no model is involved" in a docstring
 
 # 2. --no-refer is opt-out, not the default
-fux answer "any query" --json | grep '"source"'
+foxx answer "any query" --json | grep '"source"'
 # expect "refer" on a reachable corpus; "index" only with --no-refer, on a
 # miss, or when the source could not be reached/verified
 
 # 3. ask/find are untouched
-grep -n 'refer_answer\|answer_via_refer' src/fux/query/__init__.py
+grep -n 'refer_answer\|answer_via_refer' src/foxx/query/__init__.py
 # expect matches only inside cmd_answer / _answer_via_refer — never in
 # cmd_ask or cmd_find
 
 # 4. the fetch width is a constant, not a knob (decision 11)
-grep -rn 'ANSWER_TOP' src/fux/
+grep -rn 'ANSWER_TOP' src/foxx/
 # expect: the definition in query/__init__.py and its uses in cmd_answer and
 # cmd_verify's rerun -- and NOTHING under tune.py, config.py or cli.py
 
 # 5. every passage still names its own document (decision 12)
-fux answer "any query" --json | python -c 'import json,sys; ps=(json.load(sys.stdin)["answer"] or {}).get("passages",[]); print(all({"id","loc","sha"} <= set(p) for p in ps))'
+foxx answer "any query" --json | python -c 'import json,sys; ps=(json.load(sys.stdin)["answer"] or {}).get("passages",[]); print(all({"id","loc","sha"} <= set(p) for p in ps))'
 # expect: True
 ```
 
@@ -748,8 +748,8 @@ evidence.*
 
 **Code**
 
-- [`src/fux/query/__init__.py`](../src/fux/query/__init__.py)
-- [`src/fux/query/refer_answer.py`](../src/fux/query/refer_answer.py)
+- [`src/foxx/query/__init__.py`](../src/foxx/query/__init__.py)
+- [`src/foxx/query/refer_answer.py`](../src/foxx/query/refer_answer.py)
 - [`tests_e2e/test_verbs.py`](../tests_e2e/test_verbs.py)
 
 **Measured evidence**

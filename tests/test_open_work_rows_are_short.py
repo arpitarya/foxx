@@ -198,7 +198,7 @@ _LEAD = re.compile(r"^- (\S+)( 🧨)?( 🔺)? \*\*(W-\d+)\*\*")
 _INBOX_LEAD = re.compile(r"^\|\s*(\S+)( 🧨)?( 🔺)? \*\*(W-\d+)\b")
 _WAITS = re.compile(r"\b(blocked on|after|waiting on|waits on)\b", re.IGNORECASE)
 #: `\**` so the rule-23d form, `waits on **W-299**`, is the same edge as the bare one.
-#: `**fux W-298**` -- another project's item -- is never an edge: a word sits between.
+#: `**foxx W-298**` -- another project's item -- is never an edge: a word sits between.
 _WAITS_ON_ID = re.compile(r"\b(?:blocked on|after|waiting on|waits on)\s+\**(W-\d+)", re.IGNORECASE)
 #: Rule 23d: every local id in the blocker tag right after the row's own id, not just the first.
 _TAG_IDS = re.compile(r"^- \S+(?: 🧨)?(?: 🔺)? \*\*W-\d+\*\* waits on ((?:\*\*[^*]+\*\*(?:, | and )?)+)")
@@ -461,7 +461,7 @@ def test_a_blocks_subrow_names_exactly_the_waiting_items() -> None:
 # honest or whether a session reconciled before it reported.
 
 OPEN_DIR = WORK / "open"
-GROUPS = ("### fux build", "### testing", "### adr update", "### research")
+GROUPS = ("### foxx build", "### testing", "### adr update", "### research")
 #: Rule 47's own words: what is or is not committed, staged, pushed or unpushed.
 #: The *verb* ("commit its three blocks") and the CI noun ("a docs-only push") are
 #: instructions and events, not a statement of repository state, and are legal.
@@ -707,18 +707,18 @@ def test_rule_23d_the_checker_rejects_what_it_should(tmp_path: Path) -> None:
 
     def queue(*rows: str) -> Path:
         p = tmp_path / "OPEN-WORK.md"
-        p.write_text("# q\n\n## Open items\n\n### fux build\n\n" + "\n".join(rows) + "\n\n---\n", encoding="utf-8")
+        p.write_text("# q\n\n## Open items\n\n### foxx build\n\n" + "\n".join(rows) + "\n\n---\n", encoding="utf-8")
         return p
 
     green = "- 🟢 **W-2** · `agent` — x. [detail](open/W-2-x.md)"
     assert check(queue(green, "- 🟡 **W-3** waits on **W-2** · `agent` — y")) == []
-    assert check(queue("- 🟡 🧨 **W-3** waits on **fux W-299** · `agent` — y")) == []
+    assert check(queue("- 🟡 🧨 **W-3** waits on **foxx W-299** · `agent` — y")) == []
     assert check(queue(green, "- 🟡 **W-3** waits on **W-2**, **codelaw W-34** · `agent` — y")) == []
     assert check(queue(green, "- 🟡 **W-3** · `agent` — waits on W-2"))  # in the prose, not after the id
     assert check(queue("- 🟡 **W-3** waits on **W-9** · `agent` — y"))  # W-9 is not an open row
     assert check(queue("- 🟡 **W-3** waits on **W-3** · `agent` — y"))  # itself
     assert check(queue("- 🟡 **W-3** waits on **a subscriber** · `agent` — y"))  # a noun, not a reference
-    assert check(queue("- 🟡 **W-3** waits on **fux 5.1.0** · `agent` — y")) == []  # another project's version
+    assert check(queue("- 🟡 **W-3** waits on **foxx 5.1.0** · `agent` — y")) == []  # another project's version
     assert check(queue("- 🟡 **W-3** waits on **298** · `agent` — y"))  # neither an id nor `<project> <ref>`
 
 
@@ -737,15 +737,15 @@ def test_rule_37b_the_checker_rejects_what_it_should(tmp_path: Path) -> None:
         total = sum(l.startswith("- 🟢") for l in lines)  # the total is right, so only the group counts are tested
         p.write_text(f"## Open items ({total})\n\n" + "\n".join(lines) + "\n\n---\n", encoding="utf-8")
         return p
-    assert check(q("### fux build (1)", "", row, "", "### testing (0)")) == []
-    assert check(q("### fux build", "", row))          # no count
-    assert check(q("### fux build (2)", "", row))      # wrong count
+    assert check(q("### foxx build (1)", "", row, "", "### testing (0)")) == []
+    assert check(q("### foxx build", "", row))          # no count
+    assert check(q("### foxx build (2)", "", row))      # wrong count
     assert check(q("### testing"))                     # an empty group still says (0)
     assert check(q("### testing (0)")) == []
     full = tmp_path / "full.md"
-    full.write_text("## Open items (1)\n\n### fux build (1)\n\n" + row + "\n\n---\n", encoding="utf-8")
+    full.write_text("## Open items (1)\n\n### foxx build (1)\n\n" + row + "\n\n---\n", encoding="utf-8")
     assert check(full) == []
-    full.write_text("## Open items (3)\n\n### fux build (1)\n\n" + row + "\n\n---\n", encoding="utf-8")
+    full.write_text("## Open items (3)\n\n### foxx build (1)\n\n" + row + "\n\n---\n", encoding="utf-8")
     assert check(full)                                 # the total is wrong
-    full.write_text("## Open items\n\n### fux build (1)\n\n" + row + "\n\n---\n", encoding="utf-8")
+    full.write_text("## Open items\n\n### foxx build (1)\n\n" + row + "\n\n---\n", encoding="utf-8")
     assert check(full)                                 # the total is missing

@@ -1,7 +1,7 @@
 """PRIORITY.md P6: wiring the refer plane into `answer`.
 
 `refer_answer.answer_via_refer` is the seam between `cmd_answer` and
-`fux.refer.refer()` — this suite proves the fetcher resolution (the part
+`foxx.refer.refer()` — this suite proves the fetcher resolution (the part
 `refer()` itself does not own: which consumer fetcher a `url:` citation
 gets, mirroring `acquire/urlsrc.py`'s own resolution exactly) and the honest
 `None` degradation when nothing usable can be produced. The e2e proof of the
@@ -11,8 +11,8 @@ default-on behaviour and the sha-changes-on-edit case live in
 
 from __future__ import annotations
 
-from fux import store
-from fux.query.refer_answer import _load_fetchers, answer_via_refer
+from foxx import store
+from foxx.query.refer_answer import _load_fetchers, answer_via_refer
 from l12_fixtures import template_tune, write_config, write_urls
 
 #: Logs every lifecycle call to a sibling file, since `_load_fetcher` loads
@@ -47,12 +47,12 @@ def fetch(url):
 def _write_fetcher(root, text, name="mw.py", encoding="utf-8"):
     """Write a fixture fetcher where the resolver looks for it.
 
-    ⚠ **`.fux/fetchers/` is the only place now.** Until 2026-09-20 a fixture
+    ⚠ **`.foxx/fetchers/` is the only place now.** Until 2026-09-20 a fixture
     could put a fetcher anywhere and point `[sources.url] fetcher` at it; that
     key is deleted (W-199 D2) and the directory is fixed, so the fixture creates
-    it rather than relying on `fux setup` having run.
+    it rather than relying on `foxx setup` having run.
     """
-    path = root / ".fux" / "fetchers" / name
+    path = root / ".foxx" / "fetchers" / name
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
     return path
@@ -64,10 +64,10 @@ def _sha(text: str) -> str:
 
 
 def _init_url_repo(tmp_path, *, url="https://x.test/a", config_table=""):
-    (tmp_path / "fux.toml").write_text('[sources]\n[sources.url]\n' + config_table, encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text('[sources]\n[sources.url]\n' + config_table, encoding="utf-8")
     write_config(tmp_path)  # every other key from the template (SR-LAW-12)
     _write_fetcher(tmp_path, FAKE_FETCHER)
-    urls_path = tmp_path / ".fux" / "sources" / "urls"
+    urls_path = tmp_path / ".foxx" / "sources" / "urls"
     urls_path.parent.mkdir(parents=True, exist_ok=True)
     # 🔴 Every URL line states its fetcher since 2026-09-20 (W-199 D2). A case
     # that pins a different one passes it in `url` and this leaves it alone.
@@ -118,7 +118,7 @@ def test_connect_and_close_bracket_the_fetch(tmp_path):
     fetch("https://x.test/a")
     close()
 
-    log = (tmp_path / ".fux" / "fetchers" / "calls.log").read_text(encoding="utf-8").splitlines()
+    log = (tmp_path / ".foxx" / "fetchers" / "calls.log").read_text(encoding="utf-8").splitlines()
     assert "connect" in log
     assert log.index("connect") < log.index("fetch:https://x.test/a") < log.index("close")
 
@@ -131,7 +131,7 @@ def test_configure_receives_the_opaque_config_table(tmp_path):
     finally:
         close()
 
-    log = (tmp_path / ".fux" / "fetchers" / "calls.log").read_text(encoding="utf-8").splitlines()
+    log = (tmp_path / ".foxx" / "fetchers" / "calls.log").read_text(encoding="utf-8").splitlines()
     assert any(line.startswith("configure:") and "port" in line and "9222" in line for line in log)
 
 
@@ -152,11 +152,11 @@ def test_a_url_not_in_the_committed_list_degrades_to_none(tmp_path):
 
 
 def test_a_missing_fetcher_file_degrades_to_none(tmp_path):
-    """`[sources.url]` configured, but `fux setup` was never run — the
+    """`[sources.url]` configured, but `foxx setup` was never run — the
     refer plane's own graceful `unverified` verdict is what should take
     over, not a crash here."""
     _init_url_repo(tmp_path)
-    (tmp_path / ".fux" / "fetchers" / "mw.py").unlink()
+    (tmp_path / ".foxx" / "fetchers" / "mw.py").unlink()
     fetch, close, _fa = _load_fetchers(tmp_path, [("url:https://x.test/a", "https://x.test/a", "sha")])
     assert fetch is None
     close()
@@ -166,7 +166,7 @@ def test_answer_via_refer_degrades_to_none_when_the_fetcher_is_missing(tmp_path)
     """The full path: a configured but un-set-up url: source answers `None`,
     never raises, so `cmd_answer` can fall back to the index-only path."""
     _init_url_repo(tmp_path)
-    (tmp_path / ".fux" / "fetchers" / "mw.py").unlink()
+    (tmp_path / ".foxx" / "fetchers" / "mw.py").unlink()
     bundle = answer_via_refer(
         tmp_path, "page", [("url:https://x.test/a", "https://x.test/a", "deadbeef")], tune=template_tune(), cache_ttl_seconds=0
     )
@@ -255,7 +255,7 @@ def test_a_file_only_candidate_set_loads_no_fetcher(tmp_path):
     fetch, close, _fa = _load_fetchers(tmp_path, [("file:a.md", "a.md", "sha")])
     assert fetch is None
     close()
-    assert not (tmp_path / ".fux" / "fetchers" / "calls.log").exists()
+    assert not (tmp_path / ".foxx" / "fetchers" / "calls.log").exists()
 
 
 def test_two_urls_behind_different_fetchers_each_get_their_own(tmp_path):
@@ -269,9 +269,9 @@ def test_two_urls_behind_different_fetchers_each_get_their_own(tmp_path):
     `fetch=` is a closed set — `http` or `cdp` — so those are the two names,
     and they are exactly the pair the failure is about: `http.py` sees a
     rendered page's shell, `cdp.py` sees the page."""
-    (tmp_path / "fux.toml").write_text('[sources]\n[sources.url]\n', encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text('[sources]\n[sources.url]\n', encoding="utf-8")
     write_config(tmp_path)
-    fetchers = tmp_path / ".fux" / "fetchers"
+    fetchers = tmp_path / ".foxx" / "fetchers"
     fetchers.mkdir(parents=True)
     for name in ("http", "cdp"):
         (fetchers / f"{name}.py").write_text(
@@ -280,7 +280,7 @@ def test_two_urls_behind_different_fetchers_each_get_their_own(tmp_path):
             ),
             encoding="utf-8",
         )
-    urls = tmp_path / ".fux" / "sources" / "urls"
+    urls = tmp_path / ".foxx" / "sources" / "urls"
     urls.parent.mkdir(parents=True, exist_ok=True)
     write_urls(tmp_path, "https://x.test/a fetch=http decoder=prose\nhttps://x.test/b  fetch=cdp decoder=prose\n")
 
@@ -295,7 +295,7 @@ def test_two_urls_behind_different_fetchers_each_get_their_own(tmp_path):
     finally:
         close()
 
-    # The fake logs beside its own module file, which here is `.fux/fetchers/`.
+    # The fake logs beside its own module file, which here is `.foxx/fetchers/`.
     for name in ("http", "cdp"):
         log = (fetchers / f"calls-{name}.log").read_text(encoding="utf-8").splitlines()
         assert log.count("connect") == 1 and "close" in log
@@ -314,16 +314,16 @@ def test_two_urls_behind_one_fetcher_connect_once(tmp_path):
         fetch("https://x.test/b")
     finally:
         close()
-    log = (tmp_path / ".fux" / "fetchers" / "calls.log").read_text(encoding="utf-8").splitlines()
+    log = (tmp_path / ".foxx" / "fetchers" / "calls.log").read_text(encoding="utf-8").splitlines()
     assert log.count("connect") == 1
     assert log.count("close") == 1
 
 
 def test_a_url_with_no_route_raises_rather_than_fetching_with_the_wrong_module(tmp_path):
-    """A `FuxError`, which `source._fetch_url` turns into *this document's*
+    """A `FoxxError`, which `source._fetch_url` turns into *this document's*
     `unverified` verdict. Returning empty text instead would be a citation
     against bytes nobody fetched."""
-    from fux.errors import FuxError
+    from foxx.errors import FoxxError
 
     _init_url_repo(tmp_path, url="https://x.test/a")
     fetch, close, _fa = _load_fetchers(
@@ -334,7 +334,7 @@ def test_a_url_with_no_route_raises_rather_than_fetching_with_the_wrong_module(t
     try:
         import pytest
 
-        with pytest.raises(FuxError):
+        with pytest.raises(FoxxError):
             fetch("https://x.test/missing")
     finally:
         close()
@@ -387,10 +387,10 @@ def test_a_file_only_candidate_set_reads_no_config_at_all(tmp_path):
     """The property `_load_fetchers` has always had, kept by the third value.
 
     `True` here is not a default — it is the honest answer to a question that
-    was never asked. A `fux.toml` that would REFUSE to load proves nothing was
+    was never asked. A `foxx.toml` that would REFUSE to load proves nothing was
     read: `max_parallel` is required whenever `[sources.url]` exists.
     """
-    (tmp_path / "fux.toml").write_text("[sources]\n[sources.url]\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[sources]\n[sources.url]\n", encoding="utf-8")
     fetch, close, fetch_at_answer = _load_fetchers(tmp_path, [("file:a.md", "a.md", "sha")])
     close()
     assert fetch is None
@@ -400,13 +400,13 @@ def test_a_file_only_candidate_set_reads_no_config_at_all(tmp_path):
 def test_never_verifies_against_acquired_and_never_opens_a_socket(tmp_path):
     """The whole point, end to end through `answer_via_refer`.
 
-    The fake fetcher logs every call to `.fux/fetchers/calls.log` — beside
+    The fake fetcher logs every call to `.foxx/fetchers/calls.log` — beside
     itself, which is where it moved on 2026-09-20 — so *no log file at all* is
     the assertion that no socket was opened — stronger than trusting a mode
     string. Under `never` the fetcher is not even loaded, so `configure()` and
     `connect()` never run either.
     """
-    from fux.store import acquired
+    from foxx.store import acquired
 
     body = "# Page\n\nthe retained body\n"
     _init_url_repo(tmp_path, config_table="fetch_at_answer = false\n")
@@ -422,18 +422,18 @@ def test_never_verifies_against_acquired_and_never_opens_a_socket(tmp_path):
     assert bundle is not None
     assert bundle.policy["mode"] == "never"
     assert bundle.documents[0].verdict.label == "as-ingested"
-    assert not (tmp_path / ".fux" / "fetchers" / "calls.log").exists()
+    assert not (tmp_path / ".foxx" / "fetchers" / "calls.log").exists()
 
 
 def test_never_with_no_retained_bytes_is_unverified_not_a_crash(tmp_path):
-    """Arpit's ruling, 2026-09-14: disclosed, never refused. `fux doctor`
+    """Arpit's ruling, 2026-09-14: disclosed, never refused. `foxx doctor`
     carries the disclosure; the query keeps answering."""
     _init_url_repo(tmp_path, config_table="fetch_at_answer = false\n")
     bundle = answer_via_refer(
         tmp_path, "nothing retained", [("url:https://x.test/a", "https://x.test/a", "sha")], tune=template_tune(), cache_ttl_seconds=0
     )
     assert bundle is None or bundle.documents[0].verdict.label == "unverified"
-    assert not (tmp_path / ".fux" / "fetchers" / "calls.log").exists()
+    assert not (tmp_path / ".foxx" / "fetchers" / "calls.log").exists()
 
 
 def test_cache_ttl_is_declared_inert_rather_than_silently_dropped(tmp_path, capsys):

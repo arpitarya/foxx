@@ -14,8 +14,8 @@ observation: `id`, `arm`, `expected`, `observed`, `ok`) and `raw.json` (the
 server's request log, the engine's outputs, the state files). It prints the
 table and exits 0 only if every observation holds.
 
-The engine is driven as a user would drive it: `fux setup`, `fux add --no-fetch`,
-`fux ingest`, `fux answer --journal`, `fux doctor --json` - subprocesses of
+The engine is driven as a user would drive it: `foxx setup`, `foxx add --no-fetch`,
+`foxx ingest`, `foxx answer --journal`, `foxx doctor --json` - subprocesses of
 this repository's own tree, so the fetcher is the shipped `http.py`.
 """
 
@@ -35,7 +35,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
-from fux.constants import fixed  # noqa: E402
+from foxx.constants import fixed  # noqa: E402
 
 #: The engine's own values, READ - never restated here (L12, SR-RS 10b: the
 #: pre-registration names these keys, not numbers a runner could adjust).
@@ -107,11 +107,11 @@ def document(name: str) -> bytes:
 ENV = {**os.environ, "PYTHONPATH": str(ROOT / "src")}
 
 
-def fux(repo: Path, *args: str, check: bool = True) -> subprocess.CompletedProcess:
-    done = subprocess.run([sys.executable, "-m", "fux", *args], cwd=repo, env=ENV,
+def foxx(repo: Path, *args: str, check: bool = True) -> subprocess.CompletedProcess:
+    done = subprocess.run([sys.executable, "-m", "foxx", *args], cwd=repo, env=ENV,
                           capture_output=True, text=True)
     if check and done.returncode != 0:
-        sys.exit(f"fux {' '.join(args)} failed ({done.returncode}):\n{done.stdout}\n{done.stderr}")
+        sys.exit(f"foxx {' '.join(args)} failed ({done.returncode}):\n{done.stdout}\n{done.stderr}")
     return done
 
 
@@ -119,12 +119,12 @@ def new_repo(tmp: Path) -> Path:
     repo = tmp / "repo"
     repo.mkdir()
     subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
-    fux(repo, "setup")
+    foxx(repo, "setup")
     return repo
 
 
 def add_url(repo: Path, url: str) -> None:
-    fux(repo, "add", url, "--http", "--decoder", "prose", "--keep", "--ttl", "0", "--no-fetch")
+    foxx(repo, "add", url, "--http", "--decoder", "prose", "--keep", "--ttl", "0", "--no-fetch")
 
 
 def obs(rows: list[dict], oid: str, arm: str, expected, observed, ok: bool) -> None:
@@ -159,23 +159,23 @@ def ratelimit(out: Path) -> int:
     rows: list[dict] = []
     raw: dict = {"retries": RETRIES, "backoff_s": BACKOFF}
     try:
-        with tempfile.TemporaryDirectory(prefix="fux-loopback-429-") as t:
+        with tempfile.TemporaryDirectory(prefix="foxx-loopback-429-") as t:
             repo = new_repo(Path(t))
             for p in (*FLAKY_PATHS, ALWAYS_PATH, OK_PATH):
                 add_url(repo, f"http://127.0.0.1:{server.port}/{p}")
             server.log.clear(); server.count.clear()  # the adds did not fetch; belt and braces
-            ingest = fux(repo, "ingest")
+            ingest = foxx(repo, "ingest")
             raw["ingest"] = {"returncode": ingest.returncode, "stdout": ingest.stdout,
                              "stderr": ingest.stderr}
             raw["requests"] = server.log
             host = f"127.0.0.1:{server.port}"
-            state_path = repo / ".fux" / "runtime" / fixed("maintain", "url_state")
+            state_path = repo / ".foxx" / "runtime" / fixed("maintain", "url_state")
             state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.is_file() else {}
             raw["url_state"] = state
-            doctor = json.loads(fux(repo, "doctor", "--json", check=False).stdout or "{}")
+            doctor = json.loads(foxx(repo, "doctor", "--json", check=False).stdout or "{}")
             raw["doctor_url_row"] = [c for c in doctor.get("checks", []) if c.get("name") == "url sources"]
             ids = []
-            for shard in (repo / ".fux" / "index").glob("*.jsonl"):
+            for shard in (repo / ".foxx" / "index").glob("*.jsonl"):
                 for line in shard.read_text(errors="ignore").splitlines():
                     try:
                         ids.append(json.loads(line).get("id") or "")
@@ -211,7 +211,7 @@ def ratelimit(out: Path) -> int:
     # R5 - doctor names the host and the count
     detail = " ".join(str(c.get("detail", "")) for c in raw["doctor_url_row"])
     want = f"rate-limited by {host} x{total}"
-    obs(rows, "R5-doctor", "fux doctor", want, detail[:200], want in detail)
+    obs(rows, "R5-doctor", "foxx doctor", want, detail[:200], want in detail)
     return finish(out, rows, raw)
 
 
@@ -228,7 +228,7 @@ def as_ingested(out: Path) -> int:
     up = True
 
     def journal_labels(repo: Path) -> list[dict]:
-        path = repo / ".fux" / "runtime" / "provenance.jsonl"
+        path = repo / ".foxx" / "runtime" / "provenance.jsonl"
         verdicts: list[dict] = []
         if path.is_file():
             for line in path.read_text(encoding="utf-8").splitlines():
@@ -237,16 +237,16 @@ def as_ingested(out: Path) -> int:
         return verdicts
 
     try:
-        with tempfile.TemporaryDirectory(prefix="fux-loopback-asingested-") as t:
+        with tempfile.TemporaryDirectory(prefix="foxx-loopback-asingested-") as t:
             repo = new_repo(Path(t))
             for name in names:
                 add_url(repo, f"http://127.0.0.1:{server.port}/{name}")
-            fux(repo, "ingest")
-            raw["acquired"] = sorted(p.name for p in (repo / ".fux" / "acquired").rglob("*") if p.is_file())
+            foxx(repo, "ingest")
+            raw["acquired"] = sorted(p.name for p in (repo / ".foxx" / "acquired").rglob("*") if p.is_file())
 
             def answer(i: int) -> dict:
                 name = names[i % DOCS]
-                done = fux(repo, "answer", "--journal", "--json", f"{name}-term7 runbook", check=False)
+                done = foxx(repo, "answer", "--journal", "--json", f"{name}-term7 runbook", check=False)
                 try:
                     return json.loads(done.stdout)
                 except json.JSONDecodeError:
@@ -260,7 +260,7 @@ def as_ingested(out: Path) -> int:
                 counts: dict[str, int] = {}
                 for v in verdicts:
                     counts[v.get("freshness")] = counts.get(v.get("freshness"), 0) + 1
-                doctor = json.loads(fux(repo, "doctor", "--json", check=False).stdout or "{}")
+                doctor = json.loads(foxx(repo, "doctor", "--json", check=False).stdout or "{}")
                 row = [c for c in doctor.get("checks", []) if c.get("name") == "freshness verdicts"]
                 raw["stages"].append({"label": label, "answers": count, "new_verdicts": new,
                                       "cumulative": counts, "doctor_freshness": doctor.get("freshness"),

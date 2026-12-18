@@ -31,7 +31,7 @@ sides ignored the same things) is the standing caution. The result is parity.
 
 Pre-registration §5 says the build check is `diff -rq` on the two runtime
 directories, "only stamp.json may differ". The procedure, written in the same
-section, deletes `.fux/runtime` in the Node copy first. `diff -rq` therefore
+section, deletes `.foxx/runtime` in the Node copy first. `diff -rq` therefore
 prints six `Only in …` lines for files that only *ingest* writes, as well as the
 `stamp.json` difference. **Read literally, the §7 conjunction ("no file but
 `stamp.json` differing") is not met by that output.**
@@ -61,5 +61,5 @@ with the deletion step corrected — only the 596 files Node's build writes were
 removed from the copy, so the six ingest-side files stayed — and on both rungs
 the two runtime directories then held the same 602 files, none differing,
 `stamp.json` included. §7's clause holds as written. The defect was §5's
-`rm -rf .fux/runtime`, which a future pre-registration should spell as
+`rm -rf .foxx/runtime`, which a future pre-registration should spell as
 *remove the plane files*. Evidence: `evidence/build-diff-rerun.txt`.

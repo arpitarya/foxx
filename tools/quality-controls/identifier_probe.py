@@ -31,9 +31,9 @@ endpoint and the floor; this prints rows.
         --queries work/regression/<run>/evidence/id-queries.jsonl \\
         --rung rung-01000 --out <run>/evidence/rung-01000.json
 
-⚠ **`--fux` selects the engine binary**, so one arm of a paired run is a
+⚠ **`--foxx` selects the engine binary**, so one arm of a paired run is a
 different value of that flag and nothing else. Offline throughout; it asks only
-`fux ask`.
+`foxx ask`.
 """
 
 from __future__ import annotations
@@ -45,18 +45,18 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-CORPORA = Path.home() / "my_programs" / "fux-lab" / "corpora" / "golden"
+CORPORA = Path.home() / "my_programs" / "foxx-lab" / "corpora" / "golden"
 TOP = 20
 
 
-def ask(fux: str, tree: Path, query: str, top: int, band: bool) -> list[str]:
+def ask(foxx: str, tree: Path, query: str, top: int, band: bool) -> list[str]:
     """The ranked locators for one query, or `[]` when the call produced no JSON.
 
     ⚠ `--band` is v2-and-later. v1.0.0's `ask` has no such flag and argparse
     exits 2 on it, so the caller says whether this arm understands it rather
     than the flag being hardcoded into a comparison that spans releases.
     """
-    cmd = [fux, "ask", query, "--json", "--top", str(top)]
+    cmd = [foxx, "ask", query, "--json", "--top", str(top)]
     if band:
         cmd.insert(4, "--band")
     out = subprocess.run(cmd, cwd=tree, capture_output=True, text=True)
@@ -78,11 +78,11 @@ def first_of(locs: list[str], wanted: list[str]) -> int | None:
     return None
 
 
-def probe(fux: str, tree: Path, rows: list[dict], *, top: int, band: bool) -> list[dict]:
+def probe(foxx: str, tree: Path, rows: list[dict], *, top: int, band: bool) -> list[dict]:
     out = []
     for row in rows:
-        by_q = ask(fux, tree, row["question"], top, band)
-        by_id = ask(fux, tree, row["identifier"], top, band)
+        by_q = ask(foxx, tree, row["question"], top, band)
+        by_id = ask(foxx, tree, row["identifier"], top, band)
         out.append({
             "id": row["id"],
             "identifier": row["identifier"],
@@ -130,9 +130,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--queries", type=Path, required=True)
     ap.add_argument("--rung", required=True)
     ap.add_argument("--tree", type=Path, default=None,
-                    help="the corpus directory; defaults to the rung under fux-lab. "
+                    help="the corpus directory; defaults to the rung under foxx-lab. "
                          "A paired arm passes its own throwaway copy here.")
-    ap.add_argument("--fux", default=str(Path(__file__).resolve().parents[2] / ".venv" / "bin" / "fux"))
+    ap.add_argument("--foxx", default=str(Path(__file__).resolve().parents[2] / ".venv" / "bin" / "foxx"))
     ap.add_argument("--top", type=int, default=TOP)
     ap.add_argument("--no-band", action="store_true",
                     help="omit --band: v1.0.0's ask does not have it")
@@ -140,12 +140,12 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
 
     tree = args.tree or (CORPORA / args.rung)
-    if not (tree / ".fux" / "index").is_dir():
+    if not (tree / ".foxx" / "index").is_dir():
         print(f"no index at {tree}", file=sys.stderr)
         return 1
 
     rows = [json.loads(l) for l in args.queries.read_text(encoding="utf-8").splitlines() if l.strip()]
-    results = probe(args.fux, tree, rows, top=args.top, band=not args.no_band)
+    results = probe(args.foxx, tree, rows, top=args.top, band=not args.no_band)
     summary = summarise(results)
 
     print(f"{'id':8} {'identifier':18} {'family':16} {'bare':>5} {'q':>4}   top3 (bare)")
@@ -162,7 +162,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
-        args.out.write_text(json.dumps({"rung": args.rung, "fux": args.fux,
+        args.out.write_text(json.dumps({"rung": args.rung, "foxx": args.foxx,
                                         "summary": summary, "rows": results},
                                        indent=1, sort_keys=True), encoding="utf-8")
         print(f"\nwrote {args.out}")

@@ -9,11 +9,11 @@ amended: 2026-10-05
 date: 2026-10-21
 ratified: 2026-08-27
 feature: the record-to-component model, and the `describes` relation W-82 ruling 4 added to it
-owns: [scripts/sr-guard.sh@88af468d035b, scripts/sr-hash.py@0ea0d01ed4cb, scripts/sr-owns.py@1eba43715793, tests/sr_lib.py@5a1bb445c662, tests/test_sr_config_keys.py@8525f4428b39, tests/test_sr_content_hash.py@4e9d8237a674, tests/test_sr_freshness.py@471b8ad075b3, tests/test_sr_frontmatter.py@c8c81b4b394a, tests/test_sr_ownership.py@817c5bbd2b8d, tests/test_sr_owns_consistency.py@b3d92e0f7e55, tests/test_sr_owns_hash.py@8124ebcad40e, tests/test_sr_register_status.py@acae7406d76c]
+owns: [scripts/sr-guard.sh@88af468d035b, scripts/sr-hash.py@0ea0d01ed4cb, scripts/sr-owns.py@7423a18ae914, tests/sr_lib.py@d08d58af05f3, tests/test_sr_config_keys.py@44eaceaa24e6, tests/test_sr_content_hash.py@23801dab74ca, tests/test_sr_freshness.py@8c763a6f1d6b, tests/test_sr_frontmatter.py@77f9a7fbb0a0, tests/test_sr_ownership.py@a50e0869474a, tests/test_sr_owns_consistency.py@5ee2c34ebeed, tests/test_sr_owns_hash.py@236a0e149304, tests/test_sr_register_status.py@acae7406d76c]
 laws: [0]
 ratifies: W-82 ruling 4
 timestamp: 2026-10-21T00:00:00Z
-content_sha: 119a5da52e84dd1419030d4264e7764ad50e6fa74f8f75045c5330bf8f9314d6
+content_sha: af269575eed4663219d741a2717df4cf2f725da2430d35a36fbf357ab1404fb1
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -53,8 +53,8 @@ This record decides it, and adds the relation
 
 ```mermaid
 flowchart TD
-    E["you edit src/fux/query/rank.py"] --> G{"freshness gate:<br/>who OWNS this?"}
-    G -->|"longest prefix = src/fux/query/"| A["SR-ASK"]
+    E["you edit src/foxx/query/rank.py"] --> G{"freshness gate:<br/>who OWNS this?"}
+    G -->|"longest prefix = src/foxx/query/"| A["SR-ASK"]
     A --> P["you touch SR-ASK ✅ green"]
     R["SR-RANKING — its ENTIRE subject<br/>is that scorer"] -.->|never opened| X["rots silently"]
 ```
@@ -62,10 +62,10 @@ flowchart TD
 <details><summary>ASCII twin — update together, always</summary>
 
 ```text
-  you edit src/fux/query/rank.py
+  you edit src/foxx/query/rank.py
         |
         v
-  gate: who OWNS this?  --longest prefix--> src/fux/query/ -> SR-ASK
+  gate: who OWNS this?  --longest prefix--> src/foxx/query/ -> SR-ASK
         |
         v
   you touch SR-ASK  ------------------------------->  GREEN
@@ -96,17 +96,17 @@ does not close it.
 ### Examples
 
 `SR-OUTPUT` decided that every gated flag in `cli.py` must be declared
-`default=None`. It owns `src/fux/output_config.py`; it owns nothing in
+`default=None`. It owns `src/foxx/output_config.py`; it owns nothing in
 `cli.py`. Before this record, someone could add a flag to `cli.py`, touch
 SR-CLI, go green, and leave SR-OUTPUT's constraint silently unenforced —
 which is exactly the defect that shipped six flags at `default=False`.
 
 ```text
 component                    owns                describes
-src/fux/cli.py               SR-CLI             SR-OUTPUT
-src/fux/query/__init__.py    SR-ASK             SR-CONFIDENCE, SR-OUTPUT
-src/fux/derive/accel.py      SR-T1-ACCELERATOR  SR-CONFIDENCE
-src/fux/query/rank.py        SR-RANKING         SR-TUNE
+src/foxx/cli.py               SR-CLI             SR-OUTPUT
+src/foxx/query/__init__.py    SR-ASK             SR-CONFIDENCE, SR-OUTPUT
+src/foxx/derive/accel.py      SR-T1-ACCELERATOR  SR-CONFIDENCE
+src/foxx/query/rank.py        SR-RANKING         SR-TUNE
 ```
 
 ---
@@ -219,7 +219,7 @@ src/fux/query/rank.py        SR-RANKING         SR-TUNE
    - **The bug was in the widening itself.** `describes` was invented on
      2026-08-27 and the gate read it from the working tree, so **three commits
      from weeks earlier** were flagged for not updating a record under a rule
-     written after they landed — SR-RANKING describing `src/fux/query/`. The
+     written after they landed — SR-RANKING describing `src/foxx/query/`. The
      same read convicted five more on **SR-CONFIDENCE** and **SR-OUTPUT**,
      records that did not exist when those commits were written.
    - **It is the third occurrence, so it is gated rather than absorbed.**
@@ -244,7 +244,7 @@ src/fux/query/rank.py        SR-RANKING         SR-TUNE
     wait* — and it was checked and it was true.
 
     - **What fired it.** `94231b2` added the single string `"codex"` to
-      `[agents] install` in `src/fux/config.py`. Three records describe that
+      `[agents] install` in `src/foxx/config.py`. Three records describe that
       file — SR-ACQUIRED, SR-PII, SR-URL-FRESHNESS — because each owns
       **keys** in it, and **none of them owns that key**. The gate demanded all
       three. It was right about the table and wrong about the change.
@@ -260,7 +260,7 @@ src/fux/query/rank.py        SR-RANKING         SR-TUNE
       2026-09-11 losing re-auditability**, the largest such cost yet, and it is
       stated in `RULE-SINCE` rather than buried here.
     - 🔴 **THE OVER-FIRING IS NOT FIXED.** The next commit that touches
-      `src/fux/config.py` for any reason will again be required to touch every
+      `src/foxx/config.py` for any reason will again be required to touch every
       record describing that file, whatever key it changed. This decision buys
       one red commit; it does not buy the defect.
     - **Key-scoped `describes` was DECLINED, not rejected on merit**, in the
@@ -281,8 +281,8 @@ the gate demands that record only when the change touches one of those
 top-level definitions.
 
 - 🔴 **Why it was needed.** The relation is per FILE, and
-  `src/fux/query/__init__.py` is described by four records while
-  `src/fux/ingest/run.py` is described by two. Changing one function in either
+  `src/foxx/query/__init__.py` is described by four records while
+  `src/foxx/ingest/run.py` is described by two. Changing one function in either
   demanded a line in every one of them — and the lines that had nothing to say
   said *nothing here changed*. **Written twice in one session, then seven
   records in one change**, at which point it stopped being a nuisance and
@@ -466,8 +466,8 @@ top-level definitions.
     expensive way** — 2026-09-11 (the laws got their own range) and 2026-09-13
     (`records/` to the repo root, then the WORK range). Both repointed the
     records and the queue; both left **the rest of the tree** behind. After the
-    second: **40 dead paths in `src/fux/` docstrings, 11 in `tests/`, 5 in the
-    decoders `fux setup` writes into a consumer's repo, 24 in the agent
+    second: **40 dead paths in `src/foxx/` docstrings, 11 in `tests/`, 5 in the
+    decoders `foxx setup` writes into a consumer's repo, 24 in the agent
     skills** — and CI was green through all of it.
 
     - **It fails on exactly one thing:** a reference `NNNN_<slug>.md` that does
@@ -488,8 +488,8 @@ top-level definitions.
       the change that filed this decision; it is recorded because the next
       session's instinct will be the same one.)*
     - ⚠ **Generated planes are skipped, authored ones are not.**
-      `.fux/index/`, `.fux/runtime/`, `.fux/enrich/`, `.fux/acquired/` and
-      `.fux/node/` are rebuilt; `.fux/decoders/` and `.fux/fetchers/` are
+      `.foxx/index/`, `.foxx/runtime/`, `.foxx/enrich/`, `.foxx/acquired/` and
+      `.foxx/node/` are rebuilt; `.foxx/decoders/` and `.foxx/fetchers/` are
       **authored source and stay checked** — [L10](0012_LAW-10-bundled-output.md)
       makes readable source the contract there.
     - ⚠ **This gate does not make a numbered citation CORRECT, only
@@ -524,7 +524,7 @@ top-level definitions.
       ⚠ **Remove the test and every block becomes an illegal restatement.**
     - **The generator renders a link only for a path `git ls-files` carries**,
       on `sr-owns.py`'s rule that the component is what the commit carries. An
-      untracked path — `node/dist/fux.mjs`, the L10 build output — renders as a
+      untracked path — `node/dist/foxx.mjs`, the L10 build output — renders as a
       bare code span, because a link to it would resolve on a machine that has
       built the bundle and break in CI.
     - ⚠ **The case letter is NOT rendered**, and that is the one thing the block
@@ -536,7 +536,7 @@ top-level definitions.
       that file's rule 1 keeps generated views out of the registry, and the
       block is recorded here instead.
 
-**`tests/test_sr_config_keys.py` moved with `fux.toml`'s strictness** ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 3b, 2026-09-27): its fixtures write only the key under test and fill the rest from the template; the key-tree gate it enforces is unchanged.
+**`tests/test_sr_config_keys.py` moved with `foxx.toml`'s strictness** ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 3b, 2026-09-27): its fixtures write only the key under test and fill the rest from the template; the key-tree gate it enforces is unchanged.
 
 **The gate-unreachable pin swaps ex-SR-LAW-5 for SR-LAW-1** (2026-09-28, law L1): ex-SR-LAW-5 moved to `archive/records/` and left the record set, and SR-LAW-1 owns only its enforcement test, so no change under `src/` can demand it.
 

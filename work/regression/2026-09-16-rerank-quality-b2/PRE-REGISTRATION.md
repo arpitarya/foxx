@@ -91,7 +91,7 @@ and it says that sentence or it says nothing.
 
 ## 5 · Arms
 
-One version of fux, two configurations of `.fux/tune.toml`:
+One version of foxx, two configurations of `.foxx/tune.toml`:
 
 | arm | `[ranking] rerank_weight` |
 |---|---|
@@ -137,7 +137,7 @@ conclusion this run draws.
 
 ## 8 · Environment and procedure
 
-- **`fux-lab`'s rule, on a scratch copy of fux's own tree** — the corpus where
+- **`foxx-lab`'s rule, on a scratch copy of foxx's own tree** — the corpus where
   cited-decision contests exist ([SR-WORK-ENVIRONMENTS](../../../records/0052_WORK-environments.md)
   decision 2). **No live checkout and no frozen rung is written to.**
 - **Interleaved `off on` per contest**, never blocked, so machine drift cannot

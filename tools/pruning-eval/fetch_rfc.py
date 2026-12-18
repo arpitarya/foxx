@@ -2,9 +2,9 @@
 """Acquire the RFC corpus into the lab — once, politely, pinned by manifest.
 
     archive/v0.26/.venv/bin/python tools/pruning-eval/fetch_rfc.py \
-        --out ~/my_programs/fux-lab/rfc
+        --out ~/my_programs/foxx-lab/rfc
 
-**This is a lab activity, not an engine activity.** Fux's offline law constrains
+**This is a lab activity, not an engine activity.** Foxx's offline law constrains
 the engine; the eval harness may reach the network exactly here, to acquire a
 corpus once. Nothing in this file becomes engine code, and no later run touches
 the network: every run reads the local copy, verified against
@@ -35,7 +35,7 @@ from pathlib import Path
 
 INDEX_URL = "https://www.rfc-editor.org/rfc-index.txt"
 RFC_URL = "https://www.rfc-editor.org/rfc/rfc{n}.txt"
-UA = "fux-pruning-eval/0.30 (research corpus acquisition; contact: arpitarya.me@gmail.com)"
+UA = "foxx-pruning-eval/0.30 (research corpus acquisition; contact: arpitarya.me@gmail.com)"
 
 # "1129 Internet Time Synchronization: ..." — an entry starts with the number.
 _ENTRY = re.compile(r"^(\d{4})\s+(.+)$")

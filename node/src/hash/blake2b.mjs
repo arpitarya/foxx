@@ -3,7 +3,7 @@
  * ⚠ **`node:crypto` cannot do this job.** It exposes `blake2b512` and nothing
  * else, and **truncating a 512-bit digest is a different function**: BLAKE2b's
  * parameter block folds the digest length into `h[0]`, so `blake2b(x, 8)` and
- * `blake2b(x, 64)[:8]` disagree on every input. Fux keys its postings on
+ * `blake2b(x, 64)[:8]` disagree on every input. Foxx keys its postings on
  * `blake2b(term, digest_size=8)`, so a truncation here would produce an index
  * that reads as valid and matches nothing.
  *
@@ -12,14 +12,14 @@
  * correct and roughly an order of magnitude slower on the hot path, and the
  * hot path is every term of every query.
  *
- * **Every number the RFC fixes is read from `src/fux/constants.toml
+ * **Every number the RFC fixes is read from `src/foxx/constants.toml
  * [blake2b]`** (SR-LAW-12 decision 6a, R7) — the IV, the message schedule, the
  * G steps, the rotations, the block and parameter-block layout. What is left
  * here is the arithmetic: a carry, a rotation, a little-endian read.
  *
  * Transcribed from RFC 7693 §3.1–§3.3. Pinned in `test/pins.test.mjs` against
  * RFC 7693 Appendix A and against Python `hashlib` at digest sizes 1, 8 and 20
- * — the three fux uses (shard bucket, term key, content sha).
+ * — the three foxx uses (shard bucket, term key, content sha).
  */
 import { Buffer } from "node:buffer";
 import { fixed } from "../config/constants.mjs";

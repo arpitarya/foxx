@@ -17,7 +17,7 @@ timestamp: 2026-08-28T00:00:00Z
 
 ## The ruling
 
-**PASS**, with room. Median cold `fux ingest` at 10 000 documents:
+**PASS**, with room. Median cold `foxx ingest` at 10 000 documents:
 **25.68 s (A) → 26.78 s (B)**, ratio **1.04 ×**, bar **≤ 2.0 ×**.
 
 | arm | repeat 1 | repeat 2 | repeat 3 | median |
@@ -31,10 +31,10 @@ dropped, and the median is what the ratio uses. A three-repeat design cannot
 distinguish an outlier from a heavy tail; that is a limitation of the
 pre-registered design, not a result.
 
-`fux build` is not a pre-registered bar and is recorded for the record: 612 ms
+`foxx build` is not a pre-registered bar and is recorded for the record: 612 ms
 (A) → 1 086 ms (B).
 
-**Cold means cold**: `.fux/` is removed and `fux setup` re-run between repeats.
+**Cold means cold**: `.foxx/` is removed and `foxx setup` re-run between repeats.
 A warm ingest carries 10 000 documents forward and measures nothing.
 
 ## Evidence

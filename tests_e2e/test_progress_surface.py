@@ -33,7 +33,7 @@ CORPUS = THRESHOLD + 50
 
 def _run(cwd: Path, *args: str, env: dict | None = None) -> subprocess.CompletedProcess:
     return subprocess.run(
-        [sys.executable, "-m", "fux.cli", *args],
+        [sys.executable, "-m", "foxx.cli", *args],
         cwd=cwd,
         capture_output=True,
         text=True,
@@ -44,11 +44,11 @@ def _run(cwd: Path, *args: str, env: dict | None = None) -> subprocess.Completed
 
 @pytest.fixture
 def repo(tmp_path: Path) -> Path:
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
-    dirs = tmp_path / ".fux" / "sources" / "dirs"
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
+    dirs = tmp_path / ".foxx" / "sources" / "dirs"
     dirs.parent.mkdir(parents=True)
     write_dirs(tmp_path, "docs\n")
-    # SR-PII decision 17: a repo without .fux/config/pii.toml refuses; empty redacts nothing.
+    # SR-PII decision 17: a repo without .foxx/config/pii.toml refuses; empty redacts nothing.
     (config_file(tmp_path, "pii")).write_text("", encoding="utf-8")
     write_config(tmp_path)
     docs = tmp_path / "docs"
@@ -106,7 +106,7 @@ VERB_ARGS = {
 #: `doctor` grades a scratch repo; neither is what this file tests.
 REPORT_VERBS = {"doctor", "enrich"}
 
-#: The contents of `.fux/sources/dirs` each verb needs **before each arm**, so
+#: The contents of `.foxx/sources/dirs` each verb needs **before each arm**, so
 #: both arms start from the same state. A mutating verb is not idempotent and
 #: the two are not each other's inverse: `add` refuses to un-exclude by design
 #: (`!` subtracts and nothing adds back), so `remove`'s reset cannot be an
@@ -125,12 +125,12 @@ VERBS_THAT_MUST_PAINT = {"ingest", "build", "add", "remove", "inspect", "identif
 
 
 def _enrich_all(repo: Path, limit: int | None = None) -> int:
-    """Write a well-formed enrichment file for each MISSING document `fux enrich`
+    """Write a well-formed enrichment file for each MISSING document `foxx enrich`
     plans (the first `limit` of them), so `--check` has questions to rank.
     Returns how many exist afterwards."""
     plan = _run(repo, "enrich").stdout
     rows = [line.split() for line in plan.splitlines() if line.rstrip().endswith("MISSING")]
-    out = repo / ".fux" / "enrich"
+    out = repo / ".foxx" / "enrich"
     out.mkdir(parents=True, exist_ok=True)
     for row in rows[:limit]:
         loc, sha = row[0], row[2]
@@ -148,7 +148,7 @@ def test_every_progress_verb_is_covered():
     W-63 added three verbs to `_PROGRESS_COMMANDS`; without this check the
     invariant would silently keep testing only the two it was written for.
     """
-    from fux.cli import _PROGRESS_COMMANDS
+    from foxx.cli import _PROGRESS_COMMANDS
 
     assert set(_PROGRESS_COMMANDS) == set(WRITE_VERBS), (
         "cli.py's _PROGRESS_COMMANDS and this file's WRITE_VERBS disagree — a "
@@ -174,19 +174,19 @@ def test_stdout_is_byte_identical_with_the_bar_on_or_off(repo: Path, verb: str):
         listing = VERB_PREPARE.get(verb)
         if listing is not None:
             write_dirs(repo, listing)
-        # ⚠ **`.fuxignore` is a SECOND piece of mutable state `remove` writes**,
+        # ⚠ **`.foxxignore` is a SECOND piece of mutable state `remove` writes**,
         # added by W-93 after this reset was written. Restoring only `dirs` left
         # the first arm's record behind, so the second arm reported *"already
-        # recorded in .fux/.fuxignore"* and *"nothing left the index"* while the
+        # recorded in .foxx/.foxxignore"* and *"nothing left the index"* while the
         # first reported a real drop — the two arms differed on their own
         # history rather than on the bar, and the invariant became untestable
         # for `remove` **while still failing loudly**, which is the good outcome
         # of the two.
-        fuxignore = repo / ".fux" / ".fuxignore"
-        if fuxignore.exists():
-            fuxignore.unlink()
+        foxxignore = repo / ".foxx" / ".foxxignore"
+        if foxxignore.exists():
+            foxxignore.unlink()
         _run(repo, "ingest")  # settle the index against that listing
-        if verb == "enrich" and not list((repo / ".fux" / "enrich").glob("*.md")):
+        if verb == "enrich" and not list((repo / ".foxx" / "enrich").glob("*.md")):
             assert _enrich_all(repo) > THRESHOLD
 
     prepare()
@@ -208,7 +208,7 @@ def test_stdout_is_byte_identical_with_the_bar_on_or_off(repo: Path, verb: str):
     assert without.stderr == ""
     if verb in VERBS_THAT_MUST_PAINT:
         assert with_bar.stderr != "", (
-            f"`fux {verb} --progress` painted nothing, so the stdout comparison "
+            f"`foxx {verb} --progress` painted nothing, so the stdout comparison "
             "above compared two silent runs and proved nothing. Either this verb "
             "stopped inheriting the progress plane, or its fixture fell under "
             "the count threshold."
@@ -216,7 +216,7 @@ def test_stdout_is_byte_identical_with_the_bar_on_or_off(repo: Path, verb: str):
 
 
 def test_a_below_threshold_phase_paints_nothing_even_when_forced(repo: Path):
-    """W-238: the threshold is a COUNT, read from `.fux/config/output.toml`. Five
+    """W-238: the threshold is a COUNT, read from `.foxx/config/output.toml`. Five
     enrichment files is a `check` phase of five, so `--progress` forces the bar
     on and it still stays silent."""
     write_dirs(repo, "docs enrich=true\n")
@@ -240,12 +240,12 @@ def test_json_still_parses_with_progress_forced_on(repo: Path):
 
 
 def test_env_var_suppresses_a_forced_bar_is_false_but_no_progress_wins(repo: Path):
-    """`--no-progress` is decisive; `FUX_NO_PROGRESS` is decisive over the TTY."""
+    """`--no-progress` is decisive; `FOXX_NO_PROGRESS` is decisive over the TTY."""
     _run(repo, "ingest")
-    quiet = _run(repo, "build", "--progress", env={"FUX_NO_PROGRESS": "1"})
+    quiet = _run(repo, "build", "--progress", env={"FOXX_NO_PROGRESS": "1"})
     assert quiet.stderr != "", "an explicit --progress overrides the environment"
 
-    off = _run(repo, "build", "--no-progress", env={"FUX_NO_PROGRESS": "0"})
+    off = _run(repo, "build", "--no-progress", env={"FOXX_NO_PROGRESS": "0"})
     assert off.stderr == "", "--no-progress is decisive over everything"
 
 
@@ -276,7 +276,7 @@ def test_the_bar_carries_no_clock(repo: Path):
 def test_an_interrupted_ingest_leaves_no_partial_line(repo: Path):
     """Ctrl-C exits 130 and must not leave a half-painted bar on the terminal."""
     process = subprocess.Popen(
-        [sys.executable, "-m", "fux.cli", "ingest", "--progress"],
+        [sys.executable, "-m", "foxx.cli", "ingest", "--progress"],
         cwd=repo,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,

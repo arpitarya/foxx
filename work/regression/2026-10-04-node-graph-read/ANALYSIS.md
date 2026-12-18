@@ -9,7 +9,7 @@ item: W-259
 
 ## Why identity is expected
 
-`graph.json` is written by `fux build`, which is `_build.py` or Node's
+`graph.json` is written by `foxx build`, which is `_build.py` or Node's
 `derive/build.mjs`. It holds the sorted edge list and the canonical community
 map computed from the committed shards. Both builders produce it byte for byte
 (SR-T1-ACCELERATOR decision 18, Tier 2). N2 (`graph_arm.py`) holds Node's
@@ -33,11 +33,11 @@ link.
 - **It does not prove** the read is faster. That needs a pre-registered bar,
   and it is [`2026-10-04-node-graph-speed`](../2026-10-04-node-graph-speed/PRE-REGISTRATION.md).
 - **It does not cover** a plane from a different engine version under the same
-  `fux.graph.v1` schema and the same runtime schema. `isFresh` checks the
+  `foxx.graph.v1` schema and the same runtime schema. `isFresh` checks the
   runtime schema, the doc fields and the shard stats. It does not check the
   graph algorithm's version. Python's `plane.load` has the same exposure. A
   change to `community.assign` that keeps both schema ids would be served stale
-  by both readers until the next `fux build`. Bumping `[graph] schema` with
+  by both readers until the next `foxx build`. Bumping `[graph] schema` with
   such a change is what prevents it, as it always was for Python.
 
 ## The mid-rewrite hazard (`store/resident.py`'s concern)
@@ -71,13 +71,13 @@ candidates come from one index state and its graph from the next. Python's
 `compose.py` has the same window, because it loads `graph.json` after its scan.
 So does the Tier 1 accelerator. The read adds no exposure that Python lacks.
 
-## Why `fux_related` and the library do not take the read
+## Why `foxx_related` and the library do not take the read
 
-`fux_related` builds a `Graph` from records it has already parsed for `loc` and
+`foxx_related` builds a `Graph` from records it has already parsed for `loc` and
 `title`, and it runs no community pass. The read would replace one edge sort
 with a file read and a parse. Python's `mcp._related` makes the same choice.
 The library's `Index._plane` builds once per `Index` and caches the result, so
 it never paid a per-query rebuild. Its twin, `api.py::_plane`, rebuilds too.
-`fux_related` is in the capture anyway, inside the MCP session, so the claim
+`foxx_related` is in the capture anyway, inside the MCP session, so the claim
 that it did not change is checked. The library is covered only by the arm's
 `api` lane, which runs with the switch set.

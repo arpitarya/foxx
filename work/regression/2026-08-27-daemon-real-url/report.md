@@ -25,7 +25,7 @@ still does not establish.
 
 ## The environment
 
-`~/my_programs/fux-lab/2026-08-27-daemon-real-url/repo` — a new environment
+`~/my_programs/foxx-lab/2026-08-27-daemon-real-url/repo` — a new environment
 inside the lab, never a rebuild of it (lab README §Standing rule). One local
 Markdown document plus **five, later seven, real external URLs**.
 `[sources.url] sweep_minutes = 1`.
@@ -44,19 +44,19 @@ Markdown document plus **five, later seven, real external URLs**.
 
 | # | command | result |
 |---|---|---|
-| 1 | `fux ingest` | `ingested 1 docs` — **URLs untouched.** `ingest` is offline; only the sweep passes `refresh_urls=True` |
-| 2 | `fux find "hypertext transfer protocol semantics"` | `0 results` — the **baseline of the positive control** |
-| 3 | `fux daemon start`, `16:48:07Z` | `sweeping every 1 min`, pid 15646 |
-| 4 | `fux daemon status --json`, +6 s | `{"last": {"outcome": "ok"}, "running": true}` |
+| 1 | `foxx ingest` | `ingested 1 docs` — **URLs untouched.** `ingest` is offline; only the sweep passes `refresh_urls=True` |
+| 2 | `foxx find "hypertext transfer protocol semantics"` | `0 results` — the **baseline of the positive control** |
+| 3 | `foxx daemon start`, `16:48:07Z` | `sweeping every 1 min`, pid 15646 |
+| 4 | `foxx daemon status --json`, +6 s | `{"last": {"outcome": "ok"}, "running": true}` |
 | 5 | the same `find` | **2 results** — `rfc7231.txt` and `pathlib.html`, fetched over TLS from two different hosts |
 | 6 | the index | 4 records: 1 file + **3 URLs** (`example.com`, `rfc-editor.org`, `docs.python.org`) |
 | 7 | restart with 7 URLs, `16:51:29Z` | — |
 | 8 | poll the Wikipedia record's title | `16:51:55Z` **Laurence Bennett** → `16:52:55Z` **Bargilt Iron Ore Mine** |
-| 9 | `fux doctor` | `rate-limited by httpbin.org x8` |
-| 10 | `fux daemon stop`, `16:53:50Z` | `daemon: stopped` |
-| 11 | `fux daemon status --json` | `{"last": {"outcome": "stopped"}, "pid": null, "running": false}` |
+| 9 | `foxx doctor` | `rate-limited by httpbin.org x8` |
+| 10 | `foxx daemon stop`, `16:53:50Z` | `daemon: stopped` |
+| 11 | `foxx daemon status --json` | `{"last": {"outcome": "stopped"}, "pid": null, "running": false}` |
 | 12 | `ps -p 16075` | **gone** |
-| 13 | `fux doctor --json` → `runner` | `lock: "free"`, `pending: 0` |
+| 13 | `foxx doctor --json` → `runner` | `lock: "free"`, `pending: 0` |
 
 ## What this establishes that localhost could not
 
@@ -68,7 +68,7 @@ Markdown document plus **five, later seven, real external URLs**.
   interval later, with nobody typing a command. Wikipedia is not a server this
   repository controls, so the change was genuinely external.
 - ⚠ **The rate-limit path fired for the first time, against a real `429`.**
-  `fux doctor` reports `rate-limited by httpbin.org x8` — W-82 ruling 12's
+  `foxx doctor` reports `rate-limited by httpbin.org x8` — W-82 ruling 12's
   cumulative count, persisted and reachable **through its only reader**. That
   reader had a bug fixed hours earlier without ever being run against a real
   refusal; it now has been.
@@ -109,15 +109,15 @@ Not required — a surface capture is exempt — and recorded anyway.
 
 ## Reproduce
 
-`evidence/environment.txt` holds the URL list and `fux doctor` output verbatim;
+`evidence/environment.txt` holds the URL list and `foxx doctor` output verbatim;
 `evidence/sweep-poll.txt` is the raw 15-second poll, including the title change
 at `16:52:55Z`.
 
 ```bash
-cd ~/my_programs/fux-lab/2026-08-27-daemon-real-url/repo
-fux ingest && fux find "hypertext transfer protocol semantics" --json   # 0 results
-fux daemon start && sleep 90 && fux daemon status --json                # outcome: ok
-fux find "hypertext transfer protocol semantics" --json                 # 2 results
-fux doctor | grep rate-limited                                          # httpbin.org xN
-fux daemon stop
+cd ~/my_programs/foxx-lab/2026-08-27-daemon-real-url/repo
+foxx ingest && foxx find "hypertext transfer protocol semantics" --json   # 0 results
+foxx daemon start && sleep 90 && foxx daemon status --json                # outcome: ok
+foxx find "hypertext transfer protocol semantics" --json                 # 2 results
+foxx doctor | grep rate-limited                                          # httpbin.org xN
+foxx daemon stop
 ```

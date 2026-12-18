@@ -5,7 +5,7 @@ description: "Index of the sealed golden benchmark: the three question sets, the
 
 # `work/golden/` — the sealed golden benchmark
 
-**The test data for `fux-lab` — and only for `fux-lab`, per [SR-WORK-ENVIRONMENTS](../../records/0052_WORK-environments.md): seed documents written by
+**The test data for `foxx-lab` — and only for `foxx-lab`, per [SR-WORK-ENVIRONMENTS](../../records/0052_WORK-environments.md): seed documents written by
 Codex, THREE question sets over them — one Codex-authored, two Claude-authored —
 whose answers no agent ever reads, and a corpus ladder Claude grows from 10 to
 10 000 documents without ever seeing a question.**
@@ -26,7 +26,7 @@ neither, and says only what each guard stops:
 | guard | stops |
 |---|---|
 | `.gitignore` | the key reaching git history or a remote; `rg` and Claude's Grep skipping it by default |
-| `!work/golden` in `.fux/sources/dirs` | the key's vocabulary landing in fux's own **committed** index |
+| `!work/golden` in `.foxx/sources/dirs` | the key's vocabulary landing in foxx's own **committed** index |
 | `permissions.deny` in `.claude/settings.json` | Claude Code's Read / Edit / Grep / Glob on the folder |
 | `.claude/hooks/guard-golden-answer.sh` | any Claude Code tool call — Bash included — that **targets** the folder by path. ⚠ Its Bash branch misses a bare `golden-answers/…`, and it refuses every edit to itself, which is why there is a sixth guard rather than a one-line fix |
 | `.claude/hooks/guard-sealed-key.sh` | the same, with the plural spelling closed on the shell surface too |
@@ -216,26 +216,26 @@ work/golden/
   ladder/rung-NNNNN.index       the engine version AND COMMIT, and the index root hash, each rung was built with
 ```
 
-**The ladder corpus itself lives in `~/my_programs/fux-lab/corpora/golden/`**,
-not in this repo — 10 000 documents would bloat fux's git history. Only the
+**The ladder corpus itself lives in `~/my_programs/foxx-lab/corpora/golden/`**,
+not in this repo — 10 000 documents would bloat foxx's git history. Only the
 manifests are committed here, so every rung is verifiable byte for byte.
 
 ### One directory and one index per rung (Arpit, 2026-09-11)
 
-**Every rung is its own self-contained directory with its own fux index**, so a
+**Every rung is its own self-contained directory with its own foxx index**, so a
 rung is tested by asking, never by re-ingesting — and a 100-document run never
 waits on 10 000.
 
 ```
-~/my_programs/fux-lab/corpora/golden/
-  rung-seed/    seed/ (every seed document)         .fux/  ← its own index
-  rung-00100/   seed/ + ext/ (100)                  .fux/
-  rung-00200/   seed/ + ext/ (200)                  .fux/
-  rung-00500/   …                                   .fux/
-  rung-01000/                                       .fux/
-  rung-02000/                                       .fux/
-  rung-05000/                                       .fux/
-  rung-10000/   seed/ + ext/ (10 000)               .fux/
+~/my_programs/foxx-lab/corpora/golden/
+  rung-seed/    seed/ (every seed document)         .foxx/  ← its own index
+  rung-00100/   seed/ + ext/ (100)                  .foxx/
+  rung-00200/   seed/ + ext/ (200)                  .foxx/
+  rung-00500/   …                                   .foxx/
+  rung-01000/                                       .foxx/
+  rung-02000/                                       .foxx/
+  rung-05000/                                       .foxx/
+  rung-10000/   seed/ + ext/ (10 000)               .foxx/
 ```
 
 - **Copies, not links.** Each rung directory holds real files, so any one can be
@@ -245,12 +245,12 @@ waits on 10 000.
 - **Paths match the key.** Seed files sit at `seed/NN-….md` in every rung, exactly
   as the key names them; new files go under `ext/<category>/`. A prediction needs
   no translation.
-- **Each rung is a git repo with a committed `.fux/`** (sources list = `seed` and
+- **Each rung is a git repo with a committed `.foxx/`** (sources list = `seed` and
   `ext`, plus `pii.toml`). Its index is built **once per engine version** and
   recorded in `ladder/rung-NNNNN.index`; a new engine version means a re-ingest of
   that rung, nothing else.
 - 🔴 **`engine_commit:` is in the stamp too, since 2026-09-15 (W-186), and the
-  version alone was not enough.** `fux.index.v3` was written by a tree whose
+  version alone was not enough.** `foxx.index.v3` was written by a tree whose
   `__version__` still read **2.0.1** — the version published on PyPI, which
   writes **v2**. So *"check the engine version matches"* compared two engines
   that cannot read each other's index and saw a match. Between releases the
@@ -286,7 +286,7 @@ a rule a prompt needs that the record lacks is added to the record first.
 | score | per [L11](../../records/0013_LAW-11-sealed-answer-key.md) decision 14 | the hand-offs + the key | phase 6 below |
 
 🔴 **The hop between run and score is the whole design**: it is the only point
-where a question's answer and fux's answer meet, and the party holding both is a
+where a question's answer and foxx's answer meet, and the party holding both is a
 person, not an agent.
 
 ### Order is load-bearing, and one part of it is only honour
@@ -367,7 +367,7 @@ anyone. It is deliberately **not** a label an author picks.
 🔴 **Three things it is never derived from**, each of which would quietly destroy
 every stratified claim built on it:
 
-1. **fux's own results.** *Hard = fux got it wrong* makes *"fux is weaker on hard
+1. **foxx's own results.** *Hard = foxx got it wrong* makes *"foxx is weaker on hard
    questions"* true by construction.
 2. **The `type` field.** Difficulty that merely re-encodes `lookup` /
    `multi-doc` / `unanswerable` earns nothing. It is worth having only because it
@@ -428,7 +428,7 @@ scorer runs for the first time once set 1 and set 2 are written —
 on data that contains the input it acts on.** This table is that declaration.
 **File names and counts only — never question text, ids or answers.**
 
-| feature | input fux reads | set up by | documents that exercise it | questions |
+| feature | input foxx reads | set up by | documents that exercise it | questions |
 |---|---|---|---|---:|
 | `superseded_weight` | `supersedes:` in the newer doc's frontmatter | Codex, prompt 1 part A §3 | 4 pairs: `11-decision-telematics-vendor-2026.md` → `05-…-2023.md` · `12-rate-card-2026-h2.md` → `07-rate-card-and-surcharges.md` · `13-dock-scheduling-rules-2026.md` → `09-dock-scheduling-wiki-export.html` · `15-customer-notification-matrix-2026.md` → `14-…-2025.md` | 12 |
 | `archived_weight` | a directory declared `archived=true` | Codex places files in `seed/archive/`; each rung declares it (phase 4) | 5 docs in `seed/archive/`: `a01-sop-temperature-excursion-rev2.md` · `a02-kalpa-alert-routing-guide-2021.md` · `a03-dock-scheduling-wiki-2021.html` · `a04-driver-hours-policy-2019.md` · `a05-induction-checklist-2020.txt` | 9 |
@@ -482,7 +482,7 @@ rung is the previous one plus new files, so the seed documents are in every rung
 ladder was rebuilt on it 2026-10-13** (W-278,
 [rebuild](../regression/2026-10-13-ladder-gen6-rebuild/report.md)): all eight
 rungs, `rung-00100` = 188, the seed alone. Generation 5's rungs are kept at
-`fux-lab/corpora/golden-gen5/`.
+`foxx-lab/corpora/golden-gen5/`.
 
 ⚠ **Since generation 5 (2026-10-11) the seed is 118 documents, so `rung-00100`
 holds 118** — the seed alone, the same content as `rung-seed`. Arpit ruled it
@@ -509,16 +509,16 @@ until he reopens it; *"and so on"* past 10 000 is a separate, later decision.
   the key. Vocabulary may overlap; facts may not.
 - **Up to rung 500, documents may be authored by the model; beyond that, by a
   deterministic generator** (fixed seed, stable order) — extend
-  `fux-lab/shared/generate/` if it fits, since the lab is canonical.
+  `foxx-lab/shared/generate/` if it fits, since the lab is canonical.
   Each manifest line records `origin: authored | generated`.
 - **One directory per rung** (see *One directory and one index per rung*):
   build rung 100 by copying rung 10 and adding files, rung 200 by copying rung 100,
   and so on.
-- **Index each rung** once it is complete: `fux setup` (sources `seed` + `ext`),
-  `fux ingest --full`, commit inside the rung. Indexing needs no questions, so it
+- **Index each rung** once it is complete: `foxx setup` (sources `seed` + `ext`),
+  `foxx ingest --full`, commit inside the rung. Indexing needs no questions, so it
   happens here, blind. Write `ladder/rung-NNNNN.index`: engine version, index root hash.
 - 🔴 **Declare and date, so the priors can move** (decision 23d — answer-free mechanics):
-  - each rung's `.fux/sources/dirs`: `seed`, `seed/archive archived=true`, `ext`,
+  - each rung's `.foxx/sources/dirs`: `seed`, `seed/archive archived=true`, `ext`,
     `ext/archive archived=true`;
   - commit every seed file with `GIT_AUTHOR_DATE` / `GIT_COMMITTER_DATE` from
     `seed-dates.tsv`; `ext/` files get deterministic dates spread over the same years;
@@ -528,7 +528,7 @@ until he reopens it; *"and so on"* past 10 000 is a separate, later decision.
     `superseded`, `archived`, and carrying `mtime` — **they must match the
     declarations**, or the rung is not frozen.
 - 🔴 **Every seed file must be indexed.** The seeds are `.md`, `.txt`, `.yaml`,
-  `.eml` and `.html` on purpose; the rung's `.fux/formats.toml` must include every
+  `.eml` and `.html` on purpose; the rung's `.foxx/formats.toml` must include every
   extension present, and the ingest skip list must name **no** `seed/` file. A seed
   silently skipped makes a question fail for a reason that has nothing to do with ranking.
 - **Freeze:** `ladder/rung-NNNNN.sha256` lists `sha256  path  category  origin` for
@@ -591,20 +591,20 @@ holds only **6** ext documents. Archived / superseded counts: 6/6 on the seed,
 example 997 / 996 at `rung-10000`. Above `rung-00100` each rung holds one
 archived document whose successor falls past the boundary. `ref` edges stay at
 82. Engine `ba1c0e44` (3.0.0-alpha.11). The generation-3 rungs are kept in
-`fux-lab/corpora/golden-gen3/`. ⚠ **Two driver changes, both forced by a
+`foxx-lab/corpora/golden-gen3/`. ⚠ **Two driver changes, both forced by a
 6-document ext:**
 - `ext/archive` is declared only where it exists;
 - the authored hard negatives are emitted with each retired document just
   before its successor, the generator's own slot-5/6 rule.
 
-The generator and builder in fux-lab are unmodified. The run's `evidence/` holds both changes.
+The generator and builder in foxx-lab are unmodified. The run's `evidence/` holds both changes.
 
 🔴 **Rebuilt 2026-09-27 on generation 3's seed, with its history** — [the run](../regression/2026-09-27-ladder-gen3-rebuild/report.md). *History since 2026-10-05.*
 The seed has 68 documents, and 12 of them replay a git history of 34 commits by
 9 authors. Every rung above the seed holds its headline size, with fewer ext
 documents. Archived and superseded are **6 + (headline/10 − 7)** (99 at
 `rung-01000`, 999 at `rung-10000`). `ref` edges stay at 82. The generation-2
-rungs are kept in `fux-lab/corpora/golden-gen2/`. **The table below is
+rungs are kept in `foxx-lab/corpora/golden-gen2/`. **The table below is
 2026-09-21's and is history.**
 
 ⚠ **Rebuilt 2026-09-21 on set 3's seed** — [the run](../regression/2026-09-21-ladder-set-3-rebuild/report.md).
@@ -698,8 +698,8 @@ point of custody. A changed key is still a new `key_version`, never an edit.
 - **Rungs are independent**, so they can run in parallel. A lab environment points
   at the rung directory with one pinned engine version.
 - For every question, from inside the rung directory, **two calls**:
-  `fux ask "<question>" --json --band --why --top 10` and
-  `fux answer "<question>" --json`.
+  `foxx ask "<question>" --json --band --why --top 10` and
+  `foxx answer "<question>" --json`.
 - 🔴 **`--why` is not optional and it is not for debugging** —
   [SR-WORK-QUALITY](../../records/0056_WORK-quality.md) decision 13. Its
   `derivation.gates` are the only place `reachable` and `in window` exist, they
@@ -707,7 +707,7 @@ point of custody. A changed key is still a new `key_version`, never an edit.
   back**. W-204 phase D scored 11 716 rows and could not compute the funnel at
   all. The hand-off records those five integers and **nothing else from the
   derivation** — the per-term rows are large and the metric reads five numbers.
-  ⚠ **An old arm may not have the flag** (`fux-engine 1.0.0` has neither `--band`
+  ⚠ **An old arm may not have the flag** (`foxx 1.0.0` has neither `--band`
   nor `--why`, and argparse exits `2` on an unknown one): pass `--no-why` for
   that arm, and its `gates` are **null**, never zeros.
 - **`predictions-set-1.jsonl` and `predictions-set-2.jsonl`**, one line per
@@ -715,11 +715,11 @@ point of custody. A changed key is still a new `key_version`, never an edit.
   file per set**, never one for both — the ids are what phase 6 joins on, and a
   merged file makes a mis-join silent.
 - 🔴 **`handoff-set-N.jsonl` is the artifact Arpit carries to Codex** — per
-  question: the question, **what fux answered and cited**, the ranked paths, the
+  question: the question, **what foxx answered and cited**, the ranked paths, the
   band, **the funnel gates**, the rung and the engine commit. **It contains no
   golden answer**, because no Claude session has one.
 - **`report.md`** says what happened: counts, band distribution, how many
-  questions fux declined, **how many rows carry funnel gates**, what looked
+  questions foxx declined, **how many rows carry funnel gates**, what looked
   wrong. 🔴 **A run whose gates are missing says so in the report**, because the
   alternative is a scoring pass discovering it days later with the rows already
   frozen. 🔴 **It never says whether an answer

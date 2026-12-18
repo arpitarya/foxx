@@ -104,7 +104,7 @@ function root_risky(t,   u, p) {
     if (index(p "/", u "/") == 1) return 1         # the repo or an ancestor of it
     if (u == p "/work" || u == p "/work/golden") return 1
   }
-  if (t ~ /(^|\/)fux\/?$/) return 1
+  if (t ~ /(^|\/)foxx\/?$/) return 1
   return 0
 }
 function excluded(s) {

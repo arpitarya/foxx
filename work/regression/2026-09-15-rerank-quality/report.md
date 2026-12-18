@@ -12,7 +12,7 @@ filed: 2026-09-15
 ## What was measured
 
 538 screened cited-decision contests, two arms (`rerank_weight` `0.0` / `1.0`),
-two verb paths, never pooled, on a scratch copy of fux's own tree.
+two verb paths, never pooled, on a scratch copy of foxx's own tree.
 
 The **document-level screen the pre-registration demanded first** passed:
 `agreement` **0.5273** over 660 contests against a chance rate of **0.1587**,

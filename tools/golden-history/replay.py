@@ -3,7 +3,7 @@
 
 **Why this exists.** The git authority prior (W-168 step 8) reads commit
 metadata: distinct authors × commit count per document. The ladder commits
-every document **once**, as `fux-lab`, on its `seed-dates.tsv` date — so the
+every document **once**, as `foxx-lab`, on its `seed-dates.tsv` date — so the
 prior would read `1 × 1` everywhere and measure nothing. That is
 [SR-WORK-TESTDATA](../../records/0068_WORK-test-data.md) **T11**: a feature
 that reads history is measured on a corpus that **has** history. Arpit ruled on
@@ -33,7 +33,7 @@ Tab-separated, `#` comments, one row per commit **of one document**:
   text**, or `final` — the seed file itself.
 - 🔴 **Every document with rows has exactly one `final`, it is the last by
   date, and its date equals the document's `seed-dates.tsv` date.** So the
-  document's last commit — which is where fux reads `mtime` — does not move,
+  document's last commit — which is where foxx reads `mtime` — does not move,
   and the recency prior sees the ladder it saw before.
 - Dates strictly increase per document; two revisions of one document never
   carry the same text. **A commit that changes nothing is not history** — git
@@ -60,8 +60,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 #: The ladder's one author before history existed — `git config user.name
-#: fux-lab` in the rung builder. Commits by it keep the old message shape.
-DEFAULT_AUTHOR = "fux-lab <lab@fux.example>"
+#: foxx-lab` in the rung builder. Commits by it keep the old message shape.
+DEFAULT_AUTHOR = "foxx-lab <lab@foxx.example>"
 
 FINAL = "final"
 
@@ -183,7 +183,7 @@ def _check_document(doc: str, rows: list[Revision], final_date: str, read_source
     if finals[0].date != final_date:
         raise HistoryError(
             f"{doc}: `final` is dated {finals[0].date} but seed-dates.tsv says {final_date} — "
-            "the last commit is where fux reads mtime, so they must agree"
+            "the last commit is where foxx reads mtime, so they must agree"
         )
     for r in rows:
         if r.source != FINAL and not r.source.startswith("seed-history/"):

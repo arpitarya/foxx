@@ -9,7 +9,7 @@ classification: informed
 # Analysis — before the score
 
 1. **Inert at `0.0`.** `au-0.0` equals the step-9 `ip-0.1` hand-off on all 125
-   ranked lists. The re-ingest to `fux.index.v6` wrote two fields and moved no
+   ranked lists. The re-ingest to `foxx.index.v6` wrote two fields and moved no
    ranking.
 2. **The counts are the frozen history.** The 12 multi-commit documents carry
    exactly the commits `evidence/multi-commit.tsv` froze, and no author string

@@ -6,12 +6,12 @@ it and no threshold was pre-registered. It exists so that
 verbatim rather than illustrated, and so a future session can diff the real
 surface against the recorded one.
 
-- **Version:** `fux 0.32.0`, from source (`PYTHONPATH=<repo>/src python3 -m fux.cli`).
+- **Version:** `foxx 0.32.0`, from source (`PYTHONPATH=<repo>/src python3 -m foxx.cli`).
 - **Python:** 3.11.15, Linux (Cowork cloud container — the device VM is 3.10
   and cannot run the engine; see [`../../MACHINE.md`](../../MACHINE.md)).
 - **Corpus:** the three-document fixture in
   [`evidence/fixture.sh`](evidence/fixture.sh).
-- **Reproduce:** `./evidence/fixture.sh /tmp/fux-cli-demo && cd /tmp/fux-cli-demo`,
+- **Reproduce:** `./evidence/fixture.sh /tmp/foxx-cli-demo && cd /tmp/foxx-cli-demo`,
   then the commands below in order.
 
 Scores are corpus-dependent and this corpus is tiny; read every number as a
@@ -22,11 +22,11 @@ property of *this fixture*, not of the engine.
 ## Environment
 
 ```console
-$ fux --version
-fux 0.32.0
+$ foxx --version
+foxx 0.32.0
 
-$ fux
-usage: fux [-h] [--version] {doctor,ingest,build,ask,find,answer} ...
+$ foxx
+usage: foxx [-h] [--version] {doctor,ingest,build,ask,find,answer} ...
 
 rank, fetch, verify — an index over the systems that own your docs
 
@@ -50,42 +50,42 @@ options:
 ## `doctor`
 
 ```console
-$ fux doctor
-[OK] python version: 3.11, fux 0.32.0
-[OK] repo root: /root/fuxlab/demo
-[OK] .fux/ writable: /root/fuxlab/demo/.fux
+$ foxx doctor
+[OK] python version: 3.11, foxx 0.32.0
+[OK] repo root: /root/foxxlab/demo
+[OK] .foxx/ writable: /root/foxxlab/demo/.foxx
 [OK] index not gitignored: the committed index is tracked
-[OK] .fux/ layout declared: every entry is declared
-[OK] accelerator: not built - `ask` uses the reference scan; run `fux build` for the fast path
+[OK] .foxx/ layout declared: every entry is declared
+[OK] accelerator: not built - `ask` uses the reference scan; run `foxx build` for the fast path
 # exit 0
 ```
 
 ## `ingest`
 
 ```console
-$ fux ingest
+$ foxx ingest
 ingested 3 docs (3 changed), 0 skipped, 3 shards written
 accelerator: 78 terms, 78 blocks, 82 postings (derived, not committed)
 # exit 0
 
-$ fux ingest --no-accelerator
+$ foxx ingest --no-accelerator
 ingested 3 docs (0 changed), 0 skipped, 0 shards written
 # exit 0
 
-$ fux ingest --refresh-urls
-error: --refresh-urls: no [sources.url] configured in /root/fuxlab/demo/fux.toml
+$ foxx ingest --refresh-urls
+error: --refresh-urls: no [sources.url] configured in /root/foxxlab/demo/foxx.toml
 # exit 1
 ```
 
 With two unindexable files added (`docs/empty.md`, `docs/logo.png`):
 
 ```console
-$ fux ingest --list-skipped
+$ foxx ingest --list-skipped
 docs/empty.md: empty
 docs/logo.png: binary
 # exit 0
 
-$ fux ingest
+$ foxx ingest
 ingested 3 docs (0 changed), 2 skipped, 0 shards written
   skip docs/empty.md: empty
   skip docs/logo.png: binary
@@ -96,7 +96,7 @@ accelerator: 78 terms, 78 blocks, 82 postings (derived, not committed)
 ## `build`
 
 ```console
-$ fux build
+$ foxx build
 accelerator rebuilt from the committed index: 3 docs, 78 terms, 78 blocks, 82 postings
 # exit 0
 ```
@@ -104,28 +104,28 @@ accelerator rebuilt from the committed index: 3 docs, 78 terms, 78 blocks, 82 po
 ## `ask`
 
 ```console
-$ fux ask "why did pruning fail"
+$ foxx ask "why did pruning fail"
 1.6378  Pruning was measured and failed  (docs/pruning.md)
 # exit 0
 
-$ fux ask "index" --top 2
+$ foxx ask "index" --top 2
 0.2219  The committed index format  (docs/index-format.md)
 0.1937  The refer plane  (docs/refer.md)
 # exit 0
 
-$ fux ask "why did pruning fail" --explain
+$ foxx ask "why did pruning fail" --explain
 1.6378  Pruning was measured and failed  (docs/pruning.md)
 
 [accelerator]
 # exit 0
 
-$ fux ask "why did pruning fail" --scan --explain
+$ foxx ask "why did pruning fail" --scan --explain
 1.6378  Pruning was measured and failed  (docs/pruning.md)
 
 [scan]
 # exit 0
 
-$ fux ask "why did pruning fail" --json
+$ foxx ask "why did pruning fail" --json
 {
   "results": [
     {
@@ -138,7 +138,7 @@ $ fux ask "why did pruning fail" --json
 }
 # exit 0
 
-$ fux ask "quantum tunnelling in badgers"
+$ foxx ask "quantum tunnelling in badgers"
 No confident matches.
 # exit 0
 ```
@@ -154,7 +154,7 @@ fixture. Three documents is not a test of it; the law's evidence is the
 With the bundled model present:
 
 ```console
-$ fux ask "why did pruning fail" --hybrid --explain
+$ foxx ask "why did pruning fail" --hybrid --explain
 0.0328  Pruning was measured and failed  (docs/pruning.md)
 0.0161  The refer plane  (docs/refer.md)
 0.0159  The committed index format  (docs/index-format.md)
@@ -170,10 +170,10 @@ into the result set for a query the lexical path answered with one.
 **With the model bundle absent (a source install), the same command crashes:**
 
 ```console
-$ fux ask "why did pruning fail" --hybrid --explain
+$ foxx ask "why did pruning fail" --hybrid --explain
 Traceback (most recent call last):
   ...
-  File ".../fux/query/hybrid.py", line 97, in _dense_ids
+  File ".../foxx/query/hybrid.py", line 97, in _dense_ids
     vec = get_model().embed(query)
           ^^^^^^^^^^^^^^^^^
 AttributeError: 'NoneType' object has no attribute 'embed'
@@ -185,13 +185,13 @@ See [`ANALYSIS.md`](ANALYSIS.md).
 ## `find`
 
 ```console
-$ fux find "what format is the committed index"
+$ foxx find "what format is the committed index"
 docs/index-format.md
 docs/refer.md
 docs/pruning.md
 # exit 0
 
-$ fux find "what format is the committed index" --json
+$ foxx find "what format is the committed index" --json
 {
   "results": [
     {
@@ -220,7 +220,7 @@ $ fux find "what format is the committed index" --json
 ## `answer`
 
 ```console
-$ fux answer "what is the refer plane"
+$ foxx answer "what is the refer plane"
 The refer plane
   - The refer plane
 
@@ -229,7 +229,7 @@ The refer plane
 (from the index's own structure; passage-level answers arrive with the refer plane, M4)
 # exit 0
 
-$ fux answer "what is the refer plane" --json
+$ foxx answer "what is the refer plane" --json
 {
   "answer": {
     "title": "The refer plane",
@@ -246,7 +246,7 @@ $ fux answer "what is the refer plane" --json
 }
 # exit 0
 
-$ fux answer "quantum tunnelling in badgers"
+$ foxx answer "quantum tunnelling in badgers"
 No confident matches.
 # exit 0
 ```
@@ -254,8 +254,8 @@ No confident matches.
 ## Errors
 
 ```console
-$ cd /tmp && fux ask "anything"
-error: no fux.toml or .git found — run from inside a configured repo
+$ cd /tmp && foxx ask "anything"
+error: no foxx.toml or .git found — run from inside a configured repo
 # exit 1
 ```
 

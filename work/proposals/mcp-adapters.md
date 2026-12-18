@@ -1,7 +1,7 @@
 ---
 type: Proposal
 title: MCP as the adapter endgame
-description: Replace per-app source adapters with the enterprise's own MCP servers — Fux stays the scorer/ledger; auth and connectivity become the org's existing infrastructure.
+description: Replace per-app source adapters with the enterprise's own MCP servers — Foxx stays the scorer/ledger; auth and connectivity become the org's existing infrastructure.
 status: proposed
 timestamp: 2026-08-09T00:00:00Z
 ---
@@ -12,12 +12,12 @@ timestamp: 2026-08-09T00:00:00Z
 (council ruling). The long-game answer to "every SaaS needs an adapter" is
 to not own adapters at all: enterprises increasingly expose Confluence,
 SharePoint, Jira, and internal systems to agents through **MCP servers
-they already run and authenticate**. Fux's fetch layer speaks one protocol
+they already run and authenticate**. Foxx's fetch layer speaks one protocol
 (MCP tool calls for read-by-locator), and every source the org has wired
 becomes reachable — with the org's own auth, audit, and rate limits.
 
-**Why it fits the laws.** Fux stays stdlib and $0 — MCP is JSON-RPC the
-org's infrastructure serves; Fux adds a thin client, not per-app SDKs.
+**Why it fits the laws.** Foxx stays stdlib and $0 — MCP is JSON-RPC the
+org's infrastructure serves; Foxx adds a thin client, not per-app SDKs.
 The devils-advocate's auth attack (every consumer needs a Confluence
 token) dissolves: tokens live in the MCP server. Determinism is untouched
 — fetched bytes are fetched bytes, sha-verified against the ledger.

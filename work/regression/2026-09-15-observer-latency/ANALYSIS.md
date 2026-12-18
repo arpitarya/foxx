@@ -26,7 +26,7 @@ verb, which is the one thing it must never do.
 
 **Keep.** The evidence is that the seam a consumer pays for is `+0.7 ms` and
 `−0.3 ms` on two corpora an order of magnitude apart, and that a hostile
-observer cannot make `fux ask` slow.
+observer cannot make `foxx ask` slow.
 
 ⚠ **That is the seam's verdict, not the feature's**, and the distinction is
 W-181's whole subject. A subscriber's observer does a subscriber's work; cage's
@@ -72,8 +72,8 @@ than the reason to reverse it.
 
 ## 6 · Unresolved
 
-- **Cage's number.** Not fux's to write, and the reopen trigger for §2.
+- **Cage's number.** Not foxx's to write, and the reopen trigger for §2.
 - **The cost of N observers.** Stated as a loop, unmeasured.
 - ⚠ **The absolute latencies are not comparable to any earlier ladder timing**,
-  because the rung was re-ingested at `fux.index.v3` on a scratch copy. Nothing
+  because the rung was re-ingested at `foxx.index.v3` on a scratch copy. Nothing
   in this run needs them to be.

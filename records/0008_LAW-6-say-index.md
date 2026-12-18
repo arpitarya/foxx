@@ -3,14 +3,14 @@ type: Standing Record
 kind: law
 name: SR-LAW-6
 title: "SR-LAW-6 (0008) — L6 — say "index", not "db""
-description: "Load-bearing vocabulary, ruled by council: what fux commits is statistics that make documents findable, and calling it a database invites every expectation the architecture refuses."
+description: "Load-bearing vocabulary, ruled by council: what foxx commits is statistics that make documents findable, and calling it a database invites every expectation the architecture refuses."
 status: accepted
 date: 2026-08-18
 feature: the rationale, history and reopen-trigger of L6
 owns: []
 laws: [L6]
 timestamp: 2026-08-18T00:00:00Z
-content_sha: 52e7a0792667f137d2c68040b8f0cd02690293596debf91683d2e475c198a5dc
+content_sha: 244b52afef4b26986071891538057c6abd44a56bcce82e418db80130d32f7d5b
 ---
 
 # SR-LAW-6 — L6 — say "index", not "db"
@@ -33,7 +33,7 @@ table. ⚠ **A handle is not the law**; read the law in §2 below.
 
 **Why a vocabulary rule is a law.** The other seven laws describe what the code may do. This one describes what everyone will *assume* it does, and the assumption arrives before anyone reads the code.
 
-**"Database" imports a set of expectations fux deliberately does not meet:** that it holds the data, that it is the system of record, that you back it up, that you restore it, that it drifts from the source and needs reconciling, that querying it is querying your documents.
+**"Database" imports a set of expectations foxx deliberately does not meet:** that it holds the data, that it is the system of record, that you back it up, that you restore it, that it drifts from the source and needs reconciling, that querying it is querying your documents.
 
 **"Index" imports the right ones:** that it points at things it does not contain, that it is rebuilt rather than restored, that it is derived from a corpus that lives elsewhere, and that it can be regenerated if lost.
 
@@ -93,7 +93,7 @@ Amending a law needs Arpit's ruling, named in this record
 ([SR-LAW-0](0002_LAW-0-authority.md) decision 3).
 
 <!-- LAW-TEXT:BEGIN L6 -->
-- **L6** · **Say "index", not "db".** What Fux commits is an index — statistics that
+- **L6** · **Say "index", not "db".** What Foxx commits is an index — statistics that
   make documents findable. A council ruling, and it is load-bearing vocabulary.
 <!-- LAW-TEXT:END L6 -->
 
@@ -142,6 +142,6 @@ on 2026-09-06 at Arpit's ruling.
 **How to check it:**
 
 ```bash
-grep -rni '\bdb\b\|database' src/fux docs work --include='*.py' --include='*.md' | grep -v 'fetch-cache'
+grep -rni '\bdb\b\|database' src/foxx docs work --include='*.py' --include='*.md' | grep -v 'fetch-cache'
 # expect: no output describing the committed plane
 ```

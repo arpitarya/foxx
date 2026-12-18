@@ -1,6 +1,6 @@
 """Retrieval metrics, at document level, exactly as pre-registered.
 
-Ranking mirrors ``fux find``: score a pool of chunks with the archived BM25F,
+Ranking mirrors ``foxx find``: score a pool of chunks with the archived BM25F,
 aggregate per file by **max chunk score**, order by ``(-round(score, 9), path)``.
 That aggregation rule is copied from the archived ``_run_find`` rather than
 reinvented, because a different tie-break would make the two arms differ for a
@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import math
 
-from fux.index.bm25f import Searcher
+from foxx.index.bm25f import Searcher
 
 __all__ = [
     "CHUNK_POOL",

@@ -18,10 +18,10 @@ description: "W-268 — ingest of 10 000 documents in under one second. Three fo
 |---|---|
 | **status** | **accepted 2026-10-25** (F1 = S1, F3 = P1); nothing built — research done 2026-10-10 in Cowork ([proposal](../proposals/ingest-under-one-second.md)); nothing built |
 | **the call** | skip unchanged documents in Python (G1/G2), then move the hot path of a full ingest into a Rust core shipped as pre-compiled wheels (G3); a machine with no wheel runs today's Python engine, byte-identical and slower |
-| **confidence** | **high** that G1/G2 are reachable in Python (the 4.90 s is all unchanged-document work); **medium** on G3 < 1 s natively — projected from a prototype and engine numbers, not measured on fux; **low** on macOS per-file read cost until step 0 measures it |
-| **reopen-trigger** | (1) step 0 measures opening + reading 10 000 files on the Mac at ≥ 1 s **even in parallel**, or Python start-up + import alone at ≥ 1 s; **or** (2) the Rust spike projects G3 ≥ 1 s from measured stages; **or** (3) a platform fux supports cannot be given a wheel; **or** (4) a filed run shows pure Python reaching G3 < 1 s (free-threading, a JIT) |
+| **confidence** | **high** that G1/G2 are reachable in Python (the 4.90 s is all unchanged-document work); **medium** on G3 < 1 s natively — projected from a prototype and engine numbers, not measured on foxx; **low** on macOS per-file read cost until step 0 measures it |
+| **reopen-trigger** | (1) step 0 measures opening + reading 10 000 files on the Mac at ≥ 1 s **even in parallel**, or Python start-up + import alone at ≥ 1 s; **or** (2) the Rust spike projects G3 ≥ 1 s from measured stages; **or** (3) a platform foxx supports cannot be given a wheel; **or** (4) a filed run shows pure Python reaching G3 < 1 s (free-threading, a JIT) |
 
-**The clock (same for every option):** wall clock of the `fux ingest`
+**The clock (same for every option):** wall clock of the `foxx ingest`
 **command**, start-up and accelerator build included, gen-4 rung-10000,
 Arpit's Mac, warm cache. **G1** nothing changed · **G2** one file changed ·
 **G3** full ingest from no index. Today: timed run 4.90 s (G1), 9.44 s (G3);
@@ -66,11 +66,11 @@ starts from a measured budget (step 0) and a spike, not a projection.
 
 **How the Rust core executes on a user's machine** (Arpit asked, 2026-10-10):
 the core is compiled **on CI**, once per platform, into a native library inside
-the wheel — `fux/_native.abi3.so` on macOS/Linux, `fux\_native.pyd` (a DLL) on
-Windows. `pip`/`uv` picks the wheel for the machine; `import fux._native` loads
+the wheel — `foxx/_native.abi3.so` on macOS/Linux, `foxx\_native.pyd` (a DLL) on
+Windows. `pip`/`uv` picks the wheel for the machine; `import foxx._native` loads
 the library into the same Python process; Python calls it like a function.
 **No Rust, compiler or runtime on the user's machine**, and no new `.exe` — the
-`fux.exe` launcher pip creates today is unchanged. One abi3 wheel per platform
+`foxx.exe` launcher pip creates today is unchanged. One abi3 wheel per platform
 covers Python 3.12, 3.13, 3.14 and later (L7); free-threaded CPython cannot load
 abi3 wheels until `abi3t` in 3.15 ([pyo3](https://pyo3.rs/main/building-and-distribution.html)).
 
@@ -78,7 +78,7 @@ abi3 wheels until `abi3t` in 3.15 ([pyo3](https://pyo3.rs/main/building-and-dist
 
 | option | what that machine gets | engines maintained | L2 ("works the same on every machine") | consumer installs Rust? |
 |---|---|---|---|---|
-| **P1 — Python engine as fallback** *(recommended)* | today's Python ingest: **byte-identical**, slower; `fux doctor` names the engine | two — but the Python one is needed anyway as the reference every Rust result is diffed against | ✅ same capability, same bytes | never |
+| **P1 — Python engine as fallback** *(recommended)* | today's Python ingest: **byte-identical**, slower; `foxx doctor` names the engine | two — but the Python one is needed anyway as the reference every Rust result is diffed against | ✅ same capability, same bytes | never |
 | P2 — wheels only, no sdist | install fails with "unsupported platform" | one | ⚠ a capability that works on one machine and not another | never |
 | P3 — publish an sdist | pip builds from source | one | ✅ | ❌ **yes** — breaks Arpit's condition |
 
@@ -92,7 +92,7 @@ covers free-threaded CPython until 3.15.
   (an SR names the crate set — all MIT/Apache), SR-LAW-4 (the shard-partitioned
   parallel design and the Rust ≡ Python test), SR-WORK-RELEASE (the wheel
   matrix on PyPI; npm unchanged — Node never ingests).
-- **Kept as is:** `.fux/decoders/` stays readable Python (L10) — the core calls
+- **Kept as is:** `.foxx/decoders/` stays readable Python (L10) — the core calls
   back for those files only; Python keeps the CLI and config loading; Rust reads
   the same TOML keys (L12).
 - **Hazard already named:** SR-INGEST decision 17 — anchors must resolve

@@ -1,13 +1,13 @@
 """W-168 step 1 obligation 7 — the Node reader folds anchors identically.
 
 **The differential law's third arm** (W-107): `node/` is a transcription of
-`src/fux/`, and the arm in `tools/differential/node_arm.py` answers *"do the
+`src/foxx/`, and the arm in `tools/differential/node_arm.py` answers *"do the
 two readers disagree on this corpus?"* over a real repo. It cannot answer
 *"does this corpus even contain the shape the new feature acts on?"* — and a
 corpus that never exercises a branch makes a forgotten transcription silent.
 
 So the feature brings its own corpus: a document reachable **only** through a
-linker's wording, with `[bm25f] anchor` switched on in `.fux/config/tune.toml` so
+linker's wording, with `[bm25f] anchor` switched on in `.foxx/config/tune.toml` so
 both readers pick the weight up from the file a consumer would edit.
 
 Compared on **parsed values, never stdout bytes** — W-107 hazard H2: Python
@@ -29,21 +29,21 @@ from pathlib import Path
 
 import pytest
 
-from fux.derive import build
-from fux.ingest.run import run
+from foxx.derive import build
+from foxx.ingest.run import run
 from l12_fixtures import write_config, write_dirs
 
 ENGINE = Path(__file__).resolve().parents[2]
-NODE_ENTRY = ENGINE / "node" / "fux.mjs"
+NODE_ENTRY = ENGINE / "node" / "foxx.mjs"
 
 pytestmark = pytest.mark.skipif(
     shutil.which("node") is None, reason="node is not on PATH on this machine"
 )
 
 #: Written to the file rather than passed in: the point of this test is that
-#: BOTH readers resolve the key out of `.fux/config/tune.toml`. `None` writes no file,
+#: BOTH readers resolve the key out of `.foxx/config/tune.toml`. `None` writes no file,
 #: which is the default (`ANCHOR`, on since 2026-09-24) — the case every fresh
-#: clone is in; `0.0` is what every repo that ran `fux setup` before then pins.
+#: clone is in; `0.0` is what every repo that ran `foxx setup` before then pins.
 TUNES = {
     "default": None,
     "off": "[bm25f]\nanchor = 0.0\n",
@@ -52,10 +52,10 @@ TUNES = {
 
 
 def _corpus(tmp_path: Path, tune: str | None = TUNES["two"]) -> Path:
-    listing = tmp_path / ".fux" / "sources" / "dirs"
+    listing = tmp_path / ".foxx" / "sources" / "dirs"
     listing.parent.mkdir(parents=True, exist_ok=True)
     write_dirs(tmp_path, "docs\n")
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
     (config_file(tmp_path, "pii")).write_text("", encoding="utf-8")
     write_config(tmp_path)
     files = {
@@ -90,7 +90,7 @@ def _node(root: Path, query: str, top: int) -> list[dict]:
 def _python(root: Path, query: str, top: int) -> list[dict]:
     env = dict(os.environ, PYTHONPATH=str(ENGINE / "src"))
     proc = subprocess.run(
-        [sys.executable, "-m", "fux", "ask", query, "--json", "--top", str(top)],
+        [sys.executable, "-m", "foxx", "ask", query, "--json", "--top", str(top)],
         capture_output=True, text=True, encoding="utf-8", cwd=root, env=env,
     )
     assert proc.returncode == 0, proc.stderr

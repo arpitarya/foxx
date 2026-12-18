@@ -8,21 +8,21 @@ status: accepted
 date: 2026-08-20
 amended: 2026-10-24
 feature: maintenance — the hooks, the deferring runner, the write lock, and the URL freshness daemon
-owns: [src/fux/maintain@907584da49a5, tools/maintenance-bench@1327184f960f, tools/runner-race@1d357606f738, src/fux/schemas/state.schema.json@fc7d0f478383, src/fux/acquire/urlstate.py@02bff7516346, src/fux/store/dirty.py@94e65bb0120f, src/fux/store/lastcited.py@f9d94f9e600b]
+owns: [src/foxx/maintain@0ce2edbfdbce, tools/maintenance-bench@a24989a0198d, tools/runner-race@0839c8b94088, src/foxx/schemas/state.schema.json@75230f609628, src/foxx/acquire/urlstate.py@c74a13b861a5, src/foxx/store/dirty.py@70708626e4a8, src/foxx/store/lastcited.py@6dd2a735ae93]
 laws: [L4, L5, ex-L5, L7]
 timestamp: 2026-08-20T00:00:00Z
-content_sha: 1fb456173b52a82081cbdd06d8bb24ae570e731aeec8c2096db3b98c1b667107
+content_sha: e73761e60f35ee1b429ef407577a36fef3f852ef723c126d02d8dcb4962b38db
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
 
 **Owns** — the components this record decides:
 
-- [`src/fux/acquire/urlstate.py`](../src/fux/acquire/urlstate.py) · file
-- [`src/fux/maintain/`](../src/fux/maintain) · dir
-- [`src/fux/schemas/state.schema.json`](../src/fux/schemas/state.schema.json) · file
-- [`src/fux/store/dirty.py`](../src/fux/store/dirty.py) · file
-- [`src/fux/store/lastcited.py`](../src/fux/store/lastcited.py) · file
+- [`src/foxx/acquire/urlstate.py`](../src/foxx/acquire/urlstate.py) · file
+- [`src/foxx/maintain/`](../src/foxx/maintain) · dir
+- [`src/foxx/schemas/state.schema.json`](../src/foxx/schemas/state.schema.json) · file
+- [`src/foxx/store/dirty.py`](../src/foxx/store/dirty.py) · file
+- [`src/foxx/store/lastcited.py`](../src/foxx/store/lastcited.py) · file
 - [`tools/maintenance-bench/`](../tools/maintenance-bench) · dir
 - [`tools/runner-race/`](../tools/runner-race) · dir
 
@@ -43,22 +43,22 @@ derived plane. All three are best-effort, **cannot block a commit**, and
 **A write lock.** Every command that writes the index holds it; read verbs hold
 nothing.
 
-**A daemon.** `fux daemon start` runs a clock that re-fetches URLs nobody has
+**A daemon.** `foxx daemon start` runs a clock that re-fetches URLs nobody has
 queried — the tail that answer-time verification structurally cannot reach.
 
 ```mermaid
 flowchart LR
     C["git commit"] --> PC["post-commit<br/>write dirty list<br/>+ spawn, then RETURN"]
-    PC --> RUN["detached runner<br/>fux ingest<br/>(one-shot, exits)"]
+    PC --> RUN["detached runner<br/>foxx ingest<br/>(one-shot, exits)"]
     RUN --> N["index changed?<br/>say so"]
     PC -.->|"never waits"| C
-    ASK["fux ask"] --> W8["pending? declare<br/>the count on the answer"]
+    ASK["foxx ask"] --> W8["pending? declare<br/>the count on the answer"]
     M["git merge"] --> MD["merge driver<br/>(SR-MERGE-DRIVER)"]
-    MD -->|resolved| PM["post-merge<br/>fux ingest"]
+    MD -->|resolved| PM["post-merge<br/>foxx ingest"]
     MD -->|"cannot"| R["REFUSE:<br/>both sides kept"]
-    K["git checkout"] --> PK["post-checkout<br/>fux build"]
-    D["fux daemon start"] --> SW["sweep: re-fetch URLs<br/>nobody queried"]
-    W["any index writer"] --> ex-L5["write.lock<br/>+ write_index: ex-L5 or FuxError"]
+    K["git checkout"] --> PK["post-checkout<br/>foxx build"]
+    D["foxx daemon start"] --> SW["sweep: re-fetch URLs<br/>nobody queried"]
+    W["any index writer"] --> ex-L5["write.lock<br/>+ write_index: ex-L5 or FoxxError"]
 ```
 
 <details>
@@ -68,20 +68,20 @@ flowchart LR
   git commit  --> post-commit: write the dirty list, spawn, RETURN
                      |                                    (never waits)
                      +--> detached runner (one-shot, exits)
-                              --> fux ingest
+                              --> foxx ingest
                               --> "the index changed - commit it"
 
-  fux ask     --> anything pending? say so on the answer
+  foxx ask     --> anything pending? say so on the answer
 
   git merge   --> merge driver (SR-MERGE-DRIVER)
-                     |-- resolved --> post-merge (fux ingest)
+                     |-- resolved --> post-merge (foxx ingest)
                      +-- cannot   --> REFUSE, both sides left in place
 
-  git checkout --> post-checkout (fux build, derived plane only)
+  git checkout --> post-checkout (foxx build, derived plane only)
 
-  fux daemon start --> a clock: re-fetch the URLs nobody queries
+  foxx daemon start --> a clock: re-fetch the URLs nobody queries
 
-  any index WRITER --> write.lock --> write_index --> ex-L5 holds, or FuxError
+  any index WRITER --> write.lock --> write_index --> ex-L5 holds, or FoxxError
   any READ verb    --> holds nothing
 ```
 
@@ -90,18 +90,18 @@ flowchart LR
 ### Examples
 
 ```console
-$ fux hooks
+$ foxx hooks
   wrote  post-commit
   wrote  post-merge
   wrote  post-checkout
-  merge driver registered: fux-merge-index %O %A %B %P
+  merge driver registered: foxx-merge-index %O %A %B %P
 ```
 
 It refuses rather than clobbers:
 
 ```console
-$ fux hooks
-  REFUSED post-commit — a hook is already there and fux did not write it
+$ foxx hooks
+  REFUSED post-commit — a hook is already there and foxx did not write it
   kept   post-merge (already current)
 ```
 
@@ -143,8 +143,8 @@ and **losing a user's uncommitted work to keep an index tidy is not a trade this
 project makes.**
 
 So the committed index lags, and **the lag is visible**: the hook prints *the
-index changed — commit .fux/index to keep it in step*, `fux ask` declares the
-pending count, and `fux doctor` reports staleness. **Late and honest beats
+index changed — commit .foxx/index to keep it in step*, `foxx ask` declares the
+pending count, and `foxx doctor` reports staleness. **Late and honest beats
 current and wrong.**
 
 **1a. `post-commit` DEFERS: it writes a dirty list, spawns a runner, and
@@ -173,7 +173,7 @@ an edge is a claim about *other* documents, and write every shard.
    doc rejected an always-on filesystem watcher; this starts on a commit and
    exits.
 3. ⚠ **The list alone buys no speedup, and at the design point none is
-   needed.** The runner still calls today's `fux ingest`, which walks the
+   needed.** The runner still calls today's `foxx ingest`, which walks the
    corpus. **The win is that nobody waits for it**, not that it got smaller.
    Measured 2026-10-09 (W-267): an unchanged delta at rung-10000 spends
    **4.90 s** outside extraction, under W-256 §8's pre-registered 5 s bar, so
@@ -181,9 +181,9 @@ an edge is a claim about *other* documents, and write every shard.
    ([run](../work/regression/2026-10-09-ingest-split-remeasure/VERDICT.md),
    `informed`; the margin is 0.09 s on one machine).
 
-**1b. `fux ask` declares the pending count.** A lagging index is the same class
+**1b. `foxx ask` declares the pending count.** A lagging index is the same class
 of claim the refer plane refuses to collapse — *we did not look* is not *we
-looked and it was fine*. `fux doctor` remains the detailed report; `ask` is
+looked and it was fine*. `foxx doctor` remains the detailed report; `ask` is
 where a reader who never runs `doctor` finds out.
 [SR-CLI](0101_cli-surface.md) carries the surface.
 
@@ -199,16 +199,16 @@ commit for an opaque one:
 | **is the lock held, or stale** | the lock can outlive a killed runner; a wedged repo with no way to see it is worse than no lock |
 | did the last run fail | a runner that dies leaves the list intact **and says nothing** |
 
-**It lives as a check inside `fux doctor`, not a new verb**, because `doctor`
+**It lives as a check inside `foxx doctor`, not a new verb**, because `doctor`
 already has the shape and [SR-CLI](0101_cli-surface.md) veto 1 forbids
-`fux <verb> <subverb>`. **`doctor` gained `--json`** — a status an agent cannot
+`foxx <verb> <subverb>`. **`doctor` gained `--json`** — a status an agent cannot
 parse is not a status.
 
 ⚠ **Read-only, and this is a decision rather than an omission.** The check
 reports a stale lock and **names the command to clear it**; it does not clear
 it. A surface that reports state and can also mutate it will eventually mutate
 it by accident, and **the specific accident here — clearing a lock whose owner
-is alive — puts two runners in `.fux/index/` at once.** Automatic
+is alive — puts two runners in `.foxx/index/` at once.** Automatic
 "provably stale" detection was rejected on the same ground: *provably* is a
 cross-platform pid claim, and being wrong about it once is a corrupted index.
 
@@ -216,9 +216,9 @@ cross-platform pid claim, and being wrong about it once is a corrupted index.
 
 | command | behaviour |
 |---|---|
-| `fux ingest` | if a runner holds the lock, **stop it, then run** |
-| `fux ingest --stop` | stop it and **do not** run |
-| `fux ingest --full` | as ever: re-extract everything rather than reuse by sha |
+| `foxx ingest` | if a runner holds the lock, **stop it, then run** |
+| `foxx ingest --stop` | stop it and **do not** run |
+| `foxx ingest --full` | as ever: re-extract everything rather than reuse by sha |
 
 **Why takeover rather than refuse-or-wait.** Refusing makes a person argue with
 a background job they did not start. Waiting reintroduces exactly the latency
@@ -243,7 +243,7 @@ derives the index from the merged content and repairs anything the driver had to
 refuse. A checkout authors no content, so only the gitignored runtime plane
 needs deriving.
 
-**2a. The derived plane refresh comes free.** `fux ingest` already derives the
+**2a. The derived plane refresh comes free.** `foxx ingest` already derives the
 accelerator and the graph plane in the same pass, so `post-commit` and
 `post-merge` get it without a second command.
 
@@ -254,29 +254,29 @@ can make the hooks best-effort**: the thing they optimise is speed, and the
 thing that protects the answer is somewhere else.
 
 **3. Every hook is best-effort and cannot block anything.** Every hook exits 0
-whatever happens to fux inside it. **A tool that blocks a commit because *its
+whatever happens to foxx inside it. **A tool that blocks a commit because *its
 own* index step failed has made itself the most important thing in the
 repository, which it is not.**
 
 **3a. Best-effort is never silent, and a hook does not trust PATH** (W-276,
-2026-10-11). `fux hooks --install` writes into each hook the absolute,
-unresolved path of the interpreter it is running in (`fux_python=`), and the
-hook runs `"$fux_python" -m fux.cli`. **PATH is only the fallback**, used when
+2026-10-11). `foxx hooks --install` writes into each hook the absolute,
+unresolved path of the interpreter it is running in (`foxx_python=`), and the
+hook runs `"$foxx_python" -m foxx.cli`. **PATH is only the fallback**, used when
 that interpreter is gone. When neither can run, the hook prints **one line**
-naming `fux hooks --install` and exits 0. When `post-commit`'s fux fails, it
-prints **one line** with the exit code and names `fux doctor`. When a dead
+naming `foxx hooks --install` and exits 0. When `post-commit`'s foxx fails, it
+prints **one line** with the exit code and names `foxx doctor`. When a dead
 process holds `write.lock`, `--spawn-runner` says so and names
-`fux ingest --stop`, instead of "already running". The hook never clears the
-lock (1c). **`fux doctor`'s `git hooks` row** flags a pinned interpreter that is
+`foxx ingest --stop`, instead of "already running". The hook never clears the
+lock (1c). **`foxx doctor`'s `git hooks` row** flags a pinned interpreter that is
 gone and a hook written before this decision (`unpinned`), and it repairs
-nothing. *Why:* the earlier form began `command -v fux >/dev/null 2>&1 ||
+nothing. *Why:* the earlier form began `command -v foxx >/dev/null 2>&1 ||
 exit 0` and ended `|| exit 0`. On the machine that filed W-276, `command -v`
-found a pyenv shim for a Python that had no fux. The shim exited 127, the hook
+found a pyenv shim for a Python that had no foxx. The shim exited 127, the hook
 swallowed it, and **39 commits from 2026-10-04 re-indexed nothing.** From a
 bare PATH the same hook skipped with no output at all. *What it does not cover:*
-the merge driver (decision 6) is still `fux-merge-index` resolved on PATH.
+the merge driver (decision 6) is still `foxx-merge-index` resolved on PATH.
 
-**4. Installation refuses rather than clobbers.** A hook fux did not write (no
+**4. Installation refuses rather than clobbers.** A hook foxx did not write (no
 marker line) is left exactly as it is, the others still install, and the refusal
 is printed. **Silently replacing a repo's `post-commit` is how a team loses its
 own tooling to a tool it installed to help.** `--uninstall` is symmetric: it
@@ -287,48 +287,48 @@ not tracked, so a hook cannot arrive with a clone — **a property to respect
 rather than route around, because a tool that installed itself on clone would
 execute code no reviewer saw.**
 
-*Amended 2026-10-21 (W-291, Arpit's ask, Cowork: "install hooks on fux setup").*
-**`fux setup` — a verb a human types — now installs them**, by calling the one
-installer `fux hooks` calls (`maintain.hooks.install`), unless the human typed
-`fux setup --no-hooks`. This does **not** reverse the paragraph above: a hook
+*Amended 2026-10-21 (W-291, Arpit's ask, Cowork: "install hooks on foxx setup").*
+**`foxx setup` — a verb a human types — now installs them**, by calling the one
+installer `foxx hooks` calls (`maintain.hooks.install`), unless the human typed
+`foxx setup --no-hooks`. This does **not** reverse the paragraph above: a hook
 still never arrives with `git clone` and is still never committed, so a
-colleague who clones a set-up repo has no hook until they run `fux setup` or
-`fux hooks` themselves. What changed is who has to type a second verb, not who
-decides: **only the person who typed `fux setup` gets hooks.** Setup is never
-fatal over them — no git repository prints one line (`run fux hooks after git
-init`) and exits 0, and a hook fux did not write is kept and named *kept
-(yours)*. `.gitattributes` is announced with the other paths outside `.fux/`.
+colleague who clones a set-up repo has no hook until they run `foxx setup` or
+`foxx hooks` themselves. What changed is who has to type a second verb, not who
+decides: **only the person who typed `foxx setup` gets hooks.** Setup is never
+fatal over them — no git repository prints one line (`run foxx hooks after git
+init`) and exits 0, and a hook foxx did not write is kept and named *kept
+(yours)*. `.gitattributes` is announced with the other paths outside `.foxx/`.
 Setup does not start the daemon (decision 9c stands), and decision 5a is
 untouched: the installed hooks run `--no-fetch` only.
 
 **5a. NO HOOK EVER TOUCHES THE NETWORK.** Without exception — **including** the
-commit that edits the `urls:` of `.fux/sources.yaml`, which is the exception that was
+commit that edits the `urls:` of `.foxx/sources.yaml`, which is the exception that was
 specifically proposed and specifically refused.
 
 - ⚠ **The refused version was narrow and still wrong.** *"Fetch, but only for
   the commit that changes the sources file"* is bounded by a diff and reads as
   self-evidently consented. **The consent is the problem, not the scope.** A
-  colleague clones, runs `fux hooks` once because the README said to, and from
+  colleague clones, runs `foxx hooks` once because the README said to, and from
   then on some commits send requests to hosts they never chose, from a machine
   that may be on a customer's network — **a one-time, invisible consent buying a
   per-commit, permanent consequence.**
-- **What still fetches:** `fux add <URL>` and `fux ingest`, both explicit
+- **What still fetches:** `foxx add <URL>` and `foxx ingest`, both explicit
   commands a human typed, and **the daemon**, which is started deliberately and
-  stays visible while it runs. **Network in fux is always something someone
+  stays visible while it runs. **Network in foxx is always something someone
   asked for in the moment or chose to leave running.**
 - 🔴 **Since 2026-09-15 that takes a flag, and the flag is where this refusal
-  now lives.** `fux ingest` absorbed `fux update` ([SR-CLI](0101_cli-surface.md)
+  now lives.** `foxx ingest` absorbed `foxx update` ([SR-CLI](0101_cli-surface.md)
   decision 16), so the bare verb fetches — and a `post-merge` hook running it
   bare would open sockets on every `git merge`, which is exactly the
-  *one-time, invisible consent* above. **`fux hooks` therefore writes
-  `fux ingest --no-fetch`**, and `post-commit` spawns a runner that is offline
+  *one-time, invisible consent* above. **`foxx hooks` therefore writes
+  `foxx ingest --no-fetch`**, and `post-commit` spawns a runner that is offline
   by construction. **The split is by CALLER, not by flag default** (W-177 open
   question 1, ruled (b) by Arpit): the daemon's job *is* freshness and it runs
   the bare verb; a git hook stays local-only and names its opt-out in the
   script, where anyone reading their own `.git/hooks/` can see it.
-- **The cost, stated:** URLs added by hand-editing `.fux/sources.yaml` are not
+- **The cost, stated:** URLs added by hand-editing `.foxx/sources.yaml` are not
   fetched at commit time. They wait for the daemon's next pass or an explicit
-  `fux ingest`. That is a delay, not a silence — `fux doctor` reports them.
+  `foxx ingest`. That is a delay, not a silence — `foxx doctor` reports them.
   🔴 **It did not, until 2026-09-12** (W-140 row 13). Every line of doctor's
   `url sources` row was computed from `url:` records **in the index**, and a
   line that has never been fetched has no record — so **the one case this
@@ -343,12 +343,12 @@ specifically proposed and specifically refused.
   string check on purpose**: the failure worth catching is a future edit adding
   a refresh back *just for the sources commit*, and a crude check catches that
   the same day it is written.
-- **This is L5 at its narrowest point.** A git hook is the one path in fux that
+- **This is L5 at its narrowest point.** A git hook is the one path in foxx that
   runs **without anyone deciding to run it**.
 
-**6. `fux hooks` registers the merge driver.** It writes
-`merge.fux-index.driver` into the repository's local git config and the
-`.fux/index/*.jsonl merge=fux-index` line into `.gitattributes`, under decisions
+**6. `foxx hooks` registers the merge driver.** It writes
+`merge.foxx-index.driver` into the repository's local git config and the
+`.foxx/index/*.jsonl merge=foxx-index` line into `.gitattributes`, under decisions
 4 and 5's refuse-rather-than-clobber policy. **What the driver does is
 [SR-MERGE-DRIVER](0130_merge-driver.md)'s.**
 
@@ -369,7 +369,7 @@ because a re-index was running, which trades a real problem for a worse one.
 
 ⚠ **The gap this closed was read from call sites and then reproduced.**
 `acquire()` had exactly one caller — the background runner. A foreground
-`fux ingest` evicted a runner and then wrote **holding nothing**, so two
+`foxx ingest` evicted a runner and then wrote **holding nothing**, so two
 foreground ingests raced with nothing noticing.
 `test_two_foreground_writers_actually_race_without_it` spawns two processes and
 is the reproduction that had to exist before anything was built on the claim.
@@ -408,8 +408,8 @@ SR-LOCKS is now **accepted** and is where the single-mutex mechanism is
 recorded end to end; this decision stays because the hooks and the runner are
 what take it.
 
-**9. `fux daemon` — a resident clock.** Owns
-[`src/fux/maintain/daemon.py`](../src/fux/maintain/daemon.py).
+**9. `foxx daemon` — a resident clock.** Owns
+[`src/foxx/maintain/daemon.py`](../src/foxx/maintain/daemon.py).
 
 **What it is for.** Answer-time verification covers the **head** — a URL is
 noticed as changed when someone retrieves it. It cannot reach the **tail**: a
@@ -417,43 +417,43 @@ URL nobody queries is never cited, never fetched, and nothing notices. **No
 amount of answer-time verification closes that.** The clock does.
 
 ⚠ **This is a resident process, and that cost is accepted rather than argued
-away.** Fux now owns a lifecycle: start, stop, crash, laptop sleep, double-run,
+away.** Foxx now owns a lifecycle: start, stop, crash, laptop sleep, double-run,
 stale build after upgrade. What it is *not* is the filesystem watcher the
 compare doc rejected — **that one fired on every save, with no moment of
 choosing.** This starts because a human typed `start`, and the compare verdict
 governs how a **local source edit** reaches the index, where this governs how a
 **remote URL change** is noticed.
 
-**9a. It writes `.fux/index/` directly and takes the same `write.lock`.** That
+**9a. It writes `.foxx/index/` directly and takes the same `write.lock`.** That
 makes it a **second writer**, and every consequence is paid explicitly:
 
 - **The same lock**, never a second lock file. **Two locks guarding one resource
   is not locking.**
 - **Released between sweeps, never held across the sleep.** An hour-long hold
-  would block every `fux ingest` in the repository.
+  would block every `foxx ingest` in the repository.
 - **The stop is cooperative and is never a signal**, for decision 1d's reason
   unchanged. A `stop` that times out is **reported, not escalated** — and that
   is the honest outcome, not a missing feature.
 - **A killed daemon leaves a stale lock**, exactly as a killed runner does, and
-  decisions 1c/1d already answer it: `fux doctor` reports, `fux ingest` takes
+  decisions 1c/1d already answer it: `foxx doctor` reports, `foxx ingest` takes
   over, **nothing decides on its own that a lock is dead.**
 
 **9b. Nothing outside the repository, ever.** Spawned as
-`sys.executable -m fux.cli` — the interpreter already running, so the project's
+`sys.executable -m foxx.cli` — the interpreter already running, so the project's
 `.venv` is pinned rather than looked up on `PATH`. **No launchd plist, no
 systemd unit, no crontab entry, no global install.** Gated by
 [`tests/maintain/test_daemon.py`](../tests/maintain/test_daemon.py), which
 strips comments and string literals before checking, so the module may document
 the constraint without tripping the test that enforces it.
 
-**9c. Nothing may start it but a human.** Not `fux setup`, not `fux hooks`, not
+**9c. Nothing may start it but a human.** Not `foxx setup`, not `foxx hooks`, not
 a hook body — asserted per hook. **The consent is the whole of the argument, so
 the moment something else starts it, the argument is void.**
 
 **9c-i. The sweep is verified END TO END, and by a positive control.** Measured
 2026-08-27 —
 [the daemon-lifecycle capture](../work/regression/2026-08-27-daemon-lifecycle/report.md).
-`start` → sweep → **a page changed under fux, picked up on the next declared
+`start` → sweep → **a page changed under foxx, picked up on the next declared
 interval, unassisted** → `stop` → pid reaped, `write.lock` free.
 
 - ⚠ **The reason it needed a real run at all is the defect it was proving
@@ -477,7 +477,7 @@ interval, unassisted** → `stop` → pid reaped, `write.lock` free.
 (W-225 stage 3b, 2026-09-27, [SR-LAW-12](0014_LAW-12-values-live-in-config.md)).
 Until then it had a default of 60, on the argument that it only decides how often. The law
 leaves no default in code; the template writes `60`. **A repo with no
-`[sources.url]` has no cadence, so `fux daemon start` refuses it**, naming why
+`[sources.url]` has no cadence, so `foxx daemon start` refuses it**, naming why
 — the daemon keeps URLs fresh (9c-i), and the git hooks already keep directory
 sources current. It used to sweep such a repo every 60 minutes. **No adaptive
 scheduling** — proportional-to-change-rate is out of scope.
@@ -488,7 +488,7 @@ refer plane records a `url:` doc id when a cited document's sha no longer
 matches ([SR-REFER](0127_refer-plane.md) decision 15).
 
 `dirty.py` is **advisory, never authoritative**, and that sentence is what keeps
-L4 true: `fux ingest` re-walks the whole corpus regardless, so the list can never
+L4 true: `foxx ingest` re-walks the whole corpus regardless, so the list can never
 change a committed byte. **A URL refresh driven by the list *is* authoritative
 for the URLs it names**, because not fetching the rest is the entire point. The
 defence:
@@ -510,13 +510,13 @@ entry, `url-shas.json` and `last-cited.json`, and the readers call
 
 **The defensiveness was right and survives.** These files can be truncated by a
 killed runner, hand-edited by someone debugging a failing URL, or written by an
-older fux, so a reporting plane must **degrade rather than raise**. What changed
+older foxx, so a reporting plane must **degrade rather than raise**. What changed
 is *where* the tolerance lives: `coerce` keeps declared, well-typed fields and
 drops the rest, so **a new field is declared in one place instead of a place
 plus a reader that must remember it.**
 
 ⚠ **These counters are runs, never seconds**, because
-[`refer/fetchcache.py`](../src/fux/refer/fetchcache.py) states that wall
+[`refer/fetchcache.py`](../src/foxx/refer/fetchcache.py) states that wall
 clock lives in the TTL store and nowhere else. A `validated_at` / `changed_at`
 pair was specified and **not shipped**: it would have quietly contradicted an
 accepted record. **`token` is declared absent on purpose** — it belongs to an
@@ -529,12 +529,12 @@ Ruled by Arpit 2026-08-28.
 
 - **It carried `outcome` and nothing else**, and both halves of that cost
   something real:
-  - A `FuxError` about `max_parallel` and a dead network were **the same bare
+  - A `FoxxError` about `max_parallel` and a dead network were **the same bare
     `"failed"`**, so a misconfigured repository failed forever with nothing to
     go on.
   - ⚠ **An `"ok"` sweep could skip URLs silently.** Two of seven did in the
     [2026-08-27 real-network run](../work/regression/2026-08-27-daemon-real-url/report.md),
-    and the only surface that said so was a foreground `fux ingest` nobody runs.
+    and the only surface that said so was a foreground `foxx ingest` nobody runs.
     **`outcome: "ok"` with `skipped: 2` is a state the old shape could not
     express at all.**
 - **`reason` explains something or is absent** — never an empty string. A field
@@ -543,13 +543,13 @@ Ruled by Arpit 2026-08-28.
 - **Bounded at 300 characters, and it carries the FIRST skip, not a list.** This
   file is rewritten every sweep; an unbounded field on it is how a runtime file
   grows without anyone deciding it should. The count says how many.
-- **The exception TYPE is carried with the message**: a `FuxError` is the repo's
-  own refusal (fix your config), anything else is a surprise (fix fux).
+- **The exception TYPE is carried with the message**: a `FoxxError` is the repo's
+  own refusal (fix your config), anything else is a surprise (fix foxx).
 - ⚠ **`daemon.status` shipped UNDECLARED.** It is now in
-  [`state.schema.json`](../src/fux/schemas/state.schema.json), which is the
+  [`state.schema.json`](../src/foxx/schemas/state.schema.json), which is the
   gap that file exists to close — two readers were hand-rolling their own
   tolerance for what might be in it.
-- **`fux doctor` surfaces it**, because `fux daemon status` is what a person runs
+- **`foxx doctor` surfaces it**, because `foxx daemon status` is what a person runs
   when they already suspect something and `doctor` is what they run when they do
   not. A daemon that never ran is **not** a finding — a check that fires for
   everyone is one people learn to skip.
@@ -557,7 +557,7 @@ Ruled by Arpit 2026-08-28.
 **13. `token_sha` — the validation token's hash, and never the token.** W-87 P4
 fork 4, ruled 2026-08-28 with fork 3.
 
-- **`sha256(token)` in `url-state.json`.** An `ETag` is opaque to fux but not
+- **`sha256(token)` in `url-state.json`.** An `ETag` is opaque to foxx but not
   necessarily to everyone: it can be a content hash, a version counter, or an
   internal object id. This file is gitignored and is still exactly the kind of
   local state that ends up in a support bundle. **Hashing compares as well as the
@@ -576,12 +576,12 @@ fork 4, ruled 2026-08-28 with fork 3.
 **`--status` selects the mode; `--json` selects only the rendering** (W-140
 row 10, 2026-09-11). `cmd_hooks` read `args.json` for both, and the output
 config fills that field — so **a repo with `[cli.json] enabled = true` had a
-`fux hooks` that installed nothing** and printed a status report instead. A
+`foxx hooks` that installed nothing** and printed a status report instead. A
 true report, of a repo nobody had wired, from the command whose job is to wire
 it.
 
 - **The resolver keeps the flag as TYPED** (`args.json_explicit`) so an
-  explicit `fux hooks --json` still means *report* — whoever scripted that
+  explicit `foxx hooks --json` still means *report* — whoever scripted that
   keeps it — while a repo-wide rendering default cannot reach the mode.
 - **Installing now renders JSON when JSON is on**, rather than falling back to
   text: a machine reading this CLI gets the work that was done, not a
@@ -600,7 +600,7 @@ handed the cost to the next `--fast` query.
 - **Best-effort, and after the outcome is decided.** The accelerator is
   disposable by design, the shards are already written and correct, and a build
   failure must never turn a successful re-index into a reported failure. It is
-  recorded in the run status instead, where `fux doctor` can read it.
+  recorded in the run status instead, where `foxx doctor` can read it.
 - **A missed build was never a wrong answer**, because `accel.is_fresh` checks
   the build stamp against the shards — it was a slower query and a plane that
   quietly stopped being maintained by the thing that maintains everything else.
@@ -613,7 +613,7 @@ written, and `store/writer.py::_atomic_write` puts `<shard>.jsonl.tmp` **beside*
 the shard, inside a **committed** directory, untracked and un-ignored:
 
 ```
-git add -A exited 128: fatal: unable to stat '.fux/index/7c.jsonl.tmp':
+git add -A exited 128: fatal: unable to stat '.foxx/index/7c.jsonl.tmp':
   No such file or directory
 ```
 
@@ -625,7 +625,7 @@ the fix is **W-185** and is deliberately not applied in the pass that captured i
 
 ⚠ **The sibling temp file is CORRECT and must stay a sibling.** `os.replace` is
 atomic only within one filesystem. What leaks is the *name*, not the strategy,
-and moving the file to `.fux/runtime/` would trade a rare `git` failure for a
+and moving the file to `.foxx/runtime/` would trade a rare `git` failure for a
 rare `OSError` in the writer.
 
 **1f. `tools/runner-race/` exists because waiting for a rare interleaving is not
@@ -644,33 +644,33 @@ reach: the handoff window's surviving ordering needs a delay injected **inside**
 
 **Where this record's fixed values live — [L12](0014_LAW-12-values-live-in-config.md), W-225, 2026-09-27.**
 Each name below keeps its spelling in code and holds no literal: it is read from
-[`src/fux/constants.toml`](../src/fux/constants.toml), and a missing key stops the
+[`src/foxx/constants.toml`](../src/foxx/constants.toml), and a missing key stops the
 process naming it ([SR-CONSTANTS](0159_constants.md)). **The values are unchanged** —
 this moved where they are written, not what they are.
 
-- `src/fux/maintain/daemon.py` — `PID_NAME` ← `[maintain] daemon_pid`, `STOP_NAME` ← `[maintain] daemon_stop`, `STATUS_NAME` ← `[maintain] daemon_status`
-- `src/fux/store/dirty.py` — `DIRTY_NAME` ← `[maintain] dirty`
-- `src/fux/maintain/hooks.py` — `MERGE_DRIVER_NAME` ← `[hooks] merge_driver`, `MARKER` ← `[hooks] marker`; and, from `src/fux/templates/hooks/` ([L12](0014_LAW-12-values-live-in-config.md) decision 6b, R13, 2026-09-28), `_PREAMBLE` ← `[templates] hook_preamble` (`{marker}` filled from `[hooks] marker`) and `HOOKS` ← `[hooks] names`, each body `<name>.sh.txt` after the preamble — the bytes installed are unchanged
-- `src/fux/store/lastcited.py` — `short` ← `[maintain] last_cited`
-- `src/fux/maintain/runner.py` — `LOCK_NAME` ← `[maintain] write_lock`, `STOP_NAME` ← `[maintain] runner_stop`, `STATUS_NAME` ← `[maintain] runner_status`, `HANDOFF_ENV` ← `[env] runner_handoff`, `NO_SPAWN_ENV` ← `[env] no_spawn`
-- `src/fux/acquire/urlstate.py` — `STATE_NAME` ← `[maintain] url_state`, `SCHEMA_NAME` ← `[maintain] url_state_schema`
+- `src/foxx/maintain/daemon.py` — `PID_NAME` ← `[maintain] daemon_pid`, `STOP_NAME` ← `[maintain] daemon_stop`, `STATUS_NAME` ← `[maintain] daemon_status`
+- `src/foxx/store/dirty.py` — `DIRTY_NAME` ← `[maintain] dirty`
+- `src/foxx/maintain/hooks.py` — `MERGE_DRIVER_NAME` ← `[hooks] merge_driver`, `MARKER` ← `[hooks] marker`; and, from `src/foxx/templates/hooks/` ([L12](0014_LAW-12-values-live-in-config.md) decision 6b, R13, 2026-09-28), `_PREAMBLE` ← `[templates] hook_preamble` (`{marker}` filled from `[hooks] marker`) and `HOOKS` ← `[hooks] names`, each body `<name>.sh.txt` after the preamble — the bytes installed are unchanged
+- `src/foxx/store/lastcited.py` — `short` ← `[maintain] last_cited`
+- `src/foxx/maintain/runner.py` — `LOCK_NAME` ← `[maintain] write_lock`, `STOP_NAME` ← `[maintain] runner_stop`, `STATUS_NAME` ← `[maintain] runner_status`, `HANDOFF_ENV` ← `[env] runner_handoff`, `NO_SPAWN_ENV` ← `[env] no_spawn`
+- `src/foxx/acquire/urlstate.py` — `STATE_NAME` ← `[maintain] url_state`, `SCHEMA_NAME` ← `[maintain] url_state_schema`
 
 <!-- L12-VALUES-END -->
 
 **The maintenance plane's fixed numbers are `constants.toml` keys**: a remembered question's key width (`[maintain] question_key_hex`), the write lock's mode (`[maintain] lock_mode`), and the two Windows API constants the liveness check uses (`[win32]`). Its tunables (poll, timeout, passes, streak) are stage 5e's. ([L12](0014_LAW-12-values-live-in-config.md) decision 6a, W-225 stage 5c, 2026-09-28)
 
-**The maintenance plane's pacing is `fux.toml [maintain]`** ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 5e, 2026-09-28): `daemon_poll_s`, `runner_poll_s`, `stop_timeout_s` (shared by `stop` and the runner, one number for one gesture), `last_cited_max` and `stop_every_docs` ([SR-CONFIG](0113_config.md) decision 18). ⚠ **`MAX_PASSES` is not a key**: it is the bound veto condition 6 needs to hold, so it is `constants.toml [maintain] max_passes`. `request_stop`, `take_over` and `stop` take `timeout=None` and read the key.
+**The maintenance plane's pacing is `foxx.toml [maintain]`** ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 5e, 2026-09-28): `daemon_poll_s`, `runner_poll_s`, `stop_timeout_s` (shared by `stop` and the runner, one number for one gesture), `last_cited_max` and `stop_every_docs` ([SR-CONFIG](0113_config.md) decision 18). ⚠ **`MAX_PASSES` is not a key**: it is the bound veto condition 6 needs to hold, so it is `constants.toml [maintain] max_passes`. `request_stop`, `take_over` and `stop` take `timeout=None` and read the key.
 
 **`runner.acquire` requires `required` and `runner.spawn` requires `handoff`** ([L12](0014_LAW-12-values-live-in-config.md) decision 6a R8, W-225 stage 6, 2026-09-28); the runner and the daemon pass `refresh_urls` and `full` to `run()`.
 
 **No decision here moved** ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 7, 2026-09-28). A component this record owns or describes now reads an artefact name or a format value from `constants.toml` that it spelled in code; every value is unchanged. The veto test `tests/test_l12_values_live_in_config.py` now holds the rest of its literals to `tests/l12_allow.toml`.
 
-**No decision here moved** (W-242 Tier 2, 2026-10-03): `node/src/maintain/runner.mjs` is a narrow twin of `runner.py`, the write lock alone, for Node's `fux build`. Node runs no hook, runner or daemon.
+**No decision here moved** (W-242 Tier 2, 2026-10-03): `node/src/maintain/runner.mjs` is a narrow twin of `runner.py`, the write lock alone, for Node's `foxx build`. Node runs no hook, runner or daemon.
 
 **No decision here moved** (W-261, 2026-10-05): the write lock moved from `maintain/runner.py` to `store/lock.py` (SR-LOCKS'); `runner` re-exports every name, so `runner.acquire` and `runner.write_lock` keep their callers. `node/src/maintain/runner.mjs`, which was only ever the lock, became `lock.mjs`, so this record no longer claims `node/src/maintain/`.
 
 
-**W-236 — section records (2026-10-10; built on branch `w236-sections`, unmerged until [its run](../work/regression/2026-10-10-section-records/PRE-REGISTRATION.md) passes).** `fux hooks install` binds the driver to `.fux/index/sections/*.jsonl` too. A `.gitattributes` `*.jsonl` does not cross a `/`, so the existing line never covered the section plane ([SR-SECTIONS](0161_sections.md) decision 9).
+**W-236 — section records (2026-10-10; built on branch `w236-sections`, unmerged until [its run](../work/regression/2026-10-10-section-records/PRE-REGISTRATION.md) passes).** `foxx hooks install` binds the driver to `.foxx/index/sections/*.jsonl` too. A `.gitattributes` `*.jsonl` does not cross a `/`, so the existing line never covered the section plane ([SR-SECTIONS](0161_sections.md) decision 9).
 
 **Hooks install where git runs them (W-307 phase 1, [SR-LAW-16](0018_LAW-16-a-checkout-answers-for-itself.md)).** From a linked worktree, `_hooks_dir` follows the gitdir's `commondir` file to `<common dir>/hooks` (no git command), as git itself does; `core.hooksPath`, when set, wins over both and a relative value is relative to the checkout. Before this, a worktree installed into `.git/worktrees/<name>/hooks`, which git never runs.
 
@@ -711,7 +711,7 @@ this moved where they are written, not what they are.
   and the ingest that does run is detached with no terminal to paint — so the
   silence is answered by removing the wait rather than by narrating it.
   `post-merge` and `post-checkout` run inline and still export
-  `FUX_NO_PROGRESS=0`. **`fux-merge-index` stays silent regardless** — git owns
+  `FOXX_NO_PROGRESS=0`. **`foxx-merge-index` stays silent regardless** — git owns
   the merge driver's stdio contract.
 - **A `git diff` delta hook is not built, and the reason is a number.** A
   one-document re-ingest is **0.84 s at 10 000 documents**, linear at ~82 µs per
@@ -737,8 +737,8 @@ this moved where they are written, not what they are.
 - **`pre-commit` with `git stash --keep-index`.** Rejected: decision 1.
 - **A `pre-commit` hook that only *warns* when the index is stale.** Genuinely
   attractive, and the reason it is not here is that it adds a second mechanism
-  answering the question `fux doctor` already answers.
-- **Committing the hooks into `.fux/hooks/` and symlinking.** Rejected: it makes
+  answering the question `foxx doctor` already answers.
+- **Committing the hooks into `.foxx/hooks/` and symlinking.** Rejected: it makes
   `git clone` install executable code, which is what decision 5 refuses.
 - **A hook that fetches, but only for the commit that edits the sources file.**
   Rejected under decision 5a — the consent is the problem, not the scope.
@@ -758,7 +758,7 @@ whose shape and whose read-modify-write it copies exactly. **The decision is
 [SR-REFUSAL](0146_refusals.md) decision 11**, which owns refusals; what this
 record holds is unchanged and is why the counter lives here rather than in a
 new file — *counters, never clocks*, advisory only, and
-[`skipnotice`](../src/fux/ingest/skipnotice.py) already refused a second
+[`skipnotice`](../src/foxx/ingest/skipnotice.py) already refused a second
 runtime file for URL facts on the grounds that it would put the answer in two
 places. **An offline run never touches it**, exactly like `observe`.
 
@@ -766,7 +766,7 @@ places. **An offline run never touches it**, exactly like `observe`.
 
 ### Reference (required)
 
-- The code: [`src/fux/maintain/`](../src/fux/maintain/) — `hooks.py`,
+- The code: [`src/foxx/maintain/`](../src/foxx/maintain/) — `hooks.py`,
   `runner.py`, `daemon.py`, `dirty.py`, `urlstate.py`, `lastcited.py` and
   `state.schema.json`; ⚠ **the write-time law at `assert_meta_policy` in
   `store/writer.py` was DELETED on 2026-09-20** (W-194) and is named rather
@@ -788,7 +788,7 @@ places. **An offline run never touches it**, exactly like `observe`.
   [`2026-08-23-r5-rerun-after-code-removal`](../work/regression/2026-08-23-r5-rerun-after-code-removal/report.md).
 - `githooks(5)` — that `post-commit` cannot affect the commit's outcome, which
   is why decision 3 is safe — <https://git-scm.com/docs/githooks>
-- `gitattributes(5)` §"Defining a custom merge driver" — what `fux hooks` has to
+- `gitattributes(5)` §"Defining a custom merge driver" — what `foxx hooks` has to
   write for git to call the driver at all —
   <https://git-scm.com/docs/gitattributes#_defining_a_custom_merge_driver>
 - Prior art for deferring index maintenance off the write path: Lucene's
@@ -833,20 +833,20 @@ ids, and those arrive one per commit.
 ⚠ **This is not veto condition 6 and the distinction is the terminating
 argument, not a reassurance.** Nothing becomes resident: each process is still
 one-shot, still watches nothing, and a chain that makes no progress stops after
-one link. A pending stop cancels the handoff outright — `fux daemon stop` means
+one link. A pending stop cancels the handoff outright — `foxx daemon stop` means
 stop, not *stop and start another one*.
 
 🔴 **And a successor never clears a stop.** `run_once` clears a stop file it
 decides was aimed at an earlier runner — right for a spawn a commit made, and
-wrong for a handoff: `fux daemon stop` lands in the gap between the parent
+wrong for a handoff: `foxx daemon stop` lands in the gap between the parent
 releasing the lock and the successor claiming it, and the successor would clear
 the stop meant for both of them and keep writing. **Measured the same day** —
 `tests_e2e`'s merge-driver test failed on macOS because a successor rewrote the
 shard the assertions were reading, after `quiesce` had stopped its parent. A
-handoff runner (marked by `FUX_RUNNER_HANDOFF` in its environment) records
+handoff runner (marked by `FOXX_RUNNER_HANDOFF` in its environment) records
 `stopped` and exits instead of guessing.
 
-**`FUX_NO_SPAWN=1` makes every spawn a no-op** (added 2026-09-13). Hooks still
+**`FOXX_NO_SPAWN=1` makes every spawn a no-op** (added 2026-09-13). Hooks still
 run and still install the merge driver, the dirty list still records, and
 nothing detaches.
 
@@ -854,7 +854,7 @@ nothing detaches.
 unreliable.** A re-index writes into the repository at a moment nobody chose,
 and a `git merge` landing there dies `fatal: stash failed` — which is how
 `tests_e2e`'s merge-driver test failed on macOS CI while saying nothing about
-the merge driver. ⚠ **`fux daemon stop` cannot close that window**: a spawn
+the merge driver. ⚠ **`foxx daemon stop` cannot close that window**: a spawn
 already in flight has not claimed the lock, so there is nothing for a stop to
 wait on. That is a real limit of the stop protocol, stated here rather than
 discovered again.
@@ -888,7 +888,7 @@ re-index; and that the successor is spawned carrying the marker at all).
 4. **A status surface mutates the thing it reports** — the doctor check, or any
    successor verb, clears a lock, writes the dirty list, or starts a runner.
    Decision 1c makes read-only the property, and the failure it guards is two
-   writers in `.fux/index/`.
+   writers in `.foxx/index/`.
 5. **A stop leaves a partial shard, or a stopped run clears the dirty list.**
    The first means the stop was a kill rather than cooperative; the second means
    a run that did not complete behaved as if it had.
@@ -920,15 +920,15 @@ re-index; and that the successor is spawned carrying the marker at all).
     is about a **failure** at any point, stop or not. Both are checkable in
     `tests_e2e/test_maintenance.py`.
 
-11. **A hook-driven test passes with `fux` unreachable on `PATH`.** Before
-    decision 3a the hook's first line was `command -v fux >/dev/null 2>&1 ||
+11. **A hook-driven test passes with `foxx` unreachable on `PATH`.** Before
+    decision 3a the hook's first line was `command -v foxx >/dev/null 2>&1 ||
     exit 0`, so an absent install turned every hook into a no-op that reported
-    success. Since 3a a hook reaches fux through the pinned interpreter, and
-    `tests_e2e/test_maintenance.py::test_a_commit_with_fux_off_path_still_re_indexes`
+    success. Since 3a a hook reaches foxx through the pinned interpreter, and
+    `tests_e2e/test_maintenance.py::test_a_commit_with_foxx_off_path_still_re_indexes`
     asserts a commit made with `PATH=/usr/bin:/bin` still re-indexes.
-    `tests_e2e/test_maintenance.py::test_the_hook_environment_can_actually_find_fux`
-    is the guard; **measured 2026-08-27**, removing `fux` from `PATH` fails four
-    hook tests and used to leave `test_nothing_fux_spawned_outlives_its_own_run`
+    `tests_e2e/test_maintenance.py::test_the_hook_environment_can_actually_find_foxx`
+    is the guard; **measured 2026-08-27**, removing `foxx` from `PATH` fails four
+    hook tests and used to leave `test_nothing_foxx_spawned_outlives_its_own_run`
     green, because its every assertion is that something is ABSENT. That one now
     carries a positive control of its own.
 
@@ -936,7 +936,7 @@ re-index; and that the successor is spawned carrying the marker at all).
 
 ```bash
 # 1 — is the committed index behind the working tree?
-fux doctor
+foxx doctor
 
 # 2 — is the commit path constant in the corpus?
 work/regression/2026-08-20-r5-hook-latency/evidence/reproduce.sh
@@ -945,7 +945,7 @@ work/regression/2026-08-20-r5-hook-latency/evidence/reproduce.sh
 
 # 3 — the runner is bounded, and nothing it spawns outlives its work
 uv run pytest -q tests/maintain/test_runner.py -k "stranded or bounded"
-pgrep -fl 'fux.cli ingest'   # expect: nothing, once the runner has finished
+pgrep -fl 'foxx.cli ingest'   # expect: nothing, once the runner has finished
 
 # 4 — the status surface is read-only: reporting must never repair
 uv run pytest -q tests/maintain/test_status_readonly.py
@@ -984,8 +984,8 @@ evidence.*
 
 **Code**
 
-- [`src/fux/maintain/`](../src/fux/maintain/)
-- [`src/fux/store/writer.py`](../src/fux/store/writer.py)
+- [`src/foxx/maintain/`](../src/foxx/maintain/)
+- [`src/foxx/store/writer.py`](../src/foxx/store/writer.py)
 - [`tools/maintenance-bench/`](../tools/maintenance-bench/)
 - [`tests/maintain/`](../tests/maintain/)
 - [`tests_e2e/test_maintenance.py`](../tests_e2e/test_maintenance.py)

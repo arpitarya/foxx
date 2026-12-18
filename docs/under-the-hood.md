@@ -1,19 +1,19 @@
 ---
 type: Guide
-description: "Under the hood — the architecture diagrams, the laws fux is built under, security and sensitive text, the roadmap, the release status, and the reading order for contributors. Moved out of the README on 2026-12-16 (Arpit's ruling, SR-WORK-DOCS decision 15)."
+description: "Under the hood — the architecture diagrams, the laws foxx is built under, security and sensitive text, the roadmap, the release status, and the reading order for contributors. Moved out of the README on 2026-12-16 (Arpit's ruling, SR-WORK-DOCS decision 15)."
 ---
 
 # Under the hood
 
-> **fux** is pronounced **"fox"**. It is the index for the playbook of how an AI agent should work.
+> **foxx** is pronounced **"fox"**. It is the index for the playbook of how an AI agent should work.
 
-For contributors and anyone who wants to know how fux is built and governed. Start at the [README](../README.md) if you only want to use it.
+For contributors and anyone who wants to know how foxx is built and governed. Start at the [README](../README.md) if you only want to use it.
 
 ## Architecture diagrams
 
 | | |
 |---|---|
-| **The whole idea** | ![fux in three boxes](architecture-high-level.png) |
+| **The whole idea** | ![foxx in three boxes](architecture-high-level.png) |
 | **How `ask` ranks** | ![the ask pipeline](architecture-ask.png) |
 | **How `answer` quotes and checks** | ![the answer pipeline](architecture-answer.png) |
 | **Decoders** | ![how other formats are read](architecture-decoders.png) |
@@ -26,9 +26,9 @@ The SVG sources:
 - [How `ask` works](../work/architecture-ask.svg) · [how `answer` works](../work/architecture-answer.svg) · [decoders](../work/architecture-decoders.svg)
 - [Python and Node, component for component](../work/architecture-two-readers.svg)
 - [Every plane, what is committed and what isn't](../work/architecture-detailed.svg)
-- [The paper](paper/the-fux-index-paper.md), the architecture of record, with twenty diagrams
+- [The paper](paper/the-foxx-index-paper.md), the architecture of record, with twenty diagrams
 
-## The laws fux is built under
+## The laws foxx is built under
 
 Every decision of record lives in the [SR register](../records/README.md) ([SR-LAWS](../records/0001_LAWS.md)):
 [L0 SRs are the source of truth](../records/0002_LAW-0-authority.md) ·
@@ -53,8 +53,8 @@ The laws were renumbered on 2026-09-28; an older document is read through [SR-LA
 
 ## Security and sensitive text
 
-- `.fux/config/pii.toml` redacts matches before anything reaches the committed index; fux will not run without it ([SR-PII](../records/0148_pii.md)).
-- `.fux/config/refusals.toml` stops a sign-in wall being indexed as the page behind it ([SR-REFUSAL](../records/0146_refusals.md)).
+- `.foxx/config/pii.toml` redacts matches before anything reaches the committed index; foxx will not run without it ([SR-PII](../records/0148_pii.md)).
+- `.foxx/config/refusals.toml` stops a sign-in wall being indexed as the page behind it ([SR-REFUSAL](../records/0146_refusals.md)).
 - Only explicit, opt-in commands touch the network, and they say so on stderr ([L5](../records/0007_LAW-5-offline-by-default.md)).
 - To report a vulnerability, see [SECURITY.md](../SECURITY.md).
 
@@ -63,7 +63,7 @@ The laws were renumbered on 2026-09-28; an older document is read through [SR-LA
 1. [`CONTRIBUTING.md`](../CONTRIBUTING.md): build, test and what a pull request owes
 2. [`docs/index.md`](index.md): the map of every doc in the repo
 3. [The SR register](../records/README.md): every decision of record
-4. [The paper](paper/the-fux-index-paper.md): what ships, what was measured, what was designed and not built
+4. [The paper](paper/the-foxx-index-paper.md): what ships, what was measured, what was designed and not built
 5. [Sibling environments](../work/setup/README.md): the sandbox, measurement lab and benchmark harness
 6. [`CLAUDE.md`](../CLAUDE.md): how work is done here, for people and agents
 
@@ -74,14 +74,14 @@ From the live queue, [`work/OPEN-WORK.md`](../work/OPEN-WORK.md):
 | | what | state |
 |---|---|---|
 | ✅ | Index-and-refer engine, Python and Node readers, MCP, LSP, VS Code extension | released |
-| ✅ | Decoders and fetchers as `fux-decoder-*` / `fux-fetcher-*` packages, declared in `.fux/config/plugins.toml` | released, 5.0.0 |
-| ✅ | Packages ship their own index; one query over repo + pinned packages; `fux pack` | released, 5.1.0 |
+| ✅ | Decoders and fetchers as `foxx-decoder-*` / `foxx-fetcher-*` packages, declared in `.foxx/config/plugins.toml` | released, 5.0.0 |
+| ✅ | Packages ship their own index; one query over repo + pinned packages; `foxx pack` | released, 5.1.0 |
 | 🔜 | Live URL-source checks: a vanished source, a real rate limit, parallel signed-in fetches | checklist written; waiting on a hands-on session |
 | 🧭 | Ingest of 10,000 documents in under a second | proposal filed; order to be decided |
 | 🧭 | Better abstention, ranking-parameter tuning, a stronger intent lexicon | research |
 
 ## Status
 
-**`5.1.0` is the latest release** on PyPI (`pip install fux-engine`) and npm (`npm install fux-engine`). The index format is versioned, and fux tells you when to run `fux ingest --full`. Every change is in [`CHANGELOG.md`](../CHANGELOG.md).
+**`5.1.0` is the latest release** on PyPI (`pip install foxx`) and npm (`npm install foxx`). The index format is versioned, and foxx tells you when to run `foxx ingest --full`. Every change is in [`CHANGELOG.md`](../CHANGELOG.md).
 
-⭐ **Star the repo** if fux saved you, or your agent, from one confident wrong answer. It's how other people find it. 👀 **Watch → Custom → Releases** to hear about new versions.
+⭐ **Star the repo** if foxx saved you, or your agent, from one confident wrong answer. It's how other people find it. 👀 **Watch → Custom → Releases** to hear about new versions.

@@ -97,7 +97,7 @@ Too small a treatment to see.
 
 ## 4 · The consequence, stated rather than softened
 
-**`fux enrich`'s questions body stays shipped, and its claim is demoted.**
+**`foxx enrich`'s questions body stays shipped, and its claim is demoted.**
 It ships on the argument in
 [ADR-ENRICH](../../../docs/adr/0137_enrich.md) decision 15 — that prose
 measured `+1 / −1` and a question is a narrower, checkable object — and **not**

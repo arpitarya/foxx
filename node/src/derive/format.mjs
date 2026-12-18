@@ -1,9 +1,9 @@
-/** On-disk shapes for the derived T1 accelerator. Twin of `src/fux/derive/format.py`.
+/** On-disk shapes for the derived T1 accelerator. Twin of `src/foxx/derive/format.py`.
  *
- * Everything here lives under `.fux/runtime/` — derived, gitignored, rebuildable
+ * Everything here lives under `.foxx/runtime/` — derived, gitignored, rebuildable
  * from the committed shards alone. **Python's layout is the contract** (W-242):
  * no file, field or schema string is Node's to change, and every name below is
- * read from `src/fux/constants.toml`, the file `format.py` reads (L12).
+ * read from `src/foxx/constants.toml`, the file `format.py` reads (L12).
  *
  * The offset table's 62-byte entry is `<8sHQI` + `5H` + `5I` + `IIH`,
  * little-endian, no padding — `format.py`'s `ENTRY_STRUCT`. It is decoded with a
@@ -33,7 +33,7 @@ export const STAMP_NAME = fixed("runtime", "stamp");
 export const POSTINGS_DIR = fixed("runtime", "postings_dir");
 export const GRAPH_NAME = fixed("graph", "file");
 //: W-236 (v10): the section table and its postings, derived from the committed
-//: `.fux/index/sections/`. Read only at `section_weight > 0`.
+//: `.foxx/index/sections/`. Read only at `section_weight > 0`.
 export const SECTIONS_RT_DIR = fixed("runtime", "sections_dir");
 export const SECTION_TABLE_NAME = fixed("runtime", "section_table");
 /** Files whose bytes must be identical across two builds — `stamp.json` excluded. */
@@ -55,9 +55,9 @@ const U64 = BigUint64Array.BYTES_PER_ELEMENT;
 /** `ENTRY_STRUCT.size` — 62 at five fields and eight-byte hashes. */
 export const ENTRY_SIZE = TERM_BYTES + U16 + U64 + U32 + FIELD_COUNT * U16 + FIELD_COUNT * U32 + U32 + U32 + U16;
 
-const FUXDIR = fixed("fuxdir", "dir");
+const FOXXDIR = fixed("foxxdir", "dir");
 
-export function runtimeDir(root) { return join(root, FUXDIR, RUNTIME_DIR); }
+export function runtimeDir(root) { return join(root, FOXXDIR, RUNTIME_DIR); }
 export function postingsDir(root) { return join(runtimeDir(root), POSTINGS_DIR); }
 export function anchorsDir(root) { return join(runtimeDir(root), ANCHORS_DIR); }
 export function anchorsPath(root, prefix) { return join(anchorsDir(root), `${prefix}.json`); }

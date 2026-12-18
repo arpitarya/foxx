@@ -36,9 +36,9 @@ pre-registration lives, and in the *next* pre-registration.
 
 **Before any measurement could run**, all 50 goldens failed with
 `shard missing/mismatched _format header`. The committed index was
-`fux.index.v1`; this engine writes `fux.index.v2`.
+`foxx.index.v1`; this engine writes `foxx.index.v2`.
 
-- **There is no migrate verb**, so the only path is deleting `.fux/index/` and
+- **There is no migrate verb**, so the only path is deleting `.foxx/index/` and
   re-ingesting — which is safe, because the index holds statistics and never
   content, and **the message did not say any of that.**
 - ⚠ **It was the least informative of the three header checks and it guards the
@@ -49,12 +49,12 @@ pre-registration lives, and in the *next* pre-registration.
   way out; a *missing* header says the file is not a shard, because telling
   someone to re-ingest over what may be a truncated write is worse than saying
   nothing. Gated by two tests in `tests/store/test_writer_reader.py`.
-- **Repro:** write a shard whose first line is `{"_format":"fux.index.v1"}` and
+- **Repro:** write a shard whose first line is `{"_format":"foxx.index.v1"}` and
   read it.
 
 ## 3 · A URL skip reported "no decoder" for a decoder that ran
 
-Found in the fux-lab daemon environment, filed with
+Found in the foxx-lab daemon environment, filed with
 [the daemon run](../2026-08-27-daemon-real-url/report.md), and repeated here
 because it is the same class as §2: **an error message that sends the reader
 somewhere there is nothing to find.**
@@ -66,7 +66,7 @@ its docstring says conflating the two *"would make the queue useless"*; the
 **file** path used it and the **URL** path did not.
 
 Fixed, with a second defect found alongside: `decode()` was called **without
-`root`**, so a consumer-owned decoder in `.fux/decoders/` never applied to URL
+`root`**, so a consumer-owned decoder in `.foxx/decoders/` never applied to URL
 content — ADR-DECODE's premise stopping exactly at the network boundary.
 
 ## 4 · What the curve does and does not say

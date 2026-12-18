@@ -54,7 +54,7 @@ the builder are unmodified and committed, so anyone can re-derive the bytes.
   [`replay.py`](../../../tools/golden-history/replay.py).
 - 🔴 **The generation-2 rungs were KEPT.** Corpora are never wiped (Arpit,
   2026-09-12). Before the builder's `rmtree` could reach them, all eight were
-  moved to `fux-lab/corpora/golden-gen2/`. That is the ladder the 2026-09-24
+  moved to `foxx-lab/corpora/golden-gen2/`. That is the ladder the 2026-09-24
   capture and the step-4 arms name.
 - **From a clean worktree at `80495b44`.** The main tree held other sessions'
   staged, uncommitted W-225/W-226 changes. A rung stamped with a commit its
@@ -73,7 +73,7 @@ the builder are unmodified and committed, so anyone can re-derive the bytes.
 | rung-05000 | 5 000 | 68 | 499 | 499 | 5 000 | 621 s | `e1faadf68d67…` |
 | rung-10000 | 10 000 | 68 | 999 | 999 | 10 000 | 766 s | `f9e4214f1115…` |
 
-- Engine `fux 3.0.0-alpha.5` at commit `80495b44`. **Every declared count equals
+- Engine `foxx 3.0.0-alpha.5` at commit `80495b44`. **Every declared count equals
   the indexed count on every rung.**
 - **History (T11) on every rung:** 12 documents with history, 34 commits, 9
   authors, and at most 4 authors on one document. On `rung-01000`,

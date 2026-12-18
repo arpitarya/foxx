@@ -10,7 +10,7 @@
 <path d="M0,0 L10,5 L0,10" fill="none" stroke="#c2410c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
 </defs>
 <rect width="1020" height="760" fill="#fcfcfb"/>
-<text x="46" y="52" font-size="23" font-weight="600" fill="#14181f">Fux, in three boxes</text>
+<text x="46" y="52" font-size="23" font-weight="600" fill="#14181f">Foxx, in three boxes</text>
 <text x="46" y="76" font-size="13" fill="#626b78">A search index for your written knowledge. The index is committed; the documents never move.</text>
 <rect x="60" y="128" width="268" height="196" rx="12" fill="#ffffff" stroke="#c9cfd8" stroke-width="1.4"/>
 <circle cx="88" cy="158" r="12" fill="#c9cfd8"/>
@@ -20,12 +20,12 @@
 <text x="80" y="208" font-size="12.5" fill="#4a5260">decks, wiki pages behind a login.</text>
 <text x="80" y="226" font-size="12.5" fill="#4a5260">In the repo, or in the system</text>
 <text x="80" y="244" font-size="12.5" fill="#4a5260">that owns them.</text>
-<text x="80" y="280" font-size="12.5" fill="#4a5260">Fux copies none of them.</text>
+<text x="80" y="280" font-size="12.5" fill="#4a5260">Foxx copies none of them.</text>
 <rect x="376" y="128" width="268" height="196" rx="12" fill="#eef3fd" stroke="#3d6df2" stroke-width="1.8"/>
 <circle cx="404" cy="158" r="12" fill="#3d6df2"/>
 <text x="404" y="162" font-size="12.5" fill="#ffffff" font-weight="600" text-anchor="middle">2</text>
 <text x="426" y="163" font-size="14" fill="#14181f" font-weight="600">A small index, committed</text>
-<text x="396" y="190" font-size="12.5" fill="#4a5260"><tspan font-family="ui-monospace, Menlo, monospace">.fux/index/</tspan> -- 256 JSONL shards,</text>
+<text x="396" y="190" font-size="12.5" fill="#4a5260"><tspan font-family="ui-monospace, Menlo, monospace">.foxx/index/</tspan> -- 256 JSONL shards,</text>
 <text x="396" y="208" font-size="12.5" fill="#4a5260">one line per document. Statistics</text>
 <text x="396" y="226" font-size="12.5" fill="#4a5260">only: term counts, headings, links.</text>
 <text x="396" y="262" font-size="12.5" fill="#4a5260">It diffs like code. Every clone has it.</text>
@@ -65,8 +65,8 @@
 <rect x="60" y="590" width="900" height="78" rx="10" fill="#ffffff" stroke="#c9cfd8" stroke-width="1.4"/>
 <text x="80" y="614" font-size="13" fill="#14181f" font-weight="600">It indexes documents, not code.</text>
 <text x="80" y="633" font-size="11.5" fill="#4a5260">No parser runs over source files -- no AST, no symbols, no call graph -- and no source extension is on the default type list.</text>
-<text x="80" y="650" font-size="11.5" fill="#8a93a0">Pair fux with a code-graph tool when you want structure. Fux covers what you wrote down.</text>
+<text x="80" y="650" font-size="11.5" fill="#8a93a0">Pair foxx with a code-graph tool when you want structure. Foxx covers what you wrote down.</text>
 <line x1="60" y1="698" x2="960" y2="698" stroke="#e4e4e0" stroke-width="1"/>
-<text x="60" y="714" font-size="10.5" fill="#8a93a0">Drawn from the code, 2026-10-05. src/fux/store/fuxdir.py, src/fux/constants.toml, src/fux/query/, src/fux/refer/. SR-DOTFUX - SR-RECORD - SR-REFER - SR-CONFIDENCE.</text>
+<text x="60" y="714" font-size="10.5" fill="#8a93a0">Drawn from the code, 2026-10-05. src/foxx/store/foxxdir.py, src/foxx/constants.toml, src/foxx/query/, src/foxx/refer/. SR-DOTFOXX - SR-RECORD - SR-REFER - SR-CONFIDENCE.</text>
 <text x="60" y="730" font-size="10.5" fill="#8a93a0">Detail: architecture-detailed.svg. Query paths: architecture-ask.svg, architecture-answer.svg. Decoding: architecture-decoders.svg. Readers: architecture-two-readers.svg.</text>
 </svg>

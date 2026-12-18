@@ -17,7 +17,7 @@ held out of `recall@k` until a human or a third blind reader resolved them.
 
 | artifact | author | could reach |
 |---|---|---|
-| annotator 3's judgments | a fresh Opus subagent, 2026-09-11 | the ten `docs/` files of `fux-playground` (`3b4d275`) in an isolated folder + the 7 question texts — **none** of: the goldens, annotators 1 and 2, any score, `fux` |
+| annotator 3's judgments | a fresh Opus subagent, 2026-09-11 | the ten `docs/` files of `foxx-playground` (`3b4d275`) in an isolated folder + the 7 question texts — **none** of: the goldens, annotators 1 and 2, any score, `foxx` |
 | the tie rule, this report, `per-query.csv` | Cowork (Opus), **informed** | everything, including both prior annotators and the goldens' `doc`/`max_rank` |
 
 ⚠ **Isolation was instructed, not enforced.** The subagent ran in a container that

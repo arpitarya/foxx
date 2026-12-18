@@ -11,7 +11,7 @@ filed: 2026-09-12
 
 **Read [`report.md`](report.md) first.** Everything below is diagnosis.
 
-Repro commands run from `~/my_programs/fux` with `.venv/bin/python`.
+Repro commands run from `~/my_programs/foxx` with `.venv/bin/python`.
 
 ---
 

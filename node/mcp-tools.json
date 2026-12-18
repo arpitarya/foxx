@@ -1,9 +1,9 @@
 {
-  "_comment": "The MCP tool descriptions, the authored text for node/src/verbs/mcp.mjs, held equal to src/fux/mcp.py's literal by tests/test_mcp.py. A description is what an agent reads to decide whether to call a tool, so two hand-maintained copies would drift into two products wearing one name. {{TOP}} is substituted with the connection's resolved [mcp] top.",
+  "_comment": "The MCP tool descriptions, the authored text for node/src/verbs/mcp.mjs, held equal to src/foxx/mcp.py's literal by tests/test_mcp.py. A description is what an agent reads to decide whether to call a tool, so two hand-maintained copies would drift into two products wearing one name. {{TOP}} is substituted with the connection's resolved [mcp] top.",
   "tools": [
     {
-      "name": "fux_search",
-      "description": "Search the committed index for documents relevant to a natural-language question. Returns ranked documents with content hashes and the headings that match your query -- section-level, not line-level; call fux_passage with a result's `location` for the lines (`package` names the pinned index package a result came from, null for this repository). This is the call to make first for any 'where is X' or 'why did we decide Y' question about this repository. READ THE `confidence` BLOCK BEFORE USING THE RESULTS. If `confidence.answerable` is false, do not answer from these results at all -- say what was searched and stop. If `confidence.band` is 'partial', answer but name every term in `confidence.missing`: those are words from the question that appear in no document here. If it is 'weak', the ranking could not separate the top hits -- that is a SIGNAL and not a refusal (`answerable` stays true): read the near-tied candidates and judge, and if neither answers, say the documents do not say and report what was searched rather than a conclusion. The payload also carries `related`: documents that NO query word matched, returned because the ranked results above LINK to them, each with the `route` it was reached by. They are not matches and must never be cited as one -- read a related document with fux_passage before you use it, and say that you followed a link to it rather than found it.",
+      "name": "foxx_search",
+      "description": "Search the committed index for documents relevant to a natural-language question. Returns ranked documents with content hashes and the headings that match your query -- section-level, not line-level; call foxx_passage with a result's `location` for the lines (`package` names the pinned index package a result came from, null for this repository). This is the call to make first for any 'where is X' or 'why did we decide Y' question about this repository. READ THE `confidence` BLOCK BEFORE USING THE RESULTS. If `confidence.answerable` is false, do not answer from these results at all -- say what was searched and stop. If `confidence.band` is 'partial', answer but name every term in `confidence.missing`: those are words from the question that appear in no document here. If it is 'weak', the ranking could not separate the top hits -- that is a SIGNAL and not a refusal (`answerable` stays true): read the near-tied candidates and judge, and if neither answers, say the documents do not say and report what was searched rather than a conclusion. The payload also carries `related`: documents that NO query word matched, returned because the ranked results above LINK to them, each with the `route` it was reached by. They are not matches and must never be cited as one -- read a related document with foxx_passage before you use it, and say that you followed a link to it rather than found it.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -13,7 +13,7 @@
           },
           "k": {
             "type": "integer",
-            "description": "Maximum results (default {{TOP}}; this repository's .fux/config/output.toml may set a different default under [mcp]).",
+            "description": "Maximum results (default {{TOP}}; this repository's .foxx/config/output.toml may set a different default under [mcp]).",
             "default": "{{TOP}}"
           },
           "expand": {
@@ -28,7 +28,7 @@
               "all"
             ],
             "default": "all",
-            "description": "OPTIONAL. Which indexes to rank over: `repo` is this repository's own documents, `packages` the index packages this repository pins in .fux/config/plugins.toml, `all` both under ONE ranking with shared statistics. A hit from a package carries `package`. Narrow to `repo` when a large package fills the results."
+            "description": "OPTIONAL. Which indexes to rank over: `repo` is this repository's own documents, `packages` the index packages this repository pins in .foxx/config/plugins.toml, `all` both under ONE ranking with shared statistics. A hit from a package carries `package`. Narrow to `repo` when a large package fills the results."
           }
         },
         "required": [
@@ -37,8 +37,8 @@
       }
     },
     {
-      "name": "fux_passage",
-      "description": "Read the verbatim text of a cited span, addressed as returned by fux_search. Use this instead of reading a whole file when you already have a citation: it returns only the cited lines and the hash they were read at, as `path`, `line_start`, `line_end`, `sha` and `text`. `path` is a repository path or a fux_search result's location -- a pkg: location is read inside the installed package it names. `cells` ([column, value] pairs), `table` and `row` are set when the span is one table row and null otherwise.",
+      "name": "foxx_passage",
+      "description": "Read the verbatim text of a cited span, addressed as returned by foxx_search. Use this instead of reading a whole file when you already have a citation: it returns only the cited lines and the hash they were read at, as `path`, `line_start`, `line_end`, `sha` and `text`. `path` is a repository path or a foxx_search result's location -- a pkg: location is read inside the installed package it names. `cells` ([column, value] pairs), `table` and `row` are set when the span is one table row and null otherwise.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -58,7 +58,7 @@
       }
     },
     {
-      "name": "fux_related",
+      "name": "foxx_related",
       "description": "The neighbourhood around a document: what it links to, what links to it, what it supersedes or is superseded by, and whether it is archived. Use when a result raises 'what else was decided with this?' It returns `path`, `title`, `archived`, `superseded`, `outbound` and `inbound`.",
       "inputSchema": {
         "type": "object",

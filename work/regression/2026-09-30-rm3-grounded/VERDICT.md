@@ -87,7 +87,7 @@ is refused naming both. `ask`/`find --json` were byte-identical before and after
 Per the bar's table and [W-237](../../open/W-237-rm3-grounded-gate.md) step 5,
 **FAIL removes the code again, and [SR-EXPAND](../../../records/0149_expand.md)
 d17 records both removals.** The reversal is mechanical: the first-parent diff of
-merge `8c7fa45c` over `src/`, `node/src/`, `tests/` and `.fux/tune.toml`
+merge `8c7fa45c` over `src/`, `node/src/`, `tests/` and `.foxx/tune.toml`
 reverse-applies cleanly on `6744cb78`, and the records, CHANGELOG and bundle
 follow.
 

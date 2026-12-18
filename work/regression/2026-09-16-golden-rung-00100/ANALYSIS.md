@@ -47,7 +47,7 @@ face.**
    authorship story. It no longer has one.
 
 ⚠ **So this directory is two things at once, and the distinction is load-bearing:**
-the **prediction** run of 2026-09-16 (what fux answered and ranked — filed,
+the **prediction** run of 2026-09-16 (what foxx answered and ranked — filed,
 legitimate, unaffected) and a **scored overlay** added 2026-09-17 that is a
 breach record. **The five items behind [W-136](../../open/W-136-golden-benchmark.md)
 — W-87, W-176, W-190, W-191 — are NOT unblocked by this.** They need filed
@@ -180,7 +180,7 @@ not refuted — for 170.
 
 ⚠ **And the 79 is not reconstructible from the committed evidence.** Re-derived
 here two ways: rows whose every citation sits under the committed `seed/` tree
-give **96**; the same restricted to rows fux did not decline gives **65**.
+give **96**; the same restricted to rows foxx did not decline gives **65**.
 Neither is 79, so **the scoring session's row set cannot be recovered**, and the
 79 is recorded as reported rather than as reproduced. It is one more thing this
 run cannot hand to the next reader.
@@ -225,7 +225,7 @@ confirmed this field list and none may.
 🔴 **The band was NOT derived from anything else, and must not be.** Not from
 `type` — [SR-WORK-GOLDEN](../../../records/0066_WORK-golden.md) decision 13 and
 [W-190](../../open/W-190-question-difficulty.md) both forbid a re-encoding of
-`type`. Not from the hand-off rows. **And never from fux's own results**, which
+`type`. Not from the hand-off rows. **And never from foxx's own results**, which
 would make every stratified claim a tautology.
 
 **So prompt 6E step 7 is unsatisfiable as written against `key_version 1`**, and
@@ -272,7 +272,7 @@ engine, same 100 documents, same day — **different authors.**
 
 | if the extra declines land on… | then it is |
 |---|---|
-| questions whose answers **are** in the corpus | a **recall** problem — fux is giving up on answerable questions |
+| questions whose answers **are** in the corpus | a **recall** problem — foxx is giving up on answerable questions |
 | questions that are genuinely **unanswerable** | **abstention working**, and set 2 simply contains more of them |
 
 **Only the key can tell those apart**, and the key is Codex's. A report that
@@ -326,7 +326,7 @@ these 249 questions.
 
 ## What this run cost, and what the next one will
 
-**498 `fux` calls, about four minutes**, p50 71 ms for `ask` and 88 ms for
+**498 `foxx` calls, about four minutes**, p50 71 ms for `ask` and 88 ms for
 `answer`. Flat across both sets.
 
 ⚠ **`rung-10000` is 100× the corpus, not 100× the time** — retrieval is not

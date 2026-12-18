@@ -9,7 +9,7 @@ timestamp: 2026-08-24T00:00:00Z
 
 ## 1 · The finding is mechanical, not statistical
 
-`src/fux/embed/model.py::embed` does exactly this: tokenize (stdlib WordPiece),
+`src/foxx/embed/model.py::embed` does exactly this: tokenize (stdlib WordPiece),
 look each token up in a packed table, **sum**, divide by the count, quantize.
 
 **No transformer layers. No attention. No position.**
@@ -50,8 +50,8 @@ Every way to fix `q015` requires reading **word order**:
 | `superseded_weight` | a declared `supersedes:` key | inert on the fixture; does not generalise to prose negation |
 
 **Three of the four converge on the same capability**, and it is the one thing
-fux has refused twice on determinism grounds. That is now a load-bearing
-constraint rather than a footnote: **fux's architecture cannot currently
+foxx has refused twice on determinism grounds. That is now a load-bearing
+constraint rather than a footnote: **foxx's architecture cannot currently
 represent negation, and every escape route runs through the same locked door.**
 
 ⚠ This is an observation, **not a proposal to unlock it**. The determinism

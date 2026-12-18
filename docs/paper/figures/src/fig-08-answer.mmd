@@ -9,5 +9,5 @@ flowchart TB
   V{"verify by content sha"}:::gate
   L["verdict, first match wins:<br/>cached → as-ingested → unverified → current / stale"]:::gate
   S["seat passages inside the byte budget (8000)<br/>best passage first, then greedy; rescore weight 0.0"]:::step
-  O["one answer + citations: path, sha, verdict<br/>--audit · --receipt (in-toto) · --journal · fux verify"]:::out
+  O["one answer + citations: path, sha, verdict<br/>--audit · --receipt (in-toto) · --journal · foxx verify"]:::out
   R --> T --> F --> V --> L --> S --> O

@@ -178,7 +178,7 @@ def test_the_same_prose_through_write_or_edit_is_allowed(hook, payload):
     [
         f"{CANONICAL}/set-1.jsonl",
         f"{LEGACY}/answers.jsonl",
-        f"/Users/arpit/my_programs/fux/{CANONICAL}/set-2.jsonl",
+        f"/Users/arpit/my_programs/foxx/{CANONICAL}/set-2.jsonl",
     ],
     ids=["canonical", "legacy", "absolute"],
 )

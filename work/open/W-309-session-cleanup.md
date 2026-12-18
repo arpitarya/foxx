@@ -22,7 +22,7 @@ Filed at the end of session `a0fcc2d3-a588-4cd0-a00f-a03730c0d568`.
 
 These worktrees were left untouched. Rule per worktree: **keep** (merge it or commit the files; the next cleanup removes it) or **drop** (only then may an agent force the removal and delete the unmerged branch).
 
-- `/Users/arpitarya/my_programs/fux/.claude/worktrees/W-307` — 61 modified, staged, deleted or untracked files
+- `/Users/arpitarya/my_programs/foxx/.claude/worktrees/W-307` — 61 modified, staged, deleted or untracked files
 
 ## Record affected
 

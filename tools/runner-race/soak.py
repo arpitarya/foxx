@@ -77,9 +77,9 @@ def git(
     return proc
 
 
-def fux(cwd: Path, *args: str) -> subprocess.CompletedProcess:
+def foxx(cwd: Path, *args: str) -> subprocess.CompletedProcess:
     return subprocess.run(
-        [sys.executable, "-m", "fux.cli", *args],
+        [sys.executable, "-m", "foxx.cli", *args],
         cwd=cwd,
         capture_output=True,
         text=True,
@@ -88,10 +88,10 @@ def fux(cwd: Path, *args: str) -> subprocess.CompletedProcess:
 
 
 def hook_env() -> dict:
-    """The hook must be able to find `fux`, or every trial is vacuously green.
+    """The hook must be able to find `foxx`, or every trial is vacuously green.
 
     Same guard `tests_e2e` puts on its hook-driven tests: `post-commit`'s first
-    line is `command -v fux >/dev/null 2>&1 || exit 0`.
+    line is `command -v foxx >/dev/null 2>&1 || exit 0`.
     """
     return dict(os.environ, PATH=f"{Path(sys.executable).parent}{os.pathsep}{os.environ['PATH']}")
 
@@ -108,11 +108,11 @@ def make_repo(path: Path, *, docs: int) -> None:
     parsed its own arguments, and every trial lands outside the run rather than
     inside it.
     """
-    (path / ".fux" / "sources").mkdir(parents=True)
+    (path / ".foxx" / "sources").mkdir(parents=True)
     (path / "docs").mkdir()
-    (path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
-    (path / ".fux" / "sources" / "dirs").write_text("docs\n", encoding="utf-8")
-    (path / ".fux" / "config" / "pii.toml").write_text("", encoding="utf-8")
+    (path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
+    (path / ".foxx" / "sources" / "dirs").write_text("docs\n", encoding="utf-8")
+    (path / ".foxx" / "config" / "pii.toml").write_text("", encoding="utf-8")
     for i in range(docs):
         (path / "docs" / f"filler{i:04d}.md").write_text(
             doc(f"filler {i} " + " ".join(f"w{i}x{j}" for j in range(40))), encoding="utf-8"
@@ -121,19 +121,19 @@ def make_repo(path: Path, *, docs: int) -> None:
     git(path, "config", "user.email", "t@t.test")
     git(path, "config", "user.name", "T")
     git(path, "config", "commit.gpgsign", "false")
-    fux(path, "ingest")
-    fux(path, "hooks")
+    foxx(path, "ingest")
+    foxx(path, "hooks")
     git(path, "add", "-A")
     subprocess.run(
         ["git", "commit", "-qm", "init"], cwd=path, capture_output=True, text=True,
         encoding="utf-8", env=hook_env(),
     )
-    fux(path, "daemon", "stop")
+    foxx(path, "daemon", "stop")
 
 
 def runner_state(path: Path) -> dict | None:
-    """`fux doctor --json`'s runner block — the SHIPPED view, for the verdict."""
-    proc = fux(path, "doctor", "--json")
+    """`foxx doctor --json`'s runner block — the SHIPPED view, for the verdict."""
+    proc = foxx(path, "doctor", "--json")
     try:
         return json.loads(proc.stdout)["runner"]
     except (ValueError, KeyError):
@@ -143,7 +143,7 @@ def runner_state(path: Path) -> dict | None:
 def live(path: Path) -> bool:
     """Is a runner holding the write lock, read IN PROCESS.
 
-    ⚠ **`fux doctor --json` cannot see this window and that is arithmetic, not
+    ⚠ **`foxx doctor --json` cannot see this window and that is arithmetic, not
     an opinion.** Each call starts an interpreter and costs 250–400 ms here,
     and a background re-index over a few hundred small documents finishes in
     under a second — so a poll loop built on the CLI samples the run two or
@@ -151,7 +151,7 @@ def live(path: Path) -> bool:
     file directly costs microseconds, which is the resolution the tail of a run
     needs.
     """
-    from fux.maintain.runner import holder
+    from foxx.maintain.runner import holder
 
     try:
         return holder(path) is not None
@@ -160,7 +160,7 @@ def live(path: Path) -> bool:
 
 
 def pending_ids(path: Path) -> set[str]:
-    from fux.store import dirty
+    from foxx.store import dirty
 
     try:
         return set(dirty.read(path))
@@ -175,7 +175,7 @@ def calibrate(docs: int) -> float:
     same 0.5 s is the middle of a run on a loaded laptop and long past the end
     of one on an idle desktop.
     """
-    tmp = Path(tempfile.mkdtemp(prefix="fux-race-cal-"))
+    tmp = Path(tempfile.mkdtemp(prefix="foxx-race-cal-"))
     try:
         repo = tmp / "repo"
         repo.mkdir()
@@ -195,7 +195,7 @@ def calibrate(docs: int) -> float:
             time.sleep(0.005)
         return max(time.monotonic() - started, 0.05)
     finally:
-        fux(tmp / "repo", "daemon", "stop")
+        foxx(tmp / "repo", "daemon", "stop")
         shutil.rmtree(tmp, ignore_errors=True)
 
 
@@ -204,7 +204,7 @@ class StagingLost(AssertionError):
 
     ⚠ **This is the outcome the soak exists to produce**, so it is a value the
     trial records rather than an exception that ends the sweep. `_atomic_write`
-    writes `.fux/index/<shard>.jsonl.tmp` beside the shard and renames it; the
+    writes `.foxx/index/<shard>.jsonl.tmp` beside the shard and renames it; the
     directory is COMMITTED and the temp file is neither tracked nor ignored, so
     a concurrent `git add -A` can list it and then fail to stat it.
     """
@@ -261,7 +261,7 @@ def settle(path: Path, timeout: float) -> dict | None:
 
 
 def one_trial(index: int, delay: float, *, docs: int, settle_seconds: float) -> Trial:
-    tmp = Path(tempfile.mkdtemp(prefix=f"fux-race-{index:03d}-"))
+    tmp = Path(tempfile.mkdtemp(prefix=f"foxx-race-{index:03d}-"))
     try:
         repo = tmp / "repo"
         repo.mkdir()
@@ -289,7 +289,7 @@ def one_trial(index: int, delay: float, *, docs: int, settle_seconds: float) -> 
 
         final = settle(repo, settle_seconds)
         stranded = bool(final and not final["running"] and final["pending"] > 0)
-        found = "beta.md" in fux(repo, "find", "betaterm", "--json").stdout
+        found = "beta.md" in foxx(repo, "find", "betaterm", "--json").stdout
         note = ""
         if staging_lost:
             note = f"STAGING LOST: {staging_lost}"
@@ -309,7 +309,7 @@ def one_trial(index: int, delay: float, *, docs: int, settle_seconds: float) -> 
             note=note,
         )
     finally:
-        fux(tmp / "repo", "daemon", "stop")
+        foxx(tmp / "repo", "daemon", "stop")
         shutil.rmtree(tmp, ignore_errors=True)
 
 

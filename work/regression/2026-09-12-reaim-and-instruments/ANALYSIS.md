@@ -11,7 +11,7 @@ filed: 2026-09-12
 
 **Read [`report.md`](report.md) first.** Everything below is diagnosis.
 
-Repro commands run from `~/my_programs/fux` with `.venv/bin/python`.
+Repro commands run from `~/my_programs/foxx` with `.venv/bin/python`.
 
 ---
 
@@ -56,9 +56,9 @@ transition located **between a table share of 0.26 and 0.29** — against a ladd
 whose median share among table-bearing documents is **0.344**.
 
 ```bash
-.venv/bin/python tools/quality-controls/w144_graded.py gen --dest ~/my_programs/fux-lab/corpora/w144-graded
-.venv/bin/python tools/quality-controls/w144_graded.py run --corpus ~/my_programs/fux-lab/corpora/w144-graded
-.venv/bin/python tools/quality-controls/w144_graded.py sweep --corpus ~/my_programs/fux-lab/corpora/w144-sweep
+.venv/bin/python tools/quality-controls/w144_graded.py gen --dest ~/my_programs/foxx-lab/corpora/w144-graded
+.venv/bin/python tools/quality-controls/w144_graded.py run --corpus ~/my_programs/foxx-lab/corpora/w144-graded
+.venv/bin/python tools/quality-controls/w144_graded.py sweep --corpus ~/my_programs/foxx-lab/corpora/w144-sweep
 ```
 
 **Diagnosis.** The mechanism was never in doubt; what was missing was an
@@ -94,10 +94,10 @@ everywhere. Selftest proves 60/60 treated decoys separable and 0/30 placebo
 decoys separable.
 
 ```bash
-.venv/bin/python tools/quality-controls/w115_instrument.py gen      --dest ~/my_programs/fux-lab/corpora/w115-fence-depth
-.venv/bin/python tools/quality-controls/w115_instrument.py selftest --corpus ~/my_programs/fux-lab/corpora/w115-fence-depth
-.venv/bin/python tools/quality-controls/w115_instrument.py run      --corpus ~/my_programs/fux-lab/corpora/w115-fence-depth
-.venv/bin/python tools/quality-controls/w115_instrument.py sweep    --corpus ~/my_programs/fux-lab/corpora/w115-sweep
+.venv/bin/python tools/quality-controls/w115_instrument.py gen      --dest ~/my_programs/foxx-lab/corpora/w115-fence-depth
+.venv/bin/python tools/quality-controls/w115_instrument.py selftest --corpus ~/my_programs/foxx-lab/corpora/w115-fence-depth
+.venv/bin/python tools/quality-controls/w115_instrument.py run      --corpus ~/my_programs/foxx-lab/corpora/w115-fence-depth
+.venv/bin/python tools/quality-controls/w115_instrument.py sweep    --corpus ~/my_programs/foxx-lab/corpora/w115-sweep
 ```
 
 **Diagnosis, and the useful part is the correction.** The ladder run said the

@@ -3,13 +3,13 @@
 
 **What this is for.** `difficulty` is a field in the golden answer key, and a
 free-text one — ``"difficulty": "medium"`` — is unfalsifiable: nobody can check
-it, nobody can re-derive it, and a stratified claim built on it ("fux is weaker
+it, nobody can re-derive it, and a stratified claim built on it ("foxx is weaker
 on hard questions") means whatever the labeller felt that day. This script
 replaces the judgement with a **count of the independent discriminations a
 question forces**, every one of them computed from bytes that are already
 committed or already in the key.
 
-🔴 **Difficulty is NEVER derived from fux's own results.** *Hard = fux got it
+🔴 **Difficulty is NEVER derived from foxx's own results.** *Hard = foxx got it
 wrong* turns every stratified claim into a tautology and destroys the only thing
 the field is for. Nothing in this file reads a prediction, a score or an index.
 
@@ -57,7 +57,7 @@ output. No clock, no randomness, no set-iteration order.
 Usage::
 
     python3 tools/golden-difficulty/difficulty.py \\
-        --key /path/to/answers.jsonl --corpus ~/my_programs/fux-lab/corpora/golden/rung-01000 \\
+        --key /path/to/answers.jsonl --corpus ~/my_programs/foxx-lab/corpora/golden/rung-01000 \\
         --rung rung-01000 --out difficulty-rung-01000.jsonl
 
     python3 tools/golden-difficulty/difficulty.py --selftest   # synthetic fixtures, no key
@@ -124,7 +124,7 @@ def load_corpus(root: Path) -> dict[str, str]:
         if not p.is_file() or p.name.startswith("."):
             continue
         rel = p.relative_to(root).as_posix()
-        if rel.startswith(".fux/") or "/.git/" in f"/{rel}":
+        if rel.startswith(".foxx/") or "/.git/" in f"/{rel}":
             continue
         docs[rel] = p.read_text(encoding="utf-8", errors="replace")
     return docs

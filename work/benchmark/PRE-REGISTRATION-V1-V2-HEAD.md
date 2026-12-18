@@ -1,7 +1,7 @@
 ---
 type: PreRegistration
 name: PRE-REG-BENCH-V1-V2-HEAD
-description: "W-204 phase B, frozen before any number existed. Three engines — fux-engine 1.0.0, 2.0.1 and the frozen HEAD — on the same eight golden rungs and the same three question sets, end to end from ingest. Descriptive per set; it files no score, because the key is not open."
+description: "W-204 phase B, frozen before any number existed. Three engines — foxx 1.0.0, 2.0.1 and the frozen HEAD — on the same eight golden rungs and the same three question sets, end to end from ingest. Descriptive per set; it files no score, because the key is not open."
 timestamp: 2026-09-21T00:00:00Z
 item: W-204
 status: frozen
@@ -54,9 +54,9 @@ a mixture nobody can name.
 
 | arm | what it is | install | index format it writes |
 |---|---|---|---|
-| **v1** | `fux-engine==1.0.0`, tag `v1.0.0`, 2026-08-22 | `uv pip install fux-engine==1.0.0` into `fux-lab/arms/v1` (Python 3.11.15) | `fux.index.v1` |
-| **v2** | `fux-engine==2.0.1`, the release on PyPI | `uv pip install fux-engine==2.0.1` into `fux-lab/arms/v2` (Python 3.11.15) | `fux.index.v2` |
-| **HEAD** | the frozen sha below, from this working tree | the repo's own `.venv` | `fux.index.v4` |
+| **v1** | `foxx==1.0.0`, tag `v1.0.0`, 2026-08-22 | `uv pip install foxx==1.0.0` into `foxx-lab/arms/v1` (Python 3.11.15) | `foxx.index.v1` |
+| **v2** | `foxx==2.0.1`, the release on PyPI | `uv pip install foxx==2.0.1` into `foxx-lab/arms/v2` (Python 3.11.15) | `foxx.index.v2` |
+| **HEAD** | the frozen sha below, from this working tree | the repo's own `.venv` | `foxx.index.v4` |
 | **v1′** | arm v1, run twice on the same rung | the null control (§4) | — |
 
 ```
@@ -71,8 +71,8 @@ and would introduce a second engine state to reconcile.
 
 ⚠ **`uv` rather than `pip`, and Python 3.11 rather than the system one, and
 both are recorded because both were forced.** macOS `python3` here is **3.9.6**,
-below fux's floor of 3.11 ([L7](../../records/0008_LAW-7-python-311.md)), so
-`python3 -m venv` + `pip install fux-engine==1.0.0` fails with *"No matching
+below foxx's floor of 3.11 ([L7](../../records/0008_LAW-7-python-311.md)), so
+`python3 -m venv` + `pip install foxx==1.0.0` fails with *"No matching
 distribution found"* — a message that reads exactly like *the version was never
 published*. It was published; the interpreter was too old.
 
@@ -84,19 +84,19 @@ published*. It was published; the interpreter was too old.
 comparison is **end to end** — ingest → index → rank → answer — and every claim
 is worded that way. An arm never reads another arm's index.
 
-🔴 **Nothing writes into `~/my_programs/fux-lab/corpora/golden/rung-*/.fux/`.**
+🔴 **Nothing writes into `~/my_programs/foxx-lab/corpora/golden/rung-*/.foxx/`.**
 Those are the frozen rungs; the arms work on throwaway copies under
-`~/my_programs/fux-lab/arms/runs/<arm>/<rung>/`, and the runbook deletes and
+`~/my_programs/foxx-lab/arms/runs/<arm>/<rung>/`, and the runbook deletes and
 recreates a copy rather than re-using one.
 
 ⚠ **`corpora/` is kept, not scratch** (Arpit, 2026-09-12). A 2026-08-20 wipe
 already cost a filed item its evidence. The copies live under `arms/`, which is
 this run's and is disposable by construction.
 
-## 2 · The arms cannot share a `fux.toml`, and that is stated before it is discovered
+## 2 · The arms cannot share a `foxx.toml`, and that is stated before it is discovered
 
 🔴 **Phase A found the mirror image of this and it stopped the run cold.** Every
-rung's `fux.toml` carried `[sources.url] meta = "hashed"`, which HEAD **refuses
+rung's `foxx.toml` carried `[sources.url] meta = "hashed"`, which HEAD **refuses
 by name** after W-194 — so no rung loaded at HEAD until the line was deleted.
 **v1 and v2 are the other half of that trap:** they were released while the key
 existed, and v1 predates keys HEAD requires.
@@ -104,17 +104,17 @@ existed, and v1 predates keys HEAD requires.
 **So the config is per arm, and the arms manifest records the exact bytes each
 one ran with.** Concretely, and decided now rather than mid-run:
 
-- Each arm's copy is set up **by its own `fux setup`**, so every default in
-  `fux.toml` and `.fux/tune.toml` is the one that arm ships.
+- Each arm's copy is set up **by its own `foxx setup`**, so every default in
+  `foxx.toml` and `.foxx/tune.toml` is the one that arm ships.
 - 🔴 **`[bm25f] b` differs between arms and that IS the arm**, not a knob to
   equalise — W-204 phase B's own words. The manifest prints each arm's `b`.
-- **The `.fux/sources/dirs` declarations are identical across arms** — `seed`,
+- **The `.foxx/sources/dirs` declarations are identical across arms** — `seed`,
   `seed/archive archived=true`, `ext`, `ext/archive archived=true` — because
   *what is in the corpus* is not the variable under test. If an arm cannot parse
   that file, the adaptation is recorded and §7 decides whether it is part of the
   arm.
 - **`pii.toml`**: HEAD refuses to run without one; v1.0.0 has no such concept.
-  An empty `.fux/pii.toml` is written for every arm that tolerates it, and the
+  An empty `.foxx/pii.toml` is written for every arm that tolerates it, and the
   runbook records which did.
 
 ## 3 · What is run, and the per-arm invocation
@@ -199,7 +199,7 @@ reported as a regression without a second interleaved run**.
 `work/regression/<date>-golden-three-engines/evidence/ARMS.md`, holding per arm:
 the venv path, the resolved interpreter, `uv pip freeze`, the wheel's sha256 (or
 the git sha for HEAD), the exact command line for setup, ingest, `ask` and
-`answer`, and the arm's `b`, `k1` and field weights as that arm's own `fux setup`
+`answer`, and the arm's `b`, `k1` and field weights as that arm's own `foxx setup`
 wrote them.
 
 **No row is taken before that file exists**, for the reason the 2026-08-28
@@ -209,7 +209,7 @@ places.
 ## 7 · Adaptations — how one is recorded, decided now
 
 An arm may refuse to ingest a rung as the rung is laid out (types allowlist,
-`.fux/sources` shape, a missing or forbidden config key). When that happens:
+`.foxx/sources` shape, a missing or forbidden config key). When that happens:
 
 1. The runbook records **what was changed, for which arm, and the exact bytes**.
 2. 🔴 **The adaptation is declared as part of the arm or as a defect of the

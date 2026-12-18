@@ -1,11 +1,11 @@
 """jsonl / svg / image — three built-in decoders added on 2026-08-29
 for `.jsonl`, `.svg`, `.png`/`.jpg`/`.jpeg`/`.gif`.
 
-Shipped as built-ins (`fux.decode.BUILTIN_MODULES`), which — per [SR-TYPES](
+Shipped as built-ins (`foxx.decode.BUILTIN_MODULES`), which — per [SR-TYPES](
 ../../records/0128_types-list.md) decision 1 — automatically widens
 `DEFAULT_TYPES` to admit these extensions, reversing the SVG half of that
 record's decision 5. These tests load the real committed copy from this
-repo's `.fux/decoders/` the same way `fux ingest` does — through
+repo's `.foxx/decoders/` the same way `foxx ingest` does — through
 `registry(root)` — so what is under test is the file that actually runs, not
 the packaged built-in.
 
@@ -19,7 +19,7 @@ import struct
 import zlib
 from pathlib import Path
 
-from fux.decode import decode
+from foxx.decode import decode
 
 ROOT = Path(__file__).resolve().parents[2]
 

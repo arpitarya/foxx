@@ -1,4 +1,4 @@
-"""W-76 Phase 8 — `fux enrich`, and the four ways it must refuse.
+"""W-76 Phase 8 — `foxx enrich`, and the four ways it must refuse.
 
 The generation half is an agent skill; what is testable here is everything
 around it, and the tests that matter are the **refusals**. A malformed or
@@ -12,7 +12,7 @@ from __future__ import annotations
 from l12_fixtures import chunk_bounds, template_index
 import pytest
 
-from fux.enrich import (
+from foxx.enrich import (
     ENRICH_DIR,
     REQUIRED_KEYS,
     _pii_in_body,
@@ -22,7 +22,7 @@ from fux.enrich import (
     prune,
     validate,
 )
-from fux.acquire import pii
+from foxx.acquire import pii
 
 GOOD_BODY = (
     "Sets the payment gateway resilience policy for checkout. Covers "
@@ -37,7 +37,7 @@ def _write(root, sha, *, source="docs/a.md", source_sha=None, body=GOOD_BODY, dr
         "chunks": "3",
         "model": "some-model",
         "generated": "2026-08-23",
-        "skill": "fux-enrich@1",
+        "skill": "foxx-enrich@1",
     }
     if drop:
         meta.pop(drop)
@@ -63,7 +63,7 @@ def test_every_required_key_is_required(tmp_path, missing):
 
 
 def test_a_sha_mismatch_is_refused(tmp_path):
-    """The one key fux VERIFIES rather than records."""
+    """The one key foxx VERIFIES rather than records."""
     path = _write(tmp_path, "abc123", source_sha="deadbeef")
     problem = validate(path, expected_sha="abc123")
     assert problem is not None and "source_sha" in problem
@@ -154,25 +154,25 @@ def test_prune_lists_only_orphans_and_never_deletes(tmp_path):
 def test_only_the_body_is_indexed_never_the_frontmatter(tmp_path):
     """Decision 8. Indexing the block would let a document match a query for
     its own metadata — the model's name, the date, the skill version."""
-    from fux.ingest.run import _enrichment_for
+    from foxx.ingest.run import _enrichment_for
 
     _write(tmp_path, "sha1")
     text, hits = _enrichment_for(tmp_path, "sha1")
     assert "idempotency" in text
-    assert "some-model" not in text and "fux-enrich@1" not in text
+    assert "some-model" not in text and "foxx-enrich@1" not in text
     assert hits == {}, "no rules were passed, so nothing may be reported redacted"
 
 
 def test_a_malformed_enrichment_is_ignored_at_ingest(tmp_path):
     """Decision 9 — the failure mode of trusting it is silent."""
-    from fux.ingest.run import _enrichment_for
+    from foxx.ingest.run import _enrichment_for
 
     _write(tmp_path, "sha1", drop="model")
     assert _enrichment_for(tmp_path, "sha1") == ("", {})
 
 
 def test_a_stale_enrichment_is_ignored_at_ingest(tmp_path):
-    from fux.ingest.run import _enrichment_for
+    from foxx.ingest.run import _enrichment_for
 
     _write(tmp_path, "sha1", source_sha="somethingelse")
     assert _enrichment_for(tmp_path, "sha1") == ("", {})
@@ -181,7 +181,7 @@ def test_a_stale_enrichment_is_ignored_at_ingest(tmp_path):
 def test_no_enrichment_is_an_empty_result_not_an_error(tmp_path):
     """W-102 turned the return into `(text, hits)`; the contract is unchanged —
     a missing enrichment is empty vocabulary, never a raise."""
-    from fux.ingest.run import _enrichment_for
+    from foxx.ingest.run import _enrichment_for
 
     assert _enrichment_for(tmp_path, "nothing-here") == ("", {})
     assert _enrichment_for(tmp_path, "") == ("", {})
@@ -194,10 +194,10 @@ def test_the_ctx_field_carries_enrichment_vocabulary():
     `ctx` field — that is the entire point of the feature, and it is one
     substitution away from silently not happening.
     """
-    from fux.ingest.extract import extract_fields
-    from fux.ingest.parse import parse
-    from fux.store import TF_FIELDS
-    from fux.text.tokenize import tokenize
+    from foxx.ingest.extract import extract_fields
+    from foxx.ingest.parse import parse
+    from foxx.store import TF_FIELDS
+    from foxx.text.tokenize import tokenize
 
     ctx_i = TF_FIELDS.index("ctx")
     doc = parse(b"# Retry policy\n\nThe parser retries three times.\n")
@@ -218,9 +218,9 @@ def test_the_ctx_field_carries_enrichment_vocabulary():
 
 def test_an_unenriched_document_writes_no_ctx_slot():
     """Trailing zeros are trimmed, so partial coverage has no size penalty."""
-    from fux.ingest.extract import extract_fields
-    from fux.ingest.parse import parse
-    from fux.store import trim
+    from foxx.ingest.extract import extract_fields
+    from foxx.ingest.parse import parse
+    from foxx.store import trim
 
     doc = parse(b"# A\n\nbody text\n")
     plain = extract_fields("docs/a.md", doc, max_phrases=template_index().max_phrases)
@@ -289,7 +289,7 @@ def test_a_report_spells_every_path_the_way_the_worklist_does(tmp_path):
     """One file, one spelling — on every platform.
 
     🔴 **This failed on Windows CI and nowhere else**, which is how it shipped:
-    `plan(chunk_bounds=chunk_bounds())`'s worklist builds `.fux/enrich/<sha>.md` from a literal, while
+    `plan(chunk_bounds=chunk_bounds())`'s worklist builds `.foxx/enrich/<sha>.md` from a literal, while
     `malformed:` and `refused:` came from `str(Path)` — `\\` on Windows. The
     same run named the same file two ways and a consumer grepping their log for
     a path found half of it.

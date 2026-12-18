@@ -114,7 +114,7 @@ Wins/losses at rank 1, set-wide (tagged pool in brackets), per gate:
 | engine code | none | a first pass, RM1, the gate, both readers | none new |
 | on the filed evidence | — | ❌ every gate fails the drift clause or nets too little | ✅ [16 fixed / 0 broken](../regression/2026-09-05-expand/report.md), W-109 |
 | drift risk | none | lower than ungated, not zero | the caller's words, not the corpus's |
-| laws | ✅ | L4 ✅ (deterministic) · L12 a gate key and a weight | ✅ (L2: fux itself calls no model) |
+| laws | ✅ | L4 ✅ (deterministic) · L12 a gate key and a weight | ✅ (L2: foxx itself calls no model) |
 | reverses a ruling | no | **yes**: SR-EXPAND d17 | no |
 
 **Recommend R0.** R1's best case, after picking the gate with the answers in

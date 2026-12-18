@@ -1,8 +1,8 @@
-"""W-307 phase 1 / SR-LAW-16 — fux never indexes another checkout from here.
+"""W-307 phase 1 / SR-LAW-16 — foxx never indexes another checkout from here.
 
 A worktree or a clone nested in a listed folder is not walked; a listed path that
 really lies in another checkout (through a symlink) is skipped with a stderr note
-and never written to `.fux/.fuxignore`; `fux doctor` names it.
+and never written to `.foxx/.foxxignore`; `foxx doctor` names it.
 """
 
 from __future__ import annotations
@@ -12,8 +12,8 @@ from pathlib import Path
 
 from l12_fixtures import config_file, sources_path, write_config, write_dirs
 
-from fux import health
-from fux.acquire import gitdir
+from foxx import health
+from foxx.acquire import gitdir
 
 
 def _git(cwd: Path, *args: str) -> None:
@@ -62,7 +62,7 @@ def test_a_listed_symlink_into_a_worktree_is_skipped_and_said_so(tmp_path, capsy
     assert _locs(root, ["docs", "linked"]) == ["docs/a.md"]
     err = capsys.readouterr().err
     assert "linked" in err and "another checkout of this repository" in err
-    assert not (root / ".fux" / ".fuxignore").exists(), "the skip is never written down"
+    assert not (root / ".foxx" / ".foxxignore").exists(), "the skip is never written down"
 
 
 def test_a_path_in_this_checkout_is_not_another(tmp_path):
@@ -80,7 +80,7 @@ def test_doctor_names_a_listed_path_in_another_checkout(tmp_path):
     wt = tmp_path / "elsewhere"
     _git(root, "worktree", "add", "-q", str(wt), "-b", "side")
     (root / "linked").symlink_to(wt / "docs")
-    (root / "fux.toml").write_text("[sources]\n", encoding="utf-8")
+    (root / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
     write_dirs(root, "docs\n")
     write_config(root)
     config_file(root, "pii").write_text("", encoding="utf-8")

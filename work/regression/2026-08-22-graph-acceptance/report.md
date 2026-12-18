@@ -1,11 +1,11 @@
 # 2026-08-22 — graph-acceptance: the three re-scoped phenomena, on a new corpus
 
 **What this is, and what it is not.** W-57's original target was
-fux-playground's ~50 hand-written goldens, which were never rebuilt after the
+foxx-playground's ~50 hand-written goldens, which were never rebuilt after the
 2026-08-20 loss and remain **not rebuilt as of this run** — that decision
 stands separately (the playground's own 2026-08-22 planned-redesign note
 means it may never be graded again). Rather than wait on that, this run
-grades the graph lane against a **new second corpus, built in fux-lab**
+grades the graph lane against a **new second corpus, built in foxx-lab**
 (~~satisfying [W-52](../../../archive/open/W-52-df-over-the-union.md)'s "plus a
 second corpus" requirement in passing~~ — **struck 2026-08-22, this claim was
 wrong**: see the correction below), sized well past playground's 10 documents
@@ -21,28 +21,28 @@ so the lane is tested against real background noise, not a hand-tuned toy.
 > existed, without checking that it had the one property W-52 needs. Checked
 > and disproved on contact; W-52's own trigger is unchanged and still unmet.
 
-- **Engine:** `github.com/arpitarya/fux` @ `fa3ba30` (origin/main). The
+- **Engine:** `github.com/arpitarya/foxx` @ `fa3ba30` (origin/main). The
   working tree on the machine driving this session carries uncommitted
-  changes on top of `fa3ba30`, but **none touch `src/fux/graph/`,
-  `src/fux/ingest/edges.py`, or ranking** (verified by `git status` diff at
+  changes on top of `fa3ba30`, but **none touch `src/foxx/graph/`,
+  `src/foxx/ingest/edges.py`, or ranking** (verified by `git status` diff at
   measurement time) — so measuring the clean `fa3ba30` checkout is equivalent
   for this lane's purposes, and is recorded here rather than assumed.
-- **Corpus:** `fux-lab/shared/generate/make_graph_corpus.py`, seed `20260822`
+- **Corpus:** `foxx-lab/shared/generate/make_graph_corpus.py`, seed `20260822`
   — 66 documents, deterministic (two independent runs diffed byte-identical).
   Fictional company "Solace" / platform "Ridgeline" — a **different**
-  fictional company from fux-playground's Calder Group / Helix, so this is a
+  fictional company from foxx-playground's Calder Group / Helix, so this is a
   genuinely independent second corpus, not a re-skin.
 - **Goldens:** [`evidence/goldens.jsonl`](evidence/goldens.jsonl), 24 entries,
   written from [`evidence/planted.json`](evidence/planted.json) — the
-  generator's own record of what it planted, decided **before** any `fux`
-  command ran against the phenomena. `fux explain`/`fux path` were run
+  generator's own record of what it planted, decided **before** any `foxx`
+  command ran against the phenomena. `foxx explain`/`foxx path` were run
   afterward only to confirm the corpus's markdown links actually resolved
   into `ref` edges as intended (a corpus-construction sanity check — it
   caught and fixed a real bug, relative links resolving one directory too
   deep) — not to derive what the "correct" answer should be. See
   [`ANALYSIS.md`](ANALYSIS.md) for why that distinction matters here.
-- **Reproduce:** `fux-lab/graph-acceptance/setup.sh && python3 check_graph.py`
-  (committed to fux-lab in the same change as this report).
+- **Reproduce:** `foxx-lab/graph-acceptance/setup.sh && python3 check_graph.py`
+  (committed to foxx-lab in the same change as this report).
 
 ---
 
@@ -56,12 +56,12 @@ so the lane is tested against real background noise, not a hand-tuned toy.
 | staleness ≠ wrongness | same three | 2 pairs × 3 checks = 6 | **6/6 pass** |
 | general (nopath negatives, one untagged runbook) | `path`, `explain` | 3 | **3/3 pass** |
 
-**The gap `ask` cannot close, closed.** For every supersession pair, `fux ask`
+**The gap `ask` cannot close, closed.** For every supersession pair, `foxx ask`
 ranks the **superseded** document above the one that replaced it (term
 overlap; the new doc necessarily shares vocabulary with the old one it
 argues against) — reproduced directly, e.g. `ask "what replaced queue
 partitioning by hash"` returns the retired ADR first (score 17.24) and the
-replacement second (15.95). `fux graph` on the same query surfaces **both**
+replacement second (15.95). `foxx graph` on the same query surfaces **both**
 nodes, so the superseding document is reachable even though it is not
 top-ranked by term statistics. That is exactly ADR-GRAPH's claim, and this is
 the first time it has been checked against anything but the tiny
@@ -73,9 +73,9 @@ playground.
 | check | result |
 |---|---|
 | Corpus generator, two independent runs | byte-identical (`diff -rq`) |
-| Committed index, re-`ingest` | byte-identical (`git status --porcelain .fux/index` empty after) |
-| `.fux/runtime/graph.json`, two `fux build` runs, **same machine** | identical sha256 (`3ede5863…`) |
-| `.fux/runtime/graph.json`, **second machine** | **not checked — only one machine was available this session** |
+| Committed index, re-`ingest` | byte-identical (`git status --porcelain .foxx/index` empty after) |
+| `.foxx/runtime/graph.json`, two `foxx build` runs, **same machine** | identical sha256 (`3ede5863…`) |
+| `.foxx/runtime/graph.json`, **second machine** | **not checked — only one machine was available this session** |
 | `ask` untouched (`--scan` vs `--fast`, three queries) | byte-identical, as ADR-GRAPH's own consequence claims |
 
 **The two-machine determinism check ADR-GRAPH's veto condition 1 asks for is
@@ -90,7 +90,7 @@ outstanding, not silently dropped.
   corpus.
 - **Does not settle:** veto condition 1 (two machines) — unresolved, same as
   before.
-- **Does not replace:** a graded fux-playground, if that corpus is ever
+- **Does not replace:** a graded foxx-playground, if that corpus is ever
   regraded. This is a second, independent measurement, not a substitute for
   the original target.
 
@@ -111,7 +111,7 @@ adjudication follow.
 **The check ADR-GRAPH veto condition 1 asks for has now run, on a second
 machine, and passed.**
 
-| machine | architecture | `shasum -a 256 .fux/runtime/graph.json` |
+| machine | architecture | `shasum -a 256 .foxx/runtime/graph.json` |
 |---|---|---|
 | cloud sandbox (this run) | x86-64 Linux | `3ede58638eca67857fd9919e21632c8ce0964b3c6ce273de73d11daf1ca30a53` |
 | Arpit's own machine | arm64 macOS | `3ede58638eca67857fd9919e21632c8ce0964b3c6ce273de73d11daf1ca30a53` |
@@ -126,7 +126,7 @@ to catch set-iteration order and unseeded randomness, neither of which two runs
 on one machine can see. A match across **two architectures** additionally rules
 out float-width and byte-order dependence in the label propagation.
 
-**Repro:** `cd ~/my_programs/fux-lab/graph-acceptance && ./setup.sh && shasum -a 256 .fux/runtime/graph.json`
+**Repro:** `cd ~/my_programs/foxx-lab/graph-acceptance && ./setup.sh && shasum -a 256 .foxx/runtime/graph.json`
 
 **A defect was suspected while reading the run's output and then disproved, which
 is recorded here because the first version of this addendum asserted it.** The

@@ -14,8 +14,8 @@ invalidate the committed goldens, so the graph fixture is kept separate.
 |------|---------|
 | `path` | a route exists `from`→`to` within `hops`, first hop of kind `expect` |
 | `nopath` | no route exists — honest emptiness is a behaviour worth pinning |
-| `neighbour` | `fux explain <doc>` lists exactly these edge targets |
-| `graph` | `fux graph "<query>"` surfaces `expect_node` |
+| `neighbour` | `foxx explain <doc>` lists exactly these edge targets |
+| `graph` | `foxx graph "<query>"` surfaces `expect_node` |
 
 Run: `uv run pytest tests_e2e/test_relational.py`
 

@@ -42,7 +42,7 @@ defined here rather than left to the harness:
 | keyed by | `(loc, sha)` — content address | `loc` alone |
 | served | only when the sha is already known correct | before the sha is confirmed, within `cache_ttl_seconds` |
 
-- **Cold** — a fresh `ARC` instance, an empty `.fux/runtime/fetch-cache/`, and
+- **Cold** — a fresh `ARC` instance, an empty `.foxx/runtime/fetch-cache/`, and
   a process that has already imported the engine. **Interpreter start-up is
   excluded**: the prediction is about a query on a running agent's path, not
   about `python -c`.
@@ -55,7 +55,7 @@ genuine second call and not a differently-configured one.
 ## 4. Arms — the mock server, and which arm the verdict is read from
 
 A real `http.server` on `127.0.0.1`, serving ten documents through the
-**consumer fetcher `fux setup` generates** (`.fux/fetchers/http.py`). The whole
+**consumer fetcher `foxx setup` generates** (`.foxx/fetchers/http.py`). The whole
 transport path is exercised: socket, HTTP, the consumer's file,
 `urlsrc.sanitize`, the sha comparison. Nothing is injected past it.
 
@@ -76,7 +76,7 @@ per-document cost in this range.
 ### 4.1 A disclosure that changes how the arms read
 
 **The plane fetches serially.** `refer()` loops over candidates; there is no
-concurrency anywhere in `src/fux/refer/`. Paper §8's P4 says *"(k=10,
+concurrency anywhere in `src/foxx/refer/`. Paper §8's P4 says *"(k=10,
 parallel)"*, and **that parallelism is not built**. This is stated here, before
 the run, because otherwise a cold number linear in `k × delay` would look like a
 surprise rather than a known property. If the `slow` arm exceeds 3 s while
@@ -117,4 +117,4 @@ pass as a strong result.
 - **Engine:** the working tree, by path — **not** the published `0.33.0` wheel,
   which predates the refer plane. The commit sha is recorded in the report.
 - **Surface:** recorded with the number; latency is not comparable across
-  machines (fux-lab TEST-PLAN §2).
+  machines (foxx-lab TEST-PLAN §2).

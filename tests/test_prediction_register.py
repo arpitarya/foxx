@@ -39,7 +39,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from fux import frontmatter as fm  # noqa: E402
+from foxx import frontmatter as fm  # noqa: E402
 
 REGRESSION = ROOT / "work" / "regression"
 IMPLEMENTATION = ROOT / "work" / "IMPLEMENTATION.md"

@@ -47,19 +47,19 @@ Checked before this file was written, **keys only**: every row carries exactly
 
 | | `ladder/rung-01000.index` | this run |
 |---|---|---|
-| engine | `fux 3.0.0-alpha.11` | **`fux 3.0.0-alpha.11`** |
+| engine | `foxx 3.0.0-alpha.11` | **`foxx 3.0.0-alpha.11`** |
 | engine_commit | `ba1c0e445fb5562e566ad93d7f23632efdfb556e` | **`ba1c0e44…`** — a detached `git worktree` with its own venv, outside the repository |
 | rung_head_commit | `e776146fc4c51c5801c47144a058cf0eb8644145` | `e776146f…` (checked) |
 
 **Both match, so phase 5's rule is: use the rung's index, do not re-ingest.**
-HEAD has moved 31 files under `src/fux/` since the freeze (18 commits), which is
+HEAD has moved 31 files under `src/foxx/` since the freeze (18 commits), which is
 why the pin, not HEAD, ranks.
 
 Checked at freezing: `rungs.verify('rung-01000', …, documents_too=True)` → **0
-problems** (`[]`). The rung's tree carries one untracked `fux.toml`, written by
+problems** (`[]`). The rung's tree carries one untracked `foxx.toml`, written by
 the builder on every rung; nothing is edited.
 
-## 4 · Ranking configuration — the rung's committed `.fux/tune.toml`, unedited
+## 4 · Ranking configuration — the rung's committed `.foxx/tune.toml`, unedited
 
 `[bm25f] b = 0.15`, `anchor = 1.0` · `[ranking] rerank_weight = 0.0`,
 `expand_weight = 0.2` (a no-op without `--expand`), `mined_weight = 0.5`,
@@ -71,8 +71,8 @@ the **document-level baseline** W-236 Part B will be compared against.
 ## 5 · The calls
 
 ```
-fux ask    "<question>" --json --band --why --top 10
-fux answer "<question>" --json
+foxx ask    "<question>" --json --band --why --top 10
+foxx answer "<question>" --json
 ```
 
 90 questions × 2 verbs = 180 calls, via
@@ -117,9 +117,9 @@ another set · the word *blind*.
 ```bash
 git worktree add <tmp>/engine-pin ba1c0e445fb5562e566ad93d7f23632efdfb556e --detach
 cd <tmp>/engine-pin && uv venv .venv && uv pip install --python .venv/bin/python -e .
-cd ~/my_programs/fux
+cd ~/my_programs/foxx
 .venv/bin/python tools/quality-controls/golden_run.py --rung rung-01000 --sets 5-claude \
-    --fux <tmp>/engine-pin/.venv/bin/fux \
+    --foxx <tmp>/engine-pin/.venv/bin/foxx \
     --engine-commit ba1c0e445fb5562e566ad93d7f23632efdfb556e \
     --dest work/regression/2026-10-09-golden-set-5-rung-01000
 ```

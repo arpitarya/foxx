@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from l12_fixtures import chunk_bounds, scoring, template_tune
-from fux.text.chunk import chunk
+from foxx.text.chunk import chunk
 MAX_PASSAGE_BYTES = template_tune().max_passage_bytes
 MIN_PASSAGE_BYTES = template_tune().min_passage_bytes
 
@@ -308,9 +308,9 @@ def test_a_wall_of_text_can_be_quoted_at_all():
     """🔴 A 12 KB document with no blank line came back as ONE 10 889-byte
     passage — over the ceiling and over the whole budget — so the assembler
     seated ZERO citations. The document ranked and could not be quoted."""
-    from fux.refer._assemble import assemble
+    from foxx.refer._assemble import assemble
     DEFAULT_BUDGET = template_tune().budget
-    from fux.refer._rescore import rescore
+    from foxx.refer._rescore import rescore
 
     wall = "# Notes\n\n" + " ".join(
         f"sentence number {i} about the broker retention policy." for i in range(200)

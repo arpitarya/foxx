@@ -5,7 +5,7 @@ impressions, and so the **differential law** — `scan` and `accelerator` must
 return the same graded result — is checkable on any corpus with goldens.
 
 🔴 **Renamed and de-defaulted 2026-09-12 (W-138).** It was `playground_grade.py`
-and defaulted to `~/my_programs/fux-playground`.
+and defaulted to `~/my_programs/foxx-playground`.
 [SR-WORK-ENVIRONMENTS](../../records/0052_WORK-environments.md) made that environment Arpit's
 hands alone, so **there is no default corpus any more**: the caller names the
 corpus and the goldens file, and the tool knows nothing about where either
@@ -14,9 +14,9 @@ is still reproducible against the corpus it was produced on.
 
 ⚠ **The corpus it was actually run on is retired.** The accelerator's filed
 41 pass / 0 fail number came from the playground's ten documents and ~50
-goldens; that set is history ([SETUP-PLAYGROUND](../../work/setup/fux-playground.md)
+goldens; that set is history ([SETUP-PLAYGROUND](../../work/setup/foxx-playground.md)
 §What it used to be) and is not coming back. The live instrument is the golden
-ladder in `fux-lab` ([`work/golden/`](../../work/golden/README.md)) — whose
+ladder in `foxx-lab` ([`work/golden/`](../../work/golden/README.md)) — whose
 questions carry no `doc` + `max_rank` contract, so **this tool has no live
 golden set today** and is kept for the next one that has one.
 
@@ -36,7 +36,7 @@ Reports, per mode:
 Usage:
     python tools/differential/goldens_grade.py --corpus <dir> --goldens <file.jsonl>
 
-`--corpus` is the repo holding `.fux/`; `--goldens` is a JSONL file in the
+`--corpus` is the repo holding `.foxx/`; `--goldens` is a JSONL file in the
 schema `tools/quality/goldens.py` documents. Neither has a default, deliberately.
 """
 
@@ -51,14 +51,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-from fux.query import run_query  # noqa: E402
-from fux.tune import load as load_tune  # noqa: E402
+from foxx.query import run_query  # noqa: E402
+from foxx.tune import load as load_tune  # noqa: E402
 
 # `run_query` picks the mode: `force_scan=True` is scan, `False` is the
 # accelerator (falling back to scan itself when no fresh build exists — see
 # the fallback note in `grade`). Both modes get the SAME `Tune`, resolved
-# once per corpus, so the comparison is apples to apples with `fux ask`
-# itself: weighting, scoring and reranking all come from `.fux/tune.toml`,
+# once per corpus, so the comparison is apples to apples with `foxx ask`
+# itself: weighting, scoring and reranking all come from `.foxx/tune.toml`,
 # exactly as the CLI applies them. Calling `scan_ask`/`accel.ask` directly
 # with no tuning was the earlier bug — it never matched what a real answer
 # looked like.
@@ -144,7 +144,7 @@ def grade(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="grade a golden set in every retrieval mode")
-    parser.add_argument("--corpus", type=Path, required=True, help="the repo holding .fux/")
+    parser.add_argument("--corpus", type=Path, required=True, help="the repo holding .foxx/")
     parser.add_argument("--goldens", type=Path, required=True, help="a goldens JSONL file")
     args = parser.parse_args(argv)
 

@@ -2,9 +2,9 @@
 okf_version: "0.1"
 ---
 
-# Fux docs — knowledge bundle root (v0.30 rebuild)
+# Foxx docs — knowledge bundle root (v0.30 rebuild)
 
-> **fux** is pronounced **"fox"**. It is the index for the playbook of how an AI agent should work.
+> **foxx** is pronounced **"fox"**. It is the index for the playbook of how an AI agent should work.
 
 The bundle is **`docs/` + `records/` + `work/`**, and this index spans all three. It was one tree
 until 2026-08-18; the split does not change the bundle, only its shape:
@@ -97,13 +97,13 @@ records/            THE STANDING RECORDS — the register, TEMPLATE.md, SR-LAWS 
 docs/               WHAT THE PROJECT IS
   GLOSSARY.md       every recurring term, defined once
   commands.md                   every command, every flag, usage examples — generated from the CLI (L17)
-  how-fux-is-used.md            the five usage stories — the README's long form, for marketing and adoption
-  why-fux.md                    plain words, fux vs grep, measured results, who it is for, the FAQ — moved out of the README 2026-12-16
-  features.md                   what fux does in full: who reads it, setup, agents, packages, formats, commands — moved out of the README 2026-12-16
+  how-foxx-is-used.md            the five usage stories — the README's long form, for marketing and adoption
+  why-foxx.md                    plain words, foxx vs grep, measured results, who it is for, the FAQ — moved out of the README 2026-12-16
+  features.md                   what foxx does in full: who reads it, setup, agents, packages, formats, commands — moved out of the README 2026-12-16
   under-the-hood.md             diagrams, the laws, security, roadmap, status, contributor reading order — moved out of the README 2026-12-16
-  publish-an-index-package.md   the package author's recipe: ingest, `fux pack`, ship
+  publish-an-index-package.md   the package author's recipe: ingest, `foxx pack`, ship
   index.md          the OKF bundle root — this file
-src/fux/            the engine — every component claimed in records/README.md
+src/foxx/            the engine — every component claimed in records/README.md
 node/               the Node read plane — authored .mjs; ONE bundled file ships (L10)
 tests/              the fast unit suite, incl. test_sr_ownership.py (the ownership twin)
 tests_e2e/          the package as a user — real CLI via subprocess, fixture corpora
@@ -125,7 +125,7 @@ rule and its consequence are stated in
 [the register](../records/README.md), and a record citation resolves into
 `records/` or not at all.
 
-**`src/fux/` was gated behind P1, and now exists.** The package scaffold was
+**`src/foxx/` was gated behind P1, and now exists.** The package scaffold was
 M0b and landed only once the pruning gate had been decided — scaffolding a
 package for an architecture a measurement might falsify is the *build the fun
 part first* failure the plan exists to avoid. It shipped in `v0.30.0`; **the
@@ -137,16 +137,16 @@ gating rule stands for every milestone after it**
 * [The SR register](../records/README.md) - the decisions of record. `PLAN.md` was archived 2026-08-18; milestone scope now lives in the item that will build it, under [`work/open/`](../work/open/README.md).
 * [Open work](../work/OPEN-WORK.md) - **the single live queue**, two concurrent lanes; finished items are deleted, not ticked.
 * [Implementation](../work/IMPLEMENTATION.md) - the milestone log: what shipped, when, and the outcome. What OPEN-WORK reconciles against.
-* [The paper](paper/the-fux-index-paper.md) - the architecture of record, with figures and falsifiable predictions.
-* **The six diagrams**, redrawn from the code 2026-09-12 — [high-level](../work/architecture-high-level.svg) (what fux is, in three boxes) · [detailed](../work/architecture-detailed.svg) (every plane, what is committed and what is not) · [decoders](../work/architecture-decoders.svg) (how bytes fux cannot read become text it can) · [ask](../work/architecture-ask.svg) (the query path, and the law that lets there be two of them) · [answer](../work/architecture-answer.svg) (the refer plane and the five freshness verdicts) · [two readers](../work/architecture-two-readers.svg) (search in Python versus Node — every twin module, every Python-only component, and the three deliberate asymmetries).
+* [The paper](paper/the-foxx-index-paper.md) - the architecture of record, with figures and falsifiable predictions.
+* **The six diagrams**, redrawn from the code 2026-09-12 — [high-level](../work/architecture-high-level.svg) (what foxx is, in three boxes) · [detailed](../work/architecture-detailed.svg) (every plane, what is committed and what is not) · [decoders](../work/architecture-decoders.svg) (how bytes foxx cannot read become text it can) · [ask](../work/architecture-ask.svg) (the query path, and the law that lets there be two of them) · [answer](../work/architecture-answer.svg) (the refer plane and the five freshness verdicts) · [two readers](../work/architecture-two-readers.svg) (search in Python versus Node — every twin module, every Python-only component, and the three deliberate asymmetries).
 * [Model handoff interview](../work/INTERVIEW.md) - the state of play; read before substantive changes.
 * [Worklog](../work/WORKLOG.md) - per-exchange session trail, newest first.
 * [Machine notes](../work/MACHINE.md) - what breaks on which surface, and why.
 * [Doc registry](../records/0067_WORK-registry.md) - maintained docs, update triggers, last-verified dates.
 * [Glossary](GLOSSARY.md) - recurring terms, defined once.
-* [Commands](commands.md) - every fux command, its arguments, every flag and usage examples; generated from the CLI, so it always matches the code (law L17).
-* [How fux is used](how-fux-is-used.md) - five stories: terminal, pull request, coding agent, a package shipping its own index, search with no AI; what fux is not; how to describe it.
-* [Publish an index package](publish-an-index-package.md) - the author's recipe: ingest, `fux pack`, ship in the wheel and the npm tarball.
+* [Commands](commands.md) - every foxx command, its arguments, every flag and usage examples; generated from the CLI, so it always matches the code (law L17).
+* [How foxx is used](how-foxx-is-used.md) - five stories: terminal, pull request, coding agent, a package shipping its own index, search with no AI; what foxx is not; how to describe it.
+* [Publish an index package](publish-an-index-package.md) - the author's recipe: ingest, `foxx pack`, ship in the wheel and the npm tarball.
 
 # Decisions
 
@@ -158,7 +158,7 @@ into this directory or it does not resolve.
 * [SR-LAWS](../records/0001_LAWS.md) - the meta-rules and the index: the non-negotiable constraints have exactly one home, and no record restates them.
 * The fourteen law records - one law, one record, renumbered 2026-09-28 (old handles map through SR-LAWS decision 2a): [L0 authority](../records/0002_LAW-0-authority.md) · [L1 a retired SR is archived](../records/0003_LAW-1-retired-records-archived.md) · [L2 `$0`/FOSS-only](../records/0004_LAW-2-zero-cost.md) · [L3 content never durable](../records/0005_LAW-3-content-never-durable.md) · [L4 deterministic](../records/0006_LAW-4-deterministic.md) · [L5 offline by default](../records/0007_LAW-5-offline-by-default.md) · [L6 say index](../records/0008_LAW-6-say-index.md) · [L7 Python 3.12](../records/0009_LAW-7-python-312.md) · [L8 Node 22](../records/0010_LAW-8-node-22.md) · [L9 use record](../records/0011_LAW-9-use-record.md) · [L10 build output, never source](../records/0012_LAW-10-bundled-output.md) · [L11 the sealed answer key is closed to Claude](../records/0013_LAW-11-sealed-answer-key.md) · [L12 every value lives in a config file](../records/0014_LAW-12-values-live-in-config.md) · [L13 a ranking change ships only through the standing bar](../records/0015_LAW-13-the-standing-bar.md) · ~~[ex-L5 hashed meta](../archive/records/0007_LAW-5-hashed-meta.md)~~ **RETIRED 2026-09-20**.
 * [SR-CLI](../records/0101_cli-surface.md) - the command-line surface: flat verbs in seven groups, one error boundary, three output modes, every command captured verbatim.
-* [SR-DOTFUX](../records/0102_fux-directory.md) - the `.fux/` directory: every child declared committed or derived, the ignore rule asserted against git itself.
+* [SR-DOTFOXX](../records/0102_foxx-directory.md) - the `.foxx/` directory: every child declared committed or derived, the ignore rule asserted against git itself.
 * [SR-ASK](../records/0103_ask.md) - the `ask` verb: one scorer, one sort; the path that answers can never change the answer.
 * [SR-FIND](../records/0104_find.md) - the `find` verb: one line per hit, for pipes; a projection of `ask`, not a second strategy.
 * [SR-ANSWER](../records/0105_answer.md) - the `answer` verb: a fetched, re-scored passage with a fresh sha, its footing stated every time, and no model on the path.
@@ -169,7 +169,7 @@ into this directory or it does not resolve.
 * [SR-T1-ACCELERATOR](../records/0110_accelerator.md) - the derived index: disposable, term-major, forbidden from changing an answer.
 * [SR-RANKING](../records/0111_ranking.md) - BM25F, weight-then-saturate once, one scorer and one rounded sort.
 * [SR-POSTINGS](../records/0112_postings.md) - the postings in two shapes, and why git gets the doc-major one.
-* [SR-CONFIG](../records/0113_config.md) - `fux.toml` and every property in it: three tables read, two refused by name, one passed through unread.
+* [SR-CONFIG](../records/0113_config.md) - `foxx.toml` and every property in it: three tables read, two refused by name, one passed through unread.
 * The remaining records - the refer plane, fetchers, decode, tuning, quality, confidence, provenance, MCP and the rest. **Not listed here on purpose:** the [register](../records/README.md) is the one place that states every record and its status, and a second list is a second thing to keep true.
 * [Compare docs](../work/compare/README.md) - the v0.30 forks, verdict at the top of each, every one with a reopen-trigger.
 * [Proposals](../work/proposals/README.md) - parked ideas with graduation triggers.

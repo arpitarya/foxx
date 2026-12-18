@@ -29,7 +29,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from fux import frontmatter as fm  # noqa: E402
+from foxx import frontmatter as fm  # noqa: E402
 
 REGRESSION = ROOT / "work" / "regression"
 INDEX = REGRESSION / "README.md"
@@ -59,7 +59,7 @@ def is_pre_registered_only(run: Path) -> bool:
     ("A pre-registered threshold may never move"), so this state is not an
     incomplete run -- it is the first half of the method, and it can persist for
     weeks when the measurement is blocked on an environment (R10 waits on
-    `fux-playground`).
+    `foxx-playground`).
 
     ⚠ **Deliberately narrow.** It is only legal while there is NO report. The
     moment a report lands the full contract applies again, so this cannot become

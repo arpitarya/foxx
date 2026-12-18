@@ -1,8 +1,8 @@
-"""W-248 — `fux enrich` consumes the decoder queue.
+"""W-248 — `foxx enrich` consumes the decoder queue.
 
 SR-ENRICH decision 4: the worklist is declared scope UNION the queue rows whose
 reason is *a model is needed*. A row saying *no decoder for X* is not enrichment
-work -- it is a `fux doctor` line. Two origins, never one count.
+work -- it is a `foxx doctor` line. Two origins, never one count.
 """
 
 from __future__ import annotations
@@ -12,11 +12,11 @@ from types import SimpleNamespace
 
 from l12_fixtures import write_config
 
-from fux import decode as decode_mod
-from fux import doctor
-from fux.enrich import QUEUE_SCOPE, cmd_enrich
-from fux.ingest import queue as queue_mod
-from fux.ingest import run as ingest_run
+from foxx import decode as decode_mod
+from foxx import doctor
+from foxx.enrich import QUEUE_SCOPE, cmd_enrich
+from foxx.ingest import queue as queue_mod
+from foxx.ingest import run as ingest_run
 
 PNG = b"\x89PNG\r\n\x1a\n" + b"\x00" * 50
 
@@ -24,8 +24,8 @@ PNG = b"\x89PNG\r\n\x1a\n" + b"\x00" * 50
 def _planted(tmp_path):
     """One undecodable binary (via a real ingest) and one unknown extension."""
     root = tmp_path
-    (root / "fux.toml").write_text("[sources]\n", encoding="utf-8")
-    (root / ".fux" / "sources").mkdir(parents=True)
+    (root / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
+    (root / ".foxx" / "sources").mkdir(parents=True)
     write_dirs(root, "docs\n")
     (config_file(root, "pii")).write_text("", encoding="utf-8")
     write_config(root)
@@ -66,7 +66,7 @@ def test_the_unknown_extension_is_a_doctor_line_and_the_binary_is_not(tmp_path):
     check = doctor._queue_no_decoder(root)
     assert not check.ok and check.level == "warn"
     assert check.name == "queue: no decoder"
-    assert ".zzz" in check.detail and "fux-decoder" in check.detail
+    assert ".zzz" in check.detail and "foxx-decoder" in check.detail
     assert ".png" not in check.detail
 
 

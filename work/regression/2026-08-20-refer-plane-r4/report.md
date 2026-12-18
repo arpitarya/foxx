@@ -10,7 +10,7 @@ is [`VERDICT.md`](VERDICT.md).
   uncommitted while it ran). **Not** the published `0.33.0` wheel, which
   predates the refer plane entirely.
 - **Surface:** Darwin 25.3.0 arm64, Python 3.14.2. Latency is **not comparable
-  across machines** (fux-lab TEST-PLAN §2); a re-run elsewhere is a new
+  across machines** (foxx-lab TEST-PLAN §2); a re-run elsewhere is a new
   measurement, not a confirmation.
 - **Reproduce:** [`evidence/reproduce.sh`](evidence/reproduce.sh) — offline; the
   only socket opened is to loopback.
@@ -48,7 +48,7 @@ as a spectacular pass — see §4.
 
 **The plane fetches serially, and the `slow` arm shows what that costs.**
 `refer()` loops over candidates; there is no concurrency anywhere in
-`src/fux/refer/`. Paper §8's P4 says *"(k=10, parallel)"* and **that
+`src/foxx/refer/`. Paper §8's P4 says *"(k=10, parallel)"* and **that
 parallelism is not built**.
 
 The three arms are almost exactly `k × delay` plus a fixed ~40 ms:
@@ -62,7 +62,7 @@ The three arms are almost exactly `k × delay` plus a fixed ~40 ms:
 So **cold latency is the source's latency, ten times over**, and the engine's
 own contribution is under 120 ms in every arm. Two consequences:
 
-- **The 3 s bound is a statement about the source, not about fux.** It holds
+- **The 3 s bound is a statement about the source, not about foxx.** It holds
   for any source answering in under ~295 ms and fails for any source slower
   than that, at k=10.
 - **`slow` fails the cold bound (5.069 s > 3 s)** and is reported here rather
@@ -109,7 +109,7 @@ with nothing to show for the latency is the easiest wrong number to file.*
 
 [`work/compare/cache-policy.compare.md`](../../compare/cache-policy.compare.md)
 chose ARC over LRU with its own reopen-trigger: *"measured hit-rate shows no
-advantage over LRU on real Fux workloads (then take the simpler code)."*
+advantage over LRU on real Foxx workloads (then take the simpler code)."*
 Nothing had measured it. This does — with a caveat that must be read first.
 
 | workload | metric | ARC | LRU | advantage |
@@ -132,7 +132,7 @@ is Arpit's, not this run's.
 
 Two further limits, independent of that:
 
-- **These are synthetic traces.** The trigger says *real Fux workloads*, and
+- **These are synthetic traces.** The trigger says *real Foxx workloads*, and
   there is no production access log because nothing is in production. A run
   like this can **fire** the trigger — no advantage even on the workload ARC
   was chosen for would be strong evidence — but it cannot **clear** one whose
@@ -144,7 +144,7 @@ Two further limits, independent of that:
 
 ## 6 · What this run does not measure
 
-- **Not the budget sweep.** It needs a graded corpus, and `fux-playground`'s
+- **Not the budget sweep.** It needs a graded corpus, and `foxx-playground`'s
   goldens are unwritten by design ([W-57](../../open/W-57-graph-lane-acceptance.md)
   — a golden derived from the engine's own output passes forever). W-59 stays
   open for it.

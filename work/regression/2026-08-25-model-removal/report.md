@@ -48,13 +48,13 @@ measured it.
 ## Method
 
 Two git worktrees of the same repository, same machine, same interpreter, one
-variable — whether `src/fux/embed/` and the dense lane exist.
+variable — whether `src/foxx/embed/` and the dense lane exist.
 
 | | |
 |---|---|
 | baseline | `HEAD` (`a3f75b0`), model present, `[dense] mode` default `off` |
-| treatment | the working tree with the model, both `dense.py` modules, `chunkvec.py`, `fuxvec.py` and the committed `vectors` field removed |
-| corpus | this repository, `fux ingest --full` in each tree |
+| treatment | the working tree with the model, both `dense.py` modules, `chunkvec.py`, `foxxvec.py` and the committed `vectors` field removed |
+| corpus | this repository, `foxx ingest --full` in each tree |
 | machine | cloud container, x86_64, CPython 3.11 |
 
 ⚠ **The corpora differ by one document** — the treatment tree adds `W-81`.
@@ -108,7 +108,7 @@ IDENTICAL n=5   bm25f field weights
 ```
 
 ⚠ **The first attempt at this check passed vacuously and was caught.** Both
-sides returned the empty string, because `.fux/tune.toml` still carried
+sides returned the empty string, because `.foxx/tune.toml` still carried
 `[dense]` and every invocation was erroring. Two empty strings compare equal.
 The check now asserts **five results per query** before comparing, which is why
 `n=5` is printed rather than a bare verdict.

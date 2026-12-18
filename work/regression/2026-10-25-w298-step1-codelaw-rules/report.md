@@ -10,22 +10,22 @@ status: PASS — 19 of 20 intents place the right rule in the top 5 (bar 16)
 # 2026-10-25 — W-298 step 1: free-text search over codelaw's rule pack — **PASS**
 
 **The question the item set:** is free-text search over a rule pack worth
-building for? Point today's fux at `node_modules/@codelaw/rules-js/rules`, write
+building for? Point today's foxx at `node_modules/@codelaw/rules-js/rules`, write
 20 plain-words intents, count how often the right rule is in the **top 5**. **Bar
 set in the item before the run: 16 of 20** (W-298, filed 2026-10-25).
 
-**Result: `fux ask` 19 / 20 in the top 5 · 13 / 20 at rank 1 · `fux find` identical
+**Result: `foxx ask` 19 / 20 in the top 5 · 13 / 20 at rank 1 · `foxx find` identical
 on every row.** The one miss (`i08`) lands at rank 6.
 
 ## What ran
 
 | | |
 |---|---|
-| engine | fux **5.0.0**, `main` @ `658bc91` (2026-10-25 17:27 IST), run from a fresh clone in a Linux container — not the Mac; the Mac's `.venv` cannot run the engine from the Cowork bridge (MACHINE.md) |
+| engine | foxx **5.0.0**, `main` @ `658bc91` (2026-10-25 17:27 IST), run from a fresh clone in a Linux container — not the Mac; the Mac's `.venv` cannot run the engine from the Cowork bridge (MACHINE.md) |
 | corpus | `@codelaw/rules-js@0.1.0` from npm — **140** Markdown rules under `rules/{graph,js,node,react,stencil,ts}/`, 588 KB. ⚠ W-298 says *438 rules*; that count is not the published pack. Recorded, not reconciled |
-| consumer repo | scratch git repo; `fux setup --no-agents --no-hooks`; `sources.yaml` → `paths.include: [node_modules/@codelaw/rules-js/rules]`; no `.fuxignore` line; shipped `tune.toml` and `identifiers.toml` untouched |
+| consumer repo | scratch git repo; `foxx setup --no-agents --no-hooks`; `sources.yaml` → `paths.include: [node_modules/@codelaw/rules-js/rules]`; no `.foxxignore` line; shipped `tune.toml` and `identifiers.toml` untouched |
 | ingest | `ingested 140 docs (140 changed), 0 not indexed, 0 skipped, 106 shards written` — 0.78 s wall |
-| queries | 20 intents, `fux ask --json --top 10` and `fux find --json --top 10`, default scan path; rank = position of the expected rule's `loc` |
+| queries | 20 intents, `foxx ask --json --top 10` and `foxx find --json --top 10`, default scan path; rank = position of the expected rule's `loc` |
 | rows | [`evidence/rows.tsv`](evidence/rows.tsv) — one row per intent per verb, with the top-5 locations; raw JSON per call in [`evidence/raw/`](evidence/raw/) |
 
 ## Per-intent ranks (`ask`; `find` is identical)
@@ -68,7 +68,7 @@ on every row.** The one miss (`i08`) lands at rank 6.
 |---|---|---|
 | the 20 intents and their expected rules ([`evidence/intents.tsv`](evidence/intents.tsv), sha256 in `intents.sha256`, sealed 11:59:53 UTC before the first query) | Cowork (Fable 5.1) — the measuring session | the rule **titles** list (`grep ^title:`) and one rule body; **no** query result, no score |
 | the corpus | codelaw's authors, via npm | n/a |
-| the engine | fux `main` @ `658bc91`; shipped `tune.toml` | n/a — nothing tuned for this run |
+| the engine | foxx `main` @ `658bc91`; shipped `tune.toml` | n/a — nothing tuned for this run |
 | `run.py`, this report, ANALYSIS, VERDICT | the same Cowork session | the rows, after the run |
 
 `informed`: the intents' author is the engine builder's model family and read the

@@ -17,14 +17,14 @@ capture** and files no verdict.
 ## What decision 12 asked for, and what this is
 
 > **The ruling (Arpit, 2026-09-14):** add the Node measurement to
-> `fux-benchmark` in the same shape as Python's — same rungs, same `p95`, **one
+> `foxx-benchmark` in the same shape as Python's — same rungs, same `p95`, **one
 > more column**. Not a second harness and not a second report.
 
 **Four arms, interleaved inside every repeat**, so all four see the same machine:
 
 | arm | what it is |
 |---|---|
-| `A` | Python, fux 1.0.0 |
+| `A` | Python, foxx 1.0.0 |
 | `B` | Python, the working tree (reports `2.0.1`; it is an editable install) |
 | `B-node` | the **vendored** Node reader in `B`'s own work dir, as shipped |
 | `B-node-nograph` | the same reader with `[graph] ask_boost` and `ask_related` **off** |
@@ -142,6 +142,6 @@ $ python3 bin/bench.py latency --run <id> --corpus docs-01000 --arms AB \
       --node-arms B-node,B-node-nograph --path scan
 ```
 
-⚠ **`fux-benchmark` is scratch and its harness is uncommitted**
+⚠ **`foxx-benchmark` is scratch and its harness is uncommitted**
 (SR-WORK-BENCHMARK decision 13). The `NODE_ARMS` column added for this run lives
-on one machine, and nothing in fux would notice it going.
+on one machine, and nothing in foxx would notice it going.

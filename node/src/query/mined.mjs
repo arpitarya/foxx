@@ -1,4 +1,4 @@
-/** Corpus-mined expansion — the read-time fold. Twin of `src/fux/text/mined.py`.
+/** Corpus-mined expansion — the read-time fold. Twin of `src/foxx/text/mined.py`.
  *
  * W-168 step 4. A document that writes "Mean Kinetic Temperature (MKT)" has
  * declared the two spellings the same; ingest (Python only) commits that as
@@ -6,7 +6,7 @@
  * builds the corpus table from the shards and folds it into a query. Mining is
  * not here: the Node reader never ingests.
  *
- * The weight is `.fux/config/tune.toml [ranking] mined_weight` — 0.5 as shipped,
+ * The weight is `.foxx/config/tune.toml [ranking] mined_weight` — 0.5 as shipped,
  * measured and ratified PASS on 2026-09-27. Off at 0.0, and off reads no pair.
  *
  * Owned, with its Python twin, by [SR-EXPAND](../../../records/0149_expand.md).

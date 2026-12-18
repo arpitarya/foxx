@@ -7,18 +7,18 @@ description: "The refer plane's caching, carved out of SR-REFER. ARC is keyed by
 status: accepted
 date: 2026-08-21
 feature: the refer plane's two caches, and the wall between them
-owns: [src/fux/refer/arc.py@838fb07d8fc5, src/fux/refer/fetchcache.py@0946b328bf10]
+owns: [src/foxx/refer/arc.py@838fb07d8fc5, src/foxx/refer/fetchcache.py@b670e2a48a12]
 laws: [L2, L3, L4, ex-L5]
 timestamp: 2026-08-21T00:00:00Z
-content_sha: 87e0e5531363d3bc70d99245866f8670682ac4e36a4dc96625d634b52458fb16
+content_sha: 1a3bf56e78b7b50d00fa2ff58890b18ae7e3ed2080330a909df49711dfa14586
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
 
 **Owns** — the components this record decides:
 
-- [`src/fux/refer/arc.py`](../src/fux/refer/arc.py) · file
-- [`src/fux/refer/fetchcache.py`](../src/fux/refer/fetchcache.py) · file
+- [`src/foxx/refer/arc.py`](../src/foxx/refer/arc.py) · file
+- [`src/foxx/refer/fetchcache.py`](../src/foxx/refer/fetchcache.py) · file
 
 <!-- COMPONENTS-END -->
 
@@ -91,10 +91,10 @@ The wall between the two stores, as the code states it — ARC's key carries the
 content address, the TTL store's key does not:
 
 ```console
-$ grep -n 'CacheKey = ' src/fux/refer/arc.py
+$ grep -n 'CacheKey = ' src/foxx/refer/arc.py
 28:CacheKey = tuple[str, str]  # (loc, sha) — the content address is part of the key
 
-$ grep -n 'def _path' -A 3 src/fux/refer/fetchcache.py
+$ grep -n 'def _path' -A 3 src/foxx/refer/fetchcache.py
     def _path(self, loc: str) -> Path:
         # Hashed filename: a `loc` is a URL and contains `/`, `?` and `:`.
         digest = hashlib.sha256(loc.encode("utf-8")).hexdigest()[:32]
@@ -105,7 +105,7 @@ The default that makes the TTL store unreachable until a caller asks for it —
 `cache_ttl_seconds = 0`, and `no_cache` beating any TTL:
 
 ```console
-$ grep -n 'def caches' -A 3 src/fux/acquire/freshness.py
+$ grep -n 'def caches' -A 3 src/foxx/acquire/freshness.py
     def caches(self) -> bool:
         """True when a cached copy may be served. `no_cache` always wins."""
         return self.cache_ttl_seconds > 0 and not self.no_cache
@@ -217,9 +217,9 @@ about *when a document was ingested*, and that question closed separately as
 
 **9. The TTL store is bounded on disk, evicting oldest `fetched_at` first.**
 `max_bytes` — **a design default, not a measured one**: it is
-`fux.toml [refer] fetch_cache_max_bytes` ([L12](0014_LAW-12-values-live-in-config.md)),
+`foxx.toml [refer] fetch_cache_max_bytes` ([L12](0014_LAW-12-values-live-in-config.md)),
 a consumer turns it, and no measurement picks a byte cap; accepted (W-251 §4
-#8). The shipped `524288000` is 500 **MiB**. It bounds total size under `.fux/runtime/fetch-cache/`. `put()` deletes the oldest
+#8). The shipped `524288000` is 500 **MiB**. It bounds total size under `.foxx/runtime/fetch-cache/`. `put()` deletes the oldest
 entries by `fetched_at` to make room, and **refuses** a single entry that alone
 exceeds the cap rather than evicting everything else for it. Entries that
 cannot be read at all are evicted first.
@@ -245,25 +245,25 @@ comparison against a live source.
 
 **Where this record's fixed values live — [L12](0014_LAW-12-values-live-in-config.md), W-225, 2026-09-27.**
 Each name below keeps its spelling in code and holds no literal: it is read from
-[`src/fux/constants.toml`](../src/fux/constants.toml), and a missing key stops the
+[`src/foxx/constants.toml`](../src/foxx/constants.toml), and a missing key stops the
 process naming it ([SR-CONSTANTS](0159_constants.md)). **The values are unchanged** —
 this moved where they are written, not what they are.
 
-- `src/fux/refer/fetchcache.py` — `CACHE_DIR` ← `[runtime] fetch_cache_dir`
+- `src/foxx/refer/fetchcache.py` — `CACHE_DIR` ← `[runtime] fetch_cache_dir`
 
 <!-- L12-VALUES-END -->
 
 **A cache entry's file name is `constants.toml [refer] cache_key_hex` hex digits of the loc's sha256** (32), and the ARC ghost lists hold `max_bytes // [refer] arc_ghost_bytes` keys (64). Both are fixed: a changed key width orphans every cached file. The TTL and size tunables are stage 5e's. ([L12](0014_LAW-12-values-live-in-config.md) decision 6a, W-225 stage 5c, 2026-09-28)
 
-**`FetchCache` takes `max_bytes` from its caller**, which reads `fux.toml [refer] fetch_cache_max_bytes` ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 5e, 2026-09-28). `DEFAULT_TTL_SECONDS` is deleted: the TTL arrives per call as `--cache-ttl` and 0 (off) is its only default; 300 s stays the recommendation, never a fallback ([L12](0014_LAW-12-values-live-in-config.md) decision 9a).
+**`FetchCache` takes `max_bytes` from its caller**, which reads `foxx.toml [refer] fetch_cache_max_bytes` ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 5e, 2026-09-28). `DEFAULT_TTL_SECONDS` is deleted: the TTL arrives per call as `--cache-ttl` and 0 (off) is its only default; 300 s stays the recommendation, never a fallback ([L12](0014_LAW-12-values-live-in-config.md) decision 9a).
 
 **No decision here moved** ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 7, 2026-09-28). A component this record owns or describes now reads an artefact name or a format value from `constants.toml` that it spelled in code; every value is unchanged. The veto test `tests/test_l12_values_live_in_config.py` now holds the rest of its literals to `tests/l12_allow.toml`.
 
 **13. This record's two caches cache FETCHES. The query side's cache is the
 derived plane, and it is not this record's** (2026-09-30,
-W-242 (closed 2026-10-03)). A reader looking for "fux's
+W-242 (closed 2026-10-03)). A reader looking for "foxx's
 cache" for `ask`/`find`/`answer` wants [SR-T1-ACCELERATOR](0110_accelerator.md):
-`.fux/runtime/`, built from the committed index, and — once W-242 lands — read
+`.foxx/runtime/`, built from the committed index, and — once W-242 lands — read
 and built by both runtimes (its decision 18, ratified, not built). **A cache of
 query RESULTS was considered and refused** in
 [`compare/shared-runtime`](../work/compare/shared-runtime.compare.md) (T3), for
@@ -289,7 +289,7 @@ changes**: ARC and the TTL store stay Python's, and Node still never fetches.
   is **advisory today** — a caller must set it. Veto condition 7 is what turns
   it mandatory, and the short default TTL is what bounds the exposure
   meanwhile.
-- ⚠ **Decision 3 does not rest on a from-scratch Fux measurement, and that is
+- ⚠ **Decision 3 does not rest on a from-scratch Foxx measurement, and that is
   said plainly rather than left for a reader to assume.** ARC-vs-LRU was
   measured **post-hoc** during the latency run — the metric changed after seeing
   a number that reversed it (+0.91 pts overall / +2.50 on hot requests against a
@@ -297,7 +297,7 @@ changes**: ARC and the TTL store stay Python's, and Node still never fetches.
   compare doc's own trigger asked for a real workload. **Arpit reviewed that
   reasoning directly and ruled it stands: ARC wins.** So decision 3 rests on the
   published result, the scan-resistance argument, and that ruling. **A future
-  measurement on real Fux workloads showing no advantage over LRU still reopens
+  measurement on real Foxx workloads showing no advantage over LRU still reopens
   it** (veto condition 6).
 - ⚠ **The TTL store's `put()` was once unbounded**: an entry stopped counting
   toward `get()` when its TTL passed, and **nothing ever deleted the file**, so a
@@ -336,15 +336,15 @@ changes**: ARC and the TTL store stay Python's, and Node still never fetches.
 
 ### Reference (required)
 
-- The code — [`src/fux/refer/arc.py`](../src/fux/refer/arc.py) (`ARC`,
+- The code — [`src/foxx/refer/arc.py`](../src/foxx/refer/arc.py) (`ARC`,
   `CacheKey`, `_evict`, `_trim_ghosts`) and
-  [`src/fux/refer/fetchcache.py`](../src/fux/refer/fetchcache.py)
+  [`src/foxx/refer/fetchcache.py`](../src/foxx/refer/fetchcache.py)
   (`FetchCache`, `CacheEntry`, `DEFAULT_TTL_SECONDS`, `DEFAULT_MAX_BYTES`,
   `_evict_to_fit`)
 - The call site, where the consultation order of decision 12 is written —
-  [`src/fux/refer/__init__.py`](../src/fux/refer/__init__.py) (`_obtain`)
+  [`src/foxx/refer/__init__.py`](../src/foxx/refer/__init__.py) (`_obtain`)
 - The verdict and the policy knobs —
-  [`src/fux/acquire/freshness.py`](../src/fux/acquire/freshness.py) (`Policy`,
+  [`src/foxx/acquire/freshness.py`](../src/foxx/acquire/freshness.py) (`Policy`,
   `Verdict.label`, `cached`)
 - The tests — [`tests/refer/test_arc.py`](../tests/refer/test_arc.py) and
   [`tests/refer/test_fetchcache.py`](../tests/refer/test_fetchcache.py)
@@ -377,11 +377,11 @@ changes**: ARC and the TTL store stay Python's, and Node still never fetches.
    Decision 4 has no exception.
 3. **A `cached` verdict appears when `cache_ttl_seconds` is 0**, or `cached`
    is collapsed into `current` anywhere downstream.
-4. **A cached byte reaches a committed file.** Anything under `.fux/index/`, or
+4. **A cached byte reaches a committed file.** Anything under `.foxx/index/`, or
    any path git tracks, containing content served from either store.
-5. **`.fux/runtime/fetch-cache/` exceeds `max_bytes` on disk.** Decision 9's
+5. **`.foxx/runtime/fetch-cache/` exceeds `max_bytes` on disk.** Decision 9's
    eviction is what stands between a disposable cache and a full disk.
-6. **A measured hit-rate on real Fux workloads shows ARC no better than LRU.**
+6. **A measured hit-rate on real Foxx workloads shows ARC no better than LRU.**
    Then take the simpler code — the interface is identical and the downgrade is
    a drop-in. ⚠ **The post-hoc synthetic result does not count as this
    happening** (see Consequences); this condition checks only against a future
@@ -398,13 +398,13 @@ changes**: ARC and the TTL store stay Python's, and Node still never fetches.
 uv run pytest -q tests/refer/test_arc.py tests/refer/test_fetchcache.py
 
 # 2 — the cache that must not know what time it is
-rg -n 'time|clock|datetime|mtime' src/fux/refer/arc.py   # expect: no output
+rg -n 'time|clock|datetime|mtime' src/foxx/refer/arc.py   # expect: no output
 
 # 4 — nothing from either store is tracked
 git ls-files | rg 'fetch-cache'                          # expect: no output
 
 # 5 — the directory stays under its cap (default 524288000 B = 500 MiB)
-du -sh .fux/runtime/fetch-cache 2>/dev/null || echo "absent — nothing opted in"
+du -sh .foxx/runtime/fetch-cache 2>/dev/null || echo "absent — nothing opted in"
 
 # 6 and 7 — measured/observed, not checkable from the tree; see the compare docs
 ```
@@ -424,10 +424,10 @@ evidence.*
 
 **Code**
 
-- [`src/fux/refer/__init__.py`](../src/fux/refer/__init__.py)
-- [`src/fux/refer/arc.py`](../src/fux/refer/arc.py)
-- [`src/fux/refer/fetchcache.py`](../src/fux/refer/fetchcache.py)
-- [`src/fux/acquire/freshness.py`](../src/fux/acquire/freshness.py)
+- [`src/foxx/refer/__init__.py`](../src/foxx/refer/__init__.py)
+- [`src/foxx/refer/arc.py`](../src/foxx/refer/arc.py)
+- [`src/foxx/refer/fetchcache.py`](../src/foxx/refer/fetchcache.py)
+- [`src/foxx/acquire/freshness.py`](../src/foxx/acquire/freshness.py)
 - [`tests/refer/test_arc.py`](../tests/refer/test_arc.py)
 - [`tests/refer/test_fetchcache.py`](../tests/refer/test_fetchcache.py)
 

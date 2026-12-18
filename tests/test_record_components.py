@@ -45,7 +45,7 @@ _LINK = re.compile(r"\]\(([^)\s]+)\)")
 def _gen():
     """`scripts/gen-components.py` as a module. Imported by path because
     `scripts/` is not a package and must not become one for one test."""
-    spec = importlib.util.spec_from_file_location("fux_gen_components", GENERATOR)
+    spec = importlib.util.spec_from_file_location("foxx_gen_components", GENERATOR)
     assert spec and spec.loader
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -183,12 +183,12 @@ def test_write_refuses_while_a_named_component_holds_an_untracked_file(monkeypat
     mod = _gen()
 
     class _Run:
-        stdout = b"src/fux/store/new_module.py\0node/dist/ignored-is-not-listed.mjs\0"
+        stdout = b"src/foxx/store/new_module.py\0node/dist/ignored-is-not-listed.mjs\0"
 
     monkeypatch.setattr(mod.subprocess, "run", lambda *a, **k: _Run())
-    monkeypatch.setattr(mod, "ownership_table", lambda: {"src/fux/store": "SR-X"})
+    monkeypatch.setattr(mod, "ownership_table", lambda: {"src/foxx/store": "SR-X"})
     monkeypatch.setattr(mod, "describes_by_record", lambda: {})
-    assert mod.untracked_components() == ["src/fux/store"]
+    assert mod.untracked_components() == ["src/foxx/store"]
     monkeypatch.setattr(mod, "blocks", lambda: {})
     assert mod.main(["--write"]) == 2
     assert "git add" in capsys.readouterr().err

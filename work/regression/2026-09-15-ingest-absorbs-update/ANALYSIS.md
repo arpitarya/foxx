@@ -14,11 +14,11 @@ with the line in [`evidence/capture.txt`](evidence/capture.txt) that shows it:
 
 | DoD | shown by |
 |---|---|
-| 1 · `fux update` is gone, no alias | `invalid choice: 'update'`, exit 2 |
+| 1 · `foxx update` is gone, no alias | `invalid choice: 'update'`, exit 2 |
 | 1 · `ingest --refresh-urls` is gone | `unrecognized arguments: --refresh-urls` |
 | 2 · every flag landed | `--check`, `--json`, `--refetch-all`, `--failed`, `<entry>`, bare |
 | 3 · `--check` beats `--list-skipped` | both given → the drift report comes back |
-| 4 · the hook path opens nothing | `.fux/fetchers/CALLED` does not grow under `--no-fetch` |
+| 4 · the hook path opens nothing | `.foxx/fetchers/CALLED` does not grow under `--no-fetch` |
 | 5 · pinned lines still never fetch | the `update=never` URL is absent from the log, `--refetch-all` included |
 | 6 · transient failure keeps the record | `! <url> — …; prior record kept`, exit 0 |
 | 16a · a bare ingest goes to the network | the log grows by one on each bare run |
@@ -26,26 +26,26 @@ with the line in [`evidence/capture.txt`](evidence/capture.txt) that shows it:
 **The instrument is the fetcher's own log, not the announcement.** A capture
 that read *"fetching 2 listed URL(s)"* off stderr and stopped there would pass
 identically against an engine that announced and then fetched nothing, or
-fetched and never announced. `.fux/fetchers/CALLED` is written by the consumer
+fetched and never announced. `.foxx/fetchers/CALLED` is written by the consumer
 fetcher itself, which is the only place in this architecture that knows
 whether a request was actually made.
 
 ---
 
-## 🔴 The finding: `fux update` exits `2`, and `2` is reserved
+## 🔴 The finding: `foxx update` exits `2`, and `2` is reserved
 
 [SR-CLI](../../../records/0101_cli-surface.md) decision 5 is explicit —
 *"`2` is reserved and not produced"*, kept for strict-mode hooks, *"do not treat
-`2` as live"*. `fux update` and `fux ingest --refresh-urls` both exit `2`.
+`2` as live"*. `foxx update` and `foxx ingest --refresh-urls` both exit `2`.
 
-**This is argparse, and W-177 did not create it.** `fux badverb` has exited 2
-since the parser existed, and decision 5 is a statement about `raise FuxError`
-sites — no fux code passes `exit_code=2` and none does now.
+**This is argparse, and W-177 did not create it.** `foxx badverb` has exited 2
+since the parser existed, and decision 5 is a statement about `raise FoxxError`
+sites — no foxx code passes `exit_code=2` and none does now.
 
 **What W-177 changed is the reach.** Until 2026-09-15, producing a `2` required
 typing a verb that never existed. Now it is produced by a command line that was
 **valid in the released 2.0.1**, which is exactly the population decision 5
-told to *"not treat `2` as live"*: a CI job that branches on `1` for *fux
+told to *"not treat `2` as live"*: a CI job that branches on `1` for *foxx
 failed* and treats anything else as *infrastructure broke* will misread a
 2.0 → 3.0 upgrade as the pipeline being broken, not the command being renamed.
 
@@ -57,7 +57,7 @@ failed* and treats anything else as *infrastructure broke* will misread a
   `CLAUDE.md` already carries the note that decision 5 and an earlier copy of
   that section disagreed about `2`; this is the same seam producing a real
   consequence for the first time.
-- **Repro:** `sh evidence/fixture.sh /tmp/demo && cd /tmp/demo && fux update; echo $?`
+- **Repro:** `sh evidence/fixture.sh /tmp/demo && cd /tmp/demo && foxx update; echo $?`
 - **Filed as** [W-193](../../open/W-193-argparse-exit-two.md).
 
 ---

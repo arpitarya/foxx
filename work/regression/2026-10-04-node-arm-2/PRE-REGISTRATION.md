@@ -1,7 +1,7 @@
 ---
 type: Pre-registration
 name: PRE-REG-NODE-3
-description: "W-252 — frozen before the measurement: the Node differential arm on fux-lab rung-01000 and rung-10000, re-ingested to index v7 in throwaway copies. Endpoint 0 discordant of 801 per pass and identical graph digests; verify, --why, --receipt and --journal declared out of scope on the Node reader (SR-NODE-SEARCH decision 25). Supersedes PRE-REG-NODE-2 for the Node arm."
+description: "W-252 — frozen before the measurement: the Node differential arm on foxx-lab rung-01000 and rung-10000, re-ingested to index v7 in throwaway copies. Endpoint 0 discordant of 801 per pass and identical graph digests; verify, --why, --receipt and --journal declared out of scope on the Node reader (SR-NODE-SEARCH decision 25). Supersedes PRE-REG-NODE-2 for the Node arm."
 run: 2026-10-04-node-arm-2
 item: W-252
 frozen: 2026-10-04
@@ -19,11 +19,11 @@ costs nothing — the endpoint is *do two readers agree*, not *is either right*.
 ## 0 · Why this supersedes, and what it supersedes
 
 [PRE-REG-NODE-2](../../benchmark/PRE-REGISTRATION-NODE-2.md) (frozen
-2026-09-12) is **not** the document that names `fux-playground` —
+2026-09-12) is **not** the document that names `foxx-playground` —
 [PRE-REG-NODE](../../benchmark/PRE-REGISTRATION-NODE.md) §4 is, and NODE-2
 superseded it for exactly that reason on the day it was written. ⚠
 [SR-NODE-SEARCH](../../../records/0153_node-search.md) Consequences still reads
-*"PRE-REGISTRATION-NODE §4 names `fux-playground`"*; that is true of the first
+*"PRE-REGISTRATION-NODE §4 names `foxx-playground`"*; that is true of the first
 document and **stale as a description of the live one**. W-252's premise,
 *"its live pre-registration names the playground"*, inherits the same
 confusion. This document does not edit either; it says so once.
@@ -38,12 +38,12 @@ that are about the instrument, never a result:
    index root hash no longer equals the manifest's (§3).
 2. **It names three comparisons (N5 `find`, N6 `ask`/`answer`, N7 graph digest)
    and the arm now covers six surfaces** — `explain`/`graph`/`path`, the MCP
-   server, `fux.api`, and the published bundle against the module tree, none of
+   server, `foxx.api`, and the published bundle against the module tree, none of
    which NODE-2's bar mentions (SR-NODE-SEARCH decisions 9–14).
 3. **It says nothing about what the Node reader does not do.** `verify`,
    `--why`, `--receipt` and `--journal` have no Node twin (W-107 R6) and
    SR-NODE-SEARCH decision 25 (2026-10-04) declares them out of scope (§6).
-4. **It predates W-242.** The Node reader now reads `.fux/runtime/` (Tier 1)
+4. **It predates W-242.** The Node reader now reads `.foxx/runtime/` (Tier 1)
    and builds it itself (Tier 2, 2026-10-03). The tier the arm runs against
    has to be named (§4).
 
@@ -63,14 +63,14 @@ document does not claim it.
 
 | | |
 |---|---|
-| corpora | **`rung-01000` and `rung-10000`**, generation 3, in `~/my_programs/fux-lab/corpora/golden/` — [L9](../../../records/0011_LAW-9-use-record.md): **never `fux-playground`**, never a corpus an agent invented |
-| lab commit | `fux-lab` HEAD **`ed46bfefbe18bc35139ed2a909a2d4382fc15cbd`**. ⚠ That repository tracks no rung — `corpora/` is untracked in it, and its own working tree is dirty in `.gitignore`, `shared/generate/make_corpus.py`, `shared/regress/run.py`, none under `corpora/`. **The lab sha therefore pins the lab, not the bytes** |
-| what pins the bytes | each rung is its own git repository. `rung-01000` HEAD **`b73348d56edf5c0e16aa6f344ad629ba1dd00c37`**, `rung-10000` HEAD **`cac5699ce2a48c8ded32a8f5e5df83234d87021e`**, each equal to `rung_head_commit` in the committed manifest [`work/golden/ladder/rung-NNNNN.index`](../../golden/README.md); each with **one** untracked file, `fux.toml` (the rung's own config). And the manifests: `rung-NNNNN.sha256`, one hash per document (1 000 and 10 000 rows) and `index_root_sha256` `103430af…` / `f9e4214f…` |
+| corpora | **`rung-01000` and `rung-10000`**, generation 3, in `~/my_programs/foxx-lab/corpora/golden/` — [L9](../../../records/0011_LAW-9-use-record.md): **never `foxx-playground`**, never a corpus an agent invented |
+| lab commit | `foxx-lab` HEAD **`ed46bfefbe18bc35139ed2a909a2d4382fc15cbd`**. ⚠ That repository tracks no rung — `corpora/` is untracked in it, and its own working tree is dirty in `.gitignore`, `shared/generate/make_corpus.py`, `shared/regress/run.py`, none under `corpora/`. **The lab sha therefore pins the lab, not the bytes** |
+| what pins the bytes | each rung is its own git repository. `rung-01000` HEAD **`b73348d56edf5c0e16aa6f344ad629ba1dd00c37`**, `rung-10000` HEAD **`cac5699ce2a48c8ded32a8f5e5df83234d87021e`**, each equal to `rung_head_commit` in the committed manifest [`work/golden/ladder/rung-NNNNN.index`](../../golden/README.md); each with **one** untracked file, `foxx.toml` (the rung's own config). And the manifests: `rung-NNNNN.sha256`, one hash per document (1 000 and 10 000 rows) and `index_root_sha256` `103430af…` / `f9e4214f…` |
 | verified clean, 2026-10-04 | `rungs.verify(name, <lab rung>)` returned `[]` for both: every document hash and the v5 index root equal the manifest. Phase 2 repeats it **before** the copy and records the output |
-| index format | the lab's rungs are **v5** (engine `fux 3.0.0-alpha.5` at `80495b44`). This engine's index is **v7**. The 2026-09-12 run read the lab in place because the formats then matched; that is no longer possible |
-| what the arm runs on | a **throwaway copy** of each rung (`cp -R` into the session scratchpad), **re-ingested to v7 by this engine** (`fux doctor --fix`, `fux ingest --full`, `fux build`) at the fux commit in §5. The documents in the copy are the lab's bytes; the **index is regenerated**, which is the point |
-| what is never touched | **nothing in `~/my_programs/fux-lab` is modified, re-ingested, rebuilt or deleted** ([SR-WORK-OPEN-QUEUE](../../../records/0051_WORK-open-queue.md) rule 53, *the lab persists*). The copies are scratch and are deleted by the session that made them |
-| precedent | the 2026-09-29 run ([`node-reader-per-call`](../2026-09-29-node-reader-per-call/report.md)) did the same on a scratch copy of `rung-10000` and ran `fux doctor --fix` on the copy only. Its lab was already v5 then (`output.toml` predating `[cli] max_headings`); **nothing about the lab changed between then and now** — the engine moved from v6 to v7 |
+| index format | the lab's rungs are **v5** (engine `foxx 3.0.0-alpha.5` at `80495b44`). This engine's index is **v7**. The 2026-09-12 run read the lab in place because the formats then matched; that is no longer possible |
+| what the arm runs on | a **throwaway copy** of each rung (`cp -R` into the session scratchpad), **re-ingested to v7 by this engine** (`foxx doctor --fix`, `foxx ingest --full`, `foxx build`) at the foxx commit in §5. The documents in the copy are the lab's bytes; the **index is regenerated**, which is the point |
+| what is never touched | **nothing in `~/my_programs/foxx-lab` is modified, re-ingested, rebuilt or deleted** ([SR-WORK-OPEN-QUEUE](../../../records/0051_WORK-open-queue.md) rule 53, *the lab persists*). The copies are scratch and are deleted by the session that made them |
+| precedent | the 2026-09-29 run ([`node-reader-per-call`](../2026-09-29-node-reader-per-call/report.md)) did the same on a scratch copy of `rung-10000` and ran `foxx doctor --fix` on the copy only. Its lab was already v5 then (`output.toml` predating `[cli] max_headings`); **nothing about the lab changed between then and now** — the engine moved from v6 to v7 |
 | key | 🔴 **No key is read** ([L11](../../../records/0013_LAW-11-sealed-answer-key.md)). The arm compares two readers against each other and needs no ground truth. `node_arm.py` takes its queries from `queryset.generate(root)`, which tokenises the **source documents** and is called with no golden list; `rungs.py` opens `work/golden/` only for `seed/`, which L11 permits. Neither opens `questions/` or any answers path. Phase 2 reads nothing under `work/golden/` |
 
 A copy's index root hash differs from the manifest's by construction (a v7
@@ -89,14 +89,14 @@ rung.
 |---|---|---|
 | ranking | `find`, `ask --band` at `--top` 1, 5, 20 | parsed values: `id`, `loc`, order, `title`, `archived`, `tie`, `headings` byte-equal; `score` at `round(9)`; the ten confidence fields byte-equal |
 | graph lane | `explain`, `graph`, `path` | whole parsed payload, order byte-equal, `score` at `round(9)` |
-| MCP | `tools/list`, `fux_search`, `fux_related`, `fux_passage` over one stdio session each | per call, structured content equal |
-| library | `fux.api` / `node/src/index.mjs`: `find`, `ask`, `explain`, `graph`, `path`, `answer` | whole payload at `round(9)`; the `answer` lane asserts that Node never cites a decoded document it cannot reproduce (decision 11) |
-| bundle | the published `fux.mjs` against the module tree it was built from: `find`, `ask`, `answer`, the library, MCP | whole parsed payload, exact |
+| MCP | `tools/list`, `foxx_search`, `foxx_related`, `foxx_passage` over one stdio session each | per call, structured content equal |
+| library | `foxx.api` / `node/src/index.mjs`: `find`, `ask`, `explain`, `graph`, `path`, `answer` | whole payload at `round(9)`; the `answer` lane asserts that Node never cites a decoded document it cannot reproduce (decision 11) |
+| bundle | the published `foxx.mjs` against the module tree it was built from: `find`, `ask`, `answer`, the library, MCP | whole parsed payload, exact |
 | graph digest | `tools/differential/graph_arm.py <copy>` (N2) | Node's in-memory plane bytes against Python's, digest equal |
-| build | `fux build` in the copy (Python), then `node node/fux.mjs build` into a second copy | every file under `.fux/runtime/` byte-equal **except `stamp.json`** |
+| build | `foxx build` in the copy (Python), then `node node/foxx.mjs build` into a second copy | every file under `.foxx/runtime/` byte-equal **except `stamp.json`** |
 
 **Two passes per rung, both pre-registered:** `--python-tune on` (the contract:
-what `fux find` answers, tune and all) and `--python-tune off` (the
+what `foxx find` answers, tune and all) and `--python-tune off` (the
 transcription: `--no-tune` on both sides). The rungs' `tune.toml` is the
 template the doctor writes, so both passes should be the same run; running both
 costs minutes and makes a discordance attributable.
@@ -120,17 +120,17 @@ Node comparison**. The same count held for both rungs.
 
 So the run is **4 passes × 801 = 3 204 jobs** (2 rungs × 2 passes). If the
 graph lane is skipped (`graph_lane_ready` false — it needs a fresh derived
-plane, which `fux build` provides) N falls to 778; **a skipped graph lane is a
+plane, which `foxx build` provides) N falls to 778; **a skipped graph lane is a
 failed run, not a smaller N**, and phase 2 aborts on it.
 
 ## 4 · Which W-242 tier the arm runs against
 
 **Tier 2, landed 2026-10-03** (`194d0ca4`): the Node reader reads
-`.fux/runtime/` under the same freshness check as Python (Tier 1) **and builds
-the plane itself** (`node fux.mjs build`). So:
+`.foxx/runtime/` under the same freshness check as Python (Tier 1) **and builds
+the plane itself** (`node foxx.mjs build`). So:
 
 - the ranking, graph, MCP, API and bundle jobs run with a **Python-built**
-  plane present and fresh (`fux build` in the copy), which Node then reads;
+  plane present and fresh (`foxx build` in the copy), which Node then reads;
 - the **build** row above compares that plane with a **Node-built** one, so
   both writers of the plane are covered and the reader is not asked to trust a
   plane only one of them produced.
@@ -141,16 +141,16 @@ and the run voids the run; the engine commit in §5 is recorded for that reason.
 ## 5 · The exact commands phase 2 runs
 
 `$ENG` is this repository. `$W` is a fresh scratch directory. `fx` is
-`$ENG/.venv/bin/python -m fux` with `PYTHONPATH=$ENG/src`. Nothing is run at
-the repository root that writes `.fux/`.
+`$ENG/.venv/bin/python -m foxx` with `PYTHONPATH=$ENG/src`. Nothing is run at
+the repository root that writes `.foxx/`.
 
 ```bash
-ENG=/Users/arpitarya/my_programs/fux
-LAB=~/my_programs/fux-lab/corpora/golden
+ENG=/Users/arpitarya/my_programs/foxx
+LAB=~/my_programs/foxx-lab/corpora/golden
 cd $ENG && git rev-parse HEAD                    # record; src/, node/, tools/differential/ must equal the freeze commit's
-git -C ~/my_programs/fux-lab rev-parse HEAD      # expect ed46bfef…
+git -C ~/my_programs/foxx-lab rev-parse HEAD      # expect ed46bfef…
 for r in rung-01000 rung-10000; do
-  git -C $LAB/$r rev-parse HEAD ; git -C $LAB/$r status --short      # expect b73348d5… / cac5699c…, "?? fux.toml" only
+  git -C $LAB/$r rev-parse HEAD ; git -C $LAB/$r status --short      # expect b73348d5… / cac5699c…, "?? foxx.toml" only
   # 1. the lab rung is untouched and matches its committed manifest — BEFORE the copy
   $ENG/.venv/bin/python - <<PY
 import sys; sys.path.insert(0, "$ENG/tools/differential"); import rungs
@@ -170,8 +170,8 @@ for r in rung-01000 rung-10000; do
   done
   $ENG/.venv/bin/python $ENG/tools/differential/graph_arm.py $W/$r
   # build equality: a second copy, runtime removed, Node builds it, diff except stamp.json
-  cp -R $W/$r $W/$r-nodebuilt && rm -rf $W/$r-nodebuilt/.fux/runtime && (cd $W/$r-nodebuilt && node $ENG/node/fux.mjs build)
-  diff -rq $W/$r/.fux/runtime $W/$r-nodebuilt/.fux/runtime        # only stamp.json may differ
+  cp -R $W/$r $W/$r-nodebuilt && rm -rf $W/$r-nodebuilt/.foxx/runtime && (cd $W/$r-nodebuilt && node $ENG/node/foxx.mjs build)
+  diff -rq $W/$r/.foxx/runtime $W/$r-nodebuilt/.foxx/runtime        # only stamp.json may differ
 done
 ```
 
@@ -183,7 +183,7 @@ report. The copies are deleted afterwards; the lab is not.
 ## 6 · Out of scope on the Node reader — declared, not failed
 
 [SR-NODE-SEARCH decision 25](../../../records/0153_node-search.md) (2026-10-04):
-**`fux verify`, `--why`, `--receipt` and `--journal` do not exist on the Node
+**`foxx verify`, `--why`, `--receipt` and `--journal` do not exist on the Node
 reader** and are not planned. This arm does not exercise them, and **their
 absence is not a discordance, a skip or a gap to close** — it is the declared
 boundary of the claim in §1.

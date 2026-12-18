@@ -15,7 +15,7 @@ split B-002 needs lives exactly in that unattributed time. So this script keeps
 the same hook (`progress.phase`) and ALSO names every GAP between phase events,
 which is where the walk and the parse sit.
 
-**A run is a fresh process.** `fux ingest` is a fresh process, and W-239's own
+**A run is a fresh process.** `foxx ingest` is a fresh process, and W-239's own
 fix was a per-process cache; timing repeated runs in one interpreter would time
 warm caches a user never has. So `run` spawns `one` per measurement.
 
@@ -40,9 +40,9 @@ sys.path.insert(0, str(ROOT / "src"))
 
 
 def index_digest(root: Path) -> str:
-    """sha-256 over every file of `.fux/index/`, names included -- W-239's digest."""
+    """sha-256 over every file of `.foxx/index/`, names included -- W-239's digest."""
     h = hashlib.sha256()
-    for p in sorted((root / ".fux" / "index").iterdir()):
+    for p in sorted((root / ".foxx" / "index").iterdir()):
         if p.is_file():
             h.update(p.name.encode())
             h.update(p.read_bytes())
@@ -89,7 +89,7 @@ def segments(phases: list[dict], total: float) -> list[dict]:
 
 
 def one(root: Path, full: bool) -> dict:
-    from fux.ingest import run as run_mod
+    from foxx.ingest import run as run_mod
 
     timing = Timing()
     report = run_mod.run(root, refresh_urls=False, full=full, progress=timing)
@@ -198,8 +198,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "one":
         print(json.dumps(one(root, args.full)))
         return 0
-    if "fux-lab" in root.parts and "scratch" not in root.parts and "tmp" not in str(root):
-        sys.exit("refusing: this writes .fux/ in place -- point it at a THROWAWAY COPY, never the lab")
+    if "foxx-lab" in root.parts and "scratch" not in root.parts and "tmp" not in str(root):
+        sys.exit("refusing: this writes .foxx/ in place -- point it at a THROWAWAY COPY, never the lab")
     return run(root, args.repeats, args.out)
 
 

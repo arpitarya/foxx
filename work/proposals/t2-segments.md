@@ -44,7 +44,7 @@ timestamp: 2026-08-22T00:00:00Z
 
 ## §1 — For humans
 
-**Fux was planned to grow a third storage tier.** T0 is sharded JSONL answered
+**Foxx was planned to grow a third storage tier.** T0 is sharded JSONL answered
 by a scan; T1 adds the derived accelerator; **T2** was to swap `terms` for a
 binary `tpack` property and serve queries from byte-aligned, memory-mapped
 segments. It was scoped for M6 and its name was reserved a milestone in
@@ -64,7 +64,7 @@ remember to revisit this at 50 000 documents — the bar checks itself.
 
 ```mermaid
 flowchart LR
-    Q["fux ask"] --> T0["T0 · sharded JSONL<br/>reference scan<br/>25.07 ms @10k"]
+    Q["foxx ask"] --> T0["T0 · sharded JSONL<br/>reference scan<br/>25.07 ms @10k"]
     Q --> T1["T1 · derived accelerator<br/>block-max + skipping<br/><b>12.46 ms @10k</b>"]
     T1 --> BAR{"R3's bar<br/>150 ms"}
     BAR -->|"12x inside"| NO["<b>T2 NOT BUILT</b><br/>this record"]
@@ -75,7 +75,7 @@ flowchart LR
 <summary><b>ASCII twin</b> — the same diagram, for terminals, diffs, and any reader without a Mermaid renderer</summary>
 
 ```text
-  fux ask --+--> T0 . sharded JSONL, reference scan ......... 25.07 ms @10k
+  foxx ask --+--> T0 . sharded JSONL, reference scan ......... 25.07 ms @10k
             |
             +--> T1 . derived accelerator (block-max+skip) .. 12.46 ms @10k
                         |
@@ -111,7 +111,7 @@ Three facts framed the question:
 2. **R3's corpus no longer exists** (W-56 lost the lab), so that number could
    not be cited as evidence about today. A new measurement was required.
 3. **T2 lands on the maintenance path R5 just failed.** 47.6 % of R5's failing
-   44 s was `fux build`; a third derived tier adds to exactly that. Building T2
+   44 s was `foxx build`; a third derived tier adds to exactly that. Building T2
    speculatively would have made a failing gate worse.
 
 ### Decision
@@ -222,7 +222,7 @@ gets an answer built for a speed problem.
 > true:**
 
 1. **A measured, INTERLEAVED worst-case warm p95 exceeds 150 ms** on any corpus
-   fux is judged at, **once W-242 Tier 2 has landed** (re-worded 2026-10-03,
+   foxx is judged at, **once W-242 Tier 2 has landed** (re-worded 2026-10-03,
    W-251: uninterleaved runs had read above 150 ms at rung-10000 and cannot
    fire a trigger; W-242 is the live speed response and is measured first). This is the whole decision, and it is a number rather than a
    size — 50 000 documents crossing it reopens this record; 50 000 documents
@@ -232,7 +232,7 @@ gets an answer built for a speed problem.
    measured as a linear curve from 1 000 to 10 000. A scoring or format change
    that makes warm cost track bytes invalidates the extrapolation the margin
    rests on.
-3. **A `tier` knob appears in `fux.toml`** without T2 existing. Decision 3 says
+3. **A `tier` knob appears in `foxx.toml`** without T2 existing. Decision 3 says
    the knob ships with the tier; a knob that can only be set to what is already
    true is surface with no capability behind it.
 4. **The BIC codec appears outside a T2 build** — in the committed plane, in
@@ -251,7 +251,7 @@ gets an answer built for a speed problem.
 #     (measured 2026-08-22: 1.25 ms -> 12.46 ms)
 
 # 3 — no tier knob without a tier
-rg -n 'tier' src/fux/config.py   # expect: nothing
+rg -n 'tier' src/foxx/config.py   # expect: nothing
 
 # 4 — BIC stays fenced
 rg -ni 'binary interpolative|\bBIC\b' src/   # expect: nothing

@@ -11,17 +11,17 @@ You'll get an acknowledgement within 5 working days, and a fix or a plan within 
 
 ## What counts
 
-fux reads your documents, commits an index to git and can fetch from the systems that own your docs. These are in scope:
+foxx reads your documents, commits an index to git and can fetch from the systems that own your docs. These are in scope:
 
-- **text that should have been redacted reaching the committed index**, past `.fux/pii.toml`;
+- **text that should have been redacted reaching the committed index**, past `.foxx/pii.toml`;
 - **a crafted document that makes a decoder run code**, read files outside the corpus, or reach the network;
 - **network access on a default path**, or a fetch that isn't announced on stderr;
 - **a fetcher that leaks a session or credential**, including the signed-in Chrome route;
-- **a sign-in or error page indexed as the page behind it**, past `.fux/refusals.toml`;
+- **a sign-in or error page indexed as the page behind it**, past `.foxx/refusals.toml`;
 - **an answer marked `current` when its source has changed**;
-- anything in a published package (`fux-engine`, `fux-core`, `fux-reader`, `fux-writer`, or the npm package) that differs from this repository.
+- anything in a published package (`foxx`, `foxx-core`, `foxx-reader`, `foxx-writer`, or the npm package) that differs from this repository.
 
-A ranking you disagree with isn't a security issue. Please [open a wrong-answer issue](https://github.com/arpitarya/fux/issues/new?template=wrong_answer.yml) for those.
+A ranking you disagree with isn't a security issue. Please [open a wrong-answer issue](https://github.com/arpitarya/foxx/issues/new?template=wrong_answer.yml) for those.
 
 ## Supported versions
 

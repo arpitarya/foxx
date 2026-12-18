@@ -38,7 +38,7 @@ per-query rows — and that run is proposed, not performed.
 
 OPEN-WORK carried *"impossible to check, impossible to re-run (the corpora went
 in the 2026-08-20 wipe)"* about the `+9`. The wipe took `acme` and `orbit`; the
-`+9` was measured on **`fux-playground`**, which was never wiped. Re-running
+`+9` was measured on **`foxx-playground`**, which was never wiped. Re-running
 reproduced `32 → 41` exactly and filed the missing count: **`n_d = 9`,
 `b = 0`, `c = 9`, `p = 0.0039` — it clears the floor.**
 
@@ -80,7 +80,7 @@ be moved.
    forward"* — and produced **three identical 827-term indexes for three
    different enrichment arms.** A three-arm comparison where every arm is the
    same index reports plausible numbers and measures nothing. Caught only
-   because term counts were printed. **Wipe `.fux/index` and `.fux/runtime` per
+   because term counts were printed. **Wipe `.foxx/index` and `.foxx/runtime` per
    arm, and assert the term counts DIFFER**, which the reproduce block now does.
 2. **The harness reproduced two previously-filed integers exactly** (32 and 41).
    That check is what separates "a comparison" from "a different experiment",

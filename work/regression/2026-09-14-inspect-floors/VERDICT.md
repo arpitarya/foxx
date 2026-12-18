@@ -1,6 +1,6 @@
 ---
 type: Verdict
-name: "W-169 floors — the keep/remove call on fux inspect's three flagged checks"
+name: "W-169 floors — the keep/remove call on foxx inspect's three flagged checks"
 verdict: PASS
 description: "The keep/remove call W-169 pre-registered for its three flagged checks. Two bounds are admissible and ship provisional. `findable share` has no admissible bound — 1.000 on every golden rung AND on forty copies of one runbook — and ships descriptive, which is the pre-registered rule firing rather than a threshold being missed."
 run: 2026-09-14-inspect-floors
@@ -20,7 +20,7 @@ run failing"*). A reader scanning the frontmatter should read *the call was
 made*, never *everything is fine*.
 
 **The call this adjudicates** is `W-169` DoD 5 and
-[`work/proposals/fux-inspect.md`](../../proposals/fux-inspect.md) §5b: *a floor
+[`work/proposals/foxx-inspect.md`](../../proposals/foxx-inspect.md) §5b: *a floor
 separates the planted-bad corpus from every golden rung; a floor that flags a
 healthy rung is dropped to descriptive — the number prints, the flag does not.*
 
@@ -62,7 +62,7 @@ run it on — is a check that can only ever produce false reassurance.
 
 ## What this verdict does NOT rule
 
-- **It does not rule on ranking.** `fux inspect` changes none, and this run
+- **It does not rule on ranking.** `foxx inspect` changes none, and this run
   states no delta between arms (`not a paired run`).
 - **It does not judge the golden ladder.** §4 of the
   [report](report.md) measures that the ladder is one vocabulary spread over
@@ -79,4 +79,4 @@ run it on — is a check that can only ever produce false reassurance.
 
 The command is in [`report.md`](report.md) §7. The per-corpus rows this verdict
 reads are [`evidence/corpora.jsonl`](evidence/corpora.jsonl); the complete
-`fux inspect --json` for each corpus is beside them.
+`foxx inspect --json` for each corpus is beside them.

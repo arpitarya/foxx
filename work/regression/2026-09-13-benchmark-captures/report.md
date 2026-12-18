@@ -4,7 +4,7 @@ description: "The first benchmark run that files all seven captures SR-WORK-BENC
 run: 2026-09-13-benchmark-captures
 item: W-150
 classification: informed
-engine: fux-engine 2.0.0-alpha.7 (arm B) against 1.0.0 (arm A)
+engine: foxx 2.0.0-alpha.7 (arm B) against 1.0.0 (arm A)
 filed: 2026-09-13
 ---
 
@@ -29,7 +29,7 @@ deliverable; the numbers below are a by-product and are reported because a run
 that files evidence it will not discuss is worse than one that discusses it.
 
 **Both arms, as [SR-WORK-ENVIRONMENTS](../../../records/0052_WORK-environments.md)
-requires:** `fux-engine 1.0.0` (arm A, the newest previous major) against
+requires:** `foxx 1.0.0` (arm A, the newest previous major) against
 `2.0.0-alpha.7` (arm B, the current build, editable install).
 
 ⚠ **Arm B is an EDITABLE install of a dirty working tree.** It carries this
@@ -163,7 +163,7 @@ smaller** for the same corpus.
 
 🔴 **The latency numbers are the least trustworthy thing in this run and must
 not be quoted.** Another session was working on this machine throughout, which is
-the failure mode [SETUP-BENCHMARK](../../setup/fux-benchmark.md) standing rule 0a
+the failure mode [SETUP-BENCHMARK](../../setup/foxx-benchmark.md) standing rule 0a
 records: **a loaded machine does not produce noise, it produces a clean,
 localised anomaly that reads like a finding.** Interleaving A B A B protects the
 *difference* and never the absolute number. **The ranked lists, `hit@k` and the

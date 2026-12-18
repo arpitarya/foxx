@@ -1,4 +1,4 @@
-/** Label propagation, determinized. Twin of `src/fux/graph/community.py`.
+/** Label propagation, determinized. Twin of `src/foxx/graph/community.py`.
  *
  * An isolated node is its own community — honest rather than tidy: it says
  * *this document stands alone*, which is a fact a reader wants, and it costs

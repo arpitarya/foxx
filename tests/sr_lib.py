@@ -94,7 +94,7 @@ def _split_symbols(cell: str) -> tuple[str, frozenset[str]]:
 
     **The `::` qualifier is the fix for a gate that was demanding records with
     nothing to say** (W-140 row 20, 2026-09-11). The relation is per FILE, and
-    `src/fux/query/__init__.py` alone is described by four records — so
+    `src/foxx/query/__init__.py` alone is described by four records — so
     changing one function in it demanded a line in all four, and three of those
     lines could only say *nothing here changed*. Written twice in one session,
     then seven times in one change, which is when it stopped being a nuisance
@@ -397,7 +397,7 @@ def owning_records(
     """owner name -> that owner's record path, for every owner touched by `files`.
 
     Deliberately the *owning* record per file, not "any record was touched" —
-    a commit that changes `src/fux/query/` and updates `records/0001_LAWS.md`
+    a commit that changes `src/foxx/query/` and updates `records/0001_LAWS.md`
     (SR-LAWS, which owns none of it) must not pass just because *a* record
     moved. `record_path_for` returns `None` for an owner that does not resolve
     to a file; that is `test_sr_ownership.py`'s `test_every_owner_resolves` to
@@ -411,7 +411,7 @@ def owning_records(
     # SR-WORK-OWNERSHIP: the gate demands the owner AND every DESCRIBER.
     #
     # ⚠ **This is the whole widening.** Without it the check is narrower than it
-    # reads: `src/fux/query/` is owned by SR-ASK, so rewriting the scorer
+    # reads: `src/foxx/query/` is owned by SR-ASK, so rewriting the scorer
     # satisfied it by touching SR-ASK while SR-RANKING — whose entire subject
     # IS that scorer — rotted silently, sixteen records deep, through all of
     # W-76. SR-WORK-OWNERSHIP veto condition 3 is this going away.

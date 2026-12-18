@@ -53,8 +53,8 @@ and this column is the gate for the second
 Run it **before** any link-dependent measurement, and after any change to the
 seed:
 
-    python3 tools/quality-controls/ref_edge_census.py --corpora ~/my_programs/fux-lab/corpora/golden
-    python3 tools/quality-controls/ref_edge_census.py --index .fux/index --label this-repo
+    python3 tools/quality-controls/ref_edge_census.py --corpora ~/my_programs/foxx-lab/corpora/golden
+    python3 tools/quality-controls/ref_edge_census.py --index .foxx/index --label this-repo
 
 ⚠ **Reads committed index shards only** — `edges`, `kind`, `at`, `al`. It never
 opens a document, never runs a query, and never touches `work/golden/questions/`
@@ -143,8 +143,8 @@ def census(index_dir: Path) -> dict:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--corpora", type=Path, help="a directory of rungs, each with .fux/index")
-    parser.add_argument("--index", type=Path, help="one .fux/index directory")
+    parser.add_argument("--corpora", type=Path, help="a directory of rungs, each with .foxx/index")
+    parser.add_argument("--index", type=Path, help="one .foxx/index directory")
     parser.add_argument("--label", default="corpus")
     parser.add_argument("--json-out", type=Path)
     args = parser.parse_args(argv)
@@ -157,7 +157,7 @@ def main(argv: list[str] | None = None) -> int:
         rows[args.label] = census(args.index)
     else:
         for rung in sorted(p for p in args.corpora.iterdir() if p.is_dir()):
-            index = rung / ".fux" / "index"
+            index = rung / ".foxx" / "index"
             if index.is_dir():
                 rows[rung.name] = census(index)
 

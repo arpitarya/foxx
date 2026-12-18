@@ -116,7 +116,7 @@ WITHDRAWN_BEFORE_A_FILE = {207}
 
 EXEMPT = LEDGER_IDS | NEVER_ALLOCATED | UNRECOVERABLE | RENUMBER_WAKE_2026_09_14 | WITHDRAWN_BEFORE_A_FILE
 
-#: W-70 was allocated TWICE on the same day -- the fux-playground sandbox item
+#: W-70 was allocated TWICE on the same day -- the foxx-playground sandbox item
 #: and the per-document budget cap out of W-59's sweep. Both files are archived;
 #: the second is renamed to break the filename collision and **the id inside
 #: each file is untouched**, because the collision is a fact of the record.

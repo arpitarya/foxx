@@ -19,11 +19,11 @@ from __future__ import annotations
 from l12_fixtures import config_file
 import json
 
-from fux.query import provenance
-from fux.query.rank import AskResult
-from fux.query.scan import ask
-from fux.text.tokenize import tokenize
-from fux.store import term_hash, write_index
+from foxx.query import provenance
+from foxx.query.rank import AskResult
+from foxx.query.scan import ask
+from foxx.text.tokenize import tokenize
+from foxx.store import term_hash, write_index
 from l12_fixtures import scoring, shipped_output, write_config
 
 
@@ -87,7 +87,7 @@ def test_tune_digest_says_none_rather_than_hashing_absence(tmp_path):
     only say so if absence has its own token.
     """
     assert provenance.tune_digest(tmp_path) == "none"
-    (tmp_path / ".fux" / "config").mkdir(parents=True, exist_ok=True)
+    (tmp_path / ".foxx" / "config").mkdir(parents=True, exist_ok=True)
     (config_file(tmp_path, "tune")).write_text("[bm25f]\nk1 = 1.2\n")
     write_config(tmp_path)
     assert provenance.tune_digest(tmp_path) not in ("", "none")
@@ -255,7 +255,7 @@ def test_the_journal_is_local_and_gitignored_by_its_directory(tmp_path):
     path = provenance.journal_path(tmp_path)
     assert path.exists()
     assert path.parent.name == "runtime"
-    assert ".fux" in path.parts
+    assert ".foxx" in path.parts
 
 
 def test_the_journal_is_bounded_and_drops_the_oldest(tmp_path):
@@ -317,7 +317,7 @@ def test_matching_inputs_without_a_rerun_is_unverifiable_not_reproduced(tmp_path
 def test_a_rerun_that_returns_the_same_citation_reproduces(tmp_path):
     """⚠ `path="index"`, because that is the only path a rerun may take.
 
-    This read `path="refer"` until 2026-09-11, when decision 14 — *`fux verify`
+    This read `path="refer"` until 2026-09-11, when decision 14 — *`foxx verify`
     NEVER FETCHES* — finally reached the code (W-140 row 7). A refer answer
     cannot be re-run offline, so it is `unverifiable` now; see below.
     """
@@ -401,7 +401,7 @@ def test_a_new_tune_file_drifts_on_CONFIG_not_on_corpus(tmp_path):
     """
     _corpus(tmp_path)
     payload = provenance.receipt(tmp_path, "rollback", path="refer", subject=[])
-    (tmp_path / ".fux" / "config").mkdir(parents=True, exist_ok=True)
+    (tmp_path / ".foxx" / "config").mkdir(parents=True, exist_ok=True)
     (config_file(tmp_path, "tune")).write_text("[bm25f]\nk1 = 9.9\n")
     write_config(tmp_path)
     result = provenance.verify(tmp_path, payload)
@@ -476,9 +476,9 @@ def test_the_receipt_survives_without_band(tmp_path, monkeypatch, capsys):
     ⚠ Gating `confidence` behind `--band` must not gate what the RECEIPT
     carries. The receipt has to be re-runnable on its own, so its own copy of
     the block stays regardless of whether the answer printed one — otherwise
-    `fux verify` would silently depend on a display flag.
+    `foxx verify` would silently depend on a display flag.
     """
-    from fux import query as query_mod
+    from foxx import query as query_mod
 
     root = _answerable_repo(tmp_path)
     monkeypatch.setattr(query_mod, "_root", lambda: root)
@@ -491,10 +491,10 @@ def test_the_receipt_survives_without_band(tmp_path, monkeypatch, capsys):
 
 def _answerable_repo(tmp_path):
     """A tree the refer plane can actually fetch from: an index AND the file."""
-    # ⚠ This wrote `[fux] version = 1`, a key fux.toml never had — harmless
-    # while a fux.toml that failed to load degraded silently. Since W-225
-    # stage 3b a PRESENT fux.toml that does not load stops the answer.
-    (tmp_path / "fux.toml").write_text("[sources]\n")
+    # ⚠ This wrote `[foxx] version = 1`, a key foxx.toml never had — harmless
+    # while a foxx.toml that failed to load degraded silently. Since W-225
+    # stage 3b a PRESENT foxx.toml that does not load stops the answer.
+    (tmp_path / "foxx.toml").write_text("[sources]\n")
     docs = tmp_path / "docs"
     docs.mkdir()
     body = "# Mesh\n\n## Rollback procedure\n\nDrain the sidecar and fail open.\n"
@@ -510,7 +510,7 @@ def _answerable_repo(tmp_path):
 
 
 def test_the_receipt_agrees_with_the_answer_about_freshness(tmp_path, monkeypatch, capsys):
-    from fux import query as query_mod
+    from foxx import query as query_mod
 
     root = _answerable_repo(tmp_path)
     monkeypatch.setattr(query_mod, "_root", lambda: root)
@@ -525,7 +525,7 @@ def test_the_receipt_agrees_with_the_answer_about_freshness(tmp_path, monkeypatc
 
 def test_no_provenance_key_appears_unless_a_flag_asked_for_it(tmp_path, monkeypatch, capsys):
     """W-48: an additive key is safe; a key that appears unasked is a trap."""
-    from fux import query as query_mod
+    from foxx import query as query_mod
 
     root = _answerable_repo(tmp_path)
     monkeypatch.setattr(query_mod, "_root", lambda: root)
@@ -541,7 +541,7 @@ def test_the_journal_stays_empty_without_the_journal_flag(tmp_path, monkeypatch,
     A tool whose pitch is *nothing leaves your machine* may not quietly begin
     recording questions because a law was relaxed. The flag is the consent.
     """
-    from fux import query as query_mod
+    from foxx import query as query_mod
 
     root = _answerable_repo(tmp_path)
     monkeypatch.setattr(query_mod, "_root", lambda: root)
@@ -557,13 +557,13 @@ def test_the_journal_stays_empty_without_the_journal_flag(tmp_path, monkeypatch,
 def test_every_answer_branch_validates_against_the_output_contract(tmp_path, monkeypatch, capsys):
     """⚠ The declaration claimed this and only one branch did it.
 
-    `output.schema.json` says *"`fux answer --json` is validated against this
+    `output.schema.json` says *"`foxx answer --json` is validated against this
     before it is printed"*. Until SR-PROVENANCE only the no-match branch went
     through `_emit`; the refer and index branches printed unvalidated. Same
     defect class as W-84's MCP tool descriptions — a promise in a machine-facing
     declaration that nothing enforced.
     """
-    from fux import query as query_mod
+    from foxx import query as query_mod
 
     root = _answerable_repo(tmp_path)
     monkeypatch.setattr(query_mod, "_root", lambda: root)
@@ -584,7 +584,7 @@ def test_every_answer_branch_validates_against_the_output_contract(tmp_path, mon
 
 
 def _statement(tmp_path):
-    from fux.query import provenance
+    from foxx.query import provenance
 
     return provenance.receipt(
         tmp_path,
@@ -596,7 +596,7 @@ def _statement(tmp_path):
 
 
 def test_the_receipt_is_an_in_toto_statement(tmp_path):
-    from fux.query import provenance
+    from foxx.query import provenance
 
     st = _statement(tmp_path)
     assert st["_type"] == "https://in-toto.io/Statement/v1"
@@ -609,7 +609,7 @@ def test_the_receipt_is_an_in_toto_statement(tmp_path):
 def test_the_subject_is_a_resource_descriptor(tmp_path):
     """`{id, loc, sha}` -> `{name, digest.blake2b-160, annotations}`.
 
-    **A rename, not a reshape** — fux already cited by digest, which is the
+    **A rename, not a reshape** — foxx already cited by digest, which is the
     whole reason the standard shape fits at all.
 
     🔴 **The key said `sha256` until 2026-09-12 and the value was never one**
@@ -646,11 +646,11 @@ def test_loc_lives_in_namespaced_annotations(tmp_path):
     because an unnamespaced key in a shared schema is how two tools collide.
     """
     entry = _statement(tmp_path)["subject"][0]
-    assert entry["annotations"] == {"fux.dev/loc": "docs/mesh.md:L10-L13"}
+    assert entry["annotations"] == {"foxx.dev/loc": "docs/mesh.md:L10-L13"}
 
 
 def test_a_citation_without_a_loc_carries_no_annotations(tmp_path):
-    from fux.query import provenance
+    from foxx.query import provenance
 
     st = provenance.receipt(
         tmp_path, "q", path="index", subject=[{"id": "x", "sha": "b" * 40}]
@@ -683,7 +683,7 @@ def test_the_module_imports_no_crypto():
     without its record."""
     import inspect
 
-    from fux.query import provenance
+    from foxx.query import provenance
 
     body = "\n".join(
         line
@@ -697,12 +697,12 @@ def test_the_module_imports_no_crypto():
 def test_a_v1_receipt_is_named_as_old_not_as_corrupt(tmp_path):
     """⚠ Precision the holder needs.
 
-    Telling someone a `fux.receipt.v1` payload is *"not a fux receipt"* sends
+    Telling someone a `foxx.receipt.v1` payload is *"not a foxx receipt"* sends
     them looking for damage in a file that is merely from before the reshape.
     """
-    from fux.query import provenance
+    from foxx.query import provenance
 
-    result = provenance.verify(tmp_path, {"schema": "fux.receipt.v1"})
+    result = provenance.verify(tmp_path, {"schema": "foxx.receipt.v1"})
     assert result.verdict == provenance.UNVERIFIABLE
     assert "predates" in result.note
 
@@ -710,7 +710,7 @@ def test_a_v1_receipt_is_named_as_old_not_as_corrupt(tmp_path):
 def test_someone_elses_attestation_is_named_precisely(tmp_path):
     """A well-formed in-toto Statement carrying another tool's predicate is a
     valid attestation — just not ours, and the note should say which."""
-    from fux.query import provenance
+    from foxx.query import provenance
 
     result = provenance.verify(
         tmp_path,
@@ -731,7 +731,7 @@ def test_two_missing_digests_never_compare_equal(tmp_path):
     A missing key degrading to `""` on both sides compares EQUAL — which would
     report `reproduced` for a receipt that verified nothing at all.
     """
-    from fux.query import provenance
+    from foxx.query import provenance
 
     assert provenance._sha_of({}) == ""
     assert provenance._sha_of({"digest": {}}) == ""
@@ -751,7 +751,7 @@ def test_verify_never_reaches_the_network(tmp_path):
     import io
     import tokenize
 
-    from fux.query import provenance
+    from foxx.query import provenance
 
     def code_only(text):
         out = []
@@ -772,11 +772,11 @@ def test_verify_never_reaches_the_network(tmp_path):
 def test_the_receipt_shape_does_not_vary_by_config(tmp_path, monkeypatch):
     """⚠ SR-PROVENANCE decision 15's refusal, made mechanical.
 
-    `.fux/config/output.toml` may change what is EMITTED; it may not make one artifact
+    `.foxx/config/output.toml` may change what is EMITTED; it may not make one artifact
     two shapes. Two receipts of the same answer must be identical, which is the
     same reason decision 8 forbids a timestamp.
     """
-    from fux.output_config import CLI_VERBS, MCP_KEYS
+    from foxx.output_config import CLI_VERBS, MCP_KEYS
 
     # ⚠ This read `SCHEMA` until 2026-08-28 and had been an ImportError since
     # SR-OUTPUT decision 19 split that one dict into `CLI_VERBS` (the
@@ -800,7 +800,7 @@ def test_the_receipt_shape_does_not_vary_by_config(tmp_path, monkeypatch):
 def test_an_uncomputed_derivation_is_empty_not_absent(tmp_path):
     """`{}` says *not asked for*. An absent key would be a claim about the run
     rather than about the request — the W-48 trap."""
-    from fux.query import provenance
+    from foxx.query import provenance
 
     st = provenance.receipt(tmp_path, "q", path="index", subject=[])
     assert st["predicate"]["derivation"] == {}

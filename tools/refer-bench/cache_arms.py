@@ -3,7 +3,7 @@
 [`work/compare/cache-policy.compare.md`](../../work/compare/cache-policy.compare.md)
 chose ARC over LRU and wrote its own condition for reversing that:
 
-> *measured hit-rate shows no advantage over LRU on real Fux workloads (then
+> *measured hit-rate shows no advantage over LRU on real Foxx workloads (then
 > take the simpler code).*
 
 Nothing had measured it. This does — and states plainly what it can and cannot
@@ -38,7 +38,7 @@ here it does not have one.
 
 ## The honest limit
 
-**These are synthetic traces, not real Fux workloads.** The compare doc's
+**These are synthetic traces, not real Foxx workloads.** The compare doc's
 trigger says *real*; nobody has a production access log for this engine because
 nothing is in production. So this run can **fire** the trigger (no advantage
 even on the workload ARC was picked for is strong evidence) but it cannot
@@ -57,7 +57,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
-from fux.refer.arc import ARC  # noqa: E402
+from foxx.refer.arc import ARC  # noqa: E402
 
 #: Pre-declared before the run: below this, the compare doc's trigger fires.
 ADVANTAGE_PTS = 2.0
@@ -196,7 +196,7 @@ def main(argv=None) -> int:
             if fires
             else "does not fire — ARC behaves as advertised on the scan workload it was "
             "chosen for. Note the limit: this is a synthetic trace, so it cannot CLEAR "
-            "a trigger whose wording says 'real Fux workloads'"
+            "a trigger whose wording says 'real Foxx workloads'"
         ),
     }
     print(f"  trigger: {report['compare_doc_trigger']}")

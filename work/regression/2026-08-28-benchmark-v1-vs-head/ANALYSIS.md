@@ -60,12 +60,12 @@ do the job they were built for."* They do the job. They are disabled by default.
   5/10 at 100 — a coin flip, which is what a lexically symmetric pair should
   give an engine with no currency signal.
 - `superseded_weight` defaults to **`1.0`** and `recency_half_life_days` to
-  **`0.0`** ([`src/fux/tune.py`](../../../src/fux/tune.py)), so on shipped
+  **`0.0`** ([`src/foxx/tune.py`](../../../src/foxx/tune.py)), so on shipped
   defaults **both priors are multiplicative no-ops**. Arm B parses
   `supersedes:`, builds the edge, resolves the flag onto the retired document —
   and then multiplies its score by one.
 - **Post-hoc, and labelled as such:** the same arm B with
-  `[ranking] superseded_weight = 0.5` in `.fux/tune.toml` takes inversions from
+  `[ranking] superseded_weight = 0.5` in `.foxx/tune.toml` takes inversions from
   **21/40 to 0/40** — 21 fixed, 0 broken, exact two-sided `p ≈ 1e-6` — while
   marker retrieval is untouched at 240/240. **This is not a version delta and
   carries no pre-registered verdict.**
@@ -93,14 +93,14 @@ edits a file they have no reason to know exists.
 **The improvement, and it is narrower than it first looks.** Changing the
 default is the option P-SUPERSEDE already failed. What is left, and what this
 run actually supports, is that **a corpus declaring `supersedes:` today gets
-nothing and is told nothing** — `fux doctor` could say the prior is disabled,
+nothing and is told nothing** — `foxx doctor` could say the prior is disabled,
 which is a disclosure rather than a ranking change. The deeper fix is the one
 P-SUPERSEDE named: a per-document multiplier cannot express a query-intent
 signal. **This analysis makes neither call.**
 
 ```bash
 cp -R runs/<run>/work/B-t1000 runs/<run>/work/B-t1000tuned
-printf '[ranking]\nsuperseded_weight = 0.5\n' > runs/<run>/work/B-t1000tuned/.fux/tune.toml
+printf '[ranking]\nsuperseded_weight = 0.5\n' > runs/<run>/work/B-t1000tuned/.foxx/tune.toml
 python3 bin/bench.py quality --run <run> --arm B --tier t1000 --label Btuned --work t1000tuned
 python3 bin/bench.py mcnemar --a rows/B-t1000.jsonl --b rows/Btuned-t1000.jsonl \
         --suite chains --key current_first
@@ -130,10 +130,10 @@ test, and its null should not be read as reassurance.
 
 ## Finding 4 — the harness bug worth writing down
 
-`fux setup` anchors on the **nearest git root**, not on `cwd`. The first
-`prepare` wrote `.fux/`, `.claude/`, `.github/` and `.kiro/` into
-`fux-benchmark/` itself and left the corpus without an index — and the *next*
-step failed with a `FileNotFoundError` on `.fux/sources/dirs`, which reads like
+`foxx setup` anchors on the **nearest git root**, not on `cwd`. The first
+`prepare` wrote `.foxx/`, `.claude/`, `.github/` and `.kiro/` into
+`foxx-benchmark/` itself and left the corpus without an index — and the *next*
+step failed with a `FileNotFoundError` on `.foxx/sources/dirs`, which reads like
 a broken harness rather than like a working directory in the wrong place. Both
 arms do it, so it is not a version difference. Each work directory is now
 `git init`-ed, which is also what a real consumer's tree looks like.

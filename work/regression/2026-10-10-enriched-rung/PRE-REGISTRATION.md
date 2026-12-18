@@ -62,13 +62,13 @@ for enrichment, so the whole set is the pool. (The key's pools are step tags.)
 
 ## The arms
 
-Every arm is a **`cp -a` copy** of `fux-lab/corpora/golden/rung-01000` at
+Every arm is a **`cp -a` copy** of `foxx-lab/corpora/golden/rung-01000` at
 **`e776146f`**, never the rung itself (corpora are kept). Every arm is ingested
 `--full` by **one engine commit**, which the report records with each arm's
-index root (SR-RS d21c). Arms differ **only** in `.fux/sources/dirs` and
-`.fux/enrich/`. `diff -r` between any two arms must show nothing else.
+index root (SR-RS d21c). Arms differ **only** in `.foxx/sources/dirs` and
+`.foxx/enrich/`. `diff -r` between any two arms must show nothing else.
 
-| arm | `dirs` | `.fux/enrich/` |
+| arm | `dirs` | `.foxx/enrich/` |
 |---|---|---|
 | **`none`** | as shipped | empty |
 | **`declared`** | `enrich=true` on all four lines | empty |
@@ -96,7 +96,7 @@ index root (SR-RS d21c). Arms differ **only** in `.fux/sources/dirs` and
 
 ## The authoring, as ruled — fixed here, not re-opened
 
-**One fresh blind session, launched by Arpit in `fux-lab`**, under W-257's
+**One fresh blind session, launched by Arpit in `foxx-lab`**, under W-257's
 protocol. It writes the full rung, runs `--check` once, reports and ends. **No
 session that has read this file, any question set, any score or any capture
 gives that session any content.** A session that captures arms never authors,
@@ -110,7 +110,7 @@ wall clock and the token cost as Arpit reports them.
 | question set | **`set-5-claude`**, 90 questions, sha256 at §Freeze |
 | decoys | [`decoys.jsonl`](../../../tools/quality-controls/decoys.jsonl), 15. **Reported beside, gating nothing**: `grounded` count per arm |
 | corpus | gen-4 **`rung-01000`** at `e776146f`, copied per arm as above |
-| harness | `tools/quality-controls/golden_run.py --sets 5-claude --arm <arm> --engine-commit <c> --fux <pinned>`: `ask --json --band --why --top 10` and `answer --json` |
+| harness | `tools/quality-controls/golden_run.py --sets 5-claude --arm <arm> --engine-commit <c> --foxx <pinned>`: `ask --json --band --why --top 10` and `answer --json` |
 | scoring | `tools/golden-score/score.py`, **started by Arpit from his own shell** ([L11](../../../records/0013_LAW-11-sealed-answer-key.md)). No agent invokes it |
 | tilt join | `evidence/tilt.py`: committed **before any arm is scored**, its sha256 in the report. It implements §B-110 and nothing else, and **prints counts only, never a document name next to a hit** |
 
@@ -218,7 +218,7 @@ question per arm (SR-RS d19, "record all the questions").
 2. **Rewrite a refused question**, or re-run `--check` and take the second pass.
 3. **Let the author run anything but `--plan` and `--check`**, or let a capturing
    session author. SR-RS d11.
-4. **Change `fux enrich`**, `self_retrieval_k`, or any ranking weight.
+4. **Change `foxx enrich`**, `self_retrieval_k`, or any ranking weight.
 5. **Proceed past a STOP** (G0, G1, the `archived` refusal, the placebo gap).
 6. **Be adjudicated by the session that captures the arms.** Ambiguous → Arpit.
 7. **Open, read or be handed an answer key**, or invoke `score.py`. L11.

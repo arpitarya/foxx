@@ -26,10 +26,10 @@ import pytest
 from l12_fixtures import config_file, tune_text
 
 import test_overlay as base
-from fux import overlay as overlay_mod
+from foxx import overlay as overlay_mod
 
 ENGINE = Path(__file__).resolve().parents[2]
-NODE_ENTRY = ENGINE / "node" / "fux.mjs"
+NODE_ENTRY = ENGINE / "node" / "foxx.mjs"
 
 pytestmark = pytest.mark.skipif(shutil.which("node") is None, reason="node is not on PATH on this machine")
 
@@ -38,7 +38,7 @@ def _run(argv: list[str], root: Path, *, node: bool):
     if node:
         cmd, env = ["node", str(NODE_ENTRY), *argv], os.environ
     else:
-        cmd, env = [sys.executable, "-m", "fux", *argv], dict(os.environ, PYTHONPATH=str(ENGINE / "src"))
+        cmd, env = [sys.executable, "-m", "foxx", *argv], dict(os.environ, PYTHONPATH=str(ENGINE / "src"))
     proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", cwd=root, env=env)
     assert proc.returncode == 0, proc.stderr
     return json.loads(proc.stdout), proc.stderr
@@ -88,11 +88,11 @@ def test_both_readers_agree_with_sections_on(tmp_path):
     root.mkdir()
     subprocess.run(["git", "-C", str(root), "init", "-q"], check=True)
     from l12_fixtures import write_config, write_dirs
-    from fux.derive import build
-    from fux.ingest.run import run
+    from foxx.derive import build
+    from foxx.ingest.run import run
 
     write_dirs(root, "docs\n")
-    (root / "fux.toml").write_text("[sources]\n\n[index]\nsection_records = true\n", encoding="utf-8")
+    (root / "foxx.toml").write_text("[sources]\n\n[index]\nsection_records = true\n", encoding="utf-8")
     write_config(root)
     config_file(root, "pii").write_text("", encoding="utf-8")
     config_file(root, "tune").write_text(tune_text(ranking={"section_weight": 1.0}), encoding="utf-8")

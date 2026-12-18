@@ -1,7 +1,7 @@
 ---
 type: Report
 name: BENCH-V1-VS-HEAD
-title: "fux-engine 1.0.0 vs working-tree HEAD — the version benchmark, executed"
+title: "foxx 1.0.0 vs working-tree HEAD — the version benchmark, executed"
 description: "Two engines, one corpus, three tiers, 240 generated marker queries per tier plus 40 supersession chains and 20 unanswerables. Every pre-registered paired test returned a discordant count of ZERO. The primary endpoint is saturated at 100% in both arms and could not have detected anything; the supersession endpoint failed its predicted PASS because the prior that would fix it ships switched off."
 classification: informed
 timestamp: 2026-08-28T00:00:00Z
@@ -13,7 +13,7 @@ timestamp: 2026-08-28T00:00:00Z
 frozen with `HEAD = 75ade572165cf06161bc58d0d8519f771da37636` written in before
 the first command ran.
 
-**Arms:** `fux 1.0.0` (arm A) and `fux 2.0.0-alpha.2` at that sha (arm B), each
+**Arms:** `foxx 1.0.0` (arm A) and `foxx 2.0.0-alpha.2` at that sha (arm B), each
 in its own venv on CPython 3.11.15, each ingesting its own copy of identical
 corpus bytes. Manifest: [`evidence/ARMS.toml`](evidence/ARMS.toml).
 
@@ -63,7 +63,7 @@ tier, on any suite. Under the measured resolution floor
 **`HEAD` does not commit per-chunk `int8` vectors** — the thing B3 named as the
 one item to actually check. Read from a record, not assumed: arm A's document
 records carry a `code` key (the dense lane), arm B's do not, and neither carries
-a `vectors` key. Record shapes are `fux.index.v1` / `fux.index.v2`, with
+a `vectors` key. Record shapes are `foxx.index.v1` / `foxx.index.v2`, with
 `tf_fields` going from `["heading","body"]` to
 `["body","heading","title","path","ctx"]`.
 
@@ -158,7 +158,7 @@ repo currently makes it happen.
 ## Reproduce
 
 ```bash
-# harness: ~/my_programs/fux-benchmark (SETUP-BENCHMARK), generator: fux-lab/shared/generate/
+# harness: ~/my_programs/foxx-benchmark (SETUP-BENCHMARK), generator: foxx-lab/shared/generate/
 python3 shared/generate/make_corpus.py --out corpora/t1000 --docs 1000 --seed 12 \
         --bench --pairs 240 --chains 40 --decoys 50 --unanswerable 20
 python3 bin/bench.py prepare --run <run> --arm A --tier t1000

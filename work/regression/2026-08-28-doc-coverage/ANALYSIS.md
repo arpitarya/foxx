@@ -38,7 +38,7 @@ this repository right now for precisely that reason.
 
 ## 3 · What shipping the signal buys anyway
 
-**A consumer can now see the case even though fux does not act on it.**
+**A consumer can now see the case even though foxx does not act on it.**
 `doc_coverage: 0.42` beside `band: grounded` is actionable by an agent that
 cares; before, the information did not exist at any layer.
 

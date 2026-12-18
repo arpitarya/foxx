@@ -12,7 +12,7 @@ engine_commit: 7259bab7
 
 🔴 **Read the first line before the numbers.** This run is **`informed`** twice
 over: the corrections and the paraphrases were both written by the session that
-measured them, and the corpus is fux's own tree. **It is not the arm the
+measured them, and the corpus is foxx's own tree. **It is not the arm the
 [pre-registration](../2026-09-15-correction-generalisation/PRE-REGISTRATION.md)
 froze** — that arm's paraphrases are Codex's and blind — **so it files no
 `VERDICT.md` and settles nothing about keep/remove.** It exists because Arpit
@@ -21,7 +21,7 @@ then try to test it out"*) and it is filed as what it is.
 
 ## The question
 
-`fux correct` writes a human question line onto the document that answers it,
+`foxx correct` writes a human question line onto the document that answers it,
 into the `ctx` field. The compare doc chose it over an editorial pin on one
 claim: it **generalises to phrasings other than its own**. Does it?
 
@@ -85,7 +85,7 @@ phrasing fixed, the next still wrong."*
 
 | artifact | author | could reach |
 |---|---|---|
-| candidate questions (45) | Claude, this session | the corpus (it is fux's own records) |
+| candidate questions (45) | Claude, this session | the corpus (it is foxx's own records) |
 | the 12 corrections (= the 12 real misses chosen) | Claude, this session | the before-scores, by construction — a miss was the selection rule |
 | the 60 paraphrases | Claude, this session | the correction text, the target document's name; **not** the document bodies (unread in this session), **not** any per-paraphrase score before writing |
 | the harness | `tools/quality-controls/correction_generalisation.py`, unchanged | — |
@@ -95,7 +95,7 @@ phrasing fixed, the next still wrong."*
 
 ## Side observations, not claims
 
-- **29 of 45 intent-phrased questions over fux's own records missed the top
+- **29 of 45 intent-phrased questions over foxx's own records missed the top
   3** (hit@3 = 36 %) on the baseline. Claude-authored, so informed — but a
   64 % miss rate on a 96-document corpus of the project's own decision records is
   worth a line in W-168's ledger.
@@ -106,5 +106,5 @@ phrasing fixed, the next still wrong."*
 ## Reproduce
 
 `evidence/repro.sh` — builds everything under `$TMPDIR`, never inside the repo,
-and never touches `work/`. Engine `7259bab7`, `fux 3.0.0-alpha.1`, Python 3.12,
+and never touches `work/`. Engine `7259bab7`, `foxx 3.0.0-alpha.1`, Python 3.12,
 Linux (the Cowork bridge VM).

@@ -1,7 +1,7 @@
 ---
 type: Report
 name: node-arm-on-the-golden-ladder
-description: "The Node differential arm, run for the first time on the committed golden ladder rather than on fux's own index. Both ends of the ladder, manifest-verified: 750 comparisons each, 0 discordant, graph digests identical. And the reason the arm had been green until now: it compared Node against a Python path nobody runs."
+description: "The Node differential arm, run for the first time on the committed golden ladder rather than on foxx's own index. Both ends of the ladder, manifest-verified: 750 comparisons each, 0 discordant, graph digests identical. And the reason the arm had been green until now: it compared Node against a Python path nobody runs."
 classification: blind
 timestamp: 2026-09-12T00:00:00Z
 ---
@@ -34,8 +34,8 @@ readers disagree"*, which has no baseline to move against.
 | | |
 |---|---|
 | instrument | [PRE-REG-NODE-2](../../benchmark/PRE-REGISTRATION-NODE-2.md), frozen 2026-09-12, sha `2ea40303…` |
-| corpora | `rung-00100` and `rung-10000` — **§4's per-push ends** — in `fux-lab`, each **verified against its committed manifest before a single query ran** |
-| engine | `fux 2.0.0-alpha.7`, Python 3.14.3, Node **v24.13.0**, darwin/arm64 |
+| corpora | `rung-00100` and `rung-10000` — **§4's per-push ends** — in `foxx-lab`, each **verified against its committed manifest before a single query ran** |
+| engine | `foxx 2.0.0-alpha.7`, Python 3.14.3, Node **v24.13.0**, darwin/arm64 |
 | queries | 125 per rung, corpus-derived by fixed rule + 5 hazard pins, × tops 1/5/20 × `find`+`ask` |
 
 ```console
@@ -87,21 +87,21 @@ each is sufficient on its own:
 
 ## 3 · 🔴 The finding — the arm was green because it tested the wrong Python
 
-**`node_arm.py` called `scan.ask` directly.** `fux find` does not: it calls
-`run_query`, which loads `.fux/tune.toml`, applies the archived weighting and
+**`node_arm.py` called `scan.ask` directly.** `foxx find` does not: it calls
+`run_query`, which loads `.foxx/tune.toml`, applies the archived weighting and
 runs the proximity reranker. So the arm compared **Node against a Python path
 that no user reaches**, and both sides ignored the same things.
 
-Pointed at the path the CLI actually uses, on **fux's own repository**:
+Pointed at the path the CLI actually uses, on **foxx's own repository**:
 
 | arm | discordant |
 |---|---|
-| contract — `.fux/tune.toml` applied, as `fux find` applies it | **90 of 174** |
+| contract — `.foxx/tune.toml` applied, as `foxx find` applies it | **90 of 174** |
 | transcription — `--no-tune`, the engine's own answer | **0 of 174** |
 
 **Cause: Node reads no `tune.toml` at all.** `node/src/config/` holds
 `root.mjs` and nothing else; no file under `node/src/` mentions tune. W-107 R5
-lists `.fux/tune.toml — absent = defaults; malformed = hard error` in the fixed
+lists `.foxx/tune.toml — absent = defaults; malformed = hard error` in the fixed
 read path, and that row is **unbuilt**. `rerank.mjs` is still owed by Phase 2.
 
 **Reproduced in isolation** — [`evidence/tune-gap-probe.txt`](evidence/tune-gap-probe.txt).
@@ -119,15 +119,15 @@ pointed away from it.
 
 ## 4 · Conditions worth recording
 
-- **A concurrent session rewrote this repo's `.fux/` at 16:08**, deleting all
-  253 index shards from the working tree. The §3 numbers on fux's own index
+- **A concurrent session rewrote this repo's `.foxx/` at 16:08**, deleting all
+  253 index shards from the working tree. The §3 numbers on foxx's own index
   were measured **before** that and are not re-runnable against the tree as it
   now stands — which is why §3's finding is carried by the isolated probe in
   `evidence/`, on a corpus this run controls, rather than by those numbers.
 - **The §2 runs are immune to it**, and that is not luck: separating the engine
-  root from the corpus root is part of this change, so the arm imports `fux`
-  from the checkout and reads its index from `fux-lab`.
+  root from the corpus root is part of this change, so the arm imports `foxx`
+  from the checkout and reads its index from `foxx-lab`.
 - **Machine load does not bias this run.** The measured quantity is a
   discordance count, not a duration; the wall-clock figures are reported as
-  description, never as a fence (the fence moved to `fux-benchmark`, §5 of the
+  description, never as a fence (the fence moved to `foxx-benchmark`, §5 of the
   pre-registration).

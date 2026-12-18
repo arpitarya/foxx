@@ -1,5 +1,5 @@
 /** `stats.json` — the corpus-wide numbers BM25F reads, stored RAW.
- *  Twin of `src/fux/derive/stats.py` (W-261).
+ *  Twin of `src/foxx/derive/stats.py` (W-261).
  *
  * **Owned by [SR-RUNTIME-STATS](../../../records/0125_runtime-stats.md)** with its Python twin: a pure
  * move out of `build.mjs`, which still decides when this file is written.

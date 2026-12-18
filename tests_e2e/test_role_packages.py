@@ -4,13 +4,13 @@ The unit gate (`tests/test_package_layers.py`) proves no import crosses the
 layer map. This proves the thing a consumer meets: the wheels built from this
 tree, installed with no network into fresh virtual environments.
 
-- **writer alone** ingests a fixture repository, and has no `fux.query`;
-- **reader alone** ranks and answers from that index, has no `fux.ingest`, and
-  its `ask` / `find` / `answer --json` are byte-identical to `fux-engine`'s on
+- **writer alone** ingests a fixture repository, and has no `foxx.query`;
+- **reader alone** ranks and answers from that index, has no `foxx.ingest`, and
+  its `ask` / `find` / `answer --json` are byte-identical to `foxx`'s on
   the same repository (ruling F2: the reader's `answer` is today's, refer
   included);
 - **each refuses the other's verbs by name**, and `--help` lists only its own;
-- **fux-engine** is every verb, and its `--help` is the development tree's.
+- **foxx** is every verb, and its `--help` is the development tree's.
 
 Wheels are built offline with `python -m hatchling build` (hatchling is a dev
 dependency) and installed with `pip --no-index` from a local directory, so the
@@ -32,10 +32,10 @@ from l12_fixtures import write_config
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECTS = {
-    "fux-core": ROOT / "packages" / "fux-core",
-    "fux-reader": ROOT / "packages" / "fux-reader",
-    "fux-writer": ROOT / "packages" / "fux-writer",
-    "fux-engine": ROOT,
+    "foxx-core": ROOT / "packages" / "foxx-core",
+    "foxx-reader": ROOT / "packages" / "foxx-reader",
+    "foxx-writer": ROOT / "packages" / "foxx-writer",
+    "foxx": ROOT,
 }
 QUERIES = ("pruning gates", "café body text", "what does B say")
 
@@ -61,7 +61,7 @@ def wheels(tmp_path_factory) -> Path:
 @pytest.fixture(scope="module")
 def envs(wheels, tmp_path_factory) -> dict[str, Path]:
     made = {}
-    for dist in ("fux-core", "fux-reader", "fux-writer", "fux-engine"):
+    for dist in ("foxx-core", "foxx-reader", "foxx-writer", "foxx"):
         env = tmp_path_factory.mktemp(dist)
         # A subprocess, not `venv.EnvBuilder` in-process: inside pytest the
         # in-process ensurepip aborted on macOS, and a user makes one this way.
@@ -83,9 +83,9 @@ def _clean_env() -> dict[str, str]:
             if k not in ("PYTHONPATH", "PYTHONHOME", "VIRTUAL_ENV", "__PYVENV_LAUNCHER__")}
 
 
-def _fux(env: Path, cwd: Path, *args: str, check: bool = True) -> subprocess.CompletedProcess:
+def _foxx(env: Path, cwd: Path, *args: str, check: bool = True) -> subprocess.CompletedProcess:
     return subprocess.run(
-        [str(_bin(env, "fux")), *args], cwd=cwd, capture_output=True, text=True,
+        [str(_bin(env, "foxx")), *args], cwd=cwd, capture_output=True, text=True,
         encoding="utf-8", check=check, env=_clean_env(),
     )
 
@@ -100,8 +100,8 @@ def _imports(env: Path, module: str) -> bool:
 def corpus(tmp_path_factory) -> Path:
     root = tmp_path_factory.mktemp("corpus")
     subprocess.run(["git", "init", "-q"], cwd=root, check=True)
-    (root / "fux.toml").write_text("[sources]\n", encoding="utf-8")
-    dirs = root / ".fux" / "sources" / "dirs"
+    (root / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
+    dirs = root / ".foxx" / "sources" / "dirs"
     dirs.parent.mkdir(parents=True, exist_ok=True)
     write_dirs(root, "docs\n")
     (config_file(root, "pii")).write_text("", encoding="utf-8")
@@ -121,44 +121,44 @@ def corpus(tmp_path_factory) -> Path:
 @pytest.fixture(scope="module")
 def ingested(envs, corpus) -> Path:
     """The fixture repository, ingested by the WRITER ALONE."""
-    _fux(envs["fux-writer"], corpus, "ingest")
-    assert list((corpus / ".fux" / "index").glob("*.jsonl")), "the writer wrote no shards"
+    _foxx(envs["foxx-writer"], corpus, "ingest")
+    assert list((corpus / ".foxx" / "index").glob("*.jsonl")), "the writer wrote no shards"
     return corpus
 
 
 def test_the_writer_alone_ingests_and_has_no_ranker(envs, ingested):
-    writer = envs["fux-writer"]
-    assert not _imports(writer, "fux.query")
-    assert _imports(writer, "fux.ingest")
-    assert _bin(writer, "fux-merge-index").exists()
-    refused = _fux(writer, ingested, "ask", "pruning", check=False)
-    assert refused.returncode == 1 and "fux-reader" in refused.stderr
+    writer = envs["foxx-writer"]
+    assert not _imports(writer, "foxx.query")
+    assert _imports(writer, "foxx.ingest")
+    assert _bin(writer, "foxx-merge-index").exists()
+    refused = _foxx(writer, ingested, "ask", "pruning", check=False)
+    assert refused.returncode == 1 and "foxx-reader" in refused.stderr
 
 
 def test_the_reader_alone_answers_and_has_no_ingest(envs, ingested):
-    reader = envs["fux-reader"]
-    assert not _imports(reader, "fux.ingest")
-    assert not _bin(reader, "fux-merge-index").exists()
-    refused = _fux(reader, ingested, "ingest", check=False)
-    assert refused.returncode == 1 and "fux-writer" in refused.stderr
-    assert json.loads(_fux(reader, ingested, "ask", "--json", "pruning gates").stdout)
+    reader = envs["foxx-reader"]
+    assert not _imports(reader, "foxx.ingest")
+    assert not _bin(reader, "foxx-merge-index").exists()
+    refused = _foxx(reader, ingested, "ingest", check=False)
+    assert refused.returncode == 1 and "foxx-writer" in refused.stderr
+    assert json.loads(_foxx(reader, ingested, "ask", "--json", "pruning gates").stdout)
 
 
 def test_the_readers_output_is_the_engines(envs, ingested):
     """Ruling F2: one meaning of `answer` on every install, refer included."""
     for query in QUERIES:
         for verb in ("ask", "find", "answer"):
-            mine = _fux(envs["fux-reader"], ingested, verb, "--json", query).stdout
-            engine = _fux(envs["fux-engine"], ingested, verb, "--json", query).stdout
+            mine = _foxx(envs["foxx-reader"], ingested, verb, "--json", query).stdout
+            engine = _foxx(envs["foxx"], ingested, verb, "--json", query).stdout
             assert mine == engine, f"{verb} {query!r}: the reader and the engine disagree"
 
 
 def test_each_install_lists_only_its_own_verbs(envs, corpus):
     def verbs(dist):
-        usage = _fux(envs[dist], corpus, "--help").stdout
+        usage = _foxx(envs[dist], corpus, "--help").stdout
         return set(usage[usage.index("{") + 1: usage.index("}")].split(","))
 
-    core, reader, writer, engine = (verbs(d) for d in ("fux-core", "fux-reader", "fux-writer", "fux-engine"))
+    core, reader, writer, engine = (verbs(d) for d in ("foxx-core", "foxx-reader", "foxx-writer", "foxx"))
     assert core == {"tune", "output"}
     assert {"ask", "answer", "find", "build", "doctor"} <= reader and "ingest" not in reader
     assert {"ingest", "setup", "hooks", "doctor"} <= writer and "ask" not in writer
@@ -166,23 +166,23 @@ def test_each_install_lists_only_its_own_verbs(envs, corpus):
 
 
 def test_the_engines_help_is_the_development_trees(envs, corpus):
-    installed = _fux(envs["fux-engine"], corpus, "--help").stdout
-    here = subprocess.run([sys.executable, "-m", "fux.cli", "--help"], cwd=corpus,
+    installed = _foxx(envs["foxx"], corpus, "--help").stdout
+    here = subprocess.run([sys.executable, "-m", "foxx.cli", "--help"], cwd=corpus,
                           capture_output=True, text=True, encoding="utf-8", check=True).stdout
     assert installed == here
 
 
 def test_each_role_doctor_runs_its_own_rows(envs, ingested):
-    reader = json.loads(_fux(envs["fux-reader"], ingested, "doctor", "--json", check=False).stdout)
-    writer = json.loads(_fux(envs["fux-writer"], ingested, "doctor", "--json", check=False).stdout)
-    engine = json.loads(_fux(envs["fux-engine"], ingested, "doctor", "--json", check=False).stdout)
+    reader = json.loads(_foxx(envs["foxx-reader"], ingested, "doctor", "--json", check=False).stdout)
+    writer = json.loads(_foxx(envs["foxx-writer"], ingested, "doctor", "--json", check=False).stdout)
+    engine = json.loads(_foxx(envs["foxx"], ingested, "doctor", "--json", check=False).stdout)
     names = {k: {c["name"] for c in v["checks"]} for k, v in
              (("reader", reader), ("writer", writer), ("engine", engine))}
     assert names["reader"] < names["engine"] and names["writer"] < names["engine"]
     assert "runner" in writer and "runner" not in reader
     assert "freshness" in reader and "freshness" not in writer
-    fixed = _fux(envs["fux-reader"], ingested, "doctor", "--fix", check=False)
-    assert fixed.returncode == 1 and "fux-writer" in fixed.stderr
+    fixed = _foxx(envs["foxx-reader"], ingested, "doctor", "--fix", check=False)
+    assert fixed.returncode == 1 and "foxx-writer" in fixed.stderr
 
 
 def test_a_wheel_carries_no_file_another_carries(wheels):
@@ -192,7 +192,7 @@ def test_a_wheel_carries_no_file_another_carries(wheels):
     clashes = []
     for wheel in sorted(wheels.glob("*.whl")):
         for name in zipfile.ZipFile(wheel).namelist():
-            if name.startswith("fux/"):
+            if name.startswith("foxx/"):
                 if name in owners:
                     clashes.append(f"{name}: {owners[name]} and {wheel.name}")
                 owners[name] = wheel.name
@@ -201,7 +201,7 @@ def test_a_wheel_carries_no_file_another_carries(wheels):
 
 def test_no_wheel_carries_the_node_reader(wheels):
     """W-292 (Arpit, 2026-10-21): the bundle ships on npm alone. Until then
-    fux-writer's wheel carried it at `fux/templates/node/`."""
+    foxx-writer's wheel carried it at `foxx/templates/node/`."""
     import zipfile
 
     found = [f"{w.name}: {n}" for w in sorted(wheels.glob("*.whl"))
@@ -210,13 +210,13 @@ def test_no_wheel_carries_the_node_reader(wheels):
 
 
 def test_the_installed_setup_writes_no_node_reader(envs, tmp_path):
-    """`pip install` -> `fux setup`: no `.fux/node/`, no `.fux/fux` (W-292)."""
-    for dist in ("fux-writer", "fux-engine"):
+    """`pip install` -> `foxx setup`: no `.foxx/node/`, no `.foxx/foxx` (W-292)."""
+    for dist in ("foxx-writer", "foxx"):
         repo = tmp_path / dist
         repo.mkdir()
         (repo / ".git").mkdir()
-        done = _fux(envs[dist], repo, "setup", "--no-agents", check=False)
+        done = _foxx(envs[dist], repo, "setup", "--no-agents", check=False)
         assert done.returncode == 0, done.stderr
-        assert (repo / "fux.toml").is_file()
-        assert not (repo / ".fux" / "node").exists(), dist
-        assert not (repo / ".fux" / "fux").exists(), dist
+        assert (repo / "foxx.toml").is_file()
+        assert not (repo / ".foxx" / "node").exists(), dist
+        assert not (repo / ".foxx" / "foxx").exists(), dist

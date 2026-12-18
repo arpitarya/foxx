@@ -1,4 +1,4 @@
-50 goldens from /Users/arpitarya/my_programs/fux-playground
+50 goldens from /Users/arpitarya/my_programs/foxx-playground
 
 mode            pass  fail  xfail  XPASS  REGRESSIONS
 ------------------------------------------------------

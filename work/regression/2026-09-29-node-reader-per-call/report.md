@@ -24,26 +24,26 @@ query. The arm's own per-query output (0 of 225 discordant) is kept as text in
 - **Before:** `HEAD` = `e81a3a20`'s `node/`, extracted with `git archive`.
   **After:** the same tree plus the W-235 change.
 - **Corpora:** this repo (1 851 records) and a scratch copy of
-  `fux-lab/corpora/golden/rung-10000` (10 000 records). The copy exists because
+  `foxx-lab/corpora/golden/rung-10000` (10 000 records). The copy exists because
   the rung's `output.toml` predates `[cli] max_headings`, which the current
-  engine requires; `fux doctor --fix` was run on the **copy** only, and the
+  engine requires; `foxx doctor --fix` was run on the **copy** only, and the
   kept rung was not touched.
 
 ## Wall time — median of 7 whole CLI processes
 
 | corpus | verb | before s | after s | stdout equal |
 |---|---|---|---|---|
-| fux | find | 0.499 | 0.143 | yes |
-| fux | ask | 0.488 | 0.155 | yes |
-| fux | answer | 0.512 | 0.150 | yes |
+| foxx | find | 0.499 | 0.143 | yes |
+| foxx | ask | 0.488 | 0.155 | yes |
+| foxx | answer | 0.512 | 0.150 | yes |
 | rung-10000 | find | 0.525 | 0.141 | yes |
 | rung-10000 | ask | 0.510 | 0.143 | yes |
 | rung-10000 | answer | 0.534 | 0.143 | yes |
 
-Queries: `rollback` on fux and `incident` on the rung (`rollback` retrieves
+Queries: `rollback` on foxx and `incident` on the rung (`rollback` retrieves
 nothing there, and an empty window skips the tier).
 
-## CPU profile — `find` on fux, self time
+## CPU profile — `find` on foxx, self time
 
 | ms before | ms after | where |
 |---|---|---|
@@ -58,23 +58,23 @@ All six verb × corpus cells, before and after: `evidence/profiles.txt`.
 
 ## Equality
 
-| check | fux | rung-10000 |
+| check | foxx | rung-10000 |
 |---|---|---|
 | `graphRecords` vs full parse, records mismatched | 0 of 1 851 | 0 of 10 000 |
 | plane digest, lean vs full input | equal | equal |
 | `node_arm.py . --python-tune off`, ordinary index | 0 of 225 discordant | — |
-| same, after `adversarial_corpus.py` + `fux build` | 0 of 225 discordant | — |
+| same, after `adversarial_corpus.py` + `foxx build` | 0 of 225 discordant | — |
 | `graph_arm.py .` (N2), adversarial index | IDENTICAL | — |
 
 The arm ran in a scratch `git worktree` of `HEAD` plus the change, because the
-adversarial pass rewrites the committed `.fux/index/`.
+adversarial pass rewrites the committed `.foxx/index/`.
 
 ## Reproduce
 
 ```bash
-S=$(mktemp -d); git archive e81a3a20 node src/fux/constants.toml | tar -x -C $S
+S=$(mktemp -d); git archive e81a3a20 node src/foxx/constants.toml | tar -x -C $S
 E=work/regression/2026-09-29-node-reader-per-call/evidence
-python3 $E/bench.py $S/node/fux.mjs node/fux.mjs . <copy-of-rung-10000>
+python3 $E/bench.py $S/node/foxx.mjs node/foxx.mjs . <copy-of-rung-10000>
 node $E/equal.mjs . .
 node $E/equal.mjs . <copy-of-rung-10000>
 ```

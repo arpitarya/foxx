@@ -34,7 +34,7 @@ only. This file fixes the arms, the data and the bar before any row exists
 | `am-C` | 0.0 | 0.5 | step 4 alone |
 
 **Held for every arm:** the index, the corpus, the questions, the engine commit,
-and every other `tune.toml` key at the value `fux doctor --fix` leaves on the
+and every other `tune.toml` key at the value `foxx doctor --fix` leaves on the
 copy. That includes `intent_weight` at the template's value, with **no
 `[doctype]` table**. An empty table makes step 9's prior inert whatever the
 weight is, and that empty table is what ships.
@@ -46,7 +46,7 @@ rung was built by `80495b44`, which already writes step 1's anchor field and
 step 4's mined pairs, so **no re-ingest is planned**. `doctor --fix` runs on the
 copy first, because HEAD's W-225 checks refuse the rung's `tune.toml`, and the
 report records every key it wrote. If the engine refuses the rung's index, the
-base copy is re-ingested with `fux ingest --full` **once**, before the arms
+base copy is re-ingested with `foxx ingest --full` **once**, before the arms
 fork, and the report says so. The arm copies are `cp -a` of that base, and
 `diff -r` between any two must show only the arm's `tune.toml` lines.
 
@@ -152,4 +152,4 @@ nothing about a set the builder's family did not write.
 | `evidence/decide.py` sha256 | `8cf793f2a7d52b96d0b2ce20dff230b1026e38fd42dc04b8fc7ce859d41cb8cd` |
 | source rung | `rung-01000` at `b73348d5`, index root `103430af5974f9aaf36ee5b1f7158c58ec8945d21ef94b18ce148b07a900c521` |
 | rung's own `tune.toml` | `anchor = 1.0`, `mined_weight = 0.5`, as the 2026-09-27 capture read it |
-| rung working tree | one untracked `fux.toml` (W-225 stage 2's file, written after the rung was built). It is copied with the rung and not edited |
+| rung working tree | one untracked `foxx.toml` (W-225 stage 2's file, written after the rung was built). It is copied with the rung and not edited |

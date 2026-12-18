@@ -2,15 +2,15 @@
 type: Standing Record
 kind: law
 name: SR-LAW-17
-title: "SR-LAW-17 (0019) — L17 — every fux command is documented, and the documentation is maintained in the same change"
-description: "Every command fux has — what it does, its arguments, every flag and how it is used — is documented, and the documentation changes in the same change as the command. docs/commands.md is generated from the CLI itself, held equal by a test and rebuilt at every landing; every command carries usage examples the real CLI parses; the handbook's command tables name every command. Ruled by Arpit on 2026-12-16."
+title: "SR-LAW-17 (0019) — L17 — every foxx command is documented, and the documentation is maintained in the same change"
+description: "Every command foxx has — what it does, its arguments, every flag and how it is used — is documented, and the documentation changes in the same change as the command. docs/commands.md is generated from the CLI itself, held equal by a test and rebuilt at every landing; every command carries usage examples the real CLI parses; the handbook's command tables name every command. Ruled by Arpit on 2026-12-16."
 status: accepted
 date: 2026-12-16
 feature: "the command documentation is always maintained — as a law"
-owns: [scripts/gen-commands.py@4ecb8089e6bd, tests/test_commands_doc.py@31985434c7ce]
+owns: [scripts/gen-commands.py@bf676abf4b7f, tests/test_commands_doc.py@a0510e2b9c06]
 laws: [L0, L17]
 timestamp: 2026-12-16T00:00:00Z
-content_sha: 6d30005e16b7cceaa2e63162f905e086c5d6e92b5b2bd7506603c60f4e0a172e
+content_sha: a746f3e3522dcae22d582e3d583556f2c4249482aaa26543bcfea07bdb36bbe3
 ratifies: "Arpit, 2026-12-16 (voice): Here is what I want. I want a doc detailed documentation on how Fox works and what all commands are there. and how they can be used. And it should always be maintained. → Create a law that the document should be maintained."
 ---
 
@@ -23,13 +23,13 @@ ratifies: "Arpit, 2026-12-16 (voice): Here is what I want. I want a doc detailed
 
 <!-- COMPONENTS-END -->
 
-# SR-LAW-17 — L17 — every fux command is documented, and the documentation is maintained in the same change
+# SR-LAW-17 — L17 — every foxx command is documented, and the documentation is maintained in the same change
 
 ## §1 — For humans
 
 **The law (L17).**
 
-> **Every fux command is documented, and the documentation is maintained in the same change as the command.** What each command does, its arguments, every flag and how it is used — kept true by generating it from the CLI itself, and by tests that fail when it falls behind.
+> **Every foxx command is documented, and the documentation is maintained in the same change as the command.** What each command does, its arguments, every flag and how it is used — kept true by generating it from the CLI itself, and by tests that fail when it falls behind.
 
 **Ruled by Arpit, 2026-12-16 (voice):** *"I want a doc detailed documentation on how Fox works and what all commands are there. and how they can be used. And it should always be maintained."* — then: *"Create a law that the document should be maintained."*
 
@@ -62,19 +62,19 @@ flowchart LR
 
 ### Context
 
-fux had a long-form handbook (`docs/handbook.html`) and five usage stories
-(`docs/how-fux-is-used.md`), both hand-written, and no reference that listed
+foxx had a long-form handbook (`docs/handbook.html`) and five usage stories
+(`docs/how-foxx-is-used.md`), both hand-written, and no reference that listed
 every command and flag. The handbook's registry trigger said *"a verb … changes"*
 — a rule with no check behind it, and it had drifted.
 
 <!-- LAW-TEXT:BEGIN L17 -->
-- **L17** · **Every fux command is documented, and the documentation is maintained in the same change as the command.** [`docs/commands.md`](../docs/commands.md) lists every command, its arguments, every flag and usage examples; it is generated from the CLI by `scripts/gen-commands.py`, held equal by a test and rebuilt at every landing, so it cannot fall behind the code. Every command has usage examples that the real CLI parses, and [the handbook](../docs/handbook.html)'s command tables name every command. A change that adds, removes, renames or changes a command or a flag updates all of them in that same change.
+- **L17** · **Every foxx command is documented, and the documentation is maintained in the same change as the command.** [`docs/commands.md`](../docs/commands.md) lists every command, its arguments, every flag and usage examples; it is generated from the CLI by `scripts/gen-commands.py`, held equal by a test and rebuilt at every landing, so it cannot fall behind the code. Every command has usage examples that the real CLI parses, and [the handbook](../docs/handbook.html)'s command tables name every command. A change that adds, removes, renames or changes a command or a flag updates all of them in that same change.
 <!-- LAW-TEXT:END L17 -->
 
 ### Decision
 
 1. **`docs/commands.md` is the complete command reference, and it is generated.**
-   `scripts/gen-commands.py` reads `fux.cli.build_parser()` — the parser the CLI
+   `scripts/gen-commands.py` reads `foxx.cli.build_parser()` — the parser the CLI
    actually runs — and writes every command, its arguments, every flag and its
    help text. Flags most commands share are documented once, at the top.
 2. **How each command is used is hand-written, and required.** The generator's
@@ -96,7 +96,7 @@ every command and flag. The handbook's registry trigger said *"a verb … change
    `main`'s page matches `main`'s CLI; and the doc registry names the three
    documents with this law as their trigger.
 7. **What the tests cannot check stays a duty.** Whether the handbook's prose
-   still describes what a command does, and whether `docs/how-fux-is-used.md`'s
+   still describes what a command does, and whether `docs/how-foxx-is-used.md`'s
    stories still hold, is judgement. The session that changes a command re-reads
    both (law zero's third obligation).
 
@@ -113,7 +113,7 @@ every command and flag. The handbook's registry trigger said *"a verb … change
 
 - **A hand-written reference with a reviewer's promise** — refused: that is what
   drifted.
-- **`fux --help` output pasted into a doc** — refused: argparse's help layout is
+- **`foxx --help` output pasted into a doc** — refused: argparse's help layout is
   not a document, and it carries no examples.
 - **Generating the whole handbook** — refused: its value is the *why*, which no
   parser holds. The generated page carries the facts; the handbook carries the
@@ -123,13 +123,13 @@ every command and flag. The handbook's registry trigger said *"a verb … change
 
 - [`scripts/gen-commands.py`](../scripts/gen-commands.py) — decisions 1–3.
 - [`tests/test_commands_doc.py`](../tests/test_commands_doc.py) — decision 6.
-- [`docs/commands.md`](../docs/commands.md) · [`docs/handbook.html`](../docs/handbook.html) · [`docs/how-fux-is-used.md`](../docs/how-fux-is-used.md).
+- [`docs/commands.md`](../docs/commands.md) · [`docs/handbook.html`](../docs/handbook.html) · [`docs/how-foxx-is-used.md`](../docs/how-foxx-is-used.md).
 - [SR-CLI](0101_cli-surface.md) — the command surface this law documents.
 - [SR-WORK-DOCS](0059_WORK-docs.md) and [SR-WORK-REGISTRY](0067_WORK-registry.md) — the documentation rules and the registry rows.
 
 ### Veto condition
 
-**Reopen this decision if:** a fux command, or a flag, exists that `docs/commands.md` does not show, or a command has no usage example.
+**Reopen this decision if:** a foxx command, or a flag, exists that `docs/commands.md` does not show, or a command has no usage example.
 
 **How to check it:** `python scripts/gen-commands.py --check` exits 0, and `pytest tests/test_commands_doc.py` passes.
 
@@ -141,4 +141,4 @@ every command and flag. The handbook's registry trigger said *"a verb … change
 
 **Records** — [SR-CLI](0101_cli-surface.md) · [SR-WORK-DOCS](0059_WORK-docs.md) · [SR-WORK-REGISTRY](0067_WORK-registry.md)
 
-**Project docs** — [`docs/commands.md`](../docs/commands.md) · [`docs/handbook.html`](../docs/handbook.html) · [`docs/how-fux-is-used.md`](../docs/how-fux-is-used.md)
+**Project docs** — [`docs/commands.md`](../docs/commands.md) · [`docs/handbook.html`](../docs/handbook.html) · [`docs/how-foxx-is-used.md`](../docs/how-foxx-is-used.md)

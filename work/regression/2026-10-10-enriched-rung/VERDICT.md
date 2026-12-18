@@ -1,7 +1,7 @@
 ---
 type: Verdict
 name: W-257-ENRICHED-RUNG
-description: "W-257, the full enriched rung on set-5-claude at gen-4 rung-01000. B-108 doc2query: NO DETECTED CHANGE (unfiltered vs none, hit@1 6 wins / 4 losses, net +2, net 8 needed). B-109 the --check filter: NO DETECTED CHANGE (14.9 % refused, yet filtered vs unfiltered differs on 2 questions, 1/1). B-110 the tilt: NO DETECTED TILT at 25 % and at 50 % (4 losses / 1 win on Q_out each), so main d6's condition is met. Placebo did not clear. Informed; doc2query as written by a blind author without the fux-enrich skill."
+description: "W-257, the full enriched rung on set-5-claude at gen-4 rung-01000. B-108 doc2query: NO DETECTED CHANGE (unfiltered vs none, hit@1 6 wins / 4 losses, net +2, net 8 needed). B-109 the --check filter: NO DETECTED CHANGE (14.9 % refused, yet filtered vs unfiltered differs on 2 questions, 1/1). B-110 the tilt: NO DETECTED TILT at 25 % and at 50 % (4 losses / 1 win on Q_out each), so main d6's condition is met. Placebo did not clear. Informed; doc2query as written by a blind author without the foxx-enrich skill."
 verdict: FAIL
 verdict_by_table: "B-108 NO DETECTED CHANGE · B-109 NO DETECTED CHANGE · B-110 NO DETECTED TILT at 25 and 50"
 ruled_by: "the frozen evidence/decide.py and evidence/tilt.py, run 2026-10-10 by a Claude Code session that did not capture the arms, on Arpit's `just golden-score` output"
@@ -21,7 +21,7 @@ B-108's own *FAIL: hurts* row, which did not fire. The table's words are in
 `verdict_by_table`, and they are the ones cited.
 
 ⚠ **Every line below is about** *doc2query as written by a blind author
-without the fux-enrich skill: one question per chunk, template-filled on
+without the foxx-enrich skill: one question per chunk, template-filled on
 `ext`* ([amendment 1](AMENDMENT.md)). ⚠ **`informed`**, on one Claude-authored
 set of 90 (L11 d7). It is not a generalisation estimate (SR-RS d13).
 
@@ -121,5 +121,5 @@ table: NO DETECTED CHANGE.**
 - **B-245's second condition** (*doc2query's ceiling measured*) is **met**: a
   NO DETECTED CHANGE meets it by the bar. B-245 still needs a rank-contract
   corpus.
-- **No behaviour changes.** `fux enrich`, `self_retrieval_k` and every ranking
+- **No behaviour changes.** `foxx enrich`, `self_retrieval_k` and every ranking
   weight are untouched (rule 4).

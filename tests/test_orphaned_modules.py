@@ -2,8 +2,8 @@
 
 **W-87 P1's orphaned-module check.** Three modules were deleted by hand in two
 days for having no caller — `query/hybrid.py`, `query/fuse.py`,
-`embed/fuxvec.py` — **all three with passing tests the whole time**, which is
-exactly why none was noticed. *A tested module looks alive.* `fuxvec.py` had
+`embed/foxxvec.py` — **all three with passing tests the whole time**, which is
+exactly why none was noticed. *A tested module looks alive.* `foxxvec.py` had
 been dead since 2026-08-23 with a green suite; nothing would have caught the
 fourth.
 
@@ -26,12 +26,12 @@ until it is the answer.
 
 | root | where it is declared | why it is not statically imported |
 |---|---|---|
-| `fux.cli`, `fux.maintain.mergedriver` | `[project.scripts]` in `packages/*/pyproject.toml` (and the root's) | console scripts; git invokes the merge driver as a bare command |
-| `fux.__main__` | `python -m fux` | rung 4 of the invocation ladder in `AGENTS.md` |
-| every first-party decoder module | `constants.toml [plugins.packages.*] modules` | since W-289 phase 2 each lives in a `fux-decoder-*` package and is imported by NAME, only when declared (SR-PLUGINS P7) |
-| `fux.schemas` | `constants.toml` `[schema_files] package` | a data package: `schema.load` resolves it by name through `importlib.resources` (W-226) |
+| `foxx.cli`, `foxx.maintain.mergedriver` | `[project.scripts]` in `packages/*/pyproject.toml` (and the root's) | console scripts; git invokes the merge driver as a bare command |
+| `foxx.__main__` | `python -m foxx` | rung 4 of the invocation ladder in `AGENTS.md` |
+| every first-party decoder module | `constants.toml [plugins.packages.*] modules` | since W-289 phase 2 each lives in a `foxx-decoder-*` package and is imported by NAME, only when declared (SR-PLUGINS P7) |
+| `foxx.schemas` | `constants.toml` `[schema_files] package` | a data package: `schema.load` resolves it by name through `importlib.resources` (W-226) |
 | every verb module | `cli.VERBS` | `cli.py` is core and runs a verb by module NAME, so a missing layer is refused rather than imported (W-282) |
-| every `python -m fux.<module>` in `.github/workflows/*.yml` | the release and CI workflows | a build-time tool the release runs by module name — `fux.store.nodebundle`, which builds npm's bundle and, since W-292, is imported by nothing that ships |
+| every `python -m foxx.<module>` in `.github/workflows/*.yml` | the release and CI workflows | a build-time tool the release runs by module name — `foxx.store.nodebundle`, which builds npm's bundle and, since W-292, is imported by nothing that ships |
 
 **All four are read from the repository**, so adding a decoder or an entry
 point keeps the check honest with no edit here. The decoders are the case that
@@ -51,14 +51,14 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SRC = ROOT / "src" / "fux"
+SRC = ROOT / "src" / "foxx"
 #: W-289 phase 2: the decoder and extension packages are engine code built from
 #: this tree. Walked too, so the decoder SDK in `decode/ext/` — reached only from
 #: a decoder module now — is still seen as live, and a dead module in a package
 #: is still caught.
 PLUGIN_SRCS = sorted(
-    p for p in (ROOT / "packages").glob("fux-*/src") if not p.parent.name.startswith("fux-fetcher-")
-    and p.parent.name not in ("fux-core", "fux-reader", "fux-writer")
+    p for p in (ROOT / "packages").glob("foxx-*/src") if not p.parent.name.startswith("foxx-fetcher-")
+    and p.parent.name not in ("foxx-core", "foxx-reader", "foxx-writer")
 )
 
 #: module -> the reason it is reachable in a way this walk cannot see.
@@ -87,7 +87,7 @@ def _modules() -> dict[str, Path]:
 def _imports(path: Path, own: str) -> set[str]:
     """Every module name this file names, static or by `import_module`.
 
-    ⚠ **`import_module("literal")` is followed.** Half of fux's plane loading is
+    ⚠ **`import_module("literal")` is followed.** Half of foxx's plane loading is
     dynamic and a walk that ignored it would call every decoder dead — the
     check would be so loud on day one that someone would switch it off.
     """
@@ -141,8 +141,8 @@ def _edges(modules: dict[str, Path]) -> dict[str, set[str]]:
 
 
 def _console_scripts() -> set[str]:
-    """Every distribution's scripts — since W-282 `fux` is fux-core's and
-    `fux-merge-index` fux-writer's, and the root (fux-engine) declares none."""
+    """Every distribution's scripts — since W-282 `foxx` is foxx-core's and
+    `foxx-merge-index` foxx-writer's, and the root (foxx) declares none."""
     out: set[str] = set()
     for pyproject in [ROOT / "pyproject.toml", *sorted((ROOT / "packages").glob("*/pyproject.toml"))]:
         data = tomllib.loads(pyproject.read_text(encoding="utf-8"))
@@ -151,7 +151,7 @@ def _console_scripts() -> set[str]:
 
 
 def _builtin_decoders() -> set[str]:
-    """Read `[decoders] builtin` from `src/fux/constants.toml` rather than importing it.
+    """Read `[decoders] builtin` from `src/foxx/constants.toml` rather than importing it.
 
     Importing would be simpler and would also mean the check's own answer
     depended on import side effects. Since L12 (W-225) the list lives in the
@@ -160,14 +160,14 @@ def _builtin_decoders() -> set[str]:
     data = tomllib.loads((SRC / "constants.toml").read_text(encoding="utf-8"))
     names = data.get("decoders", {}).get("builtin")
     assert isinstance(names, list) and names, "constants.toml carries no [decoders] builtin list"
-    # W-289 phase 2: `fux_decoder_<subject>.<module>`, from the package table.
+    # W-289 phase 2: `foxx_decoder_<subject>.<module>`, from the package table.
     out = set()
     for dist, row in data["plugins"]["packages"].items():
         if row["kind"] == "decoder":
-            top = "fux_decoder_" + dist.removeprefix("fux-decoder-").replace("-", "_")
+            top = "foxx_decoder_" + dist.removeprefix("foxx-decoder-").replace("-", "_")
             out |= {f"{top}.{m}" for m in row["modules"]}
     assert {n.rsplit(".", 1)[1] for n in out} == set(names), "a builtin module no package carries"
-    # Importing `fux_decoder_x.y` runs `fux_decoder_x` first.
+    # Importing `foxx_decoder_x.y` runs `foxx_decoder_x` first.
     return out | {n.rsplit(".", 1)[0] for n in out}
 
 
@@ -189,27 +189,27 @@ def _verb_modules() -> set[str]:
         target = getattr(node, "target", None) or (node.targets[0] if isinstance(node, ast.Assign) else None)
         if getattr(target, "id", None) == "VERBS":
             names = {c.value for c in ast.walk(node.value)
-                     if isinstance(c, ast.Constant) and isinstance(c.value, str) and c.value.startswith("fux.")}
+                     if isinstance(c, ast.Constant) and isinstance(c.value, str) and c.value.startswith("foxx.")}
             assert names, "cli.VERBS names no module"
             return names
     raise AssertionError("cli.py carries no VERBS table")
 
 
 def _workflow_modules() -> set[str]:
-    """Every `python -m fux.<module>` a workflow runs (W-292). The release
-    builds npm's bundle with `python -m fux.store.nodebundle`; since no wheel
+    """Every `python -m foxx.<module>` a workflow runs (W-292). The release
+    builds npm's bundle with `python -m foxx.store.nodebundle`; since no wheel
     carries the bundle, nothing that ships imports the bundler, and the
     workflow is where its caller is declared."""
     import re
 
     found: set[str] = set()
     for workflow in sorted((ROOT / ".github" / "workflows").glob("*.yml")):
-        found |= set(re.findall(r"python3? -m (fux(?:\.\w+)+)", workflow.read_text(encoding="utf-8")))
+        found |= set(re.findall(r"python3? -m (foxx(?:\.\w+)+)", workflow.read_text(encoding="utf-8")))
     return found
 
 
 def _roots() -> set[str]:
-    return (_console_scripts() | {"fux.__main__"} | _builtin_decoders() | _schema_package()
+    return (_console_scripts() | {"foxx.__main__"} | _builtin_decoders() | _schema_package()
             | _verb_modules() | _workflow_modules())
 
 
@@ -252,7 +252,7 @@ def test_the_check_would_actually_catch_a_dead_module(tmp_path):
 
     ⚠ **The synthetic names are NOT the historical ones any more.**
     `query/fuse.py` came back on 2026-09-05 as W-109's rank-space RRF — a live
-    module with a real importer — so seeding a fake `fux.query.fuse` here made
+    module with a real importer — so seeding a fake `foxx.query.fuse` here made
     the self-check assert that a *reachable* module was an orphan, and it
     failed. The names below are deliberately unbuildable so this can never
     collide with a real module again; the pair the check is *about* is named in
@@ -262,10 +262,10 @@ def test_the_check_would_actually_catch_a_dead_module(tmp_path):
     edges = _edges(modules)
 
     # The historical pair's SHAPE, under names nothing can ever claim.
-    modules["fux.query.__orphan_a"] = tmp_path / "__orphan_a.py"
-    modules["fux.query.__orphan_b"] = tmp_path / "__orphan_b.py"
-    edges["fux.query.__orphan_a"] = {"fux.query.__orphan_b"}
-    edges["fux.query.__orphan_b"] = {"fux.query.__orphan_a"}
+    modules["foxx.query.__orphan_a"] = tmp_path / "__orphan_a.py"
+    modules["foxx.query.__orphan_b"] = tmp_path / "__orphan_b.py"
+    edges["foxx.query.__orphan_a"] = {"foxx.query.__orphan_b"}
+    edges["foxx.query.__orphan_b"] = {"foxx.query.__orphan_a"}
 
     seen: set[str] = set()
     stack = [r for r in _roots() if r in modules]
@@ -277,7 +277,7 @@ def test_the_check_would_actually_catch_a_dead_module(tmp_path):
         stack.extend(edges.get(node, ()))
 
     orphans = set(modules) - seen
-    assert orphans == {"fux.query.__orphan_a", "fux.query.__orphan_b"}, (
+    assert orphans == {"foxx.query.__orphan_a", "foxx.query.__orphan_b"}, (
         "the mutually-importing dead pair was not flagged — this is precisely "
         "the case a naive has-an-importer check misses"
     )
@@ -293,7 +293,7 @@ def test_a_module_kept_alive_only_by_its_own_tests_is_still_dead():
     for name, path in _modules().items():
         assert "tests" not in path.parts, f"{name} is not under src/"
 
-    assert all(root.startswith(("fux.", "fux_decoder_")) for root in _roots())
+    assert all(root.startswith(("foxx.", "foxx_decoder_")) for root in _roots())
     source = Path(__file__).read_text(encoding="utf-8")
     assert 'rglob("*.py")' in source and "SRC.rglob" in source, (
         "the module walk must be rooted at SRC; a walk that reached tests/ "

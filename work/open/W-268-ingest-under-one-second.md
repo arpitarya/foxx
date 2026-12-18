@@ -1,7 +1,7 @@
 ---
 type: Handoff
 name: W-268
-description: "Arpit's ask (2026-10-10): `fux ingest` of 10 000 documents in under one second, any language. Research done in Cowork the same night; the proposal is work/proposals/ingest-under-one-second.md. Arpit picks a shape — (a) incremental Python first, then a Rust core (recommended), (b) Rust now, (c) incremental only — and the chosen steps are filed as build items."
+description: "Arpit's ask (2026-10-10): `foxx ingest` of 10 000 documents in under one second, any language. Research done in Cowork the same night; the proposal is work/proposals/ingest-under-one-second.md. Arpit picks a shape — (a) incremental Python first, then a Rust core (recommended), (b) Rust now, (c) incremental only — and the chosen steps are filed as build items."
 item: W-268
 filed: 2026-10-10
 filed_by: "Arpit (Cowork, Opus 5.5)"

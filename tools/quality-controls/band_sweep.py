@@ -2,7 +2,7 @@
 """W-213 — the confidence band's operating point, swept as a REPLAY.
 
 **What this is.** [W-204 phase D](../../work/regression/2026-09-22-golden-final-score/FINAL-SCORE.md)
-measured what fux's abstention **costs** — 818 withholds of 2 992, 747 of them on
+measured what foxx's abstention **costs** — 818 withholds of 2 992, 747 of them on
 questions the key says were answerable — and measured no benefit at all. This
 tool prices the other half and decides whether `[confidence] separation_floor`
 moves, against the frozen bar in
@@ -15,7 +15,7 @@ that `weak` is a published signal and not a refusal, so `Confidence.answerable`
 is `band != none` from that day on. The sweep keeps the pre-W-214 rule in one
 named function, `withheld_under_the_separation_gate`, so **W-213's filed
 numbers remain reproducible from the captures that produced them** — and so
-that nothing here silently reports a separation abstention fux no longer makes.
+that nothing here silently reports a separation abstention foxx no longer makes.
 **Every number this tool prints describes the old semantics.**
 
 🔴 **The sweep is a replay, not seven runs.** `Confidence.band` is a **pure
@@ -26,7 +26,7 @@ confidence block per question, and `sweep` re-evaluates the band at each
 candidate floor by **constructing the engine's own `Confidence`** with a
 different floor.
 
-⚠ **It imports `fux.query.confidence` and `tools/golden-score/score.py` rather
+⚠ **It imports `foxx.query.confidence` and `tools/golden-score/score.py` rather
 than reimplementing either.** A second copy of the band policy, or of the
 evidence proxy, in a measurement tool is the restatement
 [SR-LAW-0](../../records/0002_LAW-0-authority.md) decision 1 forbids by its own
@@ -73,7 +73,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
-from fux.query.confidence import NONE, WEAK, Confidence  # noqa: E402
+from foxx.query.confidence import NONE, WEAK, Confidence  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -81,7 +81,7 @@ from verdict import ALPHA, FLOOR_OF_ALL_FLOORS, rule  # noqa: E402,F401
 
 
 RETIRED = ROOT / "work" / "golden" / "retired"
-RUNS = Path.home() / "my_programs" / "fux-lab" / "arms" / "runs"
+RUNS = Path.home() / "my_programs" / "foxx-lab" / "arms" / "runs"
 
 #: The ladder, smallest first. Named here rather than globbed so a missing rung
 #: is a refusal and not a quietly shorter run — SR-RS decision 24's rule.
@@ -123,7 +123,7 @@ def read_jsonl(path: Path) -> list[dict]:
 # --- capture -----------------------------------------------------------------
 
 def call(tree: Path, *args: str) -> tuple[dict | None, float]:
-    cmd = [sys.executable, "-m", "fux.cli", *args]
+    cmd = [sys.executable, "-m", "foxx.cli", *args]
     t0 = time.perf_counter()
     out = subprocess.run(cmd, cwd=tree, capture_output=True, text=True)
     ms = (time.perf_counter() - t0) * 1000.0
@@ -170,7 +170,7 @@ def capture_one(tree: Path, question: dict) -> dict:
 def capture(arm: str, out: Path, rungs: tuple[str, ...], sets: tuple[int, ...]) -> int:
     for rung in rungs:
         tree = RUNS / arm / rung
-        if not (tree / ".fux" / "index").is_dir():
+        if not (tree / ".foxx" / "index").is_dir():
             print(f"no index at {tree} — build it with arm_corpus.py first", file=sys.stderr)
             return 1
         dest = out / rung
@@ -225,7 +225,7 @@ def withheld_under_the_separation_gate(conf: Confidence) -> bool:
     than looking like an oversight.
 
     ⚠ **Anything computed through it describes the OLD semantics.** A report
-    built on it says so; it is not a measurement of what fux does today, and a
+    built on it says so; it is not a measurement of what foxx does today, and a
     new operating-point question needs a new instrument, not this one.
     """
     return conf.band in (NONE, WEAK)
@@ -366,7 +366,7 @@ def main(argv: list[str] | None = None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     cap = sub.add_parser("capture", help="run the ladder once, storing the full confidence block")
-    cap.add_argument("--arm", required=True, help="the arm tree under fux-lab/arms/runs/")
+    cap.add_argument("--arm", required=True, help="the arm tree under foxx-lab/arms/runs/")
     cap.add_argument("--out", type=Path, required=True)
     cap.add_argument("--rungs", default=",".join(RUNGS))
     cap.add_argument("--sets", default="1,2,3")

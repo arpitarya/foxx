@@ -1,13 +1,13 @@
 """L5's import fence, extended to the plugin packages (SR-PLUGINS P10, W-289).
 
-A fetcher package carries network code — `fux-fetcher-cdp` a WebSocket client —
-so it ships as its own distribution, and **fux executes one only when a URL line
+A fetcher package carries network code — `foxx-fetcher-cdp` a WebSocket client —
+so it ships as its own distribution, and **foxx executes one only when a URL line
 names it, on a fenced path.** Three things hold that:
 
-1. **No module under `src/fux/` imports a plugin package by name.** The one way
+1. **No module under `src/foxx/` imports a plugin package by name.** The one way
    in is `plugins.load`, with a computed name, after `plugins.verify` (P4/P7).
-2. **The offline paths never call `plugins.load`**: `fux ingest --no-fetch` —
-   what the git hooks run — and `fux doctor`, in a repository that DECLARES both
+2. **The offline paths never call `plugins.load`**: `foxx ingest --no-fetch` —
+   what the git hooks run — and `foxx doctor`, in a repository that DECLARES both
    fetchers and lists URL lines for them.
 3. **A declared package that has drifted is refused before a byte is fetched**
    (P4 / P13's half that phase 1 can hold): the fetch never runs.
@@ -20,15 +20,15 @@ from pathlib import Path
 
 import pytest
 
-from fux import __version__, plugins
-from fux import setup as setup_mod
-from fux.acquire import urlsrc
-from fux.cli import main
-from fux.errors import FuxError
+from foxx import __version__, plugins
+from foxx import setup as setup_mod
+from foxx.acquire import urlsrc
+from foxx.cli import main
+from foxx.errors import FoxxError
 from l12_fixtures import write_urls
 
-SRC = Path(__file__).resolve().parents[1] / "src" / "fux"
-PREFIXES = ("fux_decoder_", "fux_fetcher_", "fux_extension_")
+SRC = Path(__file__).resolve().parents[1] / "src" / "foxx"
+PREFIXES = ("foxx_decoder_", "foxx_fetcher_", "foxx_extension_")
 
 
 def test_no_engine_module_imports_a_plugin_package_by_name():
@@ -51,14 +51,14 @@ def repo(tmp_path: Path, monkeypatch) -> Path:
     (tmp_path / "docs").mkdir()
     (tmp_path / "docs" / "a.md").write_text("# A\n\nbody\n", encoding="utf-8")
     setup_mod.run(tmp_path, agents=False)
-    config = tmp_path / "fux.toml"
+    config = tmp_path / "foxx.toml"
     text = config.read_text(encoding="utf-8")
     if "[sources.url]\n" not in text:
         text = text.replace("[sources.url.config]", "[sources.url]\n\n[sources.url.config]", 1)
     config.write_text(text, encoding="utf-8")
     write_urls(tmp_path, "https://x.test/a fetch=http decoder=html\nhttps://x.test/b fetch=cdp decoder=html\n")
     plugins.reset()
-    rows = [plugins.pin(n) for n in ("fux-fetcher-http", "fux-fetcher-cdp", "fux-decoder-html", "fux-extension-table")]
+    rows = [plugins.pin(n) for n in ("foxx-fetcher-http", "foxx-fetcher-cdp", "foxx-decoder-html", "foxx-extension-table")]
     plugins.path(tmp_path).write_text(plugins.render(rows), encoding="utf-8")
     plugins.reset()
     monkeypatch.chdir(tmp_path)
@@ -84,7 +84,7 @@ def test_ingest_no_fetch_never_executes_a_fetcher_package(repo, monkeypatch):
 
 
 def test_doctor_never_executes_a_fetcher_package(repo, monkeypatch):
-    from fux import doctor
+    from foxx import doctor
 
     calls = _forbid_load(monkeypatch)
     checks = doctor.run(repo)
@@ -106,35 +106,35 @@ def test_a_url_line_reaches_its_declared_package_through_load(repo, monkeypatch)
     monkeypatch.setattr(plugins, "load", spy)
     module = urlsrc.load_fetcher(repo, urlsrc.fetcher_for("http"))
     assert callable(module.fetch)
-    assert seen == ["fux-fetcher-http"]
+    assert seen == ["foxx-fetcher-http"]
 
 
 def test_a_drifted_fetcher_package_is_refused_before_any_fetch(repo):
     """P4 / P13: a declared package at a different version is a hard error."""
     text = plugins.path(repo).read_text(encoding="utf-8")
-    cdp = f'name = "fux-fetcher-cdp"\nversion = "{__version__}"'
+    cdp = f'name = "foxx-fetcher-cdp"\nversion = "{__version__}"'
     assert cdp in text
     plugins.path(repo).write_text(
-        text.replace(cdp, 'name = "fux-fetcher-cdp"\nversion = "0.0.1"'), encoding="utf-8"
+        text.replace(cdp, 'name = "foxx-fetcher-cdp"\nversion = "0.0.1"'), encoding="utf-8"
     )
     plugins.reset()
-    with pytest.raises(FuxError, match=r"0\.0\.1.*pip install"):
+    with pytest.raises(FoxxError, match=r"0\.0\.1.*pip install"):
         urlsrc.load_fetcher(repo, urlsrc.fetcher_for("cdp"))
 
 
 def test_an_installed_but_undeclared_fetcher_package_is_never_loaded(repo):
-    """P3 / P13: `fux-fetcher-http` is installed here; undeclare it and the
+    """P3 / P13: `foxx-fetcher-http` is installed here; undeclare it and the
     line that names it fails with the package named, rather than running it."""
-    rows = [d for n, d in plugins.declared(repo).items() if n != "fux-fetcher-http"]
+    rows = [d for n, d in plugins.declared(repo).items() if n != "foxx-fetcher-http"]
     plugins.path(repo).write_text(plugins.render(rows), encoding="utf-8")
     plugins.reset()
-    with pytest.raises(FuxError, match="fux-fetcher-http"):
+    with pytest.raises(FoxxError, match="foxx-fetcher-http"):
         urlsrc.load_fetcher(repo, urlsrc.fetcher_for("http"))
 
 
 def test_a_consumer_file_overrides_the_declared_package(repo):
-    """P8: the file in `.fux/fetchers/` wins, and the package is not loaded."""
-    fetchers = repo / ".fux" / "fetchers"
+    """P8: the file in `.foxx/fetchers/` wins, and the package is not loaded."""
+    fetchers = repo / ".foxx" / "fetchers"
     fetchers.mkdir(parents=True, exist_ok=True)
     (fetchers / "http.py").write_text(
         "OVERRIDE = True\ndef fetch(url):\n    return b'<p>x</p>', 'text/html'\n", encoding="utf-8"

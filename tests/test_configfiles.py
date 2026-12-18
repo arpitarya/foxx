@@ -1,9 +1,9 @@
-"""W-295 -- the eight policy TOMLs live in `.fux/config/`.
+"""W-295 -- the eight policy TOMLs live in `.foxx/config/`.
 
-`fux setup` MOVES a file from the pre-move address (byte for byte, mode kept),
+`foxx setup` MOVES a file from the pre-move address (byte for byte, mode kept),
 refuses when a stem is at both, and every other verb stops loudly -- naming the
 new address -- when one is still at the old address. There is no fallback
-reader. [SR-DOTFUX](../records/0102_fux-directory.md) states the layout; this
+reader. [SR-DOTFOXX](../records/0102_foxx-directory.md) states the layout; this
 file holds the behaviour.
 """
 
@@ -14,23 +14,23 @@ import stat
 
 import pytest
 
-from fux import configfiles
-from fux.cli import main
-from fux.constants import fixed
-from fux.errors import FuxError
+from foxx import configfiles
+from foxx.cli import main
+from foxx.constants import fixed
+from foxx.errors import FoxxError
 from l12_fixtures import config_file
 
 NAMES = ("formats", "identifiers", "inspect", "output", "pii", "plugins", "refusals", "tune")
 
 
 def _old(root, name):
-    return root / ".fux" / f"{name}.toml"
+    return root / ".foxx" / f"{name}.toml"
 
 
 def _repo(tmp_path, *, names=NAMES):
-    """A repo as an older `fux setup` left it: every named file at `.fux/<name>.toml`."""
-    (tmp_path / ".fux").mkdir()
-    (tmp_path / "fux.toml").write_text("", encoding="utf-8")
+    """A repo as an older `foxx setup` left it: every named file at `.foxx/<name>.toml`."""
+    (tmp_path / ".foxx").mkdir()
+    (tmp_path / "foxx.toml").write_text("", encoding="utf-8")
     for name in names:
         _old(tmp_path, name).write_text(f"# {name} -- mine\n", encoding="utf-8")
     return tmp_path
@@ -71,7 +71,7 @@ def test_migrate_alone_is_a_pure_rename(tmp_path):
     _repo(tmp_path)
     before = {n: _old(tmp_path, n).read_bytes() for n in NAMES}
     moved = configfiles.migrate(tmp_path)
-    assert moved == [f".fux/config/{n}.toml" for n in NAMES]
+    assert moved == [f".foxx/config/{n}.toml" for n in NAMES]
     for name in NAMES:
         assert config_file(tmp_path, name).read_bytes() == before[name]
         assert not _old(tmp_path, name).exists()
@@ -81,10 +81,10 @@ def test_migrate_alone_is_a_pure_rename(tmp_path):
 def test_a_stem_at_both_addresses_refuses_naming_both_and_touches_neither(tmp_path):
     _repo(tmp_path, names=("pii", "tune"))
     config_file(tmp_path, "tune").write_text("# the new one\n", encoding="utf-8")
-    with pytest.raises(FuxError) as exc:
+    with pytest.raises(FoxxError) as exc:
         configfiles.migrate(tmp_path)
     text = str(exc.value)
-    assert ".fux/tune.toml" in text and ".fux/config/tune.toml" in text
+    assert ".foxx/tune.toml" in text and ".foxx/config/tune.toml" in text
     # all-or-nothing: `pii` (which had no clash) was NOT moved either
     assert _old(tmp_path, "pii").is_file()
     assert not config_file(tmp_path, "pii").exists()
@@ -98,7 +98,7 @@ def test_setup_on_a_clash_exits_nonzero_with_both_named(tmp_path, monkeypatch, c
     monkeypatch.chdir(tmp_path)
     assert main(["setup", "--no-agents"]) == 1
     err = capsys.readouterr().err
-    assert ".fux/tune.toml" in err and ".fux/config/tune.toml" in err
+    assert ".foxx/tune.toml" in err and ".foxx/config/tune.toml" in err
 
 
 def test_the_pii_hard_stop_says_it_moved_not_that_it_is_missing(tmp_path, monkeypatch, capsys):
@@ -107,8 +107,8 @@ def test_the_pii_hard_stop_says_it_moved_not_that_it_is_missing(tmp_path, monkey
     monkeypatch.chdir(tmp_path)
     assert main(["find", "anything"]) == 1
     err = capsys.readouterr().err
-    assert "`.fux/pii.toml` moved to `.fux/config/pii.toml`" in err
-    assert "run `fux setup`" in err
+    assert "`.foxx/pii.toml` moved to `.foxx/config/pii.toml`" in err
+    assert "run `foxx setup`" in err
     assert "missing" not in err
 
 
@@ -120,33 +120,33 @@ def test_every_verb_but_setup_refuses_a_file_at_the_old_address(tmp_path, monkey
     for verb in (["find", "x"], ["ingest"], ["ask", "x"]):
         assert main(verb) == 1
         err = capsys.readouterr().err
-        assert f"`.fux/{name}.toml` moved to `.fux/config/{name}.toml`" in err
-        assert "run `fux setup`" in err
+        assert f"`.foxx/{name}.toml` moved to `.foxx/config/{name}.toml`" in err
+        assert "run `foxx setup`" in err
 
 
 def test_the_library_gate_says_the_same_sentence(tmp_path):
-    import fux
+    import foxx
 
     _repo(tmp_path, names=("pii", "tune"))
-    with pytest.raises(FuxError, match=r"`\.fux/pii\.toml` moved to `\.fux/config/pii\.toml`"):
-        fux.open(tmp_path)
+    with pytest.raises(FoxxError, match=r"`\.foxx/pii\.toml` moved to `\.foxx/config/pii\.toml`"):
+        foxx.open(tmp_path)
 
 
 def test_doctor_runs_and_fails_the_new_row(tmp_path, monkeypatch):
-    from fux import doctor
+    from foxx import doctor
 
     _repo(tmp_path, names=("pii", "output"))
     monkeypatch.chdir(tmp_path)
     rows = {c.name: c for c in doctor.run(tmp_path)}
     row = rows["config files at the pre-W-295 address"]
     assert row.ok is False
-    assert "`.fux/pii.toml` moved to `.fux/config/pii.toml`" in row.detail
-    assert "`.fux/output.toml` moved to `.fux/config/output.toml`" in row.detail
-    assert "run `fux setup`" in row.detail
+    assert "`.foxx/pii.toml` moved to `.foxx/config/pii.toml`" in row.detail
+    assert "`.foxx/output.toml` moved to `.foxx/config/output.toml`" in row.detail
+    assert "run `foxx setup`" in row.detail
 
 
 def test_doctor_row_passes_once_migrated(tmp_path, monkeypatch):
-    from fux import doctor
+    from foxx import doctor
 
     _repo(tmp_path, names=("pii", "output"))
     configfiles.migrate(tmp_path)
@@ -156,24 +156,24 @@ def test_doctor_row_passes_once_migrated(tmp_path, monkeypatch):
 
 
 def test_doctor_fix_will_not_seed_a_second_copy_beside_an_unmoved_file(tmp_path):
-    from fux import setup
+    from foxx import setup
 
     _repo(tmp_path, names=("tune",))
-    with pytest.raises(FuxError, match="moved to"):
+    with pytest.raises(FoxxError, match="moved to"):
         setup.fill_missing(tmp_path)
     assert not config_file(tmp_path, "tune").exists()
 
 
-def test_no_source_joins_a_policy_file_onto_dot_fux_itself():
-    """L12: after W-295 no module spells `.fux/<name>.toml` or joins a bare name."""
+def test_no_source_joins_a_policy_file_onto_dot_foxx_itself():
+    """L12: after W-295 no module spells `.foxx/<name>.toml` or joins a bare name."""
     import re
     from pathlib import Path
 
     root = Path(__file__).resolve().parents[1]
     names = "|".join(NAMES)
-    spelled = re.compile(rf"\.fux/({names})\.toml|\"\.fux\", *\"({names})\.toml\"")
+    spelled = re.compile(rf"\.foxx/({names})\.toml|\"\.foxx\", *\"({names})\.toml\"")
     offenders = []
-    for base in ("src", "node/src", "node/fux.mjs"):
+    for base in ("src", "node/src", "node/foxx.mjs"):
         target = root / base
         files = [target] if target.is_file() else [
             p for p in target.rglob("*") if p.suffix in {".py", ".mjs"} and "__pycache__" not in p.parts

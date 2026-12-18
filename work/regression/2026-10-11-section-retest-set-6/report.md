@@ -54,13 +54,13 @@ STOP it is depends on the score, and only the decider reads it.
 | | |
 |---|---|
 | sequence | bar `9ab19fc6` (committed alone) → ladder gen 5 `04e717ba` → capture, 2026-10-11 |
-| engine | detached worktree at **`b4d961cd`**, own venv (`fux 3.0.0-alpha.11`), every arm. G0's before-capture: **`dca6aaa4`** (`main`), own worktree and venv |
+| engine | detached worktree at **`b4d961cd`**, own venv (`foxx 3.0.0-alpha.11`), every arm. G0's before-capture: **`dca6aaa4`** (`main`), own worktree and venv |
 | frozen hashes | `set-6-claude.jsonl`, `decide.py`, `g0.py`, `g3.py`, `latency.py` and W-236's `g1.py` re-hashed equal to §Freeze before the first arm |
-| source rung | `fux-lab/corpora/golden/rung-01000` (gen 5, head `cacc19cf`). **Not written to** |
+| source rung | `foxx-lab/corpora/golden/rung-01000` (gen 5, head `cacc19cf`). **Not written to** |
 | the base | `arms/runs/s6-base/rung-01000`, a `cp -a`; `doctor --fix` wrote **nothing** ([`evidence/doctor-fix.diff`](evidence/doctor-fix.diff) empty: the rung was built by this engine's template); `ingest --full` |
 | arm copies | `arms/runs/s6/sw-<λ>/rung-01000`; `diff -r` against the base shows **only** the `section_weight` line ([`evidence/arm-diff-sw-*.txt`](evidence/)) |
 | before-copy (G0) | `arms/runs/s6-pre/rung-01000`; `main`'s closed key set refuses `section_weight`, so its four comment lines and the key were removed ([`evidence/pre-section-tune.diff`](evidence/pre-section-tune.diff)); `ingest --full` (v7) |
-| harness | `golden_run.py --sets 6-claude --arm <arm> --engine-commit <commit> --fux <pinned>`, unchanged; 110 questions per arm, funnel gates on all 110. Driver: [`evidence/capture.sh`](evidence/capture.sh) |
+| harness | `golden_run.py --sets 6-claude --arm <arm> --engine-commit <commit> --foxx <pinned>`, unchanged; 110 questions per arm, funnel gates on all 110. Driver: [`evidence/capture.sh`](evidence/capture.sh) |
 | machine | shared; load average 1.8 at the start, 2.9 at latency |
 
 ## 2 · The gates
@@ -85,7 +85,7 @@ STOP it is depends on the score, and only the decider reads it.
 
 - **It reproduces.** Ten later calls of one fixed query: 410 / 413 ms against
   749 / 750 ms. Not part of the bar; it says the number is not the load.
-- **Both copies carry runtime section tables**; `fux build` re-run after the
+- **Both copies carry runtime section tables**; `foxx build` re-run after the
   measurement rebuilt identical accelerators. The decided arm ran the real
   query path.
 - **Where it goes:** one profiled call spends **0.38 s in

@@ -13,8 +13,8 @@ recorded expectation.
 
 from __future__ import annotations
 
-from fux.config import BM25FParams
-from fux.index.bm25f import Searcher, tokenize
+from foxx.config import BM25FParams
+from foxx.index.bm25f import Searcher, tokenize
 
 from pruning import arms, metrics
 from pruning.kl_select import build_collection_model

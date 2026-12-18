@@ -21,7 +21,7 @@ nothing and loosens nothing.
 
 ## The change
 
-W-300 makes `fux ask` and `fux_search` rank the repository **and** every pinned
+W-300 makes `foxx ask` and `foxx_search` rank the repository **and** every pinned
 index package under ONE `rank()` call, `df` / `n` / `total_flen` summed,
 `scope` = `repo` · `packages` · `all` (default `all`). With no pin, or at
 `scope = repo`, the engine is meant to be unchanged byte for byte.
@@ -67,7 +67,7 @@ shipped `tune.toml`, `identifiers.toml` and `output.toml`.
 
 | row | this run |
 |---|---|
-| **G** | **G0a** — a consumer with NO pin: `ask --json` (`build_ask(...).payload()`) and `fux_search` (`mcp._search`) byte-identical between this engine and the pre-W-300 engine (`main` @ `9688d479`), all 30 questions. **G0b** — the pinned consumer at `scope = repo` byte-identical to G0a's pre-W-300 output. **G0c** — this repository's own committed index (no pin): `ask --json` byte-identical between the two engines, all 30 questions. **G-Node** — the decided arm in Node equals Python: ids, `package` and order exactly, scores at `round(9)` (SR-NODE-SEARCH d1). Size bar: n/a — the change adds no committed byte |
+| **G** | **G0a** — a consumer with NO pin: `ask --json` (`build_ask(...).payload()`) and `foxx_search` (`mcp._search`) byte-identical between this engine and the pre-W-300 engine (`main` @ `9688d479`), all 30 questions. **G0b** — the pinned consumer at `scope = repo` byte-identical to G0a's pre-W-300 output. **G0c** — this repository's own committed index (no pin): `ask --json` byte-identical between the two engines, all 30 questions. **G-Node** — the decided arm in Node equals Python: ids, `package` and order exactly, scores at `round(9)` (SR-NODE-SEARCH d1). Size bar: n/a — the change adds no committed byte |
 | **C1 · helps** | slice = `slice = package` (16); endpoint **`hit@1`** — the expected document (id **and** package) ranked first, because a package answer that arrives below a repository document is still the reader's second read; paired against baseline by `tools/quality-controls/verdict.py::rule(b = wins, c = losses)`; holds when `outcome == "b"` |
 | **C2** | outside the slice (14 questions): `losses − wins ≤ max(2, floor(0.03 × 14)) = 2` |
 | **C3** | whole-set paired net on `hit@1` > 0 |

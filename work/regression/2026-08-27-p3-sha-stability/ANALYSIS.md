@@ -18,7 +18,7 @@ gated any more. Its two forks can be taken —
 - **Fork 3** — amend the four-function contract with `validate`. ⚠ **Cleared, not
   decided.** ADR-FETCHER decision 3's argument against anything that composes is
   independent of this measurement, and a fifth function is a design call.
-- **Fork 4** — where the validation token lives. `.fux/runtime/url-state.json`
+- **Fork 4** — where the validation token lives. `.foxx/runtime/url-state.json`
   costs L3 nothing, and W-87 already fixes the shape: **store `sha256(token)`,
   never the token**, so L5 is untouched.
 
@@ -26,7 +26,7 @@ gated any more. Its two forks can be taken —
 
 ## 2 · The spec omitted the variable that determines the answer
 
-**P3 says *"run `fux update` twice"* and names no interval.** The answer depends
+**P3 says *"run `foxx update` twice"* and names no interval.** The answer depends
 on it completely: seconds apart, a static corpus is trivially near-100 %; a week
 apart, the same corpus could be anything.
 

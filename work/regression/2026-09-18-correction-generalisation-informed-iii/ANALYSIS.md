@@ -10,7 +10,7 @@ timestamp: 2026-09-18T00:00:00Z
 
 ## 1. The result is compare doc (a), observed twice on different corpora
 
-[The compare doc](../../compare/fux-correct.compare.md) §1 chose (b) over (a) on
+[The compare doc](../../compare/foxx-correct.compare.md) §1 chose (b) over (a) on
 one argument:
 
 > (a) **yes, but brittle** — one phrasing fixed, the next still wrong.
@@ -20,7 +20,7 @@ one argument:
 crossing the endpoint.** That is (a), stated as a measurement.
 
 It now replicates. The [2026-09-18 informed run](../2026-09-18-correction-generalisation-informed/report.md)
-on fux's own `records/` + `docs/` found 0 of 60 paraphrases moving top-3 and 3 of
+on foxx's own `records/` + `docs/` found 0 of 60 paraphrases moving top-3 and 3 of
 60 rising at rank@20. This run used a **different corpus, different questions,
 different paraphrases, and a patched harness**, and landed in the same place.
 Two informed runs are not a blind arm, but they are no longer one anecdote.
@@ -71,7 +71,7 @@ not to a report.
 - **The tilt check was not run.** It requires golden answers and is Codex's by
   law [L11](../../../records/0012_LAW-11-sealed-answer-key.md). KEEP is a
   **conjunction**, so no KEEP is available from this run at any net.
-- **N = 11, not 12** — c-01 was refused by `fux correct` as a negative
+- **N = 11, not 12** — c-01 was refused by `foxx correct` as a negative
   correction. Reported at the N that ran; not topped up.
 - **One corpus, one domain.** `github/docs` is task-oriented product
   documentation with heavy near-duplicate structure. A corpus of decision records
@@ -79,7 +79,7 @@ not to a report.
 
 ## 5. What c-01's refusal is worth on its own
 
-`fux correct` **rejected** *"can I pull my paid feature usage automatically
+`foxx correct` **rejected** *"can I pull my paid feature usage automatically
 instead of downloading a csv"* as a negative correction — the *"instead of X"*
 clause read as *stop serving X*. The question is a perfectly natural thing for a
 person to type. **That is a real false positive in the negative-correction guard,

@@ -1,4 +1,4 @@
-"""W-262 #3 — `fux find --no-archived`, through both shipped CLIs.
+"""W-262 #3 — `foxx find --no-archived`, through both shipped CLIs.
 
 A REMOVE-only filter on the DECLARED `archived` fact ([SR-FIND](../records/0104_find.md)
 decision 7's shape), with the confidence band computed on the UNFILTERED ranking
@@ -17,12 +17,12 @@ from pathlib import Path
 import pytest
 from l12_fixtures import write_config
 
-NODE = Path(__file__).resolve().parents[1] / "node" / "fux.mjs"
+NODE = Path(__file__).resolve().parents[1] / "node" / "foxx.mjs"
 
 
 def _py(cwd: Path, *args: str) -> subprocess.CompletedProcess:
     return subprocess.run(
-        [sys.executable, "-m", "fux.cli", *args],
+        [sys.executable, "-m", "foxx.cli", *args],
         cwd=cwd, capture_output=True, text=True, encoding="utf-8", check=True,
     )
 
@@ -37,8 +37,8 @@ def _node(cwd: Path, *args: str) -> subprocess.CompletedProcess:
 @pytest.fixture()
 def repo(tmp_path: Path) -> Path:
     subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True, capture_output=True)
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
-    sources = tmp_path / ".fux" / "sources"
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
+    sources = tmp_path / ".foxx" / "sources"
     sources.mkdir(parents=True)
     write_dirs(tmp_path, "docs\nold archived=true\n")
     (config_file(tmp_path, "pii")).write_text("", encoding="utf-8")

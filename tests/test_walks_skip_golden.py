@@ -11,7 +11,7 @@ that walks from the root goes through `walk_lib`, which never enters it.
 2. **Behavioural:** `walk_lib` never scans `work/golden`, proved by a spy on
    `os.scandir`, which `os.walk` lists through.
 
-The same rule binds `fux ingest`; `tests/ingest/test_source_filters.py` holds it.
+The same rule binds `foxx ingest`; `tests/ingest/test_source_filters.py` holds it.
 """
 
 from __future__ import annotations

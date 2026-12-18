@@ -1,7 +1,7 @@
 ---
 type: Report
 name: 2026-08-24-crossarch-drift-and-declared-supersession
-description: "Two experiments on one question: can fux fix q015? Route 4 measured onnxruntime's cross-architecture drift and CONFIRMED veto 1 condition 2. Route 2 declared the supersession offline and RECOVERED q015 in both blind arms, without touching condition 2."
+description: "Two experiments on one question: can foxx fix q015? Route 4 measured onnxruntime's cross-architecture drift and CONFIRMED veto 1 condition 2. Route 2 declared the supersession offline and RECOVERED q015 in both blind arms, without touching condition 2."
 timestamp: 2026-08-24T00:00:00Z
 ---
 
@@ -47,7 +47,7 @@ chose).
 | max relative delta | **7.726e-03** |
 | max ULPs | 81 920 |
 
-**What it means for fux.** `rank()` sorts on `round(score, 9)`. The drift on a
+**What it means for foxx.** `rank()` sorts on `round(score, 9)`. The drift on a
 score of order 1 is **~1.9e-06 — about two thousand times the rounding.** Two
 passages within that of each other reorder by architecture. And this is **one
 block**; a six-layer cross-encoder compounds it.

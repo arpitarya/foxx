@@ -1,8 +1,8 @@
 /**
  * The graph stage of `ask` — two tiers, one walk (W-161). Python's
- * `src/fux/query/compose.py`, twin for twin.
+ * `src/foxx/query/compose.py`, twin for twin.
  *
- * `fux ask` is the composition SR-ASK names:
+ * `foxx ask` is the composition SR-ASK names:
  *
  *     lexical ─► graph ─► split ─► confidence ─► refer
  *
@@ -13,7 +13,7 @@
  * not retrieve at all, labelled `related` and never counted as an answer).
  *
  * 🔴 **Where this reader legitimately differs from Python, and why.**
- * Python's `compose.py` reads the derived `.fux/runtime/graph.json` and has no
+ * Python's `compose.py` reads the derived `.foxx/runtime/graph.json` and has no
  * tier when that file is absent or stale. **Node reads the same file when it is
  * fresh and rebuilds the plane in memory from the committed records when it is
  * not** (`graph/plane.mjs::planeFor`) — SR-NODE-SEARCH decision 9, which ruled
@@ -36,7 +36,7 @@
  * Node transcription defect. Nothing was wrong with either reader. The ladder
  * rungs were built; this repo was not, and the sentence generalised from the
  * corpus that happened to be fine to the one that was not. `node-arm.yml` runs
- * `fux build` before both arms now, and a STALE plane counts as absent, which is
+ * `foxx build` before both arms now, and a STALE plane counts as absent, which is
  * why the adversarial step rebuilds too.
  *
  * ⚠ **And the rebuild is not free.** It reads every committed record, which is
@@ -64,7 +64,7 @@ import { cmpCodePoints, pyRound9 } from "../compat/pyfloat.mjs";
  * **A different shape from a result on purpose.** A `related` document has no
  * BM25F score — that is the definition of the tier — so a shape carrying a
  * `score` would have to put something in it, and every candidate for that
- * something is a claim fux cannot make. The walk's PPR `mass` is reported under
+ * something is a claim foxx cannot make. The walk's PPR `mass` is reported under
  * its own name, and it is not comparable with a `score`.
  */
 export class Related {
@@ -99,7 +99,7 @@ export function tiers(root, query, ordered, top, tune, { wantRelated, shards = n
     // Every committed record, not the candidates: edges live on the documents
     // that declare them, and a candidate set is by definition a subset that
     // shares the query's vocabulary — exactly the wrong subset for finding what
-    // the vocabulary missed. Read from a fresh `graph.json`, which `fux build`
+    // the vocabulary missed. Read from a fresh `graph.json`, which `foxx build`
     // derived from those same records, or rebuilt from them (W-259).
     plane = planeFor(root, shards);
   } catch {
@@ -108,13 +108,13 @@ export function tiers(root, query, ordered, top, tune, { wantRelated, shards = n
 
   const seeds = ordered.slice(0, tune.seedDepth).map((r) => r.id);
   // 🔴 **`ppr`, not `expand` — and the difference is the whole correctness of
-  // arm A.** `expand()` drops the seeds, because `fux graph`'s question is
+  // arm A.** `expand()` drops the seeds, because `foxx graph`'s question is
   // *what is AROUND these documents*; arm A's question is *how should these
   // documents be ordered*. A rank list the seeds cannot appear in gives every
   // seed a lexical contribution alone while every walked non-seed gets a
   // lexical contribution PLUS a PPR one — at `k = 60` that is `1/61 = 0.01639`
   // against `1/67 + 1/61 = 0.03132`, so every neighbour outranks every seed on
-  // every query. See the Python twin: measured on fux's own repository, it
+  // every query. See the Python twin: measured on foxx's own repository, it
   // turned `ask --top 3` into the documents the words ranked 6th, 7th and 9th.
   const walkedAll = ppr(plane.graph, seeds, {
     damping: tune.damping,
@@ -127,7 +127,7 @@ export function tiers(root, query, ordered, top, tune, { wantRelated, shards = n
   if (walkedAll.size === 0) return { results: ordered.slice(0, top), related: [] };
 
   // `(-score, id)` — `expand()`'s own key, so the Tier B list below is the list
-  // `fux graph --seed <these ids>` prints, and `cmpCodePoints` because JS `<`
+  // `foxx graph --seed <these ids>` prints, and `cmpCodePoints` because JS `<`
   // on strings is UTF-16 (W-107 hazard H1).
   const ranked = [...walkedAll].sort(
     (a, b) => (a[1] !== b[1] ? (a[1] > b[1] ? -1 : 1) : cmpCodePoints(a[0], b[0])),

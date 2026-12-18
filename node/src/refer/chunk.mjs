@@ -1,5 +1,5 @@
 /** Passages, derived from the document's own heading DEPTH.
- *  Twin of `src/fux/text/chunk.py`.
+ *  Twin of `src/foxx/text/chunk.py`.
  *
  * **There is no strategy parameter and no CHUNK to declare.** What a passage
  * is — a table row, a slide, a prose section, the whole file — falls out of
@@ -22,7 +22,7 @@ const MIN_TABLE_LINES = fixed("markdown", "min_table_lines");
 // W-287 B5 — the header pairs that make a two-column table a RECORD.
 const RECORD_HEADERS = new Set(fixed("tables", "record_headers").map((pair) => JSON.stringify(pair)));
 
-//: The three passage bounds are `.fux/config/tune.toml [refer]`'s and arrive from the
+//: The three passage bounds are `.foxx/config/tune.toml [refer]`'s and arrive from the
 //: caller's `Tune` (L12). Why each is what the template ships — one row per
 //: passage took hit@1 from 0.229 to 0.875 (2026-09-06) — lives beside its key.
 
@@ -328,7 +328,7 @@ function pieces(text, maxPassageBytes, tableRowsPerPassage) {
 }
 
 /** Lines in a leading YAML frontmatter block (both `---` fences included), or 0.
- *  Twin of `fux.frontmatter.parse`'s boundary rule — the opening fence on line
+ *  Twin of `foxx.frontmatter.parse`'s boundary rule — the opening fence on line
  *  1 and the first later fence close it; no closing fence means no block. Node
  *  needs only WHERE the block ends, never its meta. */
 function frontmatterLines(lines) {

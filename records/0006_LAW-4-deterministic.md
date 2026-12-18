@@ -10,7 +10,7 @@ feature: the rationale, history and reopen-trigger of L4
 owns: []
 laws: [L4]
 timestamp: 2026-08-18T00:00:00Z
-content_sha: cce0d13a33c0f7623f75272d748480586cac69b6aaa057f31de2f638f953018a
+content_sha: 35fd085b3a7510524be7552c46336df4e0108e5f10ef55305ba2a80b1bfab4a6
 ---
 
 # SR-LAW-4 — L4 — deterministic; no model in the maintenance path
@@ -26,7 +26,7 @@ content_sha: cce0d13a33c0f7623f75272d748480586cac69b6aaa057f31de2f638f953018a
 > [SR-LAW-0](0002_LAW-0-authority.md) decisions 1 and 5, on Arpit's ruling of
 > 2026-09-06. ⚠ **`CLAUDE.md` is not the source any more**; amend the law here.
 
-**The one-line case.** If two people run `fux ingest` on the same commit and get different bytes, every other guarantee fux makes is a coincidence.
+**The one-line case.** If two people run `foxx ingest` on the same commit and get different bytes, every other guarantee foxx makes is a coincidence.
 
 **The handle:** *Deterministic — no model in the maintenance path* — the one-line form from [SR-LAWS](0001_LAWS.md)'s
 table. ⚠ **A handle is not the law**; read the law in §2 below.
@@ -41,11 +41,11 @@ table. ⚠ **A handle is not the law**; read the law in §2 below.
 - floats in the committed plane — *not byte-reproducible across platforms*
 - **a model call, at any point in maintenance** — not to summarize, not to pick better terms, not once
 
-**Where a model IS legal.** `fux enrich` is **its own command**, run deliberately, whose output is **pinned to `.fux/enrich/` and then ingested deterministically**. That boundary is the entire reason L4 survives contact with enrichment: the model's output becomes an input, committed and reviewable, before ingest ever sees it.
+**Where a model IS legal.** `foxx enrich` is **its own command**, run deliberately, whose output is **pinned to `.foxx/enrich/` and then ingested deterministically**. That boundary is the entire reason L4 survives contact with enrichment: the model's output becomes an input, committed and reviewable, before ingest ever sees it.
 
 ### ⚠ Since 2026-09-06, this law stands alone
 
-Two laws used to stand between fux and an embedding model: [L2](0004_LAW-2-zero-cost.md) made one uninstallable, L4 kept it off the maintenance path. **L2's amendment removed the first.** L4 still holds the maintenance path — but it says nothing about *query* time, and a query-time model is now held off only by [SR-RERANK](0138_rerank.md)'s cross-machine determinism refusal, which is a decision rather than a law.
+Two laws used to stand between foxx and an embedding model: [L2](0004_LAW-2-zero-cost.md) made one uninstallable, L4 kept it off the maintenance path. **L2's amendment removed the first.** L4 still holds the maintenance path — but it says nothing about *query* time, and a query-time model is now held off only by [SR-RERANK](0138_rerank.md)'s cross-machine determinism refusal, which is a decision rather than a law.
 
 **Diagram — Mermaid and its ASCII twin. Update both, always, together.**
 
@@ -125,15 +125,15 @@ on 2026-09-06 at Arpit's ruling.
 
 **2. No model call on the maintenance path — no exceptions, no *"just for this format"*.** The prohibition is on the *path*, not on the *quality* of the model.
 
-**3. Enrichment is a separate command whose output is pinned and then ingested.** Enrichment never runs inside `fux ingest`. That boundary is what keeps this law true, and it is why `inferred` was retired as a mode name — `INFERRED` is the edge grade for model-derived, and the collision was the point.
+**3. Enrichment is a separate command whose output is pinned and then ingested.** Enrichment never runs inside `foxx ingest`. That boundary is what keeps this law true, and it is why `inferred` was retired as a mode name — `INFERRED` is the edge grade for model-derived, and the collision was the point.
 
 **4. Completion order never reaches a committed byte.** Threading is legal because `fetch_all` ends with a sort. **Sequential fetching was never what made the index deterministic — the trailing sort is.**
 
 ### Consequences
 
-- **The default is tested end to end, and `doctor` names the opt-ins** (W-246, 2026-10-04): a fetcher file with no `MAX_PARALLEL` runs one URL at a time (`tests/ingest/test_url_parallel.py`), and the `url sources` row of `fux doctor` lists every `.fux/fetchers/*.py` declaring `MAX_PARALLEL` above 1, read with `ast` and never imported.
+- **The default is tested end to end, and `doctor` names the opt-ins** (W-246, 2026-10-04): a fetcher file with no `MAX_PARALLEL` runs one URL at a time (`tests/ingest/test_url_parallel.py`), and the `url sources` row of `foxx doctor` lists every `.foxx/fetchers/*.py` declaring `MAX_PARALLEL` above 1, read with `ast` and never imported.
 - **Easier:** review. A reviewer diffs the index and sees exactly what changed.
-- **Easier:** the compliance story — reproducibility is a regulatory word, and fux gets it for free.
+- **Easier:** the compliance story — reproducibility is a regulatory word, and foxx gets it for free.
 - **Harder:** every ranking improvement must be arithmetic somebody can read, not a model somebody trusts.
 - ⚠ **Since L2's amendment, a third-party dependency on the ingest path can break this law silently.** A parser upgrade changes extracted text, which changes `terms`, which changes the root hash. **Pinning is what holds L4 now**, and the differential harness cannot see it because it runs on one machine.
 - ⚠ **The laws do not protect against a non-reentrant fetcher** producing plausible documents attributed to the wrong URLs. The bytes stay identical run to run and every determinism check passes. The defence is a declared `MAX_PARALLEL`, not a law.
@@ -156,12 +156,12 @@ on 2026-09-06 at Arpit's ruling.
 
 **Reopen if** two machines produce different root hashes from the same sources at the same commit.
 
-**Also reopen if** anything proposes a model call inside `fux ingest`, or an unpinned dependency on the maintenance path — the second is the new failure mode L2's amendment created and this law now carries alone.
+**Also reopen if** anything proposes a model call inside `foxx ingest`, or an unpinned dependency on the maintenance path — the second is the new failure mode L2's amendment created and this law now carries alone.
 
 **How to check it:**
 
 ```bash
 uv run python tools/differential/run.py     # scan is the oracle; the two paths agree byte-for-byte
-grep -rn "import random\|time.time()\|datetime.now" src/fux/ingest/
+grep -rn "import random\|time.time()\|datetime.now" src/foxx/ingest/
 # expect: no output on the maintenance path
 ```

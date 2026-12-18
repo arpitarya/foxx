@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Run fux-lab's UNMODIFIED `build_golden_rung.py` against a clean fux worktree.
+"""Run foxx-lab's UNMODIFIED `build_golden_rung.py` against a clean foxx worktree.
 
 TEMPLATE (W-281): copy this directory into the next ladder run's `evidence/`.
 It is generation 6's driver plus ONE change, **change 3 (W-281 DoD 1): every
 `git commit` the builder runs gets `-c commit.gpgsign=false`.** A rung is lab
 data and is never pushed; signing blocked on gpg for 12 h on 2026-10-13
-(rung-10000: 43 690 s against rung-05000's 508 s). fux-lab's builder is untouched.
+(rung-10000: 43 690 s against rung-05000's 508 s). foxx-lab's builder is untouched.
 
 Generation 6's docstring follows.
 
@@ -33,13 +33,13 @@ from pathlib import Path
 wt, rung, count = Path(sys.argv[1]).resolve(), sys.argv[2], sys.argv[3]
 sys.path.insert(0, str(wt / "tools" / "golden-history"))
 import replay  # noqa: E402,F401 — cached first, so the builder's own import gets the worktree's
-sys.path.insert(0, str(Path.home() / "my_programs/fux-lab/shared/generate"))
+sys.path.insert(0, str(Path.home() / "my_programs/foxx-lab/shared/generate"))
 import build_golden_rung as b  # noqa: E402
 
-b.FUX_REPO = wt
+b.FOXX_REPO = wt
 b.GOLDEN = wt / "work" / "golden"
 b.LADDER = b.GOLDEN / "ladder"
-b.FUX = wt / ".venv" / "bin" / "fux"
+b.FOXX = wt / ".venv" / "bin" / "foxx"
 assert Path(b.replay.__file__).resolve().is_relative_to(wt), b.replay.__file__
 
 _run = b.run
@@ -53,8 +53,8 @@ GEN4 = Path(__file__).resolve().parent / "make_golden_ext_gen4.py"
 def run(cmd, cwd, env=None, check=True, capture=True):
     if len(cmd) > 1 and cmd[1].endswith("/make_golden_ext.py"):
         cmd = [cmd[0], str(GEN4)] + cmd[2:]  # change 2: pair-ordered authored docs
-    if cmd[:3] == ["git", "add", "-A"] and cmd[-1] == ".fux":
-        dirs = Path(cwd) / ".fux" / "sources" / "dirs"
+    if cmd[:3] == ["git", "add", "-A"] and cmd[-1] == ".foxx":
+        dirs = Path(cwd) / ".foxx" / "sources" / "dirs"
         text = dirs.read_text(encoding="utf-8")
         if ARCHIVE_LINE in text and not (Path(cwd) / "ext" / "archive").is_dir():
             dirs.write_text(text.replace(ARCHIVE_LINE, ""), encoding="utf-8")

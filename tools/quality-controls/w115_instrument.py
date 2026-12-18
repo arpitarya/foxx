@@ -8,15 +8,15 @@ W-115 shipped four changes and has been **unmeasured for quality** since
 
 | corpus | grades? | headroom? |
 |---|---|---|
-| fux-playground | yes | none — the arms produce a byte-identical index |
-| fux's own repo | no goldens | yes — 304 of 954 documents moved |
+| foxx-playground | yes | none — the arms produce a byte-identical index |
+| foxx's own repo | no goldens | yes — 304 of 954 documents moved |
 | the golden ladder | yes (phase 5) | none — **0 of 994** |
 
 🔴 **The ladder run's diagnosis was `the ladder carries .md, .txt, .yaml, .eml
 and .html — not one of the formats W-115 touches`. That sentence is wrong, and
 this tool exists because re-deriving it changed the fix.**
 
-`git diff 94231b2 676e973 -- src/fux/ingest/extract.py` says the opposite:
+`git diff 94231b2 676e973 -- src/foxx/ingest/extract.py` says the opposite:
 `.rst`, `.adoc` and `.org` already had their own regexes **before** W-115 and
 were **not changed by it**. What W-115 changed for ranking is:
 
@@ -93,7 +93,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PY = ROOT / ".venv" / "bin" / "python"
-FUX = ROOT / ".venv" / "bin" / "fux"
+FOXX = ROOT / ".venv" / "bin" / "foxx"
 
 sys.path.insert(0, str(ROOT / "tools" / "quality-controls"))
 from verdict import FLOOR_OF_ALL_FLOORS, line as vline, rule as vrule  # noqa: E402
@@ -140,28 +140,28 @@ FILLER_TOPICS = [
 
 
 def scaffold(dest: Path, types: list[str]) -> None:
-    """Let `fux setup` write the repo, then declare the corpus.
+    """Let `foxx setup` write the repo, then declare the corpus.
 
-    ⚠ **Hand-writing `fux.toml` was wrong and failed loudly, which is the point.**
+    ⚠ **Hand-writing `foxx.toml` was wrong and failed loudly, which is the point.**
     `[sources] dirs` stopped being a TOML key when SR-DIR-LIST landed, and a
     generator carrying its own copy of the config shape is a second source of
-    truth that drifts silently. `fux setup` is the one that cannot.
+    truth that drifts silently. `foxx setup` is the one that cannot.
     """
     # 🔴 `git init` FIRST, and it is not optional. The repo root is resolved by
-    # walking up, and `~/my_programs/fux-lab/` carries its own `fux.toml` — so
-    # without a root here `fux setup` silently adopts the LAB as the repo and
+    # walking up, and `~/my_programs/foxx-lab/` carries its own `foxx.toml` — so
+    # without a root here `foxx setup` silently adopts the LAB as the repo and
     # writes nothing in the corpus. It exits 0 while doing it.
     subprocess.run(["git", "init", "-q"], cwd=str(dest), check=True)
-    r = subprocess.run([str(FUX), "setup", "--no-agents"], cwd=str(dest),
+    r = subprocess.run([str(FOXX), "setup", "--no-agents"], cwd=str(dest),
                        text=True, capture_output=True, check=False)
     if r.returncode != 0:
         sys.stderr.write(r.stdout + r.stderr)
-        raise SystemExit("fux setup failed")
-    (dest / ".fux" / "sources" / "dirs").write_text(
+        raise SystemExit("foxx setup failed")
+    (dest / ".foxx" / "sources" / "dirs").write_text(
         "# The generated corpus. Declared, never derived (SR-DIR-LIST).\ndocs\n",
         encoding="utf-8")
     # ⚠ **No types file is written, and the argument is kept only to document
-    # that.** The list moved to `.fux/formats.toml` (SR-TYPES decision 12) and
+    # that.** The list moved to `.foxx/formats.toml` (SR-TYPES decision 12) and
     # `setup` writes the built-in default there — which already admits every
     # format these corpora use. A second list here is refused by name, which is
     # how this was found rather than guessed at.
@@ -339,7 +339,7 @@ def cmd_gen(a) -> int:
 #: they can never disagree about what "old" means.
 #:
 #: ⚠ **`_label` has to be patched on FOUR modules, not one.** `yaml`, `jsonl`
-#: and `xml` each do `from fux_decoder_json.json import _label`, so each holds its own
+#: and `xml` each do `from foxx_decoder_json.json import _label`, so each holds its own
 #: reference and rebinding `json._label` alone leaves three decoders on the
 #: shipped behaviour. The first selftest did exactly that and reported 30 of 60
 #: decoys separable — which is what a selftest is for.
@@ -350,11 +350,11 @@ _OLD_MD = _re.compile(r"^(#{1,6})\s+(?P<text>.+?)\s*$", _re.MULTILINE)
 
 
 def patch_old():
-    import fux_decoder_json.json as _J
-    import fux_decoder_json.jsonl as _JL
-    import fux_decoder_xml.xml as _XM
-    import fux_decoder_config.yaml as _YA
-    import fux.ingest.extract as _E
+    import foxx_decoder_json.json as _J
+    import foxx_decoder_json.jsonl as _JL
+    import foxx_decoder_xml.xml as _XM
+    import foxx_decoder_config.yaml as _YA
+    import foxx.ingest.extract as _E
 
     def _old_headings_and_body(rel_path, body):
         g = _E._grammar(rel_path) or _OLD_MD
@@ -379,13 +379,13 @@ arm, root, probes_path, out_path = sys.argv[1], sys.argv[2], sys.argv[3], sys.ar
 if arm == "old":
     patch_old()
 
-from fux.cli import main
+from foxx.cli import main
 
-sys.argv = ["fux", "ingest", "--full"]
+sys.argv = ["foxx", "ingest", "--full"]
 rc = main()
 if rc != 0:
     raise SystemExit(f"ingest failed in arm {arm}: rc={rc}")
-sys.argv = ["fux", "build"]
+sys.argv = ["foxx", "build"]
 rc = main()
 if rc != 0:
     raise SystemExit(f"build failed in arm {arm}: rc={rc}")
@@ -397,7 +397,7 @@ for line in Path(probes_path).read_text().splitlines():
         continue
     p = json.loads(line)
     buf = io.StringIO()
-    sys.argv = ["fux", "ask", p["query"], "--json", "--top", "5"]
+    sys.argv = ["foxx", "ask", p["query"], "--json", "--top", "5"]
     with contextlib.redirect_stdout(buf):
         rc = main()
     try:
@@ -455,8 +455,8 @@ arm, corpus = sys.argv[1], Path(sys.argv[2])
 if arm == "old":
     patch_old()
 
-import fux.ingest.extract as E
-from fux.ingest.parse import parse_document
+import foxx.ingest.extract as E
+from foxx.ingest.parse import parse_document
 
 out = {}
 for rel in json.loads(sys.argv[3]):

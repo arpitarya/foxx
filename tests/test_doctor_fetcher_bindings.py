@@ -1,7 +1,7 @@
-"""`fux doctor`'s `fetcher bindings` row — the price of an open `fetch=` set.
+"""`foxx doctor`'s `fetcher bindings` row — the price of an open `fetch=` set.
 
 **W-178.** `fetch=` is a typed attribute validated by name shape, so a consumer
-drops `.fux/fetchers/glassbox.py` in and writes `fetch=glassbox`. The price is
+drops `.foxx/fetchers/glassbox.py` in and writes `fetch=glassbox`. The price is
 that a **typo parses**: `fetch=glasbox` is a perfectly legal line naming a file
 nobody wrote, where the old enum would have refused it at read time.
 
@@ -15,16 +15,16 @@ from __future__ import annotations
 
 import pytest
 
-from fux.doctor import _fetcher_bindings
+from foxx.doctor import _fetcher_bindings
 from l12_fixtures import write_config, write_urls
 
 
 def _repo(tmp_path, *, urls: str, fetchers=("http",)):
-    (tmp_path / "fux.toml").write_text("[sources]\n[sources.url]\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[sources]\n[sources.url]\n", encoding="utf-8")
     write_config(tmp_path)  # every other key from the template (SR-LAW-12)
-    (tmp_path / ".fux" / "sources").mkdir(parents=True)
+    (tmp_path / ".foxx" / "sources").mkdir(parents=True)
     write_urls(tmp_path, urls)
-    d = tmp_path / ".fux" / "fetchers"
+    d = tmp_path / ".foxx" / "fetchers"
     d.mkdir(parents=True)
     for stem in fetchers:
         (d / f"{stem}.py").write_text("def fetch(url):\n    return ''\n", encoding="utf-8")
@@ -38,7 +38,7 @@ def test_a_name_with_a_file_passes(tmp_path):
 
 
 def test_a_custom_name_with_a_file_passes(tmp_path):
-    """The whole point of W-178, seen from `doctor`: a name fux never shipped."""
+    """The whole point of W-178, seen from `doctor`: a name foxx never shipped."""
     repo = _repo(
         tmp_path, urls="https://x.test/a fetch=glassbox decoder=prose\n", fetchers=("http", "glassbox")
     )
@@ -71,12 +71,12 @@ def test_it_reads_the_list_not_the_index(tmp_path):
     moment somebody can still fix it cheaply. There is no index here at all.
     """
     repo = _repo(tmp_path, urls="https://x.test/a fetch=glasbox decoder=prose\n")
-    assert not (repo / ".fux" / "index").exists()
+    assert not (repo / ".foxx" / "index").exists()
     assert not _fetcher_bindings(repo).ok
 
 
 def test_no_url_source_is_not_a_finding(tmp_path):
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
     write_config(tmp_path)  # loads, and still has no `[sources.url]`
     assert _fetcher_bindings(tmp_path).ok
 
@@ -85,7 +85,7 @@ def test_it_never_imports_a_fetcher(tmp_path, monkeypatch):
     """🔴 **The reason the grammar checks shape and `doctor` checks existence.**
 
     Importing a fetcher runs module-level consumer code that may `connect()` to
-    a browser. `fux doctor` is the command somebody runs when something is
+    a browser. `foxx doctor` is the command somebody runs when something is
     already wrong; it may not be the command that executes their fetcher — and
     it is offline by contract (SR-LAW-5 decision 4).
     """
@@ -94,7 +94,7 @@ def test_it_never_imports_a_fetcher(tmp_path, monkeypatch):
     repo = _repo(
         tmp_path, urls="https://x.test/a fetch=glassbox decoder=prose\n", fetchers=("http", "glassbox")
     )
-    (repo / ".fux" / "fetchers" / "glassbox.py").write_text(
+    (repo / ".foxx" / "fetchers" / "glassbox.py").write_text(
         'raise AssertionError("doctor imported a fetcher")\n', encoding="utf-8"
     )
 

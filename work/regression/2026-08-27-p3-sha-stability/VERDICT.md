@@ -29,7 +29,7 @@ the gate clears; **whether to spend a fifth function on the contract is still a
 design call**, and ADR-FETCHER decision 3's argument against composition is
 untouched by this number.
 
-⚠ **It does not license a sweep-interval claim.** The spec says *"run `fux
+⚠ **It does not license a sweep-interval claim.** The spec says *"run `foxx
 update` twice"* and **names no interval**. These runs are **12 seconds** apart.
 
 - At that interval the measurement is about **server-side determinism** — does a

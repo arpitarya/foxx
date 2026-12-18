@@ -64,8 +64,8 @@ the defect this ordering exists to make visible.*
   — Arpit's direction (2026-10-26): the whole ingest path runs in Rust, built
   incremental from the start (reverses W-268's S1); on ruling, Python's ingest
   stays as the fallback (P1 kept).
-  One PyO3 module in a new `fux-native` platform-wheel distribution, incremental
-  from day one, Python decoders called back (JSON ported — ~39 % of fux's own
+  One PyO3 module in a new `foxx-native` platform-wheel distribution, incremental
+  from day one, Python decoders called back (JSON ported — ~39 % of foxx's own
   corpus). Names a blocker no earlier doc did: the shipped `pii.toml` uses
   look-around and back-references Rust's `regex` cannot compile. Eight forks
   R1–R8. **Graduated 2026-10-26** into [the compare doc](../compare/rust-ingest-core.compare.md) —
@@ -87,7 +87,7 @@ the defect this ordering exists to make visible.*
 
 * [Index stores — git today, a database tomorrow](index-stores.md) — Arpit's
   ask (2026-10-04, clarified 2026-10-05): the index is in git now; in future it
-  may live in a database **outside any repository**, with fux's writer and
+  may live in a database **outside any repository**, with foxx's writer and
   reader as two modules, and both kinds in parallel. Finds the seam already
   there (`store/reader.py::read_index`, `store/writer.py::write_index`, 19 call
   sites) and lifts it into one store boundary with `git` (today's shards,
@@ -98,7 +98,7 @@ the defect this ordering exists to make visible.*
   hashes). Reader and writer become separate packages over a shared core (an
   SPA backend installs only the reader, a git hook only the writer; the writer
   is Python only, the reader Python and Node — ruled 2026-10-05) while
-  `fux-engine` stays everything combined exactly as today, and the generation
+  `foxx` stays everything combined exactly as today, and the generation
   carries the ranking knobs. Database research: SQLite is the
   format, Postgres the one hosted server. A committed SQLite file stays
   refused; a vector DB is not a store.
@@ -142,7 +142,7 @@ the defect this ordering exists to make visible.*
   files behave the same on Sonnet, Opus and GPT, and should they branch on the
   model? **No, and no** — delivery is identical but triggering, body length,
   🔴 emphasis and judgment jobs vary by model, and a model cannot reliably say
-  which it is. Parks five checkable levers: an eval matrix in fux-lab first,
+  which it is. Parks five checkable levers: an eval matrix in foxx-lab first,
   then model pins from consumer TOML, a core-first skill shape, de-shouting,
   and branching only on observable facts. **Graduates on the first filed
   mis-trigger or broken rule on a non-Claude or smaller model**, or when Arpit
@@ -150,31 +150,31 @@ the defect this ordering exists to make visible.*
 
 ## Filed 2026-09-27
 
-* [Code pattern recognition — beside fux, not inside it](code-pattern-recognition.md)
+* [Code pattern recognition — beside foxx, not inside it](code-pattern-recognition.md)
   — the code half of Arpit's 2026-09-27 ask (*"how a code looks like … a CLI
   Claude Code can ingest"*); the document half is **W-228**. Decomposes "how
   code looks" into three questions and finds two already answered — ast-grep /
   semgrep for shape queries, tree-sitter knowledge graphs over MCP
-  (Codebase-Memory et al.) for structure — leaving one **narrow** fux-shaped
+  (Codebase-Memory et al.) for structure — leaving one **narrow** foxx-shaped
   gap: a *committed*, deterministic clone-and-shape map, verified at a sha.
-  Argues it is a separate distribution, never a `fux` verb or an `inspect`
+  Argues it is a separate distribution, never a `foxx` verb or an `inspect`
   lens (§4). **Graduates on the second ask for a code-shape answer that must be
   committed** — a review, CI gate or audit needing the clone map at a sha;
   until then the recommendation is a skill wrapping the existing tools.
 
 ## Filed 2026-09-15
 
-* [Glassbox sessions — event streams as a fux corpus](glassbox-sessions.md) —
+* [Glassbox sessions — event streams as a foxx corpus](glassbox-sessions.md) —
   Arpit's ask of 2026-09-14: pull session-replay sessions and *"give me the
   numbers"* — what was on screen when an API call failed, and whether it later
   succeeded in another session. **The connection point already exists**
-  (`.fux/fetchers/<name>.py` + `fetch=<name>`), but 🔴 **`fetch=`'s value set is
-  closed at [`sourcelist.py:263`](../../src/fux/acquire/sourcelist.py) while
+  (`.foxx/fetchers/<name>.py` + `fetch=<name>`), but 🔴 **`fetch=`'s value set is
+  closed at [`sourcelist.py:263`](../../src/foxx/acquire/sourcelist.py) while
   `urlsrc.py`'s docstring says it resolves by filename** — the two have drifted
   and *no* third fetcher is possible today. Argues the answer is not a fetcher
   at all but **fetch → materialise → index**: aggregate deterministically at
-  ingest and let fux *cite* the number, since fux counts nothing and joins
-  nothing. ⚠ **Two forks first** — `.fux/index/` is committed and `pii.toml`'s
+  ingest and let foxx *cite* the number, since foxx counts nothing and joins
+  nothing. ⚠ **Two forks first** — `.foxx/index/` is committed and `pii.toml`'s
   regex validators do not bound a DOM snapshot (recommends indexing **dossiers
   only**); and thousands of session lines break `sources/urls`' human-ordered
   premise, which §6 argues dissolves §1 entirely. **Graduates on a second
@@ -207,15 +207,15 @@ the defect this ordering exists to make visible.*
   configurable"* is false; the integer-field-weight constraint it names was
   **dissolved by W-73**; its *"one decision waiting"* was the **hybrid
   default**, and that lane was deleted 2026-08-25. It also proposes the verb
-  name `fux tune`, **which SR-TUNE has since taken for something else.**
+  name `foxx tune`, **which SR-TUNE has since taken for something else.**
   ⚠ **This row said its trigger *"named the hybrid default and can never fire as
   written"* until 2026-09-12. That was a misreading of the file.** The trigger
-  is *"≥ 50 committed judgments on a fux corpus **and** a ranking decision
+  is *"≥ 50 committed judgments on a foxx corpus **and** a ranking decision
   waiting on them"* (§9); the hybrid default is named one paragraph later as
   *the candidate that would trip it first*, not as the condition. **The
   condition is alive**, and ⚠ **both items it named are gone** (repointed
   2026-09-20): **W-97 is archived** and **W-136 merged into W-204**. The
-  condition itself is unchanged — *50 judgments on a fux corpus and a ranking
+  condition itself is unchanged — *50 judgments on a foxx corpus and a ranking
   decision waiting* — and both halves now sit in one place:
   [W-204](../regression/2026-09-22-golden-final-score/FINAL-SCORE.md)'s
   scoring pass is where judgments arrive, and phase D's per-query rows are what
@@ -277,15 +277,15 @@ backing a live claim.
 | [`structure-aware-extraction.md`](../../archive/proposals/structure-aware-extraction.md) | 2026-09-20 | **Graduated → W-144, closed 2026-09-16.** Its suspicion — table cells inflating `flen` — was measured and answered, but **not by the fields it proposed**: by lowering `b` to `0.15`, the first measured default in [SR-RANKING](../../records/0111_ranking.md) decision 3. 🔴 Its load-bearing half, the argument that **consumer decoders owning ranking policy is a worse defect than a missing field**, lives in [SR-DECODE](../../records/0139_decode.md) §Alternatives — which is where that record's Reference block was repointed, since an archived doc may not back a live claim |
 | [`agent-search-landscape.md`](../../archive/proposals/agent-search-landscape.md) | 2026-09-20 | ⚠ **Its keep-reason was false.** It was held because *"two live records ground on it"*; only [`BIBLIOGRAPHY.md`](../../records/BIBLIOGRAPHY.md) §11 names it, and a bibliography naming an archived document is exactly what SR-WORK-ARCHIVE decision 4 permits. The research stands: four agent search APIs independently arrived at three index-and-refer decisions. Live successors: `BIBLIOGRAPHY.md` §11 · [SR-REFER](../../records/0127_refer-plane.md) |
 | [`positioning-documents-not-code.md`](../../archive/proposals/positioning-documents-not-code.md) | 2026-09-20 | **All six surfaces shipped**, and Arpit **overruled the proposal's own framing**: it argued *"the documents around your code"*, which keeps code as the reference point, and the shipped tagline is *"A search index for your written knowledge"*. §5's rename was declined **by the file itself**; §6 went to option (b) and `test_okf_bundle.py` gates it. ⚠ **One line is left and it is not a reason to keep the file: GitHub About/topics is Arpit's `gh`** |
-| [`knowledge-diff.md`](../../archive/proposals/knowledge-diff.md) | 2026-09-20 | **No graduation trigger — a wish**, which this file's own rule forbids, and its backlog row said so. 2026-07 era, before the rebuild. 🔴 The primitives it wanted shipped 2026-08-27 as [SR-PROVENANCE](../../records/0142_provenance.md): `--receipt`, `--audit`, `ask --why`, `fux verify`. What it does **not** give is time-travel over past commits — a new decision, not this file's remainder |
+| [`knowledge-diff.md`](../../archive/proposals/knowledge-diff.md) | 2026-09-20 | **No graduation trigger — a wish**, which this file's own rule forbids, and its backlog row said so. 2026-07 era, before the rebuild. 🔴 The primitives it wanted shipped 2026-08-27 as [SR-PROVENANCE](../../records/0142_provenance.md): `--receipt`, `--audit`, `ask --why`, `foxx verify`. What it does **not** give is time-travel over past commits — a new decision, not this file's remainder |
 | [`research-to-spec.md`](../../archive/proposals/research-to-spec.md) | 2026-09-20 | **Same shape, same era, same answer** — no trigger, 2026-07, evidence-backed specs where every claim cites the corpus at a commit, which is what a receipt is. Live successor: [SR-PROVENANCE](../../records/0142_provenance.md) |
 | [`search-v3-claude-code-prompt.md`](../../archive/proposals/search-v3-claude-code-prompt.md) | 2026-09-12 | **Executed in full on 2026-09-05** — Arpit ratified `search-v3.md` §8 through it and five of the seven items closed. It said so itself: *kept... not because anything in it is still to do*, which is this file's own definition of archivable. No live document cited it. Live successors: [`search-v3.md`](../../archive/proposals/search-v3.md) for what remains, and **W-107** and **W-112** |
-| [`audit-evidence-trail.md`](../../archive/proposals/audit-evidence-trail.md) | 2026-09-05 | **Graduated 2026-08-27 → [SR-PROVENANCE](../../records/0142_provenance.md)**; `fux answer --audit`, `--receipt`, `--journal`, `ask --why` and `fux verify` all shipped. It then sat here nine days against this file's own lifecycle rule — **the move was late, the decision never changed.** ⚠ Its graduation trigger, *an enterprise design partner materializes*, **never fired and could not**: it waited on somebody else's arrival rather than naming a condition anyone here could check |
+| [`audit-evidence-trail.md`](../../archive/proposals/audit-evidence-trail.md) | 2026-09-05 | **Graduated 2026-08-27 → [SR-PROVENANCE](../../records/0142_provenance.md)**; `foxx answer --audit`, `--receipt`, `--journal`, `ask --why` and `foxx verify` all shipped. It then sat here nine days against this file's own lifecycle rule — **the move was late, the decision never changed.** ⚠ Its graduation trigger, *an enterprise design partner materializes*, **never fired and could not**: it waited on somebody else's arrival rather than naming a condition anyone here could check |
 | [`node-search-port.md`](../../archive/proposals/node-search-port.md) · [`agent-run-embeddings.md`](../../archive/proposals/agent-run-embeddings.md) · [`retrieval-quality-per-verb.md`](../../archive/proposals/retrieval-quality-per-verb.md) | 2026-09-05 | **Superseded 2026-09-04** by [`search-v3.md`](../../archive/proposals/search-v3.md), which folded all three in whole. Live successors: **W-107**, **W-112**, and **W-108 … W-111**. ⚠ `search-v3.md` said they were *"deleted in the same change"* — **they never were**, and they sat here unindexed for two days |
 | [`tune-file-and-source-priority.md`](../../archive/proposals/tune-file-and-source-priority.md) | 2026-08-27 | Graduated 2026-08-22 → [SR-TUNE](../../records/0135_tuning.md); kept for the survey and its ten forks as they were put |
 | [`playground-goldens-draft.md`](../../archive/proposals/playground-goldens-draft.md) | 2026-08-27 | Graduated 2026-08-24 when Arpit waived the human-author rule and the 50 candidates were installed; the run is [`../regression/2026-08-24-rerank-and-goldens/`](../regression/2026-08-24-rerank-and-goldens/report.md) |
 | [`answer-provenance.md`](../../archive/proposals/answer-provenance.md) | 2026-08-27 | Graduated same-day → [SR-PROVENANCE](../../records/0142_provenance.md), built and green. Kept for the prior-art table and **five open forks**, of which fork 1 — always-on journalling as an SR-TUNE key — is the one a session will be tempted to default |
-| [`consumer-intent-policy.md`](../../archive/proposals/consumer-intent-policy.md) | 2026-08-22 | Became [SR-AGENT-POLICY](../../records/0132_agent-policy.md), accepted **and built**: `fux setup` installs the four renderings, which live at [`src/fux/templates/agents/`](../../src/fux/templates/agents/) |
+| [`consumer-intent-policy.md`](../../archive/proposals/consumer-intent-policy.md) | 2026-08-22 | Became [SR-AGENT-POLICY](../../records/0132_agent-policy.md), accepted **and built**: `foxx setup` installs the four renderings, which live at [`src/foxx/templates/agents/`](../../src/foxx/templates/agents/) |
 | [`process-diet.md`](../../archive/proposals/process-diet.md) | 2026-08-21 | Graduated same-session (PRIORITY P7); the `Cost:` line is gone from the WORKLOG format |
 
 **v0.26-era proposals** (tied to the archived substrate engine) are at

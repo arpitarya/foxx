@@ -134,7 +134,7 @@ with this evidence, and **no pre-registration is frozen until it is ruled.**
 - **It does not pick a value for `b`.** No threshold is frozen, and the
   descending rule is not applied.
 - **It does not replace the run.** This is a synthetic corpus of 510 generated
-  documents; the verdict run is the golden ladder's, and fux's own docs tree is
+  documents; the verdict run is the golden ladder's, and foxx's own docs tree is
   reopen-trigger evidence only.
 - **It says nothing about `b = 0`.** That value is outside the ruled range and
   appears here only because it is where `verbose` was expected to break, which

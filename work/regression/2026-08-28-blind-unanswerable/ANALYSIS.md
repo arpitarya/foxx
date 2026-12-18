@@ -39,7 +39,7 @@ new is the magnitude when the set is *designed* to sit close to the corpus:
 ### Proposed work — none of it a threshold change
 
 1. **Keep this set as a standing regression input.** It is the only
-   purpose-built abstention test fux has, and it currently scores 0.
+   purpose-built abstention test foxx has, and it currently scores 0.
 2. **Any future R10 measurement should report against this set as a second
    slice**, beside the goldens — a floor tuned only on answerable queries has
    never seen the case that matters.

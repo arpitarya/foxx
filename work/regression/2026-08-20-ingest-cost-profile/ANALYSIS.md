@@ -6,7 +6,7 @@
 one step in the pipeline that cannot depend on anything but the document in
 front of it. That combination is what makes the fix small.
 
-`_fuxvec_code` → `embed` is a pure function of `(title, body)`. The committed
+`_foxxvec_code` → `embed` is a pure function of `(title, body)`. The committed
 record's `sha` pins those bytes. So a record whose `sha` is unchanged already
 contains the correct answer, and recomputing it is work with a known result.
 
@@ -24,12 +24,12 @@ and the shard header still equals `store.HEADER`.
 Repro:
 
 ```bash
-fux ingest --full >/dev/null && sha1sum .fux/index/*.jsonl > /tmp/f
-fux ingest        >/dev/null && sha1sum .fux/index/*.jsonl > /tmp/d
+foxx ingest --full >/dev/null && sha1sum .foxx/index/*.jsonl > /tmp/f
+foxx ingest        >/dev/null && sha1sum .foxx/index/*.jsonl > /tmp/d
 diff /tmp/f /tmp/d && echo IDENTICAL
 ```
 
-**2. `fux ingest --full`** — re-extract regardless. It exists because two of
+**2. `foxx ingest --full`** — re-extract regardless. It exists because two of
 this change's consequences need an escape hatch, not because anyone should
 routinely pass it.
 
@@ -37,7 +37,7 @@ routinely pass it.
 visible rather than inferred:
 
 ```console
-$ fux ingest
+$ foxx ingest
 ingested 3 docs (1 changed, 2 carried forward), 2 skipped, 1 shards written
 ```
 
@@ -53,11 +53,11 @@ recorded in ADR-INGEST's consequences rather than left to be discovered.
 Repro of the complete check:
 
 ```bash
-fux ingest --full    # the only run that hashes every term in the corpus
+foxx ingest --full    # the only run that hashes every term in the corpus
 ```
 
 **A newly available embedding bundle does not retro-fit `code`.** An index
-built without the FuxVec data file keeps `code`-less records for every document
+built without the FoxxVec data file keeps `code`-less records for every document
 that has not changed since, even after the bundle arrives. `--full` is again
 the fix.
 

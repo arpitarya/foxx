@@ -5,7 +5,7 @@ description: "Environment and surface quirks: what breaks where, and the workaro
 
 # MACHINE — where this actually runs, and what breaks there
 
-**How to use this file.** Fux is developed from at least four surfaces, and
+**How to use this file.** Foxx is developed from at least four surfaces, and
 they do not agree about what is possible. This file records the **surface**
 quirks — path, sandbox, network, tooling — so a session does not lose an hour
 rediscovering that a command cannot work where it is standing.
@@ -24,7 +24,7 @@ error text.
 | surface | filesystem | network | python | notes |
 |---|---|---|---|---|
 | **Local terminal** (macOS, arpits-macbook) | the real repo | yes | project `.venv` | the only surface with no caveats |
-| **Cowork device VM** (`device_bash`) | repo mounted at `$HOME/mnt/fux` | **none** | 3.10 | cannot delete; no `pytest`; **every call fails silently once its `/sessions` disk is full** — see below |
+| **Cowork device VM** (`device_bash`) | repo mounted at `$HOME/mnt/foxx` | **none** | 3.10 | cannot delete; no `pytest`; **every call fails silently once its `/sessions` disk is full** — see below |
 | **Cowork cloud container** (`Bash`) | its own scratch tree | yes | ≥3.11 | where measurement runs and installs happen |
 | **GitHub Actions** | clean checkout, **Linux** | yes | matrix | case-**sensitive**; catches what macOS hides |
 
@@ -73,7 +73,7 @@ useradd: cannot create directory /sessions/<name>
 ```
 
 on five consecutive attempts, and did not recover. `Read`, `Write`, `Edit` and
-`Grep` over `/Users/…/my_programs/fux` were unaffected throughout.
+`Grep` over `/Users/…/my_programs/foxx` were unaffected throughout.
 
 - **What this costs is precisely the things that are not file *content*:** no
   `git` (so no ground-truth check against `git log`/`status`/`tag`), no
@@ -177,7 +177,7 @@ cause. Unlike 2026-08-27's `useradd` message, there is no string to search for.
   change to an 800 KB file means rewriting all of it, which is fine as a shell
   operation in the container and ruinous if you try to read it into context
   first. What stays impossible is everything that is not file *content* — no
-  `git`, no `pytest`, no `fux`, no `mv`, no delete.
+  `git`, no `pytest`, no `foxx`, no `mv`, no delete.
 - ⚠ **Restarting does not fix it — true, and now explained**: a relaunch remounts
   the same full `sessiondata.img`. Swapping that one file is what a restart was
   missing.
@@ -209,19 +209,19 @@ paragraph below records why nothing mechanical was written, and still holds.
 for a whole session while the file tools keep working"** — 2026-08-27 was the
 first — which is what CLAUDE.md's two-strikes rule makes a gate trigger.
 **No check was written, and the reason is that this repo has nothing to
-check:** the fault is in a VM fux does not ship, reached through a tool fux
+check:** the fault is in a VM foxx does not ship, reached through a tool foxx
 does not own, and a test asserting "`device_bash` works" can only ever run on a
 surface where it already does. The gateable part is a **procedure, not an
 assertion** — the `scratchFolder` first move recorded above. Named here rather
 than mechanised, on the same reasoning W-83's gate was.
 
-**It has no network and Python 3.10.** fux-engine needs ≥3.11 and installs
-from PyPI, so **the test suite and `fux-lab`'s `setup.sh` cannot run here.**
+**It has no network and Python 3.10.** foxx needs ≥3.11 and installs
+from PyPI, so **the test suite and `foxx-lab`'s `setup.sh` cannot run here.**
 Run them in the cloud container (network + 3.11) or in a local terminal.
 `pytest` is not installed on the VM; a pure-stdlib script can stand in for a
 single test file, but that is a spot check, not a suite run.
 
-**No `gh`, and the fux remote is SSH** (`git@github.com:arpitarya/fux.git`).
+**No `gh`, and the foxx remote is SSH** (`git@github.com:arpitarya/foxx.git`).
 Push and PR are not possible from a Cowork session at all: the cloud container
 has the network but not the key, the device has the key but not the network.
 **Write the files, then hand Arpit the commit/push command.**
@@ -236,7 +236,7 @@ they live here rather than in `CLAUDE.md` (W-173).
 | you typed | what happens | what to type |
 |---|---|---|
 | `node --test node/test` | `MODULE_NOT_FOUND` | `node --test node/test/*.test.mjs` |
-| a hand-built test repo with no `.fux/config/pii.toml` | **every CLI verb refuses**, `ingest` included | `: > .fux/config/pii.toml` — an empty file is enough |
+| a hand-built test repo with no `.foxx/config/pii.toml` | **every CLI verb refuses**, `ingest` included | `: > .foxx/config/pii.toml` — an empty file is enough |
 
 🔴 **`node --test node/test` reads as a test failure and is not one.** Without
 the glob, Node resolves the bare directory as a **module path** rather than as a
@@ -260,7 +260,7 @@ fixtures.
 ```console
 $ python3 -V
 Python 3.9.6                       # the system interpreter, /usr/bin/python3
-$ python3 bin/bench.py report --dest <fux>/work/regression/<run>
+$ python3 bin/bench.py report --dest <foxx>/work/regression/<run>
   File ".../bin/report.py", line 120, in _arms_toml
     import tomllib
 ModuleNotFoundError: No module named 'tomllib'
@@ -275,11 +275,11 @@ and it reads as a broken harness rather than a wrong interpreter.
 that one line with any 3.11+ interpreter:
 
 ```bash
-~/my_programs/fux/.venv/bin/python bin/bench.py report --dest <fux>/work/regression/<run>
+~/my_programs/foxx/.venv/bin/python bin/bench.py report --dest <foxx>/work/regression/<run>
 ```
 
-⚠ **Do not "fix" it by running the whole harness under fux's venv.** The arms
-have their own venvs on purpose — `arms/A/venv` is `fux-engine` 1.0.0 and
+⚠ **Do not "fix" it by running the whole harness under foxx's venv.** The arms
+have their own venvs on purpose — `arms/A/venv` is `foxx` 1.0.0 and
 `arms/B/venv` is 2.0.1 — and `bench.py` shells into them. The driver's
 interpreter only has to be new enough to read a TOML file.
 
@@ -300,7 +300,7 @@ the path opens.
 
 ## The measurement lab
 
-`~/my_programs/fux-lab/` is the measurement environment. It is **scratch and
+`~/my_programs/foxx-lab/` is the measurement environment. It is **scratch and
 commits nothing** — what survives a run is what lands in
 [`regression/`](regression/README.md).
 
@@ -322,7 +322,7 @@ surface to one measured on another.
 
 ## 🔴 Two sessions on one machine destroy a benchmark run — silently, both ways (2026-09-12)
 
-**It happened.** Two Claude Code sessions were running `fux-benchmark/bin/bench.py`
+**It happened.** Two Claude Code sessions were running `foxx-benchmark/bin/bench.py`
 under the **same run id** (`2026-09-12-l9`) on the same Mac, neither aware of the
 other. The damage is two separate kinds and the second is the one people miss.
 
@@ -401,22 +401,22 @@ them away with the timings unless they were truncated.
 - **There are no required status checks on `main`.** `enforce_admins: true`,
   no force-push, no deletion — history is protected, quality is not. Read
   `gh pr checks <n>` yourself and do not merge on red.
-- Releases publish to PyPI as `fux-engine`. `v0.31.x` was tagged but never
+- Releases publish to PyPI as `foxx`. `v0.31.x` was tagged but never
   published; its work shipped inside `v0.32.0`.
-- **The fux merge driver is per clone** (W-250, 2026-10-09). `.gitattributes`
-  is committed with the `.fux/index/` `merge=fux-index` lines, but git reads the
+- **The foxx merge driver is per clone** (W-250, 2026-10-09). `.gitattributes`
+  is committed with the `.foxx/index/` `merge=foxx-index` lines, but git reads the
   driver's command from `.git/config`, which is never committed. **Once per
-  clone, run `.venv/bin/fux hooks`** at the repo root. ⚠ The driver runs
-  `fux-merge-index` **from `PATH`**: merge with `.venv/bin` on `PATH` (or the
+  clone, run `.venv/bin/foxx hooks`** at the repo root. ⚠ The driver runs
+  `foxx-merge-index` **from `PATH`**: merge with `.venv/bin` on `PATH` (or the
   venv activated), or an index merge fails as a conflict. On this Mac the bare
-  `fux` on `PATH` is a pyenv shim that prints *"command not found"* after
+  `foxx` on `PATH` is a pyenv shim that prints *"command not found"* after
   every commit, checkout and merge. The hooks swallow it, nothing is blocked,
   and the noise is harmless.
 
 ## Windows is a first-class target
 
 The design point is a Windows-first enterprise fleet, so Windows breakage is a
-real defect, not an edge case — `v0.32.0` shipped a `fux doctor` crash fix
+real defect, not an edge case — `v0.32.0` shipped a `foxx doctor` crash fix
 that only reproduced there. Nothing in the maintenance path may assume POSIX
 paths, a case-sensitive filesystem, or a shell.
 
@@ -485,4 +485,4 @@ changes only by Arpit's ruling. `.claude/hooks/disk-budget.py` reads the
 | approvals reset | when the project is back under the budget |
 | not counted | shared caches outside the repo: `~/.cargo`, the pnpm store, pip's cache |
 | see it | `python3 .claude/hooks/disk-budget.py fresh` |
-| at filing (2026-10-24) | fux is 5.0 GB — at the budget; W-297's ten leftover worktrees hold 4.0 GB of it |
+| at filing (2026-10-24) | foxx is 5.0 GB — at the budget; W-297's ten leftover worktrees hold 4.0 GB of it |

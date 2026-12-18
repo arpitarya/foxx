@@ -4,7 +4,7 @@ description: "Frozen before any number: what the golden ladder's phase-4 run mea
 item: W-136
 run: 2026-09-12-golden-ladder
 classification: informed
-engine: fux-engine 2.0.0-alpha.7
+engine: foxx 2.0.0-alpha.7
 engine_sha: 676e973
 filed: 2026-09-12
 ---
@@ -49,7 +49,7 @@ recorded now: they are what makes the later comparison possible at all.
 
 ## 2. Arms
 
-**One arm.** Engine `fux-engine 2.0.0-alpha.7` at repo sha `676e973`, stock
+**One arm.** Engine `foxx 2.0.0-alpha.7` at repo sha `676e973`, stock
 configuration, each rung's own committed index, no re-ingest, no tuning
 override, no flag that changes ranking.
 
@@ -84,8 +84,8 @@ as not run.
 Per question, from inside the rung directory, in this order:
 
 ```
-fux ask "<question>" --json --band --top 10
-fux answer "<question>" --json          # the prose answer and its citation
+foxx ask "<question>" --json --band --top 10
+foxx answer "<question>" --json          # the prose answer and its citation
 ```
 
 - `--top 10` fixes **k = 10** for every ranked list. Metrics below name their

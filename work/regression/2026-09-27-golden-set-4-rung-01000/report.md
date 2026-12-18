@@ -85,7 +85,7 @@ missing rank 1 ∩ in the returned ten. Every number is `informed`.
 | | |
 |---|---|
 | rung | `rung-01000`, 1 000 documents, 68 of them seed. `rungs.verify(documents_too=True)` → 0 problems; `ladder_check.py` → 8 rungs consistent |
-| engine | `fux 3.0.0-alpha.5` at `80495b44`, a pinned worktree. **It equals the rung's stamp, so there was no re-ingest and no `doctor --fix`** |
+| engine | `foxx 3.0.0-alpha.5` at `80495b44`, a pinned worktree. **It equals the rung's stamp, so there was no re-ingest and no `doctor --fix`** |
 | repo HEAD at capture | `0ce0b845` (the pre-registration commit) |
 | calls | `ask --json --band --why --top 10` + `answer --json` per question, via `golden_run.py` |
 | `tune.toml` | the rung's committed file, unedited: **`anchor = 1.0`, `mined_weight = 0.5`**, `b = 0.15`, `rerank_weight = 0.0` |
@@ -117,14 +117,14 @@ already carries step 4. See PRE-REGISTRATION §3.
 | `source` | `refer` on all 125 |
 | citation freshness | `current` on all 125 |
 
-⚠ **The rank-1 rows describe WHERE fux looked, not whether it was right.** A
+⚠ **The rank-1 rows describe WHERE foxx looked, not whether it was right.** A
 rank-1 `ext/` document may be a hard negative winning, or the answer to a
 question with no answer in the seed. Only the key can say which.
 
 ⚠ **`answerable` is `band != none`** ([SR-CONFIDENCE](../../../records/0141_confidence.md)
 decision 3a). So 125 of 125 `true` restates the band row, and band `none` never
 fired. Abstention on this set's unanswerable questions is therefore not measured
-by fux's flag. The key's own `answerable` field measures it.
+by foxx's flag. The key's own `answerable` field measures it.
 
 ⚠ **The band distribution is not comparable** with the generation-2 captures.
 The ladder, the set and the ranking configuration are all different: `anchor`

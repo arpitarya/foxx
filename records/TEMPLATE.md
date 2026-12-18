@@ -46,7 +46,7 @@ content_sha: ""   # stamped by scripts/sr-hash.py; the template is not a record
 > | `supersedes` | *optional* — the record this one replaces, when there is one |
 > | `ratifies` | *optional* — the work item whose ruling this record records |
 >
-> **Quote any value containing `: `.** `fux`'s parser is permissive and will
+> **Quote any value containing `: `.** `foxx`'s parser is permissive and will
 > read it, but strict YAML refuses the whole block, which makes the record's
 > metadata invisible to GitHub, editors and every generator.
 >
@@ -63,7 +63,7 @@ content_sha: ""   # stamped by scripts/sr-hash.py; the template is not a record
 > answer it finds, so a correction appended below a false sentence is a false
 > sentence with a footnote.
 >
-> **What the record holds:** what fux does today, and what it is committed to
+> **What the record holds:** what foxx does today, and what it is committed to
 > doing. **What it does not hold:** what it used to do, what a superseded
 > amendment said, what a number was before it was corrected, or which work item
 > corrected it. Git holds all of that, and git is where it belongs.
@@ -301,7 +301,7 @@ evidence.*
 
 **Code**
 
-- [`src/fux/<module>.py`](../src/fux/<module>.py)
+- [`src/foxx/<module>.py`](../src/foxx/<module>.py)
 - [`tests/<test>.py`](../tests/<test>.py)
 
 **Measured evidence**

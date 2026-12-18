@@ -155,10 +155,10 @@ write. Its answers are not needed — the control's endpoint is **rank stability
 
 ## 6 · Cost, measured rather than asserted
 
-**Reported for every arm, on `rung-10000` and on fux's own repository:**
+**Reported for every arm, on `rung-10000` and on foxx's own repository:**
 
 - total analyzed tokens and distinct postings per document, before and after;
-- committed `.fux/index/` bytes;
+- committed `.foxx/index/` bytes;
 - ingest wall-clock.
 
 ⚠ **Family (a) adds one token and one `flen` slot per hyphenated identifier —

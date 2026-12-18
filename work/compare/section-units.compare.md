@@ -80,7 +80,7 @@ committed index.
 | | U0 · documents, **re-ranked by best section at query time** | U2 · **section records** in the index | U3 · **per-section statistics** in the document record |
 |---|---|---|---|
 | shape | score the top-k documents' sections with the passages `refer` already cuts; move a document by its best one | `doc#section` becomes the record; postings per section | each record gains a sparse tf map per section; the best section is scored at read time |
-| `.fux/index/` changes | ❌ **none** | ✅ a new record kind — every plane | ✅ every record grows; a format bump and a full re-ingest |
+| `.foxx/index/` changes | ❌ **none** | ✅ a new record kind — every plane | ✅ every record grows; a format bump and a full re-ingest |
 | size | none | records × sections per document | roughly **+1×** tf bytes (every term is in some section); to be measured |
 | reaches a document **outside** the top-k | ❌ — its one limit | ✅ | ✅ |
 | content needed at query time | ✅ the top-k documents' bytes — the ones the reranker already reads | ❌ | ❌ |
@@ -138,8 +138,8 @@ the pre-registration, before any arm.
 ## Consequences of the 2026-09-27 recommendation (U0) — history
 
 - One new key, `[ranking] section_weight` (SR-TUNE, SR-RERANK and SR-RANKING
-  amended when built). **No** `.fux/index/` change, **no** re-ingest, **no** format bump.
-- `fux ask --why` names the section prior when it moves a score.
+  amended when built). **No** `.foxx/index/` change, **no** re-ingest, **no** format bump.
+- `foxx ask --why` names the section prior when it moves a score.
 - 🔴 **Differential law:** the section pass lands once, in `rank()`'s shared read
   path, and the Node reader transcribes it — the same obligations step 1 carried.
 - **If U0 fails on reach** (the reopen-trigger), the next doc chooses between

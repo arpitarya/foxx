@@ -1,5 +1,5 @@
-/** The graph plane — read from `.fux/runtime/graph.json` when that file is
- *  fresh, rebuilt IN MEMORY otherwise. Twin of `src/fux/graph/plane.py`.
+/** The graph plane — read from `.foxx/runtime/graph.json` when that file is
+ *  fresh, rebuilt IN MEMORY otherwise. Twin of `src/foxx/graph/plane.py`.
  *
  * **Fork A, ruled 2026-10-04 (Arpit; W-259, SR-NODE-SEARCH decision 9).** A
  * Node query used to rebuild the same graph from the committed records every
@@ -11,13 +11,13 @@
  *
  * - **Never required.** No plane, a stale one, an unreadable or torn file, or
  *   a foreign schema is a rebuild, never an error: this reader exists for a
- *   clone where no `fux build` has run.
+ *   clone where no `foxx build` has run.
  * - 🔴 **The differential arm must never take this path.** Both builders write
  *   this file, and Node reading Python's would compare Python with Python and
- *   pass — W-107's N2 gate would prove nothing. `FUX_GRAPH_REBUILD=1`
+ *   pass — W-107's N2 gate would prove nothing. `FOXX_GRAPH_REBUILD=1`
  *   (`[env] graph_rebuild`) forces the rebuild, and `tools/differential/`
  *   sets it on every Node process it starts.
- * - **A read taken mid-rewrite cannot be kept.** Both `fux build`s rewrite this
+ * - **A read taken mid-rewrite cannot be kept.** Both `foxx build`s rewrite this
  *   file IN PLACE (not by rename) and write `stamp.json` after it. Under a stamp
  *   that matches the shards, the bytes being written are the bytes already
  *   there (L4), so the only thing a concurrent reader can see is a PREFIX of a
@@ -63,7 +63,7 @@ export const REBUILD_ENV = fixed("env", "graph_rebuild");
  * id — with one difference that is the whole of decision 9: where Python
  * REFUSES, this returns `null` and the caller rebuilds. Freshness is asked
  * FIRST, before the file is opened, so a stale plane costs a `stat` per shard
- * and not a read of the largest file `fux build` writes. */
+ * and not a read of the largest file `foxx build` writes. */
 export function loadFresh(root) {
   if (!isFresh(root)) return null;
   let payload;

@@ -20,12 +20,12 @@ measures *"can supplied vocabulary close a vocabulary gap"* — yes — and **no
 *"can an agent supply it in practice"*, which is the question a consumer has.
 
 **The measurement that would answer it**, and it is not this one: expansions
-written from **only what a first `fux ask` returned**, which is the information
+written from **only what a first `foxx ask` returned**, which is the information
 an agent actually has at the moment it would retry.
 
 ```bash
 # sketch: expansions authored from the top-5 of a first search, not the corpus
-fux ask "<q>" --json --top 5   # -> hand to the expansion author instead of docs/
+foxx ask "<q>" --json --top 5   # -> hand to the expansion author instead of docs/
 ```
 
 ## 2 · The guard cost nothing, and that was not obvious in advance
@@ -51,7 +51,7 @@ and a corpus that can actually see this one move.
 **Repro for a sweep:**
 ```bash
 for w in 0.05 0.1 0.2 0.5 1.0; do
-  printf '[ranking]\nexpand_weight = %s\n' "$w" > <corpus>/.fux/tune.toml
+  printf '[ranking]\nexpand_weight = %s\n' "$w" > <corpus>/.foxx/tune.toml
   python evidence/expand_bench.py <corpus> ... /tmp/rows-$w.csv
 done
 ```

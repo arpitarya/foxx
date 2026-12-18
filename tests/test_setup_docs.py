@@ -1,4 +1,4 @@
-"""`work/setup/` documents the things fux needs but does not contain.
+"""`work/setup/` documents the things foxx needs but does not contain.
 
 Three working directories sit next to the repo, and none of them can be
 reconstructed from anything in this tree. What each one is FOR is law
@@ -18,7 +18,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from fux import frontmatter as fm  # noqa: E402
+from foxx import frontmatter as fm  # noqa: E402
 
 SETUP = ROOT / "work" / "setup"
 INDEX = SETUP / "README.md"
@@ -54,7 +54,7 @@ def test_the_thing_lives_outside_this_repository(path: Path) -> None:
     resolved = Path(location).expanduser().resolve()
     assert ROOT not in resolved.parents and resolved != ROOT, (
         f"{path.name}: location {location!r} resolves inside this repository. "
-        "work/setup/ is for the things fux needs but does not contain."
+        "work/setup/ is for the things foxx needs but does not contain."
     )
 
 

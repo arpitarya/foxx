@@ -14,8 +14,8 @@ from __future__ import annotations
 from l12_fixtures import config_file
 from l12_fixtures import configured_root, tune_text, write_config, write_tune
 
-from fux.decode import decode
-from fux.text.chunk import chunk
+from foxx.decode import decode
+from foxx.text.chunk import chunk
 
 from test_formats import _SS, zf
 from l12_fixtures import chunk_bounds

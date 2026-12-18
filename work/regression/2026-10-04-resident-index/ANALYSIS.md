@@ -7,7 +7,7 @@ item: W-249
 
 # Analysis: what identical surfaces license
 
-**Licensed:** `fux mcp` and `fux serve` may keep the loaded index through `store/resident.py` ([SR-MCP](../../../records/0136_mcp.md) decision 13), and Node's `fux mcp` its `Shards`. On an index that does not move, a held index prints what the per-call path printed, including on the second asking, which is the call residency serves.
+**Licensed:** `foxx mcp` and `foxx serve` may keep the loaded index through `store/resident.py` ([SR-MCP](../../../records/0136_mcp.md) decision 13), and Node's `foxx mcp` its `Shards`. On an index that does not move, a held index prints what the per-call path printed, including on the second asking, which is the call residency serves.
 
 **Not licensed:**
 

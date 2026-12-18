@@ -1,7 +1,7 @@
 """The differential harness — accelerator results MUST equal scan results.
 
 **Byte-for-byte, over the whole query set.** Not spot-checked, not "the top 5
-agree", not tolerance-based. The comparison is the exact string `fux ask
+agree", not tolerance-based. The comparison is the exact string `foxx ask
 --json` would print, because that string is what every downstream consumer and
 every future measurement reads.
 
@@ -31,14 +31,14 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from fux.derive import accel  # noqa: E402
-from fux.query import scan  # noqa: E402
-from fux.query.rank import Weighting  # noqa: E402
+from foxx.derive import accel  # noqa: E402
+from foxx.query import scan  # noqa: E402
+from foxx.query.rank import Weighting  # noqa: E402
 from queryset import generate_with_vocabulary  # noqa: E402
 
 
 def payload(results) -> str:
-    """Exactly what `fux ask --json` prints — the surface under test."""
+    """Exactly what `foxx ask --json` prints — the surface under test."""
     return json.dumps({"results": [r.__dict__ for r in results]}, indent=2)
 
 
@@ -168,8 +168,8 @@ def _default_priority_prefix(root: Path) -> str | None:
     Deterministic because `source_paths` returns a sorted list — L4
     applies to the harness too, or a mismatch is not reproducible.
     """
-    from fux.config import load
-    from fux.acquire.sourcesfile import source_paths
+    from foxx.config import load
+    from foxx.acquire.sourcesfile import source_paths
 
     for entry in source_paths(root, load(root).sources_file):
         if (root / entry).is_dir():

@@ -35,7 +35,7 @@ could have shown a difference and did not.
 
 **Why, read from the code rather than inferred:** `superseded_weight` defaults
 to `1.0` and `recency_half_life_days` to `0.0`
-([`src/fux/tune.py`](../../../src/fux/tune.py)). On shipped defaults both
+([`src/foxx/tune.py`](../../../src/foxx/tune.py)). On shipped defaults both
 priors are multiplicative no-ops.
 
 ⚠ **The item predicted that a B2 failure would mean the priors "do not do the
@@ -59,7 +59,7 @@ document. So `0 broken` here is a property of the generator, not a refutation of
 P-SUPERSEDE — the two results are consistent, and the older one is the more
 informative because its corpus contains the case that breaks.
 
-**What this verdict does NOT decide:** whether `fux doctor` should warn that a
+**What this verdict does NOT decide:** whether `foxx doctor` should warn that a
 corpus carrying `supersedes:` edges is running with the prior disabled. That is
 a behaviour change and belongs in a record. **It does not propose changing the
 default**, which is already a failed measurement.

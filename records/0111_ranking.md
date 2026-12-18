@@ -8,10 +8,10 @@ status: accepted
 date: 2026-08-18
 amended: 2026-09-24
 feature: scoring, ordering, and the analyzer they share with ingest
-owns: [src/fux/query/rank.py@8f1c1bcf1e5c, src/fux/query/intent.py@6b4e3d07f447, node/src/query/intent.mjs@29ee1fd6f4c4, src/fux/query/bm25f.py@38da8c6bfe7e, src/fux/text/tokenize.py@63f4c4872bd7, src/fux/text/analyzer.py@22dac31c725c, src/fux/text/stem.py@86954ab3789b, node/src/query/analyzer.mjs@9833b643cc8d, node/src/query/bm25f.mjs@d04cc99b5379, node/src/query/rank.mjs@fa6deb0b7a3d, node/src/query/stem.mjs@90946a49a2d8, node/src/query/tokenize.mjs@8fd5727daa05, node/test/analyzer.test.mjs@823f6321024c, src/fux/text@55ec5a6b03bc]
+owns: [src/foxx/query/rank.py@0e9ba7fea72c, src/foxx/query/intent.py@4e5ef1ac46b4, node/src/query/intent.mjs@125c0d09df5c, src/foxx/query/bm25f.py@38da8c6bfe7e, src/foxx/text/tokenize.py@63f4c4872bd7, src/foxx/text/analyzer.py@be911bf404b3, src/foxx/text/stem.py@5714ba4c8773, node/src/query/analyzer.mjs@3fb2b42944e4, node/src/query/bm25f.mjs@4656fb8bfc74, node/src/query/rank.mjs@dd2b03a1f986, node/src/query/stem.mjs@638447e5ad63, node/src/query/tokenize.mjs@d54e43890f6b, node/test/analyzer.test.mjs@498a90973728, src/foxx/text@49856098f268]
 laws: [L2, L4]
 timestamp: 2026-08-18T00:00:00Z
-content_sha: 78d14f352fc41b9cfe114a0af7f7fde25727d7552a6375ce74b3b19e760f747a
+content_sha: 86d8937e0f10b84e0bdef0566cdaff46c6032948fa78b281c3e8cce1ff4b9e1c
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -25,17 +25,17 @@ content_sha: 78d14f352fc41b9cfe114a0af7f7fde25727d7552a6375ce74b3b19e760f747a
 - [`node/src/query/stem.mjs`](../node/src/query/stem.mjs) · file
 - [`node/src/query/tokenize.mjs`](../node/src/query/tokenize.mjs) · file
 - [`node/test/analyzer.test.mjs`](../node/test/analyzer.test.mjs) · file
-- [`src/fux/query/bm25f.py`](../src/fux/query/bm25f.py) · file
-- [`src/fux/query/intent.py`](../src/fux/query/intent.py) · file
-- [`src/fux/query/rank.py`](../src/fux/query/rank.py) · file
-- [`src/fux/text/`](../src/fux/text) · dir
-- [`src/fux/text/analyzer.py`](../src/fux/text/analyzer.py) · file
-- [`src/fux/text/stem.py`](../src/fux/text/stem.py) · file
-- [`src/fux/text/tokenize.py`](../src/fux/text/tokenize.py) · file
+- [`src/foxx/query/bm25f.py`](../src/foxx/query/bm25f.py) · file
+- [`src/foxx/query/intent.py`](../src/foxx/query/intent.py) · file
+- [`src/foxx/query/rank.py`](../src/foxx/query/rank.py) · file
+- [`src/foxx/text/`](../src/foxx/text) · dir
+- [`src/foxx/text/analyzer.py`](../src/foxx/text/analyzer.py) · file
+- [`src/foxx/text/stem.py`](../src/foxx/text/stem.py) · file
+- [`src/foxx/text/tokenize.py`](../src/foxx/text/tokenize.py) · file
 
 **Describes** — reaches into, does not own:
 
-- [`src/fux/tune.py::Scoring`](../src/fux/tune.py) · owned by [SR-TUNE](0135_tuning.md)
+- [`src/foxx/tune.py::Scoring`](../src/foxx/tune.py) · owned by [SR-TUNE](0135_tuning.md)
 
 <!-- COMPONENTS-END -->
 
@@ -43,7 +43,7 @@ content_sha: 78d14f352fc41b9cfe114a0af7f7fde25727d7552a6375ce74b3b19e760f747a
 
 ## §1 — For humans
 
-Fux ranks with **BM25F over five fields** — `body`, `heading`, `title`, `path`
+Foxx ranks with **BM25F over five fields** — `body`, `heading`, `title`, `path`
 and `ctx`, in that order — with a heading occurrence worth three body
 occurrences, a title occurrence two, a path occurrence one and a half, and a
 `ctx` occurrence exactly one.
@@ -121,7 +121,7 @@ flowchart TD
 Scores are visible in `ask`, and identical in `find --json`:
 
 ```console
-$ fux ask "index format canonical" --top 3
+$ foxx ask "index format canonical" --top 3
 4.0239  The committed index format  (docs/index-format.md)
 0.6807  The refer plane  (docs/refer.md)
 0.4647  Pruning was measured and failed  (docs/pruning.md)
@@ -164,7 +164,7 @@ xychart-beta
   tf 1 -> 2 buys +0.375.   tf 12 -> 50 buys +0.148.
   The curve can never reach 2.2, however often a word appears.
 
-  source: computed from src/fux/query/bm25f.py (K1=1.2, B=0.75 — the default at the time of this capture; it is 0.15 from 2026-09-16, decision 3)
+  source: computed from src/foxx/query/bm25f.py (K1=1.2, B=0.75 — the default at the time of this capture; it is 0.15 from 2026-09-16, decision 3)
 ```
 
 </details>
@@ -184,7 +184,7 @@ at 3.0, `idf` at 1.0:
      400                0.9565
 
   Four times the length costs roughly half the contribution.
-  source: computed from src/fux/query/bm25f.py (K1=1.2, B=0.75 — the default at the time of this capture; it is 0.15 from 2026-09-16, decision 3)
+  source: computed from src/foxx/query/bm25f.py (K1=1.2, B=0.75 — the default at the time of this capture; it is 0.15 from 2026-09-16, decision 3)
 ```
 
 </details>
@@ -196,7 +196,7 @@ at 3.0, `idf` at 1.0:
 ### Context
 
 Ranking is where a retrieval engine is judged, and it is also where two
-implementations of one query can diverge invisibly. Fux has two candidate
+implementations of one query can diverge invisibly. Foxx has two candidate
 generators — the reference scan and the derived accelerator — and a promise
 that they return identical bytes.
 
@@ -209,7 +209,7 @@ achievable by writing it once.
 `store.TF_FIELDS` order.
 
 **Two fields could not carry what the corpus needed.** Enrichment vocabulary is
-written by an agent into `.fux/enrich/<sha>.md` and is not body text
+written by an agent into `.foxx/enrich/<sha>.md` and is not body text
 ([SR-ENRICH](0137_enrich.md)); folding it into `body` would make it
 unweightable, and **a generated signal that cannot be weighted separately from
 the author's own words cannot be demoted when it is wrong.** `title` had nowhere
@@ -234,8 +234,8 @@ iterates over the *posting* rather than over the weights, so a body-only tf of
 
 **3. The shipped values are `k1 = 1.2`, `b = 0.15`, and field weights `(1.0,
 3.0, 2.0, 1.5, 1.0)`** — body 1.0, heading 3.0, title 2.0, path 1.5, `ctx` 1.0 —
-written by `fux setup` from [`templates/tune.toml.txt`](../src/fux/templates/tune.toml.txt)
-into `.fux/config/tune.toml [bm25f]`, the only place they live
+written by `foxx setup` from [`templates/tune.toml.txt`](../src/foxx/templates/tune.toml.txt)
+into `.foxx/config/tune.toml [bm25f]`, the only place they live
 ([L12](0014_LAW-12-values-live-in-config.md)). The weights are aligned
 index-for-index with `TF_FIELDS`, and `Scoring` asserts the two are the same
 length. A silent misalignment would weight `title` as `path` and produce a
@@ -271,7 +271,7 @@ starting points, not measured optima. Listing them in one breath would dress
 guesses as calibration.
 
 ⚠ **None of the seven is a constant in code.** Each is a required `[bm25f]` key
-in `.fux/config/tune.toml` ([SR-TUNE](0135_tuning.md)); a repo that has not changed
+in `.foxx/config/tune.toml` ([SR-TUNE](0135_tuning.md)); a repo that has not changed
 them scores byte-identically to `--no-tune`, which reads the template.
 
 **3a. They travel as ONE frozen `Scoring` object, never as separate
@@ -333,7 +333,7 @@ comparison ([SR-T1-ACCELERATOR](0110_accelerator.md)).
 ordering is byte-equal regardless.** Two runtimes reading one committed index
 agree on `round(score, 9)`, not necessarily on the score's last bit: `log` is
 the one transcendental in `score_record`, and two IEEE-conforming
-implementations of it disagree by one ulp on roughly 7 % of the arguments fux
+implementations of it disagree by one ulp on roughly 7 % of the arguments foxx
 can hand it. Measured, exhaustively over `idf`'s whole argument domain
 (`df = 1..n`) on darwin/arm64 and glibc/x86-64:
 [`work/regression/2026-09-05-node-log-divergence/`](../work/regression/2026-09-05-node-log-divergence/ADDENDUM-GLIBC.md).
@@ -487,13 +487,13 @@ dicts, and the key reads only fields both generators already carry
 
 `rank()` sets neither: the graph tier is composed by `run_query` after the
 lexical core is complete, exactly as `pinned` is. What they explain is the one
-list fux prints that **may not be monotone in `score`** — under the boosted
+list foxx prints that **may not be monotone in `score`** — under the boosted
 tier a row can outrank a higher-scoring one, because the order is
 `RRF(lexical rank, PPR rank)` while the number printed is still BM25F.
 
 🔴 **A caller that re-sorts `results` by `score` is discarding the graph's
 contribution and re-deriving the lexical order.** That is a legitimate thing to
-want — it is what `fux lexical` returns — but it should be asked for by name
+want — it is what `foxx lexical` returns — but it should be asked for by name
 rather than arrived at by sorting. `route` names exactly the rows such a sort
 would move.
 
@@ -574,7 +574,7 @@ bundle are compared byte-for-byte at `anchor = 1.0` —
 
 **W-210 — the BM25F summand has ONE home, and `rank()` hands out two more
 statistics.** `score_record`'s loop body is extracted to
-[`bm25f.term_contribution`](../src/fux/query/bm25f.py), so the per-term
+[`bm25f.term_contribution`](../src/foxx/query/bm25f.py), so the per-term
 attribution `--why` prints ([SR-PROVENANCE](0142_provenance.md) decision 17) is
 the **same expression** the score was built from rather than a second copy of it.
 🔴 **Two copies of a scoring formula is the defect this record's own decision 9
@@ -590,7 +590,7 @@ of the summand, through the seam `df` and `n` already use. Written after the
 sort, like everything else in that dict, and **nothing read back out of it
 reaches a score or an ordering**.
 
-**The analyzer holds no numeral** ([L12](0014_LAW-12-values-live-in-config.md) decision 6a, W-225 stage 5a, 2026-09-28). Porter's suffix rules carry their own lengths (`_STEP1A`, `_base`), the consonant-vowel-consonant test is a shape, and fux's three-character floor is `constants.toml [stem] min_chars`; decision 8a's `round(x, 9)` is `[ranking] score_digits`. The stemmer gave the same stem for all 8 982 words in `records/` and `docs/`, before and after.
+**The analyzer holds no numeral** ([L12](0014_LAW-12-values-live-in-config.md) decision 6a, W-225 stage 5a, 2026-09-28). Porter's suffix rules carry their own lengths (`_STEP1A`, `_base`), the consonant-vowel-consonant test is a shape, and foxx's three-character floor is `constants.toml [stem] min_chars`; decision 8a's `round(x, 9)` is `[ranking] score_digits`. The stemmer gave the same stem for all 8 982 words in `records/` and `docs/`, before and after.
 
 **BM25's idf smoothing is `constants.toml [bm25f] idf_offset`** (0.5), read by both planes. Scores are unchanged. ([L12](0014_LAW-12-values-live-in-config.md) decision 6a, W-225 stage 5c, 2026-09-28)
 
@@ -616,10 +616,10 @@ intent_weight`. `of(record)` is `priority_for(loc) × intent_for(loc)`, and
 - **The default weight is `0.1`**, measured and ratified 2026-09-28
   ([SR-TUNE](0135_tuning.md) decision 20). The prior is live only where a
   consumer declares `[doctype]`, so the shipped state is still `trivial`.
-- **`fux doctor`'s `ranking priors` row reports `intent_weight` with its
+- **`foxx doctor`'s `ranking priors` row reports `intent_weight` with its
   count of documents per `[doctype]` type** (W-246, [SR-DOCTOR](0152_doctor.md)
   decision 5a), counted with the same resolver.
-- **The resolver is [`query/intent.py`](../src/fux/query/intent.py)** — which
+- **The resolver is [`query/intent.py`](../src/foxx/query/intent.py)** — which
   intent, which type. Its three parity rules with Node (ASCII-only case and
   whitespace, `.` over every character, globs over code points) are stated
   there.
@@ -642,7 +642,7 @@ intent_weight`. `of(record)` is `priority_for(loc) × intent_for(loc)`, and
 
 **W-278 — the section term's third form (2026-10-13; branch, unmerged).** `rank._section_gain` and `rank.mjs::sectionGain` score the best section **as a short document** (its own body and heading, the parent's title, path and ctx, the document `avg_wlen`) against the document without its anchor fold, and `Corpus` loses its section statistics. The mechanism is [SR-SECTIONS](0161_sections.md) decision 5's; decision 6's one-scorer rule holds.
 
-**No decision here moved** (W-287, 2026-10-19): `src/fux/text/chunk.py` gains `TableRow` and the pipe-less table rule ([SR-CHUNKING](0151_chunking.md) decisions 2a–2b); document ranking — `rank()`, BM25F, the analyzer — is untouched, and a row's three-field passage score is [SR-REFER](0127_refer-plane.md) decision 28's.
+**No decision here moved** (W-287, 2026-10-19): `src/foxx/text/chunk.py` gains `TableRow` and the pipe-less table rule ([SR-CHUNKING](0151_chunking.md) decisions 2a–2b); document ranking — `rank()`, BM25F, the analyzer — is untouched, and a row's three-field passage score is [SR-REFER](0127_refer-plane.md) decision 28's.
 
 **No decision here moved** (W-288, 2026-10-20): `text/chunk.py` imports its heading grammar from `decode/ext/markdown.py`, and `tune.py`'s module docstring names that path ([SR-DECODE](0139_decode.md) decision 24). `Scoring` and `rank()` are untouched.
 
@@ -717,7 +717,7 @@ as one), used only by the merged query; `fold` and the shipped weight are untouc
   titles are written by hand — this repo's own records — and **fails for
   everything whose title is derived from its filename or absent**, where the
   path segments are the only place some nouns occur at all. Analyzer v2 is what
-  makes the field pay: identifier splitting turns `src/fux/query/bm25f.py` into
+  makes the field pay: identifier splitting turns `src/foxx/query/bm25f.py` into
   terms a query can reach instead of one opaque token.
 - **Sort on raw floats.** Rejected: the two paths' low-order bits differ by
   construction, so raw-float ordering would make the differential law
@@ -726,7 +726,7 @@ as one), used only by the merged query; `fold` and the shipped weight are untouc
   tuning on 50 goldens overfits, and the archived numbers give a cross-build
   correctness check a tuned set would forfeit. A tuning run is a pre-registered
   measurement, not a preference — which is why the knobs exist per-repo in
-  `.fux/config/tune.toml` rather than being moved in `bm25f.py`.
+  `.foxx/config/tune.toml` rather than being moved in `bm25f.py`.
 - **Drop stopword filtering as "not in the spec".** Rejected on measurement,
   which showed the failure directly.
 - **Demote superseded documents by default.** Rejected on measurement — see
@@ -734,12 +734,12 @@ as one), used only by the merged query; `fold` and the shipped weight are untouc
 
 ### Reference (required)
 
-- The scorer — [`src/fux/query/bm25f.py`](../src/fux/query/bm25f.py); the
-  single sort — [`rank.py`](../src/fux/query/rank.py) (its docstring is the
+- The scorer — [`src/foxx/query/bm25f.py`](../src/foxx/query/bm25f.py); the
+  single sort — [`rank.py`](../src/foxx/query/rank.py) (its docstring is the
   normative statement of why scoring is shared); the analyzer pipeline —
-  [`analyzer.py`](../src/fux/text/analyzer.py) and the Porter stemmer in
-  [`stem.py`](../src/fux/text/stem.py).
-- ⚠ [`tokenize.py`](../src/fux/text/tokenize.py) is a **thin shim that
+  [`analyzer.py`](../src/foxx/text/analyzer.py) and the Porter stemmer in
+  [`stem.py`](../src/foxx/text/stem.py).
+- ⚠ [`tokenize.py`](../src/foxx/text/tokenize.py) is a **thin shim that
   re-exports `analyze`**, kept deliberately: it is the entry point `ingest/` and
   `query/` have always imported, and keeping it is what makes both sides get the
   same analysis *by construction* rather than by review. Follow the shim, not
@@ -771,26 +771,26 @@ this veto watches for.
 
 ```bash
 # 1. one scorer, one sort — a third file scoring is the veto
-grep -rln 'k1 + 1\|score_record\|def rank(' src/fux/query/
+grep -rln 'k1 + 1\|score_record\|def rank(' src/foxx/query/
 # expect: bm25f.py and rank.py only
 
 # 2. the order is still rounded and id-tie-broken (the accelerator depends on it)
-grep -n 'round(' src/fux/query/rank.py
+grep -n 'round(' src/foxx/query/rank.py
 # expect: the sort key, rounding to 9 places
 
 # 3. ingest and query still share one analyzer entry point
-grep -rn 'from ..text.tokenize import\|from .tokenize import' src/fux/
+grep -rn 'from ..text.tokenize import\|from .tokenize import' src/foxx/
 # expect: both ingest/ and query/ importing the same module, text/tokenize.py
 
 # 4. the shipped values still match the archived baseline the checks rest on
-grep -nE '^(k1|b|body|heading|title|path|ctx) ' src/fux/templates/tune.toml.txt
+grep -nE '^(k1|b|body|heading|title|path|ctx) ' src/foxx/templates/tune.toml.txt
 # expect: 1.2, 0.15, then 1.0 3.0 2.0 1.5 1.0 — body and heading unmoved.
-# The template is what `fux setup` writes and `--no-tune` reads; a repo's own
-# `.fux/config/tune.toml` may set any of them, so the archived-baseline claim holds for
+# The template is what `foxx setup` writes and `--no-tune` reads; a repo's own
+# `.foxx/config/tune.toml` may set any of them, so the archived-baseline claim holds for
 # `ask --no-tune` and for a repo that kept the template's values.
 
 # 5. the scorer takes them as ONE object, so half a fraction cannot be reweighted
-grep -nE 'scoring: Scoring|weights: tuple' src/fux/query/bm25f.py
+grep -nE 'scoring: Scoring|weights: tuple' src/foxx/query/bm25f.py
 # expect: `scoring: Scoring` on weighted_tf, derive_wlen and score_record, and
 # `weights:` ONLY on the Scoring dataclass field. A bare `weights` parameter
 # reappearing on a scorer is the defect decision 3a names.
@@ -813,11 +813,11 @@ evidence.*
 
 **Code**
 
-- [`src/fux/text/analyzer.py`](../src/fux/text/analyzer.py)
-- [`src/fux/query/bm25f.py`](../src/fux/query/bm25f.py)
-- [`src/fux/query/rank.py`](../src/fux/query/rank.py)
-- [`src/fux/text/stem.py`](../src/fux/text/stem.py)
-- [`src/fux/text/tokenize.py`](../src/fux/text/tokenize.py)
+- [`src/foxx/text/analyzer.py`](../src/foxx/text/analyzer.py)
+- [`src/foxx/query/bm25f.py`](../src/foxx/query/bm25f.py)
+- [`src/foxx/query/rank.py`](../src/foxx/query/rank.py)
+- [`src/foxx/text/stem.py`](../src/foxx/text/stem.py)
+- [`src/foxx/text/tokenize.py`](../src/foxx/text/tokenize.py)
 
 **Measured evidence**
 

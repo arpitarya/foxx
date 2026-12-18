@@ -10,7 +10,7 @@ feature: the boundary between the archived engine and this one
 owns: []
 laws: [L2, L4]
 timestamp: 2026-08-18T00:00:00Z
-content_sha: 07db6da5b2450a6eb0159861907c38197c5e9eafb8d6c11116dba4e84d791e76
+content_sha: 42b72824c8944cb940506fcab5d527cb0ff8eb6ef0b900815bbb46d744dd1a14
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -121,7 +121,7 @@ reviving one needs a new record and Arpit's sign-off, exactly as rule 1 says.
 
 **7. Explicitly out of scope**, and named so nobody re-proposes them casually:
 the SQLite substrate, the per-file cache, the lean profile, the state plane,
-`fux.lock`, adapters beyond the capped three, and every deferred item.
+`foxx.lock`, adapters beyond the capped three, and every deferred item.
 
 ### Consequences
 
@@ -159,9 +159,9 @@ the SQLite substrate, the per-file cache, the lean profile, the state plane,
 - The archived engine — [`archive/v0.26/`](../archive/v0.26/); the archive
   map — [`archive/README.md`](../archive/README.md).
 - Ports already landed, with their modules named in docstrings —
-  [`src/fux/frontmatter.py`](../src/fux/frontmatter.py),
-  [`src/fux/text/tokenize.py`](../src/fux/text/tokenize.py),
-  [`src/fux/query/bm25f.py`](../src/fux/query/bm25f.py).
+  [`src/foxx/frontmatter.py`](../src/foxx/frontmatter.py),
+  [`src/foxx/text/tokenize.py`](../src/foxx/text/tokenize.py),
+  [`src/foxx/query/bm25f.py`](../src/foxx/query/bm25f.py).
 - The archived baselines this rests on —
   [`work/regression/README.md`](../work/regression/README.md) §Archived runs.
 
@@ -174,7 +174,7 @@ or if `src/` ever imports the archive.
 
 ```bash
 # 1. the archive is still never imported by live code
-grep -rn 'archive' src/fux/ --include='*.py' | grep -E '^\S+:\s*(import|from)'
+grep -rn 'archive' src/foxx/ --include='*.py' | grep -E '^\S+:\s*(import|from)'
 # expect: no output
 
 # 2. the archive is still unmodified
@@ -182,7 +182,7 @@ git log --oneline -- archive/v0.26/ | head -3
 # expect: nothing since it was archived
 
 # 3. a port names where it came from
-grep -rln 'archive/v0.26' src/fux/
+grep -rln 'archive/v0.26' src/foxx/
 # expect: docstrings in the ported modules, and only those
 ```
 
@@ -201,9 +201,9 @@ evidence.*
 
 **Code**
 
-- [`src/fux/frontmatter.py`](../src/fux/frontmatter.py)
-- [`src/fux/query/bm25f.py`](../src/fux/query/bm25f.py)
-- [`src/fux/text/tokenize.py`](../src/fux/text/tokenize.py)
+- [`src/foxx/frontmatter.py`](../src/foxx/frontmatter.py)
+- [`src/foxx/query/bm25f.py`](../src/foxx/query/bm25f.py)
+- [`src/foxx/text/tokenize.py`](../src/foxx/text/tokenize.py)
 
 **Measured evidence**
 

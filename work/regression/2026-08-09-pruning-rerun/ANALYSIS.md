@@ -15,7 +15,7 @@ for: a corpus whose documents are long enough that pruning is a real treatment.
 ```bash
 # 1. acquire the corpus once — a LAB activity, pinned by sha256 manifest
 archive/v0.26/.venv/bin/python tools/pruning-eval/fetch_rfc.py \
-    --out ~/my_programs/fux-lab/rfc --workers 5
+    --out ~/my_programs/foxx-lab/rfc --workers 5
 
 # 2. the corpus gate — must pass BEFORE any arm runs
 archive/v0.26/.venv/bin/python tools/pruning-eval/corpus_gate.py \

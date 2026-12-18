@@ -2,7 +2,7 @@
 
 🔴 **W-244 (L11 decision 9).** Seven repo tests walked the root with
 `ROOT.rglob(...)` and dropped unwanted paths AFTER the walk had listed them. On
-2026-10-03 the same shape in `fux ingest` listed `work/golden/`, the sealed
+2026-10-03 the same shape in `foxx ingest` listed `work/golden/`, the sealed
 answer key's parent, while the tree was LOCKED. Filtering the output does not
 stop a walk reading, and no hook sees a walk a program does on its own, so the
 directory is **never entered**: `os.walk` drops it from descent before listing

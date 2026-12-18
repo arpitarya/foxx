@@ -5,7 +5,7 @@ from __future__ import annotations
 import subprocess
 from pathlib import Path
 
-from fux.maintain import hooks
+from foxx.maintain import hooks
 
 
 def _git(cwd: Path, *args: str) -> str:

@@ -2,28 +2,28 @@
 type: Standing Record
 kind: component
 name: SR-TYPES
-title: "SR-TYPES (0128) — which files are documents, and which metadata keys are searchable: a built-in allowlist, overridable by .fux/config/formats.toml and by .fuxignore"
-description: "Prose plus every format a built-in decoder reads is compiled in as an allowlist; a committed types file replaces it, and .fux/.fuxignore outranks it in both directions. The file is required since W-225 stage 4a, written with that default spelled out; it never means everything and never nothing."
+title: "SR-TYPES (0128) — which files are documents, and which metadata keys are searchable: a built-in allowlist, overridable by .foxx/config/formats.toml and by .foxxignore"
+description: "Prose plus every format a built-in decoder reads is compiled in as an allowlist; a committed types file replaces it, and .foxx/.foxxignore outranks it in both directions. The file is required since W-225 stage 4a, written with that default spelled out; it never means everything and never nothing."
 status: accepted
 date: 2026-08-20
 amended: 2026-10-20
-feature: the file-type allowlist and `.fux/config/formats.toml`
-owns: [src/fux/acquire/typesfile.py@1a0421594be1, .fux/config/formats.toml@9c112c6568dd]
+feature: the file-type allowlist and `.foxx/config/formats.toml`
+owns: [src/foxx/acquire/typesfile.py@48818db5c9eb, .foxx/config/formats.toml@a7eb12bdf706]
 laws: [L2, L4]
 timestamp: 2026-08-20T00:00:00Z
-content_sha: 9af92c185780f9d269823182e72f3dfa71dd410508efc055608ed77ae54a9cf2
+content_sha: 604d3ce3c34b815346cd5072a552c79f039215be25c453715968d07addc45806
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
 
 **Owns** — the components this record decides:
 
-- [`.fux/config/formats.toml`](../.fux/config/formats.toml) · file
-- [`src/fux/acquire/typesfile.py`](../src/fux/acquire/typesfile.py) · file
+- [`.foxx/config/formats.toml`](../.foxx/config/formats.toml) · file
+- [`src/foxx/acquire/typesfile.py`](../src/foxx/acquire/typesfile.py) · file
 
 **Describes** — reaches into, does not own:
 
-- [`src/fux/acquire/gitdir.py`](../src/fux/acquire/gitdir.py) · owned by [SR-INGEST](0106_ingest.md)
+- [`src/foxx/acquire/gitdir.py`](../src/foxx/acquire/gitdir.py) · owned by [SR-INGEST](0106_ingest.md)
 
 <!-- COMPONENTS-END -->
 
@@ -31,7 +31,7 @@ content_sha: 9af92c185780f9d269823182e72f3dfa71dd410508efc055608ed77ae54a9cf2
 
 ## §1 — For humans
 
-Fux once indexed **anything it could decode as UTF-8**. There was no third
+Foxx once indexed **anything it could decode as UTF-8**. There was no third
 condition after *is it in a configured directory* and *does it decode* — so a
 `results.json`, a `fixture.sh` and a `.svg` were all documents.
 
@@ -42,9 +42,9 @@ lockfiles, generated OpenAPI specs and vendored fixtures — the same waste, one
 corpus at a time.
 
 **An allowlist is compiled in, and every repo carries it on disk** as
-`.fux/config/formats.toml`, which the consumer edits. `fux setup` writes it with the
+`.foxx/config/formats.toml`, which the consumer edits. `foxx setup` writes it with the
 default spelled out, and since W-225 stage 4a (2026-09-27) the file is
-**required**: absent is an error naming it, and `fux doctor --fix` writes it
+**required**: absent is an error naming it, and `foxx doctor --fix` writes it
 back with the default — never *index everything*, which was the defect, and
 never *index nothing*, which looks like a broken engine.
 
@@ -52,13 +52,13 @@ never *index nothing*, which looks like a broken engine.
 `[decoders]` maps an extension to the module that reads it, and **a bound
 extension is a document**. `[meta]` routes a decoder's metadata (decision 13),
 and `[limits.<decoder>]` holds the built-in decoders' caps. Nothing in it subtracts — exclusions live in
-`.fux/.fuxignore`. ⚠ **It was `.fux/sources/types`, a line-grammar file, until
+`.foxx/.foxxignore`. ⚠ **It was `.foxx/sources/types`, a line-grammar file, until
 2026-09-11** (decision 12).
 
 ```mermaid
 flowchart TD
-    F["a file under a dirs entry"] --> G{".fuxignore?"}
-    G -->|ignored| S0["skipped:<br/>ignored by .fux/.fuxignore:N"]
+    F["a file under a dirs entry"] --> G{".foxxignore?"}
+    G -->|ignored| S0["skipped:<br/>ignored by .foxx/.foxxignore:N"]
     G -->|"explicitly ! re-included"| D
     G -->|"no rule matched"| E{"matched by a<br/>! exclusion?"}
     E -->|yes| S1["skipped:<br/>excluded by !pattern"]
@@ -76,7 +76,7 @@ flowchart TD
   a file under a dirs entry
         |
         v
-  .fuxignore says? --ignored--------> skipped: ignored by .fux/.fuxignore:N
+  .foxxignore says? --ignored--------> skipped: ignored by .foxx/.foxxignore:N
         |            --explicitly ! re-included--> straight to the decoder check
         | no rule matched
         v
@@ -91,7 +91,7 @@ flowchart TD
         v
      INDEXED
 
-  ONE file on top: .fux/.fuxignore, which decides in both directions.
+  ONE file on top: .foxx/.foxxignore, which decides in both directions.
   BELOW it, still a conjunction. No rule in the trio beats another.
 ```
 
@@ -102,7 +102,7 @@ flowchart TD
 Replacing the default — the file wins entirely:
 
 ```console
-$ cat .fux/config/formats.toml
+$ cat .foxx/config/formats.toml
 include = [
   "*.md",
 ]
@@ -110,7 +110,7 @@ include = [
 [decoders]
 geojson = "json"
 
-$ fux ingest --list-skipped
+$ foxx ingest --list-skipped
 docs/data.json: not an indexed file type
 docs/run.sh: not an indexed file type
 ```
@@ -118,19 +118,19 @@ docs/run.sh: not an indexed file type
 An empty allowlist is refused rather than silently emptying the index:
 
 ```console
-$ printf 'include = []\n' > .fux/config/formats.toml && fux ingest
-error: .fux/config/formats.toml: lists no file types - `include` and `[decoders]` are both
+$ printf 'include = []\n' > .foxx/config/formats.toml && foxx ingest
+error: .foxx/config/formats.toml: lists no file types - `include` and `[decoders]` are both
 empty - so nothing would be indexed. Add at least one entry, or delete the file
-and run `fux doctor --fix` to write the built-in list (…)
+and run `foxx doctor --fix` to write the built-in list (…)
 ```
 
 A leftover line-grammar file is refused, never quietly ignored:
 
 ```console
-$ fux ingest
-error: .fux/sources/types is the old types list; it moved to .fux/config/formats.toml
-(SR-TYPES decision 12). Run `fux setup` to write .fux/config/formats.toml from it - its
-`!` lines become .fux/.fuxignore lines - then delete .fux/sources/types. …
+$ foxx ingest
+error: .foxx/sources/types is the old types list; it moved to .foxx/config/formats.toml
+(SR-TYPES decision 12). Run `foxx setup` to write .foxx/config/formats.toml from it - its
+`!` lines become .foxx/.foxxignore lines - then delete .foxx/sources/types. …
 ```
 
 ---
@@ -182,35 +182,35 @@ thresholds, and this was not one.**
 
 ⚠ **Amended 2026-10-20 (W-289 phase 2, [SR-PLUGINS](0165_plugins.md) P3): the
 allowlist IN FORCE is prose plus every suffix a DECLARED package claims.** The
-decoders left fux-core for `fux-decoder-*` packages that run only when
-`.fux/config/plugins.toml` declares them, so *a built-in decoder* now means a
-first-party module, declared or not. What `fux setup` writes is unchanged — the
+decoders left foxx-core for `foxx-decoder-*` packages that run only when
+`.foxx/config/plugins.toml` declares them, so *a built-in decoder* now means a
+first-party module, declared or not. What `foxx setup` writes is unchanged — the
 six prose globs and every first-party binding, read from `constants.toml`
 without importing a package — and that file is the ceiling. Below it,
 `gitdir.read_types` drops every glob whose format no declared package (and no
-consumer file in `.fux/decoders/`) reads: such a file is not walked, never read
-as prose, and counted on `fux ingest`'s stderr naming the package
+consumer file in `.foxx/decoders/`) reads: such a file is not walked, never read
+as prose, and counted on `foxx ingest`'s stderr naming the package
 ([SR-INGEST](0106_ingest.md) decision 4b). **Declaring the package is the whole
-change** — nobody edits this list to start reading a format fux already wrote
-down — and with no `.fux/config/plugins.toml` at all the allowlist in force is the
+change** — nobody edits this list to start reading a format foxx already wrote
+down — and with no `.foxx/config/plugins.toml` at all the allowlist in force is the
 prose globs alone. Both inputs are committed files, so the walk is still a
 function of committed bytes (L4), never of what a machine installed.
 
 **1a. The default is derived from BUILT-IN decoders only, never the live
 registry.** A default that grew when a consumer dropped a `logdoc.py` into
-`.fux/decoders/` would mean **adding a decoder silently starts indexing a new
+`.foxx/decoders/` would mean **adding a decoder silently starts indexing a new
 file type**. What counts as a document stays a committed line a human wrote.
 Pinned by `test_the_default_never_grows_from_a_consumer_decoder`.
 
-**2. `.fux/config/formats.toml` replaces the default when it exists.** It does not
+**2. `.foxx/config/formats.toml` replaces the default when it exists.** It does not
 extend it. Its shape is decision 12's.
 
-**2a. `.fux/.fuxignore` is where exclusions belong, and the types list has no
+**2a. `.foxx/.foxxignore` is where exclusions belong, and the types list has no
 subtraction at all.** Exclusion has one home,
-[`.fux/.fuxignore`](0144_fuxignore.md): `.fux/config/formats.toml` has no
-`exclude` key, a `!` glob in `include` is a loud error naming `.fuxignore`
-(decision 12, fork F4) — the same refusal `.fux/sources.yaml` makes of a `!`
-entry ([SR-SOURCES](0116_url-list.md)) — and `fux setup`'s conversion of the old
+[`.foxx/.foxxignore`](0144_foxxignore.md): `.foxx/config/formats.toml` has no
+`exclude` key, a `!` glob in `include` is a loud error naming `.foxxignore`
+(decision 12, fork F4) — the same refusal `.foxx/sources.yaml` makes of a `!`
+entry ([SR-SOURCES](0116_url-list.md)) — and `foxx setup`'s conversion of the old
 types file moves every `!` line there.
 
 **3. The default, never "everything" and never "nothing".**
@@ -250,31 +250,31 @@ is the line-delimited sibling of `.json`. Source code, shell scripts and
 anchored at the repo root. That is what makes `*.md` mean *every markdown file*
 rather than *a markdown file at the root*.
 
-**7. Below `.fuxignore`, the two conditions are a conjunction, deliberately
-not a priority order.** A file `.fux/.fuxignore` says nothing about is indexed
-**iff** it is under a `paths:` entry of `.fux/sources.yaml` **and** it matches
+**7. Below `.foxxignore`, the two conditions are a conjunction, deliberately
+not a priority order.** A file `.foxx/.foxxignore` says nothing about is indexed
+**iff** it is under a `paths:` entry of `.foxx/sources.yaml` **and** it matches
 the type allowlist. **Neither overrides the other, so there is no order to
 remember between them.**
 
 ⚠ **There is exactly one thing above the pair, and it decides in both
-directions** ([SR-FUXIGNORE](0144_fuxignore.md) decision 4). A path
-`.fux/.fuxignore` **ignores** is skipped whatever this allowlist says; a path it
+directions** ([SR-FOXXIGNORE](0144_foxxignore.md) decision 4). A path
+`.foxx/.foxxignore` **ignores** is skipped whatever this allowlist says; a path it
 **explicitly re-includes** with a `!` line is indexed whatever this allowlist
 says. **`!*.py` therefore indexes Python as raw bytes** — the exact shape this
 record was opened about. It costs one explicit line a human wrote, in one
-committed file, and `fux ingest --list-skipped` shows the result.
+committed file, and `foxx ingest --list-skipped` shows the result.
 
-**The conjunction holds for `fux add`, and not for `.fuxignore`** — a CLI
+**The conjunction holds for `foxx add`, and not for `.foxxignore`** — a CLI
 verb may not outrank the allowlist ([SR-SOURCES](0116_url-list.md): adding a
 file never overrides the type allowlist), and a committed line in the one file
 named after exclusion may. The difference is that the second is visible in a
 file you can read; making an `add` win would index a document *for a reason
-nobody could see in any list*, which is the argument that keeps `fux add` below
+nobody could see in any list*, which is the argument that keeps `foxx add` below
 the allowlist.
 
 **8. Every rejection is reported with its reason** — `not an indexed file type`,
-for a `!` exclusion the pattern that did it, and for `.fuxignore` the file, the
-line number and the pattern (`ignored by .fux/.fuxignore:12 \`*.log\``).
+for a `!` exclusion the pattern that did it, and for `.foxxignore` the file, the
+line number and the pattern (`ignored by .foxx/.foxxignore:12 \`*.log\``).
 **A filter nobody can see is the failure this record was opened about**, and it
 is why the one file that now outranks this allowlist has to say which of its
 lines did it.
@@ -283,15 +283,15 @@ lines did it.
 the `Content-Type` its fetcher declared ([SR-FETCHER](0117_fetcher.md)
 decision 5a) — there is no extension to filter on.
 
-**10. `fux setup` writes the file with the default spelled out as LIVE lines.**
-A consumer should be able to see what fux considers a document without reading
+**10. `foxx setup` writes the file with the default spelled out as LIVE lines.**
+A consumer should be able to see what foxx considers a document without reading
 its source.
 
 ⚠ **Amended 2026-08-27. This decision read "spelled out, *commented*", and that
 word made the record contradict itself.** A file of nothing but comments has no
 active pattern; decision 2 makes a present file replace the default entirely, so
-`read_types` raised `lists no file types, so nothing would be indexed` — **`fux
-setup` followed by `fux ingest` failed on every fresh repo**, which is the
+`read_types` raised `lists no file types, so nothing would be indexed` — **`foxx
+setup` followed by `foxx ingest` failed on every fresh repo**, which is the
 out-of-the-box path, not an edge case. Nothing caught it because no test
 composed the two verbs; `tests/test_setup.py` and `tests/ingest/test_gitdir.py`
 between them did not contain the word `types`.
@@ -303,14 +303,14 @@ engine that wrote it and cannot go stale in the source.
 ⚠ **The list freezes at setup.** Setup is write-if-missing, so a built-in decoder
 added after a repo ran setup widens `DEFAULT_TYPES` and does **not** touch that
 repo's file. That is a real behaviour change and it is stated rather than
-buried: it is decision 1a's rule applied to fux's own decoders, and for any repo
+buried: it is decision 1a's rule applied to foxx's own decoders, and for any repo
 that has run setup it retires the ⚠ consequence below about the default moving
 whenever a built-in decoder is added. A repo with **no** types file still tracks
 `DEFAULT_TYPES` and still sees that movement.
 
 **11. The types list BINDS an extension to the decoder that reads it —
 since decision 12, `<ext> = "<module stem>"` under `[decoders]`; until then
-`decoder=<module stem>` on a line — and fux CHECKS the binding rather than
+`decoder=<module stem>` on a line — and foxx CHECKS the binding rather than
 trusting it.** Ruled by Arpit 2026-09-01: *"don't comment it, map it in a proper
 way and use the file as map."* The prose below still speaks of *a line*; each
 such line is one `[decoders]` key now.
@@ -336,7 +336,7 @@ file, so a path-scoped binding would silently apply corpus-wide.
 the code installed on a machine — a built-in's `EXTENSIONS` tuple, possibly
 replaced by a consumer module of the same name under
 [SR-DECODE](0139_decode.md) decision 5. Two people with different
-`.fux/decoders/` contents could commit **different indexes from the same
+`.foxx/decoders/` contents could commit **different indexes from the same
 sources**, and nothing in the repo recorded which decoder had run. The binding
 makes the answer a committed line, which is the same move decision 1a already
 makes for *what is indexed*: **adding a decoder must not, by itself, change the
@@ -363,7 +363,7 @@ refused by it.
 
 **`EXTENSIONS` is a decoder's DEFAULT CLAIM, not a declaration of what it is
 capable of reading.** A `.geojson` is JSON and `json` reads JSON; a `.cnf` is
-an INI file. Requiring a consumer to copy `json.py` into `.fux/decoders/` and
+an INI file. Requiring a consumer to copy `json.py` into `.foxx/decoders/` and
 edit one tuple to say so would make the map **a worse answer than the code it
 replaced** — the file would be able to describe dispatch but not to change it,
 which is most of the point.
@@ -374,7 +374,7 @@ no decoder at all, so the binding is purely additive. The refused direction is
 the one where two answers exist and the line picks the module that does not want
 the extension — a typo or a stale line far more often than intent.
 
-⚠ **This is where the check gives ground, stated plainly.** fux cannot tell a
+⚠ **This is where the check gives ground, stated plainly.** foxx cannot tell a
 deliberate `*.geojson decoder=json` from a typo'd one, and no longer tries.
 **The two mistakes are not the same size:** a typo in the extending direction
 binds a decoder to a suffix no file has, which indexes nothing; the refused
@@ -385,21 +385,21 @@ that declares it — a committed file, which is the right weight for that intent
 
 **Absence still means the old behaviour.** A line with no `decoder=` resolves
 through the module tuples exactly as every line did before, so no existing
-types file changes meaning and no corpus moves. `fux setup` and `fux source
-add` now WRITE the binding they would have derived — the map fux already had,
+types file changes meaning and no corpus moves. `foxx setup` and `foxx source
+add` now WRITE the binding they would have derived — the map foxx already had,
 committed instead of implied — so a generated file states its dispatch and a
 hand-written one may stay silent.
 
 **A prose format carries no binding**, because no decoder is in its path — it
 is an `include` glob. (Under the line grammar, `render_line` omitted an
 attribute at an EMPTY default for this reason, the one narrowing of
-[SR-SOURCES](0116_url-list.md) decision 12; `.fux/config/formats.toml` refuses an empty
+[SR-SOURCES](0116_url-list.md) decision 12; `.foxx/config/formats.toml` refuses an empty
 binding outright, because `md = ""` binds nothing.)
 
-**12. The types list is `.fux/config/formats.toml` — an `include` glob array and a
-`[decoders]` table keyed by extension — and the old `.fux/sources/types` is
+**12. The types list is `.foxx/config/formats.toml` — an `include` glob array and a
+`[decoders]` table keyed by extension — and the old `.foxx/sources/types` is
 refused, never read.** Asked by Arpit 2026-09-11 (*"convert it to .toml … and put
-it in .fux dir rather than .fux/sources"*); the fork and all six sub-forks ruled
+it in .foxx dir rather than .foxx/sources"*); the fork and all six sub-forks ruled
 as proposed the same day in
 the compare doc [`types-toml.compare.md`](../archive/compare/types-toml.compare.md) (archived 2026-09-24; its options, reason-by-reason table and triggers are now in §Alternatives and veto condition 6 of this record).
 
@@ -424,11 +424,11 @@ See decision 13.
 
 | fork | ruled |
 |---|---|
-| F1 location | **`.fux/config/formats.toml`** — named `types.toml` for a few hours on 2026-09-11, then renamed on Arpit's ruling the same day (see below) — beside `tune.toml`, `output.toml`, `refusals.toml` and `pii.toml` — not in the source list |
+| F1 location | **`.foxx/config/formats.toml`** — named `types.toml` for a few hours on 2026-09-11, then renamed on Arpit's ruling the same day (see below) — beside `tune.toml`, `output.toml`, `refusals.toml` and `pii.toml` — not in the source list |
 | F2 shape | **`include` + `[decoders]`**, not an array of per-pattern tables. Entries were never order-sensitive (the loader sorts), so an ordered list would spend TOML's verbosity on an order nothing reads |
 | F3 does a binding admit? | **yes.** `[decoders] csv` makes `*.csv` a document; `"*.csv"` also in `include` is a loud *stated twice* error. Exact case only: `"*.CSV"` beside `csv` admits different files and is legal |
 | F4 subtraction | **none** — decision 2a |
-| F5 the old file | **refused** by `read_types`, by `decode` and by every `fux source` verb, and reported by `fux doctor`; `fux setup` **converts** it when `.fux/config/formats.toml` is missing, moving `!` lines to `.fuxignore` above the first hand-written pattern, and tells the human to delete the old file |
+| F5 the old file | **refused** by `read_types`, by `decode` and by every `foxx source` verb, and reported by `foxx doctor`; `foxx setup` **converts** it when `.foxx/config/formats.toml` is missing, moving `!` lines to `.foxxignore` above the first hand-written pattern, and tells the human to delete the old file |
 | F6 error positions | the **key** always (`decoders.geojson`); `:lineno` only when a scan finds exactly one line |
 
 **Why `formats.toml`, and not `types.toml`, `map.toml` or `decoders.toml`** (Arpit,
@@ -436,7 +436,7 @@ See decision 13.
 decoder reads each* — and "format" is the word this record already uses for
 exactly that. `types` collides with MIME types and type systems. `map` names no
 concern, where every sibling (`tune`, `output`, `pii`, `refusals`) does.
-`decoders.toml` would sit beside `.fux/decoders/` and read as configuration for
+`decoders.toml` would sit beside `.foxx/decoders/` and read as configuration for
 those modules, and half the file — `include` — has no decoder in it. **The code
 names stay** (`typesfile.py`, `read_types`, `--types`, SR-TYPES): renaming the
 flag breaks every script that calls it, for a cosmetic gain. ⚠ **`types.toml`
@@ -476,7 +476,7 @@ spend TOML's verbosity on an order nothing reads.
 rejected *"a `[sources] types` TOML array"* for three reasons. Two do not reach
 this shape: a multi-line array is one entry per line and merges line by line
 ([SR-SOURCES](0116_url-list.md) decisions 1-2), and a file of its own is not a
-corpus decision buried in `fux.toml`. **The third does, and is paid**: the
+corpus decision buried in `foxx.toml`. **The third does, and is paid**: the
 three source lists no longer share one grammar and one writer.
 
 **What the shape makes impossible rather than checked.**
@@ -486,25 +486,25 @@ three source lists no longer share one grammar and one writer.
   in the corpus, and which `_bound_extension` refused at resolution — cannot be
   written. That check is deleted, not moved.
 - **Two bindings for one extension.** *"Defining a key multiple times is
-  invalid"* — TOML refuses it before fux reads a value.
+  invalid"* — TOML refuses it before foxx reads a value.
 
-**What is still checked, by [`typesfile.py`](../src/fux/acquire/typesfile.py):**
+**What is still checked, by [`typesfile.py`](../src/foxx/acquire/typesfile.py):**
 the closed key set (`tomllib` accepts anything); every glob by the rule the line
 grammar used (`_type_reason`); every module name by its shape
 (`_decoder_reason`); and an extension key's shape — lowercase, no dot, no glob
 character. Existence and redirection stay `decode._bind`'s, decision 11a.
 
 **The reader is lenient, the writer is strict** — [SR-SOURCES](0116_url-list.md)
-decision 13, kept. Any valid TOML with the two keys loads. `fux setup` and the
-`fux source` verbs write the canonical layout — `include = [` on its own line,
+decision 13, kept. Any valid TOML with the two keys loads. `foxx setup` and the
+`foxx source` verbs write the canonical layout — `include = [` on its own line,
 one glob per line, one `key = "value"` per line under `[decoders]`, decoders
 grouped by module — and every edit changes **one line** and re-parses its own
-result before writing. **A layout fux did not write is refused, not
+result before writing. **A layout foxx did not write is refused, not
 reformatted**: a reformat would eat the comments inside the array. The stdlib
 reads TOML and does not write it, so the writer is hand-rolled (L2).
 
 **The old file is refused wherever the list is consulted**, including `decode`,
-because `fux ask` decodes fetched documents without walking: a binding it
+because `foxx ask` decodes fetched documents without walking: a binding it
 silently stopped seeing would re-read them with a different decoder than the
 index was built with. **Silently ignoring it is disqualified** — the default
 would take its place and the index would change with nothing saying so, the
@@ -512,27 +512,27 @@ worst case decision 11 names.
 
 **The conversion changes no index byte, and that was measured rather than
 argued.** This repo's corpus was ingested `--full` with the line-grammar file,
-then converted by `fux setup` and ingested `--full` again: **254 of 254 shards
-and `.fux/.fuxignore` byte-identical, 0 documents changed** (2026-09-11). The
+then converted by `foxx setup` and ingested `--full` again: **254 of 254 shards
+and `.foxx/.foxxignore` byte-identical, 0 documents changed** (2026-09-11). The
 two ingests must share one tree and one git history, because a record's `mtime`
 is a commit timestamp. Held going forward by
 `tests/test_setup.py::test_the_converted_file_states_what_the_old_one_admitted`.
 An upper-case bound pattern (`*.CSV decoder=csv`) is **refused, not converted**:
 a `csv` binding admits `*.csv`, so either silent answer would move the allowlist.
 
-**`[sources] types_file` in `fux.toml` is refused by name** ([SR-CONFIG](0113_config.md)).
-`config.schema.json` advertised it with a default of `.fux/sources/types`, and
+**`[sources] types_file` in `foxx.toml` is refused by name** ([SR-CONFIG](0113_config.md)).
+`config.schema.json` advertised it with a default of `.foxx/sources/types`, and
 nothing had ever read it.
 
 <!-- L12-VALUES-START -->
 
 **Where this record's fixed values live — [L12](0014_LAW-12-values-live-in-config.md), W-225, 2026-09-27.**
 Each name below keeps its spelling in code and holds no literal: it is read from
-[`src/fux/constants.toml`](../src/fux/constants.toml), and a missing key stops the
+[`src/foxx/constants.toml`](../src/foxx/constants.toml), and a missing key stops the
 process naming it ([SR-CONSTANTS](0159_constants.md)). **The values are unchanged** —
 this moved where they are written, not what they are.
 
-- `src/fux/acquire/gitdir.py` — `_PROSE_TYPES` ← `[decoders] prose_types`
+- `src/foxx/acquire/gitdir.py` — `_PROSE_TYPES` ← `[decoders] prose_types`
 
 <!-- L12-VALUES-END -->
 
@@ -546,18 +546,18 @@ carries them.
 
 - **Because the caps have no copy in code, the file has nothing to fall back
   to**, so `typesfile.read` raises on an absent file, and `read_types` no
-  longer substitutes `DEFAULT_TYPES`. `fux setup` and `fux doctor --fix` write
+  longer substitutes `DEFAULT_TYPES`. `foxx setup` and `foxx doctor --fix` write
   the file with `DEFAULT_TYPES` spelled out plus the caps template — which is
   exactly what absent used to mean, now on disk.
 - **`--fix` adds only missing `[limits]` keys to a present file.** `include`,
   `[decoders]` and `[meta]` are the consumer's own lists (decision 1a) and are
   never written into.
-- **A changed cap re-extracts the corpus** at the next `fux ingest`: the caps
+- **A changed cap re-extracts the corpus** at the next `foxx ingest`: the caps
   are in the extract-config digest ([SR-INGEST](0106_ingest.md)).
 
 **`typesfile.py` holds no numeral** ([L12](0014_LAW-12-values-live-in-config.md) decision 6a, W-225 stage 5a, 2026-09-28): `[decoders]` lines are matched by named groups (`key`, `value`), `*.` is removed with `removeprefix`, and a control character is recognised by comparison rather than by code point. The file it writes is unchanged.
 
-**Decision 14's caps are twenty-four now** ([L12](0014_LAW-12-values-live-in-config.md) decision 6a, W-225 stage 5b, 2026-09-28): `[limits.html] charset_scan_bytes`, `[limits.xml] prolog_bytes`, and `[limits.yaml] indent_step` and `min_value_len` joined them. Each is a whole number `>= 1`, and what each means is [SR-DECODE](0139_decode.md)'s. A `formats.toml` that lacks one stops `fux ingest` until `fux doctor --fix` writes it.
+**Decision 14's caps are twenty-four now** ([L12](0014_LAW-12-values-live-in-config.md) decision 6a, W-225 stage 5b, 2026-09-28): `[limits.html] charset_scan_bytes`, `[limits.xml] prolog_bytes`, and `[limits.yaml] indent_step` and `min_value_len` joined them. Each is a whole number `>= 1`, and what each means is [SR-DECODE](0139_decode.md)'s. A `formats.toml` that lacks one stops `foxx ingest` until `foxx doctor --fix` writes it.
 
 **Twenty-six since 2026-10-19** (W-287 A4): `[limits.html] header_fill_percent` and `[limits.xlsx] header_fill_percent` (both 60) — the share of a table's width its header row must fill, [SR-TABULAR](0150_tabular.md) decision 8.
 
@@ -574,8 +574,8 @@ carries them.
 ### Consequences
 
 - ✅ **A declared type nothing can READ is REPORTED (2026-09-14, W-163).**
-  `fux doctor`'s `declared types are readable` row names an include glob whose
-  extension no built-in and no `.fux/decoders/` decoder claims: the documents
+  `foxx doctor`'s `declared types are readable` row names an include glob whose
+  extension no built-in and no `.foxx/decoders/` decoder claims: the documents
   match, are walked, and are then indexed as raw bytes or skipped — while this
   committed file says they are documents.
   ⚠ **Not the same finding as SR-DECODE's `decoder bindings` row**, which fires
@@ -595,19 +595,19 @@ carries them.
 - **It does not replace exclusion.** An `evidence/report.md` is still prose in a
   place you do not want indexed. Both are needed; this one is larger and
   simpler — and exclusion now lives in
-  [`.fux/.fuxignore`](0144_fuxignore.md) rather than in `!` lines here.
+  [`.foxx/.foxxignore`](0144_foxxignore.md) rather than in `!` lines here.
 - ⚠ **The allowlist is no longer the last word.** One explicit `!` line in
-  `.fux/.fuxignore` admits a format with no decoder, as raw bytes. That is the
-  cost SR-FUXIGNORE decision 4 pays for the file meaning what its name says,
+  `.foxx/.foxxignore` admits a format with no decoder, as raw bytes. That is the
+  cost SR-FOXXIGNORE decision 4 pays for the file meaning what its name says,
   and **nothing has been measured about how often anyone reaches for it.**
-- **Two files**: `.fux/sources.yaml` says *where* (`paths:`) and *what else*
-  (`urls:`), and `.fux/config/formats.toml` says *what* — and, since decision
+- **Two files**: `.foxx/sources.yaml` says *where* (`paths:`) and *what else*
+  (`urls:`), and `.foxx/config/formats.toml` says *what* — and, since decision
   11, *read by what*.
 - 🔴 **Decision 12's costs, stated.** The types list shares no parser and no
-  writer with `.fux/sources.yaml` — `sources.py` branches on `types` in every
+  writer with `.foxx/sources.yaml` — `sources.py` branches on `types` in every
   verb. A semantic error in the types file does not guarantee `file:lineno`,
-  which `.fux/sources.yaml` promises. And a repo that ran `fux setup` before
-  2026-09-11 stops at its next `fux ingest` until it runs `fux setup` and deletes
+  which `.foxx/sources.yaml` promises. And a repo that ran `foxx setup` before
+  2026-09-11 stops at its next `foxx ingest` until it runs `foxx setup` and deletes
   the old file — loud, one command, and deliberate.
   ⚠ **The format split is accepted permanently** (W-251 §2, 2026-10-04): the
   three lists stay in two formats, because the URL line's per-line diff review
@@ -619,8 +619,8 @@ carries them.
   and is still refused — it is veto condition 1, unchanged.
 - ⚠ **A hand-written types file states no bindings and gets no warning.** An
   `include` glob for a decoded format (`"*.csv"`) still resolves through the
-  module tuples, exactly as before — so the map is complete only in files fux
-  generated or a human filled in. Nothing reports the gap today; `fux doctor`
+  module tuples, exactly as before — so the map is complete only in files foxx
+  generated or a human filled in. Nothing reports the gap today; `foxx doctor`
   is where that would go.
 - **A `.txt` or `.org` corpus works with no configuration**, which is the half
   of the argument a compiled-in-only allowlist could not deliver.
@@ -637,12 +637,12 @@ Full matrix in
 the short version:
 
 - **A types file with no built-in default.** Rejected: every consumer writes the
-  same four lines before fux indexes anything, and a missing or empty file
+  same four lines before foxx indexes anything, and a missing or empty file
   silently produces an empty index. ⚠ Decision 14 does NOT take this option:
-  the built-in default still exists and `fux setup` / `fux doctor --fix` write
+  the built-in default still exists and `foxx setup` / `foxx doctor --fix` write
   it, and a missing file is a loud, named error rather than an empty index.
 - **A compiled-in allowlist with no override.** Rejected: a team whose runbooks
-  are `.adoc` waits for a fux release to index their own documents. For a `$0`
+  are `.adoc` waits for a foxx release to index their own documents. For a `$0`
   offline tool that is a hard stop.
 - **A `types=` attribute per source path.** Rejected as more expressive than the
   problem, and it repeats the same globs on every line — but **not excluded
@@ -656,11 +656,11 @@ the short version:
   | why TOML had been refused | where | does it hold against decision 12? |
   |---|---|---|
   | a large inline array is one diff hunk, one merge conflict | [SR-SOURCES](0116_url-list.md) decisions 1–2 | **No** — TOML arrays span lines with trailing commas and comments; one entry per line merges line by line, and the writer keeps that layout |
-  | it buries a corpus decision in config (`fux.toml`) | SR-SOURCES §Alternatives | **No** — its own file, beside `tune.toml`, not a key in `fux.toml` |
+  | it buries a corpus decision in config (`foxx.toml`) | SR-SOURCES §Alternatives | **No** — its own file, beside `tune.toml`, not a key in `foxx.toml` |
   | one parser for every source list | [SR-SOURCES](0116_url-list.md) | 🔴 **Yes — the cost is real and decision 12 pays it**: `types` has its own reader and `sources.py` a second writer |
-- **Leave `.fux/sources/types` as it was, or move it to `.fux/types` in the same
+- **Leave `.foxx/sources/types` as it was, or move it to `.foxx/types` in the same
   line grammar** (options A and B under decision 12). Rejected: neither answers
-  the ask — Arpit asked for TOML in `.fux/`, and B moves the file without
+  the ask — Arpit asked for TOML in `.foxx/`, and B moves the file without
   changing what makes it awkward.
 - **An array of tables, one per pattern** (`[[type]] pattern = … decoder = …`).
   Rejected under decision 12: two to three lines per entry, it suggests an
@@ -669,7 +669,7 @@ the short version:
 - **YAML.** Rejected under decision 12: a third-party parser is a runtime
   dependency a record would have to name under L2, for no gain over `tomllib`.
 - **Named type sets, ripgrep-style.** Rejected: ripgrep needs names because a
-  human types `-tweb` fifty times a day; fux reads a committed file once per
+  human types `-tweb` fifty times a day; foxx reads a committed file once per
   ingest. The indirection buys nothing and costs a second grammar.
 - **Content sniffing.** ⚠ **Disqualified, not merely rejected.** Deciding
   whether bytes "read as prose" is a classifier, it misfires silently, and **it
@@ -680,23 +680,23 @@ the short version:
 
 ### Reference (required)
 
-- The code: [`src/fux/acquire/gitdir.py`](../src/fux/acquire/gitdir.py)
+- The code: [`src/foxx/acquire/gitdir.py`](../src/foxx/acquire/gitdir.py)
   (`_PROSE_TYPES`, `_default_types`, `DEFAULT_TYPES`, `read_types`,
   `walk_sources`), the file itself in
-  [`src/fux/acquire/typesfile.py`](../src/fux/acquire/typesfile.py) (`parse`,
+  [`src/foxx/acquire/typesfile.py`](../src/foxx/acquire/typesfile.py) (`parse`,
   `read`, `check_legacy`, `render`, `add_include`, `set_decoder`, `remove`,
   `convert_legacy`), and `glob_match`, `_type_reason` and `_decoder_reason` in
-  [`src/fux/acquire/sourcelist.py`](../src/fux/acquire/sourcelist.py); the
+  [`src/foxx/acquire/sourcelist.py`](../src/foxx/acquire/sourcelist.py); the
   decoder registry the default unions with — [SR-DECODE](0139_decode.md).
 - Decision 11's binding, resolved and checked:
-  [`src/fux/decode/__init__.py`](../src/fux/decode/__init__.py)
+  [`src/foxx/decode/__init__.py`](../src/foxx/decode/__init__.py)
   (`_declared_bindings`, `_bind`, `builtin_bindings`), and written by
-  [`src/fux/setup.py`](../src/fux/setup.py) (`_seed_types`,
-  `_convert_legacy_types`) and [`src/fux/sources.py`](../src/fux/sources.py).
+  [`src/foxx/setup.py`](../src/foxx/setup.py) (`_seed_types`,
+  `_convert_legacy_types`) and [`src/foxx/sources.py`](../src/foxx/sources.py).
   Held by [`tests/decode/test_binding.py`](../tests/decode/test_binding.py)
   and [`tests/ingest/test_typesfile.py`](../tests/ingest/test_typesfile.py),
   including that a binding beats load order when two decoders claim one
-  extension, that every binding fux writes survives the check fux applies, and
+  extension, that every binding foxx writes survives the check foxx applies, and
   that a converted file admits exactly what the old one did
   (`tests/test_setup.py`).
 - **TOML v1.0.0** — *"Defining a key multiple times is invalid"*; arrays span
@@ -730,7 +730,7 @@ the short version:
 
 1. **A consumer needs different types for different roots** — `docs/` is prose,
    `runbooks/` is `.adoc`, `vendor/` is nothing. The migration is additive: a
-   per-path type list in `.fux/sources.yaml` would override the global file for
+   per-path type list in `.foxx/sources.yaml` would override the global file for
    that root.
 2. **A consumer's corpus is majority prose in a format the default excludes**,
    so the built-in is wrong more often than right.
@@ -739,24 +739,24 @@ the short version:
    obvious direction.
 4. **A binding is checked at ingest but nothing checks it at rest** — i.e. a
    repo can sit for months with a types file naming a decoder that was deleted,
-   and learn about it only on the next `fux ingest`. Checkable today: `fux
+   and learn about it only on the next `foxx ingest`. Checkable today: `foxx
    doctor` does not resolve bindings. The migration is additive.
 5. **Two built-in decoders claim one extension.** `builtin_bindings()` resolves
    the collision by module order, which is arbitrary the moment it can happen —
-   and it is what `fux setup` writes into every new repo.
+   and it is what `foxx setup` writes into every new repo.
    `tests/decode/test_binding.py::test_every_builtin_extension_has_exactly_one_builtin_binding`
    fails the day this becomes true.
 4. **The default is ever derived from the live decoder registry** rather than
    from the built-ins — decision 1a.
-5. **`.fux/.fuxignore`'s `!` override is measurably used to admit undecoded
+5. **`.foxx/.foxxignore`'s `!` override is measurably used to admit undecoded
    formats**, which would mean the raw-bytes escape hatch has become a habit
    and the allowlist is not doing the work this record claims for it.
 
-6. **Decision 12: `formats.toml` and `.fux/sources.yaml` are proposed as one
+6. **Decision 12: `formats.toml` and `.foxx/sources.yaml` are proposed as one
    format** — the split-writer cost disappears and the lists are judged together
    (W-294 left `formats.toml` out of scope on purpose); **or `types` gains a
    property of a pattern rather than of an extension**, which `[decoders]` cannot
-   hold; **or a defect is filed where a `fux source` verb behaves differently for
+   hold; **or a defect is filed where a `foxx source` verb behaves differently for
    `types` than for paths** because of the split writer.
 
 **How to check them:**
@@ -766,12 +766,12 @@ the short version:
 #     hold the want today; it arrives as a request, not a line)
 
 # 2 — what fraction of a corpus the default admits
-fux ingest --list-skipped | grep -c 'not an indexed file type'
+foxx ingest --list-skipped | grep -c 'not an indexed file type'
 
 # 3 — unmeasured; it rides with the df pre-registration
 
 # 4 — the default must union BUILT-IN extensions only
-grep -n 'builtin_extensions' src/fux/acquire/gitdir.py
+grep -n 'builtin_extensions' src/foxx/acquire/gitdir.py
 # expect: one call, inside _default_types()
 
 # 6 — decision 12's triggers
@@ -791,12 +791,12 @@ evidence.*
 **Records** — [SR-INGEST](0106_ingest.md) · [SR-SOURCES](0116_url-list.md) ·
 [SR-FETCHER](0117_fetcher.md) · [SR-HTTP-FETCHER](0119_http-fetcher.md) ·
 [SR-DECODE](0139_decode.md) ·
-[SR-FUXIGNORE](0144_fuxignore.md)
+[SR-FOXXIGNORE](0144_foxxignore.md)
 
 **Code**
 
-- [`src/fux/acquire/gitdir.py`](../src/fux/acquire/gitdir.py)
-- [`src/fux/acquire/sourcelist.py`](../src/fux/acquire/sourcelist.py)
+- [`src/foxx/acquire/gitdir.py`](../src/foxx/acquire/gitdir.py)
+- [`src/foxx/acquire/sourcelist.py`](../src/foxx/acquire/sourcelist.py)
 
 **Project docs**
 

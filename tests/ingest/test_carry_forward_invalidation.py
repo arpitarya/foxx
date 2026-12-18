@@ -26,8 +26,8 @@ from __future__ import annotations
 from l12_fixtures import config_file
 import pytest
 
-from fux.acquire import decoderdigest
-from fux.ingest.run import run
+from foxx.acquire import decoderdigest
+from foxx.ingest.run import run
 from l12_fixtures import write_config, write_dirs
 
 CSV = "name,role\nada,engineer\ngrace,admiral\n"
@@ -35,10 +35,10 @@ MD = "---\ntitle: Handbook\n---\n\n# Handbook\n\nthe oncall rota and the pager.\
 
 
 def _init(tmp_path):
-    (tmp_path / ".fux" / "sources").mkdir(parents=True)
+    (tmp_path / ".foxx" / "sources").mkdir(parents=True)
     write_dirs(tmp_path, "docs\n")
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
-    # SR-PII decision 17: a repo without .fux/config/pii.toml refuses; empty redacts nothing.
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
+    # SR-PII decision 17: a repo without .foxx/config/pii.toml refuses; empty redacts nothing.
     (config_file(tmp_path, "pii")).write_text("", encoding="utf-8")
     write_config(tmp_path)
     (tmp_path / "docs").mkdir()
@@ -81,7 +81,7 @@ def test_a_second_no_op_delta_also_re_extracts_nothing(mixed):
 
 def test_a_decoder_bump_re_extracts_exactly_its_bindings(mixed, monkeypatch):
     """The design claim: `.csv` re-extracts, the markdown beside it does not."""
-    import fux_decoder_sheet.csv as csv_mod
+    import foxx_decoder_sheet.csv as csv_mod
 
     monkeypatch.setattr(csv_mod, "VERSION", csv_mod.VERSION + 1)
     report = run(mixed, refresh_urls=False, full=False)
@@ -114,7 +114,7 @@ def test_a_lockstep_package_bump_alone_re_extracts_nothing(mixed, monkeypatch):
     Every release moves every first-party package's version; a key carrying it
     would re-extract every decoded document on every release while no decoder's
     output moved."""
-    from fux.ingest import register
+    from foxx.ingest import register
 
     _bump_packages(monkeypatch)
     report = run(mixed, refresh_urls=False, full=False)
@@ -128,7 +128,7 @@ def test_a_lockstep_package_bump_alone_re_extracts_nothing(mixed, monkeypatch):
 
 def test_a_module_bump_still_re_extracts_under_a_package_bump(mixed, monkeypatch):
     """Stripping the package head must not strip the module `VERSION` with it."""
-    import fux_decoder_sheet.csv as csv_mod
+    import foxx_decoder_sheet.csv as csv_mod
 
     _bump_packages(monkeypatch)
     monkeypatch.setattr(csv_mod, "VERSION", csv_mod.VERSION + 1)
@@ -136,14 +136,14 @@ def test_a_module_bump_still_re_extracts_under_a_package_bump(mixed, monkeypatch
 
 
 def test_the_reuse_key_drops_only_the_package_head():
-    assert decoderdigest.reuse_key("pkg:fux-decoder-pdf@4.2.0/pdf@3+limits@1") == "pdf@3+limits@1"
+    assert decoderdigest.reuse_key("pkg:foxx-decoder-pdf@4.2.0/pdf@3+limits@1") == "pdf@3+limits@1"
     assert decoderdigest.reuse_key("logdoc@sha:1a2b+table@1") == "logdoc@sha:1a2b+table@1"
     assert decoderdigest.reuse_key("pdf@3") == "pdf@3"
 
 
 def test_a_decoder_bump_for_a_format_the_corpus_lacks_changes_nothing(mixed, monkeypatch):
     """A `.pptx` fix must not re-extract a corpus with no slides in it."""
-    import fux_decoder_office.pptx as pptx_mod
+    import foxx_decoder_office.pptx as pptx_mod
 
     monkeypatch.setattr(pptx_mod, "VERSION", pptx_mod.VERSION + 1)
     assert run(mixed, refresh_urls=False, full=False).reused_count == 2
@@ -155,7 +155,7 @@ def test_a_consumer_decoder_appearing_re_extracts_that_extension(mixed):
     Dropping in a decoder changes how its files are read, which is as much a
     change to what the index holds as editing one.
     """
-    decoders = mixed / ".fux" / "decoders"
+    decoders = mixed / ".foxx" / "decoders"
     decoders.mkdir(parents=True)
     (decoders / "csv.py").write_text(
         'EXTENSIONS = (".csv",)\n\n\ndef decode(raw, rel_path):\n'
@@ -169,7 +169,7 @@ def test_a_consumer_decoder_appearing_re_extracts_that_extension(mixed):
 
 def test_a_consumer_decoder_disappearing_re_extracts_too(mixed):
     """The other direction, and the one a presence-keyed check would miss."""
-    decoders = mixed / ".fux" / "decoders"
+    decoders = mixed / ".foxx" / "decoders"
     decoders.mkdir(parents=True)
     (decoders / "csv.py").write_text(
         'EXTENSIONS = (".csv",)\n\n\ndef decode(raw, rel_path):\n'
@@ -185,7 +185,7 @@ def test_a_consumer_decoder_disappearing_re_extracts_too(mixed):
 
 def test_editing_a_consumer_decoder_re_extracts_it(mixed):
     """A consumer decoder is digested by its bytes — no constant to forget."""
-    decoders = mixed / ".fux" / "decoders"
+    decoders = mixed / ".foxx" / "decoders"
     decoders.mkdir(parents=True)
     path = decoders / "csv.py"
     path.write_text(
@@ -208,9 +208,9 @@ def test_the_new_text_actually_reaches_the_index(mixed):
     A re-extraction that produced the same record would satisfy every count
     above and fix nothing.
     """
-    from fux.store import read_index
+    from foxx.store import read_index
 
-    decoders = mixed / ".fux" / "decoders"
+    decoders = mixed / ".foxx" / "decoders"
     decoders.mkdir(parents=True)
     (decoders / "csv.py").write_text(
         'EXTENSIONS = (".csv",)\n\n\ndef decode(raw, rel_path):\n'
@@ -234,7 +234,7 @@ def test_an_extraction_rule_bump_re_extracts_the_whole_corpus(mixed, monkeypatch
     somebody bumps rather than a sha of the module — a whitespace edit would
     otherwise charge a full re-extraction.
     """
-    from fux.ingest import extract as extract_mod
+    from foxx.ingest import extract as extract_mod
 
     monkeypatch.setattr(extract_mod, "RULES_VERSION", extract_mod.RULES_VERSION + 1)
     report = run(mixed, refresh_urls=False, full=False)
@@ -251,8 +251,8 @@ def test_a_delta_run_is_still_byte_identical_to_a_full_run(mixed, monkeypatch):
     Same sources -> same index, whichever path got there. A reuse key that let a
     stale record through would show up here and nowhere else.
     """
-    import fux_decoder_sheet.csv as csv_mod
-    from fux.store import iter_shard_paths
+    import foxx_decoder_sheet.csv as csv_mod
+    from foxx.store import iter_shard_paths
 
     def digest():
         import hashlib

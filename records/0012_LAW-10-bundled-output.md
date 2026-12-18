@@ -3,14 +3,14 @@ type: Standing Record
 kind: law
 name: SR-LAW-10
 title: "SR-LAW-10 (0012) — L10 — the consumer is served build output, never source"
-description: "What fux puts in front of a consumer — vendored into their repository or exposed as a published package's entry point — is a generated bundle, one artefact per plane. Decoders, fetchers and observers are the only exceptions, because there readable source IS the contract."
+description: "What foxx puts in front of a consumer — vendored into their repository or exposed as a published package's entry point — is a generated bundle, one artefact per plane. Decoders, fetchers and observers are the only exceptions, because there readable source IS the contract."
 status: accepted
 date: 2026-09-12
 feature: the rationale, history and reopen-trigger of L10
 owns: []
 laws: [L10]
 timestamp: 2026-09-12T00:00:00Z
-content_sha: 7d492a572217ac5936538555f308461416781789025bdc16feadcd4bc3ee8b65
+content_sha: 9bc696db3adc66245156839264a46a61f68fdcb08a626caa94c6013b1a8f899e
 ---
 
 # SR-LAW-10 — L10 — the consumer is served build output, never source
@@ -26,7 +26,7 @@ content_sha: 7d492a572217ac5936538555f308461416781789025bdc16feadcd4bc3ee8b65
 > [SR-LAW-0](0002_LAW-0-authority.md) decisions 1 and 5. ⚠ **`CLAUDE.md` is not
 > the source**; amend the law here, then run `python scripts/gen-laws.py --write`.
 
-**The one-line case.** A module tree of fux's code inside someone else's
+**The one-line case.** A module tree of foxx's code inside someone else's
 repository is not a gift — it is thirty-seven files they now own, review, diff
 and can silently edit, in a directory they did not write.
 
@@ -40,20 +40,20 @@ and before this record each one decided for itself.
 
 | what a consumer got BEFORE 2026-09-12 | what L10 requires — ✅ **all of it ships** |
 |---|---|
-| `.fux/node/src/**` — 30+ readable `.mjs` modules, vendored by `fux setup` | one generated `fux.mjs` — vendored into `.fux/node/` from 2026-09-12, and **since W-292 (Arpit, 2026-10-21) installed from npm alone** (`npm install fux-engine`); `fux setup` vendors nothing and removes what it once wrote |
-| npm `fux-engine`: `exports: {".": "./src/index.mjs"}`, `files` carries `"src"` | the bundle is the export; `files` drops `src` |
-| `.fux/decoders/*.py` | ✅ **exempt** — the consumer writes these |
-| `.fux/fetchers/*.py` | ✅ **exempt** — the consumer writes these |
-| `.fux/observers/*.py` · `*.mjs` | ✅ **exempt** — the consumer (or a tool it installs) writes these; [SR-OBSERVE](0157_observe.md). Ruled by Arpit 2026-09-14 |
-| `.fux/index`, `.fux/*.toml`, `.fux/enrich/**` | not code; L10 says nothing about them |
+| `.foxx/node/src/**` — 30+ readable `.mjs` modules, vendored by `foxx setup` | one generated `foxx.mjs` — vendored into `.foxx/node/` from 2026-09-12, and **since W-292 (Arpit, 2026-10-21) installed from npm alone** (`npm install foxx`); `foxx setup` vendors nothing and removes what it once wrote |
+| npm `foxx`: `exports: {".": "./src/index.mjs"}`, `files` carries `"src"` | the bundle is the export; `files` drops `src` |
+| `.foxx/decoders/*.py` | ✅ **exempt** — the consumer writes these |
+| `.foxx/fetchers/*.py` | ✅ **exempt** — the consumer writes these |
+| `.foxx/observers/*.py` · `*.mjs` | ✅ **exempt** — the consumer (or a tool it installs) writes these; [SR-OBSERVE](0157_observe.md). Ruled by Arpit 2026-09-14 |
+| `.foxx/index`, `.foxx/*.toml`, `.foxx/enrich/**` | not code; L10 says nothing about them |
 
 **The exemption is not a carve-out for convenience, it is the inverse case.**
-[`.fux/decoders/`](0139_decode.md), [`.fux/fetchers/`](0117_fetcher.md) and
-[`.fux/observers/`](0157_observe.md) exist
+[`.foxx/decoders/`](0139_decode.md), [`.foxx/fetchers/`](0117_fetcher.md) and
+[`.foxx/observers/`](0157_observe.md) exist
 *so that* a consumer reads, edits and commits the Python in them —
-[`fux setup`](0102_fux-directory.md) seeds them from `templates/*.py.txt` as a
+[`foxx setup`](0102_foxx-directory.md) seeds them from `templates/*.py.txt` as a
 starting point they are expected to change. Bundling those would destroy the
-feature. Everywhere else, readability of **fux's own** code in a consumer's tree
+feature. Everywhere else, readability of **foxx's own** code in a consumer's tree
 buys the consumer nothing and costs them a review surface.
 
 ⚠ **Bundled is not minified, and not obfuscated.** L10 asks for *one artefact
@@ -63,9 +63,9 @@ concatenation satisfies it. Minification is a separate, ungated choice.
 ⚠ **Bundled at PUBLISH, never on the consumer's machine** — Arpit, 2026-09-12,
 quoted in [SR-NODE-SEARCH](0153_node-search.md) decision 14 (**W-149**, closed;
 its file is deleted, per OPEN-WORK rule 2, so it is named and never cited). The
-bundle is a release artefact built once in fux's own pipeline. Since W-292
-(Arpit, 2026-10-21 — *"`npm install fux-engine` … will be the only way to
-install the node package for fux"*) it ships in **one** distribution, the npm
+bundle is a release artefact built once in foxx's own pipeline. Since W-292
+(Arpit, 2026-10-21 — *"`npm install foxx` … will be the only way to
+install the node package for foxx"*) it ships in **one** distribution, the npm
 package; no PyPI wheel carries it. A consumer runs no build step; that is what
 [L5](0007_LAW-5-offline-by-default.md) is owed.
 
@@ -73,11 +73,11 @@ package; no PyPI wheel carries it. A consumer runs no build step; that is what
 
 ```mermaid
 flowchart LR
-    S["node/src/** · src/fux/**<br/>(fux's own source — THIS repo)"]
+    S["node/src/** · src/foxx/**<br/>(foxx's own source — THIS repo)"]
     B["bundle, at publish<br/>(in-repo, deterministic)"]
-    W["the npm tarball, fux-engine<br/>(the only carrier since W-292)"]
-    C["node_modules/fux-engine/fux.mjs<br/>(ONE file, installed by npm)"]
-    D[".fux/decoders/ · .fux/fetchers/ · .fux/observers/<br/>(SOURCE — the exemption)"]
+    W["the npm tarball, foxx<br/>(the only carrier since W-292)"]
+    C["node_modules/foxx/foxx.mjs<br/>(ONE file, installed by npm)"]
+    D[".foxx/decoders/ · .foxx/fetchers/ · .foxx/observers/<br/>(SOURCE — the exemption)"]
     S --> B --> W --> C
     W -. "seeded once, then the consumer owns it" .-> D
 ```
@@ -86,16 +86,16 @@ flowchart LR
 <summary><b>ASCII twin</b> — the same diagram, for terminals, diffs, and any reader without a Mermaid renderer</summary>
 
 ```text
-   node/src/**  src/fux/**        fux's own source -- THIS repo
+   node/src/**  src/foxx/**        foxx's own source -- THIS repo
             |
             |  bundle, at PUBLISH (in-repo, deterministic)
             v
-   the npm tarball, fux-engine    the only carrier since W-292
+   the npm tarball, foxx    the only carrier since W-292
             |
      +------+---------------------------+
      v                                  v
-  node_modules/fux-engine/     .fux/decoders/  .fux/fetchers/  .fux/observers/
-  fux.mjs -- ONE file,         SOURCE -- seeded once, then
+  node_modules/foxx/     .foxx/decoders/  .foxx/fetchers/  .foxx/observers/
+  foxx.mjs -- ONE file,         SOURCE -- seeded once, then
   installed by npm             the consumer owns it
                                (THE EXEMPTION)
 ```
@@ -118,26 +118,26 @@ Amending a law needs Arpit's ruling, named in this record
 ([SR-LAW-0](0002_LAW-0-authority.md) decision 3).
 
 <!-- LAW-TEXT:BEGIN L10 -->
-- **L10** · **The consumer is served build output, never source.** Code fux puts in front of a consumer — `.py`, `.mjs`, `.js`, `.ts`, vendored into their tree or exported by a published package — is ONE generated artefact per plane, bundled at publish and never on their machine. The only exceptions are the consumer's own extension points, [`.fux/decoders/`](0139_decode.md) and [`.fux/fetchers/`](0117_fetcher.md), where readable source IS the contract. Bundled ≠ minified.
+- **L10** · **The consumer is served build output, never source.** Code foxx puts in front of a consumer — `.py`, `.mjs`, `.js`, `.ts`, vendored into their tree or exported by a published package — is ONE generated artefact per plane, bundled at publish and never on their machine. The only exceptions are the consumer's own extension points, [`.foxx/decoders/`](0139_decode.md) and [`.foxx/fetchers/`](0117_fetcher.md), where readable source IS the contract. Bundled ≠ minified.
 <!-- LAW-TEXT:END L10 -->
 
 ### Context
 
 ⚠ **This section is the 2026-09-12 history the law was written from.** Since
-W-292 (Arpit, 2026-10-21) `fux setup` vendors nothing: the Node reader is
-`npm install fux-engine` and nothing else, and the code named below
+W-292 (Arpit, 2026-10-21) `foxx setup` vendors nothing: the Node reader is
+`npm install foxx` and nothing else, and the code named below
 (`_packaged_node_files`, `ensure_node_reader`) is deleted.
 
-`fux setup` vendored the Node read plane into `.fux/node/` so a fresh clone can
+`foxx setup` vendored the Node read plane into `.foxx/node/` so a fresh clone can
 read the index with nothing installed — the promise
 [L5](0007_LAW-5-offline-by-default.md) makes and
 [SR-NODE-SEARCH](0153_node-search.md) implements. The mechanism chosen in
 W-107 R4 was a **directory copy**: `node/src/**` out of the wheel's
 `templates/node/` payload, file for file, into the consumer's repository
-([`_packaged_node_files` in `src/fux/store/fuxdir.py`](../src/fux/store/fuxdir.py)).
+([`_packaged_node_files` in `src/foxx/store/foxxdir.py`](../src/foxx/store/foxxdir.py)).
 
 That was 37 files in a new consumer's tree, and 37–47 in an existing one,
-because [`ensure_node_reader`](../src/fux/store/fuxdir.py) rewrote on a
+because [`ensure_node_reader`](../src/foxx/store/foxxdir.py) rewrote on a
 version difference and **pruned nothing**. Every one of them is committed to
 their repository, appears in their `git log`, is read by their reviewers, counts
 in their language statistics, and can be edited in place with nothing anywhere
@@ -146,9 +146,9 @@ to detect that it was.
 Three failures follow, and the third is what makes this a law rather than an
 amendment to SR-NODE-SEARCH:
 
-1. **Upgrade is a diff nobody can read.** Bumping fux rewrites dozens of files
+1. **Upgrade is a diff nobody can read.** Bumping foxx rewrites dozens of files
    in a directory the consumer did not author, and leaves the stale ones behind.
-2. **A local edit is invisible.** `.fux/node/src/query/rank.mjs` edited by hand
+2. **A local edit is invisible.** `.foxx/node/src/query/rank.mjs` edited by hand
    ranks differently and looks identical in review — a silent fork of the
    engine, which is the class of failure
    [L4](0006_LAW-4-deterministic.md) exists to make impossible.
@@ -167,33 +167,33 @@ those rulings implied.
 
 ### Decision
 
-**1. Code fux puts in front of a consumer is build output.** One artefact per
+**1. Code foxx puts in front of a consumer is build output.** One artefact per
 plane. It reaches them two ways and the rule is the same for both: **vendored**
-into their tree by `fux setup`, or **exported** as a published package's entry
+into their tree by `foxx setup`, or **exported** as a published package's entry
 point. `.py`, `.mjs`, `.js`, `.ts` — the language does not change the rule.
 
-**2. Exactly three exemptions, by name:** [`.fux/decoders/`](0139_decode.md),
-[`.fux/fetchers/`](0117_fetcher.md) and [`.fux/observers/`](0157_observe.md).
+**2. Exactly three exemptions, by name:** [`.foxx/decoders/`](0139_decode.md),
+[`.foxx/fetchers/`](0117_fetcher.md) and [`.foxx/observers/`](0157_observe.md).
 They ship as readable source because the consumer is expected to read and edit
 them; that is their entire contract. **The list is closed.** A further exemption
 is an amendment to this record with Arpit's ruling named in it — as the third
 was: **Arpit, 2026-09-14, ruling on W-170:** *observers get their own record*,
-and `.fux/observers/` joins the list because an observer is code the consumer
+and `.foxx/observers/` joins the list because an observer is code the consumer
 (or a tool acting for the consumer, such as cage's `setup`) writes and owns;
-fux ships none and imports none by name.
+foxx ships none and imports none by name.
 
-**3. Bundling happens at publish, in fux's pipeline.** One build, off the single
+**3. Bundling happens at publish, in foxx's pipeline.** One build, off the single
 `release: published` trigger in
 [`publish.yml`](../.github/workflows/publish.yml), and that artefact goes into
-the npm tarball — `fux-engine`, and the same bytes as `@fux-engine/reader`.
+the npm tarball — `foxx`, and the same bytes as `@foxx/reader`.
 **The consumer never builds.** ⚠ **Amended on Arpit's ruling of 2026-10-21
 (W-292):** until then the same artefact also went into the PyPI wheel (as the
-`fux/templates/node/` payload) and `fux setup` vendored it; **no wheel carries
+`foxx/templates/node/` payload) and `foxx setup` vendored it; **no wheel carries
 it now** and setup writes none, so there is no checkout fallback left to
 forbid. The law's statement did not move: it already reads *"vendored into
 their tree **or** exported by a published package"*, and npm is the second.
 
-**4. The bundler is fux's own, deterministic and zero-dependency.** Same sources
+**4. The bundler is foxx's own, deterministic and zero-dependency.** Same sources
 → byte-identical output, per [L4](0006_LAW-4-deterministic.md). It is a
 build-time tool, never a runtime dependency, so [L2](0004_LAW-2-zero-cost.md) is
 untouched on the consumer's side.
@@ -208,16 +208,16 @@ run the bundler, compare bytes. A vendored module tree the consumer can edit is
 **worse** for audit than one artefact they can regenerate, because the tree
 carries no claim about what it should contain.
 
-**7. What this law does NOT reach:** the fux distribution itself. `src/fux/**`
+**7. What this law does NOT reach:** the foxx distribution itself. `src/foxx/**`
 ships in the wheel as ordinary Python, installed into the consumer's
-environment by pip. That is the *distribution*, not a file fux wrote into
+environment by pip. That is the *distribution*, not a file foxx wrote into
 someone's repository — and see the alternatives below for why compiling it was
 refused rather than overlooked.
 
 **8. ✅ This law IS satisfied, as of 2026-09-12 — the same day it was written.**
 W-149 landed the migration in the change that closed it, and the two named
 violations are gone; since W-292 (Arpit, 2026-10-21) **nothing is vendored at
-all** — a consumer's tree holds no fux `.mjs`, and the npm package's `exports`
+all** — a consumer's tree holds no foxx `.mjs`, and the npm package's `exports`
 and `files` name the bundle with no `"src"`. **`pyproject.toml` no longer
 mentions `node/src`**, and no wheel carries a `.mjs`.
 
@@ -234,16 +234,16 @@ is broken:
 | the shipped artefact is the measured one | `node_arm.py --bundle-cap`, the arm's sixth surface |
 
 ⚠ **Two exposures remain, and neither is the law's text.** A **consumer who
-never re-runs `fux setup`** keeps whatever an earlier setup vendored — the
+never re-runs `foxx setup`** keeps whatever an earlier setup vendored — the
 removal is setup's alone and never an ingest's, so nothing reaches a repository
-whose owner stopped running it (`fux doctor`'s `node reader` row warns).
-And **`.fux/decoders/`, `.fux/fetchers/` and `.fux/observers/` are exempt by
+whose owner stopped running it (`foxx doctor`'s `node reader` row warns).
+And **`.foxx/decoders/`, `.foxx/fetchers/` and `.foxx/observers/` are exempt by
 design**, so consumer-owned Python does sit in their tree; that is the inverse
 case decision 2 names, not a gap.
 
 ### Consequences
 
-- **Easier:** a fux upgrade is a one-file diff in the consumer's repository. A
+- **Easier:** a foxx upgrade is a one-file diff in the consumer's repository. A
   tampered runtime is detectable by rebuilding. A new plane has its answer
   before it asks.
 - **Harder:** a bundler now sits between `node/src/**` and every consumer, and
@@ -254,8 +254,8 @@ case decision 2 names, not a gap.
   their own checkout. Nobody asked for that, and it was the mechanism by which a
   silent fork could exist at all.
 - ⚠ **`node/README.md`'s *"no build step — a build step is a dependency"*
-  survives, narrowed to *no build step for the consumer*.** Fux's release has a
-  bundler; the person running `fux setup` does not.
+  survives, narrowed to *no build step for the consumer*.** Foxx's release has a
+  bundler; the person running `foxx setup` does not.
 - ⚠ **The prune is part of the law's satisfaction, not a nicety.** A consumer
   who upgrades into the bundle while 37 stale `.mjs` files stay behind is still
   being served source.
@@ -263,30 +263,30 @@ case decision 2 names, not a gap.
   `node/package.json`'s `exports` and `files` (both now name the bundle),
   `pyproject.toml` (the `force-include` list is gone — a build hook replaces it,
   and `node/src` appears nowhere), SR-NODE-SEARCH decision 6's consequence
-  block, and [SR-DOTFUX](0102_fux-directory.md)'s `node/`, `fux` and
+  block, and [SR-DOTFOXX](0102_foxx-directory.md)'s `node/`, `foxx` and
   `ensure_layout` rows.
 
 ### Alternatives considered
 
 - **Keep vendoring the module tree.** Rejected: it is the status quo the three
   failures above describe, and each one gets worse as the reader grows.
-- **Bundle on the consumer's machine at `fux setup` time.** Rejected by Arpit
+- **Bundle on the consumer's machine at `foxx setup` time.** Rejected by Arpit
   explicitly, 2026-09-12: *"It shouldn't be bundled at the consumer end."* It
   would put a build step — and a toolchain — inside the offline promise.
-- **Vendor nothing; make the consumer `npm install fux-engine`.** Rejected on
+- **Vendor nothing; make the consumer `npm install foxx`.** Rejected on
   2026-09-12 as breaking [L5](0007_LAW-5-offline-by-default.md) — and ✅
   **ADOPTED by Arpit on 2026-10-21 (W-292)**: *"if somebody wants to install it,
   they can install it using npm … that will be the only way."* The L5 reading
   was too wide: a one-time package install is the consumer installing software,
-  not fux reaching the network, and L5 governs what fux does. What it costs is
+  not foxx reaching the network, and L5 governs what foxx does. What it costs is
   named: a clone with nothing installed no longer answers from Node.
 - **Vendor the tree but checksum it.** Rejected: it detects the silent fork
   without removing it, and buys a manifest to keep current. If the answer is
   *regenerate and compare*, ship the thing that gets regenerated.
 - **Compile or bundle the Python distribution too.** Rejected, and it is the
   reading of *"be it for Python"* this record deliberately did not take. The
-  Python a consumer is **served** is `.fux/decoders/`, `.fux/fetchers/` and
-  `.fux/observers/` — already the three exemptions. Everything else is installed into site-packages by
+  Python a consumer is **served** is `.foxx/decoders/`, `.foxx/fetchers/` and
+  `.foxx/observers/` — already the three exemptions. Everything else is installed into site-packages by
   pip, where shipping bytecode or a single-file bundle breaks editable installs,
   makes every stack trace useless, fights the packaging ecosystem
   [L2](0004_LAW-2-zero-cost.md) depends on, and protects a repository nobody was
@@ -298,8 +298,8 @@ case decision 2 names, not a gap.
   the status quo with a justification attached. The test of an exemption is
   *the consumer EDITS this*, not *the consumer might look at it*, and on that
   test the list is exactly three — an observer is edited by the consumer or by
-  the tool the consumer installed to write it, never by fux.
-- **Require minification.** Rejected: it buys nothing fux wants and costs the
+  the tool the consumer installed to write it, never by foxx.
+- **Require minification.** Rejected: it buys nothing foxx wants and costs the
   ability to eyeball a diff during W-149.
 
 ### Reference (required)
@@ -310,13 +310,13 @@ case decision 2 names, not a gap.
   rule 2) and its outcome is the row in
   [`work/IMPLEMENTATION.md`](../work/IMPLEMENTATION.md). Named, never cited
 - [SR-NODE-SEARCH](0153_node-search.md) — the plane this law binds first
-- [SR-FUX-DIRECTORY](0102_fux-directory.md) — what `.fux/` holds, and who owns each child
+- [SR-FOXX-DIRECTORY](0102_foxx-directory.md) — what `.foxx/` holds, and who owns each child
 - [SR-DECODE](0139_decode.md) · [SR-FETCHER](0117_fetcher.md) · [SR-OBSERVE](0157_observe.md) — the three exemptions
-- [`src/fux/setup.py`](../src/fux/setup.py) — `remove_vendored_reader`: since W-292 the only Node code path in `fux setup`, which removes what an earlier setup vendored
-- [`packages/layer_hook.py`](../packages/layer_hook.py) — the wheels' build hook (it built the bundle into fux-writer's wheel from W-282 to W-292, and carries no bundle now), which replaced
+- [`src/foxx/setup.py`](../src/foxx/setup.py) — `remove_vendored_reader`: since W-292 the only Node code path in `foxx setup`, which removes what an earlier setup vendored
+- [`packages/layer_hook.py`](../packages/layer_hook.py) — the wheels' build hook (it built the bundle into foxx-writer's wheel from W-282 to W-292, and carries no bundle now), which replaced
   `pyproject.toml`'s `force-include` list · `node/package.json` `exports` / `files`
   — the published surface, now naming the bundle ·
-  [`src/fux/store/nodebundle.py`](../src/fux/store/nodebundle.py) — the bundler
+  [`src/foxx/store/nodebundle.py`](../src/foxx/store/nodebundle.py) — the bundler
 
 ### Veto condition
 
@@ -328,9 +328,9 @@ record.
 **How to check it:**
 
 ```bash
-# expect: no output — since W-292 nothing fux generates is in a consumer's tree
-find .fux \( -name '*.py' -o -name '*.mjs' -o -name '*.js' -o -name '*.ts' \) \
-  | grep -v '^\.fux/\(decoders\|fetchers\)/'
+# expect: no output — since W-292 nothing foxx generates is in a consumer's tree
+find .foxx \( -name '*.py' -o -name '*.mjs' -o -name '*.js' -o -name '*.ts' \) \
+  | grep -v '^\.foxx/\(decoders\|fetchers\)/'
 
 # expect: no "src" in the published npm surface
 grep -n '"exports"\|"files"' node/package.json      # expect: the bundle, no src

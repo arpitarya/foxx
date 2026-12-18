@@ -3,14 +3,14 @@ type: Standing Record
 kind: component
 name: SR-IDENTIFIERS
 title: SR-IDENTIFIERS (0160) — identifier families are kept whole however they are typed
-description: "A committed .fux/config/identifiers.toml names ID families (RF-{n}); both readers match them against the text at ingest and at query time and add one canonical term per match beside analyzer v3's output, so RF 118, rf118, RF–118 and RF-0118 are the term rf-118. [user] is hand-written and wins; [detected] is written only by `fux identifiers --write` from an inspect lens. The effective rules' digest is stamped into every shard header."
+description: "A committed .foxx/config/identifiers.toml names ID families (RF-{n}); both readers match them against the text at ingest and at query time and add one canonical term per match beside analyzer v3's output, so RF 118, rf118, RF–118 and RF-0118 are the term rf-118. [user] is hand-written and wins; [detected] is written only by `foxx identifiers --write` from an inspect lens. The effective rules' digest is stamped into every shard header."
 status: accepted
 date: 2026-09-28
-feature: "identifier families — `.fux/config/identifiers.toml`, its matcher on both readers, the lens, `fux identifiers`, the doctor rows and the serve Identifiers tab"
-owns: [.fux/config/identifiers.toml@457cfe1314bb, node/src/query/identifiers.mjs@33f9b67d5aab, node/test/identifiers.test.mjs@5cb6e3e073f6, src/fux/identifiers_cmd.py@2c49beee6f9f, src/fux/text/identifiers.py@8188ddc299a0]
+feature: "identifier families — `.foxx/config/identifiers.toml`, its matcher on both readers, the lens, `foxx identifiers`, the doctor rows and the serve Identifiers tab"
+owns: [.foxx/config/identifiers.toml@26e5ae44aacc, node/src/query/identifiers.mjs@8cb4c071aff1, node/test/identifiers.test.mjs@facf228ca3d4, src/foxx/identifiers_cmd.py@04a843e1c57b, src/foxx/text/identifiers.py@2d8bcf36f54e]
 laws: [L2, L4, L10, L12]
 timestamp: 2026-09-28T00:00:00Z
-content_sha: 5f36d2b203e583b3ee0934f3583fda490d14055da07126c519d07e97511dfa0e
+content_sha: 2635e82951cd77b1ba8ee292f941b9c78ceb1dbcf442449124094cc53707d512
 ratifies: "W-233 — Arpit, 2026-09-28 (Cowork), F1–F5: a verb writes [detected]; refresh on demand with a doctor warning; templates by default and a guarded regex in [user] only; the whole form unstemmed plus its parts; [detected] applies once written and [user] overrides it"
 ---
 
@@ -18,11 +18,11 @@ ratifies: "W-233 — Arpit, 2026-09-28 (Cowork), F1–F5: a verb writes [detecte
 
 **Owns** — the components this record decides:
 
-- [`.fux/config/identifiers.toml`](../.fux/config/identifiers.toml) · file
+- [`.foxx/config/identifiers.toml`](../.foxx/config/identifiers.toml) · file
 - [`node/src/query/identifiers.mjs`](../node/src/query/identifiers.mjs) · file
 - [`node/test/identifiers.test.mjs`](../node/test/identifiers.test.mjs) · file
-- [`src/fux/identifiers_cmd.py`](../src/fux/identifiers_cmd.py) · file
-- [`src/fux/text/identifiers.py`](../src/fux/text/identifiers.py) · file
+- [`src/foxx/identifiers_cmd.py`](../src/foxx/identifiers_cmd.py) · file
+- [`src/foxx/text/identifiers.py`](../src/foxx/text/identifiers.py) · file
 
 <!-- COMPONENTS-END -->
 
@@ -41,7 +41,7 @@ measured what that leaves:
 **Nothing was wrong with scoring.** Every query that reached the whole form
 ranked its document first. **The break is spelling.**
 
-A **family** is a template such as `RF-{n}`, written in `.fux/config/identifiers.toml`.
+A **family** is a template such as `RF-{n}`, written in `.foxx/config/identifiers.toml`.
 Both readers look for it in the text, in a document at ingest and in a question
 at query time. Every match adds **one** term, its canonical form (`rf-118`),
 beside everything v3 already emits. So the five spellings above become one
@@ -52,13 +52,13 @@ rollback.
 **Who writes the file:**
 
 - **You**, in `[user]`, which always wins.
-- **fux**, in `[detected]`, but only when you run `fux identifiers --write`.
+- **foxx**, in `[detected]`, but only when you run `foxx identifiers --write`.
   The lens behind it finds letter-prefixed shapes that repeat across documents.
 - **Experts** may write a regex in `[user]`. It is checked when loaded, and a
   construct that could loop, or that Python and Node read differently, is
   refused by name.
 
-`fux serve`'s **Identifiers** tab tests a pattern before you commit it.
+`foxx serve`'s **Identifiers** tab tests a pattern before you commit it.
 
 ## §2 — For agents
 
@@ -77,13 +77,13 @@ rollback.
 
 ### Decision
 
-1. **The file.** `.fux/config/identifiers.toml` (`constants.toml [files] identifiers`)
+1. **The file.** `.foxx/config/identifiers.toml` (`constants.toml [files] identifiers`)
    has two tables:
    - `[user]` holds `keep`, `drop` and `regex`;
    - `[detected]` holds `families`.
 
-   **Its existence is required (L12).** `fux setup` writes it and
-   `fux doctor --fix` restores it. **An empty or absent table is the ordinary
+   **Its existence is required (L12).** `foxx setup` writes it and
+   `foxx doctor --fix` restores it. **An empty or absent table is the ordinary
    state and never an error**, so a `[user]`-only file is valid (F1). Unknown
    tables and keys are refused.
 2. **Precedence.** The effective rules are `(detected − drop) ∪ keep`, with
@@ -150,23 +150,23 @@ rollback.
    - Ingest's reuse gate compares the whole expected header, so a moved digest
      re-analyses every document. A moved digest also re-derives carried `url:`
      records.
-   - `fux ingest --check` and `fux doctor` compare the header with the file.
+   - `foxx ingest --check` and `foxx doctor` compare the header with the file.
      The digest is committed, so a fresh clone in CI can see a stale index.
    - Two branches built under different families conflict on `<header>` in the
      merge driver, and a re-ingest resolves it.
    - The readers ignore the field: they see a shard, not a repo.
 9. **Detection is an inspect lens and nothing else writes `[detected]`**
    (F1, F2).
-   - The lens: [`inspect/idfamilies.py`](../src/fux/inspect/idfamilies.py),
+   - The lens: [`inspect/idfamilies.py`](../src/foxx/inspect/idfamilies.py),
      decided by [SR-INSPECT](0156_inspect.md).
-   - `fux identifiers` prints the families and their diff against the file.
+   - `foxx identifiers` prints the families and their diff against the file.
    - `--write` replaces only the `[detected]` table, byte-preserving
      everything else, and refuses to write a file it would not load.
-   - **Detection never runs inside `fux ingest`**, because one new document
+   - **Detection never runs inside `foxx ingest`**, because one new document
      must not change the analysis of every other.
    - `[detected]` applies as soon as it is written, and `[user]` overrides it
      (F5).
-10. **Four `fux doctor` rows**, registered in [SR-DOCTOR](0152_doctor.md):
+10. **Four `foxx doctor` rows**, registered in [SR-DOCTOR](0152_doctor.md):
     - `identifiers.toml loads` (error);
     - `identifier families indexed` (error: the header against the file);
     - `identifier families current` (warn: new or gone families, F2);
@@ -174,7 +174,7 @@ rollback.
       V8 run the same compiled source over the first
       `inspect.toml [identifiers] parity_sample` documents, and any difference
       in spans is a FAIL.
-11. **`fux serve` has an Identifiers tab** ([SR-SERVE](0158_serve.md)). It is a
+11. **`foxx serve` has an Identifiers tab** ([SR-SERVE](0158_serve.md)). It is a
     read-only test bench that shows for a typed pattern:
     - its matches;
     - each match's canonical term and its terms with and without the family;
@@ -237,7 +237,7 @@ rollback.
 - **A consumer opts in by running one verb.** Nothing changes behind their
   back, and an ingest reports the re-analysis as ordinary work.
 - **The file is one more mandatory config file** (L12), so a repo from before
-  it needs `fux doctor --fix` or `fux setup` once.
+  it needs `foxx doctor --fix` or `foxx setup` once.
 
 ### Alternatives considered
 
@@ -255,7 +255,7 @@ B5 `2.3.1` vs `v2.3.1`, B6 a sha prefix), ported from the archived compare doc:
 
 Three further alternatives were weighed:
 
-- **Detection inside `fux ingest`.** Refused by F2: it is deterministic, but
+- **Detection inside `foxx ingest`.** Refused by F2: it is deterministic, but
   one added document can re-analyse the corpus.
 - **Free regex as the default.** Refused by F3: flavour drift between the two
   readers, and catastrophic backtracking.
@@ -279,7 +279,7 @@ Three further alternatives were weighed:
 - the two readers analyze a string differently under the same rules;
 - an empty file writes a byte the engine before this record did not;
 - a committed index and its `identifiers.toml` disagree without
-  `fux ingest --check` saying so.
+  `foxx ingest --check` saying so.
 
 **How to check it:**
 

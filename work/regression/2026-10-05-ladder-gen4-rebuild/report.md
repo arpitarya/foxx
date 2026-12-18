@@ -41,7 +41,7 @@ so anyone can re-derive the bytes.
 |---|---|---|
 | `seed/` 63–82, `set-5-claude` | the designated prompt-12 chat | its own questions |
 | `seed/` 83–88, `planted-misfits.tsv` | the designated prompt-13 chat | no questions (prompt 13 wrote none) |
-| `build_golden_rung.py`, `make_golden_ext.py` (both unmodified in fux-lab) | earlier sessions | none |
+| `build_golden_rung.py`, `make_golden_ext.py` (both unmodified in foxx-lab) | earlier sessions | none |
 | [`evidence/build_from_worktree.py`](evidence/build_from_worktree.py), [`evidence/make_golden_ext_gen4.py`](evidence/make_golden_ext_gen4.py), [`evidence/families_check.sh`](evidence/families_check.sh), [`evidence/check_planted.py`](evidence/check_planted.py), [`evidence/new_seed_name_leaks.py`](evidence/new_seed_name_leaks.py) | this session | none |
 
 ## What the check found
@@ -53,7 +53,7 @@ agreed with each other. The 68 older seeds were unchanged.
 ## What was done
 
 - **From scratch, the 2026-09-27 way.** The gen-3 rungs were moved to
-  `fux-lab/corpora/golden-gen3/` before the builder's `rmtree` could reach them.
+  `foxx-lab/corpora/golden-gen3/` before the builder's `rmtree` could reach them.
   No process held them open. Corpora are kept (Arpit, 2026-09-12).
 - **From a clean worktree at `ba1c0e44`.** That is main's `a9090e1f`
   (3.0.0-alpha.11) plus the prompt-13 deletion. Its engine source is identical
@@ -80,7 +80,7 @@ agreed with each other. The 68 older seeds were unchanged.
 | rung-05000 | 5 000 | 94 | 4 906 | 497 | 496 | 5 000 | 654 s | `4041a8cda756…` |
 | rung-10000 | 10 000 | 94 | 9 906 | 997 | 996 | 10 000 | 695 s | `842145ea168c…` |
 
-- Engine `fux 3.0.0-alpha.11` at commit `ba1c0e44`. **On every rung, every
+- Engine `foxx 3.0.0-alpha.11` at commit `ba1c0e44`. **On every rung, every
   declared count equals the indexed count.**
 - **From rung-00200 up, archived is one more than superseded.** These rungs cut
   the generated stream after a slot-5 retired document and before its slot-6
@@ -92,14 +92,14 @@ agreed with each other. The 68 older seeds were unchanged.
   - `tests/test_golden_ladder_seed.py`: 10 passed (8 failed before).
   - `tools/differential/ladder_check.py`: *8 rungs, manifests consistent and
     nesting verified*, exit 0.
-  - `ref_edge_census.py --corpora fux-lab/corpora/golden`: **82 `ref` edges on
+  - `ref_edge_census.py --corpora foxx-lab/corpora/golden`: **82 `ref` edges on
     every rung**, unchanged. Supersedes edges match the table.
 
 ## The `families` lens against the planted misfits (W-228 DoD 11)
 
 The script was [`evidence/families_check.sh`](evidence/families_check.sh). It
 ran on scratch copies of all eight rungs, and the kept rungs were not touched.
-It ran `fux inspect --json --top 1000` twice per rung, and the two `families`
+It ran `foxx inspect --json --top 1000` twice per rung, and the two `families`
 sections were byte-equal on all eight. The thresholds were the template's:
 `skeleton_jaccard 0.60`, `core_share 0.80`, `misfit_floor 0.20` (provisional).
 Per-rung output: [`planted-check.out`](evidence/planted-check.out). Lens output:

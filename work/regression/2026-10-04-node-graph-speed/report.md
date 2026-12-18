@@ -20,18 +20,18 @@ filed: 2026-10-05
   decision 12). The 1-minute load average was **2.97–4.86 for the whole run**
   (`uptime` before each block and arm; `load1` on every row). **No (a) block and
   no (b) trial ran above 6, so nothing was re-run.**
-- **(a) corpora:** fresh copies of fux-lab
+- **(a) corpora:** fresh copies of foxx-lab
   `scratch/shared-runtime/rung-{01000,10000}-v7`, re-made by
   `2026-10-04-node-graph-read/evidence/migrate.sh` in a new scratch directory.
   `accel.is_fresh` was true before and after all four blocks.
 - **(b) deciding corpus:** `git archive d0a60b6e` of this repo, excluding
-  `work/golden` (see Deviations), plus `fux build`: 2 103 docs, fresh. The two
+  `work/golden` (see Deviations), plus `foxx build`: 2 103 docs, fresh. The two
   rung copies were run the same way and decide nothing.
 
 ## (a) The read against the rebuild
 
 Twelve frozen queries per rung. One discarded warm-up per cell per arm, then 9
-ABBA repeats, timing the wall time of each whole `node node/fux.mjs` process.
+ABBA repeats, timing the wall time of each whole `node node/foxx.mjs` process.
 That is **960 timed processes; return code 0 on all of them, and each cell
 printed exactly one stdout across its 20 processes** (identity gate held).
 
@@ -50,7 +50,7 @@ about 15–19 ms, and the effect is smaller than the frozen bar.
 
 ## (b) One graph build per Node process
 
-These are W-243's 24 spike comparisons, with `FUX_GRAPH_REBUILD=1` on every arm
+These are W-243's 24 spike comparisons, with `FOXX_GRAPH_REBUILD=1` on every arm
 and 5 trials, the arms rotated.
 
 | corpus | n-proc / one-proc-once (trials) | median | n-proc / one-proc-rebuild median | identity |
@@ -64,7 +64,7 @@ On the rungs it reported 1 build and 7 hits: 16 of W-243's 24 repo-specific
 query cells return nothing there, so those cells are mostly process start-up,
 which is why the rung ratios run high. **They decide nothing.**
 
-(a) in W-243's shape, the switch unset (`b-read-fux.jsonl`): n-proc /
+(a) in W-243's shape, the switch unset (`b-read-foxx.jsonl`): n-proc /
 one-proc = 1.309 · 1.179 · 1.385 · 1.493 · 1.281, median **1.309**. This is for
 the record only, because the arm may not read.
 
@@ -89,7 +89,7 @@ the record only, because the arm may not read.
    size and mtime, recomputed on every call, and that cost is inside the timing.
    **No engine file changed**, and the identity gate shows the bytes match.
 3. **`work/golden` was excluded from the `git archive` snapshot** for L11
-   hygiene. `.fux/sources/dirs` already excludes it from the index, so the
+   hygiene. `.foxx/sources/dirs` already excludes it from the index, so the
    committed index the queries read is unchanged.
 4. **The trial count for (a) in W-243's shape was not frozen.** It used 5
    trials alternating order, the same count as (b).
@@ -106,10 +106,10 @@ the record only, because the arm may not read.
 
 ```text
 S=<scratch> work/regression/2026-10-04-node-graph-read/evidence/migrate.sh
-git archive HEAD -- . ':(exclude)work/golden' | tar -x -C $S/fux-snap && (cd $S/fux-snap && fux build)
+git archive HEAD -- . ':(exclude)work/golden' | tar -x -C $S/foxx-snap && (cd $S/foxx-snap && foxx build)
 E=work/regression/2026-10-04-node-graph-speed/evidence
 for r in rung-01000 rung-10000; do for v in find ask; do python $E/bench_a.py $S/$r $r $v a.jsonl; done; done
-python $E/bench_b.py $S/fux-snap fux-snapshot b-fux.jsonl          # deciding
-python $E/bench_b.py $S/fux-snap fux-snapshot b-read-fux.jsonl --read
-python $E/analyze.py a.jsonl b-fux.jsonl b-read-fux.jsonl
+python $E/bench_b.py $S/foxx-snap foxx-snapshot b-foxx.jsonl          # deciding
+python $E/bench_b.py $S/foxx-snap foxx-snapshot b-read-foxx.jsonl --read
+python $E/analyze.py a.jsonl b-foxx.jsonl b-read-foxx.jsonl
 ```

@@ -8,10 +8,10 @@ status: accepted
 amended: 2026-09-11
 date: 2026-09-06
 feature: chunking — the strategy vocabulary, the boundary ladder, and the retrieval/citation split
-owns: [src/fux/text/chunk.py@d6ace3a1d499, node/src/refer/chunk.mjs@c6db5b2ee3fb]
+owns: [src/foxx/text/chunk.py@b878c611a427, node/src/refer/chunk.mjs@30fd43dfdc4b]
 laws: [L2, L3, L4]
 timestamp: 2026-09-06T00:00:00Z
-content_sha: bc595432b80f1d61f6947c6f2c8fd4f4432329ed9d80d8c4d226ff4c7389a190
+content_sha: d4ff5373b26855bbb44448169ca47135b782cff0d09c41ab06d699a31ea41651
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -19,7 +19,7 @@ content_sha: bc595432b80f1d61f6947c6f2c8fd4f4432329ed9d80d8c4d226ff4c7389a190
 **Owns** — the components this record decides:
 
 - [`node/src/refer/chunk.mjs`](../node/src/refer/chunk.mjs) · file
-- [`src/fux/text/chunk.py`](../src/fux/text/chunk.py) · file
+- [`src/foxx/text/chunk.py`](../src/foxx/text/chunk.py) · file
 
 <!-- COMPONENTS-END -->
 
@@ -40,7 +40,7 @@ A chunk is asked to be three things at once:
 | **citation** — what a reader is pointed at | the smallest true unit |
 | **context** — what makes it interpretable | the surrounding structure |
 
-fux uses **one span for all three**. Every decision below is either an attempt
+foxx uses **one span for all three**. Every decision below is either an attempt
 to serve all three with one span, or an admission of where that fails.
 
 ## §2 — For agents
@@ -87,8 +87,8 @@ row per passage with its header repeated, wherever it appears. It is a property
 of tables, not of spreadsheet formats — a 30-row table inside a `.docx` was
 measured getting row-split, correctly, and a per-format rule would have taken
 that away. How many rows a `csv`/`xlsx` table has to split is not this record's:
-it is `.fux/config/tune.toml [index] max_table_rows` ([SR-TABULAR](0150_tabular.md),
-moved there from `fux.toml [decode]` on 2026-09-11).
+it is `.foxx/config/tune.toml [index] max_table_rows` ([SR-TABULAR](0150_tabular.md),
+moved there from `foxx.toml [decode]` on 2026-09-11).
 
 **2a. A table is recognised with or without edge pipes** (W-287 A5, 2026-10-19).
 A paragraph is a table when every line starts with `|` (as before), **or** when
@@ -145,7 +145,7 @@ it — before the ladder, every blank-line-free document did.
 **7. 🔴 A leading frontmatter block is a UNIT** (W-254, ruled by delegation
 2026-10-04, [W-251](../archive/open/W-251-backlog-audit-rulings.md) §4). It is its
 own passage — heading `""`, level 0, exact `L1-Ln` — and **never folds forward**
-into the first section. It is detected with `fux.frontmatter.parse`, shared
+into the first section. It is detected with `foxx.frontmatter.parse`, shared
 with ingest and never reimplemented, and **only on the undecoded path**: the
 caller passes `frontmatter=True` for text read as written (a `file:` document no
 decoder claimed) and never for a decoder's output, because decoded Markdown may
@@ -208,11 +208,11 @@ decoder, where format knowledge already lives.
 
 **Parent-document retrieval / small-to-big — rejected on its own documented
 trade-offs.** Index small chunks, return the enclosing parent. Three reasons it
-is the wrong direction here: it costs **~7.5× the tokens per result**, and fux's
+is the wrong direction here: it costs **~7.5× the tokens per result**, and foxx's
 problem is CPU (2.6 s) not context, so it pays in the wrong currency; its
-"parent overlap collapse" risk needs a per-parent cap, which fux already has as
+"parent overlap collapse" risk needs a per-parent cap, which foxx already has as
 `[refer] per_doc_fraction`; and it is documented to **fail on highly structured data
-(tables, JSON)** — exactly fux's measured win case.
+(tables, JSON)** — exactly foxx's measured win case.
 
 **Sliding-window overlap — rejected.** Standard practice, and it breaks the
 totality property for a marginal gain, on boundaries that are the author's own.
@@ -243,7 +243,7 @@ cite      the row
 first stage's recall is the ceiling on everything after it, and band dilution is
 exactly what scored `hit@1 = 0.229`. **Stage-1 `recall@k` is the gate**, and
 until it is measured this stays a proposal. The harness in
-`fux-lab/2026-09-06-csv-chunk-granularity/` discriminates it as one new arm.
+`foxx-lab/2026-09-06-csv-chunk-granularity/` discriminates it as one new arm.
 
 **The chunker holds no numeral**: section tuples are unpacked, "fewer than two" is `<= 1`, a paragraph break costs `len("\n\n")`, and a pipe table's minimum — header, delimiter, one row — is `constants.toml [markdown] min_table_lines` in both planes. Every passage is unchanged. ([L12](0014_LAW-12-values-live-in-config.md) decision 6a, W-225 stage 5c, 2026-09-28)
 
@@ -258,7 +258,7 @@ until it is measured this stays a proposal. The harness in
   lands in a passage"; a passage nothing can seat is not a citation.
 - **`Passage` gained a field**, so anything constructing one directly gets
   `cut=""` — an author boundary, which is the honest default.
-- ⚠ **Ownership moved.** `src/fux/text/chunk.py` is carved out of
+- ⚠ **Ownership moved.** `src/foxx/text/chunk.py` is carved out of
   [SR-REFER](0127_refer-plane.md)'s directory claim, on `freshness.py`'s
   precedent: the subject reaches past `refer/` into what decoders declare and
   what `extract.py` mines, and a record that owns nothing cannot be opened by
@@ -273,8 +273,8 @@ until it is measured this stays a proposal. The harness in
 # every document is quotable
 python -c "
 from pathlib import Path
-from fux.text.chunk import chunk
-from fux.tune import load
+from foxx.text.chunk import chunk
+from foxx.tune import load
 bounds = load(Path('.'), enabled=False).chunk_bounds()   # the template's [refer]
 wall = '# N\n\n' + ' '.join(f'sentence {i} here.' for i in range(200))
 ps = chunk(wall, **bounds, line_numbers=True)
@@ -283,7 +283,7 @@ print(len(ps), max(p.nbytes for p in ps) <= bounds['max_passage_bytes'])"
 
 # the line rung is preferred to the word rung
 python -c "
-from fux.text.chunk import chunk
+from foxx.text.chunk import chunk
 doc = '# L\n\n' + '\n'.join(f'line {i} of the log' for i in range(400))
 print(sorted({p.cut for p in chunk(doc)}))"
 # expect: ['', 'line']  -- never 'word'
@@ -354,16 +354,16 @@ banding, and the two superseded runt rules) ·
   scored **8.0 precision and IoU against 1.5 at 800 tokens, with recall roughly
   flat** — the same shape as this repo's own row-vs-band numbers, arrived at on
   a different corpus by different people. ⚠ **Its retrieval is embedding-based
-  and fux's is lexical BM25F**, so it corroborates the *direction* and must not
-  be read as predicting fux's magnitudes.
+  and foxx's is lexical BM25F**, so it corroborates the *direction* and must not
+  be read as predicting foxx's magnitudes.
   <https://www.trychroma.com/research/evaluating-chunking>
 - **Document segmentation strategies for retrieval (arXiv 2602.16974)** — six
   segmentation methods × four embedding models: *"structure-based methods
   outperform semantic/LLM-guided methods."* This is the external case that
-  fux's deterministic structural chunking is the **right** answer rather than
+  foxx's deterministic structural chunking is the **right** answer rather than
   the one L2 forced. Also relevant to the small-to-big rejection below:
   contextualising whole documents helped in-corpus retrieval and
-  **consistently degraded in-document retrieval**, which is fux's case. ⚠ **It
+  **consistently degraded in-document retrieval**, which is foxx's case. ⚠ **It
   does not cover page-level, element-level or table chunking at all** — its
   corpora are narrative text — so it grounds decision 1's *method*, not the
   table rule or the unit. <https://arxiv.org/html/2602.16974v1>

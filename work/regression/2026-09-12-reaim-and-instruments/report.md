@@ -4,7 +4,7 @@ description: "Three items that had no instrument now have one each. W-142's dist
 items: W-142, W-144, W-115
 run: 2026-09-12-reaim-and-instruments
 classification: informed
-engine: fux-engine 2.0.0-alpha.7
+engine: foxx 2.0.0-alpha.7
 pre_registration: work/regression/2026-09-12-reaim-and-instruments/PRE-REGISTRATION.md
 filed: 2026-09-12
 ---
@@ -180,7 +180,7 @@ with a **proposed** verdict for Arpit.
 [The priors run](../2026-09-12-priors-and-tables/report.md) §4 concluded: *"the
 ladder carries `.md`, `.txt`, `.yaml`, `.eml` and `.html` — not one of the
 formats W-115 touches."* **That sentence is wrong**, and re-deriving it changed
-the fix. `git diff 94231b2 676e973 -- src/fux/ingest/extract.py`:
+the fix. `git diff 94231b2 676e973 -- src/foxx/ingest/extract.py`:
 
 - **`.rst`, `.adoc` and `.org` already had their own regexes before W-115 and
   were not changed by it.** They are named in the diff only as context.

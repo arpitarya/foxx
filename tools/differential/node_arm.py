@@ -18,7 +18,7 @@ engine.
 Usage — the corpus is an argument, and a rung is resolved and verified:
 
     node_arm.py .                          this repo's own index (the CI arm)
-    node_arm.py --rung rung-00100          a golden-ladder rung, in fux-lab
+    node_arm.py --rung rung-00100          a golden-ladder rung, in foxx-lab
     node_arm.py --rung rung-10000 --evidence work/regression/<run>/evidence/
 
 ⚠ **The corpus root and the engine root are two different things**, and
@@ -26,9 +26,9 @@ conflating them is why this file used to be unable to run on a rung at all:
 `sys.path` must point at *this* checkout's `src/`, while the index being read
 lives wherever the corpus is. A rung has no `src/`.
 
-🔴 **The Python side goes through `run_query`, the same seam `fux find` uses.**
+🔴 **The Python side goes through `run_query`, the same seam `foxx find` uses.**
 Calling `scan.ask` directly — which is what this file did until 2026-09-12 —
-skips `.fux/tune.toml`, the archived weighting and the reranker. **The arm was
+skips `.foxx/tune.toml`, the archived weighting and the reranker. **The arm was
 green because both sides ignored the same things**, which is the failure
 `queryset.py`'s docstring names: a harness authored after the thing it checks
 gets authored to pass.
@@ -37,18 +37,18 @@ gets authored to pass.
 §"Hard-won build knowledge" — keep a diagnostic arm that borrows, it is how a
 loss gets attributed):
 
-| `--python-tune on` (default) | **the contract** — what `fux find` answers on this corpus, tune and all. A discordance means the two readers disagree, whatever the cause |
+| `--python-tune on` (default) | **the contract** — what `foxx find` answers on this corpus, tune and all. A discordance means the two readers disagree, whatever the cause |
 | `--python-tune off` | **the transcription** — `--no-tune` on the Python side (SR-TUNE decision 11), which is the engine's own answer. A discordance here is a Node transcription defect and nothing else |
 
 They are the same run on a corpus whose tune is all-defaults, which is every
-golden rung today. They differ on **this repo**, whose `.fux/tune.toml` sets
+golden rung today. They differ on **this repo**, whose `.foxx/tune.toml` sets
 `rerank_weight = 0.3`. The banner prints the delta so an evidence file never
 has to be guessed at.
 
 ⚠ **`--no-tune` is passed to BOTH readers or to neither** (2026-09-12). Until
 Node read the tune file there was nothing to flip on its side; now there is,
 and flipping only Python's would compare a tuned reader against an untuned one
-and report `.fux/tune.toml` as a transcription defect.
+and report `.foxx/tune.toml` as a transcription defect.
 """
 from __future__ import annotations
 
@@ -64,10 +64,10 @@ from pathlib import Path
 #: This checkout — the engine under test and the Node entry point. Never the
 #: corpus: a golden rung is a bare repo of documents with no `src/`.
 ENGINE = Path(__file__).resolve().parents[2]
-NODE_ENTRY = ENGINE / "node" / "fux.mjs"
+NODE_ENTRY = ENGINE / "node" / "foxx.mjs"
 
 #: 🔴 **The sixth surface, and it is the one a CONSUMER runs.** Every other
-#: surface here reads `node/fux.mjs` and its module tree; what `fux setup`
+#: surface here reads `node/foxx.mjs` and its module tree; what `foxx setup`
 #: vendors and npm publishes is the BUNDLE (SR-NODE-SEARCH decisions 13-14,
 #: L10). Shipping one artefact and measuring another is decisions 9-12 in a new
 #: costume — *a transcription is only as true as the surface the instrument is
@@ -79,18 +79,18 @@ sys.path.insert(0, str(ENGINE / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import rungs  # noqa: E402
-from fux.constants import fixed  # noqa: E402
-from fux.query import run_query  # noqa: E402
-from fux.query.headings import headings_for  # noqa: E402
-from fux.store import reader as py_reader  # noqa: E402
+from foxx.constants import fixed  # noqa: E402
+from foxx.query import run_query  # noqa: E402
+from foxx.query.headings import headings_for  # noqa: E402
+from foxx.store import reader as py_reader  # noqa: E402
 
-#: 🔴 **The arm never lets Node read `.fux/runtime/graph.json`** (W-259, Fork A).
+#: 🔴 **The arm never lets Node read `.foxx/runtime/graph.json`** (W-259, Fork A).
 #: Since 2026-10-04 the Node reader reads that file when it is fresh instead of
 #: rebuilding the graph plane — and the arm runs on corpora whose plane is fresh
 #: by construction (`graph_lane_ready` demands it). A Node graph lane that read
 #: Python's file would compare Python with Python and pass, which is W-107's N2
 #: gate proving nothing. So EVERY child this harness starts gets
-#: `FUX_GRAPH_REBUILD=1` through `node_env()`, and
+#: `FOXX_GRAPH_REBUILD=1` through `node_env()`, and
 #: `tests/test_differential_arm.py` holds both halves: each spawn site passes an
 #: explicit `env`, and every Node child's env carries the switch.
 GRAPH_REBUILD_ENV = fixed("env", "graph_rebuild")
@@ -130,7 +130,7 @@ PINS = ("zzqq", "nonascii", "", "   ", "zzzzzznomatch")
 REPO_QUERIES = (
     "rollback", "ranking", "index format", "confidence band", "the",
     "decoder", "pii redaction", "graph plane", "accelerator", "refer",
-    "getUserName", "BM25F", "sha256", "fux-engine", "archived results",
+    "getUserName", "BM25F", "sha256", "foxx", "archived results",
     "how do we roll back a release", "L1 zero cost", "tune.toml",
     "chunking", "regression evidence", "supersedes", "node read plane",
     "docs/adr", "answer verdict freshness",
@@ -148,9 +148,9 @@ def bundle_entry() -> Path:
     if _BUNDLE is None:
         import tempfile
 
-        from fux.store import nodebundle
+        from foxx.store import nodebundle
 
-        out = Path(tempfile.mkdtemp(prefix="fux-arm-bundle-"))
+        out = Path(tempfile.mkdtemp(prefix="foxx-arm-bundle-"))
         nodebundle.write(ENGINE / "node", out)
         _BUNDLE = out / nodebundle.ENTRY
     return _BUNDLE
@@ -168,7 +168,7 @@ class Arm:
         self.records: dict[str, dict] = py_reader.read_index(root)
         # The same key the CLI and the Node reader read for `--json` headings,
         # from the same file — never a copy of its value (L12).
-        with (root / ".fux" / "config" / "output.toml").open("rb") as f:
+        with (root / ".foxx" / "config" / "output.toml").open("rb") as f:
             self.max_headings: int = tomllib.load(f)["cli"]["max_headings"]
 
     # -- the two readers ------------------------------------------------------
@@ -176,7 +176,7 @@ class Arm:
     def node(self, verb: str, query: str, top: int, extra: tuple[str, ...] = (),
              entry: "Path | None" = None) -> dict:
         # 🔴 `--no-tune` goes to BOTH sides or to neither. Since 2026-09-12 Node
-        # reads `.fux/tune.toml` too (SR-NODE-SEARCH decision 8, closed), so a
+        # reads `.foxx/tune.toml` too (SR-NODE-SEARCH decision 8, closed), so a
         # transcription arm that flipped only the Python side would compare a
         # tuned reader against an untuned one and report the tune file as a
         # transcription defect — the same both-sides-blind failure in reverse.
@@ -195,7 +195,7 @@ class Arm:
         return json.loads(proc.stdout)
 
     def python(self, query: str, top: int, *, want_confidence: bool) -> dict:
-        """What `fux find`/`fux ask` computes, through the CLI's own seam."""
+        """What `foxx find`/`foxx ask` computes, through the CLI's own seam."""
         out: dict = {} if want_confidence else None
         results, _path = run_query(
             self.root, query, top, force_scan=True, confidence_out=out, use_tune=self.use_tune
@@ -256,7 +256,7 @@ class Arm:
     def python_cli(self, verb: str, argv: tuple[str, ...]) -> dict:
         env = dict(os.environ, PYTHONPATH=str(ENGINE / "src"))
         proc = subprocess.run(
-            [sys.executable, "-m", "fux", verb, *argv, "--json"],
+            [sys.executable, "-m", "foxx", verb, *argv, "--json"],
             capture_output=True, text=True, encoding="utf-8", cwd=self.root, env=env,
         )
         if proc.returncode != 0:
@@ -310,7 +310,7 @@ class Arm:
     #
     # 🔴 **Added 2026-09-12, and it found a shipped defect on the first run.**
     # Node's three tool handlers read `args.id` where `mcp-tools.json`
-    # advertises `path`, so `fux_passage` and `fux_related` returned an empty
+    # advertises `path`, so `foxx_passage` and `foxx_related` returned an empty
     # answer to every conformant client — from a server reporting success, in a
     # package already on npm. Nothing could have caught it except comparing the
     # two servers, because each was internally consistent.
@@ -331,7 +331,7 @@ class Arm:
 
     def compare_mcp(self, calls: list[dict]) -> list[str]:
         """Both MCP servers, one stdio session each, compared call by call."""
-        py = self.mcp([sys.executable, "-m", "fux", "mcp"], calls)
+        py = self.mcp([sys.executable, "-m", "foxx", "mcp"], calls)
         nd = self.mcp(["node", str(NODE_ENTRY), "mcp"], calls)
         out: list[str] = []
         if len(py) != len(nd):
@@ -352,9 +352,9 @@ class Arm:
     #
     # 🔴 **R3's third surface, and it was diverging too.** W-107 R3 is *"one
     # API, three surfaces"* — CLI JSON, Python objects, Node objects. The arm
-    # checked one of the three. Measured 2026-09-12: `fux.api.find` called
-    # `scan_ask` directly, so `from fux import open` returned a different
-    # RANKING from `fux find` on this repo (`graph plane`: 6.392573 against
+    # checked one of the three. Measured 2026-09-12: `foxx.api.find` called
+    # `scan_ask` directly, so `from foxx import open` returned a different
+    # RANKING from `foxx find` on this repo (`graph plane`: 6.392573 against
     # 8.310345) — the same defect as SR-NODE-SEARCH decision 8, in Python.
     # Node's half additionally dropped the `ordinal` key from every passage.
 
@@ -375,8 +375,8 @@ process.stdout.write(JSON.stringify({
 """
 
     API_PY = """
-import json, fux
-ix = fux.open(%(root)s)
+import json, foxx
+ix = foxx.open(%(root)s)
 print(json.dumps({
   "find": [r.as_dict() for r in ix.find(%(q)s, top=3)],
   "ask": ix.ask(%(q)s, top=3).as_dict(),
@@ -447,7 +447,7 @@ print(json.dumps({
 
     # -- the BUNDLE surface ---------------------------------------------------
     #
-    # 🔴 **What a consumer actually executes.** `.fux/node/fux.mjs` and the npm
+    # 🔴 **What a consumer actually executes.** `.foxx/node/foxx.mjs` and the npm
     # tarball's entry point are one generated file; `node/src/**` never leaves
     # this repository (L10). The bundler is deterministic, which makes the
     # bytes reproducible — it does NOT make them right, and "the concatenation
@@ -472,7 +472,7 @@ print(json.dumps({
         """The LIBRARY surface through the bundle — `exports` names it now.
 
         `node/package.json`'s `exports` left `./src/index.mjs` for the bundle
-        with W-149, so `import { open } from "fux-engine"` resolves to this
+        with W-149, so `import { open } from "foxx"` resolves to this
         file for every npm consumer. An arm that only imported the module tree
         would be testing a path nobody's `node_modules` contains.
         """
@@ -516,7 +516,7 @@ print(json.dumps({
         here: the question is whether the two runtimes can see the same text,
         and only one of them is the authority on that.
         """
-        from fux.decode import registry
+        from foxx.decode import registry
 
         claimed = set(registry(self.root))
         body = (payload or {}).get("answer") or {}
@@ -590,7 +590,7 @@ def graph_lane_ready(root: Path) -> bool:
     """Can the graph verbs be compared on this corpus at all?
 
     🔴 **They are ASYMMETRIC and only one side is gated.** Python's
-    `graph.plane.load` reads the derived `.fux/runtime/graph.json` and REFUSES
+    `graph.plane.load` reads the derived `.foxx/runtime/graph.json` and REFUSES
     when it is absent or stale; Node rebuilds the plane in memory from the
     committed records and answers either way (SR-NODE-SEARCH decision 9). It
     would READ that file when fresh (W-259) — this harness forbids it through
@@ -601,7 +601,7 @@ def graph_lane_ready(root: Path) -> bool:
     discordance. **Skipped and said out loud**, never skipped quietly: a lane
     that silently does not run is how `find` went a month without its tune file.
     """
-    from fux.derive import accel, format as derive_fmt
+    from foxx.derive import accel, format as derive_fmt
 
     try:
         return (derive_fmt.runtime_dir(root) / "graph.json").exists() and accel.is_fresh(root)
@@ -620,9 +620,9 @@ def tune_delta(root: Path) -> str:
     """
     import dataclasses
 
-    from fux.tune import load as load_tune
+    from foxx.tune import load as load_tune
 
-    # L12: the "defaults" are the template `fux setup` writes, which is what
+    # L12: the "defaults" are the template `foxx setup` writes, which is what
     # `--no-tune` reads — there is no other copy of them.
     live, defaults = load_tune(root, enabled=True), load_tune(root, enabled=False)
     delta = {
@@ -667,14 +667,14 @@ def main() -> int:
                     help="directory for the per-query rows PRE-REG-NODE-2 §6 requires")
     ap.add_argument("--bundle-cap", type=int, default=8,
                     help="how many queries to run through the PUBLISHED BUNDLE as well as "
-                         "the module tree (0 = skip). The bundle is what `fux setup` "
+                         "the module tree (0 = skip). The bundle is what `foxx setup` "
                          "vendors and npm ships, so it is the surface a consumer runs")
     ap.add_argument("--graph-cap", type=int, default=8,
                     help="how many explain/graph/path comparisons to run (0 = none). "
                          "Both sides rebuild the plane per call, so this is capped "
                          "rather than swept")
     ap.add_argument("--python-tune", choices=("on", "off"), default="on",
-                    help="on = the contract arm (`.fux/tune.toml` applied, the default); "
+                    help="on = the contract arm (`.foxx/tune.toml` applied, the default); "
                          "off = the transcription arm (`--no-tune`, the engine's own answer)")
     ap.add_argument("--skip-document-verify", action="store_true",
                     help="skip the per-document hash pass when resolving a rung")
@@ -728,8 +728,8 @@ def main() -> int:
     # property of the corpus and not of a run.
     if args.graph_cap and not graph_lane_ready(root):
         print("graph    : SKIPPED - no fresh derived plane on this corpus. Python's "
-              "`explain`/`graph`/`path` refuse without `fux build`; Node's rebuild in "
-              "memory and answer (SR-NODE-SEARCH decision 9). Run `fux build` to "
+              "`explain`/`graph`/`path` refuse without `foxx build`; Node's rebuild in "
+              "memory and answer (SR-NODE-SEARCH decision 9). Run `foxx build` to "
               "compare them.")
     elif args.graph_cap:
         ids = sorted(arm.records)
@@ -757,13 +757,13 @@ def main() -> int:
         calls = [{"jsonrpc": "2.0", "id": 0, "method": "tools/list"}]
         for i, q in enumerate(queries[: args.graph_cap]):
             calls.append({"jsonrpc": "2.0", "id": len(calls), "method": "tools/call",
-                          "params": {"name": "fux_search", "arguments": {"query": q, "k": 5}}})
+                          "params": {"name": "foxx_search", "arguments": {"query": q, "k": 5}}})
         for doc in picked:
             loc = doc.split(":", 1)[1] if ":" in doc else doc
             calls.append({"jsonrpc": "2.0", "id": len(calls), "method": "tools/call",
-                          "params": {"name": "fux_related", "arguments": {"path": loc}}})
+                          "params": {"name": "foxx_related", "arguments": {"path": loc}}})
             calls.append({"jsonrpc": "2.0", "id": len(calls), "method": "tools/call",
-                          "params": {"name": "fux_passage",
+                          "params": {"name": "foxx_passage",
                                      "arguments": {"path": loc, "line_start": 1, "line_end": 20}}})
         jobs.append(("mcp", tuple(json.dumps(c) for c in calls), None))
         if args.bundle_cap:

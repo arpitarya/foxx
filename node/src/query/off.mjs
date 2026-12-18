@@ -1,8 +1,8 @@
 /** Documents turned off — who is asking, and which documents that hides.
- *  Twin of `src/fux/off.py`; **owned by
+ *  Twin of `src/foxx/off.py`; **owned by
  *  [SR-LAW-15](../../../records/0017_LAW-15-off-means-off.md)** (W-306).
  *
- *  A document listed under `off:` in `.fux/sources.yaml` stays in the index and
+ *  A document listed under `off:` in `.foxx/sources.yaml` stays in the index and
  *  is never shown. `for:` rules are off when the asker's git email matches a
  *  pattern, `unless:` rules when it matches none, a plain rule always; **no git
  *  email fails closed** (`for` does not match, `unless` does). The email is read
@@ -18,7 +18,7 @@ import { readFileSync, existsSync, statSync } from "node:fs";
 import { homedir } from "node:os";
 import { isAbsolute, join } from "node:path";
 import { fixed } from "../config/constants.mjs";
-import { FuxError } from "../errors.mjs";
+import { FoxxError } from "../errors.mjs";
 import { parseSources, MODE_ALL, MODE_FOR } from "../ingest/sourcelist.mjs";
 import { sourcesFile } from "../ingest/gitdir.mjs";
 
@@ -174,8 +174,8 @@ export function forRoot(root, rules) {
   return resolve(rules, needs ? askerEmail(root) : null);
 }
 
-/** What is off for whoever asks from `root`, read from its `.fux/sources.yaml`.
- *  Tolerant exactly as Python's `for_repo`: no `fux.toml`, no sources file, or
+/** What is off for whoever asks from `root`, read from its `.foxx/sources.yaml`.
+ *  Tolerant exactly as Python's `for_repo`: no `foxx.toml`, no sources file, or
  *  one that does not parse, is "nothing off". */
 export function forRepo(root) {
   try {
@@ -185,7 +185,7 @@ export function forRepo(root) {
     if (!existsSync(path)) return EMPTY;
     return forRoot(root, parseSources(readFileSync(path, "utf8"), path).off);
   } catch (e) {
-    if (e instanceof FuxError) return EMPTY;
+    if (e instanceof FoxxError) return EMPTY;
     throw e;
   }
 }

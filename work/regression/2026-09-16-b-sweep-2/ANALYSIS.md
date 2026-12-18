@@ -56,7 +56,7 @@ gesturing at:
    has a different distribution.
 3. **`informed`.** The `verbose` family's author reads the results.
 
-**The reopen-trigger evidence W-144 asks for** — fux's own docs tree — is the
+**The reopen-trigger evidence W-144 asks for** — foxx's own docs tree — is the
 next measurement, and it may produce the verdict for nothing: the item is
 explicit that only the generated corpus may. ⚠ **A default shipped on this alone
 is a default shipped on one synthetic corpus**, which is why step 4 pairs it with

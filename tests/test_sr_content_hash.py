@@ -47,7 +47,7 @@ SCRIPT = ROOT / "scripts" / "sr-hash.py"
 def _hasher():
     """`scripts/sr-hash.py` as a module — imported by path, because `scripts/` is
     not a package and must not become one for one test."""
-    spec = importlib.util.spec_from_file_location("fux_sr_hash", SCRIPT)
+    spec = importlib.util.spec_from_file_location("foxx_sr_hash", SCRIPT)
     assert spec and spec.loader
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

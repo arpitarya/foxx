@@ -111,7 +111,7 @@ document keeps its committed vectors verbatim and is never re-embedded. One
 document's 9.8 chunks is trivial; the corpus-wide cost is the walk, and the
 walk did not change.
 
-**What this moves instead:** the cost landed on `fux ingest --full` and on a
+**What this moves instead:** the cost landed on `foxx ingest --full` and on a
 first ingest, neither of which R5 measures and neither of which is a hook. If
 a bar is ever wanted there it is a **different prediction**, and it should be
 pre-registered as one rather than read off this run.

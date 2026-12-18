@@ -48,7 +48,7 @@ And the ladder: **rung-10000 took 43 690 s on 2026-10-13** (rung-05000 took
 
 | DoD | what | state |
 |---|---|---|
-| 1 · ladder never signs | the builder's commits run with `-c commit.gpgsign=false` (a rung is lab data, never pushed). The driver change goes in the next ladder run's `build_from_worktree.py`; the fux-lab builder stays unmodified unless Arpit says otherwise | ✅ built in tools/quality-controls/capture-driver/, unmeasured |
+| 1 · ladder never signs | the builder's commits run with `-c commit.gpgsign=false` (a rung is lab data, never pushed). The driver change goes in the next ladder run's `build_from_worktree.py`; the foxx-lab builder stays unmodified unless Arpit says otherwise | ✅ built in tools/quality-controls/capture-driver/, unmeasured |
 | 2 · G1 in parallel | the `rung-10000` copy and its `ingest --full` start in the background at the top of the capture and are joined before latency | ✅ built in tools/quality-controls/capture-driver/, unmeasured |
 | 3 · G3 by arm in parallel | one `g3.py` process per treatment arm, or the arms' `--why` calls interleaved in one process: **the frozen `g3.py` is not edited** (its hash is in a bar); a driver may only run it differently | ✅ built in tools/quality-controls/capture-driver/, unmeasured |
 | 4 · latency untouched | runs last, alone, after every background job is joined and `uptime` is recorded; nothing here changes `latency.py` or its three-runs rule | ✅ built in tools/quality-controls/capture-driver/, unmeasured |

@@ -1,7 +1,7 @@
 ---
 type: Handoff
 name: W-275
-description: "Research item (Arpit, 2026-10-11): is there a tool that can tune fux's ranking knobs (b, k1, the field weights, section_weight), or can one be built? Survey what exists, what fux already has, and propose a tuner that trains on the retired open sets and ships nothing except through law L13 on a fresh sealed set. No code."
+description: "Research item (Arpit, 2026-10-11): is there a tool that can tune foxx's ranking knobs (b, k1, the field weights, section_weight), or can one be built? Survey what exists, what foxx already has, and propose a tuner that trains on the retired open sets and ships nothing except through law L13 on a fresh sealed set. No code."
 item: W-275
 filed: 2026-10-11
 filed_by: "Arpit (Cowork, Opus 5.5)"
@@ -17,7 +17,7 @@ ball: agent
 | step | what we do | what it gives us | state |
 |---|---|---|---|
 | 1 | Survey the tuning tools that already exist, and their licences | what we can reuse for free | ⏳ |
-| 2 | List what fux already has that a tuner would reuse | how small the build really is | ⏳ |
+| 2 | List what foxx already has that a tuner would reuse | how small the build really is | ⏳ |
 | 3 | Set the data rules: practise on retired questions, decide only on fresh sealed ones | no tuning against the answer key | ⏳ |
 | 4 | Work out speed, and which knobs to try first | a tuner that runs in seconds, aimed at the biggest wins | ⏳ |
 | 5 | Write the proposal and an outline of the first sweep; Arpit picks | a decision; build items follow | 🔴 Arpit decides |
@@ -39,7 +39,7 @@ Claude Code ([SR-WORK-OPEN-QUEUE](../../records/0051_WORK-open-queue.md) rule 37
   `b` went 0.75 → 0.15 through two hand sweeps
   ([W-144](../regression/2026-09-16-b-sweep-2/VERDICT.md)); `section_weight`
   took three full runs (W-236, W-269, W-270) to learn it does not pay.
-- **Most of `.fux/tune.toml` is still unmeasured.** Its own comments say
+- **Most of `.foxx/tune.toml` is still unmeasured.** Its own comments say
   `heading`, `title`, `path` and `ctx` are *"defensible starting points, not
   measured optima"*. `k1 = 1.2` is inherited. No `b` below 0.15 was tried.
 - **The 2026-08-22 note already argued the shape.**
@@ -55,15 +55,15 @@ Claude Code ([SR-WORK-OPEN-QUEUE](../../records/0051_WORK-open-queue.md) rule 37
 
 ## What the research must cover
 
-1. **What exists outside fux.** Anserini/Pyserini grid regressions, RankLib
+1. **What exists outside foxx.** Anserini/Pyserini grid regressions, RankLib
    coordinate ascent, `ir_measures` / `ranx` / `trec_eval`, Optuna (the note
    rejected it on cost regime — re-check), OpenSearch Search Relevance
    Workbench, Vespa's match-phase evaluator. For each: licence (L2: OSI, by
    SPDX), and whether it can sit in `tools/` as lab tooling without becoming a
    runtime dependency.
-2. **What fux already has that a tuner would reuse:** `golden_run.py` arms,
-   the W-144 sweep harness, `decide.py`'s paired-flip rule, `fux tune` (prints
-   the file — the verb name is spent), `fux serve`'s Words tab.
+2. **What foxx already has that a tuner would reuse:** `golden_run.py` arms,
+   the W-144 sweep harness, `decide.py`'s paired-flip rule, `foxx tune` (prints
+   the file — the verb name is spent), `foxx serve`'s Words tab.
 3. 🔴 **Data and custody — the binding constraint.**
    - **Train on the retired sets only.** A tuner never touches a sealed set,
      never runs `score.py` (L11: Arpit's hand only), and a set it tuned on may
@@ -104,7 +104,7 @@ Claude Code ([SR-WORK-OPEN-QUEUE](../../records/0051_WORK-open-queue.md) rule 37
    `ranking-tuning.md`.
 2. A compare doc if more than one shape survives.
 3. A pre-registration **outline** for the first sweep (not frozen).
-4. One 🔴 inbox row: Arpit picks. Build items filed after, in `fux build`.
+4. One 🔴 inbox row: Arpit picks. Build items filed after, in `foxx build`.
 
 ## Records
 

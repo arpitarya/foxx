@@ -5,11 +5,11 @@ from __future__ import annotations
 from l12_fixtures import template_tune
 import pytest
 
-from fux.refer._assemble import assemble
+from foxx.refer._assemble import assemble
 CITATION_OVERHEAD = template_tune().citation_overhead
 PER_DOC_FRACTION = template_tune().per_doc_fraction
-from fux.text.chunk import Passage
-from fux.refer._rescore import ScoredPassage
+from foxx.text.chunk import Passage
+from foxx.refer._rescore import ScoredPassage
 
 
 def sp(doc: str, ordinal: int, nbytes: int, score: float, sha: str = "sha") -> ScoredPassage:
@@ -137,7 +137,7 @@ def test_a_nonpositive_budget_is_refused():
 
 
 def test_one_document_may_use_the_whole_budget():
-    """W-72, and the shape `fux answer` actually ships.
+    """W-72, and the shape `foxx answer` actually ships.
 
     `query/refer_answer.py` passes `refer()` exactly one candidate document, so
     the per-document cap was discarding up to half the caller's budget to stop a

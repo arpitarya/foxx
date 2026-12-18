@@ -22,7 +22,7 @@ everything downstream is built from redacted text, one screen above the call
 that read enrichment. A reader checking the boundary would have read that
 sentence and stopped.
 
-**3. The surface was `fux find`, and it says nothing.** q1 returns the document
+**3. The surface was `foxx find`, and it says nothing.** q1 returns the document
 with no marker, no warning and no way to tell the term came from enrichment
 rather than the source. There is still no surface that would report this class
 of thing; what changed is that there is nothing to report.
@@ -51,7 +51,7 @@ mechanically expressible against the current shape.
 
 ### 2 · The upgrade re-ingests, and the digest will not say why
 
-`.fux/runtime/pii-digest` invalidates reuse when the **ruleset** moves. Here the
+`.foxx/runtime/pii-digest` invalidates reuse when the **ruleset** moves. Here the
 ruleset did not move — its **reach** did — so a consumer upgrading sees a full
 extraction pass with nothing in the run's own output explaining it.
 
@@ -60,7 +60,7 @@ extraction pass with nothing in the run's own output explaining it.
 - Handled by saying it in the release note and in
   [ADR-INGEST](../../../docs/adr/0007_ingest.md) decision 15a. That is the whole
   mitigation and it is a documentation one.
-- Repro of the pass itself: `fux ingest` twice on a repo with enrichment and a
+- Repro of the pass itself: `foxx ingest` twice on a repo with enrichment and a
   firing rule, across the version boundary.
 
 ### 3 · Unresolved: a redacted enrichment body indexes `[PII:email]`

@@ -1,4 +1,4 @@
-"""`.fux/config/refusals.toml` — parsing, matching, and the always-on magic floor.
+"""`.foxx/config/refusals.toml` — parsing, matching, and the always-on magic floor.
 
 Every test here runs on captured bytes. No browser, no network, no Chrome —
 which is the whole argument for the rules being data rather than a predicate.
@@ -9,8 +9,8 @@ from __future__ import annotations
 from l12_fixtures import config_file
 import pytest
 
-from fux.errors import FuxError
-from fux.acquire import refusals
+from foxx.errors import FoxxError
+from foxx.acquire import refusals
 
 XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 HTML = "text/html; charset=utf-8"
@@ -373,26 +373,26 @@ def test_missing_file_still_leaves_the_floor_in_place(tmp_path):
 
 
 def test_malformed_toml_raises(tmp_path):
-    (tmp_path / ".fux" / "config").mkdir(parents=True, exist_ok=True)
+    (tmp_path / ".foxx" / "config").mkdir(parents=True, exist_ok=True)
     (config_file(tmp_path, "refusals")).write_text("[[rule]\nname = ", encoding="utf-8")
-    with pytest.raises(FuxError, match="invalid TOML"):
+    with pytest.raises(FoxxError, match="invalid TOML"):
         refusals.load(tmp_path)
 
 
 def test_a_rule_without_a_name_raises():
-    with pytest.raises(FuxError, match="'name' is required"):
+    with pytest.raises(FoxxError, match="'name' is required"):
         rules('[[rule]]\nreason = "r"\ncontent_type = ["text/html"]\n')
 
 
 def test_a_rule_without_a_reason_raises():
-    with pytest.raises(FuxError, match="'reason' is required"):
+    with pytest.raises(FoxxError, match="'reason' is required"):
         rules('[[rule]]\nname = "n"\ncontent_type = ["text/html"]\n')
 
 
 def test_an_unknown_condition_raises_rather_than_being_ignored():
     # The whole point: a typo'd condition that silently does nothing leaves a
     # rule that reads as protection and is not.
-    with pytest.raises(FuxError, match="unknown condition"):
+    with pytest.raises(FoxxError, match="unknown condition"):
         rules('[[rule]]\nname = "n"\nreason = "r"\nstatus = [403]\n')
 
 
@@ -404,17 +404,17 @@ def test_transport_conditions_are_rejected_by_name():
         ("final_url_host", '["login.example.com"]'),
         ("final_url_contains", '["/login"]'),
     ):
-        with pytest.raises(FuxError, match="unknown condition"):
+        with pytest.raises(FoxxError, match="unknown condition"):
             rules(f'[[rule]]\nname = "n"\nreason = "r"\n{key} = {value}\n')
 
 
 def test_a_rule_with_no_conditions_raises():
-    with pytest.raises(FuxError, match="declares no conditions"):
+    with pytest.raises(FoxxError, match="declares no conditions"):
         rules('[[rule]]\nname = "n"\nreason = "r"\n')
 
 
 def test_duplicate_rule_names_raise():
-    with pytest.raises(FuxError, match="duplicate rule name"):
+    with pytest.raises(FoxxError, match="duplicate rule name"):
         rules(
             '[[rule]]\nname = "n"\nreason = "r"\ncontent_type = ["text/html"]\n'
             '[[rule]]\nname = "n"\nreason = "r2"\ncontent_type = ["text/xml"]\n'
@@ -422,30 +422,30 @@ def test_duplicate_rule_names_raise():
 
 
 def test_unknown_top_level_key_raises():
-    with pytest.raises(FuxError, match="unknown top-level key"):
+    with pytest.raises(FoxxError, match="unknown top-level key"):
         rules('rules = []\n[[rule]]\nname = "n"\nreason = "r"\nmax_bytes = 10\n')
 
 
 def test_bad_hex_raises():
-    with pytest.raises(FuxError, match="not valid hex"):
+    with pytest.raises(FoxxError, match="not valid hex"):
         rules('[[rule]]\nname = "n"\nreason = "r"\nbody_starts_with = "zz zz"\n')
 
 
 def test_max_bytes_must_be_a_positive_int():
     for value in ("0", "-1", "true", '"10"'):
-        with pytest.raises(FuxError, match="must be a positive integer"):
+        with pytest.raises(FoxxError, match="must be a positive integer"):
             rules(f'[[rule]]\nname = "n"\nreason = "r"\nmax_bytes = {value}\n')
 
 
 def test_empty_condition_list_raises():
-    with pytest.raises(FuxError, match="non-empty list"):
+    with pytest.raises(FoxxError, match="non-empty list"):
         rules('[[rule]]\nname = "n"\nreason = "r"\ncontent_type = []\n')
 
 
 def test_the_shipped_starter_file_parses(tmp_path):
-    # The template fux writes must itself be valid, or `fux setup` hands the
+    # The template foxx writes must itself be valid, or `foxx setup` hands the
     # consumer a repo that refuses to run.
-    from fux import setup as setup_mod
+    from foxx import setup as setup_mod
 
     text = (Path(setup_mod.__file__).parent / "templates" / "refusals.toml.txt").read_text(
         encoding="utf-8"
@@ -465,11 +465,11 @@ def _starter_rules():
     from pathlib import Path
     import tomllib
 
-    from fux.acquire import refusals
+    from foxx.acquire import refusals
 
     text = (
         Path(__file__).resolve().parents[2]
-        / "src" / "fux" / "templates" / "refusals.toml.txt"
+        / "src" / "foxx" / "templates" / "refusals.toml.txt"
     ).read_text(encoding="utf-8")
     return refusals.parse(tomllib.loads(text), origin="refusals.toml.txt")
 
@@ -518,7 +518,7 @@ def test_no_rule_in_this_engine_can_warn_instead_of_refusing():
     so the comment cannot drift back — if a warn level is ever added, this test
     is the thing that says the starter's prose has to change with it.
     """
-    from fux.acquire import refusals
+    from foxx.acquire import refusals
 
     assert not hasattr(refusals.Rule, "level")
     assert "warn" not in {f for f in refusals.Rule.__dataclass_fields__}

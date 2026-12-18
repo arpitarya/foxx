@@ -2,16 +2,16 @@
 type: Standing Record
 kind: component
 name: SR-INSPECT
-title: "SR-INSPECT (0156) — `fux inspect`, the index X-ray: six lenses, three flagged checks, a local dictionary that names the hashes, and per-document facts, probes and a diff"
-description: "Arpit asked whether a consumed index is a good index or a bad one. `fux inspect` answers it descriptively: six lenses over the committed shards — boilerplate, findability, length and fields, duplication and templates, analyzer coverage, graph — each printing distributions and named lists, each naming the lever that would change what it found and applying none. Exactly three numbers carry a pass/attention flag and their floors are provisional, measured on the golden ladder and dropped to descriptive if one ever flags a healthy rung. The committed index holds term hashes, so the words come from a gitignored dictionary built by re-tokenising the sources locally; nothing new is committed and nothing is fetched. Since W-220 (2026-09-23) it also computes cached per-document facts, probes each document by its own title and headings (the new findability headline), folds identity, segments, chunks and a worst-first triage, and diffs two reports with edge loss always an alert; fux serve calls the same library."
+title: "SR-INSPECT (0156) — `foxx inspect`, the index X-ray: six lenses, three flagged checks, a local dictionary that names the hashes, and per-document facts, probes and a diff"
+description: "Arpit asked whether a consumed index is a good index or a bad one. `foxx inspect` answers it descriptively: six lenses over the committed shards — boilerplate, findability, length and fields, duplication and templates, analyzer coverage, graph — each printing distributions and named lists, each naming the lever that would change what it found and applying none. Exactly three numbers carry a pass/attention flag and their floors are provisional, measured on the golden ladder and dropped to descriptive if one ever flags a healthy rung. The committed index holds term hashes, so the words come from a gitignored dictionary built by re-tokenising the sources locally; nothing new is committed and nothing is fetched. Since W-220 (2026-09-23) it also computes cached per-document facts, probes each document by its own title and headings (the new findability headline), folds identity, segments, chunks and a worst-first triage, and diffs two reports with edge loss always an alert; foxx serve calls the same library."
 amended: 2026-10-13
 status: accepted
 date: 2026-09-14
 feature: the index X-ray
-owns: [src/fux/inspect@fe59ce18004f, .fux/config/inspect.toml@077909359c68, src/fux/inspect_config.py@5ae9b2f8170a]
+owns: [src/foxx/inspect@7a0b9438612c, .foxx/config/inspect.toml@c0ba40c65e79, src/foxx/inspect_config.py@1584d8efc51f]
 laws: [L3, L4, L5, L6, L9]
 timestamp: 2026-09-14T00:00:00Z
-content_sha: d75631046dd72d7b490dd981da6b4c9a66bfca7e56061e16d46c95c67ea0110c
+content_sha: 5bccae76c137fef40fac726a412da47e6b67e1e1fa897688bd6ad82c9d35ddb6
 ratifies: W-169
 ---
 
@@ -19,9 +19,9 @@ ratifies: W-169
 
 **Owns** — the components this record decides:
 
-- [`.fux/config/inspect.toml`](../.fux/config/inspect.toml) · file
-- [`src/fux/inspect/`](../src/fux/inspect) · dir
-- [`src/fux/inspect_config.py`](../src/fux/inspect_config.py) · file
+- [`.foxx/config/inspect.toml`](../.foxx/config/inspect.toml) · file
+- [`src/foxx/inspect/`](../src/foxx/inspect) · dir
+- [`src/foxx/inspect_config.py`](../src/foxx/inspect_config.py) · file
 
 <!-- COMPONENTS-END -->
 
@@ -29,7 +29,7 @@ ratifies: W-169
 
 ## §1 — For humans
 
-**`fux doctor` tells you whether the machine is set up. `fux inspect` tells you
+**`foxx doctor` tells you whether the machine is set up. `foxx inspect` tells you
 whether the index is any good.** They are different questions with different
 remedies: `doctor`'s finding is fixed by a command or a config edit,
 `inspect`'s by a change to the corpus — a stopword, an `archived=`, a decoder,
@@ -46,26 +46,26 @@ on.
 not words — a deliberate privacy property — so *"`tldr` is on every document"*
 is unanswerable from the index alone. `inspect` re-tokenises the sources that
 are already on this disk, with the same analyzer, into a **gitignored**
-hash → word dictionary under `.fux/runtime/inspect/`. Nothing new is committed,
+hash → word dictionary under `.foxx/runtime/inspect/`. Nothing new is committed,
 nothing is fetched, and the report is byte-identical run to run.
 
 ```mermaid
 flowchart LR
-    IDX[".fux/index/<br/>hashes + statistics"] --> V["one pass<br/>IndexView"]
-    SRC["the sources<br/>already on this disk"] --> D[".fux/runtime/inspect/<br/>dictionary.json · GITIGNORED"]
+    IDX[".foxx/index/<br/>hashes + statistics"] --> V["one pass<br/>IndexView"]
+    SRC["the sources<br/>already on this disk"] --> D[".foxx/runtime/inspect/<br/>dictionary.json · GITIGNORED"]
     D --> V
     V --> L["six lenses"]
     L --> C["three flagged checks<br/>provisional floors"]
     L --> R["report.md + report.json<br/>every finding names its LEVER"]
     C --> R
-    R -.->|"never applies one"| X["stopwords · .fuxignore<br/>archived= · enrich · decoder"]
+    R -.->|"never applies one"| X["stopwords · .foxxignore<br/>archived= · enrich · decoder"]
 ```
 
 <details>
 <summary><b>ASCII twin</b> — the same diagram, for terminals, diffs, and any reader without a Mermaid renderer</summary>
 
 ```text
-  .fux/index/ ------------+
+  .foxx/index/ ------------+
   hashes + statistics     |
                           v
   the sources --> dictionary.json --> IndexView --> six lenses --+--> report.md
@@ -74,7 +74,7 @@ flowchart LR
                                                                       (provisional)
                                           every finding NAMES a lever
                                           and APPLIES none:
-                                          stopwords . .fuxignore
+                                          stopwords . .foxxignore
                                           archived= . enrich . decoder
 ```
 
@@ -83,8 +83,8 @@ flowchart LR
 ### Examples
 
 ```console
-$ fux inspect --retrieval-sample 25 --top 10
-# `fux inspect` — the index, as it is
+$ foxx inspect --retrieval-sample 25 --top 10
+# `foxx inspect` — the index, as it is
 
 1179 document(s) · 26749 distinct term(s) · 457919 posting(s) · 5708 edge(s)
 
@@ -123,8 +123,8 @@ consumed: is it a good index or a bad index?"* Three related questions came with
 it — which words are on every document, whether documents produce similar index
 shapes, and whether the result is good.
 
-Nothing answered any of them. `fux doctor` answers *is this repository set up*;
-`fux ask --why` answers *why did this one document rank*; the benchmark answers
+Nothing answered any of them. `foxx doctor` answers *is this repository set up*;
+`foxx ask --why` answers *why did this one document rank*; the benchmark answers
 *how well does the engine do on a graded corpus*. Between the three there was no
 way to look at a corpus and see its shape — and the M1 pruning gate is the
 standing proof that this matters: k=128 pruning returned a zero delta on three
@@ -134,26 +134,26 @@ discoverable from the index the whole time and nobody could see it.
 
 ### Decision
 
-1. **`fux inspect` is a verb, beside `doctor`, never inside it.** `doctor`
+1. **`foxx inspect` is a verb, beside `doctor`, never inside it.** `doctor`
    checks the **environment**; `inspect` checks the **index** (L6's vocabulary:
    it is an index, not a db). Both are read-only and neither applies a lever.
    The boundary test is the remedy: a row belongs to `doctor` when the fix is a
    command or a config edit, and here when the fix is a change to the corpus.
 
-2. **It reads the COMMITTED index, never `.fux/runtime/`.** `inspect` works in
-   a clone that has never run `fux build`. A report that silently described a
+2. **It reads the COMMITTED index, never `.foxx/runtime/`.** `inspect` works in
+   a clone that has never run `foxx build`. A report that silently described a
    stale accelerator would be the worst kind of wrong — plausible.
 
 3. **Words come from a local, gitignored dictionary**, built by re-tokenising
    the sources with the live analyzer:
-   `.fux/runtime/inspect/dictionary.json`. The committed index stays hashes
+   `.foxx/runtime/inspect/dictionary.json`. The committed index stays hashes
    ([SR-POSTINGS](0112_postings.md) decision 2) and **nothing new is
    committed**. The dictionary's cache key is the **shard content shas**, never
    an mtime — an mtime reports a `git checkout` as fresh.
 
 4. **The dictionary never fetches.** A `file:` document is read from the
    working tree (reading your own checkout is not a fetch); a `url:` document
-   is read from `.fux/acquired/` when its bytes were retained and is **skipped,
+   is read from `.foxx/acquired/` when its bytes were retained and is **skipped,
    named, and counted** otherwise. L5 has no exception here and needs none.
 
 5. **The field texts are built by `ingest/extract.py`'s own helpers,
@@ -211,7 +211,7 @@ discoverable from the index the whole time and nobody could see it.
    golden ladder is 47 % boilerplate is a finding about the ladder**, filed with
    the run rather than smoothed over here.
 
-10. **A flag is *attention*, never a failure. `fux inspect` exits 0 whatever it
+10. **A flag is *attention*, never a failure. `foxx inspect` exits 0 whatever it
     finds.** *"Your index has boilerplate"* is the report, not an error. It
     exits non-zero only when it cannot produce a report at all — no committed
     index — which the CLI boundary already renders.
@@ -221,26 +221,26 @@ discoverable from the index the whole time and nobody could see it.
     be the number everyone quotes and the only one nobody can act on.
 
 12. **Every finding prints its lever and applies none.** The table lives in
-    `src/fux/inspect/lenses.py::LEVERS` and is held equal to the one below by
+    `src/foxx/inspect/lenses.py::LEVERS` and is held equal to the one below by
     `tests/test_inspect_levers.py`, so the report can never recommend a knob
     the records do not describe.
 
     | finding | lever |
     |---|---|
     | boilerplate term | `[index]` stopwords, or an analyzer amendment — an index change, with its own record |
-    | template family | `.fuxignore`, `archived=`, or `supersedes` on the one that is current |
-    | near-duplicate pair | `.fuxignore`, `archived=`, or `supersedes` on the one that is current |
-    | unfindable document | `fux enrich`, `fux correct`, or fix the source |
+    | template family | `.foxxignore`, `archived=`, or `supersedes` on the one that is current |
+    | near-duplicate pair | `.foxxignore`, `archived=`, or `supersedes` on the one that is current |
+    | unfindable document | `foxx enrich`, `foxx correct`, or fix the source |
     | orphan | link-IDF and the graph-composed `ask` (W-161) — until then, add a link from a document that is read |
     | hub | link-IDF and the graph-composed `ask` (W-161) — until then, nothing: a hub is a fact about the corpus |
-    | file-name-only document | a decoder (`fux-decoder`), or leave it in `.fux/enrich/queue.tsv` for a model to describe |
+    | file-name-only document | a decoder (`foxx-decoder`), or leave it in `.foxx/enrich/queue.tsv` for a model to describe |
     | unreadable document | re-ingest, or `keep = true` on the url line so the bytes are retained |
-    | shared title | a `title:` in front-matter, or a data decoder's `META_FIELDS` title claim (`fux-decoder`) |
-    | title probe miss | `fux enrich`, `fux correct`, or a title the document's own body also uses |
-    | word-cut passage | a decoder that emits one record per paragraph (`fux-decoder`) |
-    | page chrome | a consumer html decoder in `.fux/decoders/` that skips `nav`, `header`, `aside` and `footer` (`fux-decoder`) |
+    | shared title | a `title:` in front-matter, or a data decoder's `META_FIELDS` title claim (`foxx-decoder`) |
+    | title probe miss | `foxx enrich`, `foxx correct`, or a title the document's own body also uses |
+    | word-cut passage | a decoder that emits one record per paragraph (`foxx-decoder`) |
+    | page chrome | a consumer html decoder in `.foxx/decoders/` that skips `nav`, `header`, `aside` and `footer` (`foxx-decoder`) |
     | link-target tokens | none a consumer can turn — an extraction-rule change under SR-EXTRACTED, its own item, measured first |
-    | identifier family | `fux identifiers --write` records it in `.fux/config/identifiers.toml [detected]`, `[user] drop` refuses one — an index change: `fux ingest` after (SR-IDENTIFIERS) |
+    | identifier family | `foxx identifiers --write` records it in `.foxx/config/identifiers.toml [detected]`, `[user] drop` refuses one — an index change: `foxx ingest` after (SR-IDENTIFIERS) |
 
 13. **Every truncated list ships its full count beside it.** A capped top-20
     read as a total is how *"20 near-duplicate pairs"* comes to mean *exactly
@@ -254,7 +254,7 @@ discoverable from the index the whole time and nobody could see it.
     likely to hide a real change underneath it. Provenance is the shard shas,
     which are a fact about the input rather than about when somebody looked.
 
-15. **Two artifacts, both under `.fux/runtime/inspect/`**: `report.md` and
+15. **Two artifacts, both under `.foxx/runtime/inspect/`**: `report.md` and
     `report.json` — beside three caches in the same directory,
     `dictionary.json` (decision 3), `facts.json` (17) and `probes.json` (19).
     `git status` is clean on a clean clone after a run.
@@ -263,14 +263,14 @@ discoverable from the index the whole time and nobody could see it.
     is an ingest-side job the Node reader has no home for
     ([SR-NODE-SEARCH](0153_node-search.md) names the derived planes it is
     deliberately a subset of). `inspect` **is** declared in Node's `CLI_VERBS`
-    all the same: that table is not a verb list, it is what `.fux/config/output.toml`
+    all the same: that table is not a verb list, it is what `.foxx/config/output.toml`
     may legally say, and a repo whose file carries `[cli.json] inspect = true`
     must validate on both readers.
 
 <!-- L12-NOTE-START -->
 
-**[L12](0014_LAW-12-values-live-in-config.md) (W-225, 2026-09-27).** `fux inspect` chunks at the repo's own
-`[refer]` bounds, read strictly from `.fux/config/tune.toml` — the report no longer
+**[L12](0014_LAW-12-values-live-in-config.md) (W-225, 2026-09-27).** `foxx inspect` chunks at the repo's own
+`[refer]` bounds, read strictly from `.foxx/config/tune.toml` — the report no longer
 measures passages under built-in numbers when the file is absent or bad; it
 stops and names it. The facts cache key now carries `table_rows_per_passage` as
 well as the two byte bounds, so a changed value is a cache miss, not a stale row.
@@ -281,14 +281,14 @@ well as the two byte bounds, so a changed value is a cache miss, not a stale row
 
 **Where this record's fixed values live — [L12](0014_LAW-12-values-live-in-config.md), W-225, 2026-09-27.**
 Each name below keeps its spelling in code and holds no literal: it is read from
-[`src/fux/constants.toml`](../src/fux/constants.toml), and a missing key stops the
+[`src/foxx/constants.toml`](../src/foxx/constants.toml), and a missing key stops the
 process naming it ([SR-CONSTANTS](0159_constants.md)). **The values are unchanged** —
 this moved where they are written, not what they are.
 
-- `src/fux/inspect/__init__.py` — `REPORT_NAME` ← `[inspect] report_md`, `JSON_NAME` ← `[inspect] report_json`
-- `src/fux/inspect/dictionary.py` — `INSPECT_DIR` ← `[inspect] dir`, `DICTIONARY_NAME` ← `[inspect] dictionary`, `SCHEMA` ← `[inspect] dictionary_schema`
-- `src/fux/inspect/facts.py` — `FACTS_NAME` ← `[inspect] facts`, `SCHEMA` ← `[inspect] facts_schema`, `DATA_SUFFIXES` ← `[inspect] data_suffixes`
-- `src/fux/inspect/probes.py` — `PROBES_NAME` ← `[inspect] probes`, `SCHEMA` ← `[inspect] probes_schema`
+- `src/foxx/inspect/__init__.py` — `REPORT_NAME` ← `[inspect] report_md`, `JSON_NAME` ← `[inspect] report_json`
+- `src/foxx/inspect/dictionary.py` — `INSPECT_DIR` ← `[inspect] dir`, `DICTIONARY_NAME` ← `[inspect] dictionary`, `SCHEMA` ← `[inspect] dictionary_schema`
+- `src/foxx/inspect/facts.py` — `FACTS_NAME` ← `[inspect] facts`, `SCHEMA` ← `[inspect] facts_schema`, `DATA_SUFFIXES` ← `[inspect] data_suffixes`
+- `src/foxx/inspect/probes.py` — `PROBES_NAME` ← `[inspect] probes`, `SCHEMA` ← `[inspect] probes_schema`
 
 <!-- L12-VALUES-END -->
 
@@ -310,7 +310,7 @@ they decide is stated here.
     `nav`/`header`/`aside`/`footer` — the difference is what the index kept), and
     the passages `refer` would cut, with **how many were cut between two words**.
     The summary holds **counts, never text**. The cache is
-    `.fux/runtime/inspect/facts.json`, keyed per document on **source sha ·
+    `.foxx/runtime/inspect/facts.json`, keyed per document on **source sha ·
     decoder digest · `extract.RULES_VERSION` · `ANALYZER_VERSION` · the `[refer]`
     passage bounds**: an unchanged document is never recomputed, and a decoder
     bump recomputes only the documents that decoder reads.
@@ -345,7 +345,7 @@ they decide is stated here.
     (decision 9a). The rules decision 7 set for self-retrieval hold here: an
     **evenly spaced sample, labelled an estimate** (`--probe-sample`, default
     50), and `--all` (or `0`) to probe every document. The cache is
-    `.fux/runtime/inspect/probes.json`, `probe text → ten ids`, keyed on the
+    `.foxx/runtime/inspect/probes.json`, `probe text → ten ids`, keyed on the
     committed shards' content shas **and the `tune.toml` bytes** — W-220 named
     the index root alone; the tune is added because a probe cached under one
     `[bm25f]` and read under another reports a ranking nobody ran.
@@ -361,7 +361,7 @@ they decide is stated here.
     and the documents that share its title. **Never computed for every document
     up front** (ruled 2026-09-23).
 
-21. **`fux inspect --diff A B`** compares two `report.json` files per
+21. **`foxx inspect --diff A B`** compares two `report.json` files per
     document — distinct terms, field tokens, passages, word cuts, title and its
     peers, decoder, edges and title-probe rank. 🔴 **An edge that disappears is
     ALWAYS an alert**: W-220's sample found a decoder change that deleted every
@@ -369,8 +369,8 @@ they decide is stated here.
     needs no index and applies no lever. It is the review artifact for a decoder
     `VERSION`, `RULES_VERSION` or analyzer bump.
 
-22. **Two callers, one engine.** `fux inspect` is the CLI — for CI, scripts and
-    `--diff` — and **`fux serve` is the second caller**: its Documents and Index
+22. **Two callers, one engine.** `foxx inspect` is the CLI — for CI, scripts and
+    `--diff` — and **`foxx serve` is the second caller**: its Documents and Index
     tabs import this package and call `inspect_index`, `xray.document` and
     `probes.run` in-process, never through a subprocess
     ([SR-SERVE](0158_serve.md) decision 15). No separate command runs first;
@@ -381,10 +381,10 @@ seventh, read-only lens over the same view and dictionary** — the vocabulary
 sorted and paged for a caller, a question as the analyzer reads it (kept terms
 with their `df`/`idf`, dropped stopwords), and the documents one term is on.
 It states no new threshold: its classes are `BOILERPLATE_DF_SHARE` and
-`DISTINCTIVE_DF_SHARE`, the lenses' own. `fux serve` is its only caller today
-([SR-SERVE](0158_serve.md) decision 4); `fux inspect` prints none of it.
+`DISTINCTIVE_DF_SHARE`, the lenses' own. `foxx serve` is its only caller today
+([SR-SERVE](0158_serve.md) decision 4); `foxx inspect` prints none of it.
 
-**23. `.fux/config/inspect.toml` — every threshold, sample and row count the report uses** ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 4c, 2026-09-28).
+**23. `.foxx/config/inspect.toml` — every threshold, sample and row count the report uses** ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 4c, 2026-09-28).
 The first new consumer file L12 created (R6). Nineteen values left the lens
 modules and their parameter defaults — the boilerplate / distinctive df shares,
 the near-duplicate Jaccard, the link-target share, the minhash signature and
@@ -394,8 +394,8 @@ Words-tab page sizes — for seven tables: `[thresholds]`, `[minhash]`,
 `[findability]`, `[probes]`, `[report]`, `[xray]`, `[serve]`.
 
 - **One loader, `inspect_config.py`**, strict inside a repository (a missing
-  file or key is a named error with the `fux doctor --fix` remedy), and the
-  packaged template outside one — `fux inspect --diff A B` needs no repository.
+  file or key is a named error with the `foxx doctor --fix` remedy), and the
+  packaged template outside one — `foxx inspect --diff A B` needs no repository.
 - **`read_index_view` attaches it to the view**, so every lens already had it;
   `boilerplate_df` / `distinctive_df` read it, and `words._class` now asks the
   view instead of repeating the arithmetic.
@@ -453,11 +453,11 @@ placed inside `inspect` by the W-220 ruling — a lens, never a verb).
 **No decision here moved** ([L12](0014_LAW-12-values-live-in-config.md) decision 6a R8, W-225 stage 6, 2026-09-28). `probes` and the findability lens pass `use_tune=True` to `run_query`, which no longer defaults it.
 
 
-**The identifier lens** ([SR-IDENTIFIERS](0160_identifiers.md) decision 9, W-233). `inspect/idfamilies.py` groups every raw analyzer token that starts with a letter, carries a digit and a `-` or `_`, and is not a path, a file name (`.md`), a decimal or version (`0.5`) or a same-prefix range (`L0-L12`), by its literal letter prefix plus the kinds of its later segments; a later letter run stays literal when every member shares it, a digit run is `{n}`. A family qualifies at `inspect.toml [identifiers] min_values` distinct values across `min_docs` documents, and only if its template parses. It is section 12 of the report, the `identifiers` key of `--json`, and the only source `fux identifiers --write` writes from. **Read-only like every lens**: it names the lever and applies none. `[identifiers] parity_sample` is the document count `doctor`'s and the explorer's regex parity reads.
+**The identifier lens** ([SR-IDENTIFIERS](0160_identifiers.md) decision 9, W-233). `inspect/idfamilies.py` groups every raw analyzer token that starts with a letter, carries a digit and a `-` or `_`, and is not a path, a file name (`.md`), a decimal or version (`0.5`) or a same-prefix range (`L0-L12`), by its literal letter prefix plus the kinds of its later segments; a later letter run stays literal when every member shares it, a digit run is `{n}`. A family qualifies at `inspect.toml [identifiers] min_values` distinct values across `min_docs` documents, and only if its template parses. It is section 12 of the report, the `identifiers` key of `--json`, and the only source `foxx identifiers --write` writes from. **Read-only like every lens**: it names the lever and applies none. `[identifiers] parity_sample` is the document count `doctor`'s and the explorer's regex parity reads.
 
-**`identifier_families(progress=)` opens a `detect` phase** over every indexed document, readable or not (W-238, 2026-09-29). `fux identifiers` and `fux doctor` pass the invocation's `Progress`; `inspect` passes none, and nothing it reports changed. `corpus_texts(tick=)` is the per-document hook. `regex_parity` still runs the combined pattern, which is what the Node reader runs ([SR-IDENTIFIERS](0160_identifiers.md) decision 13).
+**`identifier_families(progress=)` opens a `detect` phase** over every indexed document, readable or not (W-238, 2026-09-29). `foxx identifiers` and `foxx doctor` pass the invocation's `Progress`; `inspect` passes none, and nothing it reports changed. `corpus_texts(tick=)` is the per-document hook. `regex_parity` still runs the combined pattern, which is what the Node reader runs ([SR-IDENTIFIERS](0160_identifiers.md) decision 13).
 
-**23a. `[floors]` joins `.fux/config/inspect.toml` — the headline checks' bounds** (W-225 stage 5f, 2026-10-04).
+**23a. `[floors]` joins `.foxx/config/inspect.toml` — the headline checks' bounds** (W-225 stage 5f, 2026-10-04).
 `checks.FLOORS` held the three measured bounds as module literals. It is now
 `checks.floors(config)`, reading `unreachable_share`, `boilerplate_share` and
 `near_duplicate_share` from the file. The values (0.01, 0.60, 0.20) and their
@@ -468,20 +468,20 @@ evidence (`work/regression/2026-09-14-inspect-floors/`) are unchanged.
   engine values, R7). The report's JSON indent reads `[json] indent`. The
   `rebuild_dictionary`, `rebuild` and `vocabulary(...)` defaults went (R8);
   callers pass them. Index positions in fixed-shape rows are named or `[-1]`.
-- **Every other literal in `src/fux/inspect/` is a decision-6 site**, recorded
+- **Every other literal in `src/foxx/inspect/` is a decision-6 site**, recorded
   by category in `tests/l12_allow.toml`. The `pending-w228` category is gone.
-- **Byte-identical:** `fux inspect --json` with the pre-5f code and this code is
+- **Byte-identical:** `foxx inspect --json` with the pre-5f code and this code is
   identical on this repo (2.69 MB) and on rung-01000 (841 KB).
 - ⚠ **A consumer `inspect.toml` without `[floors]` stops** with the missing-key
-  error until `fux doctor --fix` (R9), checked on a copy.
+  error until `foxx doctor --fix` (R9), checked on a copy.
 
 **No decision here moved** (W-254, 2026-10-04): `inspect/facts.py` and `xray.py` pass `frontmatter=` to the chunker so the passage counts they report match `answer`'s.
 
-**No decision here moved** (2026-10-04, found by W-249's capture): the families lens's misfit `missing` list now breaks a tied sort key by the heading, so `fux inspect --json` no longer moves with `PYTHONHASHSEED` (L4's no-set-iteration-order clause); `tests/test_inspect_families.py::test_a_misfits_missing_list_does_not_move_with_the_hash_seed`.
+**No decision here moved** (2026-10-04, found by W-249's capture): the families lens's misfit `missing` list now breaks a tied sort key by the heading, so `foxx inspect --json` no longer moves with `PYTHONHASHSEED` (L4's no-set-iteration-order clause); `tests/test_inspect_families.py::test_a_misfits_missing_list_does_not_move_with_the_hash_seed`.
 
 **No decision here moved** (W-301, 2026-10-25): the document X-ray refuses a `pkg:` location by name; the lenses iterate the repository's own records, none of which carries one ([SR-PKG-INDEX](0166_pkg-index.md) decision 11).
 
-**Documents turned off (W-306, [SR-LAW-15](0017_LAW-15-off-means-off.md)).** `fux inspect` and the explorer's X-ray leave an off document, and the edges that end at one, out of the view; term counts keep counting it.
+**Documents turned off (W-306, [SR-LAW-15](0017_LAW-15-off-means-off.md)).** `foxx inspect` and the explorer's X-ray leave an off document, and the edges that end at one, out of the view; term counts keep counting it.
 
 ### Consequences
 
@@ -512,7 +512,7 @@ evidence (`work/regression/2026-09-14-inspect-floors/`) are unchanged.
 
 ### Alternatives considered
 
-- **A flag on `fux doctor`.** Rejected by decision 1. One command answering two
+- **A flag on `foxx doctor`.** Rejected by decision 1. One command answering two
   questions with two unrelated remedies produces one list a reader cannot
   triage — and `doctor`'s exit code means *this repository is broken*, which a
   corpus with boilerplate in it is not.
@@ -545,7 +545,7 @@ decision 22). `facts._decoders` names a document's decoder from
 
 ### Reference (required)
 
-- Code: [`src/fux/inspect/`](../src/fux/inspect/) — `_scan.py` (the one pass),
+- Code: [`src/foxx/inspect/`](../src/foxx/inspect/) — `_scan.py` (the one pass),
   `dictionary.py` (the local hash → word join), `lenses.py` (the six and
   `LEVERS`), `checks.py` (the three floors), `__init__.py` (the report).
 - The spec it was built from:
@@ -579,7 +579,7 @@ decision 22). `facts._decoders` names a document's decoder from
 
 1. **A floor flags a healthy golden rung.** Decision 9 then applies: that
    number drops to descriptive, as `findable share` already has. Checkable today —
-   `fux inspect --json` over each rung and compare each `checks[].flagged`
+   `foxx inspect --json` over each rung and compare each `checks[].flagged`
    against the rung's own row in the floors run.
 2. **`git status` is not clean after a run in a clean clone.** Decision 15's
    whole claim. `tests_e2e/test_inspect_verb.py` asserts it.
@@ -591,7 +591,7 @@ decision 22). `facts._decoders` names a document's decoder from
 5. **A lens cannot find its plant** on the planted corpus in
    `tests_e2e/`. That lens is removed from the report rather than left printing
    a number nobody can trust — the keep/remove call the item pre-registered.
-6. **`inspect` gains a write** outside `.fux/runtime/inspect/`. It would then
+6. **`inspect` gains a write** outside `.foxx/runtime/inspect/`. It would then
    be a maintenance verb with a model-free promise to keep, and the boundary in
    decision 1 would no longer be the boundary.
 7. **`--diff` misses a lost edge**, which `tests/test_inspect_xray.py` plants.

@@ -4,7 +4,7 @@ description: "The bars, metrics and slices for the five-item measurement campaig
 items: W-143, W-97, W-142, W-144, W-115
 run: 2026-09-12-priors-and-tables
 classification: informed
-engine: fux-engine 2.0.0-alpha.7
+engine: foxx 2.0.0-alpha.7
 engine_sha: 676e973
 filed: 2026-09-12
 ---
@@ -60,7 +60,7 @@ are the measurement and are reported as such.
 
 The frozen golden ladder, `rung-seed` · `rung-00100` · `rung-01000`, verified
 against `work/golden/ladder/*.sha256`. **Frozen rungs are never mutated**: every
-arm runs on a scratch copy under `corpora/golden-sweep/`, and only `.fux/tune.toml`
+arm runs on a scratch copy under `corpora/golden-sweep/`, and only `.foxx/tune.toml`
 differs between arms. `rung-02000` and above do not exist.
 
 ---
@@ -79,7 +79,7 @@ single global value** clear a `0 broken` bar?*
   *history* = the retired document. For an archived document, *current* = the
   live one, *history* = the one under `seed/archive/`. Both read off a
   **declaration**; nothing is judged, so nothing can be fitted.
-- **Criterion, per probe:** `correct` outranks `competitor`, in `fux ask --top 20`.
+- **Criterion, per probe:** `correct` outranks `competitor`, in `foxx ask --top 20`.
   Pairwise rather than `hit@1`, because the pair is what the prior acts on.
   Absent from the window scores wrong; both absent scores wrong and is kept as a
   row rather than dropped.

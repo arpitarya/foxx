@@ -28,7 +28,7 @@ Two properties the experiment depends on, both tested:
   The final index then recomputes `df`/`n`/lengths over the kept postings. That
   is a deliberate two-pass build, not an inconsistency — see P1-RERUN.
 
-Pure functions, stdlib only, written to port into `src/fux/ingest/` unchanged.
+Pure functions, stdlib only, written to port into `src/foxx/ingest/` unchanged.
 """
 
 from __future__ import annotations

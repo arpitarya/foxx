@@ -1,7 +1,7 @@
 /** The accelerated candidate generator — same results, less work.
- *  Twin of `src/fux/derive/accel.py` (W-242 Tier 1).
+ *  Twin of `src/foxx/derive/accel.py` (W-242 Tier 1).
  *
- * It reads `.fux/runtime/` exactly as Python writes it and returns the scan's
+ * It reads `.foxx/runtime/` exactly as Python writes it and returns the scan's
  * contract: candidate records, `df`, and the corpus statistics. **It never
  * scores and never sorts** — `query/rank.mjs` does both, for both paths, in
  * query-hash order (SR-T1-ACCELERATOR decision 2). That is what makes the
@@ -13,14 +13,14 @@
  * in the record, and are not restated here.
  *
  * 🔴 **Nothing here outlives a call.** A `Runtime` is made per query and
- * dropped with it: `fux mcp` and a library `Index` outlive the plane they read,
- * and `fux build` rewrites it under them (W-242's one design constraint).
+ * dropped with it: `foxx mcp` and a library `Index` outlive the plane they read,
+ * and `foxx build` rewrites it under them (W-242's one design constraint).
  *
  * Owned, with its Python twin, by [SR-T1-ACCELERATOR](../../../records/0110_accelerator.md).
  */
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { FuxError } from "../errors.mjs";
+import { FoxxError } from "../errors.mjs";
 import { idf, deriveWlen, scoreRecord } from "../query/bm25f.mjs";
 import { Corpus, rank, Weighting } from "../query/rank.mjs";
 import { queryTermHashes } from "../query/scan.mjs";
@@ -34,7 +34,7 @@ import { isFresh, readStamp } from "./fresh.mjs";
 // imports the scan (the bundle refuses an import cycle).
 export { isFresh, readStamp };
 
-/** Lazily-loaded handle on `.fux/runtime/`, for ONE call. */
+/** Lazily-loaded handle on `.foxx/runtime/`, for ONE call. */
 export class Runtime {
   constructor(root) {
     this.root = root;
@@ -177,9 +177,9 @@ export function accelCandidates(runtime, queryHashes, top, { skipping, weighting
   const w = weighting ?? new Weighting();
   const stats = runtime.stats;
   if (!("total_flen" in stats)) {
-    throw new FuxError(
-      "the accelerator was built by an older fux (no `total_flen` in " +
-      "stats.json) -- run `fux build` to rebuild the derived plane. " +
+    throw new FoxxError(
+      "the accelerator was built by an older foxx (no `total_flen` in " +
+      "stats.json) -- run `foxx build` to rebuild the derived plane. " +
       "Nothing committed changed; the runtime is disposable",
     );
   }
@@ -412,7 +412,7 @@ export function ask(root, query, top, opts) {
   }
   const runtime = new Runtime(root);
   if (!existsSync(join(runtime.dir, fmt.STATS_NAME))) {
-    throw new FuxError("no accelerator built — run `fux ingest` (or `fux build`) first");
+    throw new FoxxError("no accelerator built — run `foxx ingest` (or `foxx build`) first");
   }
   const w = weighting ?? new Weighting();
   const collect = expansion !== null ? [...expansion.hashes] : queryHashes;

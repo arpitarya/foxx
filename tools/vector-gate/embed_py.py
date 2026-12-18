@@ -6,7 +6,7 @@ proposes committing pinned vectors; if two implementations of one model
 disagree, a committed vector is not reproducible and the plane cannot be built
 whatever the retrieval number says.
 
-Installed in the scratch environment only. `src/fux/` never imports this and
+Installed in the scratch environment only. `src/foxx/` never imports this and
 CI never runs it.
 """
 from __future__ import annotations

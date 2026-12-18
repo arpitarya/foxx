@@ -23,7 +23,7 @@ one verdict per prediction, sharing one harness and one raw report.
 ## 1 · The tiers
 
 Each tier builds a throwaway 100-document git repository, wires it with
-`fux hooks --install`, branches, edits, ingests on each branch, and runs a real
+`foxx hooks --install`, branches, edits, ingests on each branch, and runs a real
 `git merge`. **Each runs twice** — with the merge driver registered
 (*treatment*) and with it unregistered while `.gitattributes` still names it
 (*control*, where git falls back to its ordinary text merge).
@@ -31,9 +31,9 @@ Each tier builds a throwaway 100-document git repository, wires it with
 | tier | expected | treatment | control | informative? | matches? |
 |---|---|---|---|---|---|
 | **1 · disjoint adds** | no conflict | clean | **clean** | **no** | yes |
-| **2 · one shard, two lines** | no conflict | clean | conflict on `.fux/index/16.jsonl` | yes | yes |
-| **3 · same document, both sides** | conflict preserved | conflict on `.fux/index/08.jsonl` + `docs/doc-0.md` | same | n/a | yes |
-| *1b · disjoint adds, one shard* | *(post-hoc)* | clean | conflict on `.fux/index/08.jsonl` | yes | yes |
+| **2 · one shard, two lines** | no conflict | clean | conflict on `.foxx/index/16.jsonl` | yes | yes |
+| **3 · same document, both sides** | conflict preserved | conflict on `.foxx/index/08.jsonl` + `docs/doc-0.md` | same | n/a | yes |
+| *1b · disjoint adds, one shard* | *(post-hoc)* | clean | conflict on `.foxx/index/08.jsonl` | yes | yes |
 
 **Every judged tier matched its expected column. Tier 1 was uninformative.**
 That combination is not covered by the frozen verdict table, so the ruling is
@@ -53,7 +53,7 @@ was written to prevent, and it fired on the first run.
 
 **Post-hoc, tier 1b answers the question tier 1 was meant to ask.** Two added
 documents whose ids are *selected by hashing* to land in the same shard: the
-control conflicts on `.fux/index/08.jsonl`, the treatment merges cleanly. So
+control conflicts on `.foxx/index/08.jsonl`, the treatment merges cleanly. So
 the mechanism does work for concurrent adds — tier 1's construction was simply
 too easy to show it. **1b is labelled post-hoc and is excluded from the
 verdict**, because it was built after seeing tier 1's result.
@@ -63,7 +63,7 @@ verdict**, because it was built after seeing tier 1's result.
 Two documents that share a shard file, one edited on each branch. The pair is
 found by hashing the live index at run time, not chosen by hand.
 
-- **Control:** `.fux/index/16.jsonl` conflicts. Git sees neighbouring JSON
+- **Control:** `.foxx/index/16.jsonl` conflicts. Git sees neighbouring JSON
   lines changing on both sides and reports a conflict **on adjacency alone**.
 - **Treatment:** clean, and both edits survive at the `ver` their own branch
   produced — asserted in the harness, not inferred, so a "clean merge" that
@@ -77,7 +77,7 @@ Both branches edit `docs/doc-0.md` differently. Two things are asserted:
 
 1. **`docs/doc-0.md` conflicts**, exactly as it always did. The human plane is
    untouched by any of this.
-2. **`.fux/index/08.jsonl` conflicts too, with ordinary
+2. **`.foxx/index/08.jsonl` conflicts too, with ordinary
    `<<<<<<< ours` / `>>>>>>> theirs` markers and both sides' bytes intact.**
    Facing two records at the same `ver` with different bytes, the driver
    refused rather than publishing a record neither branch produced.
@@ -95,4 +95,4 @@ news.** A merge driver that never refuses is not conflict-free; it is lossy.
   when a file is added on both sides with no common ancestor; that limitation
   is recorded in ADR-MAINTENANCE and was out of scope here by pre-registration.
 - **Not concurrent processes.** One writer at a time is assumed; the prediction
-  is about branches, not about two `fux ingest` runs racing.
+  is about branches, not about two `foxx ingest` runs racing.

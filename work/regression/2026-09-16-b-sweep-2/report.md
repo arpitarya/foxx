@@ -104,7 +104,7 @@ denominator of every score, so a value that the scan and the accelerator applied
 differently would produce **two orderings from one index** — and it would do so
 silently, because each path is internally consistent.
 
-⚠ **No fux test pinned `b`'s value**, which is why the suites passing is not
+⚠ **No foxx test pinned `b`'s value**, which is why the suites passing is not
 evidence the change is correct. The differential is; the sweep is what says it is
 *better*.
 

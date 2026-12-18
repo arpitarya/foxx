@@ -19,7 +19,7 @@ invisible for as long as they are not.
 
 The previous run's find ([2026-09-12-node-arm-rungs](../2026-09-12-node-arm-rungs/report.md)
 §3) was the special case: the arm's Python side called `scan.ask` while
-`fux find` calls `run_query`, so **both readers were ignoring the same file**.
+`foxx find` calls `run_query`, so **both readers were ignoring the same file**.
 This run is the general case: the arm called two verbs out of nine.
 
 **The lesson is not "write more tests".** It is that a differential harness
@@ -30,12 +30,12 @@ green — about every seam it is not.
 
 | # | improvement | where |
 |---|---|---|
-| 1 | The Node reader reads `.fux/tune.toml` and honours `--no-tune` | `node/src/config/{toml,tune}.mjs`, `node/src/query/{run,rerank}.mjs` |
-| 2 | The Node reader reads `.fux/output.toml`, folded in once before dispatch | `node/src/config/output.mjs`, `node/fux.mjs` |
-| 3 | The archived declaration is read LIVE from `.fux/sources/dirs`, not trusted to the record's stamped property | `node/src/ingest/{sourcelist,gitdir}.mjs` |
+| 1 | The Node reader reads `.foxx/tune.toml` and honours `--no-tune` | `node/src/config/{toml,tune}.mjs`, `node/src/query/{run,rerank}.mjs` |
+| 2 | The Node reader reads `.foxx/output.toml`, folded in once before dispatch | `node/src/config/output.mjs`, `node/foxx.mjs` |
+| 3 | The archived declaration is read LIVE from `.foxx/sources/dirs`, not trusted to the record's stamped property | `node/src/ingest/{sourcelist,gitdir}.mjs` |
 | 4 | `explain`/`graph`/`path` emit Python's payloads, PPR expansion and all | `node/src/graph/walk.mjs`, `node/src/verbs/graph.mjs` |
 | 5 | The MCP handlers read the advertised argument names and return every key | `node/src/verbs/mcp.mjs` |
-| 6 | `fux.api` ranks through `run_query`, band floors included | `src/fux/api.py` |
+| 6 | `foxx.api` ranks through `run_query`, band floors included | `src/foxx/api.py` |
 | 7 | Node declines to refer a document it cannot decode | `node/src/decode/registry.mjs`, `node/src/verbs/answer.mjs` |
 | 8 | The arm compares five surfaces instead of one | `tools/differential/node_arm.py` |
 | 9 | The transcribed CONSTANTS are held equal by test, because the arm structurally cannot | `tests/test_node_config_parity.py` |
@@ -46,10 +46,10 @@ green — about every seam it is not.
 ### A · 🔴 The arm still cannot run on a GitHub runner
 
 `node-arm.yml`'s `ladder` job runs the manifest check always and the arm itself
-only when `FUX_GOLDEN_CORPORA` points at a checkout that has the rungs. A
+only when `FOXX_GOLDEN_CORPORA` points at a checkout that has the rungs. A
 runner does not: the corpora are not committed, `rung-10000` is 120 MB, and the
 builder hard-codes two absolute paths. **So PRE-REG-NODE-2 §4's per-push
-cadence is met in fux-lab, on one OS.**
+cadence is met in foxx-lab, on one OS.**
 
 The routes out — a self-hosted runner, a committed small rung, a portable
 builder — are each a decision and **none is taken**. Carried to Arpit as part
@@ -62,10 +62,10 @@ uv run python tools/differential/ladder_check.py
 
 ### B · Node's latency is unmeasured, and there is no instrument
 
-N4's p95 fence moved to `fux-benchmark` ([SETUP-BENCHMARK](../../setup/fux-benchmark.md)),
+N4's p95 fence moved to `foxx-benchmark` ([SETUP-BENCHMARK](../../setup/foxx-benchmark.md)),
 which is **unbuilt**. Nothing in this run times anything, and nothing should:
 [L9](../../../docs/adr/0011_LAW-9-environments.md) puts benchmarks in
-`fux-benchmark` and this ran in the repo and in fux-lab.
+`foxx-benchmark` and this ran in the repo and in foxx-lab.
 
 ⚠ **The shape is not alarming and that is an argument, not a measurement.**
 Node's scan is the same algorithm over the same shards; nothing in this change
@@ -79,16 +79,16 @@ substitute for the fence.**
 Out of scope by W-107 R6, so no arm covers them. Stated so that "five surfaces
 compared" is not read as "every surface compared".
 
-### D · The `find --under` semantics differ between `fux.api` and the CLI
+### D · The `find --under` semantics differ between `foxx.api` and the CLI
 
-`fux.api` applies a component boundary, the CLI a bare prefix. `fux.api` is
+`foxx.api` applies a component boundary, the CLI a bare prefix. `foxx.api` is
 frozen ([ADR-API](../../../docs/adr/0156_api.md) decision 1), so **which one is
 right is a ruling, not a cleanup** — recorded in decision 6 and left for Arpit.
 
 ```bash
 # the divergence, in one command each
-uv run python -c "import fux; print([r.loc for r in fux.open('.').find('adr', top=20, under='docs/adr')])"
-uv run fux find adr --top 20 --under docs/adr --json
+uv run python -c "import foxx; print([r.loc for r in foxx.open('.').find('adr', top=20, under='docs/adr')])"
+uv run foxx find adr --top 20 --under docs/adr --json
 ```
 
 ### E · Unresolved: whether the two API graph shapes should stay

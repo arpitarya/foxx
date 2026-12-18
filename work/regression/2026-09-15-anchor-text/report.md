@@ -22,7 +22,7 @@ these arms (pre-registration §What this run may NOT do, item 4).
 |---|---|
 | pre-registration | amended 2026-09-24 and committed at `cfca651a` **before the first call** |
 | engine | `2dbe870f66a87ec65a6483078fc64899ee10b72c` in a pinned worktree: the rung's own stamp, so no re-ingest |
-| arm copies | `~/my_programs/fux-lab/arms/runs/anchor-<w>/rung-01000`, `cp -a` of the frozen rung. Each `tune.toml` differs from the rung's **only** on the `anchor` line; `.fux/index/` is byte-identical across them (`diff -rq`) |
+| arm copies | `~/my_programs/foxx-lab/arms/runs/anchor-<w>/rung-01000`, `cp -a` of the frozen rung. Each `tune.toml` differs from the rung's **only** on the `anchor` line; `.foxx/index/` is byte-identical across them (`diff -rq`) |
 | stop check | ✅ **`anchor-0.0` ranks exactly what the [generation-2 capture](../2026-09-24-golden-gen2-rung-01000/report.md) ranked, 80 of 80 rows** |
 | harness | `golden_run.py --sets 3-u`, `ask --json --band --why --top 10` + `answer --json` |
 | questions | 80 per arm; funnel gates captured on 80 of 80 in every arm |
@@ -112,9 +112,9 @@ git worktree add <tmp>/engine-pin 2dbe870f66a87ec65a6483078fc64899ee10b72c --det
 cd <tmp>/engine-pin && uv venv .venv && uv pip install --python .venv/bin/python -e .
 # each arm: copy the frozen rung, set `anchor = <w>` under [bm25f], then
 .venv/bin/python tools/quality-controls/golden_run.py --rung rung-01000 --sets 3-u \
-    --tree ~/my_programs/fux-lab/arms/runs/anchor-<w>/rung-01000 \
+    --tree ~/my_programs/foxx-lab/arms/runs/anchor-<w>/rung-01000 \
     --evidence work/regression/2026-09-15-anchor-text/evidence/anchor-<w>/rung-01000 \
-    --fux <tmp>/engine-pin/.venv/bin/fux \
+    --foxx <tmp>/engine-pin/.venv/bin/foxx \
     --engine-commit 2dbe870f66a87ec65a6483078fc64899ee10b72c --arm anchor-<w>
 .venv/bin/python work/regression/2026-09-15-anchor-text/evidence/describe.py
 ```

@@ -1,4 +1,4 @@
-/** The freshness overlay, read. Twin of `src/fux/overlay.py` — **NARROWED**, and
+/** The freshness overlay, read. Twin of `src/foxx/overlay.py` — **NARROWED**, and
  *  `tests/test_node_twins.py` says so.
  *
  * **Owned by [SR-WORKTREES](../../records/0167_worktrees.md)** (W-307 phase 3,
@@ -9,7 +9,7 @@
  * ⚠ **Node reads an overlay; it cannot build one.** Building a record is
  * extraction — Python's `ingest` — and Node does not ingest. What crosses is
  * the half that decides *which files differ*: the stat manifest Python last
- * wrote (`.fux/runtime/overlay/manifest.json`) names every candidate file, and
+ * wrote (`.foxx/runtime/overlay/manifest.json`) names every candidate file, and
  * this module re-stats each, re-hashes the ones whose size or mtime moved (the
  * hash decides, the clock only chooses), and compares them to the hashes the
  * committed shards hold. That gives the same `changed` / `deleted` set Python

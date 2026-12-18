@@ -16,7 +16,7 @@ retrieval number turns out to be on a proper corpus.
 **Two implementations of `bge-small-en-v1.5`, both correctly configured, agree
 to cosine 0.9964 — and produce ZERO identical int8 vectors out of 125.**
 
-W-112 proposes committing pinned `.fux/vectors/<sha>.jsonl` to git. What this
+W-112 proposes committing pinned `.foxx/vectors/<sha>.jsonl` to git. What this
 run measures is that such a file is an artefact of *the implementation that
 wrote it*: a colleague who regenerates it with the other implementation gets
 different bytes for every vector, and a different top-5 on 41 of 50 queries.

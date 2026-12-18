@@ -26,13 +26,13 @@ body:
   - type: input
     id: version
     attributes:
-      label: "`fux --version`"
+      label: "`foxx --version`"
     validations:
       required: true
   - type: textarea
     id: doctor
     attributes:
-      label: Output of `fux doctor`
+      label: Output of `foxx doctor`
       render: text
     validations:
       required: true

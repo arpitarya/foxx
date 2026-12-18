@@ -1,4 +1,4 @@
-"""`fux serve`'s X-ray tabs (W-220): the routes answer from `fux.inspect`,
+"""`foxx serve`'s X-ray tabs (W-220): the routes answer from `foxx.inspect`,
 in-process, and write nothing but the gitignored cache.
 
 [SR-SERVE](../../records/0158_serve.md) decisions 4, 5 and 15. The page's side —
@@ -19,8 +19,8 @@ from pathlib import Path
 
 import pytest
 
-from fux.inspect import as_dict, inspect_index
-from fux.serve import HOST, make_server
+from foxx.inspect import as_dict, inspect_index
+from foxx.serve import HOST, make_server
 from l12_fixtures import inspect_template, write_config
 
 DOCS = {
@@ -35,17 +35,17 @@ DOCS = {
 def corpus(tmp_path_factory) -> Path:
     root = tmp_path_factory.mktemp("serve-xray")
     subprocess.run(["git", "init", "-q"], cwd=root, check=True, capture_output=True)
-    (root / "fux.toml").write_text("[sources]\n", encoding="utf-8")
-    fux = root / ".fux"
-    (fux / "sources").mkdir(parents=True)
-    write_dirs(fux.parent, "docs\n")
-    (config_file(fux.parent, "pii")).write_text("", encoding="utf-8")
-    write_config((fux).parent)
+    (root / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
+    foxx = root / ".foxx"
+    (foxx / "sources").mkdir(parents=True)
+    write_dirs(foxx.parent, "docs\n")
+    (config_file(foxx.parent, "pii")).write_text("", encoding="utf-8")
+    write_config((foxx).parent)
     docs = root / "docs"
     docs.mkdir()
     for name, body in DOCS.items():
         (docs / name).write_text(body, encoding="utf-8")
-    subprocess.run([sys.executable, "-m", "fux.cli", "ingest"], cwd=root,
+    subprocess.run([sys.executable, "-m", "foxx.cli", "ingest"], cwd=root,
                    capture_output=True, text=True, check=True)
     return root
 
@@ -112,7 +112,7 @@ def test_an_unknown_document_is_a_4xx_with_a_sentence(server):
 
 
 def test_the_index_tab_is_the_library_report_without_probes(server, corpus):
-    """The same numbers `fux inspect --json` prints — one engine, two front doors."""
+    """The same numbers `foxx inspect --json` prints — one engine, two front doors."""
     report = wait(server, "/inspect/index")
     assert report["probes"] is None
     direct = as_dict(inspect_index(corpus, rebuild_dictionary=False, probe_sample=None, retrieval_sample=None, top=inspect_template().triage_rows))
@@ -137,14 +137,14 @@ def _outside_runtime(root: Path) -> dict:
     out = {}
     for path in sorted(root.rglob("*")):
         rel = path.relative_to(root).as_posix()
-        if path.is_file() and not rel.startswith((".fux/runtime/", ".git/")):
+        if path.is_file() and not rel.startswith((".foxx/runtime/", ".git/")):
             out[rel] = hashlib.sha256(path.read_bytes()).hexdigest()
     return out
 
 
 def test_words_lists_the_vocabulary_sorted_on_the_server(server):
     """The Words tab (2026-09-27): every term, sorted and paged here so the
-    page never re-orders fux's rows."""
+    page never re-orders foxx's rows."""
     status, d = get(server, "/inspect/words?limit=3")
     assert status == 200
     assert d["terms"] >= 3 and len(d["rows"]) == 3 and d["matched"] == d["terms"]
@@ -172,7 +172,7 @@ def test_a_word_names_the_documents_that_carry_it(server):
 
 
 def test_no_route_writes_outside_the_runtime_cache(server, corpus):
-    """Decision 4 as amended: the X-ray routes fill `.fux/runtime/inspect/`
+    """Decision 4 as amended: the X-ray routes fill `.foxx/runtime/inspect/`
     and touch no other byte — not the index, not a source, not the config."""
     before = _outside_runtime(corpus)
     wait(server, "/inspect/probes")
@@ -180,21 +180,21 @@ def test_no_route_writes_outside_the_runtime_cache(server, corpus):
     get(server, "/inspect/document/probes?loc=docs/walk.md")
     get(server, "/inspect/documents")
     assert _outside_runtime(corpus) == before
-    assert (corpus / ".fux" / "runtime" / "inspect" / "facts.json").is_file()
+    assert (corpus / ".foxx" / "runtime" / "inspect" / "facts.json").is_file()
 
 
 def test_the_diff_route_compares_the_last_cli_report_with_the_index_tab(server, corpus):
-    """W-229: `/inspect/diff` is `fux inspect --diff` in the explorer — the report
-    `fux inspect` last wrote against the Index tab's, by the CLI's own `compare`.
+    """W-229: `/inspect/diff` is `foxx inspect --diff` in the explorer — the report
+    `foxx inspect` last wrote against the Index tab's, by the CLI's own `compare`.
     With no previous report it says what to run, as a 4xx with a sentence."""
-    from fux.inspect import JSON_NAME, diff as diff_mod
-    from fux.inspect.dictionary import inspect_dir
+    from foxx.inspect import JSON_NAME, diff as diff_mod
+    from foxx.inspect.dictionary import inspect_dir
 
     previous = inspect_dir(corpus) / JSON_NAME
     if previous.exists():
         previous.unlink()
     status, payload = get(server, "/inspect/diff")
-    assert status == 404 and "fux inspect" in payload["error"]
+    assert status == 404 and "foxx inspect" in payload["error"]
 
     report = as_dict(inspect_index(corpus, rebuild_dictionary=False, probe_sample=None, retrieval_sample=None, top=inspect_template().triage_rows))
     previous.write_text(json.dumps(report), encoding="utf-8")

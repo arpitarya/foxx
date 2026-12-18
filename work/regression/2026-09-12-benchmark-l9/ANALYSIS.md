@@ -10,7 +10,7 @@ filed: 2026-09-12
 ## 0 · What this analysis may and may not use
 
 🔴 **Corrected after filing.** The other session disclosed that it was saturating
-cores in `fux-lab` from ~13:00 to ~15:10 — **the whole of this sweep's timing
+cores in `foxx-lab` from ~13:00 to ~15:10 — **the whole of this sweep's timing
 window**. So:
 
 - **Every absolute latency is inflated by an unknown amount.** No conclusion
@@ -41,10 +41,10 @@ profile, not a benchmark, and is improvement 1 below.
 ⚠ **And the shape itself could be an artifact.** A fixed per-process cost and a
 machine under variable load both produce a difference that shrinks as a
 proportion of a growing total. **Improvement 1 is now the thing that would
-settle it**, and it is cheap: `time python -c "import fux"` on both arms takes
+settle it**, and it is cheap: `time python -c "import foxx"` on both arms takes
 seconds and needs no corpus at all.
 
-**Why it matters anyway:** `fux ask` is one process per question, and MCP is
+**Why it matters anyway:** `foxx ask` is one process per question, and MCP is
 the surface where that cost is paid on every tool call. At 200 documents a third
 of the answer time is start-up.
 
@@ -63,7 +63,7 @@ shape holds at every corpus size. Two readings, and only the first is supported:
 
 | # | improvement | repro / where |
 |---|---|---|
-| 1 | **Attribute the ~28 ms.** Time `python -c "import fux"` and `fux --version` in both arms; if start-up accounts for it, the finding is *import cost*, which is actionable and cheap | `for a in A B; do time arms/$a/venv/bin/python -c "import fux"; done` |
+| 1 | **Attribute the ~28 ms.** Time `python -c "import foxx"` and `foxx --version` in both arms; if start-up accounts for it, the finding is *import cost*, which is actionable and cheap | `for a in A B; do time arms/$a/venv/bin/python -c "import foxx"; done` |
 | 2 | **Time `--path fast` too.** The accelerator is the path `--fast` selects and this run never touched it; a version comparison that measures only the reference scan can miss a regression in the shipped fast path entirely | `bench.py latency --path fast` (already built) |
 | 3 | **`docs-10000` needs re-running ALONE on a quiet machine** — not merely under a unique run id. A fresh id fixes the file collision and does nothing about CPU contention, and the other session declined to re-run for exactly that reason. It is the only tier whose ingest ratio departs from 0.46 | §The collision in the report |
 | 4 | **The harness cannot tell it is sharing a machine.** The owner lock sees a neighbour in the same run directory; nothing sees a neighbour indexing 10 000 documents next door. A cheap partial: sample load average at the start and end of a `latency` pass and write it into the rows, so a reader can *see* the condition rather than be told about it afterwards by a person | `bench.py cmd_latency` |

@@ -33,7 +33,7 @@ time the tightest passage is the wrong one.
    quotations at the `80 %` overlap rule, and the per-record table shows no
    single document carrying the result — but **neither is a proof** and the
    residual is real.
-2. **The corpus is fux's own tree.** Records are unusually well structured, with
+2. **The corpus is foxx's own tree.** Records are unusually well structured, with
    numbered decisions and disciplined citation. A corpus of wiki pages would
    produce a different `agreement` and possibly no contests at all. **Nothing
    here transfers** without being re-screened, and the Part B pre-registration

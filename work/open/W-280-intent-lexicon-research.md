@@ -54,7 +54,7 @@ equal to the frozen tag
 Three things follow, and the item exists to test them rather than assume them:
 
 1. **The prior is inert on most of the corpus.** 36 of 693 questions carry a
-   cue; sets 5 and 6 carry none. On the question register fux actually meets
+   cue; sets 5 and 6 carry none. On the question register foxx actually meets
    (terse notes: *"milk truck 25 min late at nagpur, lane B or cancelled"*),
    no anchored question-word regex fires.
 2. **The ceiling is the register, not the regex.** Only 19–77 rows per set
@@ -107,7 +107,7 @@ dropped: it tagged *"when do we get the money back"* as a how-to.
 
 1. **Is the mechanism worth more cues at all?** The prior exists for a
    `[doctype]` table the consumer declares; no consuming repo has declared one
-   yet (`src/fux/templates/tune.toml.txt` declares no type). If the answer is
+   yet (`src/foxx/templates/tune.toml.txt` declares no type). If the answer is
    *no consumer, no prior*, the recommendation is **close, revisit when a
    `[doctype]` table exists**, and the item ends there.
 2. **The yes/no question class.** Where in an organisational corpus a
@@ -120,7 +120,7 @@ dropped: it tagged *"when do we get the money back"* as a how-to.
 4. **Register, not grammar.** Whether an intent can be read from a terse note
    at all (*"lane B or cancelled"* is a procedure question with no verb), by
    lexicon or by any deterministic, L4-clean means — or whether that is the
-   agent's job before it asks, and fux should say so in `SEARCH-SKILL.md`.
+   agent's job before it asks, and foxx should say so in `SEARCH-SKILL.md`.
 5. 🔴 **Measurability under L13.** `set-4-claude` has decided this mechanism
    and may only report it. Sets 5–7 add 6–9 tagged rows each; the paired floor
    ([SR-RS](../../records/0133_predictions.md) decision 19) is 6 flips. State
@@ -142,7 +142,7 @@ dropped: it tagged *"when do we get the money back"* as a how-to.
 3. A pre-registration **outline** for the first run, or a one-paragraph
    statement that no run can clear the floor and why.
 4. One 🔴 inbox row: Arpit picks the shape. Build items filed after, in
-   `fux build`.
+   `foxx build`.
 
 ## Records
 
@@ -159,8 +159,8 @@ vocabulary, if a fourth type), and [SR-RS](../../records/0133_predictions.md)
   its [PRE-REGISTRATION](../regression/2026-09-28-intent-prior/PRE-REGISTRATION.md).
 - `work/regression/2026-09-28-intent-prior/evidence/tag_intent.py` — the frozen
   tag the engine's list is held equal to.
-- `src/fux/constants.toml` `[intent]`, `[intent.type]`;
-  `src/fux/query/intent.py`; `node/src/query/intent.mjs`;
+- `src/foxx/constants.toml` `[intent]`, `[intent.type]`;
+  `src/foxx/query/intent.py`; `node/src/query/intent.mjs`;
   `tests/query/test_intent_prior.py`.
 - The six released question files under `work/golden/questions/` — ids and
   text only, the one half a session may read (L11).

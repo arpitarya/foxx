@@ -76,7 +76,7 @@ def _rewrite_links(text: str) -> str:
     other handles differently.
     """
     spec = importlib.util.spec_from_file_location(
-        "fux_gen_laws", Path(__file__).with_name("gen-laws.py")
+        "foxx_gen_laws", Path(__file__).with_name("gen-laws.py")
     )
     assert spec and spec.loader
     module = importlib.util.module_from_spec(spec)

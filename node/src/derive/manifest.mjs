@@ -1,5 +1,5 @@
 /** `manifest.json` — the per-shard content-sha fingerprint.
- *  Twin of `src/fux/derive/manifest.py` (W-261).
+ *  Twin of `src/foxx/derive/manifest.py` (W-261).
  *
  * **Owned by [SR-RUNTIME-MANIFEST](../../../records/0123_runtime-manifest.md)** with its Python twin: a pure
  * move out of `build.mjs`, which still decides when this file is written.

@@ -20,8 +20,8 @@ number, and [`evidence/ARMS.md`](evidence/ARMS.md) prints each arm's own `b`
 before any A-vs-B row is quoted.
 
 ```bash
-grep -hE "^b\s*=" ~/my_programs/fux-lab/arms/runs/v2/rung-01000/.fux/tune.toml \
-                  ~/my_programs/fux-lab/corpora/golden/rung-01000/.fux/tune.toml
+grep -hE "^b\s*=" ~/my_programs/foxx-lab/arms/runs/v2/rung-01000/.foxx/tune.toml \
+                  ~/my_programs/foxx-lab/corpora/golden/rung-01000/.foxx/tune.toml
 ```
 
 **Unresolved, and unresolvable here:** *which* ordering is better. Capture 2

@@ -3,13 +3,13 @@ committed manifest before anything measures it.
 
 W-107. [PRE-REG-NODE-2](../../work/benchmark/PRE-REGISTRATION-NODE-2.md) §4
 fixes the corpora for the Node differential arm: the committed golden ladder,
-rungs 100 through 10 000, in **fux-lab and nowhere else**
+rungs 100 through 10 000, in **foxx-lab and nowhere else**
 ([SR-WORK-ENVIRONMENTS](../../records/0052_WORK-environments.md)).
 
 **The rung is not in this repo; its manifest is.** `work/golden/ladder/` holds
 `rung-NNNNN.sha256` (every document, by hash) and `rung-NNNNN.index` (the
 engine version and the index root hash the rung was built with); the corpus
-itself lives at `~/my_programs/fux-lab/corpora/golden/<rung>/`
+itself lives at `~/my_programs/foxx-lab/corpora/golden/<rung>/`
 ([`work/golden/README.md`](../../work/golden/README.md)). This module is the
 join between the two, and it exists because *"the arm ran on rung-10000"* is a
 claim about a corpus nobody reading the evidence can see.
@@ -42,9 +42,9 @@ LADDER = REPO / "work" / "golden" / "ladder"
 #: `work/golden/` this module may read (L11); `questions/` is never touched.
 SEED = REPO / "work" / "golden" / "seed"
 
-#: Where the ladder corpus lives. `FUX_GOLDEN_CORPORA` overrides it, which is
+#: Where the ladder corpus lives. `FOXX_GOLDEN_CORPORA` overrides it, which is
 #: what lets a second lab checkout run the arm without editing this file.
-DEFAULT_CORPORA = Path.home() / "my_programs" / "fux-lab" / "corpora" / "golden"
+DEFAULT_CORPORA = Path.home() / "my_programs" / "foxx-lab" / "corpora" / "golden"
 
 #: The two rungs PRE-REG-NODE-2 §4 names for every push: the ends of the
 #: ladder. The six between them differ in size, not in kind.
@@ -56,7 +56,7 @@ class RungError(RuntimeError):
 
 
 def corpora_root() -> Path:
-    return Path(os.environ.get("FUX_GOLDEN_CORPORA") or DEFAULT_CORPORA)
+    return Path(os.environ.get("FOXX_GOLDEN_CORPORA") or DEFAULT_CORPORA)
 
 
 def rung_names() -> list[str]:
@@ -158,7 +158,7 @@ def index_root_sha256(root: Path) -> str:
     disagree with the manifest and still look correct, it simply fails.
     """
     digest = hashlib.sha256()
-    for path in sorted((root / ".fux" / "index").rglob("*")):
+    for path in sorted((root / ".foxx" / "index").rglob("*")):
         if path.is_file():
             digest.update(str(path.relative_to(root)).encode())
             digest.update(path.read_bytes())
@@ -175,8 +175,8 @@ def verify(name: str, root: Path, *, documents_too: bool = True) -> list[str]:
     problems: list[str] = []
     meta = manifest(name)
 
-    if not (root / ".fux" / "index").is_dir():
-        return [f"{root}: no .fux/index — not an ingested rung"]
+    if not (root / ".foxx" / "index").is_dir():
+        return [f"{root}: no .foxx/index — not an ingested rung"]
 
     actual = index_root_sha256(root)
     if actual != meta.get("index_root_sha256"):
@@ -227,8 +227,8 @@ def resolve(name: str, *, verify_documents: bool = True) -> Path:
     if not root.is_dir():
         raise RungError(
             f"the ladder corpus is not on this machine: {root} does not exist.\n"
-            f"  The rungs live in fux-lab (SR-WORK-ENVIRONMENTS), are not committed (work/golden/README.md),\n"
-            f"  and are rebuilt with build_golden_rung.py. Set FUX_GOLDEN_CORPORA to\n"
+            f"  The rungs live in foxx-lab (SR-WORK-ENVIRONMENTS), are not committed (work/golden/README.md),\n"
+            f"  and are rebuilt with build_golden_rung.py. Set FOXX_GOLDEN_CORPORA to\n"
             f"  point at another checkout."
         )
     problems = verify(name, root, documents_too=verify_documents)

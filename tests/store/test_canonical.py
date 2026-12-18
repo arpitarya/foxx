@@ -5,8 +5,8 @@ import unicodedata
 
 import pytest
 
-from fux.errors import FuxError
-from fux.store.canonical import canonical_dumps
+from foxx.errors import FoxxError
+from foxx.store.canonical import canonical_dumps
 
 _NFC_CAFE = unicodedata.normalize("NFC", "café")
 _NFD_CAFE = unicodedata.normalize("NFD", "café")
@@ -33,19 +33,19 @@ def test_trailing_newline():
 
 
 def test_rejects_float():
-    with pytest.raises(FuxError, match="no floats"):
+    with pytest.raises(FoxxError, match="no floats"):
         canonical_dumps({"score": 1.5})
 
 
 def test_rejects_null():
-    with pytest.raises(FuxError, match="no nulls"):
+    with pytest.raises(FoxxError, match="no nulls"):
         canonical_dumps({"community": None})
 
 
 def test_rejects_non_nfc_text():
     # NFD "café" (e + combining acute U+0301) — the macOS-checkout hazard R1 guards.
     assert _NFD_CAFE != _NFC_CAFE
-    with pytest.raises(FuxError, match="non-NFC"):
+    with pytest.raises(FoxxError, match="non-NFC"):
         canonical_dumps({"title": _NFD_CAFE})
 
 
@@ -54,33 +54,33 @@ def test_accepts_nfc_text():
 
 
 def test_rejects_non_string_dict_key():
-    with pytest.raises(FuxError, match="non-string key"):
+    with pytest.raises(FoxxError, match="non-string key"):
         canonical_dumps({1: "a"})
 
 
 def test_nested_structures_validated():
-    with pytest.raises(FuxError, match="no floats"):
+    with pytest.raises(FoxxError, match="no floats"):
         canonical_dumps({"edges": [{"kind": "ref", "grade": 1.0}]})
 
 
 def test_rejects_non_nfc_dict_key():
-    with pytest.raises(FuxError, match="non-NFC"):
+    with pytest.raises(FoxxError, match="non-NFC"):
         canonical_dumps({"anchors": {_NFD_CAFE: 1}})
 
 
 def test_rejects_lone_surrogate():
-    with pytest.raises(FuxError, match="not valid UTF-8"):
+    with pytest.raises(FoxxError, match="not valid UTF-8"):
         canonical_dumps({"id": "file:docs/\udcff.md"})
 
 
 def test_rejects_hostile_line_separators():
     for ch in (" ", " ", "\x85"):
-        with pytest.raises(FuxError, match="line separator"):
+        with pytest.raises(FoxxError, match="line separator"):
             canonical_dumps({"title": f"line{ch}break"})
 
 
 def test_golden_header_line():
-    from fux.store.format import HEADER
+    from foxx.store.format import HEADER
 
     # _format bumped v1 -> v2 and tf_fields grew from [heading, body] to the
     # five-field, body-first order (W-76 Phase 1: see TF_FIELDS docstring).
@@ -94,5 +94,5 @@ def test_golden_header_line():
     # appeared and no field changed meaning. `_format` moved v4 -> **v5** with
     # W-168 step 4 on 2026-09-27, because `abbr` appeared.
     assert canonical_dumps(HEADER) == (
-        b'{"_format":"fux.index.v8","analyzer":"v3","tf_fields":["body","heading","title","path","ctx"]}\n'
+        b'{"_format":"foxx.index.v8","analyzer":"v3","tf_fields":["body","heading","title","path","ctx"]}\n'
     )

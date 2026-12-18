@@ -4,9 +4,9 @@ import unicodedata
 
 import pytest
 
-from fux.errors import FuxError
-from fux.acquire import fuxignore
-from fux.acquire.gitdir import (
+from foxx.errors import FoxxError
+from foxx.acquire import foxxignore
+from foxx.acquire.gitdir import (
     POLICY,
     UNREADABLE,
     Skipped,
@@ -87,7 +87,7 @@ def test_dotfiles_and_dotdirs_excluded(tmp_path):
 
 
 def test_missing_source_raises(tmp_path):
-    with pytest.raises(FuxError, match="configured source not found"):
+    with pytest.raises(FoxxError, match="configured source not found"):
         walk_sources(tmp_path, ["nope"])
 
 
@@ -116,8 +116,8 @@ def _md_only() -> TypeFilter:
 def test_the_type_allowlist_produces_a_policy_skip(tmp_path):
     """`not an indexed file type` is a committed list doing its job.
 
-    It is the 598-of-599 case on the fux repo itself, and counting it beside a
-    file fux could not read is what made that number unreadable.
+    It is the 598-of-599 case on the foxx repo itself, and counting it beside a
+    file foxx could not read is what made that number unreadable.
     """
     (tmp_path / "docs").mkdir()
     (tmp_path / "docs" / "tool.py").write_text("x = 1\n", encoding="utf-8")
@@ -127,25 +127,25 @@ def test_the_type_allowlist_produces_a_policy_skip(tmp_path):
 
 
 def test_a_moved_bang_line_produces_a_policy_skip(tmp_path):
-    """W-294: a `!` line no longer subtracts in the source list — `fux setup`
-    moves it into `.fuxignore` as an anchored pattern. That pattern is still a
+    """W-294: a `!` line no longer subtracts in the source list — `foxx setup`
+    moves it into `.foxxignore` as an anchored pattern. That pattern is still a
     deliberate, committed exclusion, so its skip is still POLICY."""
     (tmp_path / "docs").mkdir()
     (tmp_path / "docs" / "draft.md").write_text("d", encoding="utf-8")
-    ignore = tmp_path / fuxignore.IGNORE_FILE
+    ignore = tmp_path / foxxignore.IGNORE_FILE
     ignore.parent.mkdir(parents=True, exist_ok=True)
-    ignore.write_text(fuxignore.exclusion_pattern("docs/draft.md", is_dir=False) + "\n", encoding="utf-8")
-    _, skipped = walk_sources(tmp_path, ["docs"], ignores=fuxignore.read(tmp_path))
+    ignore.write_text(foxxignore.exclusion_pattern("docs/draft.md", is_dir=False) + "\n", encoding="utf-8")
+    _, skipped = walk_sources(tmp_path, ["docs"], ignores=foxxignore.read(tmp_path))
     assert skipped[0].kind == POLICY
 
 
-def test_a_fuxignore_line_produces_a_policy_skip(tmp_path):
+def test_a_foxxignore_line_produces_a_policy_skip(tmp_path):
     (tmp_path / "docs").mkdir()
     (tmp_path / "docs" / "noisy.md").write_text("n", encoding="utf-8")
-    ignore = tmp_path / fuxignore.IGNORE_FILE
+    ignore = tmp_path / foxxignore.IGNORE_FILE
     ignore.parent.mkdir(parents=True, exist_ok=True)
     ignore.write_text("noisy.md\n", encoding="utf-8")
-    _, skipped = walk_sources(tmp_path, ["docs"], ignores=fuxignore.read(tmp_path))
+    _, skipped = walk_sources(tmp_path, ["docs"], ignores=foxxignore.read(tmp_path))
     assert skipped[0].kind == POLICY
 
 

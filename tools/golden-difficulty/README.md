@@ -11,8 +11,8 @@ forces**, derived from the key and the corpus and re-derivable by anyone.
 
 ## The three rules it exists to enforce
 
-1. 🔴 **Difficulty is never derived from fux's own results.** *Hard = fux got it
-   wrong* makes "fux is weaker on hard questions" true by construction. Nothing
+1. 🔴 **Difficulty is never derived from foxx's own results.** *Hard = foxx got it
+   wrong* makes "foxx is weaker on hard questions" true by construction. Nothing
    here reads a prediction, a score or an index.
 2. 🔴 **Difficulty never ships in a released `questions/*.jsonl`.** A runner that
    can see a question is unanswerable abstains by arithmetic — the same reason
@@ -30,7 +30,7 @@ python3 tools/golden-difficulty/difficulty.py --selftest      # synthetic fixtur
 
 python3 tools/golden-difficulty/difficulty.py \
     --key ~/keys/golden-set-1.jsonl \
-    --corpus ~/my_programs/fux-lab/corpora/golden/rung-01000 \
+    --corpus ~/my_programs/foxx-lab/corpora/golden/rung-01000 \
     --rung rung-01000 --out difficulty-rung-01000.jsonl
 ```
 

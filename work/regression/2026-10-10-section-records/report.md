@@ -43,10 +43,10 @@ session (`just golden-state` read `locked` throughout). Below, *changed* means
 |---|---|
 | sequence | pre-registration `4ac1d334` → build `f2a139fd` on branch `w236-sections` → gates and capture, 2026-10-10 |
 | engines | detached worktrees with their own venvs: **pre-section** `4ac1d334` (G0 only) and **build** `f2a139fd` (every arm). Neither is the main tree, which carried another session's uncommitted edits |
-| source rung | `fux-lab/corpora/golden/rung-01000` at `e776146f`. **Not written to** |
-| the base | `fux-lab/arms/runs/sw-base/rung-01000`, a `cp -a`. `doctor --fix` wrote **one key**, `section_weight = 0.0` ([`evidence/doctor-fix.diff`](evidence/doctor-fix.diff)); then `fux ingest --full` (1 000 documents, 4.9 s) |
+| source rung | `foxx-lab/corpora/golden/rung-01000` at `e776146f`. **Not written to** |
+| the base | `foxx-lab/arms/runs/sw-base/rung-01000`, a `cp -a`. `doctor --fix` wrote **one key**, `section_weight = 0.0` ([`evidence/doctor-fix.diff`](evidence/doctor-fix.diff)); then `foxx ingest --full` (1 000 documents, 4.9 s) |
 | arm copies | `arms/runs/sw-<λ>/rung-01000`, each `cp -a` of the base; `diff -r` shows **only** the `section_weight` line |
-| harness | `golden_run.py --sets 5-claude --arm sw-<λ> --engine-commit f2a139fd --fux <pinned build>`, unchanged; 90 questions per arm |
+| harness | `golden_run.py --sets 5-claude --arm sw-<λ> --engine-commit f2a139fd --foxx <pinned build>`, unchanged; 90 questions per arm |
 
 ## 2 · The gates
 

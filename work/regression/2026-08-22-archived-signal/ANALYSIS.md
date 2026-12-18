@@ -31,7 +31,7 @@ reader**, not to invent a proxy and weight it.
 
 ## 2 · `L05` is the whole item in one query
 
-> *what commands does the fux command line have*
+> *what commands does the foxx command line have*
 > → 5 of 5 archived, and **ADR-CLI is not in the top 5 at all**.
 
 A question about the CLI **as it exists today** returns five documents
@@ -59,7 +59,7 @@ At 93.33 % that reading is closed off. **The archived set is doing its job** —
 14 of 15 historical questions found their retired document — and the problem is
 purely that nothing said which was which.
 
-**The one miss, `H10`** (*what did `fux why` do*), is worth a line: `fux why`
+**The one miss, `H10`** (*what did `foxx why` do*), is worth a line: `foxx why`
 is a two-word verb name and the query carries almost no other signal. It is a
 retrieval-difficulty miss, not a currency miss, and it does not bear on the
 gate.
@@ -69,10 +69,10 @@ gate.
 1. **Ship the marker and the disclaimer.** Done in the same change as this run
    — the record property at ingest, `[archived]` on `ask`'s text, `archived` in
    `--json` for both `ask` and `find`, and the response-level note on stderr.
-   **Repro:** `fux ask "what is the ingest cache" --top 5` and read stderr.
+   **Repro:** `foxx ask "what is the ingest cache" --top 5` and read stderr.
 2. **Leave `find`'s stdout bare.** Confirmed by construction rather than
    measured: `find` prints paths so it can pipe, and the note would be consumed
-   by `xargs` as a filename. **Repro:** `fux find "…" | wc -l` is unchanged.
+   by `xargs` as a filename. **Repro:** `foxx find "…" | wc -l` is unchanged.
 3. **Do not touch the demotion default.** The numbers do not license it and the
    pre-registration said so before the run. `archived_weight` stays `1.0`.
 4. **The ambiguous slice should be re-run after any future demotion change.**

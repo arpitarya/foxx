@@ -1,7 +1,7 @@
 ---
 type: Proposal
 title: Cross-model agent guides — branch on what can be checked, never on who the model thinks it is
-description: fux's shipped skills, steering, rules, instructions and agent files load the same on every vendor but do not behave the same on every model; proposes deterministic levers instead of an in-file "if you are model X" branch.
+description: foxx's shipped skills, steering, rules, instructions and agent files load the same on every vendor but do not behave the same on every model; proposes deterministic levers instead of an in-file "if you are model X" branch.
 status: proposed
 timestamp: 2026-09-28T12:50:00+05:30
 ---
@@ -21,8 +21,8 @@ are deterministic and checkable.
 
 ## 1 · What is the same on every model
 
-- **Delivery.** `fux setup` renders every guide per vendor surface (Claude,
-  Codex, Copilot, Kiro) from `src/fux/templates/agents/`. Which file lands
+- **Delivery.** `foxx setup` renders every guide per vendor surface (Claude,
+  Codex, Copilot, Kiro) from `src/foxx/templates/agents/`. Which file lands
   where does not depend on the model.
 - **The engine side.** CLI verbs, `--json` fields, exit codes and the
   confidence band are identical whatever model reads them.
@@ -36,8 +36,8 @@ are deterministic and checkable.
 | **Triggering is model judgment** on the `description` alone | 17 skill descriptions, ≤500 chars each | a cross-agent test found Claude most reliable, Codex needing more explicit prompts, Copilot the most conservative |
 | **Body length** | skills are **4.8–19.4 KB** each; `SEARCH-SKILL.md` 19 365 B, `FETCHER-SKILL.md` 16 551 B | small models (Haiku, GPT "mini") drop rules that sit deep in the file |
 | **Emphasis** | **34 🔴 markers** across the skills (SEARCH 5, FETCHER 6, ENRICH 5), plus caps NEVER/ONLY/MUST | Anthropic's guidance: newer Claude models *overtrigger* on aggressive emphasis; older or smaller models may need it — the same text pulls two directions |
-| **Judgment-heavy jobs** | `ENRICH-SKILL.md` (*"You are the model"*), `--expand` passage authoring (SEARCH §5a), stance choice (POLICY) | output quality varies by model; nothing in fux grades it except where a check exists |
-| **Pins disagree** | `subagent-fux-researcher.md` `model: sonnet` · `kiro-agent-fux-researcher.md` `model: auto` · Codex/Copilot researcher: no pin | the "same" researcher is a different model on each vendor, chosen by nobody on purpose |
+| **Judgment-heavy jobs** | `ENRICH-SKILL.md` (*"You are the model"*), `--expand` passage authoring (SEARCH §5a), stance choice (POLICY) | output quality varies by model; nothing in foxx grades it except where a check exists |
+| **Pins disagree** | `subagent-foxx-researcher.md` `model: sonnet` · `kiro-agent-foxx-researcher.md` `model: auto` · Codex/Copilot researcher: no pin | the "same" researcher is a different model on each vendor, chosen by nobody on purpose |
 
 ## 3 · Why not "if you are model X, do this"
 
@@ -55,11 +55,11 @@ are deterministic and checkable.
 ## 4 · The proposal — five levers, in order
 
 **A · Measure first (graduates this proposal).** A skill-eval matrix in
-**fux-lab** (never fux-playground): a fixed prompt set × {Sonnet, Opus,
+**foxx-lab** (never foxx-playground): a fixed prompt set × {Sonnet, Opus,
 Haiku, a GPT via Codex, Copilot}. Two scores per cell:
 - **trigger hit-rate** — did the right skill load, and did no wrong one;
 - **rule compliance** — deterministic checks on the transcript, e.g. never
-  ran `fux correct` / `fux setup` / a committed write unasked; branched on
+  ran `foxx correct` / `foxx setup` / a committed write unasked; branched on
   `"archived": true`, not prose; passed `--band` before acting.
 Transcripts are use records → gitignored only. Without A, B–E are guesses.
 
@@ -75,20 +75,20 @@ models read on. **Same file for every model**; the byte cap is gated in
 `tests/test_setup_agents_guides.py` the same way pointer size already is.
 
 **D · De-shout.** Replace 🔴 / caps with a plain imperative plus its reason
-("Don't run `fux correct` unasked — it writes committed files"). **The
+("Don't run `foxx correct` unasked — it writes committed files"). **The
 POLICY verbatim block is untouched.** Lever A decides whether any 🔴 earns
 its place back on the models that need it.
 
 **E · Branch on observable facts only.** Where a guide must branch, it
 branches on something the agent can check: *shell unavailable → use MCP*,
-*`band` is `none` → retry ladder*, *`fux enrich --check` fails → fix before
-commit*. Judgment output is then graded by fux, not trusted — model quality
+*`band` is `none` → retry ladder*, *`foxx enrich --check` fails → fix before
+commit*. Judgment output is then graded by foxx, not trusted — model quality
 shows up as a pass or a fail.
 
 ## 5 · What this proposal is not
 
 - **Not a per-model file set.** One template per guide, as today.
-- **Not a model in any fux path.** Everything here is the guides and the
+- **Not a model in any foxx path.** Everything here is the guides and the
   lab; the engine is untouched.
 - **Not a golden-set claim.** The eval prompts are their own fixture, never
   golden questions, and carry no benchmark number.
@@ -101,7 +101,7 @@ shows up as a pass or a fail.
    reproducible, `auto` is what the consumer's plan allows.
 3. **C's cap** — 2 KB is a guess; A should set it.
 4. **Where the prompt fixture lives** — `tests_e2e/` (runs in CI, needs a
-   model: cannot) vs `tools/` (run by hand in fux-lab).
+   model: cannot) vs `tools/` (run by hand in foxx-lab).
 
 ## 7 · Graduation trigger
 
@@ -116,7 +116,7 @@ A; B–E follow A's numbers.
   and which carry a `model` field.
 - [SR-AGENT-POLICY](../../records/0132_agent-policy.md) — the verbatim block
   lever D must not touch.
-- `src/fux/templates/agents/` — the byte and marker counts in §2 (measured
+- `src/foxx/templates/agents/` — the byte and marker counts in §2 (measured
   2026-09-28 with `wc -c` and `grep -c`).
 - External: *SKILL.md Cross-Agent Compatibility: Tested Across 6 Agents*
   (agensi.io); Anthropic, *Prompting best practices* (platform.claude.com),

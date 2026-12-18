@@ -2,7 +2,7 @@
 type: Report
 name: 2026-08-25-rank-flip-susceptibility
 classification: informed
-description: "How large must a score perturbation be to change a fux ranking? At the 1.907e-06 the cross-arch run measured, ZERO flips in 297 queries x 50 trials, in both arms — no adjacent top-5 pair anywhere in the sample is even within 2x it. The knee is at ~1e-4, 52x higher. Separately: 4.38 % of queries already contain an EXACT top-5 tie, so fux's own tie-breaking is a larger source of arbitrary ordering than the drift would be."
+description: "How large must a score perturbation be to change a foxx ranking? At the 1.907e-06 the cross-arch run measured, ZERO flips in 297 queries x 50 trials, in both arms — no adjacent top-5 pair anywhere in the sample is even within 2x it. The knee is at ~1e-4, 52x higher. Separately: 4.38 % of queries already contain an EXACT top-5 tie, so foxx's own tie-breaking is a larger source of arbitrary ordering than the drift would be."
 timestamp: 2026-08-25T00:00:00Z
 ---
 
@@ -85,11 +85,11 @@ means "below what 297 queries can resolve", not "impossible".
 **2 — The knee is at ~1e-4, about 52x the measured drift**, and meaningful
 damage needs **1e-2**, about **5 200x** it.
 
-**3 — And the bigger source of arbitrary ordering is fux's own.**
+**3 — And the bigger source of arbitrary ordering is foxx's own.**
 **4.38 % of queries (13 of 297) contain an EXACT tie inside the top-5** — 16
 tied adjacent pairs. Those orderings are decided by **document index position,
 not by relevance**. They are deterministic, so they break no law and threaten no
-cross-machine agreement; they are simply arbitrary. **Fux's tie-breaking
+cross-machine agreement; they are simply arbitrary. **Foxx's tie-breaking
 introduces more ranking arbitrariness than the cross-ISA drift would**, by a
 margin of 4.38 % against a measured 0 %.
 

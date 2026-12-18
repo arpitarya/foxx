@@ -7,18 +7,18 @@ sdist in `dist/` and the npm directories — never the source tree that built
 them, and refuses when any of them breaks a law that can be read off an
 artefact:
 
-    completeness  one wheel per distribution — fux-engine and every
-                  packages/fux-* directory — plus fux-engine's sdist, all on
-                  the one version in src/fux/__init__.py (SR-WORK-RELEASE)
+    completeness  one wheel per distribution — foxx and every
+                  packages/foxx-* directory — plus foxx's sdist, all on
+                  the one version in src/foxx/__init__.py (SR-WORK-RELEASE)
     L2            every distribution declares an OSI licence; every runtime
-                  dependency on a fux package is pinned `==` this version; a
+                  dependency on a foxx package is pinned `==` this version; a
                   third-party runtime dependency is refused unless an accepted
                   record names it (THIRD_PARTY below, empty today)
     L7            every wheel's Requires-Python floor is 3.12 or later
     L8            every npm package.json declares "engines": {"node": ">=22"}
     L10           an npm directory carries its `files` list and package.json
                   and nothing else — one .mjs, no src/; no wheel carries Node
-                  source, and only fux-writer may carry the one bundle
+                  source, and only foxx-writer may carry the one bundle
 
     python3 scripts/law-gate.py dist --npm node/dist node/dist-scoped
     python3 scripts/law-gate.py dist --npm node/dist --report   # list, exit 0
@@ -41,7 +41,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-#: SPDX identifiers on the OSI approved-licence list that a fux distribution
+#: SPDX identifiers on the OSI approved-licence list that a foxx distribution
 #: may carry. L2 admits permissive and copyleft alike; this is the subset in
 #: plausible use, and a licence outside it fails loudly rather than passing
 #: on a guess.
@@ -52,8 +52,8 @@ OSI_SPDX = frozenset({
 })
 
 #: Third-party runtime dependencies an accepted record names. L2: permission
-#: is not authorization. Empty — no fux distribution depends on anything but
-#: fux packages. A name added here cites its record in the comment beside it.
+#: is not authorization. Empty — no foxx distribution depends on anything but
+#: foxx packages. A name added here cites its record in the comment beside it.
 THIRD_PARTY: frozenset[str] = frozenset()
 
 PYTHON_FLOOR = (3, 12)          # L7
@@ -61,10 +61,10 @@ NODE_ENGINES = ">=22"           # L8
 
 
 def version() -> str:
-    text = (ROOT / "src" / "fux" / "__init__.py").read_text(encoding="utf-8")
+    text = (ROOT / "src" / "foxx" / "__init__.py").read_text(encoding="utf-8")
     m = re.search(r'^__version__\s*=\s*"([^"]+)"', text, re.M)
     if not m:
-        sys.exit("law-gate: no __version__ in src/fux/__init__.py")
+        sys.exit("law-gate: no __version__ in src/foxx/__init__.py")
     return m.group(1)
 
 
@@ -77,9 +77,9 @@ def pep440(v: str) -> str:
 
 
 def expected_dists() -> list[str]:
-    """fux-engine and one distribution per packages/fux-* directory."""
-    pkgs = sorted(p.name for p in (ROOT / "packages").glob("fux-*") if (p / "pyproject.toml").is_file())
-    return ["fux-engine", *pkgs]
+    """foxx and one distribution per packages/foxx-* directory."""
+    pkgs = sorted(p.name for p in (ROOT / "packages").glob("foxx-*") if (p / "pyproject.toml").is_file())
+    return ["foxx", *pkgs]
 
 
 def norm(name: str) -> str:
@@ -103,11 +103,11 @@ def check_dist(dist: Path, want: str) -> list[str]:
     for n in sorted(expected - wheels.keys()):
         errs.append(f"completeness: no wheel for {n} — a release missing one breaks every install that needs it")
     for n in sorted(wheels.keys() - expected):
-        errs.append(f"completeness: {wheels[n].name} is no fux distribution — nothing ships that nobody declared")
-    sdists = sorted(dist.glob("fux_engine-*.tar.gz"))
+        errs.append(f"completeness: {wheels[n].name} is no foxx distribution — nothing ships that nobody declared")
+    sdists = sorted(dist.glob("foxx_engine-*.tar.gz"))
     if len(sdists) != 1:
-        errs.append(f"completeness: expected one fux_engine sdist, found {len(sdists)}")
-    elif not sdists[0].name.startswith(f"fux_engine-{want}."):
+        errs.append(f"completeness: expected one foxx_engine sdist, found {len(sdists)}")
+    elif not sdists[0].name.startswith(f"foxx_engine-{want}."):
         errs.append(f"completeness: {sdists[0].name} is not version {want}")
 
     for n, w in sorted(wheels.items()):
@@ -125,23 +125,23 @@ def check_dist(dist: Path, want: str) -> list[str]:
             if "extra ==" in dep:
                 continue
             dname = norm(re.split(r"[\s;<>=!~\[(]", dep, maxsplit=1)[0])
-            if dname.startswith("fux-"):
+            if dname.startswith("foxx-"):
                 if not re.search(rf"==\s*{re.escape(want)}\b", dep):
-                    errs.append(f"L2: {w.name} depends on {dep!r} — a fux package is pinned =={want}")
+                    errs.append(f"L2: {w.name} depends on {dep!r} — a foxx package is pinned =={want}")
             elif dname not in THIRD_PARTY:
                 errs.append(f"L2: {w.name} depends on {dep!r} — no accepted record names it")
         # L10 for every wheel: no Node module tree, and at most ONE .mjs — the
-        # bundle fux-writer vendors today. W-292 removes that copy; a wheel with
+        # bundle foxx-writer vendors today. W-292 removes that copy; a wheel with
         # no .mjs passes, a second one or a stray module never does.
         mjs = [x for x in names if x.endswith(".mjs")]
-        if mjs and (n != "fux-writer" or mjs != ["fux/templates/node/fux.mjs"]):
-            errs.append(f"L10: {w.name} ships {mjs} — only fux-writer may carry one bundled fux.mjs")
+        if mjs and (n != "foxx-writer" or mjs != ["foxx/templates/node/foxx.mjs"]):
+            errs.append(f"L10: {w.name} ships {mjs} — only foxx-writer may carry one bundled foxx.mjs")
         if any("/node/src/" in x for x in names):
             errs.append(f"L10: {w.name} ships the Node module tree")
-        if "fux/templates/node/package.json" in names:
+        if "foxx/templates/node/package.json" in names:
             with zipfile.ZipFile(w) as z:
-                pj = json.loads(z.read("fux/templates/node/package.json"))
-            errs.extend(check_package_json(pj, f"{w.name}:fux/templates/node/package.json", want))
+                pj = json.loads(z.read("foxx/templates/node/package.json"))
+            errs.extend(check_package_json(pj, f"{w.name}:foxx/templates/node/package.json", want))
     return errs
 
 

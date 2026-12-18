@@ -1,4 +1,4 @@
-"""W-284 — `fux llms` renders llms.txt and llms-full.txt from the index (SR-LLMS).
+"""W-284 — `foxx llms` renders llms.txt and llms-full.txt from the index (SR-LLMS).
 
 What is pinned: the llms.txt shape (H1, blockquote, H2 lists, archived under
 `## Optional`), the notes coming from the document's own frontmatter, `--full`
@@ -14,8 +14,8 @@ from pathlib import Path
 
 import pytest
 
-from fux.errors import FuxError
-from fux.llms import render, select
+from foxx.errors import FoxxError
+from foxx.llms import render, select
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -37,10 +37,10 @@ def tree(tmp_path):
     (tmp_path / "README.md").write_text("No heading here.\n", encoding="utf-8")
     (tmp_path / "old").mkdir()
     (tmp_path / "old" / "x.md").write_text("# X\n", encoding="utf-8")
-    index = tmp_path / ".fux" / "index"
+    index = tmp_path / ".foxx" / "index"
     index.mkdir(parents=True)
     (index / "REGISTER").write_text(
-        "# fux.register.v2\trules=5\n# loc\tsha\tdecoder\t[k=v ...]\n"
+        "# foxx.register.v2\trules=5\n# loc\tsha\tdecoder\t[k=v ...]\n"
         "README.md\tx\tprose\ndocs/a.md\tx\tprose\ndocs/page.html\tx\thtml@sha:1\nold/x.md\tx\tprose\tarchived=true\n",
         encoding="utf-8",
     )
@@ -91,7 +91,7 @@ def test_full_inlines_prose_file_documents_without_frontmatter(tree):
 def test_in_selects_by_prefix_and_an_empty_selection_refuses(tree):
     root, records = tree
     assert [r["loc"] for r in select(records, ["docs/"])] == ["docs/a.md", "docs/page.html"]
-    with pytest.raises(FuxError, match="no indexed document"):
+    with pytest.raises(FoxxError, match="no indexed document"):
         render(root, records, prefixes=["nope/"], title="T", summary="", base="", full=False)
 
 
@@ -121,7 +121,7 @@ def test_the_repositorys_own_files_are_current(name):
 
 def test_the_verb_runs_end_to_end():
     out = subprocess.run(
-        [sys.executable, "-m", "fux.cli", "llms", "--in", "docs/GLOSSARY.md", "--title", "G"],
+        [sys.executable, "-m", "foxx.cli", "llms", "--in", "docs/GLOSSARY.md", "--title", "G"],
         cwd=ROOT, capture_output=True, text=True, encoding="utf-8", check=True,
     ).stdout
     assert out.startswith("# G\n\n## docs\n\n- [Glossary](docs/GLOSSARY.md): ")

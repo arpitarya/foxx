@@ -128,6 +128,6 @@ $ python tools/quality-controls/w144_graded.py gen --dest <dir>
 $ python tools/quality-controls/w144_graded.py bsweep --corpus <dir>
 ```
 
-⚠ **The corpus had to be regenerated.** `fux-lab/corpora/w144-graded` carries
-only three of the five families and a `fux.toml` the current engine refuses —
+⚠ **The corpus had to be regenerated.** `foxx-lab/corpora/w144-graded` carries
+only three of the five families and a `foxx.toml` the current engine refuses —
 the same stale-config class as W-186, in a second corpus family.

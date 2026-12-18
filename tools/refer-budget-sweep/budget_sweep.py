@@ -10,7 +10,7 @@ across a fixed query set, at budgets [500, 1000, 2000, 4000, 8000, 16000]
 bytes. "Flat" means GREEDY and NAIVE differ by < 5% of NAIVE's value-mass,
 averaged across budgets.
 
-Two conditions are measured, because `fux answer` today calls `refer()` with
+Two conditions are measured, because `foxx answer` today calls `refer()` with
 exactly ONE candidate document (query/refer_answer.py), which is a narrower
 case than the general `assemble()` API supports:
 
@@ -21,27 +21,27 @@ from __future__ import annotations
 import json, sys
 from pathlib import Path
 
-# Import the engine from the sibling fux checkout (editable-install pattern,
-# same as fux-playground/fux-lab everywhere else) rather than hard-coding a
+# Import the engine from the sibling foxx checkout (editable-install pattern,
+# same as foxx-playground/foxx-lab everywhere else) rather than hard-coding a
 # session-specific venv path.
-# This script lives at fux/tools/refer-budget-sweep/budget_sweep.py.
-# parents[2] is the fux repo root; the fux-lab sibling sits one level above that.
+# This script lives at foxx/tools/refer-budget-sweep/budget_sweep.py.
+# parents[2] is the foxx repo root; the foxx-lab sibling sits one level above that.
 _REPO_ROOT = Path(__file__).resolve().parents[2]
-_FUX_SRC = _REPO_ROOT / "src"
-if _FUX_SRC.is_dir():
-    sys.path.insert(0, str(_FUX_SRC))
+_FOXX_SRC = _REPO_ROOT / "src"
+if _FOXX_SRC.is_dir():
+    sys.path.insert(0, str(_FOXX_SRC))
 else:
-    import fux  # noqa: F401  # fall back to whatever's on PYTHONPATH/installed
+    import foxx  # noqa: F401  # fall back to whatever's on PYTHONPATH/installed
 
-from fux.text.chunk import chunk
-from fux.refer._rescore import rescore
-from fux.refer._assemble import assemble, Assembled
-from fux.tune import load as _load_tune
+from foxx.text.chunk import chunk
+from foxx.refer._rescore import rescore
+from foxx.refer._assemble import assemble, Assembled
+from foxx.tune import load as _load_tune
 
 DEFAULT_BUDGET = _load_tune(Path('.'), enabled=False).budget  # the template's (L12)
 
-# The graph-acceptance corpus this sweep reuses (W-57's fux-lab environment).
-ROOT = _REPO_ROOT.parent / "fux-lab" / "graph-acceptance"
+# The graph-acceptance corpus this sweep reuses (W-57's foxx-lab environment).
+ROOT = _REPO_ROOT.parent / "foxx-lab" / "graph-acceptance"
 BUDGETS = [500, 1000, 2000, 4000, 8000, 16000]
 
 QUERIES_SINGLE = [

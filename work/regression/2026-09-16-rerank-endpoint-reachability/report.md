@@ -36,7 +36,7 @@ instead of ~2 000 subprocesses.
 ```
 
 **120 of the 538 screened contests**, seeded and shuffled. The instrument writes
-nothing — no `.fux/tune.toml`, no index — so it runs on the live tree by
+nothing — no `.foxx/tune.toml`, no index — so it runs on the live tree by
 construction rather than by care.
 
 ---
@@ -101,7 +101,7 @@ undelivered — **with a measured reason rather than a null**.
   endpoints *can* be measured, never what a measurement would find.
 - **Nothing about the refer plane.** That `answer` cannot be scored on *this*
   contest set is a property of the contest set, not of the refer plane.
-- **Nothing that transfers.** The corpus is fux's own tree — see §Authorship.
+- **Nothing that transfers.** The corpus is foxx's own tree — see §Authorship.
 
 ## Authorship
 
@@ -110,7 +110,7 @@ undelivered — **with a measured reason rather than a null**.
 | the contest generator | this project's sessions (`cited_decision.py`) |
 | the contest set | derived from this repository's own citations |
 | this instrument | this session |
-| the corpus | **fux's own tree** |
+| the corpus | **foxx's own tree** |
 
 **`informed`**, and not marginally: the corpus is the repository these sessions
 read constantly and the instrument's author is its reader.

@@ -97,7 +97,7 @@ def test_the_per_line_placebo_matches_line_count_and_shape():
 
 
 def test_the_placebo_stamp_replaces_any_skill_version():
-    head = "---\nsource: a.md\nskill: fux-enrich\n---"
+    head = "---\nsource: a.md\nskill: foxx-enrich\n---"
     assert SKILL_LINE.sub("skill: placebo", head) == "---\nsource: a.md\nskill: placebo\n---"
 
 

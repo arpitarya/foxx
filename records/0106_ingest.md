@@ -3,15 +3,15 @@ type: Standing Record
 kind: component
 name: SR-INGEST
 title: SR-INGEST (0106) — how ingest works
-description: "Re-resolve every edge every run; carry unchanged documents' extraction forward. Write only shards whose bytes changed. Skips are reported once, counted by class, and recorded in the committed `.fux/.fuxignore`; deletions honoured, output byte-identical."
+description: "Re-resolve every edge every run; carry unchanged documents' extraction forward. Write only shards whose bytes changed. Skips are reported once, counted by class, and recorded in the committed `.foxx/.foxxignore`; deletions honoured, output byte-identical."
 status: accepted
 amended: 2026-10-20
 date: 2026-08-18
-feature: the `fux ingest` pipeline — sources to committed records
-owns: [src/fux/acquire/ingestlog.py@3953ad922b51, src/fux/ingest@40e0d0941656, src/fux/ingest/priors.py@4d5ec3f29df4, node/src/ingest/gitdir.mjs@949b30d77d12, node/src/ingest/priors.mjs@d8d4691d7e49, src/fux/acquire@7ae1a3f5dadf]
+feature: the `foxx ingest` pipeline — sources to committed records
+owns: [src/foxx/acquire/ingestlog.py@77f28d2334f5, src/foxx/ingest@b86edbd7f14a, src/foxx/ingest/priors.py@3ad899da4129, node/src/ingest/gitdir.mjs@669191817593, node/src/ingest/priors.mjs@e3e92a04dd7e, src/foxx/acquire@2312c6c9ed64]
 laws: [L3, L4, L5]
 timestamp: 2026-08-20T00:00:00Z
-content_sha: 7e5fad503ebf7b9b3b9c91920f21b433d83151eec148e7a3b38cdf18037d04cc
+content_sha: 4a8546527568d4e71c77e651a9629564a61701669d67e9366ac9d684416dcaa7
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -20,10 +20,10 @@ content_sha: 7e5fad503ebf7b9b3b9c91920f21b433d83151eec148e7a3b38cdf18037d04cc
 
 - [`node/src/ingest/gitdir.mjs`](../node/src/ingest/gitdir.mjs) · file
 - [`node/src/ingest/priors.mjs`](../node/src/ingest/priors.mjs) · file
-- [`src/fux/acquire/`](../src/fux/acquire) · dir
-- [`src/fux/acquire/ingestlog.py`](../src/fux/acquire/ingestlog.py) · file
-- [`src/fux/ingest/`](../src/fux/ingest) · dir
-- [`src/fux/ingest/priors.py`](../src/fux/ingest/priors.py) · file
+- [`src/foxx/acquire/`](../src/foxx/acquire) · dir
+- [`src/foxx/acquire/ingestlog.py`](../src/foxx/acquire/ingestlog.py) · file
+- [`src/foxx/ingest/`](../src/foxx/ingest) · dir
+- [`src/foxx/ingest/priors.py`](../src/foxx/ingest/priors.py) · file
 
 <!-- COMPONENTS-END -->
 
@@ -75,8 +75,8 @@ reason, the first time each is seen.
 
 **And they are counted in two buckets, because they are two different kinds of
 news.** `not indexed` is a committed list doing its job — the type allowlist,
-a `.fuxignore` line, a `!` exclusion — and needs nobody's attention. `skipped`
-is a file fux opened and could not read, and might. On this repo one number
+a `.foxxignore` line, a `!` exclusion — and needs nobody's attention. `skipped`
+is a file foxx opened and could not read, and might. On this repo one number
 over both populations read **`599 skipped`**, of which 598 were the allowlist
 working exactly as designed.
 
@@ -84,12 +84,12 @@ working exactly as designed.
 
 ```mermaid
 flowchart LR
-    S[".fux/sources.yaml<br/>paths: — includes only"] --> W["walk<br/>skips reported once<br/><i>not indexed vs skipped</i>"]
+    S[".foxx/sources.yaml<br/>paths: — includes only"] --> W["walk<br/>skips reported once<br/><i>not indexed vs skipped</i>"]
     W --> P["parse + decode<br/>frontmatter + NFC"]
     P --> X["extract<br/>title · phrases · terms · flen<br/><i>skipped when sha is unchanged</i>"]
     X --> E["resolve edges<br/>corpus-wide, every run"]
     E --> WR["write<br/>identical bytes = no write"]
-    WR --> I[".fux/index/*.jsonl"]
+    WR --> I[".foxx/index/*.jsonl"]
     WR --> D["derived accelerator<br/>unless --no-accelerator"]
 ```
 
@@ -98,7 +98,7 @@ flowchart LR
 
 ```text
   sources  ->  walk  ->  parse  ->  extract  ->  resolve  ->  write
- (.fux/       skips     decode +    title      edges       identical bytes
+ (.foxx/       skips     decode +    title      edges       identical bytes
   sources/   reported  frontmatter  phrases   (corpus-wide,   = no write
   dirs)        once      + NFC      SKIPPED     every run)
             in TWO                 when sha
@@ -106,7 +106,7 @@ flowchart LR
           not indexed               terms
           vs skipped                flen                         |
                                                                  v
-                                                        .fux/index/*.jsonl
+                                                        .foxx/index/*.jsonl
                                                                  |
                                                                  v
                                                      derived accelerator
@@ -120,8 +120,8 @@ flowchart LR
 Unchanged corpus — byte-identical, nothing written:
 
 ```console
-$ sha1sum .fux/index/*.jsonl > /tmp/a && fux ingest >/dev/null \
-  && sha1sum .fux/index/*.jsonl > /tmp/b && diff /tmp/a /tmp/b && echo IDENTICAL
+$ sha1sum .foxx/index/*.jsonl > /tmp/a && foxx ingest >/dev/null \
+  && sha1sum .foxx/index/*.jsonl > /tmp/b && diff /tmp/a /tmp/b && echo IDENTICAL
 IDENTICAL
 ```
 
@@ -129,23 +129,23 @@ One document edited — one shard written, two carried forward, skips reported:
 
 ```console
 $ printf '\nA sentence added.\n' >> docs/refer.md
-$ fux ingest
+$ foxx ingest
 ingested 3 docs (1 changed, 2 carried forward), 1 not indexed, 1 skipped, 1 shards written
   not indexed docs/logo.png: not an indexed file type
   skip docs/empty.md: empty
 ```
 
-and the run leaves that list in the committed `.fux/.fuxignore`:
+and the run leaves that list in the committed `.foxx/.foxxignore`:
 
 ```console
-$ head -8 .fux/.fuxignore
-# >>> fux: not indexed >>>
-# a committed list said not to index these. Rewritten by every `fux ingest`.
+$ head -8 .foxx/.foxxignore
+# >>> foxx: not indexed >>>
+# a committed list said not to index these. Rewritten by every `foxx ingest`.
 docs/logo.png   # not an indexed file type
-# <<< fux: not indexed <<<
+# <<< foxx: not indexed <<<
 
-# >>> fux: skipped >>>
-# fux opened these and could not read them.
+# >>> foxx: skipped >>>
+# foxx opened these and could not read them.
 docs/empty.md   # empty
 accelerator: 13 terms, 13 blocks, 13 postings (derived, not committed)
 ```
@@ -174,7 +174,7 @@ way to notice.
 
 **1b. Carry an unchanged document's extraction forward** when its content `sha`
 matches the record already in the index, it is a `file:` record, and the shard
-header still equals `store.HEADER`. **`fux ingest --full` re-extracts
+header still equals `store.HEADER`. **`foxx ingest --full` re-extracts
 regardless.**
 
 🔴 **This read `file:` AND `meta: plain` until 2026-09-20**, and deleting `meta`
@@ -236,11 +236,11 @@ suppressed that has not already been shown.
 skip reason moves from `empty` to `not an indexed file type` prints again; so
 does a fetch failure whose message changes.
 
-**The already-reported set lives in `.fux/.fuxignore`** —
+**The already-reported set lives in `.foxx/.foxxignore`** —
 `ingest/skipnotice.py` writes it there through
-[SR-FUXIGNORE](0144_fuxignore.md) decision 11, in two delimited blocks,
-sorted, with **no wall clock**. It was `.fux/runtime/skipped` until Arpit ruled
-on 2026-08-27 that a record of what fux did not index belongs in the committed
+[SR-FOXXIGNORE](0144_foxxignore.md) decision 11, in two delimited blocks,
+sorted, with **no wall clock**. It was `.foxx/runtime/skipped` until Arpit ruled
+on 2026-08-27 that a record of what foxx did not index belongs in the committed
 file already named after that question. Three properties are load-bearing and
 each is tested:
 
@@ -248,15 +248,15 @@ each is tested:
 |---|---|
 | a path a **hand-written** pattern covers is not news either | such a path gets no generated line (one line beats many), so without this rule it would have nothing recording it and would print every run forever — W-88's wall, rebuilt by W-93's fix |
 | a missing or unparseable file reads as *nothing reported yet* | the safe direction to fail in is printing again, never suppressing something unseen |
-| a **URL** is never recorded, and prints on every networked run | `.fuxignore` matches repo-relative paths and a URL has none (SR-FUXIGNORE decision 11c). Accepted: a repo has a handful of dead URLs, not hundreds, and repeat failure is already `.fux/runtime/url-state.json`'s job |
+| a **URL** is never recorded, and prints on every networked run | `.foxxignore` matches repo-relative paths and a URL has none (SR-FOXXIGNORE decision 11c). Accepted: a repo has a handful of dead URLs, not hundreds, and repeat failure is already `.foxx/runtime/url-state.json`'s job |
 
 ⚠ **The set now DECIDES, where the runtime file only described.** A recorded
 path is ignored *because it is recorded*, which freezes the verdict that put it
-there. That cost is SR-FUXIGNORE decision 11's to carry; what belongs here is
+there. That cost is SR-FOXXIGNORE decision 11's to carry; what belongs here is
 that it is why `render` can suppress at all — the record and the rule are now
 one file.
 
-**Two escape hatches, both pre-existing:** `fux ingest --list-skipped` walks and
+**Two escape hatches, both pre-existing:** `foxx ingest --list-skipped` walks and
 prints everything, writing nothing; and the notice file itself is `cat`-able.
 **The suppressed count names them both in its own line**, so the way out is on
 screen rather than in a record.
@@ -265,13 +265,13 @@ screen rather than in a record.
 phase 2, 2026-10-20; [SR-PLUGINS](0165_plugins.md) P5). A file whose suffix a
 first-party decoder package reads, in a repository that declares no package
 reading it, is not walked — and is **not a skip**, because decision 4's record
-lives in `.fux/.fuxignore` and *decides*: a generated line there would keep the
-file out after the package is declared. Instead every `fux ingest` prints, **on
+lives in `.foxx/.foxxignore` and *decides*: a generated line there would keep the
+file out after the package is declared. Instead every `foxx ingest` prints, **on
 stderr**, one line per such suffix with the count and the package to declare
-(`fux: 2 .pdf file(s) not read - no declared package reads .pdf; declare
-fux-decoder-pdf in .fux/config/plugins.toml`), and — when `.fux/config/plugins.toml` does not
+(`foxx: 2 .pdf file(s) not read - no declared package reads .pdf; declare
+foxx-decoder-pdf in .foxx/config/plugins.toml`), and — when `.foxx/config/plugins.toml` does not
 exist at all — one line saying only Markdown and plain text are read, with
-`fux setup` as the lever. Every run, not once: the line is per suffix, not per
+`foxx setup` as the lever. Every run, not once: the line is per suffix, not per
 file, so it is never a wall, and the hazard it guards — *a corpus that loses its
 PDFs looks exactly like one that never had any* — is one a once-only notice
 would let back in. stderr, so a piped ingest's stdout is unchanged. Names only;
@@ -292,8 +292,8 @@ it. Results are identical either way — only speed differs — because the
 accelerator is bound by the differential law
 ([SR-INDEX-LIFECYCLE](0108_index-lifecycle.md)).
 
-**7. `ensure_layout` runs first, before anything is written into `.fux/`**
-([SR-DOTFUX](0102_fux-directory.md)), so a fresh clone is correctly laid out
+**7. `ensure_layout` runs first, before anything is written into `.foxx/`**
+([SR-DOTFOXX](0102_foxx-directory.md)), so a fresh clone is correctly laid out
 before the first byte lands.
 
 **8. Ingest is offline.** The exceptions are the named fenced paths
@@ -301,9 +301,9 @@ before the first byte lands.
 
 **9. De-listing is honoured on every run; only *fetching* needs the fenced
 path.** A `url:` record is carried forward for exactly as long as its line
-exists in the `urls:` of `.fux/sources.yaml`. Reading that file is not a network call, so
+exists in the `urls:` of `.foxx/sources.yaml`. Reading that file is not a network call, so
 removing a document never was a networked operation — and requiring the network
-for it would mean `fux remove <URL>` could not work offline.
+for it would mean `foxx remove <URL>` could not work offline.
 
 **Reconciliation keys on the list; carry-forward keys on the fetch.** The
 transient-failure guarantee is a separate rule and is untouched: a URL **still
@@ -312,7 +312,7 @@ never delete a document. Conflating the two is what produced the defect this
 decision fixed.
 
 A missing list with surviving `url:` records is a **loud error**, not a mass
-deletion — the same way a missing `.fux/sources.yaml` is for paths. The two silent readings are
+deletion — the same way a missing `.foxx/sources.yaml` is for paths. The two silent readings are
 both worse: emptying every URL document because a file went missing, or
 carrying them forever.
 
@@ -343,7 +343,7 @@ read.
 
 ⚠ **`DEFAULT_TYPES` is unchanged by this.** [SR-TYPES](0128_types-list.md)
 verdict G was measured, and a measurement is replaced only by a better
-measurement. A consumer opts a decodable type in through the types list (`.fux/config/formats.toml`),
+measurement. A consumer opts a decodable type in through the types list (`.foxx/config/formats.toml`),
 which was always permitted.
 
 **12. Both record kinds are assembled through the schema.** The `git` and `url`
@@ -355,7 +355,7 @@ and filled in.
 
 **13. Ingest stamps `archived: true` on records from a declared-archived
 source** ([SR-ARCHIVED-CONTENT](0134_archived-content.md) decision 1). It reads
-`sourcesfile.archived_paths()` — the `archived:` list of `.fux/sources.yaml`,
+`sourcesfile.archived_paths()` — the `archived:` list of `.foxx/sources.yaml`,
 a declaration — and never a path convention. Three properties, each deliberate:
 
 - **Absent when false**, so a live record's shape is unchanged and no existing
@@ -376,7 +376,7 @@ about the wiring are decisions rather than mechanics:
   is line-level only, so there is no source-wide layer to apply — which is what
   lets the **offline** ingest path resolve it as completely as the fetching one.
   A repo can retire a page and have it take effect on the next plain
-  `fux ingest`, with no network and no `[sources.url]` block at all.
+  `foxx ingest`, with no network and no `[sources.url]` block at all.
 - 🔴 **It is applied to CARRIED records**, through `_with_archived`, and that is
   the half that makes the feature work. A carried record is a previous run's
   bytes reused verbatim; a retired page is precisely the one that has stopped
@@ -392,8 +392,8 @@ about the wiring are decisions rather than mechanics:
 
 **15. A skip carries its CLASS, and the summary counts the two separately.**
 `not indexed` is a committed list doing its job — the type allowlist, a
-`.fuxignore` line. `skipped` is a file
-fux opened and could not read: `empty`, `binary`, `non-utf8`, a decode that
+`.foxxignore` line. `skipped` is a file
+foxx opened and could not read: `empty`, `binary`, `non-utf8`, a decode that
 found nothing, a fetch that failed.
 
 ```console
@@ -420,10 +420,10 @@ investigates and finds nothing wrong. The other default would hide a real
 failure inside the deliberate count, where nothing would ever surface it.
 
 **The record carries the class structurally, never as text.**
-`.fux/.fuxignore` holds two blocks, and **which block a line is in is its
+`.foxx/.foxxignore` holds two blocks, and **which block a line is in is its
 class** — so a second run reports what the first one found without anything
 parsing a note. The note carries the *reason*, and a generated verdict reports
-that reason rather than `ignored by .fux/.fuxignore:12`; otherwise the second
+that reason rather than `ignored by .foxx/.foxxignore:12`; otherwise the second
 run's answer to *why* would be *"because the first run said so"*.
 
 **`--list-skipped` is unchanged** — `path: reason`, sorted, unprefixed, because
@@ -436,8 +436,8 @@ is not. It changes only how the same set of skips is *counted and worded*.
 
 **14. The networked path records per-URL health; the offline path does not.**
 After `fetch_all`, `run()` records what happened to each listed URL into
-`.fux/runtime/url-state.json` — success, failure, and whether the sanitized sha
-actually moved. An offline `fux ingest` fetches nothing, so it learns nothing
+`.foxx/runtime/url-state.json` — success, failure, and whether the sanitized sha
+actually moved. An offline `foxx ingest` fetches nothing, so it learns nothing
 about any URL; bumping the run counter there would age every URL for a run that
 never looked at one.
 
@@ -447,19 +447,19 @@ reporting plane. Nothing here changes a committed byte, so **L4 is untouched**.
 
 **15. Extraction reuse is keyed on the content sha AND the PII ruleset digest**
 ([SR-PII](0148_pii.md)). Redaction runs inside this file, between
-`content_sha` and `extract_fields`, so **editing `.fux/config/pii.toml` changes what
+`content_sha` and `extract_fields`, so **editing `.foxx/config/pii.toml` changes what
 should be indexed for documents whose bytes did not change at all**. Reuse on
 the sha alone would mean a rule added today never reaches a document that did
 not also change, and the index would hold terms built under two policies with
 nothing recording which.
 
-- The digest lives at `.fux/runtime/pii-digest` — **derived and gitignored**,
+- The digest lives at `.foxx/runtime/pii-digest` — **derived and gitignored**,
   because it is rebuildable and because it must not be a committed byte that
   depends on a local file's history.
 - **A missing digest reads as *moved***, which costs one full extraction and
   then settles. That is the safe direction; the opposite (absent reads as
   *unchanged*) would silently keep terms built under retired rules.
-- A repo with no `.fux/config/pii.toml` writes no state and behaves exactly as it did
+- A repo with no `.foxx/config/pii.toml` writes no state and behaves exactly as it did
   before the feature existed: the empty digest and the absent file both read
   as `""`.
 
@@ -467,7 +467,7 @@ nothing recording which.
 reach it.** W-102, 2026-09-01. Decision 15's phase walks `parsed`, and `parsed`
 holds **document bodies**. Enrichment is a second source of committed
 vocabulary that never enters that map — `_enrichment_for()` reads it from
-`.fux/enrich/` at extraction time and hands it to `extract_fields` as `ctx` —
+`.foxx/enrich/` at extraction time and hands it to `extract_fields` as `ctx` —
 so it had no pass at all, and an email address in enrichment prose became a
 **committed index term** on a document whose own body had just been redacted.
 
@@ -482,7 +482,7 @@ join the run's totals like any other document's.
 
 ✅ **Measured, not asserted** —
 [`2026-09-02-enrich-pii-leak`](../work/regression/2026-09-02-enrich-pii-leak/report.md)
-runs the real CLI in two arms on one scratch repo: pre-fix, `fux find` returns
+runs the real CLI in two arms on one scratch repo: pre-fix, `foxx find` returns
 the document for an address that exists only in its enrichment body; post-fix it
 does not, and the corpus holds two fewer terms. The positive control — a phrase
 found nowhere but the enrichment body — still ranks in both arms.
@@ -492,7 +492,7 @@ rule, and `runtime/pii-digest` does not cover it.** Decision 15's digest fires
 when the **ruleset** moves; here the ruleset did not move, its **reach** did. A
 consumer sees one full pass on upgrade and the release note says so.
 
-**15b. …and on `.fux/config/tune.toml [index]`** (2026-09-11). `max_phrases` decides
+**15b. …and on `.foxx/config/tune.toml [index]`** (2026-09-11). `max_phrases` decides
 how many headings a record commits and `max_table_rows` which rows a table's
 body holds ([SR-TUNE](0135_tuning.md) decision 13). Neither moves a document's
 sha, so the same hole decision 15 closed for the PII ruleset was open for both.
@@ -500,7 +500,7 @@ sha, so the same hole decision 15 closed for the PII ruleset was open for both.
 - `run()` reads `tune.index_limits(root)` **once, up front, and never
   `tune.load()`** — a bad ranking knob cannot fail an ingest or a hook; a bad
   `[index]` value stops the run before any work.
-- The digest is `.fux/runtime/extract-config-digest`, derived and gitignored.
+- The digest is `.foxx/runtime/extract-config-digest`, derived and gitignored.
   **Unlike `pii-digest` it is always written** — a cap always has a value, and
   the first run after the phrases default went 12 -> 32 is exactly the run that
   must re-extract. A missing file reads as moved: one full extraction on a fresh
@@ -547,7 +547,7 @@ nearly shipped:
 **counted at read time**. An `anchor` field on the TARGET, built from what
 everyone else calls it, would have been the first thing in the engine to break
 the invariant: editing `B` would move `A`'s committed bytes while the dirty
-list marked only `B`, so a full `fux ingest` and an incremental re-index would
+list marked only `B`, so a full `foxx ingest` and an incremental re-index would
 produce **different indexes from the same sources**.
 
 ⚠ **That is [L4](0006_LAW-4-deterministic.md) failing on the INCREMENTAL path
@@ -559,7 +559,7 @@ over time. **Nothing in this repo would have caught it**, which is why
 symptom.
 
 ⚠ **It was not reachable today, and that is not a reason it was safe.**
-`maintain/runner.py`'s `record_head` says in terms that *"`fux ingest`
+`maintain/runner.py`'s `record_head` says in terms that *"`foxx ingest`
 re-indexes the whole corpus regardless of what the list says"*, and `B-002`
 recorded that the dirty list's input is unused (closed 2026-10-10 on W-267's
 measurement; the one-second goal that reopens incremental ingest is W-268). The hazard was **B-002's
@@ -602,26 +602,26 @@ step 1's PASS moved `[bm25f] anchor` from `0.0` to `1.0` ([SR-TUNE](0135_tuning.
 decision 17a) — a read-time weight. `at` and `al` were already written whenever
 a link had text, at every weight, so **the committed index is byte-identical
 before and after**, and a re-ingest is owed by no one. Checked in the same
-change ([L4](0006_LAW-4-deterministic.md)): a from-empty `fux ingest --no-fetch`
+change ([L4](0006_LAW-4-deterministic.md)): a from-empty `foxx ingest --no-fetch`
 of this repository under the old default and under the new one produced
-byte-identical `.fux/index/` trees, 1 792 documents, one hash.
+byte-identical `.foxx/index/` trees, 1 792 documents, one hash.
 
 <!-- L12-VALUES-START -->
 
 **Where this record's fixed values live — [L12](0014_LAW-12-values-live-in-config.md), W-225, 2026-09-27.**
 Each name below keeps its spelling in code and holds no literal: it is read from
-[`src/fux/constants.toml`](../src/fux/constants.toml), and a missing key stops the
+[`src/foxx/constants.toml`](../src/foxx/constants.toml), and a missing key stops the
 process naming it ([SR-CONSTANTS](0159_constants.md)). **The values are unchanged** —
 this moved where they are written, not what they are.
 
-- `src/fux/acquire/decoderdigest.py` — `PACKAGE_PREFIX` ← `[decoders] package_prefix` (W-289 phase 2; `BUILTIN_PREFIX` ← `[decoders] builtin_prefix` until then, retired with the last built-in decoder)
-- `src/fux/ingest/edges.py` — `TAG_PREFIX` ← `[graph] tag_prefix`, `EXTRACTED_GRADE` ← `[graph] grade_extracted`, `AMBIG_GRADE` ← `[graph] grade_ambiguous`, `INFERRED_GRADE` ← `[graph] grade_inferred`
-- `src/fux/acquire/gitdir.py` — `_PROSE_TYPES` ← `[decoders] prose_types`
-- `src/fux/acquire/ingestlog.py` — `INGEST_LOG_FILE` ← `[runtime] ingest_log`
-- `src/fux/ingest/queue.py` — `QUEUE_REL` ← `[files] enrich_queue`, `PROGRESS_REL` ← `[files] enrich_progress`
-- `src/fux/ingest/register.py` — `NAME` ← `[register] file`, `HEADER` ← `[register] header`
-- `src/fux/acquire/routes.py` — `REGEX_PREFIX` ← `[routes] regex_prefix`
-- `src/fux/ingest/run.py` — `PII_DIGEST_FILE` ← `[index] pii_digest`, `EXTRACT_CONFIG_DIGEST_FILE` ← `[index] extract_config_digest`, `ENRICH_DIGEST_FILE` ← `[index] enrich_digests`, `DECODER_DIGEST_FILE` ← `[index] decoder_digests`, `STALE_REDACTION_FILE` ← `[runtime] stale_redaction`
+- `src/foxx/acquire/decoderdigest.py` — `PACKAGE_PREFIX` ← `[decoders] package_prefix` (W-289 phase 2; `BUILTIN_PREFIX` ← `[decoders] builtin_prefix` until then, retired with the last built-in decoder)
+- `src/foxx/ingest/edges.py` — `TAG_PREFIX` ← `[graph] tag_prefix`, `EXTRACTED_GRADE` ← `[graph] grade_extracted`, `AMBIG_GRADE` ← `[graph] grade_ambiguous`, `INFERRED_GRADE` ← `[graph] grade_inferred`
+- `src/foxx/acquire/gitdir.py` — `_PROSE_TYPES` ← `[decoders] prose_types`
+- `src/foxx/acquire/ingestlog.py` — `INGEST_LOG_FILE` ← `[runtime] ingest_log`
+- `src/foxx/ingest/queue.py` — `QUEUE_REL` ← `[files] enrich_queue`, `PROGRESS_REL` ← `[files] enrich_progress`
+- `src/foxx/ingest/register.py` — `NAME` ← `[register] file`, `HEADER` ← `[register] header`
+- `src/foxx/acquire/routes.py` — `REGEX_PREFIX` ← `[routes] regex_prefix`
+- `src/foxx/ingest/run.py` — `PII_DIGEST_FILE` ← `[index] pii_digest`, `EXTRACT_CONFIG_DIGEST_FILE` ← `[index] extract_config_digest`, `ENRICH_DIGEST_FILE` ← `[index] enrich_digests`, `DECODER_DIGEST_FILE` ← `[index] decoder_digests`, `STALE_REDACTION_FILE` ← `[runtime] stale_redaction`
 
 <!-- L12-VALUES-END -->
 
@@ -638,8 +638,8 @@ document gets a new `sha`, a bumped `ver`, and one rewritten shard.
 **Unchanged corpus — byte-identical:**
 
 ```console
-$ sha1sum .fux/index/*.jsonl > /tmp/before
-$ fux ingest >/dev/null && sha1sum .fux/index/*.jsonl > /tmp/after
+$ sha1sum .foxx/index/*.jsonl > /tmp/before
+$ foxx ingest >/dev/null && sha1sum .foxx/index/*.jsonl > /tmp/after
 $ diff /tmp/before /tmp/after && echo IDENTICAL
 IDENTICAL
 ```
@@ -648,7 +648,7 @@ IDENTICAL
 
 ```console
 $ printf '\nA sentence added.\n' >> docs/refer.md
-$ fux ingest
+$ foxx ingest
 ingested 3 docs (1 changed), 2 skipped, 1 shards written
   skip docs/empty.md: empty
   skip docs/logo.png: binary
@@ -664,16 +664,16 @@ accelerator: 85 terms, 85 blocks, 89 postings (derived, not committed)
 **A document deleted — record and shard both go:**
 
 ```console
-$ rm docs/pruning.md && fux ingest
+$ rm docs/pruning.md && foxx ingest
 ingested 2 docs (0 changed), 2 skipped, 0 shards written
-$ ls .fux/index/
+$ ls .foxx/index/
 2e.jsonl  e6.jsonl          # 88.jsonl, pruning.md's shard, is gone
 ```
 
 **Skips, without writing anything:**
 
 ```console
-$ fux ingest --list-skipped
+$ foxx ingest --list-skipped
 docs/empty.md: empty
 docs/logo.png: binary
 ```
@@ -681,16 +681,16 @@ docs/logo.png: binary
 **The second run says nothing new (decision 4):**
 
 ```console
-$ fux ingest
+$ foxx ingest
 ingested 2 docs (0 changed, 2 carried forward), 1 not indexed, 1 skipped, 0 shards written
-  (2 already recorded in .fux/.fuxignore;
-   'fux ingest --list-skipped' lists them all)
+  (2 already recorded in .foxx/.foxxignore;
+   'foxx ingest --list-skipped' lists them all)
 
-$ printf '' > docs/late.md && fux ingest
+$ printf '' > docs/late.md && foxx ingest
 ingested 2 docs (0 changed, 2 carried forward), 1 not indexed, 2 skipped, 0 shards written
   skip docs/late.md: empty
-  (2 more already recorded in .fux/.fuxignore;
-   'fux ingest --list-skipped' lists them all)
+  (2 more already recorded in .foxx/.foxxignore;
+   'foxx ingest --list-skipped' lists them all)
 ```
 
 > The suppressed line is wrapped here for the page; the engine prints it on one
@@ -699,7 +699,7 @@ ingested 2 docs (0 changed, 2 carried forward), 1 not indexed, 2 skipped, 0 shar
 **16. A URL that needs a model reaches the same committed queue a file does.**
 Ruled by Arpit 2026-08-28; SR-FETCHER decision 11 had named the asymmetry.
 
-- **The gap:** an unreadable file went to `.fux/enrich/queue.tsv` with its
+- **The gap:** an unreadable file went to `.foxx/enrich/queue.tsv` with its
   reason; an unreadable URL went nowhere. **A scanned PDF behind a URL needs a
   model exactly as much as one on disk.**
 - **Same `doc_id` convention** (`url:https://…`), same reason string, one sorted
@@ -720,7 +720,7 @@ Ruled by Arpit 2026-08-28; SR-FETCHER decision 11 had named the asymmetry.
 
 ⚠ **Delta reuse now sees a second input (W-110, 2026-09-05).** Extraction is a
 pure function of one document's bytes **and its enrichment**, and reuse was
-keyed on the bytes alone — so a newly written `.fux/enrich/` file changed
+keyed on the bytes alone — so a newly written `.foxx/enrich/` file changed
 nothing until the document changed or `--full` ran. `_drop_changed_enrichment`
 removes from the reusable set every document whose enrichment file's content
 sha has moved, appeared, or disappeared.
@@ -741,7 +741,7 @@ the resolved list between `resolve_urls` and `fetch_all`.
 
 - **`POLICY`, not `UNFETCHED`** — decision 15's split says `POLICY` means *the
   declaration did its job*, which is exactly this. `UNFETCHED` claims the bytes
-  failed to arrive, and it would put the URL into `.fux/enrich/queue.tsv`: a
+  failed to arrive, and it would put the URL into `.foxx/enrich/queue.tsv`: a
   committed work item, in front of the whole team, that no amount of enrichment
   discharges.
 - 🔴 **`url_meta` stays the WHOLE list, so the record carries forward.** Pinning
@@ -756,7 +756,7 @@ the resolved list between `resolve_urls` and `fetch_all`.
 
 ⚠ **The pinned-URL filter gained its one exemption, 2026-09-11.** A line
 declaring `update=never` is dropped above `fetch_all`'s grouping — except the
-URL `fux add` has just written, which gets the single fetch
+URL `foxx add` has just written, which gets the single fetch
 [SR-SOURCES](0116_url-list.md) decision 14 always promised it. The walk is
 otherwise unchanged, and no other caller may populate that set.
 
@@ -767,10 +767,10 @@ committed byte** — `loc` and `id` are addresses, and this walk's output is
 unchanged. Why it is a note rather than a redaction, and why silence was
 rejected, is [SR-PII](0148_pii.md) decision 19b.
 
-**21. `fux ingest` is the ONE verb over the corpus, and `--check` beats
+**21. `foxx ingest` is the ONE verb over the corpus, and `--check` beats
 `--list-skipped`** (Arpit, 2026-09-15; W-177).
 
-`fux update` is deleted and its whole surface lands here — the flag table, the
+`foxx update` is deleted and its whole surface lands here — the flag table, the
 rename of `--all` to `--refetch-all`, the offline `--no-fetch`, and the
 hook/daemon split — all of which is stated once in
 [SR-CLI](0101_cli-surface.md) decision 16 and **not repeated**. What belongs to
@@ -806,7 +806,7 @@ nobody decided and a test could not name.
 consumed as well as the URLs that are being consumed, with what decoders were
 used, what version they were used, and just some kind of information."*
 
-`.fux/runtime/ingest-log.jsonl`, one JSON object per document the run consumed,
+`.foxx/runtime/ingest-log.jsonl`, one JSON object per document the run consumed,
 keys sorted, sorted by `id`. `id` · `kind` · `loc` · `decoder` · `fetcher`
 (URLs only) · `raw_sha` · `raw_bytes` · `wlen` · `outcome` · `run_seq`.
 
@@ -841,7 +841,7 @@ what** — one join away from three files that nobody could make.
   *ingest* did, never what anyone asked, and **it must never grow a query
   field** — the moment a line here names a question, the file becomes something
   [L9](0011_LAW-9-use-record.md) governs. 🔴 **There is a second module called
-  `provenance`** — `fux.query.provenance`, SR-PROVENANCE's answer receipts,
+  `provenance`** — `foxx.query.provenance`, SR-PROVENANCE's answer receipts,
   which *is* L9's. Both docstrings now open by naming the other.
 - **No cap and no rotation.** ~200 B x 10 000 documents is 2 MB; a rotation
   policy is a second thing to be wrong about, and the file is one `rm` from gone.
@@ -856,7 +856,7 @@ true, undocumented, and measured: **3 of the golden seed's 33 identifiers are
 frontmatter-only, and `QCL-IT-ADR-08` was absent from the top 50 at every rung.**
 
 ✅ **BUILT 2026-09-21** — `parse.meta_fields()`, `Decoder.meta_fields`,
-`.fux/config/formats.toml [meta]`, the `meta fields` doctor row, and
+`.foxx/config/formats.toml [meta]`, the `meta fields` doctor row, and
 `tests/ingest/test_meta_fields.py`. Measured in
 [`2026-09-21-frontmatter-reachable`](../work/regression/2026-09-21-frontmatter-reachable/PRE-REGISTRATION.md).
 
@@ -878,7 +878,7 @@ closed `dict[str, str]` — metadata key to index field — resolved in one orde
 
 | | layer | where |
 |---|---|---|
-| 1 | **binding** | `.fux/config/formats.toml [meta]` ([SR-TYPES](0128_types-list.md) decision 13) |
+| 1 | **binding** | `.foxx/config/formats.toml [meta]` ([SR-TYPES](0128_types-list.md) decision 13) |
 | 2 | **claim** | the decoder's `META_FIELDS` ([SR-DECODE](0139_decode.md) decision 20) |
 | 3 | **engine default** | `doc_id` · `id` · `aliases` → `title`; `tags` → `ctx` |
 
@@ -928,15 +928,15 @@ of the open one is that they find out afterwards.
 
 **22. THE COMMITTED REGISTER — one sorted line per document, beside the index**
 (Arpit, 2026-09-20, W-199 D4; **the shape ruled 2026-10-13**, Cowork, W-266 →
-W-279: *"s1 + fux register --json"*). *"A log file should be generated of every
+W-279: *"s1 + foxx register --json"*). *"A log file should be generated of every
 document that is indexed, and because we are maintaining the index we should
 maintain that log file as well — today there is nowhere we document what files
 and URLs were ingested."*
 
-**`.fux/index/REGISTER`**, committed, in this shape and no other:
+**`.foxx/index/REGISTER`**, committed, in this shape and no other:
 
 ```
-# fux.register.v2	rules=5
+# foxx.register.v2	rules=5
 # loc	sha	decoder	[k=v ...]
 CHANGELOG.md	e204170f5723f264be83b66ebdd6a7ee5c1fc9e0	prose
 archive/PLAN-v0.30.md	2e0ef4e71c9f6d31558cf644bbf0da82c0af9b1d	prose	archived=true
@@ -944,18 +944,18 @@ work/regression/2026-08-28-annotator-agreement/evidence/per-query.csv	d8369d3ec0
 https://wiki.example/ops/cold-store	9c1f0b2e7a4d5e6f8091a2b3c4d5e6f708192a3b	html@sha:773b7cb1d9a7be6e	fetch=cdp
 ```
 
-- **Line 1, the format line:** `# fux.register.v2`, then `rules=<extract.RULES_VERSION>`,
+- **Line 1, the format line:** `# foxx.register.v2`, then `rules=<extract.RULES_VERSION>`,
   tab-separated, read by key. `rules=` answers *"did the built-in decoder
   change?"* once, for every bare decoder row, instead of digesting a thousand
-  `prose` rows and churning them all on every fux upgrade. **The rule:** no
-  `@sha:` tail = read by code shipped with fux at that rules version; a `@sha:`
-  tail = read by consumer code in `.fux/decoders/`, at that file's digest
+  `prose` rows and churning them all on every foxx upgrade. **The rule:** no
+  `@sha:` tail = read by code shipped with foxx at that rules version; a `@sha:`
+  tail = read by consumer code in `.foxx/decoders/`, at that file's digest
   (`decoderdigest`, [SR-DECODE](0139_decode.md)).
 - **Line 2, the column header**, kept so a reader knows the spine without the
   module. **Both `#` lines are part of the bytes** (L4).
 - **Three columns, tab-separated:** `loc` · `sha` · `decoder`. Since W-289
   phase 2 a packaged decoder's `decoder` names the distribution that read the
-  document — `pkg:fux-decoder-pdf@4.1.1/pdf@1+limits@1`, the
+  document — `pkg:foxx-decoder-pdf@4.1.1/pdf@1+limits@1`, the
   `decoderdigest` string ([SR-PLUGINS](0165_plugins.md) P12) — and a
   consumer file's is still `<module>@sha:<hex>+…`. **The `pkg:<dist>@<version>/`
   head is this column's and never the reuse key's** (W-289 ruling 1, Arpit
@@ -983,11 +983,11 @@ https://wiki.example/ops/cold-store	9c1f0b2e7a4d5e6f8091a2b3c4d5e6f708192a3b	htm
   (L4, below); anything naming a question, query or reader (L9).
 - **Sorted by `loc`**, trailing newline, **written only when the bytes
   change**, best-effort: a register that can fail an ingest is worse than one
-  a run behind — `fux doctor` reports the second, nothing can report the first.
+  a run behind — `foxx doctor` reports the second, nothing can report the first.
 - **A URL row's `decoder` and `fetch=` come from the committed URL list, never
   from the run.** A networked run knows what fetched each URL and an offline
   run knows nothing; a row that read the run changed bytes with the *kind* of
-  run that wrote it — the v1 defect: an offline `fux ingest` wrote `prose` and
+  run that wrote it — the v1 defect: an offline `foxx ingest` wrote `prose` and
   `-` for every carried URL.
 
 🔴 **Bound by [L4](0006_LAW-4-deterministic.md), and that is what makes it
@@ -1015,7 +1015,7 @@ the prohibition L9 exists for.
 so an older engine survives a newer file. A file whose first line is not the v2
 format line — the v1 header `# loc  kind  sha  decoder  fetcher` (2026-09-20 to
 2026-10-13), or anything else — is **old format**: never read as rows, named by
-`fux doctor` (22c), rewritten by the next `fux ingest`. **The migration is one
+`foxx doctor` (22c), rewritten by the next `foxx ingest`. **The migration is one
 ingest per consumer repository**, *Changed* and not *Breaking*: nothing a
 consumer runs reads the file.
 
@@ -1033,14 +1033,14 @@ JSONL, TOML/YAML, Markdown/CSV, an indented tree, two committed files) are in
 [W-266](../archive/open/W-266-register-structure.md).
 
 [`tests/ingest/test_register.py`](../tests/ingest/test_register.py) asserts two
-consecutive `fux ingest` runs write it once, the shape, the closed key set, the
+consecutive `foxx ingest` runs write it once, the shape, the closed key set, the
 reader's three states and the verb's rows;
 [`tests_e2e/test_register_verb.py`](../tests_e2e/test_register_verb.py) the verb
 and doctor's three states through the real CLI.
 
 **22a. It is not W-200's ledger, and they are not redundant.**
 
-| | `.fux/runtime/ingest-log.jsonl` (W-200) | `.fux/index/REGISTER` (this) |
+| | `.foxx/runtime/ingest-log.jsonl` (W-200) | `.foxx/index/REGISTER` (this) |
 |---|---|---|
 | committed? | **no** — gitignored, derived | **yes** |
 | scope | **one run**, what that run consumed | **the corpus**, what the index holds |
@@ -1052,7 +1052,7 @@ the index.** A run that skipped a document writes it in the ledger and leaves th
 register alone, because the register describes the index and the document is not
 in it.
 
-**22b. `fux doctor` compares the two planes and reports drift.** A document in
+**22b. `foxx doctor` compares the two planes and reports drift.** A document in
 the index with no register line, a register line naming a document the index
 does not hold, **a line whose `sha` is not the record's, or a `rules=` that is
 not this engine's** (since W-279), means **the register was committed from a
@@ -1060,23 +1060,23 @@ different ingest than the index beside it** — the one thing a committed derive
 file can get wrong, and the one thing nobody reads closely enough to catch by
 eye.
 
-**22c. `fux doctor`'s `register` row names three states** (W-279, 2026-10-13),
+**22c. `foxx doctor`'s `register` row names three states** (W-279, 2026-10-13),
 all `warn`, because the register describes the index and does not gate it:
-*missing* — no file: `no REGISTER beside the index - fux ingest writes one`
+*missing* — no file: `no REGISTER beside the index - foxx ingest writes one`
 (⚠ it no longer counts the index's documents, which was a number about the
 wrong thing); *old format* — a file without the v2 format line, named as such
 with the rewrite named; *drift* — 22b. The row's level and subject are
 [SR-DOCTOR](0152_doctor.md)'s register.
 
-**22d. `fux register [--json]` — the machine's view, derived, never committed**
+**22d. `foxx register [--json]` — the machine's view, derived, never committed**
 (Arpit, 2026-10-13). Read-only, offline, no lock, no index write. It prints the
 rows **from the index** — the records, the decoder digest table and the
-committed URL list — through the one function `fux ingest` writes the file
+committed URL list — through the one function `foxx ingest` writes the file
 with (`register.rows_for`), so the file and the verb cannot disagree. The
-default output is the file's bytes exactly, so `fux register | diff -
-.fux/index/REGISTER` is the drift check by hand. `--json` is JSONL, one object
+default output is the file's bytes exactly, so `foxx register | diff -
+.foxx/index/REGISTER` is the drift check by hand. `--json` is JSONL, one object
 per document: `loc`, `sha`, `decoder {name, digest}` (`digest` is `null` for a
-decoder shipped with fux — what `rules` dates), `rules`, then every tail key by
+decoder shipped with foxx — what `rules` dates), `rules`, then every tail key by
 name (`archived: true`, `fetch: "cdp"`). **Why a verb and not a second
 committed file:** the machine's register already exists — it is the index
 record (`loc`, `sha`, `src`, `archived`, `nsec`) — so a committed JSON copy
@@ -1085,7 +1085,7 @@ artifact: it names documents, never a question; it takes no `--since` and no
 reader. The verb's flags, placement and exit codes are
 [SR-CLI](0101_cli-surface.md) decision 18's.
 
-**2026-09-21 — `src/fux/ingest/` moved under this record and nothing it decides
+**2026-09-21 — `src/foxx/ingest/` moved under this record and nothing it decides
 did.**
 
 The `decoder=` half of the pipe touched `sourcelist.py`, `urlsrc.py` and
@@ -1119,36 +1119,36 @@ and `acquired.DEFAULT_MAX_BYTES` are deleted, and `resolve_parallel` no longer
 answers an unconfigured call ([SR-CONFIG](0113_config.md) decisions 7a and 17).
 The Node reader's `sourcesFile` has no fallback path either: it reads `[sources] sources_file`.
 
-**Every decoder cap is in the extract-config digest** ([L12](0014_LAW-12-values-live-in-config.md) decision 9b, W-225 stage 4a, 2026-09-27). `_extract_config_digest` appends `limits.<decoder>.<key>=<value>` for every cap the built-ins read, so an edited cap re-extracts the corpus at the next `fux ingest`; a consumer's extra `[limits]` table changes nothing fux extracts and is left out. `fux ingest` checks every cap before any decoder runs. ⚠ **`fux ingest --check` still compares content shas only** and does not see a changed cap — the same as a changed `tune.toml [index]` today; the digest lives in gitignored runtime, so a fresh clone has none to compare. Open for Arpit (W-225).
+**Every decoder cap is in the extract-config digest** ([L12](0014_LAW-12-values-live-in-config.md) decision 9b, W-225 stage 4a, 2026-09-27). `_extract_config_digest` appends `limits.<decoder>.<key>=<value>` for every cap the built-ins read, so an edited cap re-extracts the corpus at the next `foxx ingest`; a consumer's extra `[limits]` table changes nothing foxx extracts and is left out. `foxx ingest` checks every cap before any decoder runs. ⚠ **`foxx ingest --check` still compares content shas only** and does not see a changed cap — the same as a changed `tune.toml [index]` today; the digest lives in gitignored runtime, so a fresh clone has none to compare. Open for Arpit (W-225).
 
-**The refusal scan's bounds are `.fux/config/refusals.toml [scan]`** ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 4b, 2026-09-27); `refusals.load` returns them on the `RuleSet` the fetch path already passes ([SR-REFUSAL](0146_refusals.md) decision 9a).
+**The refusal scan's bounds are `.foxx/config/refusals.toml [scan]`** ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 4b, 2026-09-27); `refusals.load` returns them on the `RuleSet` the fetch path already passes ([SR-REFUSAL](0146_refusals.md) decision 9a).
 
-**Ingest's parsers hold no numeral** ([L12](0014_LAW-12-values-live-in-config.md) decision 6a, W-225 stage 5a, 2026-09-28): `pii.py`'s checksum tables are `constants.toml [pii.luhn]` and `[pii.verhoeff]`; `fuxignore.py` and `typesfile.py` measure their own tokens (`len("**/")`, named regex groups). Every extracted byte is unchanged.
+**Ingest's parsers hold no numeral** ([L12](0014_LAW-12-values-live-in-config.md) decision 6a, W-225 stage 5a, 2026-09-28): `pii.py`'s checksum tables are `constants.toml [pii.luhn]` and `[pii.verhoeff]`; `foxxignore.py` and `typesfile.py` measure their own tokens (`len("**/")`, named regex groups). Every extracted byte is unchanged.
 
 **Ingest's line formats are read by unpacking, not by index**: `REGISTER`'s five columns, the queue's two-or-three, a link's text and target by named regex groups. A consumer decoder's or fetcher's digest keeps 16 hex digits of its sha256 through `constants.toml [decoders] digest_hex`. REGISTER's bytes are unchanged. ([L12](0014_LAW-12-values-live-in-config.md) decision 6a, W-225 stage 5c, 2026-09-28)
 
-**Two ingest bounds are `fux.toml` keys** ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 5e, 2026-09-28): the cooperative stop is polled every `[maintain] stop_every_docs` documents, and the recency-prior `git log` is bounded by `[index] git_timeout_s` ([SR-CONFIG](0113_config.md) decision 18). The values are unchanged.
+**Two ingest bounds are `foxx.toml` keys** ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 5e, 2026-09-28): the cooperative stop is polled every `[maintain] stop_every_docs` documents, and the recency-prior `git log` is bounded by `[index] git_timeout_s` ([SR-CONFIG](0113_config.md) decision 18). The values are unchanged.
 
-**`run()` requires `refresh_urls` and `full`, `ingest_and_report` requires `refresh_urls`** ([L12](0014_LAW-12-values-live-in-config.md) decision 6a R8, W-225 stage 6, 2026-09-28); every caller — the verbs, the runner, the daemon, `fux setup` — states them. `Ignores.decide`, `typesfile.render` and `_strs` lost their boolean defaults the same way.
+**`run()` requires `refresh_urls` and `full`, `ingest_and_report` requires `refresh_urls`** ([L12](0014_LAW-12-values-live-in-config.md) decision 6a R8, W-225 stage 6, 2026-09-28); every caller — the verbs, the runner, the daemon, `foxx setup` — states them. `Ignores.decide`, `typesfile.render` and `_strs` lost their boolean defaults the same way.
 
 **No decision here moved** ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 7, 2026-09-28). A component this record owns or describes now reads an artefact name or a format value from `constants.toml` that it spelled in code; every value is unchanged. The veto test `tests/test_l12_values_live_in_config.py` now holds the rest of its literals to `tests/l12_allow.toml`.
 
 
-**`.fux/config/identifiers.toml` is an input to extraction** ([SR-IDENTIFIERS](0160_identifiers.md)). Ingest loads it once, passes it to every field's analysis and to anchor text, and stamps its effective digest into every shard header; a record is reused only when the whole expected header matches, so an edited file re-analyses the corpus, and a moved digest re-derives carried `url:` records.
+**`.foxx/config/identifiers.toml` is an input to extraction** ([SR-IDENTIFIERS](0160_identifiers.md)). Ingest loads it once, passes it to every field's analysis and to anchor text, and stamps its effective digest into every shard header; a record is reused only when the whole expected header matches, so an edited file re-analyses the corpus, and a moved digest re-derives carried `url:` records.
 
-**24. The walk never enters a directory a hand-written `.fuxignore` line
+**24. The walk never enters a directory a hand-written `.foxxignore` line
 excludes** (W-244, ruled 2026-10-03 under Arpit's delegation; L11 decision 9).
 Applying exclusions after listing a directory is a read of that directory, and
 it once listed `work/golden/` — the sealed answer key's parent — while the tree
 was LOCKED. So `_candidate_paths` is an `os.walk` that drops a directory from
 descent before listing it whenever `gitdir.ignored_dir` says a hand-written
-`.fuxignore` line ignores it, and records it once as `dir/`. Exclusion has no
-other home: `.fux/sources.yaml` lists includes only ([SR-SOURCES](0116_url-list.md)).
+`.foxxignore` line ignores it, and records it once as `dir/`. Exclusion has no
+other home: `.foxx/sources.yaml` lists includes only ([SR-SOURCES](0116_url-list.md)).
 
 - **What is indexed does not move.** Pruning changes only the skip list
-  ([SR-FUXIGNORE](0144_fuxignore.md) decision 11f), never which files are
+  ([SR-FOXXIGNORE](0144_foxxignore.md) decision 11f), never which files are
   indexed — git's rule already ignores every file beneath an ignored directory.
-- **Only hand-written lines prune.** A fux-written block line is an exact path
+- **Only hand-written lines prune.** A foxx-written block line is an exact path
   a previous run recorded, never a directory pattern somebody meant.
 - `followlinks=False` is `rglob`'s own symlink behaviour.
 - Held by `tests/ingest/test_source_filters.py`: a spy on `os.scandir` proves
@@ -1161,20 +1161,20 @@ other home: `.fux/sources.yaml` lists includes only ([SR-SOURCES](0116_url-list.
 
 **No decision here moved** (W-261, 2026-10-05): the URL branch of `ingest/run.py` moved to `ingest/urlingest.py` (SR-URL-INGEST's) and the source-list readers of `acquire/gitdir.py` to `acquire/sourcesfile.py` (SR-SOURCES's). The walk calls both at the same points, and its output is byte-identical. Node's `ingest/gitdir.mjs` reads the same file through `ingest/sourcelist.mjs`.
 
-**W-274, 2026-10-11 — the section plane is opt-in.** Ingest builds section records only under `fux.toml [index] section_records = true`. A delta run whose committed index was built in the other mode refuses and names `fux ingest --full`. The last run's mode is one more line in `runtime/extract-config-digest`, so the first run after this change re-extracts once. The rule is SR-SECTIONS decision 11's.
+**W-274, 2026-10-11 — the section plane is opt-in.** Ingest builds section records only under `foxx.toml [index] section_records = true`. A delta run whose committed index was built in the other mode refuses and names `foxx ingest --full`. The last run's mode is one more line in `runtime/extract-config-digest`, so the first run after this change re-extracts once. The rule is SR-SECTIONS decision 11's.
 
 
 **W-236 — section records (2026-10-10; built on branch `w236-sections`, unmerged until [its run](../work/regression/2026-10-10-section-records/PRE-REGISTRATION.md) passes).** Ingest hands each record its section records (`_section_records`, hashed through the run's tracker) and `write_index` writes the plane. A **carried** document, `file:` or `url:`, keeps its prior section lines byte for byte, read once per run by `store.read_sections` ([SR-SECTIONS](0161_sections.md) decision 8). A foreign index has none to carry.
 
-**The decoder digest carries the decoder extensions** (W-288, 2026-10-20; [SR-DECODE](0139_decode.md) decision 24). `acquire/decoderdigest.py` now mints `<decoder>@<v>+<ext>@<v>+…`, one `+name@VERSION` for every decoder extension the decoder's `USES` names, in declared order — `docx@2+table@1+ooxml@1+xml@1+zip@1+limits@1`, and `csv@sha:2c37…+table@1+limits@1` for a consumer file. The reuse key, the REGISTER `decoder` column and `fux register --json`'s `decoder` object carry that string as they carried the old one. The rule above still holds, because the tail follows either kind: no `@sha:` means code shipped with fux, and `@sha:` means a `.fux/decoders/` file. ⚠ A consumer row's `--json` `digest` now ends in that tail. The change re-extracts every decoded document once, on the first ingest after the upgrade. `ingest/run.py` imports the limits seam as `fux.decode.ext.limits`, and no other line in it changed.
+**The decoder digest carries the decoder extensions** (W-288, 2026-10-20; [SR-DECODE](0139_decode.md) decision 24). `acquire/decoderdigest.py` now mints `<decoder>@<v>+<ext>@<v>+…`, one `+name@VERSION` for every decoder extension the decoder's `USES` names, in declared order — `docx@2+table@1+ooxml@1+xml@1+zip@1+limits@1`, and `csv@sha:2c37…+table@1+limits@1` for a consumer file. The reuse key, the REGISTER `decoder` column and `foxx register --json`'s `decoder` object carry that string as they carried the old one. The rule above still holds, because the tail follows either kind: no `@sha:` means code shipped with foxx, and `@sha:` means a `.foxx/decoders/` file. ⚠ A consumer row's `--json` `digest` now ends in that tail. The change re-extracts every decoded document once, on the first ingest after the upgrade. `ingest/run.py` imports the limits seam as `foxx.decode.ext.limits`, and no other line in it changed.
 
 **No decision here moved** (W-289, 2026-10-20): under this record's directory claims, `acquire/urlsrc.py` (SR-FETCHER's) resolves a declared fetcher package when the consumer has no file of that name, and `ingest/health.py` (SR-DOCTOR's) gained the `seeded copies removable` row ([SR-PLUGINS](0165_plugins.md) P8, P9).
 
-**W-289 phase 2 (2026-10-20) — ingest reads `.fux/config/plugins.toml`.** Two decisions moved: **4b** (a format no declared package reads is counted on stderr, never written into the skip record) and **22**'s `decoder` column, which carries the `pkg:<dist>@<version>/<module>@<VERSION>` digest for a packaged decoder. The reuse key is that digest **without its `pkg:<dist>@<version>/` head** (W-289 ruling 1, Arpit 2026-10-20) — `<module>@<VERSION>+<ext tail>` — so a lockstep release (SR-PLUGINS P11) re-extracts nothing; only a moved module `VERSION` or extension tail does. 4b's count is unaffected: it reads no digest. `acquire/gitdir.py`'s type filter drops the globs no declared package can read (SR-TYPES decision 1), and `fux ingest` refuses before it reads anything when a declared package is missing or drifted (P4). `acquire/ingestlog.py` reads a digest's module through `decoderdigest.name_of`, so a pre-phase-2 `pdf@1` row and a live `pkg:…/pdf@1` row are one decoder.
+**W-289 phase 2 (2026-10-20) — ingest reads `.foxx/config/plugins.toml`.** Two decisions moved: **4b** (a format no declared package reads is counted on stderr, never written into the skip record) and **22**'s `decoder` column, which carries the `pkg:<dist>@<version>/<module>@<VERSION>` digest for a packaged decoder. The reuse key is that digest **without its `pkg:<dist>@<version>/` head** (W-289 ruling 1, Arpit 2026-10-20) — `<module>@<VERSION>+<ext tail>` — so a lockstep release (SR-PLUGINS P11) re-extracts nothing; only a moved module `VERSION` or extension tail does. 4b's count is unaffected: it reads no digest. `acquire/gitdir.py`'s type filter drops the globs no declared package can read (SR-TYPES decision 1), and `foxx ingest` refuses before it reads anything when a declared package is missing or drifted (P4). `acquire/ingestlog.py` reads a digest's module through `decoderdigest.name_of`, so a pre-phase-2 `pdf@1` row and a live `pkg:…/pdf@1` row are one decoder.
 
-**Another checkout is never indexed (W-307 phase 1, [SR-LAW-16](0018_LAW-16-a-checkout-answers-for-itself.md)).** The walk does not enter a directory that holds a `.git` entry (a clone's directory, a worktree's file), and a `paths:` entry that resolves — through symlinks — into another checkout is skipped with a note on stderr and a `fux doctor` row (`another checkout listed`), so no document is indexed twice and one machine's worktree never reaches a committed index.
+**Another checkout is never indexed (W-307 phase 1, [SR-LAW-16](0018_LAW-16-a-checkout-answers-for-itself.md)).** The walk does not enter a directory that holds a `.git` entry (a clone's directory, a worktree's file), and a `paths:` entry that resolves — through symlinks — into another checkout is skipped with a note on stderr and a `foxx doctor` row (`another checkout listed`), so no document is indexed twice and one machine's worktree never reaches a committed index.
 
-**Documents turned off (W-306, [SR-LAW-15](0017_LAW-15-off-means-off.md)).** An off document is ingested exactly as any other: it is in the index, its sha and terms are recorded, and the committed `REGISTER` keeps its row. The `fux register` verb *shows* the index and leaves it out; turning a document off or on needs no re-ingest. `fux ingest` still takes a path added with `--off` once, so the index holds it.
+**Documents turned off (W-306, [SR-LAW-15](0017_LAW-15-off-means-off.md)).** An off document is ingested exactly as any other: it is in the index, its sha and terms are recorded, and the committed `REGISTER` keeps its row. The `foxx register` verb *shows* the index and leaves it out; turning a document off or on needs no re-ingest. `foxx ingest` still takes a path added with `--off` once, so the index holds it.
 
 ### Consequences
 
@@ -1185,7 +1185,7 @@ other home: `.fux/sources.yaml` lists includes only ([SR-SOURCES](0116_url-list.
 - **Term-hash collision detection is complete only on a full run.** The tracker
   sees the raw terms of documents it extracted; a carried-forward document
   contributes hashes it cannot un-hash, so a cross-document collision involving
-  one of them is not detected on a delta run. `fux ingest --full` is the
+  one of them is not detected on a delta run. `foxx ingest --full` is the
   complete check. This is a real narrowing of a "fails loudly" guarantee and is
   written down rather than hoped about.
 - ✅ **A new extraction rule reaches an unchanged document — FIXED 2026-09-14
@@ -1193,14 +1193,14 @@ other home: `.fux/sources.yaml` lists includes only ([SR-SOURCES](0116_url-list.
   `--full` runs"*, and called that *"the carry-forward's defining property"*.
 
   **It is the defining property for inputs the engine cannot see, and a constant
-  in fux's own tree is not one of those.** `extract.RULES_VERSION` is in the
+  in foxx's own tree is not one of those.** `extract.RULES_VERSION` is in the
   reuse key — folded into `extract-config-digest` beside the two `[index]` caps,
   because the three move together and for the same reason: something that decides
   what extraction produces changed, so every document must be re-extracted.
 
   ⚠ **Corpus-wide, unlike the decoder digests, and the asymmetry is deliberate.**
   A decoder is bound to an extension, so the documents it read are identifiable.
-  These rules run on every document fux extracts, so there is no smaller set to
+  These rules run on every document foxx extracts, so there is no smaller set to
   invalidate — which is exactly why it is a constant somebody bumps rather than
   a sha of the module, whose every whitespace edit would charge a full
   re-extraction. `tests/ingest/test_extract_rules_version.py` fails a changed
@@ -1212,7 +1212,7 @@ other home: `.fux/sources.yaml` lists includes only ([SR-SOURCES](0116_url-list.
   source tree and outside the committed inputs. A library upgrade under a
   decoder, a locale, a Python version. Those have no digest and are not getting
   one; `--full` is still the complete answer.
-- ✅ **A `url:` record is re-extracted from `.fux/acquired/` — NEW 2026-09-14
+- ✅ **A `url:` record is re-extracted from `.foxx/acquired/` — NEW 2026-09-14
   (W-166).** A policy change (PII, decoder or extraction rule) re-derives every
   `url:` record whose bytes are retained, **offline**, through the one
   `parse -> redact -> extract` path. Previously a `url:` record carried forward
@@ -1221,10 +1221,10 @@ other home: `.fux/sources.yaml` lists includes only ([SR-SOURCES](0116_url-list.
   *"the data needed to honour a new rule is present and unused."*
 
   ⚠ **A URL with no retained blob is STRANDED, never dropped.** Its record is
-  left exactly as it is and named by `fux doctor`'s `url redaction current` row.
+  left exactly as it is and named by `foxx doctor`'s `url redaction current` row.
   Deleting a document because a policy changed is the one thing a redaction
   change must not do.
-- **`fux ingest --stop` and the runner takeover change nothing about what a run
+- **`foxx ingest --stop` and the runner takeover change nothing about what a run
   computes.** Delta-ness is decided by comparing content shas (decision 1b),
   **never by reading the dirty list** — the list is advisory, and a run that
   trusted it would make it a second source of truth about what changed, turning
@@ -1242,27 +1242,27 @@ other home: `.fux/sources.yaml` lists includes only ([SR-SOURCES](0116_url-list.
   path and a wall clock has no business on it. `write` is a bookend around
   `write_index` rather than a live count, because that function offers no
   per-shard hook and interpolating one would be a clock in disguise.
-- ⚠ **`fux ingest` now writes a committed file that is also its own input.**
-  `.fux/.fuxignore` is read by the walk and written by the run, so a run reads
+- ⚠ **`foxx ingest` now writes a committed file that is also its own input.**
+  `.foxx/.foxxignore` is read by the walk and written by the run, so a run reads
   what the previous run wrote. It converges after one run and is byte-stable
   after that; what is given up is the weaker property that the file's content is
   independent of history. The full trade is
-  [SR-FUXIGNORE](0144_fuxignore.md) decision 11.
+  [SR-FOXXIGNORE](0144_foxxignore.md) decision 11.
 - ⚠ **A new skip dirties the working tree**, including on the hook path. That
   is correct for a committed record, and an unchanged result writes nothing at
   all, so steady state leaves `git status` quiet — but *"re-ingest is safe to
-  run on a hook"* now means *"and it may stage a `.fuxignore` line"*.
+  run on a hook"* now means *"and it may stage a `.foxxignore` line"*.
 - ⚠ **A URL skip is no longer recorded anywhere and prints every networked
   run.** W-88's report-once promise covers files only. Stated rather than
   worked around; see decision 4.
 - **The summary line grew a field, and anything scraping it must be re-read.**
   `N skipped` became `N not indexed, M skipped` (decision 15). Nothing in this
   repo parses that line — checked — but it is stdout, and stdout is API.
-  `--list-skipped` and `.fux/runtime/skipped` are deliberately *not* part of
+  `--list-skipped` and `.foxx/runtime/skipped` are deliberately *not* part of
   the change, so a script that wanted the machine-readable list already had a
   stable one and still does.
 - **A `not indexed` count of zero is now a meaningful statement** — every
-  omission from the index was a file fux could not read, which is worth
+  omission from the index was a file foxx could not read, which is worth
   knowing and was previously unsayable.
 - ✅ **`0 shards written` can accompany a deletion**, since removing a shard is
   not a write. **Fixed 2026-09-14 (W-165 fix 3): the summary counts deletions.**
@@ -1284,19 +1284,19 @@ other home: `.fux/sources.yaml` lists includes only ([SR-SOURCES](0116_url-list.
   one.
 - **Re-ingest is safe to run on a hook**, which is what the maintenance plane
   depends on.
-- **`fux remove` became possible.** Decision 9 is its precondition: a verb that
+- **`foxx remove` became possible.** Decision 9 is its precondition: a verb that
   deletes a document could not otherwise do so without the network, which is the
   wrong shape for a deletion.
 - **The graph plane can no longer be handed a dangling edge by ingest**
   (decision 10). [SR-GRAPH](0126_graph.md)'s `edges_from_records` lifts edges
   with no validation on the strength of that, which was true only for
   re-resolved records before.
-- **An offline run reads the `urls:` of `.fux/sources.yaml`** — but only in a
+- **An offline run reads the `urls:` of `.foxx/sources.yaml`** — but only in a
   repo that actually holds `url:` records.
 - ⚠ **RETIRED 2026-09-20 (W-194).** This consequence read: *a `hashed` URL
   record writes a second thing before it is eligible to commit* — the
   fresh-fetch loop held the bytes, so it also wrote the extracted title to
-  `.fux/runtime/display-cache/` keyed by `sha`, and a carried-forward hashed
+  `.foxx/runtime/display-cache/` keyed by `sha`, and a carried-forward hashed
   record whose cache had gone cold was refused by `store/writer.py`. **The
   cache, the refusal and the record shape are all deleted**, so ingest writes
   one thing per document again.
@@ -1324,12 +1324,12 @@ other home: `.fux/sources.yaml` lists includes only ([SR-SOURCES](0116_url-list.
 - **Drop unindexable files silently.** Rejected: a citation target outside
   configured sources looked exactly like a ranking bug. Unreported absence is
   the expensive kind.
-- **Keep the already-reported set in `.fux/runtime/skipped`.** Rejected on
+- **Keep the already-reported set in `.foxx/runtime/skipped`.** Rejected on
   Arpit's ruling (2026-08-27): a derived, gitignored list is invisible to
   review, does not survive a clone, and put the answer to *"why is this file not
   in my index"* somewhere other than the file named after that question. The
   cost — the record now decides, and so freezes — is carried in
-  [SR-FUXIGNORE](0144_fuxignore.md) decision 11 and made loud by 11a.
+  [SR-FOXXIGNORE](0144_foxxignore.md) decision 11 and made loud by 11a.
 - **Print every skip on every run.** Rejected under decision 4, from the same
   premise: the wall nobody reads is the silence this record refuses, reached
   from the other side.
@@ -1339,7 +1339,7 @@ other home: `.fux/sources.yaml` lists includes only ([SR-SOURCES](0116_url-list.
 
 ⚠ **A completed run now writes one more derived file, and it decides nothing**
 (W-101, 2026-09-05). `run()` records per-rule redaction counts to
-`.fux/runtime/pii-counts.json` — the decision, the two-dictionary shape and the
+`.foxx/runtime/pii-counts.json` — the decision, the two-dictionary shape and the
 reason it is replaced rather than accumulated are
 [SR-PII](0148_pii.md) decision 15, which owns redaction. **Two properties this
 record cares about:** it is written **after** the last stop point, so a run that
@@ -1349,11 +1349,11 @@ policy input to what gets indexed.
 
 ### Reference (required)
 
-- The orchestration — [`src/fux/ingest/run.py`](../src/fux/ingest/run.py)
+- The orchestration — [`src/foxx/ingest/run.py`](../src/foxx/ingest/run.py)
   (its module docstring states the incremental rule); the walk —
-  [`gitdir.py`](../src/fux/acquire/gitdir.py); edges —
-  [`edges.py`](../src/fux/ingest/edges.py); the declared record shape —
-  [`schemas/index-record.schema.json`](../src/fux/schemas/index-record.schema.json).
+  [`gitdir.py`](../src/foxx/acquire/gitdir.py); edges —
+  [`edges.py`](../src/foxx/ingest/edges.py); the declared record shape —
+  [`schemas/index-record.schema.json`](../src/foxx/schemas/index-record.schema.json).
 - Determinism, change and deletion, captured —
   [`work/regression/2026-08-18-ingest-and-index/`](../work/regression/2026-08-18-ingest-and-index/report.md) §4.
 - The write-if-identical guarantee —
@@ -1362,13 +1362,13 @@ policy input to what gets indexed.
   [`work/regression/2026-08-20-ingest-cost-profile/`](../work/regression/2026-08-20-ingest-cost-profile/report.md).
 - **The classification and the two counts (decision 15)** — the skip classes,
   `partition` and `would_index` in
-  [`gitdir.py`](../src/fux/acquire/gitdir.py); the record and the printed
-  wording in [`skipnotice.py`](../src/fux/ingest/skipnotice.py); the blocks
-  themselves in [`fuxignore.py`](../src/fux/acquire/fuxignore.py); the summary
-  in [`ingest/__init__.py`](../src/fux/ingest/__init__.py). Behaviour pinned
+  [`gitdir.py`](../src/foxx/acquire/gitdir.py); the record and the printed
+  wording in [`skipnotice.py`](../src/foxx/ingest/skipnotice.py); the blocks
+  themselves in [`foxxignore.py`](../src/foxx/acquire/foxxignore.py); the summary
+  in [`ingest/__init__.py`](../src/foxx/ingest/__init__.py). Behaviour pinned
   by [`tests/ingest/test_gitdir.py`](../tests/ingest/test_gitdir.py),
   [`tests/ingest/test_skipnotice.py`](../tests/ingest/test_skipnotice.py) and
-  [`tests/ingest/test_fuxignore.py`](../tests/ingest/test_fuxignore.py).
+  [`tests/ingest/test_foxxignore.py`](../tests/ingest/test_foxxignore.py).
 - Prior art for separating *"we chose not to"* from *"we could not"* in build
   output — GCC's `-Wunused` family is a warning you may silence by writing a
   line, while a hard error is not; and `git status` reports ignored paths only
@@ -1390,7 +1390,7 @@ cost on Windows, is stated once in
 
 ### Veto condition
 
-**Reopen this decision if** the committed `.fux/.fuxignore` stops converging —
+**Reopen this decision if** the committed `.foxx/.foxxignore` stops converging —
 a second run on an unchanged corpus that rewrites it is a committed file
 churning on every commit, which is the property decision 2 exists to protect —
 or if a delta run stops being byte-identical to `--full`,
@@ -1404,39 +1404,39 @@ where the skip is made, and a `reason ==` or `reason.startswith(` outside
 
 ```bash
 # 1. determinism still holds — this is the property everything else rests on
-sha1sum .fux/index/*.jsonl > /tmp/a && fux ingest >/dev/null \
-  && sha1sum .fux/index/*.jsonl > /tmp/b && diff /tmp/a /tmp/b && echo OK
+sha1sum .foxx/index/*.jsonl > /tmp/a && foxx ingest >/dev/null \
+  && sha1sum .foxx/index/*.jsonl > /tmp/b && diff /tmp/a /tmp/b && echo OK
 
 # 2. an unchanged run still writes nothing
-fux ingest | grep -o '[0-9]* shards written'
+foxx ingest | grep -o '[0-9]* shards written'
 # expect: 0 shards written
 
 # 3. a delta run and a --full run agree, byte for byte
-fux ingest --full >/dev/null && sha1sum .fux/index/*.jsonl > /tmp/f \
-  && fux ingest >/dev/null && sha1sum .fux/index/*.jsonl > /tmp/d \
+foxx ingest --full >/dev/null && sha1sum .foxx/index/*.jsonl > /tmp/f \
+  && foxx ingest >/dev/null && sha1sum .foxx/index/*.jsonl > /tmp/d \
   && diff /tmp/f /tmp/d && echo IDENTICAL
 
 # 4. the carried set is still declared, not hand-written
-grep -n 'EXTRACTED_FIELDS' src/fux/ingest/run.py
+grep -n 'EXTRACTED_FIELDS' src/foxx/ingest/run.py
 # expect: one assignment, reading store.recordschema.carried_fields()
 
 # 5. no skip CLASS is derived from a reason string (decision 15)
-grep -rn 'reason ==\|reason.startswith\|reason.lower()' src/fux/
+grep -rn 'reason ==\|reason.startswith\|reason.lower()' src/foxx/
 # expect EXACTLY ONE hit: sources.py's `reason == "not an indexed file type"`,
-# which tailors one message for `fux add` and assigns no class. A second hit,
+# which tailors one message for `foxx add` and assigns no class. A second hit,
 # or any hit that sets `kind`, is this decision's property already broken.
 
 # 6. the machine-readable list is still `path: reason`, sorted, unprefixed
-fux ingest --list-skipped | head -3
+foxx ingest --list-skipped | head -3
 # expect: `<path>: <reason>` lines in path order, no `skip` / `not indexed` word
 
 # 7. the record converges: a second run leaves the committed file untouched
-fux ingest >/dev/null && sha1sum .fux/.fuxignore > /tmp/i1 \
-  && fux ingest >/dev/null && sha1sum .fux/.fuxignore > /tmp/i2 \
+foxx ingest >/dev/null && sha1sum .foxx/.foxxignore > /tmp/i1 \
+  && foxx ingest >/dev/null && sha1sum .foxx/.foxxignore > /tmp/i2 \
   && diff /tmp/i1 /tmp/i2 && echo STABLE
 
 # 8. the old runtime file is gone and stays gone (decision 11e)
-test ! -e .fux/runtime/skipped && echo OK
+test ! -e .foxx/runtime/skipped && echo OK
 ```
 
 ---
@@ -1449,7 +1449,7 @@ document is never listed here — the body may name one, but archive is not
 evidence.*
 
 **Records** — [SR-LAWS](0001_LAWS.md) · [SR-CLI](0101_cli-surface.md) ·
-[SR-DOTFUX](0102_fux-directory.md) · [SR-ASK](0103_ask.md) ·
+[SR-DOTFOXX](0102_foxx-directory.md) · [SR-ASK](0103_ask.md) ·
 [SR-URL-INGEST](0107_url-ingest.md) ·
 [SR-INDEX-LIFECYCLE](0108_index-lifecycle.md) ·
 [SR-RECORD](0109_index-record.md) · [SR-EXTRACTED](0115_extracted-mode.md) ·
@@ -1460,12 +1460,12 @@ evidence.*
 
 **Code**
 
-- [`src/fux/ingest/edges.py`](../src/fux/ingest/edges.py)
-- [`src/fux/acquire/gitdir.py`](../src/fux/acquire/gitdir.py)
-- [`src/fux/ingest/run.py`](../src/fux/ingest/run.py)
-- [`src/fux/ingest/skipnotice.py`](../src/fux/ingest/skipnotice.py)
-- [`src/fux/store/recordschema.py`](../src/fux/store/recordschema.py)
-- `src/fux/store/displaycache.py` — **DELETED 2026-09-20 (W-194)**, named rather than linked
+- [`src/foxx/ingest/edges.py`](../src/foxx/ingest/edges.py)
+- [`src/foxx/acquire/gitdir.py`](../src/foxx/acquire/gitdir.py)
+- [`src/foxx/ingest/run.py`](../src/foxx/ingest/run.py)
+- [`src/foxx/ingest/skipnotice.py`](../src/foxx/ingest/skipnotice.py)
+- [`src/foxx/store/recordschema.py`](../src/foxx/store/recordschema.py)
+- `src/foxx/store/displaycache.py` — **DELETED 2026-09-20 (W-194)**, named rather than linked
 - [`tests/ingest/test_delta.py`](../tests/ingest/test_delta.py)
 - [`tests/ingest/test_skipnotice.py`](../tests/ingest/test_skipnotice.py)
 

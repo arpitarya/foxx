@@ -2,7 +2,7 @@
 """Show what a PII rule would remove from your corpus, BEFORE you commit to it.
 
 Redaction is irreversible in the index, and the dangerous failure is not a
-broken regex -- `fux doctor` catches those. It is a rule that is well-formed
+broken regex -- `foxx doctor` catches those. It is a rule that is well-formed
 and **too broad**: it removes real vocabulary, documents stop being findable by
 the words that would have found them, and nothing anywhere looks wrong.
 
@@ -27,19 +27,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
-from fux.errors import FuxError  # noqa: E402
-from fux.acquire import pii  # noqa: E402
+from foxx.errors import FoxxError  # noqa: E402
+from foxx.acquire import pii  # noqa: E402
 
 
 def _documents(root: Path):
     """Every indexed document's text, `file:` and `url:` alike.
 
     Reads through `enrich._document_text`, which is the one function that
-    already knows a `url:` document lives in `.fux/acquired/`. A second reader
+    already knows a `url:` document lives in `.foxx/acquired/`. A second reader
     here would drift from it.
     """
-    from fux import store as store_mod
-    from fux.enrich import _document_text
+    from foxx import store as store_mod
+    from foxx.enrich import _document_text
 
     for record in store_mod.read_index(root).values():
         text = _document_text(root, record)
@@ -58,7 +58,7 @@ def main(argv: list[str]) -> int:
 
     try:
         rules = pii.load(args.root)
-    except FuxError as exc:
+    except FoxxError as exc:
         print(f"pii rules: {exc}", file=sys.stderr)
         return 2
     if args.rule:
@@ -67,7 +67,7 @@ def main(argv: list[str]) -> int:
             print(f"no rule named {args.rule!r}", file=sys.stderr)
             return 2
     if not rules:
-        print("no rules in .fux/pii.toml — nothing to probe")
+        print("no rules in .foxx/pii.toml — nothing to probe")
         return 0
 
     counts: Counter[str] = Counter()

@@ -8,19 +8,19 @@ status: accepted
 date: 2026-09-06
 amended: 2026-10-20
 feature: tabular documents — row granularity, the admitted-row limit, the one table emitter, and what a table citation is
-owns: [packages/fux-decoder-sheet@4c1bc8c2c318, src/fux/decode/ext/limits.py@bd723211d9b8, packages/fux-extension-table@f5328232ff9c]
+owns: [packages/foxx-decoder-sheet@bdfc27c13d58, src/foxx/decode/ext/limits.py@c72471a43e0b, packages/foxx-extension-table@0584ffc60a58]
 laws: [L2, L3, L4]
 timestamp: 2026-09-06T00:00:00Z
-content_sha: 648782f2ab11d2b3991a1e6a0df419ff57eec4b96a88bad45e2294a96f6e37b7
+content_sha: 969ef62a08ee16717e24eb05a501e11cc7f0f53bcd9cb233e1ab612a9663e091
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
 
 **Owns** — the components this record decides:
 
-- [`packages/fux-decoder-sheet/`](../packages/fux-decoder-sheet) · dir
-- [`packages/fux-extension-table/`](../packages/fux-extension-table) · dir
-- [`src/fux/decode/ext/limits.py`](../src/fux/decode/ext/limits.py) · file
+- [`packages/foxx-decoder-sheet/`](../packages/foxx-decoder-sheet) · dir
+- [`packages/foxx-extension-table/`](../packages/foxx-extension-table) · dir
+- [`src/foxx/decode/ext/limits.py`](../src/foxx/decode/ext/limits.py) · file
 
 <!-- COMPONENTS-END -->
 
@@ -33,12 +33,12 @@ does not depend on row 40**. So every instinct the engine had about splitting
 documents was wrong here, twice over, and both errors were invisible until
 someone went looking with a harness.
 
-**The first error was how much of a table fux read at all.** `MAX_ROWS = 500`
+**The first error was how much of a table foxx read at all.** `MAX_ROWS = 500`
 was hard-coded in `csv.py` and again in `xlsx.py`. A 754-row file decoded to
 500 rows: a fact in row 600 was **not decoded, not indexed, and not citable in
 any configuration**, and the only trace was a `*(table truncated)*` line that
 nobody diffs. It is now `max_table_rows`, default **20 000** — in
-`.fux/config/tune.toml [index]` since 2026-09-11 (it began in `fux.toml [decode]`).
+`.foxx/config/tune.toml [index]` since 2026-09-11 (it began in `foxx.toml [decode]`).
 
 **The second was how a table was cited.** The chunker split on headings and
 blank lines; a table has neither, so a whole sheet arrived as one passage. A
@@ -82,23 +82,23 @@ names is a citation nobody can read.
   carries the section — the sheet name, for `.xlsx` — and losing that costs
   more than the duplication does.
 
-**3. `max_table_rows`, default 20 000, counting DATA rows** — `.fux/config/tune.toml
+**3. `max_table_rows`, default 20 000, counting DATA rows** — `.foxx/config/tune.toml
 [index] max_table_rows` since 2026-09-11. The
 header is always kept and never counted: a consumer who writes 20 000 means
 twenty thousand records. Per **sheet** for `.xlsx`, because a sheet is the
 document's own division and truncating the fifth because the first four were
 long would be arbitrary.
 
-**4. ⚠ REVERSED 2026-09-11 (Arpit): it lives in `.fux/config/tune.toml [index]`, not
-`fux.toml [decode]`.** As shipped, this decision said a row limit changes what is
+**4. ⚠ REVERSED 2026-09-11 (Arpit): it lives in `.foxx/config/tune.toml [index]`, not
+`foxx.toml [decode]`.** As shipped, this decision said a row limit changes what is
 **indexed**, so it could not be a tunable ([SR-TUNE](0135_tuning.md) decision 7)
-and belonged in `fux.toml`. It also added a **fourth** top-level table to
-`fux.toml`, which is [SR-CONFIG](0113_config.md)'s veto, unnoticed for five
+and belonged in `foxx.toml`. It also added a **fourth** top-level table to
+`foxx.toml`, which is [SR-CONFIG](0113_config.md)'s veto, unnoticed for five
 days. Arpit moved it beside `max_phrases` into tune.toml's `[index]` — the
 declared exception to SR-TUNE's boundary rule, SR-TUNE decision 13. What
 survives unchanged: it still changes what is indexed, the file is still
 committed, and L4 still reads `same sources + same committed [index] -> same
-index`. `fux.toml [decode]` is now refused by name.
+index`. `foxx.toml [decode]` is now refused by name.
 
 **4a. A changed limit now reaches an unchanged table.** 🔴 **From 2026-09-06 to
 2026-09-11 it did not:** delta ingest reuses extraction keyed on a document's
@@ -122,10 +122,10 @@ only appears under concurrency is the worst kind of defect to leave behind.
 
 **6. A malformed `[index]` does not fail the decode.** `max_table_rows()`
 falls back to the default rather than raising: a decoder runs inside a walk over
-thousands of documents, and `fux ingest` reads `tune.index_limits()` loudly
+thousands of documents, and `foxx ingest` reads `tune.index_limits()` loudly
 before any decoder runs, so a bad value has already stopped the run. Turning one
 bad line into an unreadable corpus is a worse failure than an ignored setting —
-and this is the ONE place that rule applies. (Written for `fux.toml`; the
+and this is the ONE place that rule applies. (Written for `foxx.toml`; the
 reader moved on 2026-09-11 and the rule did not.)
 
 **7. A BLANK ROW DOES NOT SPEND THE ROW BUDGET, and an `.xlsx` says when it
@@ -145,12 +145,12 @@ one of them right: the divergence was the defect.
 ✅ **The two-file story is closed** (W-287 stage A, 2026-10-19; W-288,
 2026-10-20). Both rules — blank rows spend nothing, and the two notices — now
 live ONCE, in the table decoder extension — `decode/ext/table.py` until
-W-289 phase 2, `fux_extension_table.table` in the `fux-extension-table` package
+W-289 phase 2, `foxx_extension_table.table` in the `foxx-extension-table` package
 since — which `csv`, `xlsx`, `html` and `docx` all feed (decision 8). `_ooxml.table_markdown` and
 every other emitter are gone, so the two copies can no longer disagree. A fix
 to that module bumps `constants.toml [extensions.table] version`, and that
 version is in the reuse key of every decoder that uses it, so the fix reaches
-an existing corpus on the next plain `fux ingest`
+an existing corpus on the next plain `foxx ingest`
 ([SR-DECODE](0139_decode.md) decision 24).
 
 ⚠ **And `xlsx.py` emitted no truncation notice at all.** The `*(table
@@ -171,17 +171,17 @@ indexed text a moving target for no benefit.
 
 **Where this record's fixed values live — [L12](0014_LAW-12-values-live-in-config.md), W-225, 2026-09-27.**
 Each name below keeps its spelling in code and holds no literal: it is read from
-[`src/fux/constants.toml`](../src/fux/constants.toml), and a missing key stops the
+[`src/foxx/constants.toml`](../src/foxx/constants.toml), and a missing key stops the
 process naming it ([SR-CONSTANTS](0159_constants.md)). **The values are unchanged** —
 this moved where they are written, not what they are.
 
-- `packages/fux-decoder-sheet/src/fux_decoder_sheet/csv.py` (`src/fux/decode/csv.py` until W-289 phase 2) — `VERSION` ← `[decoders.csv] version`, `EXTENSIONS` ← `[decoders.csv] extensions`
-- `packages/fux-decoder-sheet/src/fux_decoder_sheet/xlsx.py` (`src/fux/decode/xlsx.py` until W-289 phase 2) — `VERSION` ← `[decoders.xlsx] version`, `EXTENSIONS` ← `[decoders.xlsx] extensions`, `_SHARED` / `_SHEETS` / `_WORKBOOK` ← `[decoders.xlsx.format] shared` / `sheets` / `workbook` ([L12](0014_LAW-12-values-live-in-config.md) decision 6b, R13, 2026-09-28); `_STYLES`, `_DATE_IDS` / `_TIME_IDS` / `_DATETIME_IDS`, the three epochs, `_PHANTOM_LEAP_DAY` and `_SECONDS_PER_DAY` ← `[decoders.xlsx.format] styles` / `date_formats` / `time_formats` / `datetime_formats` / `epoch_1900` / `epoch_1900_early` / `epoch_1904` / `phantom_leap_day` / `seconds_per_day` (W-287, 2026-10-19)
+- `packages/foxx-decoder-sheet/src/foxx_decoder_sheet/csv.py` (`src/foxx/decode/csv.py` until W-289 phase 2) — `VERSION` ← `[decoders.csv] version`, `EXTENSIONS` ← `[decoders.csv] extensions`
+- `packages/foxx-decoder-sheet/src/foxx_decoder_sheet/xlsx.py` (`src/foxx/decode/xlsx.py` until W-289 phase 2) — `VERSION` ← `[decoders.xlsx] version`, `EXTENSIONS` ← `[decoders.xlsx] extensions`, `_SHARED` / `_SHEETS` / `_WORKBOOK` ← `[decoders.xlsx.format] shared` / `sheets` / `workbook` ([L12](0014_LAW-12-values-live-in-config.md) decision 6b, R13, 2026-09-28); `_STYLES`, `_DATE_IDS` / `_TIME_IDS` / `_DATETIME_IDS`, the three epochs, `_PHANTOM_LEAP_DAY` and `_SECONDS_PER_DAY` ← `[decoders.xlsx.format] styles` / `date_formats` / `time_formats` / `datetime_formats` / `epoch_1900` / `epoch_1900_early` / `epoch_1904` / `phantom_leap_day` / `seconds_per_day` (W-287, 2026-10-19)
 
 <!-- L12-VALUES-END -->
 
 **8. Every value sits under its TRUE column name** (W-287 stage A, 2026-10-19).
-Every rule below lives ONCE, in the table decoder extension (`fux_extension_table.table` since W-289 phase 2; `decode/ext/table.py` before), which all four table
+Every rule below lives ONCE, in the table decoder extension (`foxx_extension_table.table` since W-289 phase 2; `decode/ext/table.py` before), which all four table
 formats feed ([SR-DECODE](0139_decode.md) decision 23); the bullets say what
 each rule is.
 
@@ -200,7 +200,7 @@ each rule is.
   the sheet holds a row for.
 - **The header is the first row whose source-filled cells reach
   `[limits.<decoder>] header_fill_percent` of the table's width**
-  (`.fux/config/formats.toml`, shipped `60`, for `xlsx` and for an HTML table with no
+  (`.foxx/config/formats.toml`, shipped `60`, for `xlsx` and for an HTML table with no
   `<th>`; `decode/ext/table.py::_header_index`). Rows above it — a title banner — are prose under
   the sheet heading, so their words are no one's column name. *Filled in the
   source*: a merged banner fills one cell, not five. At `1` the first row is the
@@ -290,7 +290,7 @@ cannot do the work. The correct row outranks the next-best in **42/48
   W-166, [SR-DECODE](0139_decode.md) decision 11a). A change to how a table
   becomes text — the cell cap, the truncation notice, the separator sniff — moves
   no document's bytes, so before this it reached an existing corpus only on
-  `fux ingest --full`. **Bump `VERSION` in the same change**, and the next ingest
+  `foxx ingest --full`. **Bump `VERSION` in the same change**, and the next ingest
   re-extracts the `.csv`/`.tsv` or `.xlsx`/`.xlsm` documents and nothing else.
 
   ⚠ **A decoder's blast radius is every extension it claims**, not the one in
@@ -311,7 +311,7 @@ cannot do the work. The correct row outranks the next-best in **42/48
   seconds per document per query; a multi-document `ask --refer` multiplies
   it. **Ruled by Arpit
   2026-09-06** over the alternative of degrading to bands past a threshold.
-  `.fux/config/tune.toml [index] max_table_rows` is the lever a consumer with big
+  `.foxx/config/tune.toml [index] max_table_rows` is the lever a consumer with big
   sheets turns — and, unlike every other tune.toml key, turning it re-extracts.
   Latency is Linux x86_64 and not comparable across machines (TEST-PLAN §2).
 
@@ -344,15 +344,15 @@ cannot do the work. The correct row outranks the next-best in **42/48
 ```bash
 # the limit is data rows, header always kept
 python -c "
-from fux.decode import decode
+from foxx.decode import decode
 rows = b'col\n' + b''.join(b'value %d\n' % i for i in range(50))
 print(decode(rows, 'a.csv', __import__('pathlib').Path('.')).count(chr(10) + '| value '))"
-# expect: 50 with the default; the configured number when .fux/config/tune.toml [index] sets one
+# expect: 50 with the default; the configured number when .foxx/config/tune.toml [index] sets one
 
 # one passage per row
 python -c "
-from fux.decode import decode
-from fux.text.chunk import chunk
+from foxx.decode import decode
+from foxx.text.chunk import chunk
 md = decode(b'a,b\n1,2\n3,4\n5,6\n', 'x.csv')
 print(len(chunk(md)))"
 # expect: 3
@@ -376,7 +376,7 @@ constant.
 ⚠ **Both of these said `3.7 s` until 2026-09-11, while the table in §1 above
 said `~2.6 s`.** 3.7 s was a single unrepeated observation; the table's figure
 is the median of three repeats (2 498 / 2 596 / 2 780 ms) and was corrected on
-2026-09-06 in `fux.toml`, `setup.py` and `_chunk.py` — **and missed here, in
+2026-09-06 in `foxx.toml`, `setup.py` and `_chunk.py` — **and missed here, in
 the veto condition, which is the one place a wrong number changes what somebody
 does.** Found by re-reading the record rather than by any check.
 
@@ -398,7 +398,7 @@ does.** Found by re-reading the record rather than by any check.
   <https://www.trychroma.com/research/evaluating-chunking>
 
   🔴 **This does NOT discharge the veto condition above.** It is a different
-  corpus, and its retrieval is embedding-based where fux's is lexical BM25F, so
+  corpus, and its retrieval is embedding-based where foxx's is lexical BM25F, so
   it agrees about the *direction* and predicts nothing about the magnitudes
   here. The bar stays what it was: per-row beating an 11-row band on a `blind`
   run. **An outside paper agreeing with an `informed` run does not make it a

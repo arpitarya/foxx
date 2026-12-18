@@ -1,5 +1,5 @@
 /** The reference scan — the DEFAULT path, and the one a bug report reproduces
- *  against. Twin of `src/fux/query/scan.py`.
+ *  against. Twin of `src/foxx/query/scan.py`.
  *
  * Every line in the corpus is touched; only a line whose raw bytes contain a
  * query hash is parsed. `flen` is read by regex from the bytes on every line,

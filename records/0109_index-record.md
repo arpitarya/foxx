@@ -7,24 +7,24 @@ description: What every property of a committed JSONL record is for, why it is i
 status: accepted
 date: 2026-08-18
 amended: 2026-10-25
-feature: the committed record schema — `fux.index.v2`
-owns: [src/fux/schemas/index-record.schema.json@58adc06eb3c2]
+feature: the committed record schema — `foxx.index.v2`
+owns: [src/foxx/schemas/index-record.schema.json@045ec2e2b28b]
 laws: [L3, L4, ex-L5, L6]
 timestamp: 2026-08-18T00:00:00Z
-content_sha: 1fd73134d998036c53d3d3781f7a9e922523900e0de1d4b3661167f4628f563b
+content_sha: d0e96a35b294a118e368ae95be8f9395f94fb41f6c99b677a6adc9fc35c9df60
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
 
 **Owns** — the components this record decides:
 
-- [`src/fux/schemas/index-record.schema.json`](../src/fux/schemas/index-record.schema.json) · file
+- [`src/foxx/schemas/index-record.schema.json`](../src/foxx/schemas/index-record.schema.json) · file
 
 **Describes** — reaches into, does not own:
 
-- [`src/fux/store/canonical.py`](../src/fux/store/canonical.py) · owned by [SR-INDEX-LIFECYCLE](0108_index-lifecycle.md)
-- [`src/fux/store/format.py`](../src/fux/store/format.py) · owned by [SR-INDEX-LIFECYCLE](0108_index-lifecycle.md)
-- [`src/fux/store/writer.py`](../src/fux/store/writer.py) · owned by [SR-INDEX-LIFECYCLE](0108_index-lifecycle.md)
+- [`src/foxx/store/canonical.py`](../src/foxx/store/canonical.py) · owned by [SR-INDEX-LIFECYCLE](0108_index-lifecycle.md)
+- [`src/foxx/store/format.py`](../src/foxx/store/format.py) · owned by [SR-INDEX-LIFECYCLE](0108_index-lifecycle.md)
+- [`src/foxx/store/writer.py`](../src/foxx/store/writer.py) · owned by [SR-INDEX-LIFECYCLE](0108_index-lifecycle.md)
 
 <!-- COMPONENTS-END -->
 
@@ -36,7 +36,7 @@ A shard file is JSONL. Its **first line is a header** pinning the schema and
 the analyzer; **every line after it is one document**. ⚠ **The two version
 strings in this record were stale until 2026-09-22** — `_format` read `v2`
 while the engine wrote `v4` — because a bump moves a constant in
-[`store/format.py`](../src/fux/store/format.py) and nothing asks a table
+[`store/format.py`](../src/foxx/store/format.py) and nothing asks a table
 cell. **Read the module for the current values; this record is the shape,
 not the stamp.**
 
@@ -54,7 +54,7 @@ fixed.**
 section read *"fifteen property names, plus `title_h`"*, and its first reason a
 property was conditional was: **Privacy forks two** — *a `hashed` record carries
 `title_h` instead of `title` and `phrases`, so no display text from a non-git
-source ever lands in git.* **`meta` and `title_h` are deleted**, `fux.index` is
+source ever lands in git.* **`meta` and `title_h` are deleted**, `foxx.index` is
 **v4**, and a url record is shaped exactly like a git one. ⚠ **The leak that
 fork closed — a title alone telling a reader that a document they cannot open
 exists — is an ACCEPTED, DOCUMENTED EXPOSURE**, and
@@ -111,13 +111,13 @@ flowchart TD
 ### Examples
 
 The header line, then one document — captured from this repo's live
-`.fux/index/`:
+`.foxx/index/`:
 
 ```console
-$ head -1 .fux/index/d8.jsonl
-{"_format":"fux.index.v4","analyzer":"v3","tf_fields":["body","heading","title","path","ctx"]}
+$ head -1 .foxx/index/d8.jsonl
+{"_format":"foxx.index.v4","analyzer":"v3","tf_fields":["body","heading","title","path","ctx"]}
 
-$ sed -n '5p' .fux/index/d8.jsonl | head -c 200
+$ sed -n '5p' .foxx/index/d8.jsonl | head -c 200
 {"archived":true,"edges":[],"flen":[4,0,2,9],"id":"file:archive/v0.26/tests_e2e/site/robots.txt","loc":"archive/v0.26/tests_e2e/site/robots.txt","meta":"plain","mode":"extracted","mtime":1786270142,"p
 ```
 
@@ -200,7 +200,7 @@ meaning from position:
 
 | property | value | purpose |
 |---|---|---|
-| `_format` | `"fux.index.v4"` | the schema id. A reader that does not know it must refuse, not guess — `store/reader.py` refuses a foreign shard outright rather than mixing it in |
+| `_format` | `"foxx.index.v4"` | the schema id. A reader that does not know it must refuse, not guess — `store/reader.py` refuses a foreign shard outright rather than mixing it in |
 | `analyzer` | `"v3"` | the tokenizer version — identifier splitting before lowercasing, then Porter stemming before hashing. Term hashes are only comparable within one analyzer version, and two analyzers in one index are undetectable at query time and corrupt every `df`; this is what makes that checkable. **`v3` (2026-09-22, W-205 part 2 family (a)) put `-`, `.` and `/` on the same footing as `_`**, so a token now yields its whole form beside its parts whatever separator it uses; `_format` did **not** move with it, because no property appeared — [SR-INDEX-LIFECYCLE](0108_index-lifecycle.md) decision 10 |
 | `tf_fields` | `["body","heading","title","path","ctx"]` | **the order of the `terms` and `flen` arrays**, and the reason **trailing zeros may be omitted**: `[1]` is body-only, unambiguously. Without it, `[0,1]` is ambiguous |
 
@@ -233,7 +233,7 @@ refactor.**
 | property | purpose |
 |---|---|
 | `terms` | the postings: `{16-hex term hash: [tf per field]}`, in `tf_fields` order, trailing zeros omitted. See [SR-POSTINGS](0112_postings.md) |
-| `flen` | **per-field token counts**, same order, same trailing-zero rule. Not a length — a *fact*. The BM25F length normaliser `wlen` is derived from it at query time by [`bm25f.derive_wlen(flen, weights)`](../src/fux/query/bm25f.py), against the weights in force. A record *without* `flen` contributes to the corpus denominator and not the numerator, and both query paths must agree on that |
+| `flen` | **per-field token counts**, same order, same trailing-zero rule. Not a length — a *fact*. The BM25F length normaliser `wlen` is derived from it at query time by [`bm25f.derive_wlen(flen, weights)`](../src/foxx/query/bm25f.py), against the weights in force. A record *without* `flen` contributes to the corpus denominator and not the numerator, and both query paths must agree on that |
 
 ⚠ **The weighted length is not committed, and that is the point.** A committed
 `wlen` was a **weighted** sum computed at ingest, which made a committed value a
@@ -304,7 +304,7 @@ accelerator's pruning bound.
    drops it at score 0 unless the field is switched on.
 
 **The shape is declared once, in
-[`schemas/index-record.schema.json`](../src/fux/schemas/index-record.schema.json).**
+[`schemas/index-record.schema.json`](../src/foxx/schemas/index-record.schema.json).**
 This record says what each field is *for*; the schema says what the field set,
 the defaults and the omit rules **are**, and the code is checked against it
 ([SR-INDEX-LIFECYCLE](0108_index-lifecycle.md) decision 11). Neither is a
@@ -314,11 +314,11 @@ paraphrase of the other.
 
 **Where this record's fixed values live — [L12](0014_LAW-12-values-live-in-config.md), W-225, 2026-09-27.**
 Each name below keeps its spelling in code and holds no literal: it is read from
-[`src/fux/constants.toml`](../src/fux/constants.toml), and a missing key stops the
+[`src/foxx/constants.toml`](../src/foxx/constants.toml), and a missing key stops the
 process naming it ([SR-CONSTANTS](0159_constants.md)). **The values are unchanged** —
 this moved where they are written, not what they are.
 
-- `src/fux/store/format.py` — `INDEX_DIR` ← `[index] dir`, `SCHEMA_ID` ← `[index] schema`, `ANALYZER_VERSION` ← `[index] analyzer`, `TF_FIELDS` ← `[index] tf_fields`, `_TERM_HASH_BYTES` ← `[index] term_hash_bytes`, `_CONTENT_SHA_BYTES` ← `[index] content_sha_bytes`
+- `src/foxx/store/format.py` — `INDEX_DIR` ← `[index] dir`, `SCHEMA_ID` ← `[index] schema`, `ANALYZER_VERSION` ← `[index] analyzer`, `TF_FIELDS` ← `[index] tf_fields`, `_TERM_HASH_BYTES` ← `[index] term_hash_bytes`, `_CONTENT_SHA_BYTES` ← `[index] content_sha_bytes`
 
 <!-- L12-VALUES-END -->
 
@@ -336,7 +336,7 @@ The record's shape is unchanged by identifier families; only the shard header ga
   and merges land per document.
 - 🔴 **The display cache is DELETED, with the fork it served** (W-194,
   2026-09-20). This consequence described the whole P5 machinery — ingest wrote
-  the title to a gitignored `.fux/runtime/display-cache/` keyed by `sha`
+  the title to a gitignored `.foxx/runtime/display-cache/` keyed by `sha`
   **before** `store/writer.py` would accept a hashed record, `display_title`
   resolved through it, a cold cache degraded to
   `"<hash> (uncached — title unavailable)"` rather than a bare hash, `phrases`
@@ -348,7 +348,7 @@ The record's shape is unchanged by identifier families; only the shard header ga
 - **`title_h` used to break rule 2, and the fix was the field, not the rule.** A
   bare 16-hex token outside `terms` made the accelerator refuse to build over
   any corpus containing one — so the `hashed` default, an ex-L5 default, shipped an
-  index no `fux build` would accept. Fixed by prefixing the value rather than
+  index no `foxx build` would accept. Fixed by prefixing the value rather than
   relaxing the invariant. ⚠ **Kept here although the field is gone**, because
   the lesson is about the invariant and not about `title_h`: the invariant is
   what stands between the engine and a fast wrong answer, and a check that has
@@ -396,17 +396,17 @@ The record's shape is unchanged by identifier families; only the shard header ga
 ### Reference (required)
 
 - The schema constants and the header —
-  [`src/fux/store/format.py`](../src/fux/store/format.py); the declared
+  [`src/foxx/store/format.py`](../src/foxx/store/format.py); the declared
   shape —
-  [`index-record.schema.json`](../src/fux/schemas/index-record.schema.json);
-  the encoder — [`canonical.py`](../src/fux/store/canonical.py); record
-  construction — [`src/fux/ingest/run.py`](../src/fux/ingest/run.py).
+  [`index-record.schema.json`](../src/foxx/schemas/index-record.schema.json);
+  the encoder — [`canonical.py`](../src/foxx/store/canonical.py); record
+  construction — [`src/foxx/ingest/run.py`](../src/foxx/ingest/run.py).
 - ⚠ **The display cache (`store/displaycache.py`) and the write-time refusal
   (`assert_meta_policy`) were deleted by W-194 on 2026-09-20** and are named
   here rather than linked, because a link to a file that is not there is worse
   than a sentence saying it was removed. The resolution every verb still shares
   — `display_title` in
-  [`store/format.py`](../src/fux/store/format.py); the verdicts that argued the
+  [`store/format.py`](../src/foxx/store/format.py); the verdicts that argued the
   mode —
   [`work/compare/meta-privacy.compare.md`](../archive/compare/meta-privacy.compare.md).
 - Real records, both `plain` and `hashed`, as of 2026-08-18 —
@@ -424,22 +424,22 @@ others, or if `_format` changes without a migration path.
 
 ```bash
 # 1. the header is present and current on every shard
-head -1 .fux/index/*.jsonl | grep -c 'fux.index.v2'
-ls .fux/index/*.jsonl | wc -l          # the two numbers must match
+head -1 .foxx/index/*.jsonl | grep -c 'foxx.index.v2'
+ls .foxx/index/*.jsonl | wc -l          # the two numbers must match
 
 # 2. no property has appeared that the schema does not declare
 python3 -c "
 import json,glob
-known = set(json.load(open('src/fux/schemas/index-record.schema.json'))['fields'])
+known = set(json.load(open('src/foxx/schemas/index-record.schema.json'))['fields'])
 known |= {'_format','analyzer','tf_fields'}
 seen=set()
-for f in glob.glob('.fux/index/*.jsonl'):
+for f in glob.glob('.foxx/index/*.jsonl'):
     for ln in open(f): seen |= set(json.loads(ln))
 print('undeclared properties:', sorted(seen - known) or 'none')"
 
 # 3. rule 2 — no bare 16-hex token outside terms. The build asserts it per
 #    record and refuses rather than diverging.
-fux build >/dev/null && echo "rule 2 holds on this corpus"
+foxx build >/dev/null && echo "rule 2 holds on this corpus"
 ```
 
 ---
@@ -459,13 +459,13 @@ evidence.*
 
 **Code**
 
-- [`src/fux/ingest/run.py`](../src/fux/ingest/run.py)
-- [`src/fux/query/bm25f.py`](../src/fux/query/bm25f.py)
-- [`src/fux/store/canonical.py`](../src/fux/store/canonical.py)
-- `src/fux/store/displaycache.py` — **DELETED 2026-09-20 (W-194)**, named rather than linked
-- [`src/fux/store/format.py`](../src/fux/store/format.py)
-- [`src/fux/schemas/index-record.schema.json`](../src/fux/schemas/index-record.schema.json)
-- [`src/fux/store/writer.py`](../src/fux/store/writer.py)
+- [`src/foxx/ingest/run.py`](../src/foxx/ingest/run.py)
+- [`src/foxx/query/bm25f.py`](../src/foxx/query/bm25f.py)
+- [`src/foxx/store/canonical.py`](../src/foxx/store/canonical.py)
+- `src/foxx/store/displaycache.py` — **DELETED 2026-09-20 (W-194)**, named rather than linked
+- [`src/foxx/store/format.py`](../src/foxx/store/format.py)
+- [`src/foxx/schemas/index-record.schema.json`](../src/foxx/schemas/index-record.schema.json)
+- [`src/foxx/store/writer.py`](../src/foxx/store/writer.py)
 
 **Measured evidence**
 

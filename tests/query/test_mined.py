@@ -12,7 +12,7 @@ What the frozen bar requires of the build
 - the default is the measured `0.5` (ratified 2026-09-27), with no `tune.toml`;
 - the scan and the accelerator fold identically;
 - a caller's `--expand` stacks, and keeps its own weight on a shared hash;
-- `fux lexical` never folds;
+- `foxx lexical` never folds;
 - the Node reader folds identically.
 """
 
@@ -29,17 +29,17 @@ from pathlib import Path
 
 import pytest
 
-from fux import store as store_mod
-from fux.derive import accel, build
-from fux.ingest.run import run
-from fux.text import mined
-from fux.query import run_query
-from fux.query.expand import build as build_expansion
-from fux.query.expand import stack
-from fux.query.scan import query_term_hashes
+from foxx import store as store_mod
+from foxx.derive import accel, build
+from foxx.ingest.run import run
+from foxx.text import mined
+from foxx.query import run_query
+from foxx.query.expand import build as build_expansion
+from foxx.query.expand import stack
+from foxx.query.scan import query_term_hashes
 
 ENGINE = Path(__file__).resolve().parents[2]
-NODE_ENTRY = ENGINE / "node" / "fux.mjs"
+NODE_ENTRY = ENGINE / "node" / "foxx.mjs"
 
 FILES = {
     # The declaring document: two pairs, one of them with a leading `The`.
@@ -60,10 +60,10 @@ for _i in range(10):
 
 
 def _corpus(root: Path, tune: str | None = None) -> Path:
-    listing = root / ".fux" / "sources" / "dirs"
+    listing = root / ".foxx" / "sources" / "dirs"
     listing.parent.mkdir(parents=True, exist_ok=True)
     write_dirs(root, "docs\n")
-    (root / "fux.toml").write_text("[sources]\n", encoding="utf-8")
+    (root / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
     (config_file(root, "pii")).write_text("", encoding="utf-8")
     write_config(root)
     for rel, text in FILES.items():
@@ -112,7 +112,7 @@ def test_the_pattern_is_the_frozen_tag_pattern():
 
 
 def test_mine_finds_pairs_drops_the_leading_the_and_skips_a_stopword_short_form():
-    from fux.text.tokenize import tokenize
+    from foxx.text.tokenize import tokenize
 
     pairs = mined.mine(FILES["docs/glossary.md"])
     # `(IT)` analyzes to nothing — `it` is a stopword — so it has no side to
@@ -145,7 +145,7 @@ def test_the_pairs_ride_the_declaring_documents_own_record(corpus):
 def test_the_index_is_v5_or_later(corpus):
     shard = list(store_mod.iter_shard_paths(corpus))[0]
     header = json.loads(shard.read_text(encoding="utf-8").splitlines()[0])
-    assert header["_format"] == "fux.index.v8"  # v5 added `abbr`; v8 is current
+    assert header["_format"] == "foxx.index.v8"  # v5 added `abbr`; v8 is current
 
 
 def test_the_table_is_the_same_from_the_shards_and_from_the_plane(corpus):
@@ -200,7 +200,7 @@ def test_off_reads_no_pair_and_is_the_engine_before_the_key(corpus, monkeypatch)
         for force_scan in (True, False):
             results, _ = run_query(corpus, q, 10, force_scan=force_scan, tune=tuned(mined_weight=0.0), use_tune=True)
             expected = _payload(results)
-            from fux.query.scan import ask as scan_ask
+            from foxx.query.scan import ask as scan_ask
 
             assert _payload(scan_ask(corpus, q, top=10, scoring=scoring())) == expected
 
@@ -218,7 +218,7 @@ def test_the_scan_and_the_accelerator_fold_identically(corpus, q, weight):
 def test_the_default_is_the_measured_value_and_is_on(corpus):
     """W-168 step 4 ratified PASS at `0.5` (2026-09-27): the template ships it,
     so a fresh repo and `--no-tune` both rank at `0.5`, not off."""
-    from fux.tune import load
+    from foxx.tune import load
 
     assert template_tune().mined_weight == 0.5
     assert load(corpus, enabled=True).mined_weight == 0.5
@@ -237,7 +237,7 @@ def test_on_lifts_the_document_that_spells_it_the_other_way(corpus):
 def _cli(root: Path, *argv: str) -> list[dict]:
     env = dict(os.environ, PYTHONPATH=str(ENGINE / "src"))
     proc = subprocess.run(
-        [sys.executable, "-m", "fux", *argv, "--json", "--top", "10"],
+        [sys.executable, "-m", "foxx", *argv, "--json", "--top", "10"],
         capture_output=True, text=True, encoding="utf-8", cwd=root, env=env,
     )
     assert proc.returncode == 0, proc.stderr

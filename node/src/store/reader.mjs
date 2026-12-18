@@ -1,4 +1,4 @@
-/** Reading the committed shards. Twin of `src/fux/store/reader.py`.
+/** Reading the committed shards. Twin of `src/foxx/store/reader.py`.
  *
  * 🔴 **Shards are read as Buffers and never as strings.** The scan's prefilter
  * is a substring match on RAW BYTES, and a line is JSON-parsed only on a hit.
@@ -34,7 +34,7 @@ export function iterShardPaths(root) {
     .map((f) => join(dir, f));
 }
 
-/** `.fux/index/sections/` — W-236's plane (SR-SECTIONS decision 1). */
+/** `.foxx/index/sections/` — W-236's plane (SR-SECTIONS decision 1). */
 export function sectionsDir(root) { return join(root, INDEX_DIR, SECTIONS_DIR); }
 
 /** The section plane's shard files, sorted — `reader.py::iter_section_paths`.
@@ -64,7 +64,7 @@ export function sectionOrdinal(secId) {
  * call — and handed down, so every consumer reads the same Buffers.
  *
  * ⚠ **Never module-level, and never outliving the call that made it — with
- * one owner who re-keys it.** `fux mcp` is long-lived and `ingest` rewrites the
+ * one owner who re-keys it.** `foxx mcp` is long-lived and `ingest` rewrites the
  * index under it, so a set kept across calls would answer from an index that
  * no longer exists. Since W-249 the MCP server keeps ONE set across tool calls
  * through `verbs/mcp.mjs::Resident`, which re-keys it on `stamp.json` and every
@@ -126,7 +126,7 @@ export function checkHeader(header, path) {
   if (header._format !== SCHEMA_ID) {
     throw new IndexFormatError(
       `${path}: index format is ${JSON.stringify(header._format)}, this reader speaks ` +
-      `${JSON.stringify(SCHEMA_ID)}. Upgrade fux-engine, or re-ingest with a matching fux.`,
+      `${JSON.stringify(SCHEMA_ID)}. Upgrade foxx, or re-ingest with a matching foxx.`,
     );
   }
   if (header.analyzer !== ANALYZER_VERSION) {

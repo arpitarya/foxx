@@ -36,10 +36,10 @@ and is described as blind nowhere.**
 | | |
 |---|---|
 | rung | **`rung-01000`** — 1 000 documents, of which 28 seed |
-| corpus | `~/my_programs/fux-lab/corpora/golden/rung-01000` |
+| corpus | `~/my_programs/foxx-lab/corpora/golden/rung-01000` |
 | question set | **`set-2-u`** — generation 2, Claude-authored, **125 questions**, ids `s2u-001`…`s2u-125` |
 | engine sha | 🔴 **`3f824de03a944a0d2e9cffb7a8ba09b439c17d02`** |
-| engine version | **`fux 3.0.0-alpha.2`** |
+| engine version | **`foxx 3.0.0-alpha.2`** |
 | how it was pinned | a detached `git worktree` at that sha with its **own venv**, outside the repository |
 | repo HEAD while the harness ran | `8eb8274f` — the pre-registration's own commit; stamped on every row as `repo_head` |
 | calls | 125 × (`ask --json --band --why --top 10` + `answer --json`) = **250** |
@@ -54,7 +54,7 @@ separately so neither is hidden.
 🔴 **The live repository tree was dirty and this run does not contain its
 change.** A concurrent session is building **W-214** — `weak` demoted from a
 refusal to a signal, `answerable` back to `band != none` — in
-`src/fux/query/confidence.py`, `node/src/query/confidence.mjs` and two test
+`src/foxx/query/confidence.py`, `node/src/query/confidence.mjs` and two test
 files, uncommitted. The repository's venv is an **editable** install pointing at
 that tree, so the pinned worktree is what kept this capture's engine nameable.
 
@@ -68,14 +68,14 @@ longer has. **The `band` column is unaffected.**
 The pre-registration's condition fired: engine version **and** `engine_commit`
 both differed from `work/golden/ladder/rung-01000.index`, the diff between them
 touches `query/analyzer.py`, `ingest/extract.py` and `ingest/parse.py`, and
-`fux doctor` at the pinned engine reported **`no readable index`** on two checks
+`foxx doctor` at the pinned engine reported **`no readable index`** on two checks
 against the committed alpha.1 index.
 
 | step | result |
 |---|---|
 | `ladder_check.py`, all four checks incl. `seed_drift`, before | **8 rungs, manifests consistent, nesting verified**; `rung-01000` seed drift **none** |
 | `rungs.verify(documents_too=True)`, before | **0 problems** over 1 000 documents |
-| `fux ingest --full`, pinned engine, `tune.toml` **unedited** | 1 000 docs, 1 000 changed, **0 not indexed, 0 skipped**, 253 shards, 4.7 s |
+| `foxx ingest --full`, pinned engine, `tune.toml` **unedited** | 1 000 docs, 1 000 changed, **0 not indexed, 0 skipped**, 253 shards, 4.7 s |
 | `rungs.verify(documents_too=True)`, after | **0 document problems** — the only disagreement was the index root, exactly as predicted |
 | coverage recomputed from the new index | 1 000 documents · **103** archived · **101** superseded · **1 000** carrying `mtime` — **identical to the declarations**, so `rung-01000.coverage` needed no edit |
 | `ladder_check.py` + `seed_drift`, after the record update | **clean** |
@@ -95,7 +95,7 @@ today would be running two engines' indexes unless it re-ingests the rest.**
 ## 3 · Ranking configuration — read, not edited
 
 `[bm25f] b = 0.15` · `[bm25f] anchor = 0.0` · `[confidence] separation_floor =
-0.1`, from the rung's committed `.fux/tune.toml`. **No value was changed by this
+0.1`, from the rung's committed `.foxx/tune.toml`. **No value was changed by this
 run.** W-144's `b = 0.75` upgrade trap was not present.
 
 ## 4 · The numbers — descriptive, `k = 10`
@@ -126,7 +126,7 @@ different or because the engine is, this run cannot say** — that needs two arm
 
 ### S1 · Declines
 
-🔴 **0 of 125.** `fux answer` returned text on **every** call, including all 24
+🔴 **0 of 125.** `foxx answer` returned text on **every** call, including all 24
 the band called `answerable: false`. **0 uncited answers** — every one of the 125
 carries at least 4 citations. ⚠ **Consequence for whoever scores this:** an
 `abstain_correct` computed from a null answer would be **0 by construction**, and
@@ -206,7 +206,7 @@ in `doc` and `lines` is correctly left empty rather than invented.
 ⚠ **The hazard is a JOIN, and it is silent.** **28 of 125 questions are
 affected**, across **30 distinct documents**. A scorer that joins
 `citations[].doc` against a key listing documents by path will **not match** those
-87 rows by exact string, and the failure looks like *fux cited nothing relevant*
+87 rows by exact string, and the failure looks like *foxx cited nothing relevant*
 rather than *two spellings of one document*. 🔴 **`ranked` is unaffected — 0 of
 1 250 ranked entries carry a `#`** — so the two lists in the same row use
 different spellings of the same document, which is exactly the shape that passes
@@ -269,7 +269,7 @@ answered, cut_score}`, `rung` and `engine_commit` — plus `freshness`, `source`
 key-reading scorer nothing.
 
 🔴 **There is no golden answer in that file and there never will be.**
-`answer_text` and `citations` are **what fux produced**. `gates` is the five
+`answer_text` and `citations` are **what foxx produced**. `gates` is the five
 integers from `--why` and **nothing else from the derivation**.
 
 `evidence/predictions-set-2-u.jsonl` is the machine twin — `{id, ranked,
@@ -284,10 +284,10 @@ by Arpit from his own shell**. It was not invoked here, in any form.
 ```bash
 git worktree add <tmp>/engine-pin 3f824de03a944a0d2e9cffb7a8ba09b439c17d02 --detach
 cd <tmp>/engine-pin && uv venv .venv && uv pip install --python .venv/bin/python -e .
-cd ~/my_programs/fux-lab/corpora/golden/rung-01000 && <tmp>/engine-pin/.venv/bin/fux ingest --full
-cd ~/my_programs/fux
+cd ~/my_programs/foxx-lab/corpora/golden/rung-01000 && <tmp>/engine-pin/.venv/bin/foxx ingest --full
+cd ~/my_programs/foxx
 python3 tools/quality-controls/golden_run.py --rung rung-01000 --sets 2-u \
-    --fux <tmp>/engine-pin/.venv/bin/fux \
+    --foxx <tmp>/engine-pin/.venv/bin/foxx \
     --engine-commit 3f824de03a944a0d2e9cffb7a8ba09b439c17d02 \
     --evidence work/regression/2026-09-22-golden-set-2u-rung-01000/evidence
 ```

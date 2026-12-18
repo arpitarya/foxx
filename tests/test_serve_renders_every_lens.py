@@ -1,8 +1,8 @@
-"""Every lens `fux inspect` reports has a renderer on the explorer's Index tab.
+"""Every lens `foxx inspect` reports has a renderer on the explorer's Index tab.
 
 W-229, ruled by Arpit on 2026-09-28 ([SR-SERVE](../records/0158_serve.md)
 decision 16): *"everything in inspect should be present in `serve` so that we can
-see visually."* **A lens `fux inspect` reports and the explorer does not show
+see visually."* **A lens `foxx inspect` reports and the explorer does not show
 is a defect**, and this is the test that makes it one.
 
 It reads the page's SOURCE, the way `tests/serve/test_page_computes_nothing.py`
@@ -20,11 +20,11 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from fux.inspect import as_dict
+from foxx.inspect import as_dict
 
 from test_inspect_xray import corpus, report  # noqa: F401 — the fixtures, reused
 
-PAGE = Path(__file__).resolve().parents[1] / "src" / "fux" / "serve" / "page.html"
+PAGE = Path(__file__).resolve().parents[1] / "src" / "foxx" / "serve" / "page.html"
 
 #: Report keys that are not lenses, and why each needs no card of its own.
 NOT_A_LENS = {
@@ -42,7 +42,7 @@ def test_every_lens_the_report_carries_has_a_renderer(report):  # noqa: F811
         if key not in NOT_A_LENS and not re.search(rf"\br\.{re.escape(key)}\b", page)
     ]
     assert not missing, (
-        f"`fux inspect` reports {missing} and the explorer's Index tab renders none of "
+        f"`foxx inspect` reports {missing} and the explorer's Index tab renders none of "
         "them. Give each a card in page.html's renderIndex (W-229) — a lens the "
         "explorer does not show is a defect."
     )
@@ -60,4 +60,4 @@ def test_every_lens_card_prints_its_lever():
     for renderer in ("renderBoilerplate", "renderFindability", "renderDuplication", "renderCoverage", "renderGraph", "renderChunks"):
         body = page.split(f"function {renderer}(", 1)[1].split("\nfunction ", 1)[0]
         assert "leverLine(" in body and ".lever" in body, f"{renderer} prints no lever"
-    assert "fux enrich`, `fux correct`" not in page, "a LEVERS string was copied into the page"
+    assert "foxx enrich`, `foxx correct`" not in page, "a LEVERS string was copied into the page"

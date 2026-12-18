@@ -3,17 +3,17 @@ type: Report
 run: 2026-09-21-golden-ladder-outputs-set-3
 item: W-204
 classification: informed
-description: "W-204 phase A re-run: every question of all three golden sets through `fux ask` and `fux answer` on the eight rungs rebuilt with set 3's documents, at one frozen engine. 5 984 calls, 2 992 rows, no score. The authorship gap REPLICATES on an independently-authored third set, and the baseline's inert-middle-band finding is narrowed rather than confirmed."
+description: "W-204 phase A re-run: every question of all three golden sets through `foxx ask` and `foxx answer` on the eight rungs rebuilt with set 3's documents, at one frozen engine. 5 984 calls, 2 992 rows, no score. The authorship gap REPLICATES on an independently-authored third set, and the baseline's inert-middle-band finding is narrowed rather than confirmed."
 filed: 2026-09-21
 ---
 
 # REPORT — the whole ladder's outputs, three sets, one frozen engine
 
 🔴 **No score, and no correctness column anywhere.** *Correct* is W-204 phase D's,
-after Arpit opens the key. This run records **what fux did** and never what it
+after Arpit opens the key. This run records **what foxx did** and never what it
 should have done.
 
-**Frozen engine `7a88a165`**, `fux 3.0.0-alpha.1`, `fux.index.v4`, analyzer `v2`,
+**Frozen engine `7a88a165`**, `foxx 3.0.0-alpha.1`, `foxx.index.v4`, analyzer `v2`,
 `b = 0.15`, `anchor = 0.0`. **5 984 calls — 374 questions × 2 verbs × 8 rungs.**
 The frozen-engine invariant the pre-registration named was run and is empty:
 
@@ -38,10 +38,10 @@ that two numbers matched.
 | `ref_edge_census.py` | ✅ **exit 0** — 61 `ref` edges on every rung |
 | `[bm25f] b` on all eight rungs | ✅ **0.15**, HEAD's measured default, **no edit needed** |
 | `[bm25f] anchor` on all eight rungs | ✅ **0.0**, off and left off |
-| `[sources.url] meta` in any rung's `fux.toml` | ✅ **absent on all eight** |
+| `[sources.url] meta` in any rung's `foxx.toml` | ✅ **absent on all eight** |
 
 🔴 **Both of the 2026-09-20 pass's forced mid-run repairs were absent**, because
-the rungs were created by a `fux setup` at HEAD on 2026-09-21 rather than on
+the rungs were created by a `foxx setup` at HEAD on 2026-09-21 rather than on
 2026-09-12. The pre-registration predicted this and said the check would be
 printed rather than asserted; it is the table above.
 
@@ -162,7 +162,7 @@ apart on this measure.
 - **0 answers without a citation** in 2 992.
 - **`freshness: current` on 2 992 of 2 992.**
 - **0 failed calls**; **one** distinct `engine_commit` across every row.
-- 🔴 **0 declines** — `fux answer` returned text on **every** call, including all
+- 🔴 **0 declines** — `foxx answer` returned text on **every** call, including all
   **648** rows the band called unanswerable. **The decline signal is the band
   flag, not a null answer**, and the two stay separate columns.
 
@@ -185,9 +185,9 @@ carries the disclosure.
 ## Reproduce
 
 ```bash
-cd ~/my_programs/fux-lab/corpora/golden/<RUNG>
-/Users/arpitarya/my_programs/fux/.venv/bin/fux ask    "<question>" --json --band --top 10
-/Users/arpitarya/my_programs/fux/.venv/bin/fux answer "<question>" --json
+cd ~/my_programs/foxx-lab/corpora/golden/<RUNG>
+/Users/arpitarya/my_programs/foxx/.venv/bin/foxx ask    "<question>" --json --band --top 10
+/Users/arpitarya/my_programs/foxx/.venv/bin/foxx answer "<question>" --json
 ```
 
 engine `7a88a165`, `b = 0.15`, `anchor = 0.0`, the ladder as the

@@ -5,10 +5,10 @@ from pathlib import Path
 
 import pytest
 
-from fux.errors import FuxError
-from fux.store.format import ANALYZER_VERSION, HEADER, shard_for, shard_path
-from fux.store.reader import iter_shard_paths, read_index, read_shard
-from fux.store.writer import write_index
+from foxx.errors import FoxxError
+from foxx.store.format import ANALYZER_VERSION, HEADER, shard_for, shard_path
+from foxx.store.reader import iter_shard_paths, read_index, read_shard
+from foxx.store.writer import write_index
 from l12_fixtures import write_config
 
 
@@ -96,26 +96,26 @@ def test_emptying_a_shard_removes_its_file(tmp_path):
 
 
 def test_duplicate_id_rejected(tmp_path):
-    with pytest.raises(FuxError, match="duplicate id"):
+    with pytest.raises(FoxxError, match="duplicate id"):
         write_index(tmp_path, [_rec("file:a.md"), _rec("file:a.md")])
         write_config(tmp_path)
 
 
 def test_read_shard_rejects_missing_header(tmp_path):
-    directory = tmp_path / ".fux" / "index"
+    directory = tmp_path / ".foxx" / "index"
     directory.mkdir(parents=True)
     bad = directory / "00.jsonl"
     bad.write_text('{"id":"file:a.md"}\n', encoding="utf-8")
-    with pytest.raises(FuxError, match="_format"):
+    with pytest.raises(FoxxError, match="_format"):
         read_shard(bad)
 
 
 def test_read_shard_rejects_empty_file(tmp_path):
-    directory = tmp_path / ".fux" / "index"
+    directory = tmp_path / ".foxx" / "index"
     directory.mkdir(parents=True)
     bad = directory / "00.jsonl"
     bad.write_text("", encoding="utf-8")
-    with pytest.raises(FuxError, match="empty shard"):
+    with pytest.raises(FoxxError, match="empty shard"):
         read_shard(bad)
 
 
@@ -146,25 +146,25 @@ def test_write_index_returns_only_changed_shards(tmp_path):
 def test_no_leftover_tmp_files_after_write(tmp_path):
     write_index(tmp_path, [_rec("file:a.md")])
     write_config(tmp_path)
-    tmp_files = list((tmp_path / ".fux" / "index").glob("*.tmp"))
+    tmp_files = list((tmp_path / ".foxx" / "index").glob("*.tmp"))
     assert tmp_files == []
 
 
 def test_read_shard_rejects_wrong_analyzer(tmp_path):
-    directory = tmp_path / ".fux" / "index"
+    directory = tmp_path / ".foxx" / "index"
     directory.mkdir(parents=True)
     bad = directory / "00.jsonl"
-    # _format must be "fux.index.v8" here so this shard clears the _format
+    # _format must be "foxx.index.v8" here so this shard clears the _format
     # check and actually exercises the analyzer-version check under test.
     bad.write_bytes(
-        b'{"_format":"fux.index.v8","analyzer":"v99","tf_fields":["body","heading","title","path","ctx"]}\n'
+        b'{"_format":"foxx.index.v8","analyzer":"v99","tf_fields":["body","heading","title","path","ctx"]}\n'
     )
-    with pytest.raises(FuxError, match="analyzer"):
+    with pytest.raises(FoxxError, match="analyzer"):
         read_shard(bad)
 
 
 def test_read_shard_rejects_reversed_tf_fields(tmp_path):
-    directory = tmp_path / ".fux" / "index"
+    directory = tmp_path / ".foxx" / "index"
     directory.mkdir(parents=True)
     bad = directory / "00.jsonl"
     # _format and analyzer must be correct here so this shard clears those
@@ -176,35 +176,35 @@ def test_read_shard_rejects_reversed_tf_fields(tmp_path):
     # test asserting the wrong refusal: W-205's v2 -> v3 made the reader reject
     # the shard on `analyzer` and never reach `tf_fields` at all.
     bad.write_bytes(
-        b'{"_format":"fux.index.v8","analyzer":"'
+        b'{"_format":"foxx.index.v8","analyzer":"'
         + ANALYZER_VERSION.encode()
         + b'","tf_fields":["ctx","path","title","heading","body"]}\n'
     )
-    with pytest.raises(FuxError, match="tf_fields"):
+    with pytest.raises(FoxxError, match="tf_fields"):
         read_shard(bad)
 
 
 def test_iter_shard_paths_ignores_non_shard_files(tmp_path):
     write_index(tmp_path, [_rec("file:a.md")])
     write_config(tmp_path)
-    stray = tmp_path / ".fux" / "index" / "derived-blah.jsonl"
+    stray = tmp_path / ".foxx" / "index" / "derived-blah.jsonl"
     stray.write_bytes(b"not a real shard\n")
     names = {p.name for p in iter_shard_paths(tmp_path)}
     assert "derived-blah.jsonl" not in names
 
 
 def test_read_index_rejects_record_in_wrong_shard(tmp_path):
-    directory = tmp_path / ".fux" / "index"
+    directory = tmp_path / ".foxx" / "index"
     directory.mkdir(parents=True)
     wrong_shard = "00" if shard_for("file:a.md") != "00" else "01"
     bad = directory / f"{wrong_shard}.jsonl"
     bad.write_bytes(HEADER_bytes() + b'{"id":"file:a.md"}\n')
-    with pytest.raises(FuxError, match="belongs in shard"):
+    with pytest.raises(FoxxError, match="belongs in shard"):
         read_index(tmp_path)
 
 
 def test_read_index_rejects_duplicate_id_across_shards(tmp_path, monkeypatch):
-    import fux.store.reader as reader_mod
+    import foxx.store.reader as reader_mod
 
     # Placement is checked before duplication, so the stub must satisfy both
     # files' placement check (shard_for -> that file's own stem, in the
@@ -212,16 +212,16 @@ def test_read_index_rejects_duplicate_id_across_shards(tmp_path, monkeypatch):
     # record can even reach the duplicate-id check.
     calls = iter(["00", "01"])
     monkeypatch.setattr(reader_mod, "shard_for", lambda doc_id: next(calls))
-    directory = tmp_path / ".fux" / "index"
+    directory = tmp_path / ".foxx" / "index"
     directory.mkdir(parents=True)
     (directory / "00.jsonl").write_bytes(HEADER_bytes() + b'{"id":"file:a.md"}\n')
     (directory / "01.jsonl").write_bytes(HEADER_bytes() + b'{"id":"file:a.md"}\n')
-    with pytest.raises(FuxError, match="duplicate id"):
+    with pytest.raises(FoxxError, match="duplicate id"):
         read_index(tmp_path)
 
 
 def HEADER_bytes() -> bytes:
-    from fux.store.writer import HEADER_LINE
+    from foxx.store.writer import HEADER_LINE
 
     return HEADER_LINE
 
@@ -229,8 +229,8 @@ def HEADER_bytes() -> bytes:
 # --- The upgrade message, which is the one that actually fires --------------
 
 def test_a_version_skew_names_both_versions_and_the_way_out(tmp_path):
-    """Measured 2026-08-27 in `fux-playground`, whose committed index was
-    `fux.index.v1`: all 50 goldens failed with
+    """Measured 2026-08-27 in `foxx-playground`, whose committed index was
+    `foxx.index.v1`: all 50 goldens failed with
     `shard missing/mismatched _format header` — which reads as CORRUPTION.
 
     There is no migrate verb, so a reader who concludes "my index is broken"
@@ -238,30 +238,30 @@ def test_a_version_skew_names_both_versions_and_the_way_out(tmp_path):
     (analyzer, tf_fields) have always named found-and-expected; this one, the
     one an engine upgrade trips, named neither.
     """
-    from fux.errors import FuxError
-    from fux.store.reader import read_shard
+    from foxx.errors import FoxxError
+    from foxx.store.reader import read_shard
 
     shard = tmp_path / "08.jsonl"
-    shard.write_text('{"_format":"fux.index.v1","analyzer":"v1"}\n', encoding="utf-8")
+    shard.write_text('{"_format":"foxx.index.v1","analyzer":"v1"}\n', encoding="utf-8")
 
-    with pytest.raises(FuxError) as exc:
+    with pytest.raises(FoxxError) as exc:
         read_shard(shard)
     message = str(exc.value)
-    assert "fux.index.v1" in message, "must name what it FOUND"
-    assert "fux.index.v8" in message, "must name what it EXPECTED"
-    assert "fux ingest" in message, "must name the way out — there is no migrate verb"
+    assert "foxx.index.v1" in message, "must name what it FOUND"
+    assert "foxx.index.v8" in message, "must name what it EXPECTED"
+    assert "foxx ingest" in message, "must name the way out — there is no migrate verb"
 
 
 def test_a_missing_header_is_not_reported_as_a_version_skew(tmp_path):
     """A truncated write is not an upgrade, and telling someone to re-ingest
     over a file that may be half-written is worse advice than no advice."""
-    from fux.errors import FuxError
-    from fux.store.reader import read_shard
+    from foxx.errors import FoxxError
+    from foxx.store.reader import read_shard
 
     shard = tmp_path / "08.jsonl"
     shard.write_text('{"something": "else"}\n', encoding="utf-8")
 
-    with pytest.raises(FuxError) as exc:
+    with pytest.raises(FoxxError) as exc:
         read_shard(shard)
     message = str(exc.value)
     assert "no _format header" in message
@@ -271,11 +271,11 @@ def test_a_missing_header_is_not_reported_as_a_version_skew(tmp_path):
 # --- W-185: the transient a write leaves in a COMMITTED directory -------------
 #
 # 🔴 **`_atomic_write` writes `<shard>.jsonl.tmp` beside the shard, and
-# `.fux/index/` is committed.** `post-commit` defers, so a consumer's next
+# `.foxx/index/` is committed.** `post-commit` defers, so a consumer's next
 # `git add -A` legitimately overlaps a live writer, lists the temp file, and
 # fails to stat it once the rename lands:
 #
-#     fatal: unable to stat '.fux/index/ad.jsonl.tmp': No such file or directory
+#     fatal: unable to stat '.foxx/index/ad.jsonl.tmp': No such file or directory
 #
 # Captured in `tests_e2e` on 2026-09-15 (~1 run in 3 that day) and driven
 # deliberately by `tools/runner-race/soak.py`. **The sibling rename is correct
@@ -293,7 +293,7 @@ def test_the_generated_gitignore_covers_the_shard_temp_file():
     """
     import fnmatch
 
-    from fux.store.fuxdir import _GITIGNORE
+    from foxx.store.foxxdir import _GITIGNORE
 
     patterns = [
         line.strip()
@@ -306,7 +306,7 @@ def test_the_generated_gitignore_covers_the_shard_temp_file():
     assert any(
         fnmatch.fnmatch(f"index/{temp_name}", pattern) for pattern in patterns
     ), (
-        f"nothing in the generated .fux/.gitignore matches index/{temp_name}: {patterns}\n\n"
+        f"nothing in the generated .foxx/.gitignore matches index/{temp_name}: {patterns}\n\n"
         "A background re-index leaves that file in a COMMITTED directory for the "
         "duration of a rename, and a concurrent `git add -A` dies on it (W-185)."
     )
@@ -315,13 +315,13 @@ def test_the_generated_gitignore_covers_the_shard_temp_file():
 def test_the_gitignore_never_blanket_ignores_a_committed_plane():
     """The other half: the fix must not have bought the window with a `*`.
 
-    `.fux/.gitignore`'s own header says NEVER add `*` — a blanket rule would
+    `.foxx/.gitignore`'s own header says NEVER add `*` — a blanket rule would
     drop `index/`, `sources/`, `fetchers/`, `decoders/` and `observers/` out of
     git silently, which is a far worse failure than the one being fixed.
     """
     import fnmatch
 
-    from fux.store.fuxdir import _GITIGNORE
+    from foxx.store.foxxdir import _GITIGNORE
 
     patterns = [
         line.strip()
@@ -331,5 +331,5 @@ def test_the_gitignore_never_blanket_ignores_a_committed_plane():
     for plane in ("index/00.jsonl", "sources/dirs", "fetchers/http.py",
                   "decoders/csv.py", "observers/README.md"):
         assert not any(fnmatch.fnmatch(plane, p) for p in patterns), (
-            f"the generated .fux/.gitignore would ignore {plane} - it is COMMITTED"
+            f"the generated .foxx/.gitignore would ignore {plane} - it is COMMITTED"
         )

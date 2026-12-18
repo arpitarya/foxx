@@ -3,14 +3,14 @@ type: Standing Record
 kind: component
 name: SR-WORKTREES
 title: "SR-WORKTREES (0167) — the worktree register: which checkouts of this repository exist on this machine"
-description: "Two things, both local and never committed. The worktree register: <git common dir>/fux/worktrees.toml names this repository's checkouts (git's list, folders that hold worktrees, single paths), de-duplicated by real path and held to an identity rule; a missing file means git's list only. And the freshness overlay: a checkout's own edited files, found by hash and re-indexed at question time into .fux/runtime/overlay/, so its edits win in its own questions while committed bytes never change. And the pending lane: what OTHER registered worktrees have changed, found by the same hash test over their files, shown beside the answer in a lane of its own and never inside the ranking."
+description: "Two things, both local and never committed. The worktree register: <git common dir>/foxx/worktrees.toml names this repository's checkouts (git's list, folders that hold worktrees, single paths), de-duplicated by real path and held to an identity rule; a missing file means git's list only. And the freshness overlay: a checkout's own edited files, found by hash and re-indexed at question time into .foxx/runtime/overlay/, so its edits win in its own questions while committed bytes never change. And the pending lane: what OTHER registered worktrees have changed, found by the same hash test over their files, shown beside the answer in a lane of its own and never inside the ranking."
 status: accepted
 date: 2026-12-16
 feature: "the local register of this repository's checkouts (W-307 phase 2), the freshness overlay (phase 3) and the pending lane (phase 4)"
-owns: [src/fux/worktrees.py@171fea4c24c0, src/fux/worktrees_cmd.py@b1eab45079b0, src/fux/overlay.py@09f0fd433b80, src/fux/pending.py@d36aba91e9b1, src/fux/ingest/overlay_build.py@e88dd0f70fef]
+owns: [src/foxx/worktrees.py@5499ae7cc883, src/foxx/worktrees_cmd.py@8e38d830acf6, src/foxx/overlay.py@a991633a5217, src/foxx/pending.py@506b13dd5fb5, src/foxx/ingest/overlay_build.py@e88dd0f70fef]
 laws: [L0, L12, L16]
 timestamp: 2026-12-16T00:00:00Z
-content_sha: f79cfab85bcaca4e4c88c9742f5e528895cc6afb047e4e079a8c1069da9d64c4
+content_sha: ea699ed719e7c3547c8c004784a61cf30e5364ce54b07f20e5ceab74a93c2c93
 ratifies: "Arpit, 2026-12-12 (chat): the worktree could be symlinked so i want a place where i can mention the path of worktree dir which will have all worktrees or independently mention all worktree. it should work with symlinked worktrees as well. → 2026-12-16 (voice): Why do we have to maintain the work list in GitHub repo? Because work trees are only for local setup. They don't need to be tracked in Git."
 ---
 
@@ -18,11 +18,11 @@ ratifies: "Arpit, 2026-12-12 (chat): the worktree could be symlinked so i want a
 
 **Owns** — the components this record decides:
 
-- [`src/fux/ingest/overlay_build.py`](../src/fux/ingest/overlay_build.py) · file
-- [`src/fux/overlay.py`](../src/fux/overlay.py) · file
-- [`src/fux/pending.py`](../src/fux/pending.py) · file
-- [`src/fux/worktrees.py`](../src/fux/worktrees.py) · file
-- [`src/fux/worktrees_cmd.py`](../src/fux/worktrees_cmd.py) · file
+- [`src/foxx/ingest/overlay_build.py`](../src/foxx/ingest/overlay_build.py) · file
+- [`src/foxx/overlay.py`](../src/foxx/overlay.py) · file
+- [`src/foxx/pending.py`](../src/foxx/pending.py) · file
+- [`src/foxx/worktrees.py`](../src/foxx/worktrees.py) · file
+- [`src/foxx/worktrees_cmd.py`](../src/foxx/worktrees_cmd.py) · file
 
 <!-- COMPONENTS-END -->
 
@@ -30,7 +30,7 @@ ratifies: "Arpit, 2026-12-12 (chat): the worktree could be symlinked so i want a
 
 ## §1 — For humans
 
-fux has to know which other checkouts of the repository exist on this machine
+foxx has to know which other checkouts of the repository exist on this machine
 before it can show what they changed. The first half of this record is the list
 of them: where it lives, what is in it, what counts as a checkout, and how
 symlinks behave. It is **local** — a worktree is one machine's — so it lives in
@@ -40,7 +40,7 @@ The second half is about the checkout you are standing in. The committed index
 describes the last commit; your working tree holds the copy you are editing. A
 question asked here is answered from **your edited copy**, never the stale one,
 and nothing committed changes: the edited files are re-read at question time into
-a throwaway layer under `.fux/runtime/`, which empties itself when the index
+a throwaway layer under `.foxx/runtime/`, which empties itself when the index
 catches up.
 
 ```mermaid
@@ -119,13 +119,13 @@ flowchart LR
 
 [SR-LAW-16](0018_LAW-16-a-checkout-answers-for-itself.md) says a checkout shows
 another's work only as pending, and that the list of a machine's worktrees is
-local, and that a checkout answers for itself. Phase 1 of W-307 stopped fux
+local, and that a checkout answers for itself. Phase 1 of W-307 stopped foxx
 indexing another checkout. This record is phase 2 (the register the pending lane
 reads) and phase 3 (the overlay that makes a checkout's own edits win).
 
 ### Decision
 
-1. **One file, local, never committed:** `<git common dir>/fux/worktrees.toml`.
+1. **One file, local, never committed:** `<git common dir>/foxx/worktrees.toml`.
    The common dir is found by reading the checkout's `.git` pointer and its
    gitdir's `commondir` file — no git command — so every worktree reads the same
    copy. Nothing in it can be committed.
@@ -146,7 +146,7 @@ reads) and phase 3 (the overlay that makes a checkout's own edits win).
 5. **The identity rule.** A candidate is accepted only if it is the main
    checkout or its `.git` leads, through `gitdir:` and `commondir`, to THIS
    repository's common dir. Anything else is `not this repository`; a path that
-   does not exist is `missing`. fux never reads another repository's files because
+   does not exist is `missing`. foxx never reads another repository's files because
    a path was typed here.
 6. **Symlinks.** A `dirs` entry that is itself a symlink is resolved, then listed
    one level deep; an entry inside it that is a symlink is followed once and the
@@ -154,15 +154,15 @@ reads) and phase 3 (the overlay that makes a checkout's own edits win).
    worktree reachable by a real and a symlinked path is one row; a broken symlink
    or missing folder is `missing`, never an error at question time; a loop cannot
    recurse, because `dirs` lists one level and each entry resolves once.
-7. **`fux worktrees [--json]`** lists every checkout — the path as written, the
+7. **`foxx worktrees [--json]`** lists every checkout — the path as written, the
    real path, the branch, the sources that named it and its state — and
-   `fux worktrees add PATH [--dir]` / `remove PATH` edit the file. `--json`
+   `foxx worktrees add PATH [--dir]` / `remove PATH` edit the file. `--json`
    carries the register's own path. It is read-only except `add` and `remove`,
    which write that one file and nothing else.
-8. **`fux doctor`** has a `worktree register` row — a warning for a `missing` or
+8. **`foxx doctor`** has a `worktree register` row — a warning for a `missing` or
    `not this repository` entry or a malformed file, and no row otherwise — and
-   `fux doctor --fix` writes the file with every key when there is none.
-9. **The merge preview** (`fux ask --as-of <worktree>`) is parked
+   `foxx doctor --fix` writes the file with every key when there is none.
+9. **The merge preview** (`foxx ask --as-of <worktree>`) is parked
    (Arpit, 2026-12-16); it is in [the backlog](../work/BACKLOG.md).
 
 #### The freshness overlay (W-307 phase 3)
@@ -170,7 +170,7 @@ reads) and phase 3 (the overlay that makes a checkout's own edits win).
 10. **Changed means the hash differs from the index's.** A file is changed when
     its content hash is not the hash its committed record holds — refer's own test,
     run before ranking. **The hash decides; the clock only chooses what to
-    re-hash**: `.fux/runtime/overlay/manifest.json` holds `[size, mtime_ns, sha]`
+    re-hash**: `.foxx/runtime/overlay/manifest.json` holds `[size, mtime_ns, sha]`
     per candidate file, a file whose size or mtime moved is read again, and no git
     command runs at question time, so the answer is a function of the bytes (L4).
     The first question in a checkout reads every document once to fill the manifest.
@@ -178,9 +178,9 @@ reads) and phase 3 (the overlay that makes a checkout's own edits win).
     counts as deleted.
 11. **The candidate files are the ones ingest would read.**
     `gitdir.candidate_files` is `walk_sources`' filter without the byte read — the
-    same walk, `.fuxignore` verdict and type allowlist — and
+    same walk, `.foxxignore` verdict and type allowlist — and
     `tests/test_overlay.py` holds the two equal. Another checkout is never entered
-    and `work/golden/` is excluded by the same `.fuxignore` ingest applies (L11).
+    and `work/golden/` is excluded by the same `.foxxignore` ingest applies (L11).
 12. **An overlay record is the record a fresh ingest would write.**
     `ingest/overlay_build.py` builds it by the calls `run()` makes — `parse_document`,
     redaction, `extract_fields`, hashing, `edges.resolve` — and carries `ver`+1,
@@ -217,18 +217,18 @@ reads) and phase 3 (the overlay that makes a checkout's own edits win).
 16. **The pending lane is a separate lane, in three places.** `ask --json` gains a
     `pending` key **only when something is pending** (absent means nothing is
     pending or `--no-pending` — never a claim about the answer); `ask`'s text prints
-    an indented block under `related`; `fux_search` carries `pending` always, as an
+    an indented block under `related`; `foxx_search` carries `pending` always, as an
     array (a tool call cannot pass a flag). **It is never merged into `results`.**
     The ranking, the band and the receipt describe the real answer only, and are
     byte-identical with and without the lane (gate G0): the lane is computed after
-    the answer is final and only reads it. `fux lexical` (the frozen baseline) and
-    `fux find` (the piping verb) show none; `--no-pending` turns it off for one
+    the answer is final and only reads it. `foxx lexical` (the frozen baseline) and
+    `foxx find` (the piping verb) show none; `--no-pending` turns it off for one
     question on `ask`; it is on by default (Arpit, 2026-12-16).
 17. **A pending change is a file in another registered worktree whose bytes differ
     from this checkout's indexed copy** — committed on that worktree's branch or
     not. It is found with decision 10's machinery run over the OTHER worktree's
     files (`overlay.compute`), its manifest and records cached under **this**
-    checkout's `.fux/runtime/overlay/pending/<key>/` — not with git. The choice is
+    checkout's `.foxx/runtime/overlay/pending/<key>/` — not with git. The choice is
     the filed measurement `work/regression/2026-12-17-w307-step-4-0-pending-lane-latency/`:
     23 ms added for six worktrees of 2 500 documents against 100–234 ms for
     `git diff`, and six threads were slower than none. A file the other worktree
@@ -244,7 +244,7 @@ reads) and phase 3 (the overlay that makes a checkout's own edits win).
     `branch`, `item`, `status`, `rank_if_merged`, `replaces`, `clash`, `change`; at
     most five per lane. `label` is `pending` for another worktree and `main` for the
     main checkout seen from a linked worktree — rendered "main says this", not
-    "main still says", because main may be older or newer than this branch and fux
+    "main still says", because main may be older or newer than this branch and foxx
     cannot tell which. `change` is the lines the other copy lacks (`-`) and adds
     (`+`), a multiset difference — the same lines in another order are not a
     change — those naming a query word first, at most six, 120 columns; a document
@@ -258,7 +258,7 @@ reads) and phase 3 (the overlay that makes a checkout's own edits win).
     is no longer registered is deleted at the next question.
 21. **Off documents and the ignore file stay in force.** The lane ranks through
     the same weighting, so a document turned off for the asker (L15) is not in it;
-    the other worktree's walk applies that worktree's own `.fuxignore` exactly as
+    the other worktree's walk applies that worktree's own `.foxxignore` exactly as
     ingest does, so `work/golden/` is never listed or read (L11).
 22. **The Node reader reads the lane, narrowed.** `node/src/pending.mjs` reads the
     `who.json` and caches Python's lane left, re-verifies them against this
@@ -271,10 +271,10 @@ reads) and phase 3 (the overlay that makes a checkout's own edits win).
     checkout in every document this checkout has changed since, and the lane cannot
     tell who moved: those show as pending, and the `branch` and `worktree` on each
     entry are how a reader judges. The lane is gated by query words, which keeps
-    that quiet in practice, and `fux doctor` does not yet list stale worktrees.
+    that quiet in practice, and `foxx doctor` does not yet list stale worktrees.
     (b) The latency bar was measured at 15 001 files over six worktrees; a corpus
     of 10 000 documents per worktree extrapolates to about 90 ms and **is not
-    measured** (SR-WORK-SCALE). (c) `fux answer`, `fux serve` and the Node
+    measured** (SR-WORK-SCALE). (c) `foxx answer`, `foxx serve` and the Node
     `explain` show no lane: `answer` cites one passage as the current answer, and
     nothing pending is ever presented as that.
 
@@ -282,8 +282,8 @@ reads) and phase 3 (the overlay that makes a checkout's own edits win).
 
 - The lane reads `list_all` and nothing else to learn which checkouts exist.
 - A question asked in a repository with other worktrees reads each one's manifest (a stat per file) and, for the ones that changed a query word, scans once more: the bar is 50 ms added for six worktrees on the lane's own finding step, measured at 23 ms, and the extra scan is paid only where an entry could exist.
-- `.fux/runtime/overlay/pending/` is derived and gitignored with the rest of `.fux/runtime/`; it holds index terms, hashes and titles, never content (L3).
-- A checkout with edits answers by scan, not by the accelerator, until the index catches up (`fux ingest`, or the commit hooks). The scan is the reference path and is what a fresh clone answers with; the cost is the cost of a scan at that corpus size.
+- `.foxx/runtime/overlay/pending/` is derived and gitignored with the rest of `.foxx/runtime/`; it holds index terms, hashes and titles, never content (L3).
+- A checkout with edits answers by scan, not by the accelerator, until the index catches up (`foxx ingest`, or the commit hooks). The scan is the reference path and is what a fresh clone answers with; the cost is the cost of a scan at that corpus size.
 - The first question after a clone or a long absence hashes every document once (measured at 8.8 s for 2 346 files / 282 MB in W-307's evidence); later questions stat them.
 - A repository with no worktrees behaves exactly as before: `discover` yields
   the main checkout, and nothing else is read.
@@ -317,7 +317,7 @@ reads) and phase 3 (the overlay that makes a checkout's own edits win).
 
 ### Veto condition
 
-**Reopen this decision if:** the register is committed anywhere, fux reads a file of a repository that is not this one because a path was registered, one worktree appears as two rows, a question asked over an overlay answers differently from the same question after a real ingest, an overlay or its cache holds a document's content or is ever committed, a checkout with no edit answers differently from before the overlay existed, or the overlay's candidate files differ from the ones ingest reads, a pending document appears among `results` or moves one, the lane shows a document turned off or one under `.fuxignore`, or an entry survives its change landing.
+**Reopen this decision if:** the register is committed anywhere, foxx reads a file of a repository that is not this one because a path was registered, one worktree appears as two rows, a question asked over an overlay answers differently from the same question after a real ingest, an overlay or its cache holds a document's content or is ever committed, a checkout with no edit answers differently from before the overlay existed, or the overlay's candidate files differ from the ones ingest reads, a pending document appears among `results` or moves one, the lane shows a document turned off or one under `.foxxignore`, or an entry survives its change landing.
 
 **How to check it:** `pytest tests/test_worktrees.py tests_e2e/test_worktrees_verb.py tests/test_overlay.py tests/query/test_overlay_node_twin.py tests/test_pending.py tests/query/test_pending_node_twin.py tests_e2e/test_pending_lane_cli.py`.
 

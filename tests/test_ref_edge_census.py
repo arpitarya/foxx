@@ -41,9 +41,9 @@ import ref_edge_census as census  # noqa: E402
 
 
 def _index(tmp_path: Path, records: list[dict]) -> Path:
-    index = tmp_path / ".fux" / "index"
+    index = tmp_path / ".foxx" / "index"
     index.mkdir(parents=True)
-    lines = [json.dumps({"_format": "fux.index.v4"})]
+    lines = [json.dumps({"_format": "foxx.index.v4"})]
     lines += [json.dumps(r, sort_keys=True) for r in records]
     (index / "00.jsonl").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return index
@@ -86,9 +86,9 @@ def test_the_target_may_live_in_another_shard(tmp_path):
     """The comparison needs every record in hand, so the census reads the whole
     index before counting. A one-pass version would call every edge distinctive
     whose target happened to be filed later."""
-    index = tmp_path / ".fux" / "index"
+    index = tmp_path / ".foxx" / "index"
     index.mkdir(parents=True)
-    head = json.dumps({"_format": "fux.index.v4"})
+    head = json.dumps({"_format": "foxx.index.v4"})
     (index / "00.jsonl").write_text(
         head + "\n" + json.dumps(_doc("src", ["a"], [
             {"kind": "ref", "dst": "tgt", "at": {"beta": 1}, "al": 1}]), sort_keys=True) + "\n",

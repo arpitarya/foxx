@@ -2,7 +2,7 @@
 
 `docs/` is the documentation of a pretend library, `acme-docs`. The tests in
 `tests/test_pkg_index.py` ingest it in a temporary directory, lay the result out
-as an index segment (`index/*.jsonl`, `identifiers.toml`, `fux-index.json`), and
+as an index segment (`index/*.jsonl`, `identifiers.toml`, `foxx-index.json`), and
 install that one segment twice — as the PyPI import package `acme_docs_index/`
 and as the npm package `node_modules/acme-docs-index/` — so both runtimes pin,
 verify, refuse and inflate identical segment bytes.

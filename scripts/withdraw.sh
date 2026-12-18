@@ -29,11 +29,11 @@ print(m.group(1) + {"alpha": "a", "beta": "b", "rc": "rc"}[m.group(2)] + m.group
 PY
 )"
 
-pypi_names=(fux-engine)
-for d in packages/fux-*/; do [ -f "$d/pyproject.toml" ] && pypi_names+=("$(basename "$d")"); done
-npm_names=(fux-engine @fux-engine/reader)
+pypi_names=(foxx)
+for d in packages/foxx-*/; do [ -f "$d/pyproject.toml" ] && pypi_names+=("$(basename "$d")"); done
+npm_names=(foxx @foxx/reader)
 
-echo "## fux $v — what reached a registry"
+echo "## foxx $v — what reached a registry"
 echo
 found=0
 yank=()
@@ -61,7 +61,7 @@ if [ "$found" = 0 ]; then echo "Nothing of $v reached a registry; nothing to wit
 
 for n in "${deprecate[@]}"; do
   echo "npm deprecate $n@$v"
-  npm deprecate "$n@$v" "fux $v was withdrawn: it reached the registries only in part. Use the next release."
+  npm deprecate "$n@$v" "foxx $v was withdrawn: it reached the registries only in part. Use the next release."
 done
 if [ "${#yank[@]}" -gt 0 ]; then
   echo

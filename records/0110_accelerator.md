@@ -3,14 +3,14 @@ type: Standing Record
 kind: component
 name: SR-T1-ACCELERATOR
 title: SR-T1-ACCELERATOR (0110) — the derived T1 accelerator
-description: A disposable term-major index under .fux/runtime/ that makes warm queries fast and is forbidden from changing an answer. Candidates and statistics only, never scores.
+description: A disposable term-major index under .foxx/runtime/ that makes warm queries fast and is forbidden from changing an answer. Candidates and statistics only, never scores.
 status: accepted
 date: 2026-08-18
-feature: "`.fux/runtime/` — the derived index, `fux build`, and the block bound that makes skipping provable"
-owns: [src/fux/derive@a82eb0241406, node/src/derive@1a3bcf800947, tools/differential@fff75655b225, src/fux/schemas/runtime.schema.json@e7f2d4f8acb3]
+feature: "`.foxx/runtime/` — the derived index, `foxx build`, and the block bound that makes skipping provable"
+owns: [src/foxx/derive@830422ac2087, node/src/derive@0d3315c03bac, tools/differential@c68ea1e598f4, src/foxx/schemas/runtime.schema.json@ce7862a86c3f]
 laws: [L2, L4]
 timestamp: 2026-08-18T00:00:00Z
-content_sha: 21c54c8aedf55313ee4b8947b08d04d23f286a81e0f82e79152146c29f09159c
+content_sha: b07b349c73c7545ecfaddeb3bc5e99613c2577d71281e639713168a2d09796f6
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -18,8 +18,8 @@ content_sha: 21c54c8aedf55313ee4b8947b08d04d23f286a81e0f82e79152146c29f09159c
 **Owns** — the components this record decides:
 
 - [`node/src/derive/`](../node/src/derive) · dir
-- [`src/fux/derive/`](../src/fux/derive) · dir
-- [`src/fux/schemas/runtime.schema.json`](../src/fux/schemas/runtime.schema.json) · file
+- [`src/foxx/derive/`](../src/foxx/derive) · dir
+- [`src/foxx/schemas/runtime.schema.json`](../src/foxx/schemas/runtime.schema.json) · file
 - [`tools/differential/`](../tools/differential) · dir
 
 <!-- COMPONENTS-END -->
@@ -38,8 +38,8 @@ saying where each block is and what the best possible score inside it could be.
 Rare terms open first; once the k-th best score is known exactly, any block
 whose *best case* cannot beat it is never read at all.
 
-It lives in `.fux/runtime/`, is gitignored, and is **disposable** — a pure
-function of the committed shards. Delete it whenever; `fux build` brings it
+It lives in `.foxx/runtime/`, is gitignored, and is **disposable** — a pure
+function of the committed shards. Delete it whenever; `foxx build` brings it
 back.
 
 The rule that makes it safe: **it produces candidates and statistics, never
@@ -51,9 +51,9 @@ answer, only how quickly it arrives.
 
 ```mermaid
 flowchart TD
-    C[".fux/index/*.jsonl<br/>doc-major, COMMITTED"] -->|"fux build"| INV{"invariants hold?"}
+    C[".foxx/index/*.jsonl<br/>doc-major, COMMITTED"] -->|"foxx build"| INV{"invariants hold?"}
     INV -->|no| ERR["refuse, exit 1<br/>never a divergent accelerator"]
-    INV -->|yes| R[".fux/runtime/ — DERIVED"]
+    INV -->|yes| R[".foxx/runtime/ — DERIVED"]
     R --> P["postings/xx.jsonl<br/>term-major, blocks of 128"]
     R --> I["postings/xx.idx<br/>62-byte entries:<br/>offset · per-field mx · per-field mnw"]
     R --> D["docs.jsonl<br/>loc · title · flen · archived · superseded · mtime"]
@@ -66,15 +66,15 @@ flowchart TD
 <summary><b>ASCII twin</b> — the same diagram, for terminals, diffs, and any reader without a Mermaid renderer</summary>
 
 ```text
-   .fux/index/*.jsonl        doc-major, COMMITTED (the only input)
+   .foxx/index/*.jsonl        doc-major, COMMITTED (the only input)
           |
-          |  fux build
+          |  foxx build
           v
    invariants hold? --no--> refuse, exit 1   (never a divergent accelerator)
           |
          yes
           v
-   .fux/runtime/             DERIVED, gitignored, disposable
+   .foxx/runtime/             DERIVED, gitignored, disposable
       postings/xx.jsonl      term-major, blocks of 128 postings
       postings/xx.idx        62-byte entries: offset, length, per-field mx,
                              per-field mnw, doc range, count
@@ -90,11 +90,11 @@ flowchart TD
 ### Examples
 
 ```console
-$ fux ingest
+$ foxx ingest
 ingested 5 docs (5 changed), 5 shards written
 accelerator: 97 terms, 97 blocks, 104 postings (derived, not committed)
 
-$ fux build
+$ foxx build
 accelerator rebuilt from the committed index: 5 docs, 97 terms, 97 blocks, 104 postings
 ```
 
@@ -105,7 +105,7 @@ demonstrates is the shape:
 ```json
 {
   "analyzer": "v1", "block_size": 128, "blocks": 78, "docs": 3,
-  "index_schema": "fux.index.v1", "schema": "fux.runtime.v1",
+  "index_schema": "foxx.index.v1", "schema": "foxx.runtime.v1",
   "shards": {
     "2e.jsonl": "2d4f19bcd8f8af905da1103648c3df21007d3255",
     "88.jsonl": "61abfc1c7540bf7b0626fbb9de360a42496b5908",
@@ -118,8 +118,8 @@ demonstrates is the shape:
 When it drifts, the engine says so rather than answering from a stale cache:
 
 ```console
-$ fux doctor
-[OK] accelerator: stale (the committed index changed since it was built) - `ask` falls back to the scan; run `fux build`
+$ foxx doctor
+[OK] accelerator: stale (the committed index changed since it was built) - `ask` falls back to the scan; run `foxx build`
 ```
 
 ### Charts
@@ -230,7 +230,7 @@ filesystem mtimes, which are the cheap staleness pre-check and are not
 reproducible by construction.
 
 **10. The plane's four shapes are declared in one schema.**
-[`schemas/runtime.schema.json`](../src/fux/schemas/runtime.schema.json)
+[`schemas/runtime.schema.json`](../src/foxx/schemas/runtime.schema.json)
 declares the postings block line, the 62-byte offset entry, the doc table and
 `stats.json`. **One file for all four, deliberately** — they are written by one
 build, read by one query path, and versioned by **one string**, so four files
@@ -272,18 +272,18 @@ handed the same object.
 
 **Where this record's fixed values live — [L12](0014_LAW-12-values-live-in-config.md), W-225, 2026-09-27.**
 Each name below keeps its spelling in code and holds no literal: it is read from
-[`src/fux/constants.toml`](../src/fux/constants.toml), and a missing key stops the
+[`src/foxx/constants.toml`](../src/foxx/constants.toml), and a missing key stops the
 process naming it ([SR-CONSTANTS](0159_constants.md)). **The values are unchanged** —
 this moved where they are written, not what they are.
 
-- `src/fux/derive/format.py` — `RUNTIME_DIR` ← `[runtime] dir`, `BLOCK_SIZE` ← `[runtime] block_size`, `RUNTIME_SCHEMA` ← `[runtime] schema`, `DOCS_FIELDS` ← `[runtime] docs_fields`, `DOCS_NAME` ← `[runtime] docs`, `ANCHORS_DIR` ← `[runtime] anchors_dir`, `STATS_NAME` ← `[runtime] stats`, `MINED_NAME` ← `[runtime] mined`, `MANIFEST_NAME` ← `[runtime] manifest`, `STAMP_NAME` ← `[runtime] stamp`, `POSTINGS_DIR` ← `[runtime] postings_dir`, `DETERMINISTIC_FILES` ← `[graph] file`
+- `src/foxx/derive/format.py` — `RUNTIME_DIR` ← `[runtime] dir`, `BLOCK_SIZE` ← `[runtime] block_size`, `RUNTIME_SCHEMA` ← `[runtime] schema`, `DOCS_FIELDS` ← `[runtime] docs_fields`, `DOCS_NAME` ← `[runtime] docs`, `ANCHORS_DIR` ← `[runtime] anchors_dir`, `STATS_NAME` ← `[runtime] stats`, `MINED_NAME` ← `[runtime] mined`, `MANIFEST_NAME` ← `[runtime] manifest`, `STAMP_NAME` ← `[runtime] stamp`, `POSTINGS_DIR` ← `[runtime] postings_dir`, `DETERMINISTIC_FILES` ← `[graph] file`
 
 <!-- L12-VALUES-END -->
 
 **`build` ends by inflating every pinned index package** (W-299, 2026-10-25):
 `derive.build` (and `derive/build.mjs::build`) writes the repository's plane with
 `build_own` (`buildOwn`), then verifies each `kind = "index"` pin and builds
-its `.fux/runtime/pkg/<name>@<version>/` with that same function. When a
+its `.foxx/runtime/pkg/<name>@<version>/` with that same function. When a
 package's segment is rebuilt, and what it is refused for, are
 [SR-PKG-INDEX](0166_pkg-index.md)'s (decision 8, `derive/segments.py` and its
 twin); what the plane holds is this record's, unchanged.
@@ -329,7 +329,7 @@ differential evidence gathered at the default stands unmodified.
 ⚠ **Amended 2026-09-13: `Weighting` now carries ONE multiplier.** The three
 document priors that could also make `trivial` false — `superseded_weight`,
 `archived_weight`, `recency_half_life_days` — were removed (W-151, W-152;
-[SR-TUNE](0135_tuning.md) decision 15), leaving `.fux/config/tune.toml`'s `[priority]`.
+[SR-TUNE](0135_tuning.md) decision 15), leaving `.foxx/config/tune.toml`'s `[priority]`.
 **Nothing about this decision changes.** `maximum` is still the supremum over
 the configuration, the short-circuit still guards the property the bound rests
 on, and `tests/derive/test_weighted_bound.py` still drives the adversarial case
@@ -337,7 +337,7 @@ down both paths — through `[priority]` instead of `archived_weight`. **The
 vehicle is incidental; veto 5 binds whatever multiplier arrives next.**
 
 **`block_bound` takes a `Scoring` for the same reason.** `k1`, `b` and the five
-field weights are `.fux/config/tune.toml` keys, and they reach the **bound**, not only
+field weights are `.foxx/config/tune.toml` keys, and they reach the **bound**, not only
 the scorer; `accel_candidates`, `ask`, `_cannot_reach` and `_kth_score` thread
 the same object down. Document-level multipliers travel through `Weighting`,
 scoring parameters through `Scoring`; a multiplier or a parameter that reaches
@@ -376,7 +376,7 @@ Renamed 2026-08-27 on Arpit's ruling — *remove the trap at the source.*
   callers use; the module is implementation. An underscore says what was already
   true and **no caller changed** — where renaming the export would have touched
   roughly thirty sites for the same result.
-- ⚠ **What this shape had already cost, unnoticed:** `fux.refer`'s shadow made
+- ⚠ **What this shape had already cost, unnoticed:** `foxx.refer`'s shadow made
   `tests/refer/test_refer_plane.py` feed **three functions** to
   `inspect.getsource` while believing it was scanning three modules for
   `urllib`/`socket` imports. **L5's network import fence silently stopped
@@ -384,7 +384,7 @@ Renamed 2026-08-27 on Arpit's ruling — *remove the trap at the source.*
   `getsource` works on a function too. A shadow does not have to break a test to
   cost you one.
 - **Gated by [`tests/test_no_shadowed_submodules.py`](../tests/test_no_shadowed_submodules.py)**,
-  which walks every package under `src/fux/` and carries a companion test
+  which walks every package under `src/foxx/` and carries a companion test
   proving it can see a planted shadow — this repo has recorded vacuous passes
   before.
 
@@ -431,15 +431,15 @@ because printing the report's `⚠` to a cp1252 console raises
 `UnicodeEncodeError` *after* the comparison has already passed.
 
 ⚠ **The engine was never implicated in the mojibake** — `store/reader.py`
-reads bytes and every `read_text` in `src/fux/` names its encoding. Checked
+reads bytes and every `read_text` in `src/foxx/` names its encoding. Checked
 before the harness was touched, because *"fix the harness"* is what a session
 says when it has decided the answer first.
 
-🔴 **But the same call was wrong in four places inside `src/fux/`, and this is
+🔴 **But the same call was wrong in four places inside `src/foxx/`, and this is
 where that is stated** — cited, never restated, by the records owning them.
 `ingest/priors.py`, `maintain/runner.py` and `maintain/hooks.py` read **git**
-through `subprocess.run(text=True)`, and `store/fuxdir.py` writes that same
-call into the snippet `fux setup` leaves in a consumer's repository. Git's
+through `subprocess.run(text=True)`, and `store/foxxdir.py` writes that same
+call into the snippet `foxx setup` leaves in a consumer's repository. Git's
 output there is **paths**: on a Windows machine with one non-ASCII filename,
 `ingest` raises `UnicodeDecodeError` from inside the recency prior, or silently
 loses that file's date. All four now name `encoding="utf-8"` — with
@@ -453,11 +453,11 @@ is resolved through its committed manifest.** Added 2026-09-12 (W-107).
 
 `node_arm.py`, `graph_arm.py` and `adversarial_corpus.py` each did
 `sys.path.insert(0, ROOT / "src")` on the *same* argument they read the index
-from, so the only corpus any of them could run on was a fux checkout. A golden
+from, so the only corpus any of them could run on was a foxx checkout. A golden
 rung is a repo of documents with no `src/`. Engine root and corpus root are now
 two different things, and that is what let the arm run on the ladder at all.
 
-`rungs.py` resolves a rung name to `fux-lab`'s corpus and **verifies it against
+`rungs.py` resolves a rung name to `foxx-lab`'s corpus and **verifies it against
 `work/golden/ladder/rung-NNNNN.{index,sha256}` before a byte is read** — every
 document hash and the index root hash — refusing on drift.
 
@@ -471,21 +471,21 @@ the eight manifests' counts, their `seed/`+`ext/`-only paths, and the nesting
 **13. Two arms, because a discordance has to be attributable.** Added
 2026-09-12 (W-107), and it is a correction, not an addition.
 
-The Node arm called `scan.ask` directly. **`fux find` does not** — it calls
-`run_query`, which applies `.fux/config/tune.toml`, the archived weighting and the
+The Node arm called `scan.ask` directly. **`foxx find` does not** — it calls
+`run_query`, which applies `.foxx/config/tune.toml`, the archived weighting and the
 reranker. So the arm compared Node against a Python path no user reaches, and
 was green because both sides ignored the same things — the failure
 `queryset.py`'s own docstring names: a harness authored after the thing it
 checks gets authored to pass.
 
-| `--python-tune on` (default) | the **contract** — what `fux find` answers on this corpus |
+| `--python-tune on` (default) | the **contract** — what `foxx find` answers on this corpus |
 | `--python-tune off` | the **transcription** — `--no-tune` ([SR-TUNE](0135_tuning.md) decision 11), the engine's own answer |
 
 **They are the same run on a corpus whose tune is all-defaults**, which is
-every golden rung. They differ on fux's own repo — 90 of 174 comparisons
+every golden rung. They differ on foxx's own repo — 90 of 174 comparisons
 against 0 — because, **when this was measured, Node read no `tune.toml` at
 all**. ⚠ **Closed 2026-09-12** ([SR-NODE-SEARCH](0153_node-search.md) decision
-8): the reader now reads `.fux/config/tune.toml` and `.fux/config/output.toml`, and this repo
+8): the reader now reads `.foxx/config/tune.toml` and `.foxx/config/output.toml`, and this repo
 went 90 of 174 discordant to 0 of 199. The two arms still exist — the
 diagnostic pattern below is why — and on this repo they now agree.
 
@@ -497,7 +497,7 @@ cause. A single arm reports a number; two arms report a diagnosis.
 **14. The third arm compares SIX surfaces, and compared one until 2026-09-12.**
 
 Decision 13 recorded the find that the arm's Python side called `scan.ask`
-while `fux find` calls `run_query`, so **both readers were ignoring the same
+while `foxx find` calls `run_query`, so **both readers were ignoring the same
 files**. Closing that exposed the more general version of the same defect: the
 arm compared `find` and `ask` and nothing else, so every other surface was
 transcribed and never checked.
@@ -507,12 +507,12 @@ transcribed and never checked.
 | `find` · `ask` | the field table, per PRE-REG-NODE-2 §3 | — (already covered) |
 | `explain` · `graph` · `path` | **whole parsed payloads**, both CLIs | different key names in all three, and a hand-rolled breadth-first walk where Python runs a PPR expansion |
 | `mcp` | both servers, one stdio session each | handlers reading `args.id` where the advertised schema says `path` — in a package already on npm |
-| `fux.api` vs `node/src/index.mjs` | all six methods | `api.py` ranking without its tune file; Node dropping `ordinal` from every passage |
-| **the published BUNDLE vs the module tree** (`--bundle-cap`, 2026-09-12) | `find`/`ask`/`answer`, one MCP session, and the library export — whole payloads, both Node entry points | nothing: **0 discordant on this repo's index**. It was added because the arm read `node/fux.mjs` while a consumer runs the generated `.fux/node/fux.mjs` (L10, SR-NODE-SEARCH decisions 13-14) |
+| `foxx.api` vs `node/src/index.mjs` | all six methods | `api.py` ranking without its tune file; Node dropping `ordinal` from every passage |
+| **the published BUNDLE vs the module tree** (`--bundle-cap`, 2026-09-12) | `find`/`ask`/`answer`, one MCP session, and the library export — whole payloads, both Node entry points | nothing: **0 discordant on this repo's index**. It was added because the arm read `node/foxx.mjs` while a consumer runs the generated `.foxx/node/foxx.mjs` (L10, SR-NODE-SEARCH decisions 13-14) |
 
 🔴 **The bundle row is decisions 9-12's own lesson applied to the instrument
 itself** — *a transcription is only as true as the surface the instrument is
-aimed at.* Once `fux setup` and npm ship a generated artefact, an arm that
+aimed at.* Once `foxx setup` and npm ship a generated artefact, an arm that
 compares the module tree is measuring a thing nobody executes. ⚠ **And the
 bundler being deterministic does not cover it**: reproducible bytes can still
 compile, run and answer differently, so the comparison is on **answers**. The
@@ -556,7 +556,7 @@ is asserted instead is the invariant that Node cites no decoded document, on
 every answer).
 
 ⚠ **The graph lane is SKIPPED, loudly, on a corpus with no fresh derived
-plane.** Python's graph verbs refuse without `fux build` and Node's do not
+plane.** Python's graph verbs refuse without `foxx build` and Node's do not
 (SR-NODE-SEARCH decision 9), so there is nothing to compare there — and a lane
 that silently does not run is the failure decision 13 is about.
 
@@ -588,7 +588,7 @@ merely conservative, and nothing in it needed widening.
 - **It is cheap.** Anchor postings are link text: a handful of words per edge
   against thousands per body.
 
-**15a. `fux.runtime.v6` — the anchor plane.** `anchors/<prefix>.json` holds the
+**15a. `foxx.runtime.v6` — the anchor plane.** `anchors/<prefix>.json` holds the
 reverse map term → `[(docidx, count)]`; `docs.jsonl` carries each document's
 `alen`; `stats.json` carries `total_anchor_len`. All three are folded from the
 committed shards alone and gitignored, which is the whole of Arpit's ruling:
@@ -687,14 +687,14 @@ so that a v8 plane, which carries the counts, is refused and rebuilt.
 tier two. That means Node will also write."*
 
 - **The layout this record already states is the contract, unchanged.** No
-  file, field, schema string or binary shape moves. `.fux/runtime/` is the one
-  query cache fux has, and both runtimes use the same one.
+  file, field, schema string or binary shape moves. `.foxx/runtime/` is the one
+  query cache foxx has, and both runtimes use the same one.
 - **Node reads it** (Tier 1) when a transcription of `is_fresh` says it is
   fresh, and answers from its own scan otherwise — never an error, as here.
   Decisions 1–7 and 15–17 bind the Node reader exactly as they bind this one:
   candidates and statistics only, the rounding-aware skip, the anchor seed.
   ⚠ `stamp.json`'s `mtime_ns` exceeds 2⁵³ — the Node stat must be BigInt.
-- **Node builds it** (Tier 2) with its own `fux build`, from the committed
+- **Node builds it** (Tier 2) with its own `foxx build`, from the committed
   shards alone (d1), refusing on the same invariants (d7), under the same
   `write.lock` ([SR-LOCKS](0140_locks.md)). **The output must equal this
   build's byte for byte** on every file but `stamp.json` — which extends
@@ -711,7 +711,7 @@ tier two. That means Node will also write."*
   1–7 and 15–16 bind them line for line. One committed fixture,
   `tests/derive/idx-fixture.*`, is decoded by both suites.
 - **Tier 2 is built** (2026-10-03): `node/src/derive/build.mjs` is `_build.py`'s
-  twin, and `node fux.mjs build` writes the plane. **A Node-built and a
+  twin, and `node foxx.mjs build` writes the plane. **A Node-built and a
   Python-built plane are byte-identical** on every file but `stamp.json`, on
   this repo, rung-01000, rung-10000 and the adversarial index
   ([report](../work/regression/2026-09-30-shared-runtime/report.md) §Tier 2). Each runtime reads the other's plane
@@ -733,7 +733,7 @@ on 2026-10-04 (Arpit) and BUILT the same day (W-259;
   stale for all three. **No new staleness rule exists**, and none may: a second
   rule is a second thing to drift.
 - 🔴 **The harness forces the rebuild on every Node child** — `node_arm.py`'s
-  `node_env()` and `graph_arm.py` set `FUX_GRAPH_REBUILD=1` (`[env]
+  `node_env()` and `graph_arm.py` set `FOXX_GRAPH_REBUILD=1` (`[env]
   graph_rebuild`). The arm runs where the plane IS fresh (`graph_lane_ready`
   requires it), so without the switch the graph lane would compare Python's
   `graph.json` with itself and pass. `tests/test_differential_arm.py` fails on a
@@ -753,9 +753,9 @@ on 2026-10-04 (Arpit) and BUILT the same day (W-259;
 **No decision here moved** (W-261, 2026-10-05): the four runtime companions' writers moved out of `derive/_build.py` into files their records own — `docstable.py`, `manifest.py`, `stamp.py`, `stats.py`, each with a Node twin beside `build.mjs`. `_build.py` still decides when each is written, in the same order, and `format.py` gained `write_json` (Node: `writeJson`), the serializer `_build.py` used to hold. Every `DETERMINISTIC_FILES` byte is identical. `tools/differential` imports `source_paths` from `acquire/sourcesfile.py`.
 
 
-**W-236 — section records (2026-10-10; built on branch `w236-sections`, unmerged until [its run](../work/regression/2026-10-10-section-records/PRE-REGISTRATION.md) passes).** The accelerator carries the section plane ([SR-SECTIONS](0161_sections.md) decision 7). `fux build` derives `sections.json` (one row `[docidx, k, flen]` per section record, in `(docidx, k)` order) and `sections/<prefix>.json` (term → `[secidx, tf]`), from `.fux/index/sections/` alone. It **refuses an index whose planes disagree**: an orphan section, or an `nsec` that is not the count under its id. With `section_weight > 0`, `_cannot_reach` adds `λ · idf(h) · (k1 + 1) · w(h)` per deferred term before `× weighting.maximum`. That is sound because one BM25 term contribution is below `idf · (k1 + 1)` at any tf and length. Each candidate's sections are then read in full for every query term. `RUNTIME_SCHEMA` is `fux.runtime.v10`.
+**W-236 — section records (2026-10-10; built on branch `w236-sections`, unmerged until [its run](../work/regression/2026-10-10-section-records/PRE-REGISTRATION.md) passes).** The accelerator carries the section plane ([SR-SECTIONS](0161_sections.md) decision 7). `foxx build` derives `sections.json` (one row `[docidx, k, flen]` per section record, in `(docidx, k)` order) and `sections/<prefix>.json` (term → `[secidx, tf]`), from `.foxx/index/sections/` alone. It **refuses an index whose planes disagree**: an orphan section, or an `nsec` that is not the count under its id. With `section_weight > 0`, `_cannot_reach` adds `λ · idf(h) · (k1 + 1) · w(h)` per deferred term before `× weighting.maximum`. That is sound because one BM25 term contribution is below `idf · (k1 + 1)` at any tf and length. Each candidate's sections are then read in full for every query term. `RUNTIME_SCHEMA` is `foxx.runtime.v10`.
 
-**W-278 — `fux.runtime.v11` (2026-10-13; branch, unmerged).** `stats.json` drops `sec_units` and `sec_total_flen` ([SR-RUNTIME-STATS](0125_runtime-stats.md)); `accel.py::attach_sections_by_id` serves the scan's section attachment from `sections.json` and the section postings when `is_fresh` holds ([SR-SECTIONS](0161_sections.md) decision 7). On the Node side `isFresh` and `readStamp` moved to `node/src/derive/fresh.mjs`, re-exported by `accel.mjs`, because the scan now needs them and `accel.mjs` imports the scan: the bundle refuses an import cycle. No decision here moved.
+**W-278 — `foxx.runtime.v11` (2026-10-13; branch, unmerged).** `stats.json` drops `sec_units` and `sec_total_flen` ([SR-RUNTIME-STATS](0125_runtime-stats.md)); `accel.py::attach_sections_by_id` serves the scan's section attachment from `sections.json` and the section postings when `is_fresh` holds ([SR-SECTIONS](0161_sections.md) decision 7). On the Node side `isFresh` and `readStamp` moved to `node/src/derive/fresh.mjs`, re-exported by `accel.mjs`, because the scan now needs them and `accel.mjs` imports the scan: the bundle refuses an import cycle. No decision here moved.
 
 **W-273 phase 2 (2026-10-13):** `accel.py::attach_sections_by_id` moved to `query/sections.py` and its Node half from `fresh.mjs` to `node/src/query/sections.mjs`, both owned by [SR-SECTIONS](0161_sections.md); `fresh.mjs` keeps `isFresh` and `readStamp`. No decision here moved.
 
@@ -781,7 +781,7 @@ on 2026-10-04 (Arpit) and BUILT the same day (W-259;
 - **The differential law now covers the confidence block too.** `accel.ask`
   threads `stats_out` straight through to `rank()`, so both generators derive
   `df` over the same query hashes and report the same `n`, and `--fast` and
-  `--scan` cannot disagree about how confident fux is
+  `--scan` cannot disagree about how confident foxx is
   ([SR-CONFIDENCE](0141_confidence.md) decision 9).
 - ⚠ **The block bound is why `support` is not a corpus-wide count.** This plane
   skips documents it has *proved* cannot reach the top `k`, so it never scores
@@ -789,9 +789,9 @@ on 2026-10-04 (Arpit) and BUILT the same day (W-259;
   matched"* would therefore differ between the two paths — a law break — so
   `support` counts only what both paths agree on. The better number is not
   available honestly, and the law is worth more than the better number.
-- **`fux build` is a pure optimisation.** Nothing about correctness depends on
+- **`foxx build` is a pure optimisation.** Nothing about correctness depends on
   the derived plane existing.
-- **`rm -rf .fux/runtime` is always safe**, which is what lets the build be
+- **`rm -rf .foxx/runtime` is always safe**, which is what lets the build be
   aggressive.
 - **Two formats to keep in step.** The offset table's struct is a binary
   contract; `RUNTIME_SCHEMA` exists so a mismatch triggers a rebuild rather than
@@ -812,7 +812,7 @@ on 2026-10-04 (Arpit) and BUILT the same day (W-259;
 - **The bound must stay an upper bound.** Any future scoring change — a sixth
   field, a different saturation — invalidates `block_bound` and the skipping
   argument with it. That is the veto below.
-- **`fux build` is a two-lane build, and the second lane is not this
+- **`foxx build` is a two-lane build, and the second lane is not this
   record's.** The graph plane ([SR-GRAPH](0126_graph.md)) is written by the
   same `build()` call, from the same single pass over the committed shards —
   `_read_committed` returns the parsed records alongside the doc table so the
@@ -880,8 +880,8 @@ on 2026-10-04 (Arpit) and BUILT the same day (W-259;
   `_rank_of` matched `r.id` (`"file:docs/…"`) against the goldens' bare `doc`
   paths, so no rank could ever match and every non-`known_failure` golden
   failed even when the top result was correct. And it called `scan_ask`/
-  `accel.ask` directly with no `weighting`, so `.fux/config/tune.toml` was never
-  applied — a systematic divergence from what `fux ask` actually returns, not
+  `accel.ask` directly with no `weighting`, so `.foxx/config/tune.toml` was never
+  applied — a systematic divergence from what `foxx ask` actually returns, not
   noise. Fixed by routing both modes through `run_query` (the same entrypoint
   `cmd_ask` uses) with one shared `Tune`, loaded once per corpus; the harness
   now reproduces the retired consumer harness's own count exactly (41 pass / 0
@@ -909,12 +909,12 @@ on 2026-10-04 (Arpit) and BUILT the same day (W-259;
 
 ### Reference (required)
 
-- The generator — [`src/fux/derive/_build.py`](../src/fux/derive/_build.py);
+- The generator — [`src/foxx/derive/_build.py`](../src/foxx/derive/_build.py);
   the candidate path and the skipping proof —
-  [`accel.py`](../src/fux/derive/accel.py) (its module docstring is the
+  [`accel.py`](../src/foxx/derive/accel.py) (its module docstring is the
   normative statement of the argument); the on-disk shapes —
-  [`format.py`](../src/fux/derive/format.py) and
-  [`runtime.schema.json`](../src/fux/schemas/runtime.schema.json).
+  [`format.py`](../src/foxx/derive/format.py) and
+  [`runtime.schema.json`](../src/foxx/schemas/runtime.schema.json).
 - The bound, exhaustively tested against every posting —
   [`tests/derive/test_bounds.py`](../tests/derive/test_bounds.py); the
   mutation-verified weighted case —
@@ -942,22 +942,22 @@ added directly in `rank()` re-opens exactly this defect, silently.
 ```bash
 # 1. the differential law, the property the whole design rests on
 # (scan is the default; --fast is what exercises this file)
-diff <(fux ask "any query" --json --top 5) <(fux ask "any query" --json --top 5 --fast) \
+diff <(foxx ask "any query" --json --top 5) <(foxx ask "any query" --json --top 5 --fast) \
   && echo IDENTICAL
 
 # 2. the bound is still an upper bound over every posting
 pytest -q tests/derive/test_bounds.py
 
 # 3. the accelerator still produces no scores
-grep -nE 'K1|B \*|idf\(' src/fux/derive/accel.py
+grep -nE 'K1|B \*|idf\(' src/foxx/derive/accel.py
 # expect: only inside block_bound — score arithmetic anywhere else is the veto
 
 # 4. the derived plane still has exactly one input
-grep -n 'index_dir\|shard_path\|runtime_dir' src/fux/derive/_build.py
-# expect: reads .fux/index only, writes .fux/runtime only
+grep -n 'index_dir\|shard_path\|runtime_dir' src/foxx/derive/_build.py
+# expect: reads .foxx/index only, writes .foxx/runtime only
 
 # 5. every score multiplier is routed through Weighting
-grep -nE '\*=' src/fux/query/rank.py
+grep -nE '\*=' src/foxx/query/rank.py
 # expect: only multiplies Weighting owns
 
 # 6. the bound survives a NON-default weight, including the adversarial case
@@ -985,10 +985,10 @@ evidence.*
 
 **Code**
 
-- [`src/fux/derive/accel.py`](../src/fux/derive/accel.py)
-- [`src/fux/derive/_build.py`](../src/fux/derive/_build.py)
-- [`src/fux/derive/format.py`](../src/fux/derive/format.py)
-- [`src/fux/schemas/runtime.schema.json`](../src/fux/schemas/runtime.schema.json)
+- [`src/foxx/derive/accel.py`](../src/foxx/derive/accel.py)
+- [`src/foxx/derive/_build.py`](../src/foxx/derive/_build.py)
+- [`src/foxx/derive/format.py`](../src/foxx/derive/format.py)
+- [`src/foxx/schemas/runtime.schema.json`](../src/foxx/schemas/runtime.schema.json)
 - [`tests/derive/test_bounds.py`](../tests/derive/test_bounds.py)
 - [`tests/test_tune_boundary.py`](../tests/test_tune_boundary.py)
 - [`tools/differential/run.py`](../tools/differential/run.py)

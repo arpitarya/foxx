@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""W-175 — does a `fux correct` line help phrasings OTHER than its own?
+"""W-175 — does a `foxx correct` line help phrasings OTHER than its own?
 
-**The one claim [`fux correct`](../../records/0137_enrich.md) shipped
+**The one claim [`foxx correct`](../../records/0137_enrich.md) shipped
 unmeasured**, and the single argument on which document expansion beat an
 editorial pin: *(a) yes, but brittle — one phrasing fixed, the next still
 wrong. (b) best fit — generalises across phrasings.*
@@ -14,7 +14,7 @@ per paraphrase per arm and prints the paired counts.
 ## What it does, per correction
 
 1. measure every paraphrase **before** — is the target in the top 3?
-2. `fux correct "<the correction's own question>" <target>`
+2. `foxx correct "<the correction's own question>" <target>`
 3. re-ingest, so the appended question reaches `ctx`
 4. measure every paraphrase **again**
 
@@ -35,7 +35,7 @@ itself, which is the thing document expansion was *not* chosen for.
 
 So it takes them as a **file**, and refuses to run without one.
 
-⚠ **Run on a SCRATCH COPY.** It writes `.fux/enrich/` and re-ingests.
+⚠ **Run on a SCRATCH COPY.** It writes `.foxx/enrich/` and re-ingests.
 
     python3 tools/quality-controls/correction_generalisation.py \
         --tree /tmp/scratch --arm iii --paraphrases paraphrases-iii.jsonl \
@@ -56,7 +56,7 @@ TOP = 3
 
 def run(tree: Path, *args: str) -> dict | None:
     out = subprocess.run(
-        [sys.executable, "-m", "fux.cli", *args], cwd=tree, capture_output=True, text=True
+        [sys.executable, "-m", "foxx.cli", *args], cwd=tree, capture_output=True, text=True
     )
     try:
         return json.loads(out.stdout)
@@ -74,7 +74,7 @@ def hit(tree: Path, question: str, target: str) -> bool | None:
 
 def file_correction(tree: Path, question: str, target: str) -> bool:
     out = subprocess.run(
-        [sys.executable, "-m", "fux.cli", "correct", question, target],
+        [sys.executable, "-m", "foxx.cli", "correct", question, target],
         cwd=tree, capture_output=True, text=True,
     )
     if out.returncode != 0:
@@ -86,7 +86,7 @@ def reingest(tree: Path) -> bool:
     # ⚠ `--no-fetch`: this is a local corpus and the run must not depend on a
     # network, on a path L5 fences (W-177 made the bare verb networked).
     out = subprocess.run(
-        [sys.executable, "-m", "fux.cli", "ingest", "--no-fetch"],
+        [sys.executable, "-m", "foxx.cli", "ingest", "--no-fetch"],
         cwd=tree, capture_output=True, text=True,
     )
     return out.returncode == 0

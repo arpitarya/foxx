@@ -1,7 +1,7 @@
 ---
 type: Handoff
 name: W-265
-description: "Research item (Arpit, 2026-10-04, W-260 line 1): doc_coverage_floor came back INCONCLUSIVE (0.80 catches 12 of 21 unanswerables, p = 0.35). Deep research on how fux can better tell an unanswerable question from an answerable one — mechanisms, what the literature does, what data it needs — ending in a proposal. doc_coverage_floor stays 0.0 meanwhile."
+description: "Research item (Arpit, 2026-10-04, W-260 line 1): doc_coverage_floor came back INCONCLUSIVE (0.80 catches 12 of 21 unanswerables, p = 0.35). Deep research on how foxx can better tell an unanswerable question from an answerable one — mechanisms, what the literature does, what data it needs — ending in a proposal. doc_coverage_floor stays 0.0 meanwhile."
 item: W-265
 filed: 2026-10-04
 filed_by: "Arpit (Cowork)"
@@ -17,7 +17,7 @@ ball: agent
 | step | what we do | what it gives us | state |
 |---|---|---|---|
 | 1 | Find out why the coverage check missed (it caught 12 of 21) | what the missed questions have in common | ⏳ |
-| 2 | List signals fux can compute without a model | candidate ways to spot "I can't answer this" | ⏳ |
+| 2 | List signals foxx can compute without a model | candidate ways to spot "I can't answer this" | ⏳ |
 | 3 | Check what published research already does | proven methods we can borrow | ⏳ |
 | 4 | Work out how much test data a fair test needs | a test that can actually tell | ⏳ |
 | 5 | Write the proposal; Arpit picks | a decision and a first measurement plan | 🔴 Arpit decides |
@@ -43,7 +43,7 @@ should not be answered."*
    unanswerables — what do the misses and the 61 wrongly-demoted answers have
    in common (by shape, not by reading the sealed key — use the retired open
    sets only, L11).
-2. **Candidate signals**, each with how fux could compute it deterministically
+2. **Candidate signals**, each with how foxx could compute it deterministically
    (L4: no model at query time): score gap between rank 1 and 2; the
    identifier test (an id in the question that no document holds — the
    `PROJ-126` case); term-level coverage weighted by idf; agreement between
@@ -53,7 +53,7 @@ should not be answered."*
 3. **What the literature does** — query performance prediction (pre- and
    post-retrieval predictors: clarity, WIG, NQC, SCQ), unanswerability in QA
    (e.g. SQuAD 2.0-style no-answer), selective prediction / abstention — and
-   which predictors are deterministic and cheap enough for fux.
+   which predictors are deterministic and cheap enough for foxx.
 4. **The data problem:** the replay had 21 reachable unanswerables against a
    20-row headroom bar. What a set needs (≥ 60 reachable unanswerables?) and
    how it is authored under SR-WORK-TESTDATA (T9 near-misses, A1 blind author)

@@ -22,7 +22,7 @@ item: W-236
   The seed documents are the long ones (6.3 sections each), and the generated
   extension documents average about 4.
 
-To reproduce one rung: `.venv/bin/python tools/section-size/measure.py --ladder ~/my_programs/fux-lab/corpora/golden --rungs rung-10000 --out /tmp/x.json`.
+To reproduce one rung: `.venv/bin/python tools/section-size/measure.py --ladder ~/my_programs/foxx-lab/corpora/golden --rungs rung-10000 --out /tmp/x.json`.
 
 ## 2 · What the ladder does not exercise
 
@@ -51,4 +51,4 @@ To reproduce one rung: `.venv/bin/python tools/section-size/measure.py --ladder 
 **0 misses on every rung.** For every split document, the section records'
 body and heading token counts add up exactly to what `extract.py` counts for
 the whole document. SR-SECTIONS decision 3's invariant holds on this corpus,
-so a `fux build` check of it (decision 6) would not fire on the ladder.
+so a `foxx build` check of it (decision 6) would not fire on the ladder.

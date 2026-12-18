@@ -44,21 +44,21 @@ Ruled 2026-10-04 (W-251 §4): **the shape is declared now, in SR-CLI, as
 *declared, not shipped*; the build still waits for the caller.** A declared
 shape is what stops the first caller inventing one.
 
-**Today.** `fux add` prints `"{action:9s} {line}"` / `"  was …"` / `"  in
+**Today.** `foxx add` prints `"{action:9s} {line}"` / `"  was …"` / `"  in
 <list>"`, then stderr `fetching <url>`, then on a failed announced fetch
 *"the line is written; the fetch failed: <reason>"* (exit 1); `remove` prints
 dropped document and edge counts (`sources.py:971–1166`). `IngestReport`
 (`ingest/run.py:104–140`) already carries `doc_count, changed_count,
 reused_count, deleted_count, skipped[], warnings[], written_shards`. `correct
 --json` exists but only on `--list`, a read path — the record's sentence holds.
-**No caller exists:** `fux mcp` exposes `fux_search`, `fux_passage`,
-`fux_related` only; `fux.api` excludes *"anything that writes"*; no agent
+**No caller exists:** `foxx mcp` exposes `foxx_search`, `foxx_passage`,
+`foxx_related` only; `foxx.api` excludes *"anything that writes"*; no agent
 template parses `add` output.
 
 **The declared shape** (SR-CLI, via W-245):
 
 ```json
-{"entry": "<normalized>", "list": ".fux/sources/urls", "kind": "url|dir|file|types",
+{"entry": "<normalized>", "list": ".foxx/sources/urls", "kind": "url|dir|file|types",
  "recorded": {"action": "added|updated|unchanged|excluded", "line": "...", "was": "..."|null},
  "fetched":  {"attempted": true, "ok": true, "reason": null}|null,
  "ingested": {"documents": n, "changed": n, "carried": n, "deleted": n, "shards_written": n,
@@ -68,7 +68,7 @@ template parses `add` output.
 Exit codes unchanged. `remove --json` reuses `recorded` + `ingested.deleted` +
 `dropped_edges`.
 
-**Trigger:** a `fux_add` MCP tool or an `api.add` is proposed in a record. Then:
+**Trigger:** a `foxx_add` MCP tool or an `api.add` is proposed in a record. Then:
 **S–M, Sonnet** — `cli.py` (`--json` on `add`/`remove`), `sources.py::cmd_add/
 cmd_remove`, `output_config.CLI_VERBS` rows, the `[cli.json.add]` resolution
 (SR-OUTPUT d10's `default=None` trap at `cli.py:329–333`), an e2e test, and

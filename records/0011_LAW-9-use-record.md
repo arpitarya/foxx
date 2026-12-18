@@ -10,7 +10,7 @@ feature: the rationale, history and reopen-trigger of L9
 owns: []
 laws: [L9]
 timestamp: 2026-08-27T00:00:00Z
-content_sha: e9c5a51ee7468ff13a662351a09d9a19bc30c2e9977b77c57cae430c32b3dcd3
+content_sha: 5278159d4e78f30d4cbf9a720ac5fceb6554d945a3a075853bc8187f04752f3e
 ---
 
 # SR-LAW-9 — L9 — a use record is never committed
@@ -26,18 +26,18 @@ content_sha: e9c5a51ee7468ff13a662351a09d9a19bc30c2e9977b77c57cae430c32b3dcd3
 > [SR-LAW-0](0002_LAW-0-authority.md) decisions 1 and 5, on Arpit's ruling of
 > 2026-09-06. ⚠ **`CLAUDE.md` is not the source any more**; amend the law here.
 
-**The one-line case.** L2–L7 all govern what fux does to documents. None of them reached a record of what somebody went looking for.
+**The one-line case.** L2–L7 all govern what foxx does to documents. None of them reached a record of what somebody went looking for.
 
 **The handle:** *A use record is never committed* — the one-line form from [SR-LAWS](0001_LAWS.md)'s
 table. ⚠ **A handle is not the law**; read the law in §2 below.
 
-**The gap this filled.** [L3](0005_LAW-3-content-never-durable.md) governs *corpus content* — and a query is not content, however precisely it describes one. So a durable log of questions and answers sat outside every law fux had, while a durable use record **already existed** (`.fux/runtime/last-cited.json`) and there was live pressure to grow it.
+**The gap this filled.** [L3](0005_LAW-3-content-never-durable.md) governs *corpus content* — and a query is not content, however precisely it describes one. So a durable log of questions and answers sat outside every law foxx had, while a durable use record **already existed** (`.foxx/runtime/last-cited.json`) and there was live pressure to grow it.
 
 **L9 as it now stands is one test: will this end up in a commit?** Plaintext questions and answers are legal. There is no law-level size bound. A stdout provenance receipt is legal. **Every durable trace lives on a gitignored path and never reaches a committed byte.**
 
-### ⚠ `.fux/` IS NOT THE TEST — gitignored is
+### ⚠ `.foxx/` IS NOT THE TEST — gitignored is
 
-`.fux/` declares **five committed directories** (`index`, `sources`, `fetchers`, `decoders`, `enrich`) and **three committed files** (`tune.toml`, `output.toml`, `.fuxignore`) against exactly **one** derived directory, `runtime/`. A reader who took *"inside `.fux/` is fine"* from anywhere would put a journal beside the committed index.
+`.foxx/` declares **five committed directories** (`index`, `sources`, `fetchers`, `decoders`, `enrich`) and **three committed files** (`tune.toml`, `output.toml`, `.foxxignore`) against exactly **one** derived directory, `runtime/`. A reader who took *"inside `.foxx/` is fine"* from anywhere would put a journal beside the committed index.
 
 ### The same-day history, kept because the wording moved twice
 
@@ -56,7 +56,7 @@ table. ⚠ **A handle is not the law**; read the law in §2 below.
 
 **No law now says a use record may not be transmitted.** That is a deliberate outcome — Arpit, asked directly: ***"drop it — L9 is only about commits."*** [L5](0007_LAW-5-offline-by-default.md) does not close it: L5 is offline *by default* and already carries a fenced network path.
 
-**What holds today is the code, not a law** — nothing under `store/lastcited.py` or `query/provenance.py` imports a transport, and `fux verify` never fetches.
+**What holds today is the code, not a law** — nothing under `store/lastcited.py` or `query/provenance.py` imports a transport, and `foxx verify` never fetches.
 
 **Diagram — Mermaid and its ASCII twin. Update both, always, together.**
 
@@ -112,14 +112,14 @@ Amending a law needs Arpit's ruling, named in this record
 ([SR-LAW-0](0002_LAW-0-authority.md) decision 3).
 
 <!-- LAW-TEXT:BEGIN L9 -->
-- **L9** · **A use record is never committed.** Fux may record what was asked
+- **L9** · **A use record is never committed.** Foxx may record what was asked
   and what was answered — **in plaintext, with no law-level size bound** — and
   may print a per-answer provenance receipt on stdout. **Every durable trace of
   use lives on a gitignored path and never reaches a committed byte.**
-  ⚠ **Gitignored is the test, not `.fux/`.** `.fux/index/`, `sources/`,
+  ⚠ **Gitignored is the test, not `.foxx/`.** `.foxx/index/`, `sources/`,
   `fetchers/`, `decoders/`, `enrich/`, `tune.toml`, `output.toml` and
-  `.fuxignore` are all **committed**; `.fux/runtime/` is the only derived
-  directory under it. *"Inside `.fux/`"* is not the rule and would put a journal
+  `.foxxignore` are all **committed**; `.foxx/runtime/` is the only derived
+  directory under it. *"Inside `.foxx/`"* is not the rule and would put a journal
   beside the committed index. **L3 governs the corpus; L9 governs the record of
   who went looking in it** — a query is not content, and no other law reached
   it. ⚠ **Ruled three times on 2026-08-27 (Arpit): written, reverted, then
@@ -145,21 +145,21 @@ on 2026-09-06 at Arpit's ruling.
 
 **1. A use record is never committed.** One clause; that is the whole law.
 
-**2. Gitignored is the test, not `.fux/`.** The five committed directories under `.fux/` make *"inside `.fux/`"* actively wrong.
+**2. Gitignored is the test, not `.foxx/`.** The five committed directories under `.foxx/` make *"inside `.foxx/`"* actively wrong.
 
 **3. Plaintext is legal and there is no law-level size bound.** *"A log you cannot read answers no question anyone actually asks of it."* A size bound remains a design default — Arpit's standing rule is **state the cost, do not clamp the knob**.
 
 **4. Transmission is NOT this law's subject.** Ruled explicitly. The trade was accepted and the trip-wire below replaces the clause.
 
 **A counts record handed to a consumer's own code is not a use record, and
-`.fux/runtime/observers.json` is** (W-170, 2026-09-15).
+`.foxx/runtime/observers.json` is** (W-170, 2026-09-15).
 
 Two things arrived with the observer hook and this law treats them differently:
 
 | | what it is | where it lives |
 |---|---|---|
 | the **record** handed to `observe()` | counts, a hash, names from a fixed vocabulary — **no question, no document, no answer** | nowhere; it is an argument, in memory, in the consumer's own process |
-| the **liveness file** `fux doctor` reads | *an observer fired on the last run* | `.fux/runtime/observers.json`, **gitignored** |
+| the **liveness file** `foxx doctor` reads | *an observer fired on the last run* | `.foxx/runtime/observers.json`, **gitignored** |
 
 **The first is not a use record at all.** It says a query happened and how big
 the answer was; it cannot say what was asked or what was returned, and
@@ -167,13 +167,13 @@ the answer was; it cannot say what was asked or what was returned, and
 question is still a fingerprint of it, and two consumers could join on it.
 
 **The second is one, and it is on a gitignored path**, which is this law's own
-test — *gitignored is the test, not `.fux/`*. It is one file, overwritten per
+test — *gitignored is the test, not `.foxx/`*. It is one file, overwritten per
 run, carrying two lists of filenames.
 
-⚠ **What this law does NOT reach, stated because the gap is real:** once fux
+⚠ **What this law does NOT reach, stated because the gap is real:** once foxx
 hands the record to consumer code, **where that code puts it is the consumer's
-decision and no law of fux's governs it.** A subscriber may write it anywhere,
-including a committed path in its own repository. What fux guarantees is that
+decision and no law of foxx's governs it.** A subscriber may write it anywhere,
+including a committed path in its own repository. What foxx guarantees is that
 what it hands over cannot identify a question or a document — so the worst a
 careless subscriber can commit is a count. That is the whole reason the schema
 is closed and greped rather than merely documented.
@@ -196,23 +196,23 @@ is closed and greped rather than merely documented.
 ### Reference (required)
 
 - `CLAUDE.md` §Non-negotiable constraints — the normative text. Repo path: [`../../CLAUDE.md`](../CLAUDE.md)
-- [`src/fux/store/lastcited.py`](../src/fux/store/lastcited.py) — the first durable use record
+- [`src/foxx/store/lastcited.py`](../src/foxx/store/lastcited.py) — the first durable use record
 - [SR-PROVENANCE](0142_provenance.md) — the second, and the record the reversal produced
-- [SR-DOTFUX](0102_fux-directory.md) — the committed/derived/acquired split this law's test depends on
+- [SR-DOTFOXX](0102_foxx-directory.md) — the committed/derived/acquired split this law's test depends on
 - **The grounding — the AOL search-log release (2006).** 20 million queries, usernames replaced by numbers, one user identified *from the queries alone*: Barbaro & Zeller, *A Face Is Exposed for AOL Searcher No. 4417749*, NYT, 9 August 2006 — https://www.nytimes.com/2006/08/09/technology/09aol.html
 
 ### Veto condition
 
-**Reopen if** a use record appears on a committed path, or if `.fux/runtime/` stops being gitignored.
+**Reopen if** a use record appears on a committed path, or if `.foxx/runtime/` stops being gitignored.
 
 **Also reopen if anything proposes transmitting a use record** — telemetry, a support bundle, a `doctor --json` upload, a hosted judge, a crash reporter. ⚠ **This is not an L9 violation and must not be reported as one.** The ratification took that clause out on purpose; the trade was that nothing in law stops it, and this is the trip-wire accepted in its place.
 
-**Also reopen if `.fux/runtime/` becomes shareable by any route** — that is the reversal's blast radius arriving.
+**Also reopen if `.foxx/runtime/` becomes shareable by any route** — that is the reversal's blast radius arriving.
 
 **How to check it:**
 
 ```bash
-git check-ignore -q .fux/runtime && echo IGNORED    # expect: IGNORED
-grep -rn 'journal\|last-cited' src/fux --include='*.py' | grep -E 'urlopen|requests|socket'
+git check-ignore -q .foxx/runtime && echo IGNORED    # expect: IGNORED
+grep -rn 'journal\|last-cited' src/foxx --include='*.py' | grep -E 'urlopen|requests|socket'
 # expect: no output. A hit does not break L9 — it means the named gap has arrived.
 ```

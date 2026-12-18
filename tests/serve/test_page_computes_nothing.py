@@ -10,7 +10,7 @@ true one helpful commit at a time.
 
 | allowed | why |
 |---|---|
-| a percentage of #1, for a bar width | presentation; the number shown is still fux's |
+| a percentage of #1, for a bar width | presentation; the number shown is still foxx's |
 | the difference of two **printed** numbers | a delta between two fields is not a new claim |
 | a share of the printed per-term contributions, for a stacked segment | same: `contribution` is a field of `--why` |
 
@@ -32,7 +32,7 @@ from pathlib import Path
 
 import pytest
 
-from fux.serve import PAGE
+from foxx.serve import PAGE
 
 SOURCE = PAGE.read_text(encoding="utf-8")
 SCRIPT = SOURCE.split("<script>", 1)[-1].split("</script>", 1)[0]
@@ -91,7 +91,7 @@ def test_the_page_never_reads_a_clock():
     ⚠ **`ask --json` carries no `ms` fields today**, so the stepper shows stage
     *completion* rather than stage duration and prints no timing at all. That is
     the honest version of the requirement: L4 forbids wall-clock output in what
-    fux writes, so a page that invented durations would be printing a number no
+    foxx writes, so a page that invented durations would be printing a number no
     verb produced. If `--why` ever gains `ms`, the stepper reads it — and this
     test still holds, because reading a field is not reading a clock.
     """
@@ -123,7 +123,7 @@ def test_the_page_only_asks_routes_this_server_serves():
     The X-ray tabs' routes are read off the server's own table (W-220), so a
     route added there is served here without a second list to keep in step.
     """
-    from fux.serve import _INSPECT_ROUTES
+    from foxx.serve import _INSPECT_ROUTES
 
     served = {"/ask", "/answer", "/graph", "/health", "/"} | set(_INSPECT_ROUTES)
     for path in re.findall(r'fetch\("([^"?]+)', SCRIPT):

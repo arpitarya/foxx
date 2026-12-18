@@ -115,20 +115,20 @@ this machine to read.
 
 ```bash
 .venv/bin/python tools/quality-controls/anchor_probe.py \
-  --corpus ~/my_programs/fux-lab/corpora/golden \
+  --corpus ~/my_programs/foxx-lab/corpora/golden \
   --rungs rung-seed rung-00100 rung-01000 --k 10 \
   --rows work/regression/2026-09-15-anchor-mechanism/evidence/anchor-rows-small.jsonl
 
 # the design point, ~25 min on this machine
 .venv/bin/python tools/quality-controls/anchor_probe.py \
-  --corpus ~/my_programs/fux-lab/corpora/golden --rungs rung-10000 --k 10 \
+  --corpus ~/my_programs/foxx-lab/corpora/golden --rungs rung-10000 --k 10 \
   --rows work/regression/2026-09-15-anchor-mechanism/evidence/anchor-rows-10000.jsonl
 ```
 
-⚠ **Use fux's own venv.** The default `python3` on this machine is another
+⚠ **Use foxx's own venv.** The default `python3` on this machine is another
 project's and lacks `tomllib`, which L7 requires.
 
 ⚠ **The ladder was read as re-ingested by
-[W-186](../2026-09-15-ladder-reingest/report.md) at `fux.index.v3`**,
-`engine_commit 1c84acb6`. At `fux.index.v2` the rungs are unreadable by HEAD and
+[W-186](../2026-09-15-ladder-reingest/report.md) at `foxx.index.v3`**,
+`engine_commit 1c84acb6`. At `foxx.index.v2` the rungs are unreadable by HEAD and
 this run cannot be reproduced at all.

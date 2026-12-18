@@ -16,10 +16,10 @@ from l12_fixtures import config_file, write_dirs
 from l12_fixtures import scoring, write_config
 import pytest
 
-from fux.derive import accel, build
-from fux.query import scan
-from fux.query.rank import Weighting
-from fux.store import term_hash, write_index
+from foxx.derive import accel, build
+from foxx.query import scan
+from foxx.query.rank import Weighting
+from foxx.store import term_hash, write_index
 
 
 def _rec(doc_id, title, flen, terms, **extra) -> dict:
@@ -200,13 +200,13 @@ class _Args:
 
 
 def _filter_corpus(root):
-    from fux.ingest import run as ingest_run
+    from foxx.ingest import run as ingest_run
 
-    (root / "fux.toml").write_text("[sources]\n", encoding="utf-8")
-    dirs = root / ".fux" / "sources" / "dirs"
+    (root / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
+    dirs = root / ".foxx" / "sources" / "dirs"
     dirs.parent.mkdir(parents=True, exist_ok=True)
     write_dirs(root, "docs\n")
-    # SR-PII decision 17: a repo without .fux/config/pii.toml refuses; empty redacts nothing.
+    # SR-PII decision 17: a repo without .foxx/config/pii.toml refuses; empty redacts nothing.
     (config_file(root, "pii")).write_text("", encoding="utf-8")
     write_config(root)
     (root / "docs" / "runbooks").mkdir(parents=True)
@@ -222,8 +222,8 @@ def _filter_corpus(root):
 
 
 def test_under_keeps_only_a_path_prefix(tmp_path):
-    from fux.query import run_query
-    from fux.query.find import _filtered
+    from foxx.query import run_query
+    from foxx.query.find import _filtered
 
     root = _filter_corpus(tmp_path)
     results, _ = run_query(root, "release", 10, force_scan=True, use_tune=True)
@@ -233,8 +233,8 @@ def test_under_keeps_only_a_path_prefix(tmp_path):
 
 
 def test_all_requires_every_query_term(tmp_path):
-    from fux.query import run_query
-    from fux.query.find import _filtered
+    from foxx.query import run_query
+    from foxx.query.find import _filtered
 
     root = _filter_corpus(tmp_path)
     q = "release sidecar"
@@ -247,8 +247,8 @@ def test_all_requires_every_query_term(tmp_path):
 def test_phrase_requires_adjacency_and_order(tmp_path):
     """`notes.md` contains both words and never adjacently in that order —
     which is the whole distinction a phrase filter exists to make."""
-    from fux.query import run_query
-    from fux.query.find import _filtered
+    from foxx.query import run_query
+    from foxx.query.find import _filtered
 
     root = _filter_corpus(tmp_path)
     results, _ = run_query(root, "roll back", 10, force_scan=True, use_tune=True)
@@ -258,8 +258,8 @@ def test_phrase_requires_adjacency_and_order(tmp_path):
 
 
 def test_no_filter_is_the_identity(tmp_path):
-    from fux.query import run_query
-    from fux.query.find import _filtered
+    from foxx.query import run_query
+    from foxx.query.find import _filtered
 
     root = _filter_corpus(tmp_path)
     results, _ = run_query(root, "release", 10, force_scan=True, use_tune=True)
@@ -270,8 +270,8 @@ def test_no_filter_is_the_identity(tmp_path):
 def test_a_url_document_is_kept_by_phrase_rather_than_dropped(tmp_path):
     """⚠ Offline it has no text to test, and dropping it would report *"this
     page does not contain the phrase"* on the strength of not having looked."""
-    from fux.query.find import _filtered
-    from fux.query.rank import AskResult
+    from foxx.query.find import _filtered
+    from foxx.query.rank import AskResult
 
     results = [AskResult(id="url:https://x.test/a", title="A", loc="https://x.test/a", score=1.0)]
     kept, dropped = _filtered(tmp_path, results, _Args(query="roll back", phrase="roll back"))
@@ -281,8 +281,8 @@ def test_a_url_document_is_kept_by_phrase_rather_than_dropped(tmp_path):
 def test_no_archived_removes_only_the_declared_fact(tmp_path):
     """W-262 #3: `--no-archived` reads the `archived` flag every result already
     carries, removes those rows and nothing else, and keeps the order."""
-    from fux.query.find import _filtered
-    from fux.query.rank import AskResult
+    from foxx.query.find import _filtered
+    from foxx.query.rank import AskResult
 
     results = [
         AskResult(id="file:a.md", title="A", loc="a.md", score=3.0),
@@ -304,7 +304,7 @@ def test_no_archived_removes_only_the_declared_fact(tmp_path):
     ("rollback", "nothing here", False),
 ])
 def test_phrase_present_is_ordered_and_immediate(phrase, text, expected):
-    from fux.text.analyzer import analyze
-    from fux.query.rerank import phrase_present
+    from foxx.text.analyzer import analyze
+    from foxx.query.rerank import phrase_present
 
     assert phrase_present(analyze(phrase), text) is expected

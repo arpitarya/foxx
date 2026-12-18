@@ -8,7 +8,7 @@ $ python3 tools/pii-probe/probe.py . --counts-only
 
 ## Why this exists
 
-`fux doctor` compiles every pattern in `.fux/pii.toml` and names any that fail.
+`foxx doctor` compiles every pattern in `.foxx/pii.toml` and names any that fail.
 That catches a **broken** rule. It cannot catch the failure that actually
 bites: a rule that is well-formed and **too broad**.
 

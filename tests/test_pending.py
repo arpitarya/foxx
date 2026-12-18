@@ -4,7 +4,7 @@ The properties held here: a document another worktree changed (committed on its
 branch or not) shows up beside the answer with its changed lines and the result
 it would replace; **the asking checkout's own results are byte-identical with and
 without the lane (G0)**; two worktrees changing one document are flagged; an
-entry clears when this checkout's index catches up; `.fuxignore` is applied to
+entry clears when this checkout's index catches up; `.foxxignore` is applied to
 the other worktree exactly as ingest does.
 """
 
@@ -16,10 +16,10 @@ from pathlib import Path
 
 from l12_fixtures import config_file, write_config, write_dirs
 
-from fux import pending as pending_mod
-from fux import query
-from fux.derive import build
-from fux.ingest.run import run
+from foxx import pending as pending_mod
+from foxx import query
+from foxx.derive import build
+from foxx.ingest.run import run
 
 FILES = {
     **{f"docs/r{i}.md": f"# Runbook {i}\n\nThe deploy runbook explains restart procedure {i}.\n" for i in range(1, 7)},
@@ -38,8 +38,8 @@ def _repo(tmp_path: Path) -> Path:
     _git(main, "config", "user.email", "t@corp.com")
     _git(main, "config", "user.name", "t")
     write_dirs(main, "docs\n")
-    (main / "fux.toml").write_text("[sources]\n", encoding="utf-8")
-    (main / ".gitignore").write_text(".fux/runtime/\n", encoding="utf-8")
+    (main / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
+    (main / ".gitignore").write_text(".foxx/runtime/\n", encoding="utf-8")
     write_config(main)
     config_file(main, "pii").write_text("", encoding="utf-8")
     for rel, body in FILES.items():
@@ -151,8 +151,8 @@ def test_two_worktrees_with_the_same_change_do_not_clash(tmp_path):
 
 def test_an_ignored_path_in_the_other_worktree_is_never_read(tmp_path):
     main = _repo(tmp_path)
-    (main / ".fux").mkdir(exist_ok=True)
-    (main / ".fux" / ".fuxignore").write_text("docs/secret/\n", encoding="utf-8")
+    (main / ".foxx").mkdir(exist_ok=True)
+    (main / ".foxx" / ".foxxignore").write_text("docs/secret/\n", encoding="utf-8")
     _git(main, "add", "-A")
     _git(main, "commit", "-q", "-m", "ignore")
     other = _worktree(main, "wt-auth")

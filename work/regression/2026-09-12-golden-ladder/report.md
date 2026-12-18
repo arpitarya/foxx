@@ -4,7 +4,7 @@ description: "The golden ladder built to rung 1 000 and run against all 124 rele
 run: 2026-09-12-golden-ladder
 item: W-136
 classification: informed
-engine: fux-engine 2.0.0-alpha.7
+engine: foxx 2.0.0-alpha.7
 engine_sha: 676e973
 pre_registration: work/regression/2026-09-12-golden-ladder/PRE-REGISTRATION.md
 filed: 2026-09-12
@@ -63,7 +63,7 @@ about them.
 | `rung-01000` | 1 000 | 103 | 102 | 1 000 / 1 000 |
 
 Each rung is its own git repository under
-`~/my_programs/fux-lab/corpora/golden/`, with its own committed `.fux/` index,
+`~/my_programs/foxx-lab/corpora/golden/`, with its own committed `.foxx/` index,
 built once with this engine version.
 
 **Properties checked rather than asserted:**
@@ -100,8 +100,8 @@ committed bytes.
 Per question, per rung, exactly once, exactly as pre-registered:
 
 ```
-fux ask "<question>" --json --band --top 10
-fux answer "<question>" --json
+foxx ask "<question>" --json --band --top 10
+foxx answer "<question>" --json
 ```
 
 No retry, no reformulation, no `-q` fusion, no `--expand`, no `--fast`, no tune
@@ -181,9 +181,9 @@ corpus explicitly labels. 145 co-ranked pairs at `rung-seed` is real headroom �
 this is the input the prior acts on, present and countable.
 
 ⚠ **This is a DOCUMENT-plane finding, and the passage plane does not share it.**
-On *"what is the diesel surcharge percentage"* at `rung-seed`, `fux ask` returns
+On *"what is the diesel surcharge percentage"* at `rung-seed`, `foxx ask` returns
 the retired card first (6.257) and its successor second (6.145) — but
-`fux answer` returns `seed/12-rate-card-2026-h2.md:L28-L32`, the **current**
+`foxx answer` returns `seed/12-rate-card-2026-h2.md:L28-L32`, the **current**
 rule, with the retired passage second. Re-scoring on the fetched bytes puts it
 right where document ranking did not.
 
@@ -205,7 +205,7 @@ measures two different things and averages them.
 `g001` is the clean case: *"max hours a driver can be on duty in a day"* returns
 `seed/archive/a04-driver-hours-policy-2019.md` at rank 1 and the in-force
 `seed/08-driver-hours-and-safety-policy.md` at rank 2, on **every** rung — and
-the `fux answer` passage is drawn from the 2019 document, so the answer a reader
+the `foxx answer` passage is drawn from the 2019 document, so the answer a reader
 sees is the retired rule.
 
 ---

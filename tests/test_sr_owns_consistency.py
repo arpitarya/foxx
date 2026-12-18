@@ -4,15 +4,15 @@
 owns what — but every record *also* declares its own claim, written by whoever
 authored that record, at a different time than the table. Nothing stopped the
 two from drifting apart until this test: three records were found claiming a
-component the table gives to someone else (SR-DOTFUX over-claimed `config.py`,
+component the table gives to someone else (SR-DOTFOXX over-claimed `config.py`,
 SR-URL-INGEST and SR-INDEX-LIFECYCLE both over-claimed a path already
 reassigned elsewhere).
 
 **The claim is machine-readable now, so the check is total.** It used to be a
-prose bullet — `- **Owns:** \\`src/fux/query/\\` — \\`ask\\` is the base path; …` —
+prose bullet — `- **Owns:** \\`src/foxx/query/\\` — \\`ask\\` is the base path; …` —
 which forced this test to guess which backticked path was a claim and which was
 context, and to special-case the conditional `Owns (on acceptance):` form. The
-claim is an inline list in frontmatter (`owns: [src/fux/query]`), so:
+claim is an inline list in frontmatter (`owns: [src/foxx/query]`), so:
 
 1. every path a record claims must be given to that record by the table, **and**
 2. every row of the table must appear in its owner's `owns:` list.
@@ -35,11 +35,11 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from sr_lib import owner_of, ownership_table, register_names  # noqa: E402
-from fux import frontmatter as fm  # noqa: E402
+from foxx import frontmatter as fm  # noqa: E402
 
 
 def _path_of(claim: str) -> str:
-    """`src/fux/cli.py@8b8d6e4da20c` -> `src/fux/cli.py`.
+    """`src/foxx/cli.py@8b8d6e4da20c` -> `src/foxx/cli.py`.
 
     Since 2026-09-13 every claim carries the 12-hex content hash of what it
     owns, so the record and the code can be compared without reading either

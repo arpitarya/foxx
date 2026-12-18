@@ -18,16 +18,16 @@ from l12_fixtures import write_config
 
 def _run(cwd: Path, *args: str) -> subprocess.CompletedProcess:
     return subprocess.run(
-        [sys.executable, "-m", "fux.cli", *args], cwd=cwd, capture_output=True, text=True, encoding="utf-8", check=True
+        [sys.executable, "-m", "foxx.cli", *args], cwd=cwd, capture_output=True, text=True, encoding="utf-8", check=True
     )
 
 
 def _write_fixture(root: Path) -> None:
-    (root / "fux.toml").write_text("[sources]\n", encoding="utf-8")
-    dirs = root / ".fux" / "sources" / "dirs"
+    (root / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
+    dirs = root / ".foxx" / "sources" / "dirs"
     dirs.parent.mkdir(parents=True, exist_ok=True)
     write_dirs(root, "docs\n")
-    # SR-PII decision 17: a repo without .fux/config/pii.toml refuses; empty redacts nothing.
+    # SR-PII decision 17: a repo without .foxx/config/pii.toml refuses; empty redacts nothing.
     (config_file(root, "pii")).write_text("", encoding="utf-8")
     write_config(root)
     docs = root / "docs"
@@ -42,7 +42,7 @@ def _write_fixture(root: Path) -> None:
 
 
 def _shard_hashes(root: Path) -> dict[str, str]:
-    index_dir = root / ".fux" / "index"
+    index_dir = root / ".foxx" / "index"
     return {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(index_dir.glob("*.jsonl"))}
 
 

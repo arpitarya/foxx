@@ -13,7 +13,7 @@ What the frozen bar requires of the build
 - on, a document of the preferred type is scaled by exactly `1 + w`, and
   nothing else moves;
 - the scan and the accelerator agree, `[priority]` stacked on top included;
-- `fux lexical` never applies it;
+- `foxx lexical` never applies it;
 - `--why` names it when it ran, and is unchanged when it did not;
 - the Node reader reads intent, matches globs and ranks identically.
 """
@@ -31,17 +31,17 @@ from pathlib import Path
 
 import pytest
 
-from fux.constants import fixed, table
-from fux.derive import build
-from fux.errors import FuxError
-from fux.ingest.run import run
-from fux.query import intent as intent_mod
-from fux.query import run_query
-from fux.query.rank import Weighting
-from fux.query.scan import ask as scan_ask
+from foxx.constants import fixed, table
+from foxx.derive import build
+from foxx.errors import FoxxError
+from foxx.ingest.run import run
+from foxx.query import intent as intent_mod
+from foxx.query import run_query
+from foxx.query.rank import Weighting
+from foxx.query.scan import ask as scan_ask
 
 ENGINE = Path(__file__).resolve().parents[2]
-NODE_ENTRY = ENGINE / "node" / "fux.mjs"
+NODE_ENTRY = ENGINE / "node" / "foxx.mjs"
 TAG_SCRIPT = ENGINE / "work" / "regression" / "2026-09-28-intent-prior" / "evidence" / "tag_intent.py"
 
 DOCTYPE = (
@@ -68,10 +68,10 @@ QUESTIONS = (
 
 
 def _corpus(root: Path, tune: str | None = None) -> Path:
-    listing = root / ".fux" / "sources" / "dirs"
+    listing = root / ".foxx" / "sources" / "dirs"
     listing.parent.mkdir(parents=True, exist_ok=True)
     write_dirs(root, "docs\n")
-    (root / "fux.toml").write_text("[sources]\n", encoding="utf-8")
+    (root / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
     (config_file(root, "pii")).write_text("", encoding="utf-8")
     write_config(root)
     for rel, text in FILES.items():
@@ -155,9 +155,9 @@ def test_a_glob_matches_the_whole_location(pattern, loc, expected):
 
 def test_the_longest_pattern_wins_whatever_the_file_order(tmp_path):
     text = tune_text(doctype={"*-decision-*": "decision", "*/special-decision-*": "reference"})
-    (tmp_path / ".fux" / "config").mkdir(parents=True, exist_ok=True)
+    (tmp_path / ".foxx" / "config").mkdir(parents=True, exist_ok=True)
     (config_file(tmp_path, "tune")).write_text(text, encoding="utf-8")
-    from fux.tune import load
+    from foxx.tune import load
 
     doctype = load(tmp_path, enabled=True).doctype
     assert doctype == (("*/special-decision-*", "reference"), ("*-decision-*", "decision"))
@@ -166,11 +166,11 @@ def test_the_longest_pattern_wins_whatever_the_file_order(tmp_path):
 
 
 def test_a_doctype_outside_the_three_is_refused(tmp_path):
-    (tmp_path / ".fux" / "config").mkdir(parents=True, exist_ok=True)
+    (tmp_path / ".foxx" / "config").mkdir(parents=True, exist_ok=True)
     (config_file(tmp_path, "tune")).write_text(tune_text(doctype={"*x*": "runbook"}), encoding="utf-8")
-    from fux.tune import load
+    from foxx.tune import load
 
-    with pytest.raises(FuxError, match=r'\[doctype\] "\*x\*" must be one of'):
+    with pytest.raises(FoxxError, match=r'\[doctype\] "\*x\*" must be one of'):
         load(tmp_path, enabled=True)
 
 
@@ -250,7 +250,7 @@ OFF_TUNE = tune_text(ranking={"intent_weight": 0.0}, doctype=dict(DOCTYPE))
 def _cli(root: Path, *argv: str) -> dict:
     env = dict(os.environ, PYTHONPATH=str(ENGINE / "src"))
     proc = subprocess.run(
-        [sys.executable, "-m", "fux", *argv, "--json", "--top", "10"],
+        [sys.executable, "-m", "foxx", *argv, "--json", "--top", "10"],
         capture_output=True, text=True, encoding="utf-8", cwd=root, env=env,
     )
     assert proc.returncode == 0, proc.stderr

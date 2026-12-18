@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(foxx:*)",
+      "Bash(uv run foxx:*)",
+      "Bash(./.venv/bin/foxx:*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/foxx-index-hint.sh"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import pytest
 
-from fux.errors import FuxError
-from fux.store.collisions import CollisionTracker
+from foxx.errors import FoxxError
+from foxx.store.collisions import CollisionTracker
 from l12_fixtures import write_config
 
 
@@ -25,7 +25,7 @@ def test_crafted_collision_fails_loudly():
 
     tracker = CollisionTracker(hash_fn=colliding_hash)
     tracker.hash_of("alpha")
-    with pytest.raises(FuxError, match="term-hash collision"):
+    with pytest.raises(FoxxError, match="term-hash collision"):
         tracker.hash_of("beta")
 
 
@@ -35,7 +35,7 @@ def test_collision_error_names_both_terms():
 
     tracker = CollisionTracker(hash_fn=colliding_hash)
     tracker.hash_of("alpha")
-    with pytest.raises(FuxError) as exc_info:
+    with pytest.raises(FoxxError) as exc_info:
         tracker.hash_of("beta")
     assert "alpha" in str(exc_info.value)
     assert "beta" in str(exc_info.value)
@@ -44,21 +44,21 @@ def test_collision_error_names_both_terms():
 def test_shared_tracker_catches_collision_across_two_documents_via_write_index():
     """The end-to-end law, not just the unit: a build using one tracker
     across two documents' postings refuses on a term-hash collision."""
-    from fux.store.writer import hash_terms, write_index
+    from foxx.store.writer import hash_terms, write_index
 
     def colliding_hash(term: str) -> str:
         return "deadbeefcafebabe"
 
     tracker = CollisionTracker(hash_fn=colliding_hash)
     hash_terms({"alpha": (1, 0)}, tracker)  # doc 1's postings
-    with pytest.raises(FuxError, match="term-hash collision"):
+    with pytest.raises(FoxxError, match="term-hash collision"):
         hash_terms({"beta": (1, 0)}, tracker)  # doc 2's postings — refused
 
 
 def test_real_term_hash_produces_distinct_postings_keys_through_hash_terms(tmp_path):
     """With the real hash function and a shared tracker, two documents with
     different vocabularies build cleanly through write_index."""
-    from fux.store.writer import hash_terms, write_index
+    from foxx.store.writer import hash_terms, write_index
 
     tracker = CollisionTracker()
     doc1_terms = hash_terms({"pruning": (2, 5), "gate": (1, 3)}, tracker)
@@ -69,12 +69,12 @@ def test_real_term_hash_produces_distinct_postings_keys_through_hash_terms(tmp_p
     ]
     write_index(tmp_path, records)
     write_config(tmp_path)
-    from fux.store.reader import read_index
+    from foxx.store.reader import read_index
 
     got = read_index(tmp_path)
     assert got["file:a.md"]["terms"] == doc1_terms
     assert got["file:b.md"]["terms"] == doc2_terms
     # every stored key really is the 16-hex term_hash, not an arbitrary label
-    from fux.store.format import term_hash
+    from foxx.store.format import term_hash
 
     assert doc1_terms[term_hash("pruning")] == [2, 5]

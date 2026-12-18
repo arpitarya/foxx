@@ -1,7 +1,7 @@
 ---
 type: PreRegistration
 name: PRE-REG-BENCH-CONTESTED
-description: "Frozen before any number existed. Whether a contested-answer suite — candidates a bag-of-words ranker cannot separate — can detect a ranking difference between fux-engine 1.0.0 and HEAD that the saturated marker suite could not, and what may honestly be claimed from it."
+description: "Frozen before any number existed. Whether a contested-answer suite — candidates a bag-of-words ranker cannot separate — can detect a ranking difference between foxx 1.0.0 and HEAD that the saturated marker suite could not, and what may honestly be claimed from it."
 timestamp: 2026-08-28T00:00:00Z
 ---
 
@@ -62,7 +62,7 @@ arms at once would leave every difference unattributable.
 
 | arm | what it is | how it is installed |
 |---|---|---|
-| **A** | `fux-engine==1.0.0` | `pip install fux-engine==1.0.0`, own venv |
+| **A** | `foxx==1.0.0` | `pip install foxx==1.0.0`, own venv |
 | **B-core** | `HEAD`, **shipped defaults only** | `pip install -e .` at the frozen sha, own venv |
 | **A′** | arm A, second corpus seed | the null control (C5) |
 | **B-tuned** | arm B, `rerank_weight` raised off its `0.0` default | **an ablation** (C2) — one engine, one knob, **no version claim** |
@@ -95,9 +95,9 @@ have no knob that ships them off. That asymmetry is what §4 is built around.
 
 - One machine, one session, both venvs on the same interpreter minor version.
 - **Identical corpus bytes per tier**, `sha256` recorded in `evidence/`.
-- `archived_weight` at its `1.0` default in both arms; no `.fux/enrich`.
+- `archived_weight` at its `1.0` default in both arms; no `.foxx/enrich`.
 - Each arm builds its **own** index — the committed record shape differs
-  (`fux.index.v1` vs `v2`), so there is no shared index and there cannot be one.
+  (`foxx.index.v1` vs `v2`), so there is no shared index and there cannot be one.
   Every result is **end-to-end**: ingest → index → rank.
 - Default scan path for all quality numbers.
 - **B-tuned differs from B-core in exactly one key.** If it ever differs in two,

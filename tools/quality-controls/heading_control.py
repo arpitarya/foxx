@@ -55,9 +55,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-LAB = Path.home() / "my_programs" / "fux-lab" / "corpora" / "golden"
-SCRATCH = Path.home() / "my_programs" / "fux-lab" / "corpora" / "golden-sweep"
-FUX = ROOT / ".venv" / "bin" / "fux"
+LAB = Path.home() / "my_programs" / "foxx-lab" / "corpora" / "golden"
+SCRATCH = Path.home() / "my_programs" / "foxx-lab" / "corpora" / "golden-sweep"
+FOXX = ROOT / ".venv" / "bin" / "foxx"
 QUESTIONS = ROOT / "work" / "golden" / "questions" / "questions.jsonl"
 
 #: The arms. The first is shipped; the second is the mechanism switched off.
@@ -65,7 +65,7 @@ HEADING_WEIGHTS = [3.0, 1.0, 0.0]
 
 
 def write_tune(root: Path, heading: float) -> None:
-    (root / ".fux" / "config" / "tune.toml").write_text(
+    (root / ".foxx" / "config" / "tune.toml").write_text(
         "[bm25f]\n"
         "body    = 1.0\n"
         f"heading = {heading}\n"
@@ -76,7 +76,7 @@ def write_tune(root: Path, heading: float) -> None:
 
 
 def ask(root: Path, query: str, top: int) -> list[str]:
-    p = subprocess.run([str(FUX), "ask", query, "--json", "--top", str(top)],
+    p = subprocess.run([str(FOXX), "ask", query, "--json", "--top", str(top)],
                        cwd=str(root), text=True, capture_output=True, check=False)
     if p.returncode != 0 or not p.stdout.strip():
         return []

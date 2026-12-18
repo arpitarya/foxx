@@ -1,19 +1,19 @@
-"""`.fux/sources.yaml`, the schema (W-294) — what each position may hold.
+"""`.foxx/sources.yaml`, the schema (W-294) — what each position may hold.
 
 `yamlsubset.py` reads text; `sourcesfile.py` decides what the text means. This
 file pins the schema half of W-294 §Format: the two sections, the flag lists,
 per-section attribute legality, the typing that is the schema's and never
-YAML's, duplicates as errors, and the `!` refusal that names `.fux/.fuxignore`.
+YAML's, duplicates as errors, and the `!` refusal that names `.foxx/.foxxignore`.
 """
 
 from __future__ import annotations
 
 import pytest
 
-from fux.acquire import sourcesfile
-from fux.errors import FuxError
+from foxx.acquire import sourcesfile
+from foxx.errors import FoxxError
 
-ORIGIN = ".fux/sources.yaml"
+ORIGIN = ".foxx/sources.yaml"
 URL = "urls:\n  - url: https://x.test/a\n    fetch: http\n    decoder: prose\n"
 
 
@@ -22,7 +22,7 @@ def _parse(text):
 
 
 def _refused(text, line, says):
-    with pytest.raises(FuxError) as exc:
+    with pytest.raises(FoxxError) as exc:
         _parse(text)
     message = str(exc.value)
     assert message.startswith(f"{ORIGIN}:{line}: "), message
@@ -81,12 +81,12 @@ def test_the_shape_is_closed(text, line, says):
     _refused(text, line, says)
 
 
-# -- `!` has one meaning in .fux/, and it is not here --------------------------
+# -- `!` has one meaning in .foxx/, and it is not here --------------------------
 
 
-def test_a_bang_path_is_refused_and_names_fuxignore_with_the_anchored_pattern():
+def test_a_bang_path_is_refused_and_names_foxxignore_with_the_anchored_pattern():
     message = _refused("paths:\n  include:\n    - docs\n    - '!work/golden'\n", 4, "starts with `!`")
-    assert ".fux/.fuxignore" in message
+    assert ".foxx/.foxxignore" in message
     assert "`/work/golden`" in message, "the refusal spells the pattern to write, anchored"
 
 
@@ -174,5 +174,5 @@ def test_a_leftover_pre_w294_list_stops_the_read(tmp_path, legacy):
     (tmp_path / sourcesfile.FILE).write_text("paths:\n  include:\n    - docs\n", encoding="utf-8")
     (tmp_path / legacy).parent.mkdir(parents=True, exist_ok=True)
     (tmp_path / legacy).write_text("docs\n", encoding="utf-8")
-    with pytest.raises(FuxError, match="fux setup"):
+    with pytest.raises(FoxxError, match="foxx setup"):
         sourcesfile.read(tmp_path, sourcesfile.FILE)

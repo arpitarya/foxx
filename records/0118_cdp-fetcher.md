@@ -6,18 +6,18 @@ title: "SR-CDP-FETCHER (0118) — the CDP fetcher"
 description: "The browser fetcher, for documents a plain GET cannot read. Drives your existing signed-in Chrome over CDP and returns the RESOURCE the server sent — intercepted, never rendered; declared per URL, never escalated to."
 status: accepted
 date: 2026-08-19
-feature: "`fux-fetcher-cdp` — the reference fetcher for documents behind a session a headless client does not have: it borrows your browser's and hands fux the bytes"
-owns: [packages/fux-fetcher-cdp@145e5b32f28f]
+feature: "`foxx-fetcher-cdp` — the reference fetcher for documents behind a session a headless client does not have: it borrows your browser's and hands foxx the bytes"
+owns: [packages/foxx-fetcher-cdp@14f65ac6ced4]
 laws: [L2, L5]
 timestamp: 2026-08-19T00:00:00Z
-content_sha: 83f5b3afd27b596961be088b09879ab08880de8726211f887ed3689f8b10606e
+content_sha: f489bf54faf047a4dc34f7801be2f67cdadecef55ad4d3be9b4261210eec566e
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
 
 **Owns** — the components this record decides:
 
-- [`packages/fux-fetcher-cdp/`](../packages/fux-fetcher-cdp) · dir
+- [`packages/foxx-fetcher-cdp/`](../packages/foxx-fetcher-cdp) · dir
 
 <!-- COMPONENTS-END -->
 
@@ -32,10 +32,10 @@ headless client does not have.
 
 `cdp.py` handles that by **borrowing the browser you already have**. It attaches
 to your running, already-signed-in Chrome over the Chrome DevTools Protocol,
-navigates to the URL, and **intercepts the response** — handing fux the exact
+navigates to the URL, and **intercepts the response** — handing foxx the exact
 bytes the server sent, with the server's own content type. Because it is *your*
 browser, it is *your* session: documents you can open are documents it can read,
-with no credential ever entering fux's config.
+with no credential ever entering foxx's config.
 
 **It returns the resource, not a rendering of it.** That is the whole design,
 and it is what makes a `.xlsx` behind a login as ingestible as a wiki page.
@@ -43,9 +43,9 @@ and it is what makes a `.xlsx` behind a login as ingestible as a wiki page.
 Three properties are worth stating because none was forced:
 
 **It carries no dependency.** The WebSocket client is hand-rolled RFC 6455 on
-stdlib `socket`. L2 binds fux's runtime, not your fetcher — this file could have
+stdlib `socket`. L2 binds foxx's runtime, not your fetcher — this file could have
 imported `websockets` and nothing would have broken. It does not, so
-`pip install fux-engine` remains the whole install even for the browser path.
+`pip install foxx` remains the whole install even for the browser path.
 
 **It never renders.** Until 2026-09-01 this file read
 `document.documentElement.outerHTML` back out of the page. A rendered DOM
@@ -73,7 +73,7 @@ flowchart LR
     P -->|"subresource: does NOT"| C
     P -->|"the document"| B["Fetch.getResponseBody<br/>…or takeResponseBodyAsStream<br/>+ IO.read when large"]
     B --> A["Fetch.failRequest<br/>bytes already held"]
-    A --> R["return (bytes, server's type)<br/>fux.decode converts"]
+    A --> R["return (bytes, server's type)<br/>foxx.decode converts"]
 ```
 
 <details>
@@ -118,7 +118,7 @@ flowchart LR
         |                       we hold the bytes; completing would
         |                       render the page or write a download
         v
-  return (server's bytes, server's content type) --> fux.decode
+  return (server's bytes, server's content type) --> foxx.decode
 
   EVERY paused request is continued or failed. One that is neither
   wedges the page until the timeout -- it does not raise.
@@ -140,7 +140,7 @@ Declare it per URL — only lines that need a browser get one
 ([SR-SOURCES](0116_url-list.md)):
 
 ```console
-$ cat .fux/sources.yaml
+$ cat .foxx/sources.yaml
 urls:
   - url: https://example.com/docs/api           # a plain GET
     fetch: http
@@ -150,13 +150,13 @@ urls:
     decoder: html
 ```
 
-Tune it from `fux.toml`, never by editing the file, so your edits and an upgrade
+Tune it from `foxx.toml`, never by editing the file, so your edits and an upgrade
 cannot collide:
 
 ```toml
 [sources.url]
 
-[sources.url.config.cdp]        # fux passes this VERBATIM and reads no key in it
+[sources.url.config.cdp]        # foxx passes this VERBATIM and reads no key in it
 cdp_port       = 9222
 load_timeout_s = 30
 launch_chrome  = false      # the default, and the point — see decision 13
@@ -173,7 +173,7 @@ describes anything" costs a reader an afternoon.
 
 ### Context
 
-[SR-FETCHER](0117_fetcher.md) says fux never fetches, which is only useful if a
+[SR-FETCHER](0117_fetcher.md) says foxx never fetches, which is only useful if a
 fetcher exists that can reach the documents the design point actually cares
 about. The litmus is a large corporate corpus: Confluence, SharePoint, internal
 wikis. Those are the JavaScript-rendered, session-gated case, not the
@@ -199,7 +199,7 @@ Discover a running instance on the configured port, or launch the one already
 installed. A tool that downloads a browser has a several-hundred-megabyte
 install and an air-gap story it cannot tell.
 
-**2. Stdlib only, by choice.** RFC 6455 hand-rolled on `socket`. L2 binds fux's
+**2. Stdlib only, by choice.** RFC 6455 hand-rolled on `socket`. L2 binds foxx's
 runtime and not consumer code, so this is a choice — made so that the browser
 path costs no install step and the file stays readable as a worked example of
 the contract.
@@ -209,7 +209,7 @@ archive is not evidence.
 
 **4. Tunables come from `[sources.url.config]`, not from editing the file.**
 The constants in the file are *defaults*; the table overrides them. This keeps a
-consumer's `fux.toml` diff small and their fetcher file mergeable, and it is
+consumer's `foxx.toml` diff small and their fetcher file mergeable, and it is
 [SR-FETCHER](0117_fetcher.md) decision 8 in use.
 
 ⚠ **A key only THIS fetcher has may not go in that table**, and the reason is
@@ -227,7 +227,7 @@ nothing.** `fetch()` hands back the body exactly as received and the
 2026-09-01**: it used to return rendered HTML with `text/html` *declared*,
 because a rendering has no server header to read. Interception has one, so
 guessing stopped being necessary — and guessing here writes the wrong bytes
-into the index. `fux.decode` does the conversion, as it always did.
+into the index. `foxx.decode` does the conversion, as it always did.
 
 ⚠ **Agreement with `http.py` is structural rather than shared.** This file once
 carried its own copy of the HTML→Markdown pass, marked *"Kept identical to…"* by
@@ -272,7 +272,7 @@ use; `ensure_chrome()` is guarded by a `threading.Lock`. **The two `clear()`
 calls are gone** — fresh state per fetch is what they were approximating, and
 owning it removes the thing there was to clear.
 
-- ⚠ **Behaviour change: fux no longer drives a tab you had open.** The old
+- ⚠ **Behaviour change: foxx no longer drives a tab you had open.** The old
   `_page_target()` returned the first existing page target and navigated it —
   which is to say, a human's foreground tab. It now opens its own. **Same
   Chrome, same profile**, so the signed-in session this fetcher exists for is
@@ -293,7 +293,7 @@ deterministic, and CI is green either way. Raise it with
 ([SR-FETCHER](0117_fetcher.md) decision 9a), which both shipped fetchers accept
 under that one name because this table reaches every fetcher verbatim. Each tab
 is a renderer process, so the ceiling is a statement about the consumer's
-machine and fux cannot know it.
+machine and foxx cannot know it.
 
 ⚠ **7c. That run has now happened, and it is filed** —
 [`2026-09-02-cdp-parallel`](../work/regression/2026-09-02-cdp-parallel/report.md).
@@ -312,7 +312,7 @@ Three things it settles, and one it does not:
 - **Decision 7's corruption claim is measured, not argued.** Seven of the
   pre-fix failures are **200 OK with another page's body** — the silent kind.
   `validate()` fails the same way (`"etag-p6"` returned for `/p4`), which is
-  worse: a wrong ETag that happens to match makes fux **skip a document that
+  worse: a wrong ETag that happens to match makes foxx **skip a document that
   changed**, and no surface reports that.
 - **Both arms pass at parallel 1**, so the number this file ships was never
   itself unsafe. **The defect was the explanation** — exactly as 7 says.
@@ -324,23 +324,23 @@ Three things it settles, and one it does not:
   consumer's machine. **`MAX_PARALLEL` stays `1`.** The run makes raising it a
   decision someone can take; it does not take it.
 
-**8. It is yours.** Committed to your repo, never rewritten by fux, and every
+**8. It is yours.** Committed to your repo, never rewritten by foxx, and every
 part of it — port, wait strategy, extraction, even the transport — is editable.
-Swapping in Playwright is a supported outcome; fux imports none of it, only the
+Swapping in Playwright is a supported outcome; foxx imports none of it, only the
 entry points.
 
 **9. It reaches your repo as its own package, and only when declared.** It
-ships as the distribution `fux-fetcher-cdp`
-([`packages/fux-fetcher-cdp/`](../packages/fux-fetcher-cdp/)), which **imports
-nothing from fux and depends on nothing**, and a repository runs it only when
-`.fux/config/plugins.toml` declares it, pinned, and a URL line says `fetch=cdp`
+ships as the distribution `foxx-fetcher-cdp`
+([`packages/foxx-fetcher-cdp/`](../packages/foxx-fetcher-cdp/)), which **imports
+nothing from foxx and depends on nothing**, and a repository runs it only when
+`.foxx/config/plugins.toml` declares it, pinned, and a URL line says `fetch=cdp`
 ([SR-PLUGINS](0165_plugins.md) P10). **Network code is never importable inside an
 offline package**: the engine distributions carry none of it, no engine module
-imports it by name, and no offline path — `fux ingest --no-fetch`, `fux doctor` —
+imports it by name, and no offline path — `foxx ingest --no-fetch`, `foxx doctor` —
 executes it (`tests/test_plugin_fence.py`). A repo that indexes only local files
 never installs a byte of WebSocket code, which is what decision 1's *never bundle
 a browser* is worth nothing without. **To change it, copy it** to
-`.fux/fetchers/cdp.py`, which overrides the package (P8); fux never writes that
+`.foxx/fetchers/cdp.py`, which overrides the package (P8); foxx never writes that
 file.
 
 **10. The bytes come from the paused response, never from the page** —
@@ -419,7 +419,7 @@ asked for *instead* of chasing the bandwidth is a declared knob:
 [SR-SOURCES](0116_url-list.md) decision 14's `update = auto|never`. 🔴 **That
 knob is not this saving.** It buys bandwidth by giving up freshness; this would
 have bought the check cheaply and stayed fresh. Neither substitutes for the
-other, and a reader who conflates them will believe fux got a saving it did not.
+other, and a reader who conflates them will believe foxx got a saving it did not.
 
 **Veto condition, and it is a condition to check rather than an event to await:**
 
@@ -432,8 +432,8 @@ other, and a reader who conflates them will believe fux got a saving it did not.
 > `304`. **Not costed, not built, and not authorised** — naming it here is so
 > nobody re-derives it, not so anybody builds it.
 >
-> **How to check:** `fux doctor`'s `url sources` row reports the pinned count;
-> the un-pinned remainder of the `urls:` in `.fux/sources.yaml` is (b)'s number.
+> **How to check:** `foxx doctor`'s `url sources` row reports the pinned count;
+> the un-pinned remainder of the `urls:` in `.foxx/sources.yaml` is (b)'s number.
 
 **13. `LAUNCH_CHROME` defaults to `False`, and the default is the feature.** A
 browser this file launched is signed in to nothing, so every URL worth a browser
@@ -492,7 +492,7 @@ def fetch(url: str) -> tuple[bytes, str]: ...
                                            # Fetch.enable -> navigate ->
                                            # requestPaused -> getResponseBody
                                            # -> (server bytes, server type)
-                                           # Raises: fux skips, keeps prior record
+                                           # Raises: foxx skips, keeps prior record
 def validate(url: str) -> str | None: ...  # the ETag, or None = "cannot tell"
                                            # decision 12 — saves the decode,
                                            # NOT the download
@@ -506,7 +506,7 @@ in [the filed fixture](../work/regression/2026-08-18-ingest-and-index/report.md)
 The lifecycle is the real thing; only the transport differs:
 
 ```console
-$ fux ingest
+$ foxx ingest
   [fetcher] configure({'greeting': 'hello'})
   [fetcher] connect()
   [fetcher] close()
@@ -522,7 +522,7 @@ deletion.
 `fetch=` is a routing decision, not a property of the document. Captured with
 `meta` at its `hashed` default — note `title_h`, its `h:` prefix
 ([SR-RECORD](0109_index-record.md) rule 2), and the absence of
-`title`/`phrases`. ⚠ **Two things below are no longer what fux writes, and the
+`title`/`phrases`. ⚠ **Two things below are no longer what foxx writes, and the
 capture is left unedited because a capture is evidence:** `flen` replaced
 `wlen`, and **W-194 deleted `meta` and `title_h` on 2026-09-20**, so a record
 taken today carries `title` and `phrases` and neither field shown here. **The
@@ -559,40 +559,40 @@ $ uv run pytest -q tests/ingest/test_cdp_fetcher.py
 ```
 
 **`cdp_port` — and every other key here — can come from the environment or a
-`.env`, and those BEAT `fux.toml`** (Arpit, 2026-09-14: *"cdp_port define it in
+`.env`, and those BEAT `foxx.toml`** (Arpit, 2026-09-14: *"cdp_port define it in
 a way that it can pick values from .env file also"*).
 
 ```
-1. the process environment          FUX_CDP_PORT=9333 fux ingest
-2. .env at the repo root            FUX_CDP_PORT=9333
+1. the process environment          FOXX_CDP_PORT=9333 foxx ingest
+2. .env at the repo root            FOXX_CDP_PORT=9333
 3. [sources.url.config.cdp]         cdp_port = 9333
 4. the module default               CDP_PORT = 9222
 ```
 
 - 🔴 **The environment beats the file, and reversing that would make the
-  feature pointless.** `fux.toml` is **committed**: one `cdp_port` in it pins
+  feature pointless.** `foxx.toml` is **committed**: one `cdp_port` in it pins
   every machine that clones the repo, and the debugging port a person's
   signed-in Chrome happens to be on is the most machine-specific value this
-  fetcher has. It became urgent the moment the scaffolded `fux.toml` started
-  writing `cdp_port = 9222` live ([SR-DOTFUX](0102_fux-directory.md)) — before
+  fetcher has. It became urgent the moment the scaffolded `foxx.toml` started
+  writing `cdp_port = 9222` live ([SR-DOTFOXX](0102_foxx-directory.md)) — before
   that the key was absent and the default simply applied.
-- **One mechanical rule, no table of special cases:** `FUX_` + the config key
-  upper-cased. `cdp_port` → `FUX_CDP_PORT`, `launch_chrome` →
-  `FUX_LAUNCH_CHROME`. Derived from `_SETTINGS`, so a key added there gets an
+- **One mechanical rule, no table of special cases:** `FOXX_` + the config key
+  upper-cased. `cdp_port` → `FOXX_CDP_PORT`, `launch_chrome` →
+  `FOXX_LAUNCH_CHROME`. Derived from `_SETTINGS`, so a key added there gets an
   override without a second list to update.
 - ⚠ **`bool` is coerced HERE, not by `_SETTINGS`.** `bool("false")` is `True`,
-  which for `FUX_LAUNCH_CHROME=false` would launch a signed-out Chrome and
+  which for `FOXX_LAUNCH_CHROME=false` would launch a signed-out Chrome and
   return login pages for everything — the exact failure `LAUNCH_CHROME = False`
   exists to prevent. `1/true/yes/on` and `0/false/no/off`, anything else raises.
-- **Only `FUX_`-prefixed names are read from `.env`, and no value is ever
+- **Only `FOXX_`-prefixed names are read from `.env`, and no value is ever
   logged.** A `.env` is where people keep secrets; this file has no business
   seeing the rest of it, and a test asserts it rather than trusting the comment.
 - **The parser is deliberately small** — `KEY=value`, `#` comments, optional
   `export`, optional quotes. No interpolation, no multi-line values: a `.env`
   needing those is one this should not be guessing at. Stdlib only, so
   [L2](0004_LAW-2-zero-cost.md) is untouched — no `python-dotenv`.
-- **The root is found by walking up for `fux.toml` or `.git`**, so running
-  `fux` from a subdirectory still finds the repo's `.env`.
+- **The root is found by walking up for `foxx.toml` or `.git`**, so running
+  `foxx` from a subdirectory still finds the repo's `.env`.
 - ⚠ **No determinism question.** None of these keys reaches a committed byte:
   they decide *how to reach* Chrome, never what a document says.
   [L4](0006_LAW-4-deterministic.md) is unaffected.
@@ -600,13 +600,13 @@ a way that it can pick values from .env file also"*).
 **2026-09-21 — the docstring gains the pipe; the fetcher's code does not move.**
 
 `cdp.py` and its template twin say, beside *HTML → Markdown lives in
-`fux.decode.html`*, that **which decoder converts is the URL LINE's to say**
+`foxx.decode.html`*, that **which decoder converts is the URL LINE's to say**
 ([SR-SOURCES](0116_url-list.md) decision 17): every line states
-`decoder=<stem>`, `fux add` observes the `Content-Type` once, and ingest never
+`decoder=<stem>`, `foxx add` observes the `Content-Type` once, and ingest never
 re-derives one.
 
 ⚠ **Return the `Content-Type` accurately anyway**, and the docstring says why:
-`fux add` proposes from it, a refusal rule may match on it, and `fux doctor`'s
+`foxx add` proposes from it, a refusal rule may match on it, and `foxx doctor`'s
 `observed types` row compares it against the line. It is informational, not
 unused.
 
@@ -614,7 +614,7 @@ unused.
 decides moved** — decision 12's ETag argument, the WebSocket single-session
 constraint and `MAX_PARALLEL = 1` are all untouched.
 
-**No decision here moved** (W-245, 2026-10-04): the template's comment above its link-extraction code said HTML-to-Markdown conversion was `imported below`; it now says the file imports nothing from `fux` and conversion is the line's `decoder=`, as W-199 left it.
+**No decision here moved** (W-245, 2026-10-04): the template's comment above its link-extraction code said HTML-to-Markdown conversion was `imported below`; it now says the file imports nothing from `foxx` and conversion is the line's `decoder=`, as W-199 left it.
 
 ### Consequences
 
@@ -644,7 +644,7 @@ constraint and `MAX_PARALLEL = 1` are all untouched.
   guards it.
 - ⚠ **Decision 7 caps it at one worker, so a large URL list on `fetch=cdp` is
   strictly sequential** — the honest cost of a shared session, stated rather
-  than discovered when someone wonders why `fux ingest` is slow.
+  than discovered when someone wonders why `foxx ingest` is slow.
 
 ### Alternatives considered
 
@@ -687,7 +687,7 @@ constraint and `MAX_PARALLEL = 1` are all untouched.
 ### Reference (required)
 
 - The package itself —
-  [`packages/fux-fetcher-cdp/src/fux_fetcher_cdp/__init__.py`](../packages/fux-fetcher-cdp/src/fux_fetcher_cdp/__init__.py),
+  [`packages/foxx-fetcher-cdp/src/foxx_fetcher_cdp/__init__.py`](../packages/foxx-fetcher-cdp/src/foxx_fetcher_cdp/__init__.py),
   whose module docstring states the contract it implements.
 - Its test, including that it lives in the declared plane —
   [`tests/ingest/test_cdp_fetcher.py`](../tests/ingest/test_cdp_fetcher.py).
@@ -730,37 +730,37 @@ for it is no longer true of the bytes.
 # 1. stdlib only — anchored on a real import statement, because the module
 #    docstring contains English sentences starting "from …" that a looser
 #    pattern matches and a reader then has to dismiss by hand every time
-grep -nE "^(import [a-z_.]+|from [a-z_.]+ import )" packages/fux-fetcher-cdp/src/fux_fetcher_cdp/__init__.py \
+grep -nE "^(import [a-z_.]+|from [a-z_.]+ import )" packages/foxx-fetcher-cdp/src/foxx_fetcher_cdp/__init__.py \
   | grep -vE "socket|ssl|json|base64|hashlib|struct|os|sys|time|re|html|urllib|subprocess|shutil|pathlib|typing|dataclasses|__future__"
 # expect: no output
 
 # 2. no browser is downloaded or bundled
-grep -niE "download|install|playwright|selenium" packages/fux-fetcher-cdp/src/fux_fetcher_cdp/__init__.py
+grep -niE "download|install|playwright|selenium" packages/foxx-fetcher-cdp/src/foxx_fetcher_cdp/__init__.py
 # expect: no output outside prose about swapping it yourself
 
 # 3. it is still chosen by declaration, not escalation
-grep -rn "fetch=cdp\|escalat\|fallback" src/fux/acquire/urlsrc.py
-# expect: no automatic-escalation logic in fux's half
+grep -rn "fetch=cdp\|escalat\|fallback" src/foxx/acquire/urlsrc.py
+# expect: no automatic-escalation logic in foxx's half
 
 # 4. it still converts nothing
-grep -n "markdown\|html_to_\|fux.decode" packages/fux-fetcher-cdp/src/fux_fetcher_cdp/__init__.py
+grep -n "markdown\|html_to_\|foxx.decode" packages/foxx-fetcher-cdp/src/foxx_fetcher_cdp/__init__.py
 # expect: no conversion — decision 5
 
 # 5. it returns the resource, not a rendering — decisions 5 and 10
-grep -n "outerHTML\|Runtime.evaluate\|loadEventFired" packages/fux-fetcher-cdp/src/fux_fetcher_cdp/__init__.py
+grep -n "outerHTML\|Runtime.evaluate\|loadEventFired" packages/foxx-fetcher-cdp/src/foxx_fetcher_cdp/__init__.py
 # expect: no output outside the docstring explaining why they are gone
 
 # 6. every paused request is resolved — decision 11
-grep -c "Fetch.continueRequest\|Fetch.failRequest" packages/fux-fetcher-cdp/src/fux_fetcher_cdp/__init__.py
+grep -c "Fetch.continueRequest\|Fetch.failRequest" packages/foxx-fetcher-cdp/src/foxx_fetcher_cdp/__init__.py
 # expect: >= 2, and `_resolve` is the only caller of either
 
 # 7. no protocol state on the shared session — decision 7a
-grep -nE "self\._(msg_id|results|events)" packages/fux-fetcher-cdp/src/fux_fetcher_cdp/__init__.py
+grep -nE "self\._(msg_id|results|events)" packages/foxx-fetcher-cdp/src/foxx_fetcher_cdp/__init__.py
 # expect: no output. Any hit is state two workers share, which is the
 # corruption decision 7 describes, back again
 
 # 8. the session does not hand out a tab it did not open — decision 7a
-grep -n "_page_target\|_opened" packages/fux-fetcher-cdp/src/fux_fetcher_cdp/__init__.py
+grep -n "_page_target\|_opened" packages/foxx-fetcher-cdp/src/foxx_fetcher_cdp/__init__.py
 # expect: `_opened` only. `_page_target` returning the first existing target
 # is what put two threads on one tab
 ```
@@ -786,7 +786,7 @@ evidence.*
 
 **Code**
 
-- [`packages/fux-fetcher-cdp/`](../packages/fux-fetcher-cdp/)
+- [`packages/foxx-fetcher-cdp/`](../packages/foxx-fetcher-cdp/)
 - [`tests/ingest/test_cdp_fetcher.py`](../tests/ingest/test_cdp_fetcher.py)
 
 **Measured evidence**

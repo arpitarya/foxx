@@ -1,7 +1,7 @@
 # `tools/quality/` — the quality contract, frozen
 
 **One file today: [`mix.toml`](mix.toml).** It carries the two declarations a
-fux quality number is meaningless without — **which queries are scored**, and
+foxx quality number is meaningless without — **which queries are scored**, and
 **what an error costs**.
 
 - **Owner:** [SR-WORK-QUALITY](../../records/0056_WORK-quality.md).
@@ -27,7 +27,7 @@ point, not an oversight.
 
 - **`recall@k` is not computed.** It needs known-relevant sets per query. The
   annotation exists (κ = 0.960) but the fifty goldens it was made over were
-  retired with `fux-playground` by
+  retired with `foxx-playground` by
   [SR-WORK-ENVIRONMENTS](../../records/0052_WORK-environments.md) on 2026-09-11, and the golden
   ladder's questions carry no relevance claim — so **there is no set to compute
   it over at all** (W-87 phase P2).

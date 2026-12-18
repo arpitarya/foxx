@@ -16,7 +16,7 @@ import random
 from array import array
 from types import SimpleNamespace
 
-from fux.inspect import _scan, lenses
+from foxx.inspect import _scan, lenses
 from l12_fixtures import inspect_template
 
 ADR = ["Context", "Decision", "Consequences", "Alternatives"]
@@ -162,7 +162,7 @@ def test_the_report_is_a_function_of_the_corpus_not_of_the_order():
 
 def test_diff_names_families_gained_lost_and_renamed():
     """DoD 6: `--diff` reports what moved in the families each report lists."""
-    from fux.inspect import diff as diff_mod
+    from foxx.inspect import diff as diff_mod
 
     def report(*families):
         return {"documents": [], "corpus": {}, "families": {"families": [
@@ -183,7 +183,7 @@ import json, sys
 sys.path[:0] = [sys.argv[1], sys.argv[2]]
 from array import array
 from types import SimpleNamespace
-from fux.inspect import _scan, lenses
+from foxx.inspect import _scan, lenses
 from l12_fixtures import inspect_template
 FULL = ["Alpha", "Bravo", "Charlie", "Delta", "Echo", "Foxtrot", "Golf", "Hotel"]
 plant = {"file:f/0.md": FULL[:6]} | {f"file:f/{i}.md": FULL for i in range(1, 6)}

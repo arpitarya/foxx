@@ -1,7 +1,7 @@
 """Corpus preparation and query sets.
 
 Every corpus is ingested by the **archived v0.26 CLI as a black box**
-(``python -m fux ingest`` in a subprocess, exactly as the archived eval harness
+(``python -m foxx ingest`` in a subprocess, exactly as the archived eval harness
 does) into a scratch working copy. Nothing under ``archive/`` is written to, and
 the lab corpora are copied, never ingested in place.
 
@@ -26,7 +26,7 @@ __all__ = ["Corpus", "Query", "REPO", "ARCHIVE", "prepare", "load_files", "CORPO
 
 REPO = Path(__file__).resolve().parents[3]
 ARCHIVE = REPO / "archive" / "v0.26"
-LAB = Path.home() / "my_programs" / "fux-lab"
+LAB = Path.home() / "my_programs" / "foxx-lab"
 
 
 @dataclass(frozen=True)
@@ -60,11 +60,11 @@ def _env() -> dict[str, str]:
 
 def _run_cli(cwd: Path, *args: str) -> None:
     proc = subprocess.run(
-        [sys.executable, "-m", "fux", *args],
+        [sys.executable, "-m", "foxx", *args],
         cwd=cwd, env=_env(), capture_output=True, text=True, encoding="utf-8",
     )
     if proc.returncode != 0:
-        raise SystemExit(f"fux {' '.join(args)} failed in {cwd}:\n{proc.stderr}")
+        raise SystemExit(f"foxx {' '.join(args)} failed in {cwd}:\n{proc.stderr}")
 
 
 def _copy_corpus(src: Path, dst: Path) -> None:
@@ -72,21 +72,21 @@ def _copy_corpus(src: Path, dst: Path) -> None:
         shutil.rmtree(dst)
     shutil.copytree(
         src, dst,
-        ignore=shutil.ignore_patterns(".fux", "fux.lock", ".git", "__pycache__", "_manifest.json"),
+        ignore=shutil.ignore_patterns(".foxx", "foxx.lock", ".git", "__pycache__", "_manifest.json"),
     )
 
 
 def load_files(root: Path) -> dict[str, dict]:
     """The archived index's ``files`` dict, via whichever backend it landed in."""
-    from fux.config import load as load_config
-    from fux.index import backend_for
+    from foxx.config import load as load_config
+    from foxx.index import backend_for
 
     config = load_config(root)
     return backend_for(config).load(root)
 
 
 def load_params(root: Path):
-    from fux.config import load as load_config
+    from foxx.config import load as load_config
 
     return load_config(root).bm25f
 
@@ -95,7 +95,7 @@ def load_params(root: Path):
 
 
 def _lab_pairs(env: str) -> list[Query]:
-    """Committed Q→doc pairs from a fux-lab corpus manifest.
+    """Committed Q→doc pairs from a foxx-lab corpus manifest.
 
     ``unanswerable`` pairs carry no gold document and are excluded from every
     retrieval metric — declared in the pre-registration, not discovered here.
@@ -185,7 +185,7 @@ def prepare(name: str, work: Path, *, synth_docs: int = 100_000, seed: int = 0) 
     root = work / name
 
     if name == "fixture":
-        if not (root / ".fux").exists():
+        if not (root / ".foxx").exists():
             _copy_corpus(ARCHIVE / "tests_e2e" / "corpus", root)
             _run_cli(root, "setup", "-y", "--docs", "docs,notes,office",
                      "--code", "code", "--data", "data", "--images", "assets")
@@ -200,7 +200,7 @@ def prepare(name: str, work: Path, *, synth_docs: int = 100_000, seed: int = 0) 
             raise SystemExit(
                 f"{name} corpus not found at {src} — run ./setup.sh in {LAB / name}"
             )
-        if not (root / ".fux").exists():
+        if not (root / ".foxx").exists():
             _copy_corpus(src, root)
             _run_cli(root, "ingest")
         return Corpus(name, root, _lab_pairs(name), gating=True,
@@ -208,7 +208,7 @@ def prepare(name: str, work: Path, *, synth_docs: int = 100_000, seed: int = 0) 
                       note="realistic generated repo; committed human-authored pairs")
 
     if name == "synth":
-        if not (root / ".fux").exists():
+        if not (root / ".foxx").exists():
             if root.exists():
                 shutil.rmtree(root)
             subprocess.run(
@@ -252,13 +252,13 @@ def _prepare_rfc(root: Path) -> Corpus:
             f"--out {RFC_LAB}"
         )
     manifest = json.loads(manifest_path.read_text())
-    if not (root / ".fux").exists():
+    if not (root / ".foxx").exists():
         _copy_corpus(src, root)
         _run_cli(root, "setup", "-y", "--docs", "docs")
         # The archived converter truncates at `[ingest] max_kb` (default 256).
         # This corpus exists precisely because its documents are long, so
         # truncating them would cap the vocabulary the experiment is about.
-        cfg = root / "fux.toml"
+        cfg = root / "foxx.toml"
         cfg.write_text(cfg.read_text().replace("max_kb = 256", "max_kb = 4096"),
                        encoding="utf-8")
         _run_cli(root, "ingest")
@@ -296,7 +296,7 @@ _REPODOC_ROOTS = (
 
 
 def _prepare_repodocs(root: Path) -> Corpus:
-    if not (root / ".fux").exists():
+    if not (root / ".foxx").exists():
         if root.exists():
             shutil.rmtree(root)
         docs = root / "docs"

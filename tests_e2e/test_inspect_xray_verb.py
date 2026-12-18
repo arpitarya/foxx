@@ -1,4 +1,4 @@
-"""`fux inspect --diff` as a user runs it — the decoder change that deletes an edge.
+"""`foxx inspect --diff` as a user runs it — the decoder change that deletes an edge.
 
 W-220's §Tests fixture, verbatim: *"`--diff` flags edge loss: fixture = an html
 decoder that strips hrefs."* A consumer html decoder that throws away every
@@ -29,7 +29,7 @@ def decode(raw, rel_path):
 
 def _run(cwd: Path, *args: str) -> subprocess.CompletedProcess:
     result = subprocess.run(
-        [sys.executable, "-m", "fux.cli", *args],
+        [sys.executable, "-m", "foxx.cli", *args],
         cwd=cwd, capture_output=True, text=True, encoding="utf-8",
     )
     assert result.returncode == 0, result.stderr
@@ -38,8 +38,8 @@ def _run(cwd: Path, *args: str) -> subprocess.CompletedProcess:
 
 def test_a_decoder_that_strips_hrefs_is_an_edge_loss_alert(tmp_path):
     subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True, capture_output=True)
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
-    sources = tmp_path / ".fux" / "sources"
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
+    sources = tmp_path / ".foxx" / "sources"
     sources.mkdir(parents=True)
     write_dirs(tmp_path, "docs\n")
     (config_file(tmp_path, "pii")).write_text("", encoding="utf-8")
@@ -54,15 +54,15 @@ def test_a_decoder_that_strips_hrefs_is_an_edge_loss_alert(tmp_path):
     _run(tmp_path, "ingest")
     _run(tmp_path, "inspect", "--json", "--no-progress", "--all")
     before = tmp_path / "before.json"
-    before.write_bytes((tmp_path / ".fux" / "runtime" / "inspect" / "report.json").read_bytes())
+    before.write_bytes((tmp_path / ".foxx" / "runtime" / "inspect" / "report.json").read_bytes())
     rows = {r["loc"]: r for r in json.loads(before.read_text())["documents"]}
     assert rows["docs/page.html"]["edges"] == [["ref", "file:docs/target.md"]]
 
-    (tmp_path / ".fux" / "decoders").mkdir()
-    (tmp_path / ".fux" / "decoders" / "html.py").write_text(STRIPPING_DECODER, encoding="utf-8")
+    (tmp_path / ".foxx" / "decoders").mkdir()
+    (tmp_path / ".foxx" / "decoders" / "html.py").write_text(STRIPPING_DECODER, encoding="utf-8")
     _run(tmp_path, "ingest")
     _run(tmp_path, "inspect", "--json", "--no-progress", "--all")
-    after = tmp_path / ".fux" / "runtime" / "inspect" / "report.json"
+    after = tmp_path / ".foxx" / "runtime" / "inspect" / "report.json"
 
     text = _run(tmp_path, "inspect", "--diff", str(before), str(after)).stdout
     assert "🔴 Edge loss — 1 edge(s) on 1 document(s)" in text
@@ -76,7 +76,7 @@ def test_the_diff_writes_nothing(tmp_path):
     rows = [{"id": "file:a.md", "edges": []}]
     a = tmp_path / "a.json"
     a.write_text(json.dumps({"corpus": {}, "documents": rows}), encoding="utf-8")
-    (tmp_path / ".fux" / "config").mkdir(parents=True, exist_ok=True)
+    (tmp_path / ".foxx" / "config").mkdir(parents=True, exist_ok=True)
     (config_file(tmp_path, "pii")).write_text("", encoding="utf-8")
     write_config(tmp_path)
     before = sorted(p.relative_to(tmp_path).as_posix() for p in tmp_path.rglob("*"))

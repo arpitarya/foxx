@@ -15,7 +15,7 @@ import { fixed } from "../src/config/constants.mjs";
 import {
   checkIndex, indexes, locateIndex, parseIndexes, requireIndexPackages, segmentDigest, segmentDocs,
 } from "../src/config/plugins.mjs";
-import { FuxError } from "../src/errors.mjs";
+import { FoxxError } from "../src/errors.mjs";
 
 const NAME = "acme-docs-index";
 
@@ -28,7 +28,7 @@ function header(change = {}) {
 
 /** A consumer with the segment installed at `node_modules/acme-docs-index/`. */
 function consumer({ shardHeader = header(), version = "1.0.0" } = {}) {
-  const root = mkdtempSync(join(tmpdir(), "fux-pkg-index-"));
+  const root = mkdtempSync(join(tmpdir(), "foxx-pkg-index-"));
   const pkg = join(root, "node_modules", NAME);
   mkdirSync(join(pkg, "index"), { recursive: true });
   writeFileSync(join(pkg, "index", "00.jsonl"), `${shardHeader}\n{"id":"file:a.md"}\n`);
@@ -50,7 +50,7 @@ function row(digest, extra = "") {
 }
 
 test("an index row is parsed; a decoder row beside it is not returned", () => {
-  const pins = parseIndexes(`[[package]]\nname = "fux-decoder-json"\nversion = "1"\n${row("sha256:ab")}`);
+  const pins = parseIndexes(`[[package]]\nname = "foxx-decoder-json"\nversion = "1"\n${row("sha256:ab")}`);
   assert.deepEqual([...pins.keys()], [NAME]);
   assert.equal(pins.get(NAME).npm, NAME);
 });
@@ -62,7 +62,7 @@ test("a malformed index row is refused by name", () => {
     [row("") + row(""), "is declared twice"],
     ['[[package]]\nname = "x"\nkind = "decoder"\nversion = "1"\n', "may only be 'index'"],
   ]) {
-    assert.throws(() => parseIndexes(text), (err) => err instanceof FuxError && err.message.includes(words));
+    assert.throws(() => parseIndexes(text), (err) => err instanceof FoxxError && err.message.includes(words));
   }
 });
 

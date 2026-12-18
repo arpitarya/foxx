@@ -16,12 +16,12 @@ carries a repro command. Unresolved causes are stated as unresolved.
 
 **The defect, precisely.** `node/src/config/` contains `root.mjs` and nothing
 else. No file under `node/src/` mentions tune. W-107 R5's fixed read path lists
-`.fux/tune.toml   absent = defaults; malformed = hard error`; that row is
+`.foxx/tune.toml   absent = defaults; malformed = hard error`; that row is
 unbuilt, and `query/rerank.mjs` — listed in Phase 2 — does not exist.
 
-**Why it matters more than a missing feature.** `fux-engine` is **published on
-npm** and `fux setup` **vendors the reader into every consumer's `.fux/`**
-(R2). A consumer who runs `fux tune` and then reads with Node gets a different
+**Why it matters more than a missing feature.** `foxx` is **published on
+npm** and `foxx setup` **vendors the reader into every consumer's `.foxx/`**
+(R2). A consumer who runs `foxx tune` and then reads with Node gets a different
 ranked list from the same index, with nothing saying so — which is the
 *"stale reader against a bumped `_format` is a wrong answer, not an old
 preference"* argument in R2, arriving through a door R2 does not cover: the
@@ -30,8 +30,8 @@ version is identical and the answer still differs.
 **Repro:**
 
 ```console
-$ cp -R ~/my_programs/fux-lab/corpora/golden/rung-00100 /tmp/probe
-$ sed -i '' 's/^rerank_weight.*/rerank_weight = 0.3/' /tmp/probe/.fux/tune.toml
+$ cp -R ~/my_programs/foxx-lab/corpora/golden/rung-00100 /tmp/probe
+$ sed -i '' 's/^rerank_weight.*/rerank_weight = 0.3/' /tmp/probe/.foxx/tune.toml
 $ python tools/differential/node_arm.py /tmp/probe --queries fixed --tops 5
 discordant: 20 of 58
 $ python tools/differential/node_arm.py /tmp/probe --queries fixed --tops 5 --python-tune off
@@ -40,7 +40,7 @@ discordant: 0 of 58
 
 **The improvement, and it is two items, not one:**
 
-- **`node/src/config/tune.mjs`** — the twin of `src/fux/tune.py`'s *reader*
+- **`node/src/config/tune.mjs`** — the twin of `src/foxx/tune.py`'s *reader*
   (not its 739 lines of validation): the keys `rank.mjs` and `bm25f.mjs`
   already take as parameters, plus the loud refusal on a malformed file that
   R5 names. The `config/toml.mjs` subset it needs already exists.
@@ -58,7 +58,7 @@ bit ships with a green arm behind it. What this change does is make the gap
 
 `node_arm.py` now calls `run_query`, and carries an explicit axis:
 
-| `--python-tune on` (default) | the **contract** — what `fux find` answers |
+| `--python-tune on` (default) | the **contract** — what `foxx find` answers |
 | `--python-tune off` | the **transcription** — `--no-tune`, the engine's own answer, which is what Node implements today |
 
 Both numbers are printed with the corpus's tune delta as a run condition, and
@@ -66,7 +66,7 @@ the delta is written into the evidence TSV's header. **An evidence file that
 does not name the tune cannot be interpreted later**, which is the same
 argument as ADR-RS's per-query rule at a smaller scale.
 
-CI runs the **transcription** arm on this repo (`.fux/tune.toml` here sets
+CI runs the **transcription** arm on this repo (`.foxx/tune.toml` here sets
 `rerank_weight = 0.3`), so a failure there is a Node transcription defect and
 nothing else. The **contract** arm runs on the golden rungs, whose tune is
 all-defaults — where the two arms are the same run.
@@ -78,12 +78,12 @@ The run is darwin/arm64, **Node v24.13.0**. [PRE-REG-NODE-2](../../benchmark/PRE
 
 - **The `ladder` job added to [`node-arm.yml`](../../../.github/workflows/node-arm.yml)
   runs the same commands the moment a runner has the corpora**, via
-  `FUX_GOLDEN_CORPORA`; without one it emits a notice and passes, rather than
+  `FOXX_GOLDEN_CORPORA`; without one it emits a notice and passes, rather than
   reporting a cadence it did not meet.
 - 🔴 **Unresolved: a GitHub runner cannot hold the ladder.** The corpus is not
   committed (only its manifests are — `work/golden/README.md`), `rung-10000` is
   120 MB, and `build_golden_rung.py` hard-codes two absolute paths on Arpit's
-  machine. So §4's *per-push, full matrix* cadence is met **in fux-lab, on one
+  machine. So §4's *per-push, full matrix* cadence is met **in foxx-lab, on one
   OS**, and nowhere else. **Stated, not silently dropped.** The routes are a
   self-hosted runner, a committed small rung, or a portable builder — each a
   decision, none taken here.

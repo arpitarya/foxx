@@ -17,7 +17,7 @@ classification: informed
 
 ✅ **Ruled FAIL (drift), 2026-10-03 (Arpit, Cowork): *"For 168, go with C."*** The
 prior's code and the two `M/` counts are removed, and the index moves to
-`fux.index.v7`. **Built the same day** (Claude Code, Opus). `ask`/`find --json`
+`foxx.index.v7`. **Built the same day** (Claude Code, Opus). `ask`/`find --json`
 are unchanged at the shipped `authority_weight = 0.0`, which no longer exists.
 [SR-TUNE](../../../records/0135_tuning.md) d15d and
 [SR-INDEX-LIFECYCLE](../../../records/0108_index-lifecycle.md) d17 hold the

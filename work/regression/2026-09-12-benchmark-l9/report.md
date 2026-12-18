@@ -4,7 +4,7 @@ description: "The first benchmark run under L9's shape: two versions, five corpo
 items: W-139
 run: 2026-09-12-benchmark-l9
 classification: informed
-engine: fux-engine 2.0.0-alpha.7 (arm B) vs fux-engine 1.0.0 (arm A)
+engine: foxx 2.0.0-alpha.7 (arm B) vs foxx 1.0.0 (arm A)
 pre_registration: none — a benchmark picks no threshold (SETUP-BENCHMARK standing rule 4)
 filed: 2026-09-12
 ---
@@ -16,7 +16,7 @@ how fast does each query return, and did the ranked list move. **No answer key
 exists for this corpus and none was consulted** — this run never asks whether an
 answer was right.
 
-⚠ **No threshold is ruled here.** [SETUP-BENCHMARK](../../setup/fux-benchmark.md)
+⚠ **No threshold is ruled here.** [SETUP-BENCHMARK](../../setup/foxx-benchmark.md)
 standing rule 4: the harness reports latency and what moved; a *decision* about
 a regression is a person reading these rows.
 
@@ -27,12 +27,12 @@ a regression is a person reading these rows.
 | artifact | author | could reach the queries? | could reach the answers? |
 |---|---|---|---|
 | `bin/gen_corpus.py`, `bin/queries.py`, `bin/bench.py` | Claude Code, this session | wrote them | **there are none** |
-| the two arms | PyPI (`fux-engine==1.0.0`) and this working tree | — | — |
+| the two arms | PyPI (`foxx==1.0.0`) and this working tree | — | — |
 | this report | the same session that ran it | yes | **there are none** |
 
 **`informed`, and it is nearly vacuous here.** The query set has **no correct
 answer to fit**. What `informed` costs a benchmark is stated in
-[SETUP-BENCHMARK §The two-session blind protocol — retired here](../../setup/fux-benchmark.md):
+[SETUP-BENCHMARK §The two-session blind protocol — retired here](../../setup/foxx-benchmark.md):
 the protocol moved to the lab with the scoring.
 
 ---
@@ -41,7 +41,7 @@ the protocol moved to the lab with the scoring.
 
 | | A | B |
 |---|---|---|
-| install | `pip install fux-engine==1.0.0` | `pip install -e ~/my_programs/fux` |
+| install | `pip install foxx==1.0.0` | `pip install -e ~/my_programs/foxx` |
 | version | **1.0.0** — the newest release of the previous major | **2.0.0-alpha.7** — the current build |
 | Python | 3.11.15 | 3.11.15 |
 | enrichment | none | none |
@@ -62,7 +62,7 @@ nothing else**.
 
 **Disclosed by the other session at 15:20, after this report was first written.**
 Between **~13:00 and ~15:10** it was generating and indexing golden-ladder rungs
-2 000 / 5 000 / 10 000 in `fux-lab`, on **several sustained cores**. This sweep's
+2 000 / 5 000 / 10 000 in `foxx-lab`, on **several sustained cores**. This sweep's
 query timings ran **13:29 → 14:23**. **Every latency number here was measured
 under contention**, not only the corpus already known to be lost.
 
@@ -78,7 +78,7 @@ under contention**, not only the corpus already known to be lost.
 
 **Nothing is deleted and nothing is re-run.** A re-run on a quiet machine is a
 better measurement, and this one is filed as what it is:
-[SETUP-BENCHMARK §Where it can and cannot run](../../setup/fux-benchmark.md) says
+[SETUP-BENCHMARK §Where it can and cannot run](../../setup/foxx-benchmark.md) says
 one machine, one session, and **this run is the evidence for why that sentence is
 in there**.
 
@@ -123,7 +123,7 @@ numbers as provisional and re-measure them alone.
 
 ## Result 2 — query latency, five corpora
 
-`fux ask --top 10 --json --scan`, **one process per query** (cold start
+`foxx ask --top 10 --json --scan`, **one process per query** (cold start
 included — that is what a consumer pays), **3 warm-ups then 10 measured**,
 arms **interleaved A B A B**. Median of per-query medians; never a mean.
 
@@ -215,7 +215,7 @@ process; a neighbour that arrives afterwards is invisible to it.
 
 **Both sessions' `docs-10000` rows were deleted** — they were contaminated in
 both directions and worth nothing. The other session has stopped running this
-harness and disclosed the `fux-lab` load, which is how the banner at the top of
+harness and disclosed the `foxx-lab` load, which is how the banner at the top of
 this report exists. 🔴 **That disclosure is the reason this report was corrected
 after filing, and it is worth more than the numbers it invalidated.**
 
@@ -224,7 +224,7 @@ after filing, and it is worth more than the numbers it invalidated.**
 ## Not run, and stated rather than implied
 
 - **`--path fast`.** The accelerator was not timed at all. Time, not a decision.
-  Every number here is the **scan** path, which is what `fux ask` does by
+  Every number here is the **scan** path, which is what `foxx ask` does by
   default in both versions.
 - **`docs-10000`'s query pass** — see above. The ingest and index numbers for it
   stand; nothing else does.
@@ -236,7 +236,7 @@ after filing, and it is worth more than the numbers it invalidated.**
 ## Reproduce
 
 ```bash
-cd ~/my_programs/fux-benchmark
+cd ~/my_programs/foxx-benchmark
 python3 bin/gen_corpus.py --verify        # every corpus sha256, re-hashed
 RUN=$(date +%F)-<something-unique>        # the harness now refuses a shared id
 for c in docs-00200 docs-00500 docs-01000 docs-02000 docs-05000; do

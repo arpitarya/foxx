@@ -1,13 +1,13 @@
-"""W-249 — `fux mcp` and `fux serve` hold the loaded index across calls.
+"""W-249 — `foxx mcp` and `foxx serve` hold the loaded index across calls.
 
 [SR-MCP](../records/0136_mcp.md) decision 13. The held index is keyed on the
-digest of `.fux/runtime/stamp.json` plus every shard's size and mtime, re-read
+digest of `.foxx/runtime/stamp.json` plus every shard's size and mtime, re-read
 before every call. Two promises, and each has a test that can see it break:
 
 - **a changed index is answered without a restart** — after an ingest that
   rebuilds the plane (the stamp moves), after `--no-accelerator` (the stamp
   does NOT move: the case a stamp-only key would serve stale), and with no
-  `.fux/runtime/` at all (the key's stamp half is `None`);
+  `.foxx/runtime/` at all (the key's stamp half is `None`);
 - **an unchanged index is not re-read** — a second call, and a stamp rewritten
   with identical bytes, read no shard from disk.
 
@@ -30,13 +30,13 @@ from pathlib import Path
 
 import pytest
 
-from fux import mcp
-from fux.derive import format as derive_fmt
-from fux.output_config import load as load_output
-from fux.serve import HOST, make_server
-from fux.store import reader as reader_mod
-from fux.store import read_index
-from fux.store.resident import Holder, state_key
+from foxx import mcp
+from foxx.derive import format as derive_fmt
+from foxx.output_config import load as load_output
+from foxx.serve import HOST, make_server
+from foxx.store import reader as reader_mod
+from foxx.store import read_index
+from foxx.store.resident import Holder, state_key
 from l12_fixtures import write_config
 
 DOCS = {
@@ -49,18 +49,18 @@ NEW = ("okapi.md", "# Okapi\n\nThe zebrafish protocol is decided here, and nowhe
 
 def _ingest(root: Path, *extra: str) -> None:
     subprocess.run(
-        [sys.executable, "-m", "fux.cli", "ingest", *extra],
+        [sys.executable, "-m", "foxx.cli", "ingest", *extra],
         cwd=root, capture_output=True, text=True, check=True,
     )
 
 
 @pytest.fixture
 def corpus(tmp_path) -> Path:
-    """A real repository, ingested once — `.fux/config/pii.toml` included, or every
+    """A real repository, ingested once — `.foxx/config/pii.toml` included, or every
     verb refuses (`work/MACHINE.md` §Two test invocations)."""
     root = tmp_path / "repo"
-    (root / ".fux" / "sources").mkdir(parents=True)
-    (root / "fux.toml").write_text("[sources]\n", encoding="utf-8")
+    (root / ".foxx" / "sources").mkdir(parents=True)
+    (root / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
     write_dirs(root, "docs\n")
     (config_file(root, "pii")).write_text("", encoding="utf-8")
     write_config(root)
@@ -99,7 +99,7 @@ def _edit_held_doc(root: Path) -> None:
 def _search(root: Path, holder: Holder, query: str) -> dict:
     cfg = load_output(root, enabled=True)
     message = {"jsonrpc": "2.0", "id": 1, "method": "tools/call",
-               "params": {"name": "fux_search", "arguments": {"query": query}}}
+               "params": {"name": "foxx_search", "arguments": {"query": query}}}
     response = mcp._handle(
         root, message, top=int(cfg.resolve_mcp("top")),
         max_headings=int(cfg.resolve_mcp("max_headings")), holder=holder,
@@ -126,7 +126,7 @@ def test_a_second_call_reads_no_shard_from_disk(corpus, disk_reads):
 
 
 def test_a_stamp_rewritten_with_identical_bytes_does_not_reload(corpus, disk_reads):
-    """`fux build` over unchanged shards writes the same stamp: nothing to load."""
+    """`foxx build` over unchanged shards writes the same stamp: nothing to load."""
     holder = Holder(corpus)
     _search(corpus, holder, "saturation length")
     read_once, loads = len(disk_reads), holder.loads
@@ -155,7 +155,7 @@ def test_a_reingest_is_answered_by_the_next_call(corpus, extra):
     """ingest → call → re-ingest → call, one holder. `--no-accelerator` leaves
     the stamp where it was — the case a stamp-only key would serve stale."""
     holder = Holder(corpus)
-    # A hit first: `fux_search` reads the records for its `sha`, so the holder
+    # A hit first: `foxx_search` reads the records for its `sha`, so the holder
     # now holds every shard — the state a stale key would go on serving.
     assert _paths(_search(corpus, holder, "saturation length"))
     assert _paths(_search(corpus, holder, "zebrafish protocol")) == []
@@ -169,7 +169,7 @@ def test_a_reingest_is_answered_by_the_next_call(corpus, extra):
 
 
 def test_no_runtime_is_a_key_and_still_held(corpus, disk_reads):
-    """A clone that never ran `fux build`: the stamp half is `None`, the scan
+    """A clone that never ran `foxx build`: the stamp half is `None`, the scan
     answers, and the shards are still read once."""
     shutil.rmtree(derive_fmt.runtime_dir(corpus))
     assert state_key(corpus)[0] is None
@@ -188,7 +188,7 @@ def test_the_mcp_server_answers_a_reingest_without_a_restart(corpus):
     """The whole `serve()` loop, one connection: the holder it makes is the one
     every tool call goes through."""
     asked = {"jsonrpc": "2.0", "method": "tools/call",
-             "params": {"name": "fux_search", "arguments": {"query": "zebrafish protocol"}}}
+             "params": {"name": "foxx_search", "arguments": {"query": "zebrafish protocol"}}}
 
     def stdin():
         yield json.dumps({**asked, "id": 1}) + "\n"
@@ -271,12 +271,12 @@ def test_serve_answers_a_reingest_without_a_restart(corpus, server, disk_reads):
 
 # --- the Node twin ---------------------------------------------------------------
 
-NODE_ENTRY = Path(__file__).resolve().parents[1] / "node" / "fux.mjs"
+NODE_ENTRY = Path(__file__).resolve().parents[1] / "node" / "foxx.mjs"
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="node is not installed")
 def test_the_node_mcp_server_answers_a_reingest_without_a_restart(corpus):
-    """`node fux.mjs mcp`, one connection: call, re-ingest under it, call."""
+    """`node foxx.mjs mcp`, one connection: call, re-ingest under it, call."""
     proc = subprocess.Popen(
         ["node", str(NODE_ENTRY), "mcp"], cwd=corpus, stdin=subprocess.PIPE,
         stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, encoding="utf-8",
@@ -284,7 +284,7 @@ def test_the_node_mcp_server_answers_a_reingest_without_a_restart(corpus):
 
     def ask(n: int, query: str) -> list[str]:
         proc.stdin.write(json.dumps({"jsonrpc": "2.0", "id": n, "method": "tools/call", "params": {
-            "name": "fux_search", "arguments": {"query": query}}}) + "\n")
+            "name": "foxx_search", "arguments": {"query": query}}}) + "\n")
         proc.stdin.flush()
         return _paths(json.loads(proc.stdout.readline())["result"]["structuredContent"])
 

@@ -17,10 +17,10 @@ run: 2026-10-25-w298-step1-codelaw-rules
 and `file` are frequent across the whole `node/` pack (every published-files rule says
 both, many times), so df-weighted overlap on those two words outranks the one document
 that is about the position of exports. A **synonym gap** (`bottom` ≠ `end`), not a
-ranking defect — and exactly the shape `fux correct` exists for (one human question
+ranking defect — and exactly the shape `foxx correct` exists for (one human question
 line on the document). **No engine change is proposed from one miss.**
 
-Repro: `fux ask --json --top 10 "put all the module exports at the bottom of the file"`
+Repro: `foxx ask --json --top 10 "put all the module exports at the bottom of the file"`
 in the scratch repo (`evidence/REPRODUCE.sh`).
 
 ## The near-misses — ranks 2–4

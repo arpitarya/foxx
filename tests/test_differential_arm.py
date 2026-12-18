@@ -152,7 +152,7 @@ def test_a_wellformed_shard_parses():
 
 # -- W-259: the arm never lets Node read graph.json ---------------------------
 #
-# Fork A (Arpit, 2026-10-04): the Node reader reads `.fux/runtime/graph.json`
+# Fork A (Arpit, 2026-10-04): the Node reader reads `.foxx/runtime/graph.json`
 # when it is fresh. The arm runs where the plane IS fresh (`graph_lane_ready`
 # demands it), so a Node child that took the read would compare Python's plane
 # with itself and pass — N2 proving nothing, silently. Two halves, because
@@ -183,7 +183,7 @@ def test_every_spawn_in_the_arm_names_its_env(arm):
 
 
 def test_the_switch_reaches_every_node_child(monkeypatch, tmp_path):
-    """Every Node process the arm starts carries `FUX_GRAPH_REBUILD=1`."""
+    """Every Node process the arm starts carries `FOXX_GRAPH_REBUILD=1`."""
     seen: list[tuple[list[str], dict | None]] = []
 
     def fake_run(argv, **kw):
@@ -191,7 +191,7 @@ def test_the_switch_reaches_every_node_child(monkeypatch, tmp_path):
         return subprocess.CompletedProcess(argv, 0, stdout="{}\n", stderr="")
 
     monkeypatch.setattr(node_arm.subprocess, "run", fake_run)
-    monkeypatch.setattr(node_arm, "bundle_entry", lambda: tmp_path / "fux.mjs")
+    monkeypatch.setattr(node_arm, "bundle_entry", lambda: tmp_path / "foxx.mjs")
     arm = node_arm.Arm.__new__(node_arm.Arm)
     arm.root, arm.use_tune, arm.records, arm.max_headings = tmp_path, True, {}, 3
 
@@ -224,9 +224,9 @@ def test_graph_arm_starts_node_with_the_switch(monkeypatch, tmp_path):
     graph_arm = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(graph_arm)
 
-    from fux.store import reader
+    from foxx.store import reader
 
-    index = tmp_path / ".fux" / "index"
+    index = tmp_path / ".foxx" / "index"
     index.mkdir(parents=True)
     shard = reader.iter_shard_paths(ROOT)[0]
     (index / shard.name).write_bytes(shard.read_bytes())

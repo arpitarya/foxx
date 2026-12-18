@@ -2,7 +2,7 @@
 """W-204 phase A — one human-readable document per rung, from the hand-offs.
 
 🔴 **There is no column for *correct*, and there never will be in this file.**
-A per-rung document is an **output** record: it carries what fux ranked,
+A per-rung document is an **output** record: it carries what foxx ranked,
 answered, cited and declined, and never what it should have done. *Correct*
 is born in W-204 phase D, after Arpit opens the key, and nowhere earlier
 ([L11](../../records/0013_LAW-11-sealed-answer-key.md)). **A document that
@@ -48,7 +48,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-CORPORA = Path.home() / "my_programs" / "fux-lab" / "corpora" / "golden"
+CORPORA = Path.home() / "my_programs" / "foxx-lab" / "corpora" / "golden"
 
 #: Who authored each set. Stated here because every heading repeats it and a
 #: reader who meets one set without the other has to be told which this is.
@@ -76,7 +76,7 @@ def index_version(rung: str, corpora: Path = CORPORA) -> str:
     is not on this machine the header says so, in those words, rather than
     naming a version nobody checked.
     """
-    index = corpora / rung / ".fux" / "index"
+    index = corpora / rung / ".foxx" / "index"
     if not index.is_dir():
         return "unknown — the corpus is not on this machine"
     for shard in sorted(index.glob("*.jsonl")):
@@ -161,19 +161,19 @@ def question_section(row: dict) -> list[str]:
 
     ranked = _locators(row)
     if ranked:
-        lines.append("**`fux ask` — top 10, in rank order**")
+        lines.append("**`foxx ask` — top 10, in rank order**")
         lines.append("")
         lines.extend(f"{i}. `{loc}`" for i, loc in enumerate(ranked, 1))
     else:
         # Not folded in with the populated case: an empty ranked list is one of
         # the four surface claims this run is allowed to make, and it has to be
         # greppable rather than inferred from a missing block.
-        lines.append("**`fux ask` — 🔴 EMPTY ranked list**, no result returned.")
+        lines.append("**`foxx ask` — 🔴 EMPTY ranked list**, no result returned.")
     lines.append("")
 
     answer_text = (row.get("answer_text") or "").strip()
     if answer_text:
-        lines.append("**`fux answer`**")
+        lines.append("**`foxx answer`**")
         lines.append("")
         lines.append("```text")
         lines.extend(answer_text.splitlines() or [""])
@@ -190,7 +190,7 @@ def question_section(row: dict) -> list[str]:
         lines.append(f"**freshness** `{row.get('freshness') or 'not recorded'}`"
                      f" · **source** `{row.get('source') or 'not recorded'}`")
     else:
-        lines.append("**`fux answer` — DECLINED.** No answer and no citation.")
+        lines.append("**`foxx answer` — DECLINED.** No answer and no citation.")
     lines.append("")
     return lines
 
@@ -201,7 +201,7 @@ def render(rung: str, sets: dict[int, list[dict]], *, fmt: str) -> str:
     commit = commits[0] if len(commits) == 1 else (", ".join(commits) or "not recorded")
 
     out = [
-        f"# {rung} — what fux ranked, answered and declined",
+        f"# {rung} — what foxx ranked, answered and declined",
         "",
         "| | |",
         "|---|---|",
@@ -214,7 +214,7 @@ def render(rung: str, sets: dict[int, list[dict]], *, fmt: str) -> str:
           for n in sorted(sets)],
         "",
         "🔴 **There is no correctness column in this document, and no Claude session",
-        "can supply one.** It records what fux *did*. *Correct* and *incorrect* are",
+        "can supply one.** It records what foxx *did*. *Correct* and *incorrect* are",
         "W-204 phase D's, after Arpit opens the key.",
         "",
         "🔴 **The sets are never pooled.** Their authors differ and the gap between",

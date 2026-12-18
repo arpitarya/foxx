@@ -1,6 +1,6 @@
-/** `fux ask` — a ranked list with scores, which is what you want when you are
+/** `foxx ask` — a ranked list with scores, which is what you want when you are
  *  judging the engine. A projection of `runQuery`, never a second strategy.
- *  Twin of `src/fux/query/__init__.py`'s `ask` half (R4's one-to-many).
+ *  Twin of `src/foxx/query/__init__.py`'s `ask` half (R4's one-to-many).
  *
  * ⚠ **W-306 (SR-LAW-15): a document turned off never reaches this verb.**
  * `runQuery` removes it before ranking returns, so this projection prints what
@@ -8,15 +8,15 @@
  * email and the rules that took effect; this reader has no `--why` and no
  * receipt, so nothing here changed.
  *
- * 🔴 **This is also `fux lexical`'s handler, and on this reader that is one
- * FUNCTION rather than one test.** `fux lexical` is BM25F alone, frozen
+ * 🔴 **This is also `foxx lexical`'s handler, and on this reader that is one
+ * FUNCTION rather than one test.** `foxx lexical` is BM25F alone, frozen
  * byte-identical to `ask` (W-160, SR-CLI decision 12). On the Python side the
  * two are separate entry points held equal by
  * `tests_e2e/test_relational.py::test_lexical_is_byte_identical_to_ask`; here
- * `fux.mjs` dispatches both cases to `runAsk`, so they agree by construction.
+ * `foxx.mjs` dispatches both cases to `runAsk`, so they agree by construction.
  *
  * ⚠ **W-161 was the change that split them, and the split is one argument.**
- * `compose: false` forces the graph tier off, which is what `fux lexical` is —
+ * `compose: false` forces the graph tier off, which is what `foxx lexical` is —
  * the lexical core, frozen — and `compose: true` is `ask`. Forcing it here
  * rather than trusting the caller not to ask means a repository whose
  * `tune.toml` turns the tier on cannot make the frozen baseline verb stop
@@ -25,12 +25,12 @@
  * ⚠ **W-253 changed only `find`'s `--under` and key order** in the Python
  * half of this one-to-many twin; `ask` already wrote `confidence` first.
  *
- * ⚠ **No observer hook on this reader.** Python calls `.fux/observers/` once a
+ * ⚠ **No observer hook on this reader.** Python calls `.foxx/observers/` once a
  * verb has fully rendered (`cli.main`); Node does not, and that is declared
  * rather than missing — SR-NODE-SEARCH decision 18. The reason is that this
  * reader has no single post-render dispatch point for every verb, so hosting
  * the hook would mean placing the call in five places where *after everything*
- * becomes five things to keep true. `.fux/observers/*.mjs` is reserved and
+ * becomes five things to keep true. `.foxx/observers/*.mjs` is reserved and
  * unread. **A repo with observers installed therefore records its Python runs
  * and not its Node runs**, which is this decision rather than a bug.
  */
@@ -59,13 +59,13 @@ export const SECTION_MARKER = "§";
 //: `query/__init__.py::RELATED_HEADING`.
 export const RELATED_HEADING = "related (linked from the answers, no query word matched):";
 
-//: W-161 — the per-row arrow. ASCII, like every other note fux prints.
+//: W-161 — the per-row arrow. ASCII, like every other note foxx prints.
 export const RELATED_MARKER = "<-";
 
 /** The Tier B block, **on stdout and under the results**.
  *
  * 🔴 This one is stdout, and it is the exception to the `declare*` family.
- * Those go to stderr because they are things fux says *about* an answer;
+ * Those go to stderr because they are things foxx says *about* an answer;
  * `related` is part of the answer. What keeps that safe is the same thing that
  * keeps `headings` safe: `find` is the verb for piping bare paths, and `find`
  * has no tier.
@@ -87,7 +87,7 @@ export function declareRelated(related) {
 export function runAsk(root, args, { compose }) {
   const query = args._.join(" ");
   const queries = [query, ...(args.q || [])];
-  const top = args.top; // `.fux/config/output.toml`, resolved before dispatch
+  const top = args.top; // `.foxx/config/output.toml`, resolved before dispatch
   // W-242 Tier 0 — this verb's one read of each shard.
   const shards = new Shards(root);
 
@@ -109,7 +109,7 @@ export function runAsk(root, args, { compose }) {
 
   // W-307 phase 4 (SR-WORKTREES): what other worktrees have changed, in a lane of
   // its own. After the answer is final and only reading it, so the ranking above
-  // is the same with and without it (G0). `fux lexical` is the frozen baseline
+  // is the same with and without it (G0). `foxx lexical` is the frozen baseline
   // and never reads another checkout. Twin of `build_ask`'s `pending` block.
   const pending = compose && args.pending !== false
     ? pendingLane(root, query, results, {
@@ -122,7 +122,7 @@ export function runAsk(root, args, { compose }) {
   // title fallback — so they can never reach a score.
   const showSections = args.sections !== false;
   // W-236: a row carries `section` exactly when `rank()` put it there — while
-  // `[ranking] section_weight` is on, and never under `fux lexical`, which
+  // `[ranking] section_weight` is on, and never under `foxx lexical`, which
   // `runQuery` runs at 0.0. That is `_as_dict(section_on=...)`'s rule, decided
   // once upstream rather than popped here. (`--why`'s section bit has no twin:
   // this reader has no `--why`.)
@@ -141,7 +141,7 @@ export function runAsk(root, args, { compose }) {
     // W-161. **Its own key, never merged into `results`** — a document with no
     // lexical match sitting among real matches *looks like* a match. Absent
     // means the tier did not run (`--no-related`, `[graph] ask_related =
-    // false`, or `fux lexical`); `[]` is what *no neighbours* looks like.
+    // false`, or `foxx lexical`); `[]` is what *no neighbours* looks like.
     if (related !== null && related !== undefined) {
       payload.related = related.map((r) => ({
         id: r.id, title: r.title, loc: r.loc, mass: r.mass,
@@ -206,7 +206,7 @@ export function declarePinned(results) {
   if (!pinned.length) return;
   process.stderr.write(
     `note: ${pinned[0].loc} is PINNED to this exact question by a human ` +
-    "(.fux/eval/corrections.tsv) - its position is a person's decision, not " +
-    "this ranking's. `fux correct --list` shows every pin.\n",
+    "(.foxx/eval/corrections.tsv) - its position is a person's decision, not " +
+    "this ranking's. `foxx correct --list` shows every pin.\n",
   );
 }

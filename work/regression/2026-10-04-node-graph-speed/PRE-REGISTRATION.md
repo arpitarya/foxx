@@ -36,16 +36,16 @@ The arms differ only in the environment:
 
 | arm | environment | what the graph tier does |
 |---|---|---|
-| `read` | `FUX_GRAPH_REBUILD` unset | reads `.fux/runtime/graph.json` |
-| `rebuild` | `FUX_GRAPH_REBUILD=1` | rebuilds the plane in memory, as before W-259 |
+| `read` | `FOXX_GRAPH_REBUILD` unset | reads `.foxx/runtime/graph.json` |
+| `rebuild` | `FOXX_GRAPH_REBUILD=1` | rebuilds the plane in memory, as before W-259 |
 
 ### Corpora
 
-The v7 copies of fux-lab's `scratch/shared-runtime/rung-01000-v7` and
+The v7 copies of foxx-lab's `scratch/shared-runtime/rung-01000-v7` and
 `rung-10000-v7`, made fresh by
 [`migrate.sh`](../2026-10-04-node-graph-read/evidence/migrate.sh): `cp -R` into
 a scratch directory, then `doctor --fix`, `ingest --full` and `build`.
-`~/my_programs/fux-lab` is only read. **`accel.is_fresh` must be true before
+`~/my_programs/foxx-lab` is only read. **`accel.is_fresh` must be true before
 and after each rung's block. A plane that went stale voids that block**, and the
 block is re-run.
 
@@ -78,7 +78,7 @@ That gives 2 rungs × 2 verbs × 12 queries = **48 cells**.
   within each cell the two arms run back to back. The order is `read` then
   `rebuild` when `r` is odd and `rebuild` then `read` when `r` is even (ABBA),
   so the machine's drift lands on both arms.
-- The endpoint is **the wall time of one whole `node node/fux.mjs …` process**:
+- The endpoint is **the wall time of one whole `node node/foxx.mjs …` process**:
   `time.perf_counter()` around `subprocess.run`, with the corpus as `cwd`.
 - Every timing row carries the cell, the arm, the repeat, the return code, the
   stdout sha256 and `os.getloadavg()`.
@@ -142,11 +142,11 @@ a plane made earlier. The prototype is **phase 2's**. It must not ship as the
 driver without its own item step and records (W-243 step 1's constraint on the
 verb seam still applies). This file fixes only how it is timed.
 
-### Arms (all with `FUX_GRAPH_REBUILD=1`)
+### Arms (all with `FOXX_GRAPH_REBUILD=1`)
 
 | arm | what runs |
 |---|---|
-| `n-proc` | 24 `node node/fux.mjs` processes, one per comparison. This is the arm today |
+| `n-proc` | 24 `node node/foxx.mjs` processes, one per comparison. This is the arm today |
 | `one-proc-rebuild` | one process, calling the verb handlers directly, rebuilding the plane for each comparison. This is W-243's existing spike, `2026-09-30-ci-arm-batching/evidence/one-process.mjs`, run unchanged |
 | `one-proc-once` | the same single process, with the plane rebuilt **once** and reused for every comparison. This is the prototype |
 
@@ -158,7 +158,7 @@ queries (`rollback`, `ranking`, `confidence band`, `graph plane`, `BM25F`,
 `ask --band`. That is **24 comparisons**.
 
 The deciding corpus is **this repo, as a `git archive HEAD` snapshot plus
-`fux build` in a scratch directory**. It is not the live tree, whose index
+`foxx build` in a scratch directory**. It is not the live tree, whose index
 another session may be rewriting. The two rung copies above are run the same
 way, reported, and decide nothing.
 

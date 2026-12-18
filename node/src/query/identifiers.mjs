@@ -1,6 +1,6 @@
-/** Identifier families — `.fux/config/identifiers.toml`, matched on both sides (W-233).
+/** Identifier families — `.foxx/config/identifiers.toml`, matched on both sides (W-233).
  *
- * Twin of `src/fux/text/identifiers.py`. A family (a template such as
+ * Twin of `src/foxx/text/identifiers.py`. A family (a template such as
  * `RF-{n}`, or a guarded `[user]` regex) is matched against the TEXT, and each
  * match adds ONE term — its canonical form — beside analyzer v3's own terms.
  * With no families nothing changes, byte for byte.
@@ -12,7 +12,7 @@
 
 import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { FuxError } from "../errors.mjs";
+import { FoxxError } from "../errors.mjs";
 import { BOM, parseToml } from "../config/toml.mjs";
 import { fixed } from "../config/constants.mjs";
 import { cmpCodePoints } from "../compat/pyfloat.mjs";
@@ -37,19 +37,19 @@ const isAsciiAlnum = (c) => /^[A-Za-z0-9]$/.test(c);
 const kindOf = (c) => (/[0-9]/.test(c) ? "d" : "a");
 const escRe = (c) => c.replace(/[.*+?^${}()|[\]\\/\-:]/g, "\\$&");
 
-/** `RF-{n}` → a rule. Throws `FuxError` naming the problem. Grammar: compare doc S2. */
+/** `RF-{n}` → a rule. Throws `FoxxError` naming the problem. Grammar: compare doc S2. */
 export function parseTemplate(src) {
   const where = `identifier template ${JSON.stringify(src)}`;
-  if (typeof src !== "string" || !src) throw new FuxError(`${where}: must be a non-empty string`);
+  if (typeof src !== "string" || !src) throw new FoxxError(`${where}: must be a non-empty string`);
   if (!isAsciiAlpha(src[0])) {
-    throw new FuxError(`${where}: must start with a literal letter (e.g. RF-{n}), so that prose like 'step 4' cannot match it`);
+    throw new FoxxError(`${where}: must start with a literal letter (e.g. RF-{n}), so that prose like 'step 4' cannot match it`);
   }
   const elems = [];
   let i = 0;
   while (i < src.length) {
     const m = /^\{([A-Za-z]+)\}/.exec(src.slice(i));
     if (m) {
-      if (m[1] !== "n" && m[1] !== "X") throw new FuxError(`${where}: unknown placeholder {${m[1]}} - only {n} and {X}`);
+      if (m[1] !== "n" && m[1] !== "X") throw new FoxxError(`${where}: unknown placeholder {${m[1]}} - only {n} and {X}`);
       elems.push([m[1]]);
       i += m[0].length;
       continue;
@@ -59,12 +59,12 @@ export function parseTemplate(src) {
     else if (ch === "-" || ch === "_") elems.push(["sep", ch]);
     else if (ch === "." || ch === "/" || ch === ":") elems.push(["punct", ch]);
     else {
-      throw new FuxError(`${where}: ${JSON.stringify(ch)} is not allowed - letters, digits, - _ . / : and {n} {X} only; use a [user] regex for anything else`);
+      throw new FoxxError(`${where}: ${JSON.stringify(ch)} is not allowed - letters, digits, - _ . / : and {n} {X} only; use a [user] regex for anything else`);
     }
     i += 1;
   }
   if (!elems.some((e) => e[0] === "n" || e[0] === "X")) {
-    throw new FuxError(`${where}: has no {n} or {X} - a fixed string is not a family`);
+    throw new FoxxError(`${where}: has no {n} or {X} - a fixed string is not a family`);
   }
   const side = (e) => (e[0] === "lit" ? kindOf(e[1]) : e[0] === "n" ? "d" : e[0] === "X" ? "a" : null);
   const parts = [];
@@ -72,7 +72,7 @@ export function parseTemplate(src) {
   elems.forEach((e, idx) => {
     const prev = idx ? elems[idx - 1] : null;
     if ((e[0] === "n" || e[0] === "X") && prev && ["lit", "n", "X"].includes(prev[0]) && side(prev) === side(e)) {
-      throw new FuxError(`${where}: {${e[0]}} directly after a same-kind element is ambiguous - put a separator between them`);
+      throw new FoxxError(`${where}: {${e[0]}} directly after a same-kind element is ambiguous - put a separator between them`);
     }
     if (e[0] === "lit") { parts.push(escRe(e[1])); plan.push(["lit", e[1].toLowerCase()]); }
     else if (e[0] === "punct") { parts.push(escRe(e[1])); plan.push(["lit", e[1]]); }
@@ -81,7 +81,7 @@ export function parseTemplate(src) {
     else {
       const nxt = idx + 1 < elems.length ? elems[idx + 1] : null;
       if (!prev || !nxt || ["sep", "punct"].includes(prev[0]) || ["sep", "punct"].includes(nxt[0])) {
-        throw new FuxError(`${where}: a separator must sit between two letters, digits or placeholders`);
+        throw new FoxxError(`${where}: a separator must sit between two letters, digits or placeholders`);
       }
       parts.push(FLEX_CLASS + (side(prev) !== side(nxt) ? "?" : ""));
       plan.push(["sep", e[1]]);
@@ -98,18 +98,18 @@ const PLAIN_ESC = new Set([..."tnr", ..."\\.-/()[]{}*+?|^$#:, "]);
 /** Validate a [user] regex; return its flavour-neutral source, or throw. */
 export function checkRegex(src) {
   const where = `identifier regex ${JSON.stringify(src)}`;
-  if (typeof src !== "string" || !src) throw new FuxError(`${where}: must be a non-empty string`);
+  if (typeof src !== "string" || !src) throw new FoxxError(`${where}: must be a non-empty string`);
   const out = [];
   let depth = 0;
   let inClass = false;
   let prevQuant = false;
   let i = 0;
   const n = src.length;
-  const refuse = (why) => { throw new FuxError(`${where}: refused - ${why}`); };
+  const refuse = (why) => { throw new FoxxError(`${where}: refused - ${why}`); };
   while (i < n) {
     const ch = src[i];
     if (ch === "\\") {
-      if (i + 1 >= n) throw new FuxError(`${where}: ends in a lone backslash`);
+      if (i + 1 >= n) throw new FoxxError(`${where}: ends in a lone backslash`);
       const e = src[i + 1];
       if (e in CLASS_ESC) { out.push(inClass ? CLASS_ESC[e] : `[${CLASS_ESC[e]}]`); i += 2; }
       else if (e === "b" && !inClass) { out.push("\\b"); i += 2; }
@@ -157,7 +157,7 @@ export function checkRegex(src) {
     }
     if (ch === ")") {
       depth -= 1;
-      if (depth < 0) throw new FuxError(`${where}: unbalanced ')'`);
+      if (depth < 0) throw new FoxxError(`${where}: unbalanced ')'`);
       out.push(ch);
       i += 1;
       if (i < n && "*+?{".includes(src[i])) refuse("a quantifier on a group can backtrack catastrophically; quantify single characters or classes only");
@@ -184,13 +184,13 @@ export function checkRegex(src) {
     i += 1;
     prevQuant = false;
   }
-  if (depth || inClass) throw new FuxError(`${where}: unbalanced group or class`);
+  if (depth || inClass) throw new FoxxError(`${where}: unbalanced group or class`);
   const body = out.join("");
   let compiled;
   try {
     compiled = new RegExp(`^(?:${body})$`, "i");
   } catch (err) {
-    throw new FuxError(`${where}: invalid regex (${err.message})`);
+    throw new FoxxError(`${where}: invalid regex (${err.message})`);
   }
   if (compiled.test("")) refuse("it can match the empty string");
   return body;
@@ -277,24 +277,24 @@ export function build(detected, keep, drop, regex) {
 function strings(table, key, where) {
   const value = table[key] ?? [];
   if (!Array.isArray(value) || !value.every((v) => typeof v === "string")) {
-    throw new FuxError(`${where} ${key}: must be a list of strings`);
+    throw new FoxxError(`${where} ${key}: must be a list of strings`);
   }
   return value;
 }
 
 export function parse(data, origin) {
   const unknown = Object.keys(data).filter((k) => k !== "user" && k !== "detected").sort();
-  if (unknown.length) throw new FuxError(`${origin}: unknown table(s) ${JSON.stringify(unknown)} - only [user] and [detected]`);
+  if (unknown.length) throw new FoxxError(`${origin}: unknown table(s) ${JSON.stringify(unknown)} - only [user] and [detected]`);
   const user = data.user ?? {};
   const detected = data.detected ?? {};
   if (typeof user !== "object" || Array.isArray(user) || typeof detected !== "object" || Array.isArray(detected)) {
-    throw new FuxError(`${origin}: [user] and [detected] must be tables`);
+    throw new FoxxError(`${origin}: [user] and [detected] must be tables`);
   }
   const bad = [
     ...Object.keys(user).filter((k) => !["keep", "drop", "regex"].includes(k)),
     ...Object.keys(detected).filter((k) => k !== "families").map((k) => `detected.${k}`),
   ].sort();
-  if (bad.length) throw new FuxError(`${origin}: unknown key(s) ${JSON.stringify(bad)}`);
+  if (bad.length) throw new FoxxError(`${origin}: unknown key(s) ${JSON.stringify(bad)}`);
   return build(
     strings(detected, "families", `${origin}: [detected]`),
     strings(user, "keep", `${origin}: [user]`),
@@ -303,7 +303,7 @@ export function parse(data, origin) {
   );
 }
 
-/** Parse `.fux/config/identifiers.toml`. **Absent throws** (L12); empty sections are fine. */
+/** Parse `.foxx/config/identifiers.toml`. **Absent throws** (L12); empty sections are fine. */
 export function loadIdentifiers(root) {
   const path = join(root, IDENTIFIERS_FILE);
   let raw;
@@ -311,7 +311,7 @@ export function loadIdentifiers(root) {
     if (!statSync(path).isFile()) throw new Error("not a file");
     raw = readFileSync(path, "utf8");
   } catch {
-    throw new FuxError(`${path} is missing - run \`fux setup\` to write it (both sections may stay empty)`);
+    throw new FoxxError(`${path} is missing - run \`foxx setup\` to write it (both sections may stay empty)`);
   }
   if (raw.startsWith(BOM)) raw = raw.slice(BOM.length);
   return parse(parseToml(raw, path), path);

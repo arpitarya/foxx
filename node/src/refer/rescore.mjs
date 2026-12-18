@@ -1,5 +1,5 @@
 /** Re-score fetched passages with the SAME BM25F scorer, over the passage
- *  set's own corpus statistics. Twin of `src/fux/refer/_rescore.py`.
+ *  set's own corpus statistics. Twin of `src/foxx/refer/_rescore.py`.
  *
  * A passage is a **two-field document**: its own heading and its own text.
  * `title`, `path` and `ctx` are document-level and would add a constant to

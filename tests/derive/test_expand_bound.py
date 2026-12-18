@@ -27,10 +27,10 @@ from __future__ import annotations
 from l12_fixtures import scoring, write_config
 import pytest
 
-from fux.derive import accel, build
-from fux.query import scan
-from fux.query.expand import build as build_expansion
-from fux.store import term_hash, write_index
+from foxx.derive import accel, build
+from foxx.query import scan
+from foxx.query.expand import build as build_expansion
+from foxx.store import term_hash, write_index
 
 
 def _rec(doc_id: str, title: str, flen, terms) -> dict:
@@ -172,7 +172,7 @@ def test_skipping_is_still_load_bearing(built):
     Assert the accelerator *does* skip: with skipping on, the candidate set is
     strictly smaller than with it off, at the default weight.
     """
-    from fux.derive.accel import Runtime, accel_candidates
+    from foxx.derive.accel import Runtime, accel_candidates
 
     runtime = Runtime(built)
     expansion = _expansion(0.2)
@@ -210,8 +210,8 @@ def test_theta_is_computed_at_the_expansion_weights():
     Every candidate here holds the expansion term, which is the case a corpus
     has to stumble into and a unit test can simply state.
     """
-    from fux.derive.accel import _kth_score
-    from fux.query.rank import Corpus
+    from foxx.derive.accel import _kth_score
+    from foxx.query.rank import Corpus
 
     alpha, omega = term_hash("alpha"), term_hash("omega")
     expansion = build_expansion([alpha], [omega], 0.05)
@@ -241,8 +241,8 @@ def test_theta_excludes_candidates_the_guard_will_drop():
     letting it set `theta` raises the threshold on the strength of a document
     nobody will be shown.
     """
-    from fux.derive.accel import _kth_score
-    from fux.query.rank import Corpus
+    from foxx.derive.accel import _kth_score
+    from foxx.query.rank import Corpus
 
     alpha, omega = term_hash("alpha"), term_hash("omega")
     expansion = build_expansion([alpha], [omega], 1.0)

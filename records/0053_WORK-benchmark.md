@@ -7,10 +7,10 @@ description: "The seven things a benchmark run always files: the ranked lists, w
 status: accepted
 date: 2026-09-13
 feature: the capture set every benchmark run files
-owns: [tests/test_benchmark_capture.py@f6af3d328537]
+owns: [tests/test_benchmark_capture.py@26ffbb0968b9]
 laws: []
 timestamp: 2026-09-13T00:00:00Z
-content_sha: 9a43507bdb63e65be70ea7a2842382f15efc7e8bf6e52c5787cb070519649b15
+content_sha: 7db2e731cb9a631ebbd8a0b9d6e5bb609e307b0df6f69907228edff3184f57a2
 ratifies: Arpit, 2026-09-13 — what a benchmark must always capture
 ---
 
@@ -126,11 +126,11 @@ decline**; and on the corpus's **planted unanswerables**, did it **decline or
 fabricate**. Both halves, every run — a decline rate with no answer rate is
 unreadable, and the reverse hides the failure that matters.
 
-**CAP-5 — the committed index size.** Per corpus, per arm: `.fux/index/` bytes,
+**CAP-5 — the committed index size.** Per corpus, per arm: `.foxx/index/` bytes,
 bytes per document, shard count.
 
 **CAP-6 — the speed.** Per corpus, per arm: query **p50 and p95** with the arms
-**interleaved** (`A B A B`, never A-then-B), and `fux ingest` and `fux build`
+**interleaved** (`A B A B`, never A-then-B), and `foxx ingest` and `foxx build`
 wall-clock.
 
 **CAP-7 — the HTML report.** One self-contained, theme-aware HTML file per run,
@@ -160,7 +160,7 @@ every benchmark run. A run missing one is not filed as a benchmark.
 **CAP-1, CAP-2 and the speed capture run on the TIMING set (`queries.jsonl`);
 CAP-3 and CAP-4 run on the JUDGED set (`judged.jsonl` + `key.jsonl`, planted by
 the generator, decision 3). The timing set keeps no key.** (W-251 §4 #13 — the
-retired golden sets stay in fux-lab.)
+retired golden sets stay in foxx-lab.)
 
 **2. hit@k is captured at k = 1, 5, 10, 20, 50** — five columns, every run.
 **hit@5 is the headline**; the rest are context and are never dropped for being
@@ -258,11 +258,11 @@ unchanged by it.
 **11. The template and the emitter agree by MARKER, and the emitter writes no
 direction of its own.** (W-158, 2026-09-14 — decisions 8–10 built.)
 
-`fux-benchmark/bin/report.py <run>` renders
+`foxx-benchmark/bin/report.py <run>` renders
 [`TEMPLATE.html`](../work/benchmark/reports/TEMPLATE.html) into
 `work/benchmark/reports/<run>.html`. It substitutes the template's `{{TOKENS}}`
-and replaces every region between a `fux:fill:NAME` marker comment and its
-`fux:end:NAME` partner. **Everything outside a marker is copied through byte
+and replaces every region between a `foxx:fill:NAME` marker comment and its
+`foxx:end:NAME` partner. **Everything outside a marker is copied through byte
 for byte** — the CSS, slide 2's how-to-read table, slide 11's guard rails, and
 **every numeric column header with its direction marker on it.**
 
@@ -302,7 +302,7 @@ admits a regeneration only when the diff carries no new number. **From the next
 run onward the emitter is the report**; the three before it are frozen.
 
 🔴 **11b. The harness this decision now depends on is UNCOMMITTED.**
-`~/my_programs/fux-benchmark` is a git repo with **zero commits** and every file
+`~/my_programs/foxx-benchmark` is a git repo with **zero commits** and every file
 untracked, so `bin/report.py` exists on one machine. **Decisions 8–10 are
 therefore enforced by a file that a `rm -rf` would end**, and nothing in this
 repository would notice — `tests/test_benchmark_capture.py` checks that a report
@@ -319,7 +319,7 @@ fence — `p95 ≤ 150 ms` — was retired with that document and moved here, so
 bar was **stated rather than silently dropped**, and then nothing measured it
 because no instrument existed.
 
-**The ruling: add the Node measurement to `fux-benchmark` in the same shape as
+**The ruling: add the Node measurement to `foxx-benchmark` in the same shape as
 Python's** — same rungs, same `p95`, **one more column**. Not a second harness
 and not a second report.
 
@@ -383,7 +383,7 @@ questions. A cost without a benefit is half an argument.
 necessarily the same engine** — true of every filed benchmark number here, not
 only this one. [The run](../work/regression/2026-09-15-node-column/report.md).
 
-**13. `fux-benchmark` IS SCRATCH, its commits are optional, and decisions 8–10
+**13. `foxx-benchmark` IS SCRATCH, its commits are optional, and decisions 8–10
 are enforced by a file that exists on one machine** (W-148 row 3; Arpit,
 2026-09-14 — *"if you do it, great; if not, also fine"*).
 
@@ -394,7 +394,7 @@ nowhere else.**
 
 🔴 **Nothing here would notice it going.** `tests/test_benchmark_capture.py`
 checks that a report was *filed*; it cannot check that another one could be
-generated. So a wiped `fux-benchmark` leaves every past report intact and every
+generated. So a wiped `foxx-benchmark` leaves every past report intact and every
 future one impossible, **silently** — and this paragraph is the only warning
 that exists, which is why it is in a record rather than in a queue item that
 closes.
@@ -438,7 +438,7 @@ structural by the title.
 ⚠ **This is a change to the template AND the emitter, in one change**
 (decision 11). Today's `TEMPLATE.html` has **no CAP-1 slide at all** — the
 ranked lists are only ever seen through CAP-2's rankdiff — and it titles its
-sections by *finding* rather than by capture. So: new `fux:fill:` markers, the
+sections by *finding* rather than by capture. So: new `foxx:fill:` markers, the
 CAP ids in the `<thead>` region the emitter copies through byte for byte, and
 the emitter's marker set moved in the same commit, or it refuses.
 
@@ -537,7 +537,7 @@ construction** — the Node reader writes no index. Those slides **say so**; a
 blank cell would read as a number nobody took.
 
 **Nearly all of it is retention, not measurement.**
-`fux-benchmark/bin/bench.py::ask_node` already runs `node fux.mjs ask --json`
+`foxx-benchmark/bin/bench.py::ask_node` already runs `node foxx.mjs ask --json`
 and **returns the ranked list beside the timing, which the harness then
 discards.** CAP-1 and CAP-3 are that list being kept. **CAP-4 is the exception**
 and costs a real pass, because `answer` is a different verb — and its parity
@@ -573,7 +573,7 @@ BENCHMARK ARM** (Arpit, 2026-09-15: *"No need for no graph. We are setting a
 benchmark. So pair A, B, and B and B-node."*).
 
 **A benchmark measures what ships.** `[graph] ask_boost` and `ask_related`
-default to `true` (`src/fux/tune.py`, and the Node reader reads the same keys),
+default to `true` (`src/foxx/tune.py`, and the Node reader reads the same keys),
 so the shipped reader has the tier **on**. A tier-off column would put a
 configuration nobody is served into every run's tables, every run, forever.
 
@@ -626,7 +626,7 @@ readers.
 
 ### Consequences
 
-- ✅ **BUILT THE SAME DAY** (W-150). `fux-benchmark/bin/judged.py` plants the
+- ✅ **BUILT THE SAME DAY** (W-150). `foxx-benchmark/bin/judged.py` plants the
   key, `bench.py` gained `hits`, `answers` and `report`, and
   [`2026-09-13-benchmark-captures`](../work/regression/2026-09-13-benchmark-captures/report.md)
   is the first run that files all seven. The consequences below are what
@@ -769,7 +769,7 @@ evidence.*
 
 - [`work/benchmark/README.md`](../work/benchmark/README.md)
 - [`work/benchmark/RUNBOOK-BENCHMARK.md`](../work/benchmark/RUNBOOK-BENCHMARK.md)
-- [`work/setup/fux-benchmark.md`](../work/setup/fux-benchmark.md)
+- [`work/setup/foxx-benchmark.md`](../work/setup/foxx-benchmark.md)
 - [`work/golden/README.md`](../work/golden/README.md)
 
 **Papers and specifications**

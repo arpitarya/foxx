@@ -15,7 +15,7 @@ cannot be adjusted toward whatever the numbers turn out to say.
 `git log` on this file is the evidence: **it is committed before the first
 run**, and the query set beside it is frozen in the same commit.
 
-> **No `fux` query was run against this corpus before this file and
+> **No `foxx` query was run against this corpus before this file and
 > `queries.jsonl` were written.** The queries were authored from the corpus
 > map (`loc` + `title` for all 401 records) and from reading the candidate
 > gold documents — never from a ranked result. That ordering is the whole
@@ -70,7 +70,7 @@ is assumed here.
 |---|---|
 | corpus | **this repository**, at the sha recorded in the run's evidence |
 | documents indexed | **401** |
-| declared archived | **252 (62.8 %)** — the `archive` line in `.fux/sources/dirs`, `archived=true` |
+| declared archived | **252 (62.8 %)** — the `archive` line in `.foxx/sources/dirs`, `archived=true` |
 | live | **149** |
 | declaration vs path | in *this* corpus the declaration coincides exactly with the `archive/` path prefix, because the one-archive law holds here. **The harness reads the declaration, never the path** — see §6 |
 
@@ -87,7 +87,7 @@ assignment.
 | slice | n | the rule | gold |
 |---|---|---|---|
 | **`live`** | 20 | the query asks about a concept **the current engine has**, in present tense, with no archival framing | exactly one **live** document |
-| **`historical`** | 15 | the query asks about a **retired** design — past tense, or it names a concept that exists *only* in the archived set (`fux.lock`, FuxVec, RRF fusion, the lean profile, the bundled model, the SQLite substrate, the confidence floor) | exactly one **archived** document |
+| **`historical`** | 15 | the query asks about a **retired** design — past tense, or it names a concept that exists *only* in the archived set (`foxx.lock`, FoxxVec, RRF fusion, the lean profile, the bundled model, the SQLite substrate, the confidence floor) | exactly one **archived** document |
 | **`ambiguous`** | 10 | the concept exists in **both** sets and the query does not disambiguate | **none** — see below |
 
 **Gold-label rule.** One gold document per query, the *authoritative* record for
@@ -155,7 +155,7 @@ cost nothing to run and it is still excluded, for two reasons:
    open for two days.
 
 **The harness reads the declaration, not the path.** `archived` comes from
-`.fux/sources/dirs` via the same loader the engine uses. A harness that
+`.foxx/sources/dirs` via the same loader the engine uses. A harness that
 hard-coded `loc.startswith("archive/")` would be exact on *this* corpus and
 silently wrong on any consumer whose retired documents sit in `old/` — the
 precise failure SR-DIR-LIST's *declared, never derived* rule exists to
@@ -178,7 +178,7 @@ single-corpus result is sufficient evidence about *what a reader is told*.
 
 ## 8. Threats to validity, declared in advance
 
-- **One corpus, and it is this repo.** Fux's own documentation is unusually
+- **One corpus, and it is this repo.** Foxx's own documentation is unusually
   dense in near-synonymous records — a retired SR and its live successor
   argue the same subject in the same vocabulary. That is the **worst case** for
   live/archived confusion, so a high contamination number here may not

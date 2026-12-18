@@ -23,7 +23,7 @@ field that does not exist, which looked exactly like a finding.
 **Arpit, 2026-08-28: "check first, then decide."** This is that check, and it
 runs where the goldens live rather than needing them copied into this repo.
 
-🔴 **The goldens it ran on are retired.** They lived in `fux-playground`, which
+🔴 **The goldens it ran on are retired.** They lived in `foxx-playground`, which
 [SR-WORK-ENVIRONMENTS](../../records/0052_WORK-environments.md) made Arpit's hands alone on
 2026-09-11. The count below stands as filed; **this script takes a path and has
 no default**, so it still runs on any goldens file that exists.

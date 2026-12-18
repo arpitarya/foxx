@@ -1,4 +1,4 @@
-"""W-246 section C - five `fux doctor` rows, each fired on a planted bad case.
+"""W-246 section C - five `foxx doctor` rows, each fired on a planted bad case.
 
 Every test builds a throwaway repo, so no row is judged against this checkout.
 Each row has a firing case and a quiet case: a row that cannot be quiet is
@@ -12,8 +12,8 @@ import subprocess
 
 import pytest
 
-from fux import doctor
-from fux.query import provenance
+from foxx import doctor
+from foxx.query import provenance
 from l12_fixtures import write_config, write_dirs
 
 
@@ -31,7 +31,7 @@ def _row(root, name):
 
 
 def _dirs(root, text):
-    path = root / ".fux" / "sources" / "dirs"
+    path = root / ".foxx" / "sources" / "dirs"
     path.parent.mkdir(parents=True, exist_ok=True)
     write_dirs(root, text)
 
@@ -69,11 +69,11 @@ def test_priority_key_matching_no_source_is_named(tmp_path):
     assert "`doc`" in row.detail and "`archive`" in row.detail
 
 
-# -- B-074 fuxignore reachable -------------------------------------------------
+# -- B-074 foxxignore reachable -------------------------------------------------
 
 
 def _ignore(root, text):
-    path = root / ".fux" / ".fuxignore"
+    path = root / ".foxx" / ".foxxignore"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
 
@@ -81,7 +81,7 @@ def _ignore(root, text):
 def test_a_rule_overridden_by_an_identical_later_one_warns(tmp_path):
     root = _repo(tmp_path)
     _ignore(root, "build\n*.log\n!build\n")
-    row = _row(root, "fuxignore reachable")
+    row = _row(root, "foxxignore reachable")
     assert not row.ok and row.level == "warn"
     assert ":1 `build`" in row.detail and ":3 `!build`" in row.detail
 
@@ -89,26 +89,26 @@ def test_a_rule_overridden_by_an_identical_later_one_warns(tmp_path):
 def test_a_dir_only_rule_is_shadowed_by_the_same_pattern_without_the_slash(tmp_path):
     root = _repo(tmp_path)
     _ignore(root, "build/\nbuild\n")
-    assert not _row(root, "fuxignore reachable").ok
+    assert not _row(root, "foxxignore reachable").ok
 
 
 def test_the_narrower_later_rule_does_not_shadow(tmp_path):
     """`build` (files and dirs) then `build/` (dirs only): the first still decides files."""
     root = _repo(tmp_path)
     _ignore(root, "build\nbuild/\n/build\n*.log\n")
-    row = _row(root, "fuxignore reachable")
+    row = _row(root, "foxxignore reachable")
     assert row.ok, row.detail
 
 
-def test_the_row_is_quiet_without_a_fuxignore(tmp_path):
-    assert _row(_repo(tmp_path), "fuxignore reachable").ok
+def test_the_row_is_quiet_without_a_foxxignore(tmp_path):
+    assert _row(_repo(tmp_path), "foxxignore reachable").ok
 
 
 # -- B-080 decoder imports -----------------------------------------------------
 
 
 def _decoder(root, name, body):
-    path = root / ".fux" / "decoders" / name
+    path = root / ".foxx" / "decoders" / name
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(body, encoding="utf-8")
 
@@ -149,7 +149,7 @@ def test_a_dynamic_import_passes_which_is_why_it_is_a_tripwire(tmp_path):
 
 
 def test_intent_weight_is_reported_with_a_zero_count_and_the_nothing_clause(tmp_path):
-    from fux.store import write_index
+    from foxx.store import write_index
 
     root = _repo(tmp_path)
     write_index(root, [])
@@ -159,7 +159,7 @@ def test_intent_weight_is_reported_with_a_zero_count_and_the_nothing_clause(tmp_
 
 
 def test_intent_weight_counts_documents_of_each_type(tmp_path):
-    from fux.store import write_index
+    from foxx.store import write_index
 
     root = _repo(tmp_path)
     _tune_entries(root, "doctype", '"runbooks/*" = "procedure"\n')
@@ -178,7 +178,7 @@ def test_intent_weight_counts_documents_of_each_type(tmp_path):
 
 
 def test_a_declared_doctype_that_reaches_nothing_makes_intent_a_dead_prior(tmp_path):
-    from fux.store import write_index
+    from foxx.store import write_index
 
     root = _repo(tmp_path)
     _tune_entries(root, "doctype", '"nowhere/*" = "procedure"\n')
@@ -222,7 +222,7 @@ def test_a_journal_within_the_limit_is_ok(tmp_path):
 
 
 def test_doctor_fix_writes_the_new_key_into_an_older_output_toml(tmp_path):
-    from fux import setup as setup_mod
+    from foxx import setup as setup_mod
 
     root = _repo(tmp_path)
     out = config_file(root, "output")

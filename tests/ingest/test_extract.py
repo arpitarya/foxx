@@ -3,10 +3,10 @@ from __future__ import annotations
 from l12_fixtures import scoring, template_index
 import pytest
 
-from fux.ingest.extract import extract_fields
-from fux.ingest.parse import ParsedDoc, parse
-from fux.query.bm25f import derive_wlen
-from fux.text.tokenize import tokenize
+from foxx.ingest.extract import extract_fields
+from foxx.ingest.parse import ParsedDoc, parse
+from foxx.query.bm25f import derive_wlen
+from foxx.text.tokenize import tokenize
 
 
 def test_title_from_frontmatter():
@@ -25,7 +25,7 @@ def test_title_falls_back_to_filename():
 
 
 def test_phrases_are_headings_only_capped_at_the_default():
-    """The cap was a hard-coded 12 until 2026-09-11; it is `.fux/config/tune.toml
+    """The cap was a hard-coded 12 until 2026-09-11; it is `.foxx/config/tune.toml
     [index] max_phrases` now, default `DEFAULT_MAX_PHRASES` (32)."""
     DEFAULT_MAX_PHRASES = template_index().max_phrases
 
@@ -64,7 +64,7 @@ def test_flen_is_per_field_counts_and_derives_the_weighted_wlen():
     # title falls back to the heading "x b" -> title tokens "x","b" = 2 (its
     # own field now, not folded into heading); heading tokens "x","b" = 2;
     # body tokens "c","d","e" = 3; path tokens from "x.md": "x","md" = 2; ctx
-    # is empty until `fux enrich` exists = 0.
+    # is empty until `foxx enrich` exists = 0.
     assert fields.flen == (3, 2, 2, 2, 0)
     assert all(isinstance(n, int) for n in fields.flen)
     assert derive_wlen(fields.flen, scoring=scoring()) == 1.0 * 3 + 3.0 * 2 + 2.0 * 2 + 1.5 * 2 + 1.0 * 0
@@ -96,7 +96,7 @@ def test_extraction_emits_no_vectors_and_no_code():
     assert not hasattr(fields, "vectors")
     # And nothing under `embed/` is importable any more -- the package is gone.
     with pytest.raises(ModuleNotFoundError):
-        __import__("fux.embed")
+        __import__("foxx.embed")
 
 
 def test_extraction_is_deterministic():
@@ -109,7 +109,7 @@ def test_extraction_is_deterministic():
 def test_a_fenced_hash_comment_is_not_mined_as_a_heading():
     """W-115: `^#{1,6}` cannot see a code fence, so `# Install dependencies`
     inside a ```bash block was given heading-field weight and published in
-    `phrases`, where `fux ask` renders it as a `§` line. Every SR in this
+    `phrases`, where `foxx ask` renders it as a `§` line. Every SR in this
     repository contains such a block."""
     body = "# Retention\n\nProse.\n\n```bash\n# Install dependencies\nuv sync\n```\n"
     out = extract_fields("records/retention.md", parse(body.encode("utf-8")), max_phrases=template_index().max_phrases)

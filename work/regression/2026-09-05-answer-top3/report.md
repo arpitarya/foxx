@@ -5,7 +5,7 @@ classification: informed
 date: 2026-09-05
 ---
 
-# `fux answer` refers the top 3 — before and after, on the 43 graded queries
+# `foxx answer` refers the top 3 — before and after, on the 43 graded queries
 
 **W-108.** `cmd_answer` retrieved one document and handed it to `refer()`, so
 `answer` inherited `recall@1` by construction. This is the paired measurement of
@@ -28,9 +28,9 @@ claim is made about any corpus but this one.
 
 ## The corpus is NOT the one the 2026-08-28 numbers were measured on
 
-⚠ **`fux-playground`'s `.fux/index/` is empty and `.fux/sources/dirs` lists no
+⚠ **`foxx-playground`'s `.foxx/index/` is empty and `.foxx/sources/dirs` lists no
 directory** — the corpus that W-87 Part B has been blocked on since 2026-08-27
-(*Blocked on Arpit*, 9 days). `.fux/enrich/` is empty too.
+(*Blocked on Arpit*, 9 days). `.foxx/enrich/` is empty too.
 
 So this run **re-derived** the index in two throwaway copies of the playground,
 from the ten committed documents, with `docs` appended to the source list and
@@ -121,12 +121,12 @@ arms; they are not a regression and W-108 did not cause them.
 git worktree add /tmp/arm-main main
 
 # two throwaway playgrounds; the second turns the reranker on
-cp -R ~/my_programs/fux-playground /tmp/pg-rw0
-cp -R ~/my_programs/fux-playground /tmp/pg-rw1
-sed -i '' 's/^rerank_weight           = 0.0/rerank_weight           = 1.0/' /tmp/pg-rw1/.fux/tune.toml
+cp -R ~/my_programs/foxx-playground /tmp/pg-rw0
+cp -R ~/my_programs/foxx-playground /tmp/pg-rw1
+sed -i '' 's/^rerank_weight           = 0.0/rerank_weight           = 1.0/' /tmp/pg-rw1/.foxx/tune.toml
 for d in /tmp/pg-rw0 /tmp/pg-rw1; do
-  printf 'docs\n' >> "$d/.fux/sources/dirs"          # the wiped source list
-  (cd "$d" && PYTHONPATH=/tmp/arm-main/src python -m fux.cli ingest)
+  printf 'docs\n' >> "$d/.foxx/sources/dirs"          # the wiped source list
+  (cd "$d" && PYTHONPATH=/tmp/arm-main/src python -m foxx.cli ingest)
 done
 
 # 172 rows: 43 queries x 4 arms

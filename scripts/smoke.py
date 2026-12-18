@@ -4,7 +4,7 @@ registry, gives the same answers from both readers.
 
     python scripts/smoke.py dist node/dist
 
-- **PyPI half** — a fresh venv installs `fux-engine` from `dist/` alone
+- **PyPI half** — a fresh venv installs `foxx` from `dist/` alone
   (`--no-index`, so its three role packages must be there too), then sets up,
   ingests and builds a small fixture repository and asks it questions with
   **no Node on PATH**.
@@ -88,7 +88,7 @@ def main(argv: list[str]) -> int:
         print(__doc__, file=sys.stderr)
         return 2
     dist, npm_dir = (Path(a).resolve() for a in argv)
-    work = Path(tempfile.mkdtemp(prefix="fux-smoke-"))
+    work = Path(tempfile.mkdtemp(prefix="foxx-smoke-"))
     try:
         git_only = only({"git": "git"}, work / "bin-git")
         node_only = only({"node": "node"}, work / "bin-node")
@@ -100,18 +100,18 @@ def main(argv: list[str]) -> int:
             (repo / rel).write_text(text, encoding="utf-8")
         # A fixture commit is never signed: a global commit.gpgsign would need a
         # gpg the PATH-restricted run cannot see.
-        for args in (["init", "-q"], ["config", "user.email", "smoke@fux"], ["config", "user.name", "smoke"],
+        for args in (["init", "-q"], ["config", "user.email", "smoke@foxx"], ["config", "user.name", "smoke"],
                      ["config", "commit.gpgsign", "false"], ["add", "-A"], ["commit", "-qm", "fixture"]):
             run(["git", *args], repo, [git_only])
 
         # PyPI half — no Node on PATH
         venv.create(work / "venv", with_pip=True)
         vbin = work / "venv" / ("Scripts" if os.name == "nt" else "bin")
-        run([vbin / "python", "-m", "pip", "install", "-q", "--no-index", "--find-links", dist, "fux-engine"],
+        run([vbin / "python", "-m", "pip", "install", "-q", "--no-index", "--find-links", dist, "foxx"],
             work, [vbin, git_only])
         py_path = [vbin, git_only]
         for verb in (["setup", "--no-agents"], ["ingest"], ["build"]):
-            run([vbin / "fux", *verb], repo, py_path)
+            run([vbin / "foxx", *verb], repo, py_path)
 
         # npm half — no Python on PATH
         npm = shutil.which("npm")
@@ -123,12 +123,12 @@ def main(argv: list[str]) -> int:
                              capture_output=True, text=True, check=True).stdout.strip().splitlines()[-1]
         subprocess.run([npm, "install", "--silent", "--no-audit", "--no-fund", "--prefix", str(prefix),
                         str(prefix / tgz)], check=True)
-        node_fux = prefix / "node_modules" / ".bin" / "fux"
+        node_foxx = prefix / "node_modules" / ".bin" / "foxx"
 
         failures, carried = [], 0
         for verb, query, extra in CALLS:
-            py = json.loads(run([vbin / "fux", verb, query, "--json", *extra], repo, py_path))
-            nd = json.loads(run([node_fux, verb, query, "--json", *extra], repo, [node_only]))
+            py = json.loads(run([vbin / "foxx", verb, query, "--json", *extra], repo, py_path))
+            nd = json.loads(run([node_foxx, verb, query, "--json", *extra], repo, [node_only]))
             carried += bool(py.get("results"))
             if rounded(py) != rounded(nd):
                 failures.append(f"{verb} {query!r}:\n  python={json.dumps(py, sort_keys=True)[:400]}\n"

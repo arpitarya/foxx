@@ -1,8 +1,8 @@
 """`enrich=` on the URL list, and what makes it possible at all.
 
-A `url:` document is enrichable only because `.fux/acquired/` holds its bytes
+A `url:` document is enrichable only because `.foxx/acquired/` holds its bytes
 locally. Before the acquired plane, planning enrichment for a URL meant a
-network fetch inside `fux enrich --plan` — an offline, read-only command (L5) —
+network fetch inside `foxx enrich --plan` — an offline, read-only command (L5) —
 so the attribute could not exist on that list.
 """
 
@@ -10,9 +10,9 @@ from __future__ import annotations
 
 import pytest
 
-from fux import enrich as enrich_mod
-from fux.acquire import sourcelist
-from fux.store import acquired
+from foxx import enrich as enrich_mod
+from foxx.acquire import sourcelist
+from foxx.store import acquired
 from l12_fixtures import chunk_bounds, write_config, write_urls
 
 #: ⚠ **A bare URL, and it carried `fetch=http` until 2026-09-21.** A `loc` is
@@ -27,10 +27,10 @@ PAGE = (
 
 
 def _repo(tmp_path, line, source_enrich=None):
-    (tmp_path / ".fux" / "sources").mkdir(parents=True)
+    (tmp_path / ".foxx" / "sources").mkdir(parents=True)
     write_urls(tmp_path, line + "\n")
     extra = f"enrich = {str(source_enrich).lower()}\n" if source_enrich is not None else ""
-    (tmp_path / "fux.toml").write_text("[sources.url]\n" + extra)
+    (tmp_path / "foxx.toml").write_text("[sources.url]\n" + extra)
     write_config(tmp_path)  # every other key from the template (SR-LAW-12)
     return tmp_path
 
@@ -45,7 +45,7 @@ def _retain(root, loc=LOC, raw=PAGE, ctype=HTML, decoder="html"):
     """
     blob = acquired.save(root, loc, raw, ctype, ".html", run_seq=1)
     acquired.write_manifest(root, {loc: blob})
-    if loc.startswith("http") and not (root / "fux.toml").is_file():
+    if loc.startswith("http") and not (root / "foxx.toml").is_file():
         _repo(root, f"{loc} fetch=http decoder={decoder}")
     return blob
 
@@ -94,7 +94,7 @@ def test_a_line_beats_the_source_wide_setting_in_both_directions(tmp_path):
 
 
 def test_a_repo_with_no_url_source_declares_nothing(tmp_path):
-    (tmp_path / "fux.toml").write_text("")
+    (tmp_path / "foxx.toml").write_text("")
     assert enrich_mod._enrich_urls(tmp_path) == set()
 
 
@@ -146,6 +146,6 @@ def test_a_missing_file_document_reads_as_none(tmp_path):
 def test_urls_get_ONE_synthetic_scope_named_after_their_file():
     # A `dirs` scope is a path prefix a human chose. A URL list has no such
     # structure, so per-host scopes would report coverage against a grouping
-    # nobody declared. Since W-294 that file is `.fux/sources.yaml`, the one
+    # nobody declared. Since W-294 that file is `.foxx/sources.yaml`, the one
     # include manifest, so the scope is named after it.
-    assert enrich_mod.URL_SCOPE == ".fux/sources.yaml"
+    assert enrich_mod.URL_SCOPE == ".foxx/sources.yaml"

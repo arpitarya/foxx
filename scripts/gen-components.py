@@ -32,7 +32,7 @@ bind. ⚠ **Remove that test and every block here violates decision 1.**
   block**: a law governs conduct, not components, and an "owns nothing" line on
   thirteen law records would be noise that trains a reader to skip the block.
 
-🔴 **A link is rendered only for a path git tracks.** `node/dist/fux.mjs` is the
+🔴 **A link is rendered only for a path git tracks.** `node/dist/foxx.mjs` is the
 L10 build output — real on a machine that has built it, absent in CI — and a
 link to it would make `tests/test_doc_links.py` pass here and fail there. The
 rule is `sr-owns.py`'s: **the component is what the commit carries.** An

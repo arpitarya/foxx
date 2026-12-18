@@ -30,11 +30,11 @@ moved**, never that it *improved*.
 |---|---|
 | sequence | first bar `641ee38a` → STOP on set-4-claude (`d3139fdb`, [report](../2026-09-28-anchor-mined/report.md)) → Arpit: *re-run on set-3-u* → this bar `d30783c5` → capture at the same commit, 2026-09-28 19:59–20:01 |
 | engine | a detached worktree at `d30783c5` with its own venv. `src/` and `node/` equal `641ee38a` |
-| source | `fux-lab/arms/runs/mx-base/rung-01000` (gen-2 `9cdde333`, step 4's v5 re-ingest). **Not written to** |
-| base copy | `arms/runs/am3-base/rung-01000`. **No re-ingest**: `.fux/index` is `diff -r` identical to `mx-base`'s |
-| `doctor --fix` on the copy | template values only: `fux.toml [index] git_timeout_s`, two `refusals.toml [scan]` keys, the missing `tune.toml` keys (among them `mined_weight = 0.5` and `intent_weight = 0.0`), and a new `inspect.toml`. [`evidence/doctor-fix.diff`](evidence/doctor-fix.diff) |
+| source | `foxx-lab/arms/runs/mx-base/rung-01000` (gen-2 `9cdde333`, step 4's v5 re-ingest). **Not written to** |
+| base copy | `arms/runs/am3-base/rung-01000`. **No re-ingest**: `.foxx/index` is `diff -r` identical to `mx-base`'s |
+| `doctor --fix` on the copy | template values only: `foxx.toml [index] git_timeout_s`, two `refusals.toml [scan]` keys, the missing `tune.toml` keys (among them `mined_weight = 0.5` and `intent_weight = 0.0`), and a new `inspect.toml`. [`evidence/doctor-fix.diff`](evidence/doctor-fix.diff) |
 | arms | `am3-{A,B,C}/rung-01000`, each a `cp -a` of the base, with **both** keys written. `diff -r` against A: one line each (`mined_weight = 0.0` in B, `anchor = 0.0` in C) |
-| harness | `golden_run.py --sets 3-claude --arm am3-<X> --engine-commit d30783c5 --fux <pinned>`: 80/80 rows per arm, gates on all 80 |
+| harness | `golden_run.py --sets 3-claude --arm am3-<X> --engine-commit d30783c5 --foxx <pinned>`: 80/80 rows per arm, gates on all 80 |
 
 ## 2 · Build check and precondition ([`evidence/describe.py`](evidence/describe.py) → `describe.json`)
 
@@ -74,13 +74,13 @@ saturated endpoint.
 
 ```bash
 git worktree add --detach <eng> d30783c5 && (cd <eng> && uv sync --extra dev)
-cp -a ~/my_programs/fux-lab/arms/runs/mx-base/rung-01000 ~/my_programs/fux-lab/arms/runs/am3-base/rung-01000
-(cd ~/my_programs/fux-lab/arms/runs/am3-base/rung-01000 && <eng>/.venv/bin/fux doctor --fix)
+cp -a ~/my_programs/foxx-lab/arms/runs/mx-base/rung-01000 ~/my_programs/foxx-lab/arms/runs/am3-base/rung-01000
+(cd ~/my_programs/foxx-lab/arms/runs/am3-base/rung-01000 && <eng>/.venv/bin/foxx doctor --fix)
 # each arm: cp -a the base; write anchor / mined_weight per the bar. Then, from <eng>:
 python tools/quality-controls/golden_run.py --rung rung-01000 \
-    --tree ~/my_programs/fux-lab/arms/runs/am3-<X>/rung-01000 \
+    --tree ~/my_programs/foxx-lab/arms/runs/am3-<X>/rung-01000 \
     --evidence work/regression/2026-09-28-anchor-mined-set3/evidence/am3-<X>/rung-01000 \
-    --sets 3-claude --arm am3-<X> --engine-commit d30783c5 --fux <eng>/.venv/bin/fux
+    --sets 3-claude --arm am3-<X> --engine-commit d30783c5 --foxx <eng>/.venv/bin/foxx
 python3 work/regression/2026-09-28-anchor-mined-set3/evidence/describe.py
 ```
 

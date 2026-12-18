@@ -1,6 +1,6 @@
 ---
 type: Pre-registration
-description: "What a fux inspect floor has to do before it may carry a flag. 🔴 READ THE FIRST SECTION: this FILE is a restatement written after the numbers, and its commit also carries the implementation. The RULE it restates is older and is in git at two named commits, both of which predate every number in this run. The file is not the frozen artifact and may not be cited as one."
+description: "What a foxx inspect floor has to do before it may carry a flag. 🔴 READ THE FIRST SECTION: this FILE is a restatement written after the numbers, and its commit also carries the implementation. The RULE it restates is older and is in git at two named commits, both of which predate every number in this run. The file is not the frozen artifact and may not be cited as one."
 run: 2026-09-14-inspect-floors
 item: W-169
 filed: 2026-09-14
@@ -19,7 +19,7 @@ clothes.
 
 | the claim that was made | the fact |
 |---|---|
-| *"committed **alone** at `34306eb5`"* | **`34306eb5` carries 28 files**, including all five modules of `src/fux/inspect/`, both test files and SR-INSPECT. `git commit` with no pathspec commits the whole index, and the index already held the implementation |
+| *"committed **alone** at `34306eb5`"* | **`34306eb5` carries 28 files**, including all five modules of `src/foxx/inspect/`, both test files and SR-INSPECT. `git commit` with no pathspec commits the whole index, and the index already held the implementation |
 | *"ahead of the first number"* | **This file was written after** the seven rungs and `planted-bad` had been measured, and after the three bounds had been set in `checks.py` |
 
 **What IS checkable, and it is the thing that matters.** The rule this run was
@@ -28,8 +28,8 @@ commits anyone can read:
 
 | where the rule is stated | commit | date | what it already said |
 |---|---|---|---|
-| [`work/proposals/fux-inspect.md`](../../proposals/fux-inspect.md) §3 | **`df257ad5`** | **2026-09-13** | floors are *"**provisional and say so** … measured later on golden, **never tuned to this repo**. A wall of red on an unmeasured floor is how a tool gets ignored."* A clean prior commit: the proposal was filed a day before this work began |
-| the same file §5b, and [`W-169`](../../../archive/open/W-169-fux-inspect.md) DoD 5 | **`91255adb`** | **2026-09-14** | *"a floor separates the planted-bad corpus from every golden rung"* / *"a floor that flags a healthy rung is **dropped to descriptive** — the number prints, the flag does not."* ⚠ **Weaker provenance, stated as weaker:** both were written by the previous session and sat **uncommitted** in the working tree; their first commit is this session's own. What makes it checkable anyway is that `91255adb` **contains no `fux inspect`** — the verb did not exist in it, so no number could have informed the words |
+| [`work/proposals/foxx-inspect.md`](../../proposals/foxx-inspect.md) §3 | **`df257ad5`** | **2026-09-13** | floors are *"**provisional and say so** … measured later on golden, **never tuned to this repo**. A wall of red on an unmeasured floor is how a tool gets ignored."* A clean prior commit: the proposal was filed a day before this work began |
+| the same file §5b, and [`W-169`](../../../archive/open/W-169-fux-inspect.md) DoD 5 | **`91255adb`** | **2026-09-14** | *"a floor separates the planted-bad corpus from every golden rung"* / *"a floor that flags a healthy rung is **dropped to descriptive** — the number prints, the flag does not."* ⚠ **Weaker provenance, stated as weaker:** both were written by the previous session and sat **uncommitted** in the working tree; their first commit is this session's own. What makes it checkable anyway is that `91255adb` **contains no `foxx inspect`** — the verb did not exist in it, so no number could have informed the words |
 
 **So the honest summary: the criterion predates the numbers; this file does
 not.** Everything below is a restatement of §3, §5b and DoD 5, kept here so a
@@ -40,7 +40,7 @@ reader has the rule in one place beside the evidence it judged.
 > Their floors are **provisional and say so** — the same status
 > `SEPARATION_FLOOR` carries — measured later on golden, **never tuned to this
 > repo**. A wall of red on an unmeasured floor is how a tool gets ignored.
-> — [`work/proposals/fux-inspect.md`](../../proposals/fux-inspect.md) §3
+> — [`work/proposals/foxx-inspect.md`](../../proposals/foxx-inspect.md) §3
 
 > a floor separates the planted-bad corpus from every golden rung / **a floor
 > that flags a healthy rung is dropped to *descriptive*** — the number prints,
@@ -79,5 +79,5 @@ number that could not clear it went descriptive instead.
 - **Read any evaluation material.** The three shares are properties of an
   index. This run reads each rung's `docs/` and nothing else — not
   `queries.jsonl`, not `judged.jsonl`, not `key.jsonl`.
-- **Rule on ranking.** `fux inspect` changes no ranking and this run states no
+- **Rule on ranking.** `foxx inspect` changes no ranking and this run states no
   delta between arms.

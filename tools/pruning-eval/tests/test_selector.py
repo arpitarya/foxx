@@ -1,6 +1,6 @@
 """Contract tests for the combined selector (Rules A/B/C).
 
-These travel with the selector into `src/fux/ingest/` — they are its contract,
+These travel with the selector into `src/foxx/ingest/` — they are its contract,
 not the harness's. The two that matter most are Rule C's order-independence
 (it is a global sweep, so a set-iteration leak would be invisible until it
 changed a committed index) and the budget floor (a share applied to a tiny
@@ -12,7 +12,7 @@ from __future__ import annotations
 import random
 
 import pytest
-from fux.config import BM25FParams
+from foxx.config import BM25FParams
 
 from pruning.selector import (
     CollectionModel,

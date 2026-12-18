@@ -1,0 +1,79 @@
+{
+  "_comment": [
+    "THE GRAPH PLANE -- .foxx/runtime/graph.json, derived and gitignored.",
+    "",
+    "It had no declared shape at all, and it is the largest derived structure",
+    "foxx writes: on this repo, 3 050 edges and 458 community assignments. It is",
+    "also the only derived file with NO guard of the DOCS_FIELDS kind -- the doc",
+    "table at least carries a field tuple the runtime version checks.",
+    "",
+    "WHY IT MATTERS DESPITE BEING DISPOSABLE: `explain`, `graph` and `path` read",
+    "it, and it is one of DETERMINISTIC_FILES -- two builds of the same index",
+    "must produce byte-identical graph.json. A shape that drifts does not just",
+    "break a verb; it breaks a byte-identity assertion that is checked, so the",
+    "failure surfaces somewhere other than the change that caused it."
+  ],
+
+  "schema": "foxx.graph.v1",
+
+  "graph_plane": {
+    "_doc": [
+      "The whole file. Written with `sort_keys=False` and no indent -- the key",
+      "ORDER is therefore load-bearing here in a way it is not for the committed",
+      "record, because determinism comes from the writer emitting the same",
+      "sequence rather than from a sort. `communities` is built from a sorted",
+      "node list for the same reason.",
+      "",
+      "COMMUNITIES ARE UNSEEDED AND THAT IS THE STRONGER GUARANTEE. Label",
+      "propagation is random twice over and the reflex is `random.seed(0)`; a",
+      "fixed seed does not survive a Python version that reorders a set. The",
+      "randomness was REMOVED instead -- sorted visit order, ties broken on the",
+      "smallest label -- and a test asserts the ABSENCE of the import by parsing",
+      "the module's AST."
+    ],
+    "fields": {
+      "schema":      { "type": "str",  "required": "always", "doc": "pins the plane's version" },
+      "edges":       { "type": "list", "required": "always", "of": "list",
+                       "doc": "each element is [src, kind, dst, grade]" },
+      "communities": { "type": "dict", "required": "always",
+                       "doc": "node id -> community label such as `c0`, a STRING, emitted in sorted node order" }
+    },
+    "example": {
+      "schema": "foxx.graph.v1",
+      "edges": [
+        ["file:docs/mesh.md", "ref", "file:docs/adr-storage.md", 10],
+        ["file:docs/mesh.md", "code", "file:docs/runbook-rollback.md", 8],
+        ["file:docs/mesh.md", "tag", "tag:ops", 10]
+      ],
+      "communities": { "file:docs/mesh.md": "c0", "file:docs/runbook-rollback.md": "c0" }
+    }
+  },
+
+  "edge": {
+    "_doc": [
+      "One element of `edges`, a 4-tuple rather than an object: there are",
+      "thousands of them and the key names would be 60% of the file.",
+      "",
+      "`grade` is where a model-derived edge is distinguishable from a declared",
+      "one, and the distinction is the whole reason the field exists -- it is",
+      "why `inferred` was retired as an INGEST MODE name, because INFERRED is",
+      "the edge grade for model-derived and the collision would have been",
+      "silent.",
+      "",
+      "CORRECTED 2026-09-12 (W-140 row 5). This file's example and field types",
+      "described a plane that has never existed: kinds `supersedes` / `links`",
+      "(the real three are `ref` / `code` / `tag`), `grade` as the STRING",
+      "'DECLARED' or 'INFERRED' (it is an int -- 10 / 8 / 6), and community",
+      "labels as ints (they are strings, `c0`). A declared shape that does not",
+      "match the writer is worse than none: `plane.load()` validates against",
+      "THIS FILE before trusting the plane, so the fiction was one type check",
+      "away from refusing every real graph."
+    ],
+    "positions": ["src", "kind", "dst", "grade"],
+    "src":   { "type": "str", "doc": "doc id the edge leaves" },
+    "kind":  { "type": "str", "doc": "the relation. EXACTLY THREE EXIST: `ref` (a resolved link), `code` (a basename-resolved reference) and `tag` (an outbound edge to a `tag:` node). The vocabulary is `ingest/edges.py`'s and is not re-decided here" },
+    "dst":   { "type": "str", "doc": "doc id the edge enters, or a `tag:` node" },
+    "grade": { "type": "int", "doc": "the edge weight: EXTRACTED 10 / AMBIG 8 / INFERRED 6 (`ingest/edges.py`). It is an INT, and it is the weight every graph verb propagates -- there is no second weighting scheme" },
+    "example": ["file:docs/mesh.md", "ref", "file:docs/adr-storage.md", 10]
+  }
+}

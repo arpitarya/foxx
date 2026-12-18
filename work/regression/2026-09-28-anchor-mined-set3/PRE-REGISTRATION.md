@@ -26,7 +26,7 @@ below carries over **verbatim**.
 | | first bar | this bar |
 |---|---|---|
 | question set | `set-4-claude`, 125 | **`set-3-claude`** (renamed from `set-3-u` on 2026-09-27; ids `s3u-…` unchanged), **80** questions, sha256 `851b3550aff47c621f617fb12c5b5227bf4045dfae18ac08a7e45826e745fba9`. This is the hash step 4's bar froze |
-| corpus | copy of gen-3 `rung-01000` at `b73348d5` | **copy of `fux-lab/arms/runs/mx-base/rung-01000`**: the gen-2 `rung-01000` at `9cdde333`, re-ingested `--full` at `f8b21bd5` by step 4's build (`fux.index.v5`, index hash `3b82fb39…`). `9cdde333` no longer exists in the rung's own history, because the gen-3 rebuild replaced it. `mx-base` is the only copy of it left, so it is **copied with `cp -a` and never written to** |
+| corpus | copy of gen-3 `rung-01000` at `b73348d5` | **copy of `foxx-lab/arms/runs/mx-base/rung-01000`**: the gen-2 `rung-01000` at `9cdde333`, re-ingested `--full` at `f8b21bd5` by step 4's build (`foxx.index.v5`, index hash `3b82fb39…`). `9cdde333` no longer exists in the rung's own history, because the gen-3 rebuild replaced it. `mx-base` is the only copy of it left, so it is **copied with `cp -a` and never written to** |
 | arm values | both keys edited from the rung's shipped pair | the copy's tune pins `anchor = 0.0`, and carries **no** `mined_weight` line. **Every arm writes both keys explicitly**, after `doctor --fix` |
 | decider | `evidence/decide.py` | the same file, with only `SET` and two docstring lines changed ([`evidence/decide.py`](evidence/decide.py), hash at §Freeze) |
 

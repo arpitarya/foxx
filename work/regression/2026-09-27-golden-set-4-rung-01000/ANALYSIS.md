@@ -29,7 +29,7 @@ right.
 - **The band cannot be read as quality.** `grounded` on 69 rows means only
   that the top result is separated from the runner-up by the provisional floor
   (R10, unmeasured). It does not mean 69 answers are right. Band `none` never
-  fired, so fux's `answerable` flag says nothing about this set's unanswerable
+  fired, so foxx's `answerable` flag says nothing about this set's unanswerable
   slice.
 - **No comparison with generation 2.** The ladder, the set and two ranking keys
   all changed at once, so a band shift between the captures has three causes

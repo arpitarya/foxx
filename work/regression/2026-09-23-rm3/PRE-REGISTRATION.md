@@ -195,7 +195,7 @@ The first clearing value ships as the `[ranking] rm3_weight` default, with
 [SR-EXPAND](../../../records/0149_expand.md) amended **in the same change**,
 byte equality across scan, accelerator, Node reader and bundle, and a
 CHANGELOG line. ⚠ **A `[ranking]` default changes every consumer's ranking on
-upgrade** unless their `tune.toml` pins it, and `fux setup` writes values out
+upgrade** unless their `tune.toml` pins it, and `foxx setup` writes values out
 in full. That divergence goes in the CHANGELOG.
 
 ⚠ **A PASS here is `informed` and on one Claude-authored set.** It supports

@@ -21,13 +21,13 @@ ROOT = Path(__file__).resolve().parents[2]
 ALLOWED = {
     # refer's rescore analyzes the question and the passage in one function, on
     # v3's terms both: self-consistent, and it never touches the index's terms.
-    ("src/fux/refer/_rescore.py", "query_term_hashes"),
+    ("src/foxx/refer/_rescore.py", "query_term_hashes"),
     ("node/src/refer/rescore.mjs", "queryTermHashes"),
 }
 
 
 def _py_calls(name: str):
-    for path in sorted((ROOT / "src" / "fux").rglob("*.py")):
+    for path in sorted((ROOT / "src" / "foxx").rglob("*.py")):
         tree = ast.parse(path.read_text(encoding="utf-8"))
         for node in ast.walk(tree):
             if isinstance(node, ast.Call):
@@ -50,7 +50,7 @@ def test_every_python_index_match_passes_ids():
 def test_the_confidence_and_provenance_pairs_pass_ids():
     """Pairs are aligned to the hashes by hash — analyzed differently, they misalign."""
     bad = []
-    for rel in ("src/fux/query/__init__.py", "src/fux/query/provenance.py"):
+    for rel in ("src/foxx/query/__init__.py", "src/foxx/query/provenance.py"):
         for name in ("tokenize_pairs", "analyze_pairs"):
             for r, call in _py_calls(name):
                 if r == rel and len(call.args) < 2:

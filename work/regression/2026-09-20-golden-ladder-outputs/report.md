@@ -3,14 +3,14 @@ type: Report
 run: 2026-09-20-golden-ladder-outputs
 item: W-204
 classification: informed
-description: "W-204 phase A: 3 984 fux calls — 249 questions × 2 verbs × 8 rungs — at one frozen engine, producing one RUNG-NNNNN.md per rung. It files NO score. Surface claims only, per set, never pooled."
+description: "W-204 phase A: 3 984 foxx calls — 249 questions × 2 verbs × 8 rungs — at one frozen engine, producing one RUNG-NNNNN.md per rung. It files NO score. Surface claims only, per set, never pooled."
 filed: 2026-09-20
 ---
 
 # W-204 phase A — every rung's outputs, at one frozen engine
 
 🔴 **This run files no score and states nothing about correctness.** It records
-what `fux ask` ranked, what `fux answer` returned and cited, and where the
+what `foxx ask` ranked, what `foxx answer` returned and cited, and where the
 confidence band declined. *Correct* and *incorrect* are W-204 phase D's, after
 Arpit opens the key, and no Claude session can supply them
 ([L11](../../../records/0012_LAW-11-sealed-answer-key.md)). **No answer reached
@@ -26,8 +26,8 @@ claimed.
 | | |
 |---|---|
 | engine commit | `538f34978141a54b28b78b7ea76d36969cf63aa0` — frozen before the first call |
-| engine version | `fux 3.0.0-alpha.1` |
-| index format | `fux.index.v4`, read from each rung's shard header |
+| engine version | `foxx 3.0.0-alpha.1` |
+| index format | `foxx.index.v4`, read from each rung's shard header |
 | `[bm25f] b` | **`0.15`** — set by this run; see §Two forced repairs |
 | rungs | all eight, `rung-seed` … `rung-10000`, 18 820 documents |
 | questions | set 1 **125** (Codex) · set 2 **124** (Claude) |
@@ -39,7 +39,7 @@ files one rung per commit, so `HEAD` moved eleven times while the engine did
 not:
 
 ```
-$ git diff --stat 538f3497..<last rung commit> -- src node .fux/tune.toml
+$ git diff --stat 538f3497..<last rung commit> -- src node .foxx/tune.toml
 (empty)
 ```
 
@@ -52,15 +52,15 @@ evidence and not only from this sentence.
 Neither was discovered mid-run; both are in the pre-registration, §4 and §5,
 committed before the first call.
 
-1. 🔴 **Every rung's `fux.toml` carried `meta = "hashed"`, and HEAD refuses it by
-   name** after W-194. `fux doctor` in `rung-seed` returned
-   `[FAIL] fux.toml loads: [sources.url] meta is not a fux.toml key`. **No rung
-   could be read at all** until the line went. `fux.toml` is untracked in each
+1. 🔴 **Every rung's `foxx.toml` carried `meta = "hashed"`, and HEAD refuses it by
+   name** after W-194. `foxx doctor` in `rung-seed` returned
+   `[FAIL] foxx.toml loads: [sources.url] meta is not a foxx.toml key`. **No rung
+   could be read at all** until the line went. `foxx.toml` is untracked in each
    rung's git repository and the key governed URL record display; every rung is
    a directory corpus with no URLs.
-2. 🔴 **Every rung's `.fux/tune.toml` held `b = 0.75`**, written by `fux setup`
+2. 🔴 **Every rung's `.foxx/tune.toml` held `b = 0.75`**, written by `foxx setup`
    on 2026-09-12 and untouched since — **W-144's upgrade trap, observed in the
-   wild**: `fux setup` writes `b` out in full, so a repository set up before the
+   wild**: `foxx setup` writes `b` out in full, so a repository set up before the
    2026-09-16 ruling keeps the old value and does not move. This run set all
    eight to HEAD's measured default `0.15`. `b` is applied at query time, so the
    change reached no index byte.
@@ -75,13 +75,13 @@ committed before the first call.
 
 ## The re-ingest, filed as a step and not hidden
 
-The rungs' shards were `fux.index.v3` and HEAD writes `v4`, so **no committed
+The rungs' shards were `foxx.index.v3` and HEAD writes `v4`, so **no committed
 rung index was readable by the frozen engine.** Each rung was re-ingested once.
 
 ⚠ **`--no-fetch` alone is refused**, which the pre-registration did not
 anticipate. The engine's own error names the remedy — *"there is no in-place
-migration: run `fux ingest --full`"* — so the command is
-`fux ingest --full --no-fetch`. `--full` is safe here for the reason the same
+migration: run `foxx ingest --full`"* — so the command is
+`foxx ingest --full --no-fetch`. `--full` is safe here for the reason the same
 error gives: it refuses rather than strands `url:` records, and no rung holds
 one. All eight `work/golden/ladder/rung-NNNNN.index` stamps were re-written with
 the new engine, commit and `index_root_sha256`; **every root hash moved**, which
@@ -123,7 +123,7 @@ authors were commissioned to expose.
 |---|---|
 | empty ranked lists | **0 of 3 984** |
 | answers with no citation | **0 of 1 992** |
-| `fux answer` returning `null` | **0 of 1 992** |
+| `foxx answer` returning `null` | **0 of 1 992** |
 | freshness verdicts other than `current` | **0 of 1 992** |
 | failed calls or unparseable JSON | **0** |
 
@@ -133,8 +133,8 @@ saying so is the whole reason this report has no correctness column.
 
 ## The decline signal is the band flag, not a null answer
 
-🔴 **`fux answer` returned text on every one of the 1 992 calls**, including all
-**443** whose band said `answerable: false`. So *"fux declined"* in this run
+🔴 **`foxx answer` returned text on every one of the 1 992 calls**, including all
+**443** whose band said `answerable: false`. So *"foxx declined"* in this run
 means **the confidence band declared the question unanswerable**, not that the
 answer verb returned nothing. The two are reported as separate columns above and
 are never folded into one *"declined"* number, because on this corpus they have
@@ -162,7 +162,7 @@ one engine, and none of them rules anything —
    percentage points, and the gap is widest at the top of the ladder. Same
    corpus, same engine, same day, different authors. 🔴 **This is not a claim
    that either set is better, harder or more correct** — nothing was scored. Only
-   a key separates *"set 2 asks more unanswerable questions"* from *"fux recalls
+   a key separates *"set 2 asks more unanswerable questions"* from *"foxx recalls
    worse on set 2's phrasing"*, and this report does not guess.
 
 ## Latency — descriptive, and not a benchmark
@@ -200,13 +200,13 @@ is ever read.
 ## Reproduce
 
 ```bash
-cd ~/my_programs/fux-lab/corpora/golden/<RUNG>
-/Users/arpitarya/my_programs/fux/.venv/bin/fux ask    "<question>" --json --band --top 10
-/Users/arpitarya/my_programs/fux/.venv/bin/fux answer "<question>" --json
+cd ~/my_programs/foxx-lab/corpora/golden/<RUNG>
+/Users/arpitarya/my_programs/foxx/.venv/bin/foxx ask    "<question>" --json --band --top 10
+/Users/arpitarya/my_programs/foxx/.venv/bin/foxx answer "<question>" --json
 ```
 
 engine `538f3497`, `b = 0.15`, the rung re-ingested once with
-`fux ingest --full --no-fetch`. The whole pass:
+`foxx ingest --full --no-fetch`. The whole pass:
 
 ```bash
 python tools/quality-controls/golden_run.py --rung <RUNG> \

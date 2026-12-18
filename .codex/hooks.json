@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": ".codex/hooks/fux-index-hint.sh",
+            "command": ".codex/hooks/foxx-index-hint.sh",
             "timeout": 5
           }
         ]

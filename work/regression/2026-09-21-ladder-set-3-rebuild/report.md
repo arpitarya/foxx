@@ -36,7 +36,7 @@ value was**. A file is not published to a committed ref on trust.
 
 | check | result |
 |---|---|
-| all eight rungs present in `fux-lab` | ✅ |
+| all eight rungs present in `foxx-lab` | ✅ |
 | manifests consistent, nesting verified | ✅ all seven steps |
 | every manifest path inside `seed/` or `ext/` | ✅ |
 | 🔴 **manifest `seed/` half vs `work/golden/seed/`** | 🔴 **8 documents absent, on all eight rungs** |
@@ -175,14 +175,14 @@ invalidated and **no threshold moved.**
 ## Reproduce
 
 ```bash
-cd /Users/arpitarya/my_programs/fux
+cd /Users/arpitarya/my_programs/foxx
 .venv/bin/python work/regression/2026-09-21-ladder-set-3-rebuild/evidence/rebuild.py
 .venv/bin/python tools/differential/ladder_check.py
-.venv/bin/python tools/quality-controls/ref_edge_census.py --corpora ~/my_programs/fux-lab/corpora/golden
+.venv/bin/python tools/quality-controls/ref_edge_census.py --corpora ~/my_programs/foxx-lab/corpora/golden
 ```
 
 **Verification after the rebuild:** `ladder_check.py` PASS on all four checks
 including `seed_drift`; **18 828 documents hashed against their committed
 manifests, 0 mismatched, 0 missing**; nesting verified across all eight; every
-coverage count `declared == indexed`; `fux.index.v4`, analyzer `v2`; **0 seed
+coverage count `declared == indexed`; `foxx.index.v4`, analyzer `v2`; **0 seed
 files on any skip list**.

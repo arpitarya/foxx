@@ -32,9 +32,9 @@ unchanged, merged `29690fe1`. Attempt 2, with the driver three-way on `loc`, mer
 
 ## §2 — attributes are read from the branch merged into
 
-Attempt 0 never called the driver. This is git behaviour, not fux's, and it
+Attempt 0 never called the driver. This is git behaviour, not foxx's, and it
 matters to anyone adopting the driver. A branch whose committed
-`.gitattributes` lacks the `merge=fux-index` lines merges the index textually,
+`.gitattributes` lacks the `merge=foxx-index` lines merges the index textually,
 even if the other branch carries them. Here that is moot from this change on,
 because `main` carries the lines. In a consumer repository it means a
-long-lived branch forked before `fux hooks` should merge `main` in first.
+long-lived branch forked before `foxx hooks` should merge `main` in first.

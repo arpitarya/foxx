@@ -7,11 +7,11 @@ description: "`--expand` scores agent-supplied terms at a lower weight beside th
 status: accepted
 date: 2026-09-05
 feature: agent-side query expansion and multi-query fusion
-owns: [src/fux/query/expand.py@fe8364556021, src/fux/query/fuse.py@ca1f9d50d93c, node/src/query/expand.mjs@fd39cfaf8fa1, node/src/query/fuse.mjs@580e525266c8]
+owns: [src/foxx/query/expand.py@f373e17aa81b, src/foxx/query/fuse.py@ca1f9d50d93c, node/src/query/expand.mjs@f8310e123814, node/src/query/fuse.mjs@580e525266c8]
 laws: [3, 4, 8]
 ratifies: W-109
 timestamp: 2026-09-05T00:00:00Z
-content_sha: f347a63fd41e98feb3a5c1f4c3e36c713dac54604afa947cba0d384842680eae
+content_sha: 52c0ef2d7aa32db12bc809252ec429b4b90dab6a5df52ece235c53b1af76fb70
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -20,8 +20,8 @@ content_sha: f347a63fd41e98feb3a5c1f4c3e36c713dac54604afa947cba0d384842680eae
 
 - [`node/src/query/expand.mjs`](../node/src/query/expand.mjs) · file
 - [`node/src/query/fuse.mjs`](../node/src/query/fuse.mjs) · file
-- [`src/fux/query/expand.py`](../src/fux/query/expand.py) · file
-- [`src/fux/query/fuse.py`](../src/fux/query/fuse.py) · file
+- [`src/foxx/query/expand.py`](../src/foxx/query/expand.py) · file
+- [`src/foxx/query/fuse.py`](../src/foxx/query/fuse.py) · file
 
 <!-- COMPONENTS-END -->
 
@@ -29,17 +29,17 @@ content_sha: f347a63fd41e98feb3a5c1f4c3e36c713dac54604afa947cba0d384842680eae
 
 ## §1 — For humans
 
-Fux's remaining failures are **vocabulary gaps**: the document does not use the
+Foxx's remaining failures are **vocabulary gaps**: the document does not use the
 question's words. `q006` is the shape — the question asks about the *"outage"*,
 the document is titled *"checkout unavailable for 47 minutes"*, and the word
 never appears. No weighting fixes that, because the term is not there to weight.
 
 The literature's answer is to have a model write a pseudo-passage and append it
-to the query (Query2doc, +3–15 % BM25). **Fux may never call a model.** It does
+to the query (Query2doc, +3–15 % BM25). **Foxx may never call a model.** It does
 not have to: its caller usually *is* one.
 
 - **`--expand "<text>"`** is the slot. The caller hands over the words it
-  expects the document to use; fux analyzes them with the same analyzer the
+  expects the document to use; foxx analyzes them with the same analyzer the
   index was built with and scores them at `[ranking] expand_weight` — a
   fraction of what a word the user actually typed is worth.
 - **`-q "<other phrasing>"`**, repeatable, ranks each phrasing on its own and
@@ -56,7 +56,7 @@ scored entirely on words the model invented, is a hallucination with a fresh
 ```mermaid
 flowchart TD
     U["the user's question"] --> A["analyze -> required hashes<br/>weight 1.0"]
-    C["the caller's --expand text<br/>(a model, never fux)"] --> B["analyze -> extra hashes<br/>weight = expand_weight"]
+    C["the caller's --expand text<br/>(a model, never foxx)"] --> B["analyze -> extra hashes<br/>weight = expand_weight"]
     A --> R["rank(): score over BOTH"]
     B --> R
     R --> G{"matches at least one<br/>REQUIRED hash?"}
@@ -73,7 +73,7 @@ flowchart TD
 
 ```text
    the user's question            the caller's --expand text
-          |                        (a model, never fux)
+          |                        (a model, never foxx)
           v                                 |
    analyze -> required hashes               v
         weight 1.0                 analyze -> extra hashes
@@ -105,12 +105,12 @@ flowchart TD
 ### Examples
 
 ```console
-$ fux find "what happened during the checkout outage"
+$ foxx find "what happened during the checkout outage"
 docs/guide-onboarding.md
 docs/adr-0019-calder-gateway.md
 ...                                     # the postmortem is absent
 
-$ fux find "what happened during the checkout outage" \
+$ foxx find "what happened during the checkout outage" \
       --expand "checkout unavailable for 47 minutes incident timeline"
 docs/guide-onboarding.md
 docs/postmortem-checkout-outage.md      # reachable, because the caller knew the words
@@ -118,7 +118,7 @@ docs/postmortem-checkout-outage.md      # reachable, because the caller knew the
 ```
 
 ```console
-$ fux ask "roll back the gateway" -q "revert a calder release" --json | head -3
+$ foxx ask "roll back the gateway" -q "revert a calder release" --json | head -3
 {
   "results": [ ... ],
   "fused": true
@@ -135,19 +135,19 @@ Every surviving graded failure is a vocabulary gap
 §5: 18 of 18). Two lanes that could have closed them are shut: the dense lane
 was deleted on measurement, and W-106 re-measured a contextual embedder without
 clearing a bar (`2026-09-05-vector-gate`). What is left is the observation that
-**fux's caller already knows the vocabulary** — an agent that has read the
+**foxx's caller already knows the vocabulary** — an agent that has read the
 corpus, or that can guess how an on-call runbook phrases things, can hand the
 words over. Query2doc (arXiv 2303.07678) and Jagerman et al. (arXiv 2305.03653)
 are the measured form of that idea; RRF is Cormack, Clarke & Buettcher 2009.
 
 ### Decision
 
-**1. Fux never writes an expansion, and this record never lets it.** `--expand`
+**1. Foxx never writes an expansion, and this record never lets it.** `--expand`
 is a *term slot*. The text arrives from the caller, is analyzed by
 `text/analyzer.py` — the analyzer the index was built with — and is hashed.
-Nothing in `src/fux/` generates, rewrites or suggests one. L4 is why, and the
+Nothing in `src/foxx/` generates, rewrites or suggests one. L4 is why, and the
 slot is what makes the law survivable rather than merely obeyed. **The one
-addition fux makes is not a written expansion in this sense**: decision 18's
+addition foxx makes is not a written expansion in this sense**: decision 18's
 fold adds a spelling the corpus itself DECLARED, deterministically, and is off
 by default.
 
@@ -161,7 +161,7 @@ words.
 Whatever it scored. Enforced there and nowhere else, because `rank()` is the
 only place scoring, sorting and truncating happen and the one function **both
 candidate paths reach**: a filter in `cmd_ask` would be absent from
-`fux_search` over MCP, and a filter in the printer would be absent from
+`foxx_search` over MCP, and a filter in the printer would be absent from
 `--json`. The drop runs **before the score is kept**, so an expansion-only
 document never reaches a sort key, a receipt or a byte budget.
 
@@ -277,7 +277,7 @@ until now, because every candidate matched by construction — would have droppe
 it before it was ever scored.
 
 🔴 **And the distinction is what makes relaxing it legitimate rather than
-convenient.** This guard refuses **invented vocabulary**: `--expand` hands fux
+convenient.** This guard refuses **invented vocabulary**: `--expand` hands foxx
 words a *model* wrote about a document, and returning that document with a fresh
 `sha` beside it is a hallucinated citation with provenance attached. An anchor
 term is a word a **human linker** wrote, extracted deterministically from a
@@ -293,7 +293,7 @@ removed on the rulings decision 17 records.
 **17. 🔴 RM3 is REMOVED — twice — and `rm3_weight` is refused by name.**
 First removal: Arpit, 2026-09-27, W-224: *"mark RM3 as fail. and remove all the
 RM3 related code"*. Second removal: Arpit, 2026-10-03, W-237: *"remove
-everything related to RM3."* **Fux borrows no words from its own ranking, in any
+everything related to RM3."* **Foxx borrows no words from its own ranking, in any
 form, gated or not.** What remains is the caller's own `--expand`, at
 `expand_weight`, and the spellings the corpus declares (decision 18).
 
@@ -326,7 +326,7 @@ form, gated or not.** What remains is the caller's own `--expand`, at
   byte-identical to the engine before it existed.
 - **A `tune.toml` that still sets `rm3_weight` is refused**, and the error
   names the removal ([SR-TUNE](0135_tuning.md) decision 15's table), because
-  `fux setup` wrote the key into every file it created from 3.0.0-alpha.3 on.
+  `foxx setup` wrote the key into every file it created from 3.0.0-alpha.3 on.
   There is no alias and no silent ignore.
 - **The evidence stays.** All three regression directories, and their frozen
   `decide.py`, are history and are not engine code.
@@ -335,7 +335,7 @@ form, gated or not.** What remains is the caller's own `--expand`, at
 step 4, built 2026-09-27; [the frozen bar](../work/regression/2026-09-27-mined-expansion/PRE-REGISTRATION.md)).
 A document that writes *"Mean Kinetic Temperature (MKT)"* has said the two
 spellings are one thing. When a query carries one side of such a pair and not
-the other, [`text/mined.py`](../src/fux/text/mined.py) adds the other side,
+the other, [`text/mined.py`](../src/foxx/text/mined.py) adds the other side,
 scored through `Expansion` at `[ranking] mined_weight`
 ([SR-TUNE](0135_tuning.md) decision 19), **default `0.5` since its PASS on
 2026-09-27** (SR-TUNE decision 19a). `0.0` reads no pair.
@@ -343,7 +343,7 @@ scored through `Expansion` at `[ranking] mined_weight`
 - **Why this is not decision 1's forbidden act, and not RM3.** Decision 15's
   distinction, applied again: the words are ones a **person wrote** in a
   committed document, found by a fixed regular expression and the one shared
-  analyzer. Nothing is generated, and nothing is borrowed from fux's own
+  analyzer. Nothing is generated, and nothing is borrowed from foxx's own
   ranking, which is what RM3 did and what decision 17 removed.
 - **One family.** `Long Form (ABBR)`, by the tag's own pattern
   (`mined.PATTERN`, held equal by a test). Glossary lines and `aliases:` are
@@ -355,10 +355,10 @@ scored through `Expansion` at `[ranking] mined_weight`
 - **Decision 3 holds unchanged.** `required` is the user's own hashes, so a
   document matching only a mined spelling is dropped. On a question whose every
   relevant document is already retrieved, this can only reorder.
-- **It stacks on `--expand`** ([`expand.stack`](../src/fux/query/expand.py)): a
+- **It stacks on `--expand`** ([`expand.stack`](../src/foxx/query/expand.py)): a
   hash both supply keeps the caller's weight, and mined hashes are summed after
   the caller's.
-- **`fux lexical` never folds**, in either reader ([SR-CLI](0101_cli-surface.md)
+- **`foxx lexical` never folds**, in either reader ([SR-CLI](0101_cli-surface.md)
   decision 12). The frozen baseline is the words the user typed.
 - **Where each half lives**: the pairs on the declaring document's own record
   ([SR-RECORD](0109_index-record.md), `abbr`), the table folded at read time
@@ -373,12 +373,12 @@ scored through `Expansion` at `[ranking] mined_weight`
 
 **Where this record's fixed values live — [L12](0014_LAW-12-values-live-in-config.md), W-225, 2026-09-27.**
 Each name below keeps its spelling in code and holds no literal: it is read from
-[`src/fux/constants.toml`](../src/fux/constants.toml), and a missing key stops the
+[`src/foxx/constants.toml`](../src/foxx/constants.toml), and a missing key stops the
 process naming it ([SR-CONSTANTS](0159_constants.md)). **The values are unchanged** —
 this moved where they are written, not what they are.
 
 - `node/src/query/fuse.mjs` — `K` ← `[fuse] rrf_k`
-- `src/fux/query/fuse.py` — `K` ← `[fuse] rrf_k`
+- `src/foxx/query/fuse.py` — `K` ← `[fuse] rrf_k`
 
 <!-- L12-VALUES-END -->
 
@@ -387,7 +387,7 @@ this moved where they are written, not what they are.
 ### Consequences
 
 - **The committed index is untouched.** `--expand` and `-q` are query-time
-  only; no byte of `.fux/index/` moves, no rebuild is needed, and
+  only; no byte of `.foxx/index/` moves, no rebuild is needed, and
   `tests/test_tune_boundary.py` exercises `expand_weight` against that rule.
 - **`ask` and `find` gained a flag that costs nothing when unused.** With no
   expansion `Expansion.trivial` holds, `score_record` performs no multiply at
@@ -404,7 +404,7 @@ this moved where they are written, not what they are.
   skills never said so**. They listed `--expand` as a flag and told an agent to
   "add `--expand`" on a thin result, with a placeholder (`<words the doc would
   use>`) that pointed at **synonyms** — the weaker form Query2doc is explicitly
-  not. An agent reading only the guide could reasonably assume fux expands.
+  not. An agent reading only the guide could reasonably assume foxx expands.
   `SEARCH-SKILL.md` §5a now states the authorship, the passage shape, the
   order of operations, and that `-q` is a different tool; `ANSWER-SKILL.md` and
   the steering pointer carry one line each. **No engine behaviour changed** —
@@ -412,7 +412,7 @@ this moved where they are written, not what they are.
 - 🔴 **Extended to ALL FIVE agent-facing kinds the same day (Arpit): skills,
   steering, rules, instructions and the `agents` files.** The first pass fixed the
   skills only, and the worse defect was elsewhere: `USAGE-SKILL.md`,
-  `fux-usage.instructions.md` and `MCP-SKILL.md` each shipped a **worked example in
+  `foxx-usage.instructions.md` and `MCP-SKILL.md` each shipped a **worked example in
   the keyword-soup form** (`--expand "checkout unavailable 47 minutes incident
   timeline"`) — an agent copying it got the weaker variant Query2doc measures
   *against*, while believing it had followed the guide. All five kinds now carry the
@@ -427,7 +427,7 @@ this moved where they are written, not what they are.
 
 ### Alternatives considered
 
-- **Fux writes the expansion** (PRF/RM3, or a model). A model is refused by L4
+- **Foxx writes the expansion** (PRF/RM3, or a model). A model is refused by L4
   outright. PRF was measured three times, and **refused on the
   measurement** (decision 17): ungated, it drifted at every weight, and
   gated on a `grounded` first pass, it gained nothing.
@@ -441,9 +441,9 @@ this moved where they are written, not what they are.
 ### Reference (required)
 
 - The object and the guard —
-  [`src/fux/query/expand.py`](../src/fux/query/expand.py); the drop is in
-  [`src/fux/query/rank.py`](../src/fux/query/rank.py).
-- The fusion — [`src/fux/query/fuse.py`](../src/fux/query/fuse.py).
+  [`src/foxx/query/expand.py`](../src/foxx/query/expand.py); the drop is in
+  [`src/foxx/query/rank.py`](../src/foxx/query/rank.py).
+- The fusion — [`src/foxx/query/fuse.py`](../src/foxx/query/fuse.py).
 - The bound, and the three defect injections it catches —
   [`tests/derive/test_expand_bound.py`](../tests/derive/test_expand_bound.py).
 - The failures this addresses, measured —
@@ -458,7 +458,7 @@ this moved where they are written, not what they are.
 
 ### Veto condition
 
-**Reopen this decision if:** anything in `src/fux/` ever *writes* an expansion
+**Reopen this decision if:** anything in `src/foxx/` ever *writes* an expansion
 rather than receiving one; a document matching no original query term is
 returned by any surface; `expand_weight` reaches a default above `1.0` without
 a graded run; `-q` fuses anything other than ranks; or `"fused"` stops
@@ -467,23 +467,23 @@ appearing on a multi-phrasing `--json` payload.
 **How to check it:**
 
 ```bash
-# 1. fux never writes one (decision 1)
-grep -rnE 'expan(d|sion)' src/fux/ | grep -vE 'tests|expand_weight|--expand|Expansion|expansion=|expand=' 
+# 1. foxx never writes one (decision 1)
+grep -rnE 'expan(d|sion)' src/foxx/ | grep -vE 'tests|expand_weight|--expand|Expansion|expansion=|expand=' 
 # expect: nothing that constructs expansion TEXT
 
 # 2. the guard holds on every surface (decision 3)
 uv run pytest -q tests/query/test_expand.py tests/derive/test_expand_bound.py
 
 # 3. the default has not drifted (decision 5)
-grep -n 'expand_weight: float' src/fux/tune.py     # expect 0.2
+grep -n 'expand_weight: float' src/foxx/tune.py     # expect 0.2
 
 # 4. fusion is rank-space only (decision 8)
-grep -n 'score' src/fux/query/fuse.py
+grep -n 'score' src/foxx/query/fuse.py
 # expect: reads of `.score` ONLY in `fuse_results`' final replace — never as an
 # input to `rrf`
 
 # 5. a fused payload says so (decision 9)
-fux ask "any query" -q "another phrasing" --json | grep '"fused"'
+foxx ask "any query" -q "another phrasing" --json | grep '"fused"'
 ```
 
 ---

@@ -28,12 +28,12 @@ of the sealed-key directory ([L11](../../../records/0013_LAW-11-sealed-answer-ke
 | artifact | author | could reach |
 |---|---|---|
 | `seed/` 113–182, `set-7-claude` | the designated prompt-15 chat (W-277) | its own questions |
-| `build_golden_rung.py`, `make_golden_ext.py` (unmodified in fux-lab) | earlier sessions | none |
+| `build_golden_rung.py`, `make_golden_ext.py` (unmodified in foxx-lab) | earlier sessions | none |
 | [`evidence/build_from_worktree.py`](evidence/build_from_worktree.py) (gen 5's, body unchanged), [`evidence/make_golden_ext_gen4.py`](evidence/make_golden_ext_gen4.py) (copied unchanged), [`evidence/new_seed_name_leaks.py`](evidence/new_seed_name_leaks.py) (range 113–182) | this session | none |
 
 ## What was done
 
-- **From scratch.** The gen-5 rungs were moved to `fux-lab/corpora/golden-gen5/`.
+- **From scratch.** The gen-5 rungs were moved to `foxx-lab/corpora/golden-gen5/`.
   Corpora are kept (Arpit, 2026-09-12).
 - **From a clean worktree at `2ac82d3b`**, its own venv (Python 3.14). A first
   attempt with the shell's `python3` (3.9, no `tomllib`) failed on `rung-seed`

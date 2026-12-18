@@ -1,7 +1,7 @@
 ---
 type: Pre-registration
 name: PRE-REG-INGEST-SPLIT
-description: "W-256 section 8 - frozen before the measurement: the delta/full ingest split at fux-lab rung-10000 (a v7 throwaway copy), three interleaved repeats, identical root sha required. Decision rule: delta non-extract time under 5 s closes B-002 (the dirty list stays advisory); 5 s or more with walk+parse dominant files a parse-cache item; anything else goes to Arpit."
+description: "W-256 section 8 - frozen before the measurement: the delta/full ingest split at foxx-lab rung-10000 (a v7 throwaway copy), three interleaved repeats, identical root sha required. Decision rule: delta non-extract time under 5 s closes B-002 (the dirty list stays advisory); 5 s or more with walk+parse dominant files a parse-cache item; anything else goes to Arpit."
 run: 2026-10-04-ingest-split
 item: W-256
 frozen: 2026-10-04
@@ -33,7 +33,7 @@ Let **N** = the **median over the three delta repeats** of
   (`maintain/dirty.py`'s docstring is true), SR-MAINTENANCE 1a-3 cites the run,
   and option D is *not needed at the design point*.
 - **N >= 5 s AND walk + parse dominate -> a runtime parse cache keyed on content
-  sha becomes its own item** (`.fux/runtime/parsed/`, pure in
+  sha becomes its own item** (`.foxx/runtime/parsed/`, pure in
   (sha, header, digests) like `_reusable`; M-L, Opus). **"Walk + parse dominate"
   is defined in section 4** and is decided on the same median.
 - **Either outcome rewrites SR-INGEST section 1's 23x.**
@@ -55,16 +55,16 @@ Let **N** = the **median over the three delta repeats** of
 
 | | |
 |---|---|
-| corpus | **`fux-lab` `corpora/golden/rung-10000`**, generation 3 - [L9](../../../records/0011_LAW-9-use-record.md): never `fux-playground`, never an invented corpus |
-| lab commit | `fux-lab` HEAD **`ed46bfefbe18bc35139ed2a909a2d4382fc15cbd`** (read 2026-10-04). That repository tracks no rung, so the lab sha pins the lab, not the bytes |
-| what pins the bytes | the rung is its own git repository: HEAD **`cac5699ce2a48c8ded32a8f5e5df83234d87021e`**, one untracked file (`fux.toml`). The committed manifests `work/golden/ladder/rung-10000.sha256` / `.index` hold one hash per document and `index_root_sha256` |
+| corpus | **`foxx-lab` `corpora/golden/rung-10000`**, generation 3 - [L9](../../../records/0011_LAW-9-use-record.md): never `foxx-playground`, never an invented corpus |
+| lab commit | `foxx-lab` HEAD **`ed46bfefbe18bc35139ed2a909a2d4382fc15cbd`** (read 2026-10-04). That repository tracks no rung, so the lab sha pins the lab, not the bytes |
+| what pins the bytes | the rung is its own git repository: HEAD **`cac5699ce2a48c8ded32a8f5e5df83234d87021e`**, one untracked file (`foxx.toml`). The committed manifests `work/golden/ladder/rung-10000.sha256` / `.index` hold one hash per document and `index_root_sha256` |
 | verified, 2026-10-04 | `rungs.verify("rung-10000", <lab rung>)` (`tools/differential/rungs.py`) returned `[]`. Phase 2 repeats it **before the copy** and files the output |
 | index format | the lab's committed rung is **v5**; this engine writes and requires **v7** and refuses every verb on v5 |
-| what is timed | a **throwaway copy** of the rung (`cp -R` into the session scratchpad), migrated by this engine: `fux doctor --fix`, `fux ingest --full`, `fux build` - in the copy only. The documents are the lab's bytes; the index is regenerated, which is the point |
-| never touched | **nothing in `~/my_programs/fux-lab` is modified, re-ingested, rebuilt or deleted** ([SR-WORK-OPEN-QUEUE](../../../records/0051_WORK-open-queue.md) rule 53; corpora are kept). The copy is deleted by the session that made it. The script refuses a root that sits inside `fux-lab` outside a scratch/tmp path |
+| what is timed | a **throwaway copy** of the rung (`cp -R` into the session scratchpad), migrated by this engine: `foxx doctor --fix`, `foxx ingest --full`, `foxx build` - in the copy only. The documents are the lab's bytes; the index is regenerated, which is the point |
+| never touched | **nothing in `~/my_programs/foxx-lab` is modified, re-ingested, rebuilt or deleted** ([SR-WORK-OPEN-QUEUE](../../../records/0051_WORK-open-queue.md) rule 53; corpora are kept). The copy is deleted by the session that made it. The script refuses a root that sits inside `foxx-lab` outside a scratch/tmp path |
 | copy verified | after the copy, every row of the manifest's per-document hashes is checked against the copy: **0 missing, 0 drifted**, or the run is void |
 | key | **No key is read** ([L11](../../../records/0013_LAW-11-sealed-answer-key.md)). The only path under `work/golden/` this run reaches is `ladder/` through `rungs.verify`, which W-252 used for the same purpose |
-| engine commit | the fux commit at run time is recorded; `src/fux/ingest/`, `src/fux/store/` and `tools/quality-controls/ingest_split.py` must equal the freeze commit's, or the run says what moved |
+| engine commit | the foxx commit at run time is recorded; `src/foxx/ingest/`, `src/foxx/store/` and `tools/quality-controls/ingest_split.py` must equal the freeze commit's, or the run says what moved |
 
 ## 4 - The instrument, and why it is not simply `phase_times.py`
 
@@ -100,15 +100,15 @@ cuts, **now**:
   of the three, **and** on at least two of the three repeats individually.
 
 Each timed run is a **fresh process** (`ingest_split.py one`), because
-`fux ingest` is one and W-239's fix was a per-process cache: repeated runs in one
+`foxx ingest` is one and W-239's fix was a per-process cache: repeated runs in one
 interpreter would time caches a user never has. `total` is the wall clock around
 `ingest.run`, so interpreter start-up and imports are **not** in N (the same
 convention as W-239), and the report says so.
 
 ## 5 - The protocol
 
-1. Verify the rung against its manifest; `cp -R`; `fux doctor --fix`;
-   `fux ingest --full`; `fux build` in the copy; verify the copy's documents
+1. Verify the rung against its manifest; `cp -R`; `foxx doctor --fix`;
+   `foxx ingest --full`; `foxx build` in the copy; verify the copy's documents
    against the manifest.
 2. `ingest_split.py run <copy> --repeats 3 --out evidence/`:
    - one **warm-up full ingest, discarded** (it records the runtime digests a
@@ -125,14 +125,14 @@ convention as W-239), and the report says so.
 
 ## 6 - Validity conditions (a failure of any is a VOID run, not a result)
 
-- **Identical root sha required**: the `.fux/index/` digest (sha-256 over every
+- **Identical root sha required**: the `.foxx/index/` digest (sha-256 over every
   file, names included, W-239's digest) is **equal across the warm-up, all three
   deltas and all three fulls**. A full and a delta run of unchanged sources must
   produce byte-identical bytes ([L4](../../../records/0006_LAW-4-deterministic.md));
   if they do not, that is a **defect to file first** and the timing is moot.
 - **Each timed delta is a true delta**: `changed == 0` and `reused == docs`.
   A delta that re-extracted anything timed a different thing.
-- The graph/derived plane is not part of the clock; `fux build` is run once,
+- The graph/derived plane is not part of the clock; `foxx build` is run once,
   outside it.
 - 10 000 documents is the **design point and a ceiling** ([SR-WORK-SCALE](../../../records/0057_WORK-scale.md));
   no number above it is claimed or extrapolated.
@@ -171,7 +171,7 @@ every real delta); or Windows/Linux.
   total (they do by construction) and the `tail` must not carry the majority -
   if it does, that is the split result of section 2 item 1 and is reported as
   such, not re-cut.
-- A change to `src/fux/ingest/run.py`'s phase calls between this freeze and the
+- A change to `src/foxx/ingest/run.py`'s phase calls between this freeze and the
   run. The cut points are those of the frozen engine; a moved phase is reported,
   not absorbed.
 - The copy's documents drifting from the manifest - the run would name a corpus

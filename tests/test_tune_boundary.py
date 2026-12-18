@@ -1,7 +1,7 @@
 """SR-TUNE decision 1's membership test, executed rather than asserted.
 
-**The rule is mechanical, not a taste:** a value may live in `.fux/config/tune.toml`
-if and only if changing it leaves `.fux/index/` **byte-identical**. Decision 1b
+**The rule is mechanical, not a taste:** a value may live in `.foxx/config/tune.toml`
+if and only if changing it leaves `.foxx/index/` **byte-identical**. Decision 1b
 says that is *"enforced, not asserted: a test mutates every key in
 `tune.toml`"*. This is that test.
 
@@ -23,10 +23,10 @@ from l12_fixtures import config_file, write_dirs
 from l12_fixtures import scoring, tune_text, write_config
 import pytest
 
-from fux.derive import accel, build, format as fmt
-from fux.query import scan
-from fux.store import iter_shard_paths, term_hash, write_index
-from fux.tune import INDEX_TABLE, TUNE_NAME, _SCHEMA, load, template_text
+from foxx.derive import accel, build, format as fmt
+from foxx.query import scan
+from foxx.store import iter_shard_paths, term_hash, write_index
+from foxx.tune import INDEX_TABLE, TUNE_NAME, _SCHEMA, load, template_text
 
 TOPS = (1, 5, 20)
 
@@ -60,7 +60,7 @@ MUTATIONS: dict[str, dict[str, str]] = {
         "rerank_adjacency": "0.2",
         # W-109. ⚠ A value that CANNOT move a committed byte for a second
         # reason on top of every other key's: nothing reads it unless a caller
-        # passes `--expand`, and `fux ingest` never does.
+        # passes `--expand`, and `foxx ingest` never does.
         "expand_weight": "0.75",
         # W-287 — read by the refer plane on fetched bytes, never by ingest.
         "table_column_weight": "1.0",
@@ -83,7 +83,7 @@ MUTATIONS: dict[str, dict[str, str]] = {
         # weakest form**, like `[confidence]`'s two above and for a related
         # reason: they are read at QUERY time by a stage that runs after the
         # ranking, over a DERIVED plane the committed index does not contain.
-        # Of course `.fux/index/` is byte-identical. They are listed because
+        # Of course `.foxx/index/` is byte-identical. They are listed because
         # `_SCHEMA` is the contract and an unexercised key is an untested one.
         #
         # 🔴 **`ask_boost` is the first key in this table that can change the
@@ -105,7 +105,7 @@ MUTATIONS: dict[str, dict[str, str]] = {
         "citation_overhead": "10",
         "table_rows_per_passage": "4",
     },
-    # `fux enrich --check` — a report over the committed index, never ingest.
+    # `foxx enrich --check` — a report over the committed index, never ingest.
     "enrich": {"self_retrieval_k": "9"},
     # ⚠ These two move the BAND, never a score or an ordering — so unlike every
     # other table here, the boundary test proves something weaker than it looks:
@@ -121,7 +121,7 @@ MUTATIONS: dict[str, dict[str, str]] = {
 }
 
 #: ⚠ **The declared exception to decision 1** (Arpit, 2026-09-11, SR-TUNE
-#: decision 13). `[index]` keys are read by `fux ingest` and DO change
+#: decision 13). `[index]` keys are read by `foxx ingest` and DO change
 #: committed bytes, so they are NOT run through the byte-identical test —
 #: and instead `test_an_index_key_does_change_the_index` proves the opposite,
 #: so this table cannot become a quiet home for an index decision that
@@ -144,7 +144,7 @@ def _rec(doc_id, title, flen, terms) -> dict:
 
 
 def _spread(**counts) -> list[int]:
-    from fux.store import TF_FIELDS
+    from foxx.store import TF_FIELDS
 
     out = [0] * len(TF_FIELDS)
     for name, value in counts.items():
@@ -198,7 +198,7 @@ def _scoring(**overrides):
     membership in `TF_FIELDS` makes an unknown key a `ValueError` instead.
     """
     DEFAULT_SCORING = scoring()
-    from fux.store import TF_FIELDS
+    from foxx.store import TF_FIELDS
 
     weights = list(DEFAULT_SCORING.weights)
     for name, value in overrides.items():
@@ -274,11 +274,11 @@ def test_an_index_key_does_change_the_index(tmp_path, key, value):
     """The exception, proved rather than asserted: after a re-ingest, mutating
     an `[index]` key moves a committed byte. If this ever passes vacuously the
     key does nothing and belongs nowhere."""
-    from fux.ingest.run import run
+    from foxx.ingest.run import run
 
     write_dirs(tmp_path, "docs\n")
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
-    # SR-PII decision 17: a repo without .fux/config/pii.toml refuses; empty redacts nothing.
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
+    # SR-PII decision 17: a repo without .foxx/config/pii.toml refuses; empty redacts nothing.
     (config_file(tmp_path, "pii")).write_text("", encoding="utf-8")
     write_config(tmp_path)
     (tmp_path / "docs").mkdir()
@@ -294,7 +294,7 @@ def test_an_index_key_does_change_the_index(tmp_path, key, value):
 
 
 def test_mutating_a_key_needs_no_rebuild(corpus):
-    """A tunable that required `fux build` would be a rebuild in disguise.
+    """A tunable that required `foxx build` would be a rebuild in disguise.
 
     The runtime plane stored a pre-weighted `total_wlen` until 2026-08-24,
     which made `avg_wlen` a function of the field weights on the accelerator
@@ -451,7 +451,7 @@ def test_the_adversarial_fixture_actually_prunes(adversarial):
 
 def test_per_source_priority_reaches_both_paths(corpus):
     """`[priority]` is a document multiplier, so it rides `Weighting` (decision 8b)."""
-    from fux.query.rank import Weighting
+    from foxx.query.rank import Weighting
 
     promoted = Weighting(priority=(("alpha.md", 40.0),))
     for top in TOPS:
@@ -462,7 +462,7 @@ def test_per_source_priority_reaches_both_paths(corpus):
 
 def test_priority_actually_moves_the_ranking(corpus):
     """A knob that changes nothing observable is not a knob."""
-    from fux.query.rank import Weighting
+    from foxx.query.rank import Weighting
 
     default = [r.id for r in scan.ask(corpus, "alpha", top=3, scoring=scoring())]
     demoted = [
@@ -474,7 +474,7 @@ def test_priority_actually_moves_the_ranking(corpus):
 
 def test_longest_matching_priority_entry_wins(corpus):
     """Order-independent resolution — the source lists are loader-sorted."""
-    from fux.query.rank import Weighting
+    from foxx.query.rank import Weighting
 
     w = Weighting(priority=(("a/b/c/", 4.0), ("a/b/", 3.0), ("a/", 2.0)))
     assert w.priority_for("a/b/c/deep.md") == 4.0
@@ -485,7 +485,7 @@ def test_longest_matching_priority_entry_wins(corpus):
 
 def test_a_priority_entry_is_a_directory_not_a_string_prefix(corpus):
     """W-253: `docs` scales `docs/x.md` and `docs`, never `docs-old/x.md`."""
-    from fux.query.rank import Weighting
+    from foxx.query.rank import Weighting
 
     w = Weighting(priority=(("docs", 4.0),))
     assert w.priority_for("docs") == 4.0
@@ -496,7 +496,7 @@ def test_a_priority_entry_is_a_directory_not_a_string_prefix(corpus):
 
 def test_priority_raises_the_bound_ceiling_but_a_demotion_does_not_lower_it(corpus):
     """`1.0` is always attainable, because an unlisted document is never scaled."""
-    from fux.query.rank import Weighting
+    from foxx.query.rank import Weighting
 
     assert Weighting(priority=(("docs/", 4.0),)).maximum == 4.0
     assert Weighting(priority=(("docs/", 0.25),)).maximum == 1.0
@@ -504,6 +504,6 @@ def test_priority_raises_the_bound_ceiling_but_a_demotion_does_not_lower_it(corp
 
 
 def test_the_template_tune_is_what_no_tune_reads(corpus):
-    """`--no-tune` and a fresh `fux setup` rank alike: both read the template."""
+    """`--no-tune` and a fresh `foxx setup` rank alike: both read the template."""
     (corpus / TUNE_NAME).write_text(template_text(), encoding="utf-8")
     assert load(corpus, enabled=True) == load(corpus, enabled=False)

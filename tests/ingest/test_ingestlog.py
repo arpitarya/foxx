@@ -34,20 +34,20 @@ import stat
 
 import pytest
 
-from fux.acquire import ingestlog as provenance
-from fux.ingest.run import run
+from foxx.acquire import ingestlog as provenance
+from foxx.ingest.run import run
 from l12_fixtures import write_config, write_dirs, write_urls
 
 
 def _write_fetcher(root, text, name="mw.py", encoding="utf-8"):
     """Write a fixture fetcher where the resolver looks for it.
 
-    ⚠ **`.fux/fetchers/` is the only place now.** Until 2026-09-20 a fixture
+    ⚠ **`.foxx/fetchers/` is the only place now.** Until 2026-09-20 a fixture
     could put a fetcher anywhere and point `[sources.url] fetcher` at it; that
     key is deleted (W-199 D2) and the directory is fixed, so the fixture creates
-    it rather than relying on `fux setup` having run.
+    it rather than relying on `foxx setup` having run.
     """
-    path = root / ".fux" / "fetchers" / name
+    path = root / ".foxx" / "fetchers" / name
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
     return path
@@ -66,14 +66,14 @@ def _repo(tmp_path, *, urls=(), files=None):
     if urls:
         toml += '[sources.url]\nmax_parallel = 4\n'
         _write_fetcher(tmp_path, FETCHER)
-    (tmp_path / "fux.toml").write_text(toml, encoding="utf-8")
-    fux = tmp_path / ".fux"
-    (fux / "sources").mkdir(parents=True, exist_ok=True)
-    write_dirs(fux.parent, "docs\n")
-    write_urls(fux.parent, "".join(f"{u}\n" for u in urls))
+    (tmp_path / "foxx.toml").write_text(toml, encoding="utf-8")
+    foxx = tmp_path / ".foxx"
+    (foxx / "sources").mkdir(parents=True, exist_ok=True)
+    write_dirs(foxx.parent, "docs\n")
+    write_urls(foxx.parent, "".join(f"{u}\n" for u in urls))
     # SR-PII decision 17: every verb refuses without this file.
-    (config_file(fux.parent, "pii")).write_text("", encoding="utf-8")
-    write_config((fux).parent)
+    (config_file(foxx.parent, "pii")).write_text("", encoding="utf-8")
+    write_config((foxx).parent)
     for rel, text in files.items():
         path = tmp_path / rel
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -102,7 +102,7 @@ def test_one_row_per_document_naming_its_decoder(tmp_path):
     assert rows["file:docs/a.md"]["decoder"] == provenance.PROSE
     # A packaged decoder's digest is the string `decoderdigest` already mints:
     # the declared distribution, then the module (SR-PLUGINS P12).
-    assert rows["file:docs/t.csv"]["decoder"].startswith("pkg:fux-decoder-sheet@")
+    assert rows["file:docs/t.csv"]["decoder"].startswith("pkg:foxx-decoder-sheet@")
     assert "/csv@" in rows["file:docs/t.csv"]["decoder"]
 
 
@@ -243,20 +243,20 @@ def test_the_ledger_is_under_the_derived_directory(tmp_path):
     """A consumer decoder's sha differs between two machines, so a committed
     field would state a fact true on one of them — the argument that kept the
     blob sha off the record (SR-ACQUIRED). `.gitignore` already covers
-    `.fux/runtime/`, which is why no new ignore line was needed."""
+    `.foxx/runtime/`, which is why no new ignore line was needed."""
     root = _repo(tmp_path)
     run(root, refresh_urls=False, full=False)
     rel = provenance.path_for(root).relative_to(root).as_posix()
-    assert rel == ".fux/runtime/ingest-log.jsonl"
+    assert rel == ".foxx/runtime/ingest-log.jsonl"
 
 
 def test_the_ledger_is_not_the_answer_journal(tmp_path):
     """🔴 **The defect W-200's spec had, pinned so it cannot come back.**
 
-    The spec named `.fux/runtime/ingest-log.jsonl`, which is already
-    `fux.query.provenance`'s **answer journal** — an L9 use record written only
+    The spec named `.foxx/runtime/ingest-log.jsonl`, which is already
+    `foxx.query.provenance`'s **answer journal** — an L9 use record written only
     under explicit consent (W-147: the flag *and* the output-TOML key). Writing
-    this ledger there would have made **every `fux ingest` create a file that
+    this ledger there would have made **every `foxx ingest` create a file that
     is supposed to require consent**.
 
     Caught by `tests_e2e/test_verbs.py::test_both_journal_consent_surfaces_
@@ -264,12 +264,12 @@ def test_the_ledger_is_not_the_answer_journal(tmp_path):
     of any kind"*. Asserted here too, because the e2e test is about consent and
     would not explain why the path moved.
     """
-    from fux.query.provenance import JOURNAL_NAME
+    from foxx.query.provenance import JOURNAL_NAME
 
     root = _repo(tmp_path)
     run(root, refresh_urls=False, full=False)
     assert provenance.path_for(root).name != JOURNAL_NAME
-    assert not (root / ".fux" / "runtime" / JOURNAL_NAME).exists()
+    assert not (root / ".foxx" / "runtime" / JOURNAL_NAME).exists()
 
 
 # --- URL rows --------------------------------------------------------------
@@ -293,8 +293,8 @@ def test_a_skipped_url_gets_a_row_saying_why(tmp_path):
     the ledger is most often opened for, and `docs.jsonl` can never answer it —
     a skipped document has no record to appear in.
 
-    ⚠ **A URL, not a file, and the choice is not arbitrary.** A file fux cannot
-    read is usually a file fux was never asked to read: `.pdf` is outside the
+    ⚠ **A URL, not a file, and the choice is not arbitrary.** A file foxx cannot
+    read is usually a file foxx was never asked to read: `.pdf` is outside the
     default `include` globs, so it is *not a document* rather than *a skipped
     one*, and no row is right for it. A URL is listed explicitly, so a fetch
     that fails is always a skip.
@@ -323,9 +323,9 @@ def test_a_skipped_url_gets_a_row_saying_why(tmp_path):
         (provenance.UNKNOWN, {".csv": "csv@sha:bbbb"}, 0),  # predates the ledger
         ("gone@sha:aaaa", {".csv": "csv@sha:bbbb"}, 0),  # decoder no longer bound
         # W-289 ruling 1: a lockstep package bump alone is not stale...
-        ("pkg:fux-decoder-sheet@4.1.0/csv@2", {".csv": "pkg:fux-decoder-sheet@4.2.0/csv@2"}, 0),
+        ("pkg:foxx-decoder-sheet@4.1.0/csv@2", {".csv": "pkg:foxx-decoder-sheet@4.2.0/csv@2"}, 0),
         # ...a moved module VERSION still is.
-        ("pkg:fux-decoder-sheet@4.1.0/csv@2", {".csv": "pkg:fux-decoder-sheet@4.2.0/csv@3"}, 1),
+        ("pkg:foxx-decoder-sheet@4.1.0/csv@2", {".csv": "pkg:foxx-decoder-sheet@4.2.0/csv@3"}, 1),
     ],
 )
 def test_stale_decoder_count_only_counts_what_a_full_ingest_would_fix(

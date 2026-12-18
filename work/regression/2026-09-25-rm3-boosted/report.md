@@ -22,14 +22,14 @@ Below, *changed* means **the ranking moved**, never that it *improved*.
 |---|---|
 | sequence | re-registration `d1eeaae3` → build `0ff3078c` → capture, 2026-09-25 10:17–10:20 |
 | index | 🔴 **the frozen `17fe414e…` index, copied from the 2026-09-23 arm copies** (see §2) |
-| arm copies | `~/my_programs/fux-lab/arms/runs/rm3b-<w>/rung-01000`. Each `.fux/index` is `diff -r` identical to the source, and each `tune.toml` differs from the committed one only in the `rm3_weight` line (`anchor = 0.0`, `ask_boost = true`) |
+| arm copies | `~/my_programs/foxx-lab/arms/runs/rm3b-<w>/rung-01000`. Each `.foxx/index` is `diff -r` identical to the source, and each `tune.toml` differs from the committed one only in the `rm3_weight` line (`anchor = 0.0`, `ask_boost = true`) |
 | engine re-ingest check | a throwaway copy re-ingested at `0ff3078c` wrote **0 shards**, and its index is byte-identical |
 | harness | `golden_run.py --sets 2-u --engine-commit 0ff3078c`, unchanged from 2026-09-23 |
 | questions | 125 per arm; the funnel gates were captured on all 125 in every arm |
 
 ## 2 · ⚠ `rung-01000` moved since 2026-09-23, and this run did not follow it
 
-`fux-lab/corpora/golden/rung-01000` was **rebuilt at 12:05 UTC on 2026-09-23**
+`foxx-lab/corpora/golden/rung-01000` was **rebuilt at 12:05 UTC on 2026-09-23**
 ("index rung-01000 (42 seed documents)", the ladder-seed-36 rebuild), after the
 first RM3 arms were copied. Its index is no longer the `17fe414e…` index the
 pre-registration freezes.
@@ -66,9 +66,9 @@ is a prediction, not a figure this report claims.
 ## 4 · Reproduce
 
 ```bash
-# each arm: cp -a ~/my_programs/fux-lab/arms/runs/rm3-0.0/rung-01000, set rm3_weight = <w>, then
+# each arm: cp -a ~/my_programs/foxx-lab/arms/runs/rm3-0.0/rung-01000, set rm3_weight = <w>, then
 python3 tools/quality-controls/golden_run.py --rung rung-01000 \
-    --tree ~/my_programs/fux-lab/arms/runs/rm3b-<w>/rung-01000 \
+    --tree ~/my_programs/foxx-lab/arms/runs/rm3b-<w>/rung-01000 \
     --evidence work/regression/2026-09-25-rm3-boosted/evidence/rm3b-<w>/rung-01000 \
     --sets 2-u --arm rm3b-<w> --engine-commit 0ff3078c
 python3 work/regression/2026-09-25-rm3-boosted/evidence/describe.py

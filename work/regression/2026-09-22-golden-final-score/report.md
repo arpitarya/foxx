@@ -33,8 +33,8 @@ blind arm in this benchmark and there will not be one for this generation.**
 
 | run | arm | hand-offs | rows |
 |---|---|---:|---:|
-| [`2026-09-21-golden-three-engines`](../2026-09-21-golden-three-engines/report.md) | `v1` (`fux 1.0.0`) | 24 | 2 992 |
-| the same | `v2` (`fux 2.0.1`) | 24 | 2 992 |
+| [`2026-09-21-golden-three-engines`](../2026-09-21-golden-three-engines/report.md) | `v1` (`foxx 1.0.0`) | 24 | 2 992 |
+| the same | `v2` (`foxx 2.0.1`) | 24 | 2 992 |
 | the same | `null-a`, `null-b` | 6 | 748 |
 | [`2026-09-21-golden-ladder-outputs-set-3`](../2026-09-21-golden-ladder-outputs-set-3/report.md) | **`HEAD`** (`7a88a165`) | 24 | 2 992 |
 | [`2026-09-20-golden-ladder-outputs`](../2026-09-20-golden-ladder-outputs/report.md) | `HEAD-pre-set3` (`538f3497`) | 16 | 1 992 |

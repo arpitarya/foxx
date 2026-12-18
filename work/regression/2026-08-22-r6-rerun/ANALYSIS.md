@@ -54,9 +54,9 @@ the `1-disjoint` line; it says `unjudged`.
 ### 3. The exclusion list needs re-reading now that W-66 shipped
 
 Both pre-registrations exclude *"concurrent **processes**. One writer at a time
-is assumed; the prediction is about branches, not about two `fux ingest` runs
-racing."* That exclusion was written on 2026-08-20, when nothing in fux could
-start a second `fux ingest`. **W-66 Phase 2 shipped a background runner on
+is assumed; the prediction is about branches, not about two `foxx ingest` runs
+racing."* That exclusion was written on 2026-08-20, when nothing in foxx could
+start a second `foxx ingest`. **W-66 Phase 2 shipped a background runner on
 2026-08-22**, so two concurrent ingest processes are now a thing the product
 itself can cause.
 

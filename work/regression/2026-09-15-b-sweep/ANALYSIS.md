@@ -80,7 +80,7 @@ ambiguous about what to do next, which is the same destination.
 
 - **The fork in §4.**
 - **A control with regression headroom.** Nothing in the current corpus can fail.
-- ⚠ **`fux-lab/corpora/w144-graded` is stale** — three of five families and a
-  `fux.toml` the engine refuses. **Regenerated into scratch for this run**, and
+- ⚠ **`foxx-lab/corpora/w144-graded` is stale** — three of five families and a
+  `foxx.toml` the engine refuses. **Regenerated into scratch for this run**, and
   the lab copy is left as it was. It is the same class as W-186 in a second
   corpus family, and **nothing detects it there either**.

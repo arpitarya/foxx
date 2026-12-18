@@ -29,7 +29,7 @@ Seven wins, zero losses, and none of the 41 baseline rank-1 hits lost anywhere.
   **in one change** — the `tune.toml [bm25f] anchor` default, SR-TUNE,
   SR-RANKING and SR-INGEST amended together, the L3 byte-identity check, byte
   equality on all four surfaces, and a CHANGELOG line on the upgrade divergence
-  (a repo that ran `fux setup` keeps `0.0`; a fresh clone gets `1.0`).
+  (a repo that ran `foxx setup` keeps `0.0`; a fresh clone gets `1.0`).
 - 🔴 **Reopen-trigger:** any later run in which the hub **takes rank 1 on a
   question it misses** reopens step 1. That is the failure clause 3 exists for;
   a climb within 2–10 below the right document is not.

@@ -1,6 +1,6 @@
 ---
 type: Report
-description: "W-267 - the unchanged delta ingest at fux-lab rung-10000 (gen 4, scratch copy) re-timed on the fixed engine, three interleaved repeats, identical root sha. N (delta non-extract) = 4.902 s median, 4.894-4.908 s on all three: under the frozen 5 s bar with no straddle. Full 9.44 s, full/delta 1.92x. redact is 0.96 s. The rule's first branch: B-002 may close, and that is Arpit's ruling."
+description: "W-267 - the unchanged delta ingest at foxx-lab rung-10000 (gen 4, scratch copy) re-timed on the fixed engine, three interleaved repeats, identical root sha. N (delta non-extract) = 4.902 s median, 4.894-4.908 s on all three: under the frozen 5 s bar with no straddle. Full 9.44 s, full/delta 1.92x. redact is 0.96 s. The rule's first branch: B-002 may close, and that is Arpit's ruling."
 run: 2026-10-09-ingest-split-remeasure
 item: W-267
 classification: informed
@@ -17,13 +17,13 @@ and `arm`.
 
 ## Setup, as pre-registered ([`evidence/setup.txt`](evidence/setup.txt))
 
-- Engine `0fec04d1` (3.0.0-alpha.11 + this session's commits). `src/fux/ingest/`,
-  `src/fux/store/` and the instrument are **byte-equal to the freeze commit**
+- Engine `0fec04d1` (3.0.0-alpha.11 + this session's commits). `src/foxx/ingest/`,
+  `src/foxx/store/` and the instrument are **byte-equal to the freeze commit**
   (`git diff d8113b7f HEAD` on those paths is empty).
 - Lab `ed46bfef`; rung-10000 (**generation 4**) HEAD `99fe0b4d`.
   `rungs.verify` → `[]` before the copy **and on the copy after its re-ingest**.
-  `fux ingest --full` in the copy wrote **0 shards**, so this engine reproduces
-  the rung's committed index byte for byte. The lab tree was untouched (`?? fux.toml`
+  `foxx ingest --full` in the copy wrote **0 shards**, so this engine reproduces
+  the rung's committed index byte for byte. The lab tree was untouched (`?? foxx.toml`
   only, as before).
 - Machine: macOS, 10 cores, Python 3.14.3. Load average **2.00–2.15**
   throughout, under half the core count (5), so no repeat was re-taken. No other

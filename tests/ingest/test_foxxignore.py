@@ -1,0 +1,314 @@
+"""`.foxx/.foxxignore` — the grammar, the precedence, and exclusion's one home.
+
+SR-FOXXIGNORE. Three properties carry the record, and each has its own block
+below:
+
+1. **The grammar is git's**, including the two rules people get wrong —
+   *any* `/` anchors, and a file under an ignored directory cannot be
+   re-included.
+2. **It outranks the type allowlist in both directions.** An ignore beats an
+   allow; an explicit `!` beats a *dis*allow. The second half is the one that
+   changed a decided SR, so it is pinned here rather than left to the walk.
+3. **Exclusion has one home** (W-294). The duplicate warning between `dirs`
+   and `.foxxignore` is deleted with the `!` line it warned about: the source
+   manifest refuses `!`, so a pattern can no longer be stated in two files.
+"""
+
+from __future__ import annotations
+
+import pytest
+
+from foxx.errors import FoxxError
+from foxx.acquire import foxxignore
+from foxx.acquire.sourcesfile import source_paths
+from l12_fixtures import write_dirs
+from foxx.acquire.gitdir import read_types, walk_sources
+
+
+# -- the grammar -----------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "pattern,path,ignored",
+    [
+        # a bare name matches at any depth, either as a file or a directory
+        ("build", "build", True),
+        ("build", "a/b/build", True),
+        ("node_modules", "x/node_modules/pkg/a.md", True),
+        # a trailing slash means a DIRECTORY, and a file of that name survives
+        ("build/", "build/x.md", True),
+        ("build/", "a/build/x.md", True),
+        ("build/", "build", False),
+        # a leading slash anchors at the repo root
+        ("/notes.md", "notes.md", True),
+        ("/notes.md", "docs/notes.md", False),
+        # ...and so does ANY other slash. This is the rule people get wrong.
+        ("docs/build", "docs/build", True),
+        ("docs/build", "a/docs/build", False),
+        # `*` never crosses a slash; `**` is the explicit any-depth form
+        ("*.log", "a/b/c.log", True),
+        ("docs/*.md", "docs/deep/a.md", False),
+        ("work/**/evidence", "work/a/b/evidence", True),
+        ("work/**/evidence", "work/evidence", True),  # `**` matches zero dirs
+        # character classes, negated ones included
+        ("[0-9][0-9]-draft.md", "12-draft.md", True),
+        ("[0-9][0-9]-draft.md", "ab-draft.md", False),
+        ("[!0-9].md", "a.md", True),
+        ("[!0-9].md", "1.md", False),
+    ],
+)
+def test_git_glob_semantics(pattern, path, ignored):
+    assert foxxignore.parse(pattern + "\n").decide(path, is_dir=False, hand_only=False).ignored is ignored
+
+
+def test_last_match_wins_which_makes_order_semantic_here_and_nowhere_else():
+    """Every other list foxx reads is loader-sorted. This one is not, on purpose."""
+    assert foxxignore.parse("*.log\n!keep.log\n").decide("keep.log", is_dir=False, hand_only=False).ignored is False
+    assert foxxignore.parse("!keep.log\n*.log\n").decide("keep.log", is_dir=False, hand_only=False).ignored is True
+
+
+def test_a_file_under_an_ignored_directory_cannot_be_re_included():
+    """Git's rule, and the reason `.foxx/**` + `!.foxx/decoders/*.py` disappoints."""
+    ignores = foxxignore.parse("build/\n!build/keep.md\n")
+    assert ignores.decide("build/keep.md", is_dir=False, hand_only=False).ignored is True
+
+
+def test_a_trailing_comment_after_whitespace_is_a_comment():
+    """The one deliberate divergence from git, and it is the useful direction.
+
+    Git reads `*.log   # noisy` as a literal pattern that matches nothing.
+    """
+    ignores = foxxignore.parse("*.log   # noisy\n")
+    assert ignores.decide("a.log", is_dir=False, hand_only=False).ignored is True
+    assert ignores.decide("a.log   # noisy", is_dir=False, hand_only=False).ignored is False
+
+
+def test_a_full_line_comment_and_a_blank_line_are_not_rules():
+    assert foxxignore.parse("# nothing here\n\n   \n").rules == ()
+
+
+def test_an_absent_file_ignores_nothing(tmp_path):
+    """Empty is legal here, unlike `types`: this file only ever subtracts."""
+    ignores = foxxignore.read(tmp_path)
+    assert not ignores
+    assert ignores.decide("anything/at/all.md", is_dir=False, hand_only=False).rule is None
+
+
+def test_a_bare_bang_is_a_loud_error():
+    with pytest.raises(FoxxError, match="no pattern after it"):
+        foxxignore.parse("!\n")
+
+
+def test_an_unmentioned_path_has_no_opinion_rather_than_a_re_include():
+    """The distinction the allowlist override rests on.
+
+    If "not ignored" and "explicitly re-included" were one state, an empty
+    `.foxxignore` would index every file in the tree.
+    """
+    verdict = foxxignore.parse("*.log\n").decide("src/app.py", is_dir=False, hand_only=False)
+    assert verdict.ignored is False
+    assert verdict.reincluded is False
+
+
+# -- precedence over the source lists --------------------------------------
+
+
+def _corpus(tmp_path, *, types='include = ["*.md"]\n', dirs="docs\nsrc\n", ignore=None):
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "src").mkdir()
+    (tmp_path / "docs/a.md").write_text("# A\n\nprose\n")
+    (tmp_path / "docs/notes.log").write_text("log line\n")
+    (tmp_path / "docs/empty.md").write_text("")
+    (tmp_path / "src/app.py").write_text("print('x')\n")
+    (tmp_path / ".foxx/config").mkdir(parents=True)
+    write_dirs(tmp_path, dirs)
+    (tmp_path / ".foxx/config/formats.toml").write_text(types)
+    if ignore is not None:
+        (tmp_path / ".foxx/.foxxignore").write_text(ignore)
+    return tmp_path
+
+
+def _walk(root):
+    files, skipped = walk_sources(
+        root,
+        source_paths(root, ".foxx/sources.yaml"),
+        types=read_types(root, ".foxx/config/formats.toml"),
+        ignores=foxxignore.read(root),
+    )
+    return [f.rel_path for f in files], {s.rel_path: s.reason for s in skipped}
+
+
+def test_a_repo_with_no_foxxignore_walks_exactly_as_it_did_before(tmp_path):
+    indexed, skipped = _walk(_corpus(tmp_path))
+    assert indexed == ["docs/a.md"]
+    assert skipped["docs/notes.log"] == "not an indexed file type"
+    assert skipped["src/app.py"] == "not an indexed file type"
+
+
+def test_an_ignore_beats_the_type_allowlist(tmp_path):
+    indexed, skipped = _walk(_corpus(tmp_path, ignore="docs/a.md\n"))
+    assert indexed == []
+    assert "ignored by .foxx/.foxxignore:1" in skipped["docs/a.md"]
+
+
+def test_an_explicit_re_include_beats_the_type_allowlist(tmp_path):
+    """SR-FOXXIGNORE decision 4's sharp half, and the one that moved SR-TYPES.
+
+    `.py` is in no allowlist and has no decoder. A `!` line indexes it anyway,
+    as raw bytes — visible in one committed file, and only ever because someone
+    wrote that line.
+    """
+    indexed, _ = _walk(_corpus(tmp_path, ignore="!*.py\n"))
+    assert "src/app.py" in indexed
+
+
+def test_a_re_included_file_is_still_skipped_when_there_is_nothing_to_read(tmp_path):
+    """The content skips are not overridable, because overriding them buys nothing."""
+    indexed, skipped = _walk(_corpus(tmp_path, ignore="!*.md\n"))
+    assert "docs/empty.md" not in indexed
+    assert skipped["docs/empty.md"] == "empty"
+
+
+def test_the_skip_reason_names_the_file_the_line_and_the_pattern(tmp_path):
+    """`--list-skipped` has to answer *why*, not just *which*."""
+    _, skipped = _walk(_corpus(tmp_path, ignore="# a header\n*.log\n"))
+    assert skipped["docs/notes.log"] == (
+        "ignored by .foxx/.foxxignore:2 `*.log` (docs/notes.log)"
+    )
+
+
+def test_an_ignored_directory_names_the_directory_not_the_file(tmp_path):
+    root = _corpus(tmp_path, ignore="docs/\n")
+    _, skipped = _walk(root)
+    assert skipped["docs/a.md"].endswith("`docs/` (docs)")
+
+
+def test_every_printed_reason_is_ascii(tmp_path):
+    """These reach a Windows console (`tests/test_windows_console_safe.py`'s rule)."""
+    _, skipped = _walk(_corpus(tmp_path, ignore="*.log\ndocs/\n"))
+    for reason in skipped.values():
+        reason.encode("ascii")
+
+
+# -- exclusion's one home (W-294) -----------------------------------------
+
+
+def test_the_duplicate_warning_is_gone_with_the_line_it_warned_about():
+    """SR-FOXXIGNORE's `!`-collision consequence ("accepted, not mitigated") is
+    closed, not muted: the function is deleted rather than left always-empty."""
+    assert not hasattr(foxxignore, "duplicate_warnings")
+
+
+def test_a_bang_entry_in_the_manifest_is_refused_naming_foxxignore():
+    """`!docs/gen` used to subtract in `dirs` and re-include here — same
+    characters, opposite statements. The manifest now refuses it outright, so
+    `!` has exactly one meaning in `.foxx/`."""
+    from foxx.acquire import sourcesfile
+
+    with pytest.raises(FoxxError, match=r"\.foxx/\.foxxignore"):
+        sourcesfile.parse("paths:\n  include:\n    - docs\n    - '!docs/gen'\n", origin="s")
+
+
+# -- W-93: the foxx-written blocks ------------------------------------------
+
+BLOCKED = """\
+# >>> foxx: not indexed >>>
+# blurb
+a/b.py    # not an indexed file type
+# <<< foxx: not indexed <<<
+
+# >>> foxx: skipped >>>
+c/d.md    # binary
+# <<< foxx: skipped <<<
+
+*.log
+!keep.log
+"""
+
+
+def test_a_block_line_is_a_literal_path_not_a_pattern():
+    """`*` and `[` in a filename are characters, not globs.
+
+    foxx only ever writes exact repo-relative paths into a block, so translating
+    them as globs would be inventing a meaning nothing put there.
+    """
+    ignores = foxxignore.parse(BLOCKED)
+    assert set(ignores.generated) == {"a/b.py", "c/d.md"}
+    assert [r.raw for r in ignores.rules] == ["*.log", "!keep.log"]
+
+
+def test_the_block_a_line_sits_in_is_its_class():
+    ignores = foxxignore.parse(BLOCKED)
+    assert ignores.generated["a/b.py"].block == foxxignore.BLOCK_NOT_INDEXED
+    assert ignores.generated["c/d.md"].block == foxxignore.BLOCK_SKIPPED
+
+
+def test_a_generated_verdict_reports_the_reason_that_put_it_there():
+    """Not *"ignored by .foxxignore:3"*.
+
+    A block line is foxx's own record of a verdict it already reached. Reporting
+    the line as the reason would make the second run's answer *"because the
+    first run said so"*, and the real reason would be lost after one ingest.
+    """
+    assert foxxignore.parse(BLOCKED).decide("a/b.py", is_dir=False, hand_only=False).reason() == "not an indexed file type"
+
+
+def test_anything_you_write_outranks_anything_foxx_generated():
+    text = BLOCKED + "!a/b.py\n"
+    assert foxxignore.parse(text).decide("a/b.py", is_dir=False, hand_only=False).reincluded
+
+
+def test_hand_only_asks_what_the_file_would_say_with_the_blocks_deleted():
+    ignores = foxxignore.parse(BLOCKED)
+    assert ignores.decide("a/b.py", is_dir=False, hand_only=False).ignored
+    assert not ignores.decide("a/b.py", hand_only=True, is_dir=False).ignored
+    assert ignores.decide("x/y.log", hand_only=True, is_dir=False).ignored
+
+
+def test_an_unclosed_block_swallows_the_rest_of_the_file():
+    """`parse` and `_without_blocks` must agree, or a hand-written line could be
+    read as a rule and then deleted as block content.
+    """
+    text = "# >>> foxx: skipped >>>\na/b.md   # empty\n*.log\n"
+    ignores = foxxignore.parse(text)
+    assert ignores.rules == ()
+    assert set(ignores.generated) == {"a/b.md", "*.log"}
+
+
+def test_write_blocks_leaves_everything_outside_them_alone(tmp_path):
+    target = tmp_path / foxxignore.IGNORE_FILE
+    target.parent.mkdir(parents=True)
+    target.write_text("# my header\n\n*.log\n!keep.log\n", encoding="utf-8")
+    foxxignore.write_blocks(tmp_path, not_indexed=[("a/b.py", "why")], skipped=[])
+    text = target.read_text(encoding="utf-8")
+    assert text.endswith("# my header\n\n*.log\n!keep.log\n")
+    assert text.index("# >>> foxx") < text.index("!keep.log")
+
+
+def test_write_blocks_is_idempotent_and_sorted(tmp_path):
+    pairs = [("b.py", "why"), ("a.py", "why")]
+    foxxignore.write_blocks(tmp_path, not_indexed=pairs, skipped=[])
+    once = (tmp_path / foxxignore.IGNORE_FILE).read_text(encoding="utf-8")
+    foxxignore.write_blocks(tmp_path, not_indexed=list(reversed(pairs)), skipped=[])
+    assert (tmp_path / foxxignore.IGNORE_FILE).read_text(encoding="utf-8") == once
+    assert once.index("a.py") < once.index("b.py")
+
+
+def test_write_blocks_creates_nothing_when_there_is_nothing_to_record(tmp_path):
+    foxxignore.write_blocks(tmp_path, not_indexed=[], skipped=[])
+    assert not (tmp_path / foxxignore.IGNORE_FILE).exists()
+
+
+def test_write_blocks_does_not_touch_an_unchanged_file(tmp_path):
+    foxxignore.write_blocks(tmp_path, not_indexed=[("a.py", "why")], skipped=[])
+    target = tmp_path / foxxignore.IGNORE_FILE
+    before = target.stat().st_mtime_ns
+    foxxignore.write_blocks(tmp_path, not_indexed=[("a.py", "why")], skipped=[])
+    assert target.stat().st_mtime_ns == before, "an unchanged run must leave `git status` quiet"
+
+
+def test_generated_lines_stay_out_of_the_hand_patterns(tmp_path):
+    """There can be hundreds of them, and `foxx setup`'s conversion asks
+    `patterns()` whether a moved `!` line is already excluded — a block line is
+    an exact path nobody wrote, never the pattern being moved."""
+    assert foxxignore.parse(BLOCKED).patterns().keys() == {"*.log"}

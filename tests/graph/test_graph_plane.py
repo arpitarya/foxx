@@ -1,4 +1,4 @@
-"""The derived graph plane — built by `fux build`, refused when stale."""
+"""The derived graph plane — built by `foxx build`, refused when stale."""
 
 from __future__ import annotations
 
@@ -6,11 +6,11 @@ import json
 
 import pytest
 
-from fux.derive import build
-from fux.derive import format as fmt
-from fux.errors import FuxError
-from fux.graph import plane as plane_mod
-from fux.store import term_hash, write_index
+from foxx.derive import build
+from foxx.derive import format as fmt
+from foxx.errors import FoxxError
+from foxx.graph import plane as plane_mod
+from foxx.store import term_hash, write_index
 from l12_fixtures import write_config
 
 
@@ -75,7 +75,7 @@ def test_the_plane_is_written_lf_only_regardless_of_host_os(corpus):
 
 
 def test_a_missing_plane_names_the_command_that_creates_it(tmp_path):
-    with pytest.raises(FuxError, match="fux build"):
+    with pytest.raises(FoxxError, match="foxx build"):
         plane_mod.load(tmp_path)
 
 
@@ -83,9 +83,9 @@ def test_a_schema_mismatch_is_refused_rather_than_misread(corpus):
     """The derived plane is disposable, so an old shape rebuilds — never guesses."""
     path = fmt.runtime_dir(corpus) / plane_mod.GRAPH_NAME
     payload = json.loads(path.read_text())
-    payload["schema"] = "fux.graph.v0"
+    payload["schema"] = "foxx.graph.v0"
     path.write_text(json.dumps(payload))
-    with pytest.raises(FuxError, match="fux build"):
+    with pytest.raises(FoxxError, match="foxx build"):
         plane_mod.load(corpus)
 
 
@@ -93,7 +93,7 @@ def test_a_stale_plane_is_refused_rather_than_answered_from(corpus):
     """🔴 **This module's docstring said *refused when stale* and nothing was.**
 
     W-140 row 5, fixed 2026-09-12. The schema check above catches a plane from
-    a different fux; it says nothing about one built before the last ingest —
+    a different foxx; it says nothing about one built before the last ingest —
     so `explain`, `graph` and `path` would answer from edges the committed
     records no longer carry, confidently, with no warning. **A graph verb's
     whole product is a relationship**, and one read out of a stale plane is
@@ -110,7 +110,7 @@ def test_a_stale_plane_is_refused_rather_than_answered_from(corpus):
         ],
     )
     write_config(corpus)
-    with pytest.raises(FuxError, match="stale"):
+    with pytest.raises(FoxxError, match="stale"):
         plane_mod.load(corpus)
     # ...and the remedy the message names actually works.
     build(corpus)

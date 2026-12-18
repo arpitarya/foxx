@@ -58,7 +58,7 @@ structural argument, not a statistical one, and it does not need N to be large.
 
 **The generalisation, which outlives this corpus:** *an intervention whose
 error profile is implausibly clean should be suspected of having seen the test,
-before it is believed.* Fux's own goldens discipline already says there is no
+before it is believed.* Foxx's own goldens discipline already says there is no
 `--update-goldens` flag because a golden regenerated from engine output is a
 screenshot with a test attached. **This is the same failure entering through
 the other door** — not the goldens fitted to the engine, but the corpus
@@ -78,7 +78,7 @@ prohibitions, and diff the two enrichments.
 **4.2 — The enrichment gate needs a blind-authorship rule, written down.**
 [ADR-ENRICH](../../../docs/adr/0040_enrich.md) governs how enrichment is
 generated and pinned and says nothing about who may have seen the evaluation.
-`fux enrich` cannot enforce this — the model is the author, and fux never calls
+`foxx enrich` cannot enforce this — the model is the author, and foxx never calls
 one — so it is a **measurement-protocol rule** and belongs with
 [ADR-RS](../../../docs/adr/0036_predictions.md), beside the
 threshold-never-moves rule it is a sibling of.
@@ -92,7 +92,7 @@ where enrichment should pay, and **the design point is 10 000 documents** —
 which this corpus is three orders of magnitude below. Nothing here licenses a
 claim about enrichment at the design point, in either direction.
 
-*Repro:* the same three arms against a fux-lab environment at 10 000
+*Repro:* the same three arms against a foxx-lab environment at 10 000
 documents, which needs a golden set that does not exist.
 
 ## 5 · What is NOT concluded here

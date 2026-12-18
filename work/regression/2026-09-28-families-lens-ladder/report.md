@@ -10,7 +10,7 @@ filed: 2026-09-28
 # REPORT — the `families` lens on the golden ladder
 
 **A surface capture.** No arms, no questions, no threshold, no verdict. It
-records what `fux inspect --json` prints under `families` on two frozen golden
+records what `foxx inspect --json` prints under `families` on two frozen golden
 rungs, so that W-228 DoD 11 has a filed rung. **It does not move `misfit_floor`
 off PROVISIONAL.** The reason is below.
 
@@ -26,20 +26,20 @@ reaches it.
 
 | artifact | author | could reach |
 |---|---|---|
-| the lens (`src/fux/inspect/lenses.py`, SR-INSPECT d24) | the W-228 build session, 2026-09-28 | none |
-| [`evidence/inspect.toml`](evidence/inspect.toml) | the `fux setup` template, unmodified | none |
+| the lens (`src/foxx/inspect/lenses.py`, SR-INSPECT d24) | the W-228 build session, 2026-09-28 | none |
+| [`evidence/inspect.toml`](evidence/inspect.toml) | the `foxx setup` template, unmodified | none |
 | [`evidence/reproduce.sh`](evidence/reproduce.sh), this report, the analysis | this session | none |
 
 ## Setup
 
-- **Engine:** `fux 3.0.0-alpha.5`, a clean worktree at `a2ce3fc6`. The main tree
+- **Engine:** `foxx 3.0.0-alpha.5`, a clean worktree at `a2ce3fc6`. The main tree
   held another session's uncommitted W-225 change, so it was not used.
-- **Corpora:** `fux-lab/corpora/golden/rung-seed` and `rung-01000`, the
+- **Corpora:** `foxx-lab/corpora/golden/rung-seed` and `rung-01000`, the
   generation-3 ladder (the [2026-09-27 rebuild](../2026-09-27-ladder-gen3-rebuild/report.md)).
   Each was **copied to scratch**. The kept rungs were not modified.
 - **Two config gaps on the copies, both filled by the engine's own command.** The
-  rungs predate `.fux/inspect.toml` and several keys added since `80495b44`. The
-  template's `inspect.toml` was dropped in, and `fux doctor --fix` wrote the rest.
+  rungs predate `.foxx/inspect.toml` and several keys added since `80495b44`. The
+  template's `inspect.toml` was dropped in, and `foxx doctor --fix` wrote the rest.
   Nothing was re-ingested; `index_root_sha256` is the rung's own.
 - **Thresholds (template defaults):** `skeleton_jaccard = 0.60`,
   `core_share = 0.80`, `misfit_floor = 0.20` (provisional),
@@ -132,9 +132,9 @@ Evidence: [`families-rung-seed-after.json`](evidence/families-rung-seed-after.js
 ## Reproduce
 
 ```bash
-git worktree add --detach /tmp/fux-wt a2ce3fc6
-FUX_PY=$PWD/.venv/bin/python \
-  bash work/regression/2026-09-28-families-lens-ladder/evidence/reproduce.sh /tmp/fux-wt /tmp/fux-families
+git worktree add --detach /tmp/foxx-wt a2ce3fc6
+FOXX_PY=$PWD/.venv/bin/python \
+  bash work/regression/2026-09-28-families-lens-ladder/evidence/reproduce.sh /tmp/foxx-wt /tmp/foxx-families
 # rung-seed: reproduces
 # rung-01000: reproduces
 # with the lens change applied to the worktree, add `-after` as a third argument

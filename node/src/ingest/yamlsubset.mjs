@@ -1,4 +1,4 @@
-/** The fux YAML subset, read. Twin of `src/fux/acquire/yamlsubset.py`.
+/** The foxx YAML subset, read. Twin of `src/foxx/acquire/yamlsubset.py`.
  *
  * **Owned by [SR-SOURCES](../../../records/0116_sources.md)** (W-294). L2 rules
  * out a YAML package on either plane, so this is hand-rolled, as
@@ -16,7 +16,7 @@
  * or `010` into a boolean or a number. The refusal texts are
  * `constants.toml [yaml_subset]`, the table the Python reader formats.
  */
-import { FuxError } from "../errors.mjs";
+import { FoxxError } from "../errors.mjs";
 import { table } from "../config/constants.mjs";
 
 const TEXTS = table("yaml_subset");
@@ -47,7 +47,7 @@ export function message(name, origin, line, fill = {}) {
 }
 
 function fail(name, origin, line, fill = {}) {
-  return new FuxError(message(name, origin, line, fill));
+  return new FoxxError(message(name, origin, line, fill));
 }
 
 function isItem(content) {

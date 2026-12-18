@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import dataclasses
 
-from fux.query.fuse import K, fuse_results, rrf
+from foxx.query.fuse import K, fuse_results, rrf
 
 
 @dataclasses.dataclass(frozen=True)

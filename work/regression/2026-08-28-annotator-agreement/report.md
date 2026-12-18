@@ -29,7 +29,7 @@ second reader.
 - **`known_failure` text** — it *describes ranking behaviour* ("ranks 4, behind
   three documents that merely mention a freeze"), so it is score-derived and
   would leak the engine's results into a relevance judgment.
-- Any run report, per-query score, or the `fux` command itself. Both were told
+- Any run report, per-query score, or the `foxx` command itself. Both were told
   not to run it: *if you see which document the engine ranks first, your
   judgment bends toward agreeing with it.*
 - **Annotator 2 was additionally forbidden annotator 1's answers**, and told

@@ -14,7 +14,7 @@ committed index **22.6 %** smaller, and a full ingest **6.8x** faster. For a
 tool whose promise is *clone the repo, run the query, get the same answer*, the
 wheel number is the one that matters most: the download was **97 % model**.
 
-**What was given up, and it is not nothing.** Fux now has **no semantic lane at
+**What was given up, and it is not nothing.** Foxx now has **no semantic lane at
 all**, and no path to one that does not start by re-adding a dependency or a
 bundle. Every failure mode that needs meaning rather than vocabulary — a query
 whose words do not appear in the document that answers it — is now
@@ -44,28 +44,28 @@ faster and smaller, which it was.
 
 ## 3 · Three findings this change produced that nobody was looking for
 
-**3.1 — `fuxvec.py` had been dead for two days and no test noticed.**
+**3.1 — `foxxvec.py` had been dead for two days and no test noticed.**
 `doc_code`, `hamming`, `prefilter` and `CODE_BYTES` had **zero call sites** in
-`src/`; `quantize` was reached only by `_fuxvec_code()`, which nothing called.
+`src/`; `quantize` was reached only by `_foxxvec_code()`, which nothing called.
 It went dead when W-76 Phase 1 removed the document-level `code` field on
-2026-08-23. **`tests/embed/test_fuxvec.py` kept passing the whole time**, which
+2026-08-23. **`tests/embed/test_foxxvec.py` kept passing the whole time**, which
 is precisely why it was invisible: a tested module looks alive.
 
 *Improvement:* the repo has now deleted three orphaned modules in two days —
-`hybrid.py`, `fuse.py`, `fuxvec.py`. **Nothing detects the fourth.** A check
+`hybrid.py`, `fuse.py`, `foxxvec.py`. **Nothing detects the fourth.** A check
 that flags a `src/` module with no importer outside its own package and no
 caller outside its own tests would have caught all three the day they died.
 *Repro:* not built; filed as the one improvement this analysis actually asks for.
 
 **3.2 — deleting the files did not delete the package.**
-`git rm src/fux/embed/*` left the **directory**, and an empty directory is an
-importable namespace package in Python 3, so `import fux.embed` still succeeded
+`git rm src/foxx/embed/*` left the **directory**, and an empty directory is an
+importable namespace package in Python 3, so `import foxx.embed` still succeeded
 and the test asserting its absence failed. **A deletion that leaves an
 importable name behind is not a deletion.**
 *Repro:* `git rm src/pkg/sub/*.py && python -c "import pkg.sub"` — succeeds.
 
 **3.3 — the first differential check passed vacuously.**
-`.fux/tune.toml` still carried `[dense]`, so every `fux ask` errored, both sides
+`.foxx/tune.toml` still carried `[dense]`, so every `foxx ask` errored, both sides
 of the comparison returned the empty string, and **six queries reported
 IDENTICAL while proving nothing**. Caught only because the same command was run
 once more with `--explain` and printed the error.
@@ -91,7 +91,7 @@ untouched by any of this and is still standing.
 
 ## 5 · Owed
 
-- `.fux/tune.toml` in **fux-playground** still carries `[dense]` and will now
+- `.foxx/tune.toml` in **foxx-playground** still carries `[dense]` and will now
   error. It is a separate repository and this change cannot reach it.
 - The dead-module check in §3.1 is unbuilt.
 - ADR-RS decision 12's scope defect, found by this run being unable to report a

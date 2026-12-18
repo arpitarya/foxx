@@ -11,8 +11,8 @@ filed: 2026-10-04
 
 **Pre-registration:** [`PRE-REGISTRATION.md`](PRE-REGISTRATION.md), frozen at
 `a935d511`. **Script:** `tools/quality-controls/loopback_network.py`. Everything
-ran on 127.0.0.1 in temporary repositories, the shipped `.fux/fetchers/http.py`,
-real `fux` verbs as subprocesses of this tree. Python 3.14, macOS, 10 cores.
+ran on 127.0.0.1 in temporary repositories, the shipped `.foxx/fetchers/http.py`,
+real `foxx` verbs as subprocesses of this tree. Python 3.14, macOS, 10 cores.
 Load average before each scenario: **2.36-2.79** (under half the cores, so
 the timing bar was not under pressure). Engine values read from
 `constants.toml`: `rate_limit_retries = 3`, `rate_limit_backoff_s = 1.0`,
@@ -23,13 +23,13 @@ the timing bar was not under pressure). Engine values read from
 | id | observed |
 |---|---|
 | R1 | requests: flaky-1 3, flaky-2 3, always 4, ok 1 |
-| R2 | `fux ingest` exit 0; flaky-1, flaky-2, ok indexed; always not indexed (by record id) |
+| R2 | `foxx ingest` exit 0; flaky-1, flaky-2, ok indexed; always not indexed (by record id) |
 | R3 | backoff gaps on the server's own clock: flaky 1.01 s, 2.0-2.01 s; always 1.01, 2.01, 4.01 s - inside `[b*2^i, +1.5 s]` |
 | R4 | `url-state.json` `rate_limited["127.0.0.1:<port>"] == 8` (2+2+4) |
 | R5 | doctor's `url sources` row contains `rate-limited by 127.0.0.1:<port> x8` |
 
-The engine also printed `127.0.0.1:<port> rate-limited this run 8 times; fux
-backed off and retried ... fux will not change it for you`.
+The engine also printed `127.0.0.1:<port> rate-limited this run 8 times; foxx
+backed off and retried ... foxx will not change it for you`.
 
 ### Deviations (script only; no bar moved)
 
@@ -62,7 +62,7 @@ answer produced 3 journalled verdicts.
 | down-1 | `current` 48, `as-ingested` 12 (20 %) | equal | silent |
 | down-2 | `current` 48, `as-ingested` 24 (33 %) | equal | **warns** (`reopen condition`) |
 
-A1: 10 files retained in `.fux/acquired/`. A2: every verdict while up was
+A1: 10 files retained in `.foxx/acquired/`. A2: every verdict while up was
 `current`. A3: every verdict while down was `as-ingested`, none `unverified` or
 `stale`, each with `fetched_sha == indexed_sha` (match = true). A4/A5/A5-fires
 as in the table.

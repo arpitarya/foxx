@@ -59,7 +59,7 @@ Hashes checked on 2026-09-25, before this file was written:
 | | 2026-09-23 | **this run** |
 |---|---|---|
 | feedback documents | the top 10 of the **lexical** pass: `scan`/`accel` `ask`, un-expanded, before rerank, pin and graph tier | the top 10 **as `ask` would show them without RM3**: the same un-expanded window, then rerank, then pin, then the graph tier (Tier A), taking `FB_DOCS = 10` |
-| `P(q|d)` | the document's first-pass score, normalised over the ten | **unchanged in definition.** The boost reorders but keeps each document's lexical score ([`compose._boost`](../../../src/fux/query/compose.py)), so the score is the same number |
+| `P(q|d)` | the document's first-pass score, normalised over the ten | **unchanged in definition.** The boost reorders but keeps each document's lexical score ([`compose._boost`](../../../src/foxx/query/compose.py)), so the score is the same number |
 | when the tier is off (`ask_boost = false`) | the lexical top 10 | the same top 10, since the two lists are then identical by construction, and a test asserts it |
 
 **Why this and not another:** this is the reading the 2026-09-23 rationale

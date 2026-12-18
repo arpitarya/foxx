@@ -1,7 +1,7 @@
 ---
 type: Proposal
 title: Ingest under one second — 10 000 documents, any language
-description: "Arpit's ask (2026-10-10): `fux ingest` of 10 000 documents in under one second, with no language off the table. Finds where today's 4.9 s (no change) and ~12 s (full, end to end) go, and that pure Python can reach the no-change and small-change cases but not a full ingest. Proposes two shapes in order: A — an incremental ingest in today's Python (skip unchanged files by a git-style stat cache; carry per-document statistics, never text), then B — a Rust core behind PyO3 for the full ingest, parallel by shard and deterministic. Step 0 measures three unknowns on the Mac first."
+description: "Arpit's ask (2026-10-10): `foxx ingest` of 10 000 documents in under one second, with no language off the table. Finds where today's 4.9 s (no change) and ~12 s (full, end to end) go, and that pure Python can reach the no-change and small-change cases but not a full ingest. Proposes two shapes in order: A — an incremental ingest in today's Python (skip unchanged files by a git-style stat cache; carry per-document statistics, never text), then B — a Rust core behind PyO3 for the full ingest, parallel by shard and deterministic. Step 0 measures three unknowns on the Mac first."
 status: graduated
 timestamp: 2026-10-10T00:45:00+05:30
 ---
@@ -23,13 +23,13 @@ do some research and put a proposal."*
 ## Recommendation, first
 
 1. **Define the clock before anything else.** Three numbers, all wall clock of
-   the `fux ingest` **command** (interpreter start to exit, accelerator build
+   the `foxx ingest` **command** (interpreter start to exit, accelerator build
    included), rung-10000, Arpit's Mac, warm page cache:
    **G1** nothing changed · **G2** one file changed · **G3** full ingest from
    no index. Today the timed `ingest.run` alone is **4.90 s** (G1) and
    **9.44 s** (G3); the G3 command took **11.995 s**.
 2. **Step 0 — measure three unknowns on the Mac** (a spike, no product code):
-   Python start + `import fux` time; the accelerator build's time; the cost of
+   Python start + `import foxx` time; the accelerator build's time; the cost of
    opening and reading 10 000 small files, serial and parallel.
 3. **Shape A — incremental ingest, in today's Python.** Reaches **G1 and G2**
    without a new dependency. Probably G1 ≈ 0.1–0.3 s, G2 < 1 s *[inference]*.
@@ -61,7 +61,7 @@ Medians of three, `ingest.run` only, fresh process each, 10-core Mac, Python
 
 **Not in those numbers:** interpreter start-up and the accelerator build
 (`derive/_build.py`, called from `ingest/__init__.py` after `run()`), which
-**rebuilds `.fux/runtime/` in full every time**. The full command was 11.995 s,
+**rebuilds `.foxx/runtime/` in full every time**. The full command was 11.995 s,
 so about 2.5 s sits outside the timed run *[inference: subtraction, not a
 measured split]*.
 
@@ -78,7 +78,7 @@ resolving.
 Skip unchanged documents entirely, instead of making their work faster:
 
 1. **A stat cache, the way git's own index works.** Keep path, size, mtime,
-   ctime, inode per file in `.fux/runtime/`; a file whose stat matches is
+   ctime, inode per file in `.foxx/runtime/`; a file whose stat matches is
    unchanged and **is not read**. Git's *racily clean* rule applies verbatim: a
    file whose mtime is not older than the cache is re-hashed
    ([racy-git](https://git-scm.com/docs/racy-git)). Statting 10 000 files took
@@ -105,7 +105,7 @@ keeps that test green.
 
 **Proof obligation (L4):** an incremental ingest must be **byte-identical** to a
 full ingest of the same tree, on every committed and derived byte — a
-randomised edit-sequence test, the way `fux-merge-index` is tested.
+randomised edit-sequence test, the way `foxx-merge-index` is tested.
 
 **Cost:** no dependency, no packaging change, Python only. **Does not move
 G3.**
@@ -145,7 +145,7 @@ G3.**
   prose/yaml/eml, redaction (`RegexSet` + the Luhn/Verhoeff validators), the
   analyzer, term hashing, edges, record building and canonical JSON.
 - **Python keeps the CLI, config loading and the consumer extension points.**
-  `.fux/decoders/` stays readable Python (L10's contract): the Rust core calls
+  `.foxx/decoders/` stays readable Python (L10's contract): the Rust core calls
   back for those files only; those calls run one at a time under the GIL.
 - **Deterministic parallelism (L4):** sort documents by id before assigning
   anything; partition work by **shard** (256 is already the natural unit);
@@ -181,12 +181,12 @@ G3.**
   94 s on 4 threads, about 53 000 docs/s ([fulmicoton](https://fulmicoton.com/posts/behold-tantivy-part2/)).
   At that rate 10 000 documents is ~0.2 s *[inference: arithmetic, on very
   different documents]*.
-- **A throwaway prototype (this research, not fux code):** Rust, standard
+- **A throwaway prototype (this research, not foxx code):** Rust, standard
   library only, a slow 2-vCPU Linux VM, a **synthetic** 10 000-file corpus of
   133.6 MB — walk + stat 29–40 ms, read 117–148 ms, tokenise 0.82–0.92 s,
   invert + quantise 0.89–1.10 s: **≈ 2.0 s on 1 thread, ≈ 1.5 s on 2**, output
   hash identical at both thread counts.
-- **fux's corpus is ~15× smaller:** about 8.9 M characters of body text and
+- **foxx's corpus is ~15× smaller:** about 8.9 M characters of body text and
   905 044 postings at rung-10000, against the prototype's 133.6 MB and 8.88 M
   postings. Scaled, tokenise + invert is ~0.2–0.4 s on **one** slow core
   *[inference]* — before using the Mac's 10.

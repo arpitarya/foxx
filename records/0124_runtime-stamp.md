@@ -7,11 +7,11 @@ description: A deliberately non-reproducible per-shard size/mtime snapshot that 
 status: accepted
 amended: 2026-10-05
 date: 2026-08-19
-feature: "`.fux/runtime/stamp.json` — the cheap staleness pre-filter, and its deliberate exclusion from the determinism set"
-owns: [node/src/derive/stamp.mjs@e54866f6479b, src/fux/derive/stamp.py@4ed944c99464]
+feature: "`.foxx/runtime/stamp.json` — the cheap staleness pre-filter, and its deliberate exclusion from the determinism set"
+owns: [node/src/derive/stamp.mjs@f85ae4664fe0, src/foxx/derive/stamp.py@4ed944c99464]
 laws: [L4]
 timestamp: 2026-08-19T00:00:00Z
-content_sha: 213123c18ef60613027c9afb0c1843905fa86d56bceda6ec3d40760cce699d3e
+content_sha: c1cad511cd9d8dad69765364ec3863f7c8c399622d9f1c3014d6b6ebd9d5824d
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -19,12 +19,12 @@ content_sha: 213123c18ef60613027c9afb0c1843905fa86d56bceda6ec3d40760cce699d3e
 **Owns** — the components this record decides:
 
 - [`node/src/derive/stamp.mjs`](../node/src/derive/stamp.mjs) · file
-- [`src/fux/derive/stamp.py`](../src/fux/derive/stamp.py) · file
+- [`src/foxx/derive/stamp.py`](../src/foxx/derive/stamp.py) · file
 
 **Describes** — reaches into, does not own:
 
-- [`src/fux/derive/_build.py::_read_committed`](../src/fux/derive/_build.py) · owned by [SR-T1-ACCELERATOR](0110_accelerator.md)
-- [`src/fux/derive/format.py`](../src/fux/derive/format.py) · owned by [SR-T1-ACCELERATOR](0110_accelerator.md)
+- [`src/foxx/derive/_build.py::_read_committed`](../src/foxx/derive/_build.py) · owned by [SR-T1-ACCELERATOR](0110_accelerator.md)
+- [`src/foxx/derive/format.py`](../src/foxx/derive/format.py) · owned by [SR-T1-ACCELERATOR](0110_accelerator.md)
 
 <!-- COMPONENTS-END -->
 
@@ -36,7 +36,7 @@ content_sha: 213123c18ef60613027c9afb0c1843905fa86d56bceda6ec3d40760cce699d3e
 moment the accelerator was last built. It exists for one reason: an
 `os.stat()` per shard is far cheaper than a content hash per shard, and most
 of the time nothing changed at all. A size-and-mtime match is a strong
-"probably unchanged" signal that lets `fux` skip
+"probably unchanged" signal that lets `foxx` skip
 [`manifest.json`](0123_runtime-manifest.md)'s real content-hash check on the
 common path.
 
@@ -48,7 +48,7 @@ construction, so this file is volatile on purpose rather than by oversight.
 
 ```mermaid
 flowchart LR
-    A["fux build reads each shard:<br/>os.stat() -> size, mtime_ns"] --> B["stamp.json:<br/>{shard: [size, mtime_ns]}"]
+    A["foxx build reads each shard:<br/>os.stat() -> size, mtime_ns"] --> B["stamp.json:<br/>{shard: [size, mtime_ns]}"]
     B -->|"next invocation"| C{"size+mtime unchanged<br/>for every shard?"}
     C -->|yes| D["skip the manifest<br/>sha recompute"]
     C -->|no| E["fall through to<br/>manifest.json's content check"]
@@ -58,12 +58,12 @@ flowchart LR
 <summary><b>ASCII twin</b> — the same diagram, for terminals, diffs, and any reader without a Mermaid renderer</summary>
 
 ```text
-   fux build reads each committed shard: os.stat() -> size, mtime_ns
+   foxx build reads each committed shard: os.stat() -> size, mtime_ns
               |
               v
    stamp.json: {shard filename -> [size_bytes, mtime_ns]}
               |
-              |  next fux build / doctor invocation
+              |  next foxx build / doctor invocation
               v
    size+mtime unchanged for every shard? --yes--> skip the manifest's
               |                                    content-sha recompute
@@ -76,7 +76,7 @@ flowchart LR
 
 ### Examples
 
-Two real entries from this repo's `.fux/runtime/stamp.json`:
+Two real entries from this repo's `.foxx/runtime/stamp.json`:
 
 ```json
 {
@@ -100,10 +100,10 @@ signal can rule out a change first.
 
 ### Decision
 
-**0. This record owns [`src/fux/derive/stamp.py`](../src/fux/derive/stamp.py) and its Node twin [`node/src/derive/stamp.mjs`](../node/src/derive/stamp.mjs)** since 2026-10-05 ([SR-WORK-OWNERSHIP](0054_WORK-ownership.md) decision 11, W-261 — Arpit's ruling that every `kind: component` record owns a file). The stamp's writer is a pure move out of `derive/_build.py` (and `build.mjs`): `write` — `[size_bytes, mtime_ns]` per shard, byte-identical. `_build.py` still decides **when** it is written, in `build()`'s order, and computes its inputs in `_read_committed`; `format.py` keeps the constants and `write_json`, the serializer every runtime JSON file shares — both [SR-T1-ACCELERATOR](0110_accelerator.md)'s, both reached by this record's `describes` rows. ⚠ **This decision read *owns nothing, case (a)* until W-261, arguing that carving the file out would give one plane two owners for one pass.** The ruling answered it: the build orchestrates, this record owns the bytes of its one file.
+**0. This record owns [`src/foxx/derive/stamp.py`](../src/foxx/derive/stamp.py) and its Node twin [`node/src/derive/stamp.mjs`](../node/src/derive/stamp.mjs)** since 2026-10-05 ([SR-WORK-OWNERSHIP](0054_WORK-ownership.md) decision 11, W-261 — Arpit's ruling that every `kind: component` record owns a file). The stamp's writer is a pure move out of `derive/_build.py` (and `build.mjs`): `write` — `[size_bytes, mtime_ns]` per shard, byte-identical. `_build.py` still decides **when** it is written, in `build()`'s order, and computes its inputs in `_read_committed`; `format.py` keeps the constants and `write_json`, the serializer every runtime JSON file shares — both [SR-T1-ACCELERATOR](0110_accelerator.md)'s, both reached by this record's `describes` rows. ⚠ **This decision read *owns nothing, case (a)* until W-261, arguing that carving the file out would give one plane two owners for one pass.** The ruling answered it: the build orchestrates, this record owns the bytes of its one file.
 
 **1. Fields: per committed shard, `[size_bytes, mtime_ns]`.** Captured in the
-same pass `build()` already makes over `.fux/index/*.jsonl`, at no extra I/O.
+same pass `build()` already makes over `.foxx/index/*.jsonl`, at no extra I/O.
 
 **2. Deliberately excluded from `DETERMINISTIC_FILES`.** mtimes are not
 reproducible across two checkouts of byte-identical content — a fresh clone,
@@ -123,11 +123,11 @@ same build and is covered by the same staleness check.
 
 **Where this record's fixed values live — [L12](0014_LAW-12-values-live-in-config.md), W-225, 2026-09-27.**
 Each name below keeps its spelling in code and holds no literal: it is read from
-[`src/fux/constants.toml`](../src/fux/constants.toml), and a missing key stops the
+[`src/foxx/constants.toml`](../src/foxx/constants.toml), and a missing key stops the
 process naming it ([SR-CONSTANTS](0159_constants.md)). **The values are unchanged** —
 this moved where they are written, not what they are.
 
-- `src/fux/derive/format.py` — `RUNTIME_DIR` ← `[runtime] dir`, `BLOCK_SIZE` ← `[runtime] block_size`, `RUNTIME_SCHEMA` ← `[runtime] schema`, `DOCS_FIELDS` ← `[runtime] docs_fields`, `DOCS_NAME` ← `[runtime] docs`, `ANCHORS_DIR` ← `[runtime] anchors_dir`, `STATS_NAME` ← `[runtime] stats`, `MINED_NAME` ← `[runtime] mined`, `MANIFEST_NAME` ← `[runtime] manifest`, `STAMP_NAME` ← `[runtime] stamp`, `POSTINGS_DIR` ← `[runtime] postings_dir`, `DETERMINISTIC_FILES` ← `[graph] file`
+- `src/foxx/derive/format.py` — `RUNTIME_DIR` ← `[runtime] dir`, `BLOCK_SIZE` ← `[runtime] block_size`, `RUNTIME_SCHEMA` ← `[runtime] schema`, `DOCS_FIELDS` ← `[runtime] docs_fields`, `DOCS_NAME` ← `[runtime] docs`, `ANCHORS_DIR` ← `[runtime] anchors_dir`, `STATS_NAME` ← `[runtime] stats`, `MINED_NAME` ← `[runtime] mined`, `MANIFEST_NAME` ← `[runtime] manifest`, `STAMP_NAME` ← `[runtime] stamp`, `POSTINGS_DIR` ← `[runtime] postings_dir`, `DETERMINISTIC_FILES` ← `[graph] file`
 
 <!-- L12-VALUES-END -->
 
@@ -142,7 +142,7 @@ this moved where they are written, not what they are.
 
 **No decision here moved** (W-278, 2026-10-13): the stamp is unchanged. `is_fresh`, which reads it, now also gates the scan's section route ([SR-SECTIONS](0161_sections.md) decision 7), and its Node twin moved to `node/src/derive/fresh.mjs`.
 
-**No decision here moved** (W-282, 2026-10-18): `derive/format.py` re-imports `runtime_dir` from `store/cachedir.py` (one formula, now core so the resident holder can read the stamp without importing the reader), and `derive/_build.py` gained `cmd_build`, the `fux build` handler, moved out of `ingest/`. Every field, name, byte and order this record states is unchanged; `fux ask/find/answer --json` were checked byte-identical before and after on this repository's own index.
+**No decision here moved** (W-282, 2026-10-18): `derive/format.py` re-imports `runtime_dir` from `store/cachedir.py` (one formula, now core so the resident holder can read the stamp without importing the reader), and `derive/_build.py` gained `cmd_build`, the `foxx build` handler, moved out of `ingest/`. Every field, name, byte and order this record states is unchanged; `foxx ask/find/answer --json` were checked byte-identical before and after on this repository's own index.
 
 ### Consequences
 
@@ -155,7 +155,7 @@ this moved where they are written, not what they are.
   mtime happened to be preserved exactly — which is why the content-sha check
   remains the real guarantee, never something this file makes redundant.
 - Because it sits outside the determinism set, two byte-identical
-  `.fux/runtime/` builds made on two different machines or at two different
+  `.foxx/runtime/` builds made on two different machines or at two different
   times can carry different `stamp.json` bytes. That is expected, not a
   defect, and `stamp.json` must never be read as a correctness signal on its
   own.
@@ -164,7 +164,7 @@ this moved where they are written, not what they are.
 
 - **Skip `stamp.json`; always check `manifest.json`'s content hashes.**
   Rejected on cost at scale: re-hashing every committed shard on every
-  `fux doctor`/`ask` invocation, even when nothing changed, is wasted work.
+  `foxx doctor`/`ask` invocation, even when nothing changed, is wasted work.
 - **Use only mtimes, drop the content-hash check entirely.** Rejected:
   mtimes are exactly the non-reproducible signal Law L4 keeps out of any
   correctness claim — fine as a hint, never as proof.
@@ -175,10 +175,10 @@ this moved where they are written, not what they are.
 
 ### Reference (required)
 
-- Generator — [`src/fux/derive/_build.py`](../src/fux/derive/_build.py)
+- Generator — [`src/foxx/derive/_build.py`](../src/foxx/derive/_build.py)
   (`build()`, the `shard_stamp` collection, the write to `fmt.STAMP_NAME`).
 - The set it is excluded from —
-  [`src/fux/derive/format.py`](../src/fux/derive/format.py)
+  [`src/foxx/derive/format.py`](../src/foxx/derive/format.py)
   (`DETERMINISTIC_FILES`).
 - The parent record — [SR-T1-ACCELERATOR](0110_accelerator.md), decision 9.
 
@@ -193,7 +193,7 @@ immediately.
 ```bash
 # after editing a committed shard, the manifest check must still catch it
 # even if stamp.json's fields happen to look unchanged
-fux doctor
+foxx doctor
 # expect: [OK]/[WARN] accelerator: stale, driven by manifest.json's content
 # hashes, not by stamp.json alone
 ```
@@ -212,5 +212,5 @@ evidence.*
 
 **Code**
 
-- [`src/fux/derive/_build.py`](../src/fux/derive/_build.py)
-- [`src/fux/derive/format.py`](../src/fux/derive/format.py)
+- [`src/foxx/derive/_build.py`](../src/foxx/derive/_build.py)
+- [`src/foxx/derive/format.py`](../src/foxx/derive/format.py)

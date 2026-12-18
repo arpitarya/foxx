@@ -3,22 +3,22 @@ type: Standing Record
 kind: component
 name: SR-FETCHER
 title: "SR-FETCHER (0117) — the consumer-owned fetcher"
-description: "Fux never fetches; a fetcher does — the consumer's file in `.fux/fetchers/`, or a declared fetcher package. One fetcher per URL, declared not detected, returning bytes and a Content-Type — and the word is fetcher because nothing here composes."
+description: "Foxx never fetches; a fetcher does — the consumer's file in `.foxx/fetchers/`, or a declared fetcher package. One fetcher per URL, declared not detected, returning bytes and a Content-Type — and the word is fetcher because nothing here composes."
 status: accepted
 amended: 2026-10-20
 date: 2026-08-19
 feature: the fetch contract, what it is called, and how a fetcher reaches a repository
-owns: [src/fux/acquire/urlsrc.py@42896b07825d]
+owns: [src/foxx/acquire/urlsrc.py@60bd60f75a0e]
 laws: [L2, L4, L5]
 timestamp: 2026-08-19T00:00:00Z
-content_sha: 4429b1dece69f322e5e8eeccd7705ca790cc0b9aa1384deec6281d16628161c0
+content_sha: 1449b6b701721fa1b6ff6989cea9073f266dfd74ae0d0b54ac6c4f0946dbd80e
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
 
 **Owns** — the components this record decides:
 
-- [`src/fux/acquire/urlsrc.py`](../src/fux/acquire/urlsrc.py) · file
+- [`src/foxx/acquire/urlsrc.py`](../src/foxx/acquire/urlsrc.py) · file
 
 <!-- COMPONENTS-END -->
 
@@ -26,10 +26,10 @@ content_sha: 4429b1dece69f322e5e8eeccd7705ca790cc0b9aa1384deec6281d16628161c0
 
 ## §1 — For humans
 
-**Fux never fetches. Your fetcher does.** A Python file in your repo's
-`.fux/fetchers/`, or a fetcher package your repo declares in `.fux/config/plugins.toml`
+**Foxx never fetches. Your fetcher does.** A Python file in your repo's
+`.foxx/fetchers/`, or a fetcher package your repo declares in `.foxx/config/plugins.toml`
 ([SR-PLUGINS](0165_plugins.md)), called once per URL under either fenced path —
-`fux add <URL>` (that URL only) or `fux ingest` (all of them). Core holds **zero
+`foxx add <URL>` (that URL only) or `foxx ingest` (all of them). Core holds **zero
 network lines**, and that is the property this record exists to keep true.
 
 The file is called a *fetcher* and not middleware. Middleware composes: Django,
@@ -50,11 +50,11 @@ per-URL attribute all say one word.
 
 ```mermaid
 flowchart LR
-    L[".fux/sources.yaml urls:<br/>fetch: declares which"] --> R["fux add &lt;URL&gt; · fux ingest"]
+    L[".foxx/sources.yaml urls:<br/>fetch: declares which"] --> R["foxx add &lt;URL&gt; · foxx ingest"]
     R --> P["resolve fetch=&lt;name&gt;<br/>your file, else the declared package"]
-    P --> F[".fux/fetchers/&lt;name&gt;.py · fux-fetcher-&lt;name&gt;<br/>never fux's own code"]
+    P --> F[".foxx/fetchers/&lt;name&gt;.py · foxx-fetcher-&lt;name&gt;<br/>never foxx's own code"]
     F --> B["bytes + Content-Type"]
-    B --> DC["fux.decode<br/>bytes to markdown"]
+    B --> DC["foxx.decode<br/>bytes to markdown"]
     DC --> I["indexed as src: url"]
     R -.->|core holds zero network lines| F
 ```
@@ -63,16 +63,16 @@ flowchart LR
 <summary><b>ASCII twin</b> — the same diagram, for terminals, diffs, and any reader without a Mermaid renderer</summary>
 
 ```text
-  .fux/sources.yaml urls:    fux add <URL> · fux ingest
+  .foxx/sources.yaml urls:    foxx add <URL> · foxx ingest
   (fetch: declares which) -->  |  resolve fetch=<name>
                                v
-       .fux/fetchers/<name>.py  (yours, wins)  else  fux-fetcher-<name> (declared, pinned)
+       .foxx/fetchers/<name>.py  (yours, wins)  else  foxx-fetcher-<name> (declared, pinned)
                                |              core holds ZERO network lines
                                v
                      bytes + Content-Type
                                |
                                v
-                    fux.decode  -->  markdown  -->  indexed as src:"url"
+                    foxx.decode  -->  markdown  -->  indexed as src:"url"
 
   exactly ONE fetcher runs per URL — no chain, no wrapping, no passthrough
 ```
@@ -82,14 +82,14 @@ flowchart LR
 ### Examples
 
 The contract, from the file that implements it in this repo
-([`fux_fetcher_cdp`](../packages/fux-fetcher-cdp/src/fux_fetcher_cdp/__init__.py), the `fux-fetcher-cdp` package):
+([`foxx_fetcher_cdp`](../packages/foxx-fetcher-cdp/src/foxx_fetcher_cdp/__init__.py), the `foxx-fetcher-cdp` package):
 
 ```python
 configure(config: dict) -> None  # optional; once after import, before connect()
 connect() -> None                # optional; once, before the first fetch
 fetch(url: str) -> tuple[bytes, str]
                                  # required; the bytes the server sent plus the
-                                 # Content-Type it declared. Fux decodes them.
+                                 # Content-Type it declared. Foxx decodes them.
 close() -> None                  # optional; once, after the last fetch — even if fetch raised
 
 validate(url: str) -> str | None # optional; decision 12
@@ -102,9 +102,9 @@ MAX_PARALLEL = 1                 # optional module constant; absent means 1
 The retired key stops the run and says what to do:
 
 ```console
-$ fux ingest
-error: fux.toml: [sources.url] middleware was renamed to fetcher — rename the
-key, and move the file from .fux/middleware/ to .fux/fetchers/ (SR-FETCHER)
+$ foxx ingest
+error: foxx.toml: [sources.url] middleware was renamed to fetcher — rename the
+key, and move the file from .foxx/middleware/ to .foxx/fetchers/ (SR-FETCHER)
 # exit 1
 ```
 
@@ -130,7 +130,7 @@ reading the pipeline.
 
 ### Decision
 
-**1. Fux never fetches; a consumer-owned fetcher does.** `src/fux/` holds no
+**1. Foxx never fetches; a consumer-owned fetcher does.** `src/foxx/` holds no
 network code, no HTTP client, no browser driver, and no dependency for any of
 them. This is the **adapter cap**, and it is what makes the source list a design
 choice rather than a dependency budget.
@@ -148,16 +148,16 @@ right decoder at all**.
 
 ⚠ **The bare-`str` transition ramp was removed in 3.0 (W-251 §4 #10, W-253).**
 `fetch` returns `tuple[bytes, str]`; a `str`, or a `str` inside the tuple, is
-refused with a `FuxError` that names the fetcher and the contract. At ingest that
-is a **named skip of that URL, never a crash**, and at `fux add` and verify time
-it is the same `FuxError` the other fetcher failures raise. 3.0.0-alpha.2
+refused with a `FoxxError` that names the fetcher and the contract. At ingest that
+is a **named skip of that URL, never a crash**, and at `foxx add` and verify time
+it is the same `FoxxError` the other fetcher failures raise. 3.0.0-alpha.2
 (SR-SOURCES decisions 16-17) already made every pre-2026-08-26 repository
 rewrite its URL lines, so the ramp protected nothing the major had not broken.
 
 **3. It is called a *fetcher*, not middleware, not an adapter.** The file, the
 required function, the config key and the per-URL attribute all say `fetch`. A
 fetcher published as its own distribution is a **fetcher package** — one kind of
-*plugin package* ([SR-PLUGINS](0165_plugins.md)), named `fux-fetcher-<name>` —
+*plugin package* ([SR-PLUGINS](0165_plugins.md)), named `foxx-fetcher-<name>` —
 and it is still a fetcher: same contract, one per URL, nothing composes.
 
 **4. Exactly one fetcher runs per URL.** No chain, no wrapping, no
@@ -167,8 +167,8 @@ true** — the day a chain lands, the name is wrong again.
 
 **5. Which fetcher a URL uses is declared, never detected.** Via
 [SR-SOURCES](0116_url-list.md)'s `fetch=` attribute, which resolves to
-`.fux/fetchers/<name>.py` when the consumer has that file, and otherwise to the
-fetcher package `.fux/config/plugins.toml` declares for `<name>` ([SR-PLUGINS](0165_plugins.md)
+`.foxx/fetchers/<name>.py` when the consumer has that file, and otherwise to the
+fetcher package `.foxx/config/plugins.toml` declares for `<name>` ([SR-PLUGINS](0165_plugins.md)
 P8) — an installed package nobody declared is never consulted. **A fetcher
 no line names is never imported**, which is what keeps a repo that only wants
 plain HTTP from loading WebSocket code. Automatic escalation from one fetcher to
@@ -182,26 +182,26 @@ second, never sniffed.** The HTTP header wins; a URL's extension is a fallback
 hint; the bytes are never inspected. A heuristic here would make the committed
 index a function of how confident a guesser felt.
 
-**6. A fetcher is the consumer's file in `.fux/fetchers/`, or a declared
-fetcher package — and fux writes neither.** `.fux/fetchers/` is a child declared
-**committed** by [SR-DOTFUX](0102_fux-directory.md). Plural, because decision 5
+**6. A fetcher is the consumer's file in `.foxx/fetchers/`, or a declared
+fetcher package — and foxx writes neither.** `.foxx/fetchers/` is a child declared
+**committed** by [SR-DOTFOXX](0102_foxx-directory.md). Plural, because decision 5
 presumes more than one can exist in a repo at once.
 
-**Fux ships two fetchers, as packages, and the engine imports neither.**
-`fux-fetcher-http` and `fux-fetcher-cdp` are separate distributions
-([SR-PLUGINS](0165_plugins.md) P10) that **import nothing from fux and depend on
-nothing**; a repository runs one only when `.fux/config/plugins.toml` declares it,
-pinned, and a URL line names it. **`fux setup` seeds no copy** (P9): the package
+**Foxx ships two fetchers, as packages, and the engine imports neither.**
+`foxx-fetcher-http` and `foxx-fetcher-cdp` are separate distributions
+([SR-PLUGINS](0165_plugins.md) P10) that **import nothing from foxx and depend on
+nothing**; a repository runs one only when `.foxx/config/plugins.toml` declares it,
+pinned, and a URL line names it. **`foxx setup` seeds no copy** (P9): the package
 is what runs, so an engine fix reaches every repository with its next install —
 the freeze a seeded copy imposed is gone. **A file of the same name in
-`.fux/fetchers/` overrides the package** (P8), which is how a consumer edits one:
+`.foxx/fetchers/` overrides the package** (P8), which is how a consumer edits one:
 copy it in.
 
 ⚠ **The two shipped fetchers are on the same axis, and it is *whose session*, not
 *how hard it tries*.** `http` uses none; `cdp` borrows the one your browser
 already holds. **Neither renders a page** — `cdp` stopped on 2026-09-01 (W-98)
 and intercepts the response, so both return the bytes the server sent and the
-type it declared, and `fux.decode` converts. That matters here rather than only
+type it declared, and `foxx.decode` converts. That matters here rather than only
 in [SR-CDP-FETCHER](0118_cdp-fetcher.md): decision 5 forbids escalation between
 fetchers, which is only coherent while the two produce the *same kind of thing*
 for the same URL. A renderer and a downloader on one axis would have made "which
@@ -209,8 +209,8 @@ fetcher ran" a fact about the committed index, and that is L4 demoted to a code
 comment.
 
 **Decision 1 stays structural.** The network code lives in a distribution the
-engine depends on not at all, which no offline path can reach: `fux ingest
---no-fetch` and `fux doctor` locate and hash a declared fetcher and never run it
+engine depends on not at all, which no offline path can reach: `foxx ingest
+--no-fetch` and `foxx doctor` locate and hash a declared fetcher and never run it
 (`tests/test_plugin_fence.py`). An air-gapped consumer installs the declared
 package from wherever it mirrors PyPI, or writes the file.
 
@@ -220,14 +220,14 @@ that silently does nothing is worse than one that stops the run, and here
 "silently does nothing" would mean falling back to a default path and fetching
 the wrong thing.
 
-**8. `[sources.url.config]` is sliced BY SHAPE, and fux never reads what a key
+**8. `[sources.url.config]` is sliced BY SHAPE, and foxx never reads what a key
 MEANS.** A scalar at the top level is **shared** and reaches every fetcher; a
 **sub-table belongs to the fetcher whose name it carries** —
 `[sources.url.config.cdp]` reaches `cdp.py` and reaches nothing else.
 `UrlSource.config_for()` in `config.py` is the whole of the rule and it sorts
 entries by `isinstance(value, dict)`, never by what a key is called. The table
 is still the back door through which the adapter cap would otherwise leak: a
-`cdp_port` in fux's schema is fux knowing about Chrome, and a sub-table keeps
+`cdp_port` in foxx's schema is foxx knowing about Chrome, and a sub-table keeps
 it out of the schema exactly as verbatim passing did.
 
 ⚠ **The resolution lives in ONE place and this record does not own it.**
@@ -252,7 +252,7 @@ not know — deliberately, because a typo'd tunable that does nothing is found
 three ingests later — so **one fetcher's tunable made the OTHER fetcher refuse
 the whole run**:
 
-    $ fux add "https://…/handbook"      # no fetch=, so http.py
+    $ foxx add "https://…/handbook"      # no fetch=, so http.py
     error: [sources.url] fetcher configure() failed: [sources.url.config]
     unknown key(s): cdp_port — known keys: fetcher_max_parallel, max_bytes,
     timeout_s, user_agent
@@ -286,7 +286,7 @@ deliberately a **constant rather than a function**: the four-function contract
 has survived two callers unchanged, and a capability flag is not a capability.
 
 ⚠ **A declaration is a CEILING on what a consumer may ask for, never a FLOOR on
-what fux will do unasked.** Fux uses `min(declared, [sources.url]
+what foxx will do unasked.** Foxx uses `min(declared, [sources.url]
 max_parallel)` — see [SR-CONFIG](0113_config.md) decision 7a. (⚠ *"When the
 consumer has configured nothing, `min(declared, DEFAULT_MAX_PARALLEL)`"* was
 retired 2026-09-27 by W-225 stage 3b: the key is now required, so there is no
@@ -294,7 +294,7 @@ unconfigured case.) `MAX_PARALLEL` answers *what is safe*; it was never a claim 
 what the consumer's host can absorb, and reading it as one is how `http.py`'s
 honest `8` became eight live connections to a wiki nobody asked about.
 **Fetcher authors: declare the truth about your module and nothing about
-politeness** — the second half is the consumer's to say, in `fux.toml`.
+politeness** — the second half is the consumer's to say, in `foxx.toml`.
 
 ⚠ **Why a blanket pool was refused, and it is not "it crashes".** Concurrent
 `fetch()` calls on the shipped `cdp.py` produced **plausible documents
@@ -322,12 +322,12 @@ record naming the wrong property retires the fear without retiring the bug.**
 declared rather than detected** (W-105, Arpit 2026-09-01). Both shipped
 fetchers accept `fetcher_max_parallel` and assign it to their own
 `MAX_PARALLEL`; `configure()` runs before `resolve_parallel()` reads the
-module, so the assignment is what fux sees.
+module, so the assignment is what foxx sees.
 
 - **This does not move the capability/policy line, it moves who writes the
-  capability down.** A consumer owns `.fux/fetchers/*.py` and could always edit
+  capability down.** A consumer owns `.foxx/fetchers/*.py` and could always edit
   the constant; the key means they do not have to fork a file to change a
-  number. Fux still takes `min(declared, configured)` and still knows nothing
+  number. Foxx still takes `min(declared, configured)` and still knows nothing
   about the value — it reads `MAX_PARALLEL` off the module exactly as before.
 - ⚠ **The key name is shared by both fetchers because it has to be.**
   `[sources.url.config]` goes to every fetcher verbatim (decision 8) and each
@@ -355,7 +355,7 @@ place the reason lived, and for a while the reason was false.
 `http.py` declares `8`: if the safe fetcher does not opt in, the mechanism ships
 dead.
 
-**10. Per-URL error isolation stays in fux.** A raising `fetch` becomes one
+**10. Per-URL error isolation stays in foxx.** A raising `fetch` becomes one
 `Skipped` and the batch continues — [SR-URL-INGEST](0107_url-ingest.md)
 decision 3 in code. That is why an optional `fetch_many` was rejected: under it
 every fetcher author would have to reimplement that correctly, and most would
@@ -375,11 +375,11 @@ URL bytes.** Amended 2026-08-27, on
   useless"*; the **file** path used it and this path did not.
 - ⚠ **And `decode()` is called with `root`**, which it was not. Without it
   `registry(None)` returns built-ins only, so **a consumer's own decoder in
-  `.fux/decoders/` never applied to a fetched document** — SR-DECODE's premise,
-  *a consumer may bring a dependency fux may not*, stopping at exactly the
+  `.foxx/decoders/` never applied to a fetched document** — SR-DECODE's premise,
+  *a consumer may bring a dependency foxx may not*, stopping at exactly the
   boundary where an unusual content type is most likely to arrive.
 - ⚠ **What is NOT decided here:** the file path routes an unreadable document
-  into `.fux/enrich/queue.tsv`; this path routes it nowhere, so **a URL that
+  into `.foxx/enrich/queue.tsv`; this path routes it nowhere, so **a URL that
   needs a model can never be queued for one.** `queue.tsv` is committed, so
   that is a scope call. **Named, not taken.**
 
@@ -390,7 +390,7 @@ cleared its gate at 19/19.
 ⚠ **THE INVARIANT, and it is the whole of the design: a changed token must NEVER
 mean a changed record.**
 
-| the fetcher says | fux does |
+| the fetcher says | foxx does |
 |---|---|
 | a token **equal** to last run's | **skips the body fetch** — the only thing `validate` may do |
 | a **different** token | fetches, **then still compares the sanitized sha** |
@@ -404,18 +404,18 @@ every request, and it is re-fetched every run while three stable URLs are not.
 
 - **Zero migration.** `None` and a missing function are the same thing, so every
   fetcher written before this keeps working.
-- **The token is opaque.** Fux hashes and compares; it never parses one. That is
+- **The token is opaque.** Foxx hashes and compares; it never parses one. That is
   what stops `validate` smuggling HTTP semantics into an engine that has none.
 - **The shipped `http.py` implements it** — a `HEAD` for `ETag`, falling back to
   `Last-Modified` — which is the clean test that the fifth function is not dead
   weight. ⚠ **It names its own cost**: a `HEAD` is not free, is not always
   honoured, and some servers compute a different `ETag` for it. The docstring
   says to delete the function if that is your intranet.
-- ⚠ **It reaches existing repos only when they copy it in.** `fux setup` is
+- ⚠ **It reaches existing repos only when they copy it in.** `foxx setup` is
   write-if-missing and never rewrites a consumer's fetcher — the same freeze
-  SR-DOTFUX decision 6 names. Measured: a repo created before this change
+  SR-DOTFOXX decision 6 names. Measured: a repo created before this change
   learned **0 of 7** tokens until its `http.py` was replaced by hand.
-  ✅ **Made visible 2026-08-28, by the mechanism SR-DOTFUX decision 6 names for
+  ✅ **Made visible 2026-08-28, by the mechanism SR-DOTFOXX decision 6 names for
   exactly this** — *a loader refusal or a `doctor` check, never a rewrite.*
   `doctor._fetcher_capabilities` reads the consumer's fetcher **as text, never
   importing it** (doctor is offline, and a fetcher may open a session at import)
@@ -426,15 +426,15 @@ every request, and it is re-fetched every run while three stable URLs are not.
   consumer must still copy the function in themselves, which is the freeze
   working as designed rather than a defect in it.
   ✅ **Closed by the packages** (W-289, [SR-PLUGINS](0165_plugins.md) P9): a
-  repository that declares `fux-fetcher-http` and keeps no `.fux/fetchers/http.py`
+  repository that declares `foxx-fetcher-http` and keeps no `.foxx/fetchers/http.py`
   runs the current fetcher, with every optional function it has, from its next
-  install. A copy an older `fux setup` left still overrides; `doctor`'s
+  install. A copy an older `foxx setup` left still overrides; `doctor`'s
   `seeded copies removable` row names every **unedited** one by its first-line
-  `# fux-template: <sha256>` stamp, and fux never deletes it. An edited copy is
+  `# foxx-template: <sha256>` stamp, and foxx never deletes it. An edited copy is
   the consumer's, and `fetcher optional functions` above still reads it.
 - **A validated URL is neither a fetch nor a skip**, and is counted separately —
   its prior record is correct and carried forward, which is the opposite of a
-  failure. `fux ingest` prints the count, because **an optimisation that fails
+  failure. `foxx ingest` prints the count, because **an optimisation that fails
   silently in the safe direction looks identical to one that never ran.**
 
 **13. `is_rate_limited(exc) -> bool` — the optional sixth function. Ratified by
@@ -446,7 +446,7 @@ for**; L9 was the same class three days earlier.
 
 **Why the fetcher answers and not the engine.** This is decision 5's *declared,
 never detected* and decision 9's capability/policy split, applied to a third
-property. **The fetcher speaks HTTP and can see a `429`; fux deliberately
+property. **The fetcher speaks HTTP and can see a `429`; foxx deliberately
 cannot** — it never reads a status code, a header, or an error string. A
 `429` is an HTTP fact, and `cdp.py` or a future gRPC fetcher would express the
 same refusal completely differently.
@@ -456,18 +456,18 @@ branching on prose: it works until a fetcher rewords one message, and then it
 **silently stops backing off** and nobody finds out. Same defect as reading a
 note's wording instead of its boolean.
 
-⚠ **A fux-shipped `RateLimited` exception was considered and refused**, and it
+⚠ **A foxx-shipped `RateLimited` exception was considered and refused**, and it
 is the strongest alternative: `isinstance()` needs no `getattr`, and consumer
 code could not throw from it. It costs the property that **fetchers import
-nothing from fux** — verified 2026-08-28, `http.py` has zero fux imports and
+nothing from foxx** — verified 2026-08-28, `http.py` has zero foxx imports and
 the engine has never heard of its `FetcherError`. That isolation is why a
 fetcher is consumer-owned code rather than a plugin, and a typed exception
 would make every existing consumer file need editing to keep working.
 
-**What fux does with a `True`, and what it refuses to do.** Bounded exponential
+**What foxx does with a `True`, and what it refuses to do.** Bounded exponential
 backoff (`RATE_LIMIT_RETRIES = 3`, 1 s → 2 s → 4 s), refusals counted **by host
 rather than by URL** — twelve refusals across twelve pages of one wiki is one
-fact — reported on stderr during the run **and** persisted for `fux doctor`.
+fact — reported on stderr during the run **and** persisted for `foxx doctor`.
 ⚠ **It never lowers `[sources.url] max_parallel`.** State the cost, do not
 clamp the knob: an auto-lowered cap is a number the consumer did not pick and
 cannot predict, and `doctor` names the host so they can lower it themselves.
@@ -545,7 +545,7 @@ extensions. I want to build fetchers in a similar way."*
 | layer | where | wins over |
 |---|---|---|
 | **pin** | the URL line's `fetch=<stem>` | everything |
-| **binding** | `fux.toml [sources.url.routes]` | the claim |
+| **binding** | `foxx.toml [sources.url.routes]` | the claim |
 | **claim** | `ROUTES` in the fetcher module | — |
 
 🔴 **There is no default layer, and that is a deletion, not an omission.**
@@ -555,10 +555,10 @@ let it break."* A URL line that names no fetcher and resolves to none is an
 **error** — the run stops and says which line and what to write — never a quiet
 fall back to plain HTTP.
 
-**16b. Every line states its fetcher, because `fux add` resolves it once and
+**16b. Every line states its fetcher, because `foxx add` resolves it once and
 writes it down.** Arpit: *"The set should never be empty. It should be a
 mandatory argument when we are doing an add so that the fetcher gets defined."*
-`fux add` takes `--fetch <stem>`, else resolves through the binding and then the
+`foxx add` takes `--fetch <stem>`, else resolves through the binding and then the
 claims, and **refuses** when nothing matches — printing the hosts it tried and
 the fetcher stems on disk. [SR-SOURCES](0116_url-list.md) decision 12 therefore
 stands **unnarrowed**: `fetch=` is on every generated line.
@@ -594,29 +594,29 @@ preference.** `ROUTES` is a module-level literal `dict[str, str]`, parsed from
 source. **Anything else is a hard error naming the file and the line**; no
 `ROUTES` means no claims. 🔴 **Importing a fetcher to resolve a route would run
 consumer code on the offline path**, which is L5 lost at the one point nothing
-would notice: `fux doctor` is offline by contract, and `fux ingest --check`
+would notice: `foxx doctor` is offline by contract, and `foxx ingest --check`
 promises it opens no network. The precedent is `doctor._fetcher_capabilities`,
 which already reads a fetcher as text, and the gate is the same monkeypatch
 shape as `tests/test_doctor_fetcher_bindings.py::test_it_never_imports_a_fetcher`.
 
-**16e. One resolver, and `fux doctor` reports what it cannot fix.**
+**16e. One resolver, and `foxx doctor` reports what it cannot fix.**
 `urlsrc.resolve_urls()` is the only place a URL becomes a fetcher path; the
-answer path reaches it through that function and never re-derives one. `fux
+answer path reaches it through that function and never re-derives one. `foxx
 doctor` gains, all offline: a **failure** when a route names no file on disk; a
 **finding** when a route matches no listed URL; a **failure** on a claim
 collision; and 16b's finding — *"N line(s) pin a fetcher the routes table would
 now resolve differently"*.
 
-**16f. The shipped fetchers claim nothing, and say why.** `fux-fetcher-http`
-and `fux-fetcher-cdp` carry a **commented** `ROUTES` example only, and a
+**16f. The shipped fetchers claim nothing, and say why.** `foxx-fetcher-http`
+and `foxx-fetcher-cdp` carry a **commented** `ROUTES` example only, and a
 package's `ROUTES` is not read at all — claims are read from the consumer's
-files in `.fux/fetchers/`, where a host map is something the consumer wrote. A shipped claim would make
-fux's opinion about somebody's hosts arrive with an install, and the adapter cap
-([SR-ENRICH](0137_enrich.md)) is the same argument: fux ships the mechanism and
+files in `.foxx/fetchers/`, where a host map is something the consumer wrote. A shipped claim would make
+foxx's opinion about somebody's hosts arrive with an install, and the adapter cap
+([SR-ENRICH](0137_enrich.md)) is the same argument: foxx ships the mechanism and
 declares no host it does not own.
 
 ⚠ **Decision 5's *declared, never detected* is not weakened by any of this.** A
-host map is **declared** — committed in `fux.toml` or written in a file the
+host map is **declared** — committed in `foxx.toml` or written in a file the
 consumer owns — and read before a byte moves. Nothing here inspects a response,
 sniffs a payload, or escalates from one fetcher to another.
 
@@ -625,18 +625,18 @@ sniffs a payload, or escalates from one fetcher to another.
 
 > *"The fetchers … should [emit] CSV, docx, drawio, html, json or xml, xlsx or
 > any of those kind of files which can be read by [a] decoder, and then [the]
-> decoder can go ahead and create a markdown file which can be ingested by fux.
+> decoder can go ahead and create a markdown file which can be ingested by foxx.
 > That is the pattern."*
 
 ```text
-URL line ──fetch=cdp──▶ .fux/fetchers/cdp.py ──bytes──▶ .fux/decoders/xlsx.py ──Markdown──▶ fux ingest
+URL line ──fetch=cdp──▶ .foxx/fetchers/cdp.py ──bytes──▶ .foxx/decoders/xlsx.py ──Markdown──▶ foxx ingest
            decoder=xlsx                                 (chosen by the LINE,
                                                           never by the header)
 ```
 
 **17a. `fetch(url) -> tuple[bytes, str]` is UNCHANGED, and the `str` is now
 informational.** The contract keeps returning the declared `Content-Type`, and
-after this ruling it is read by exactly three things: `fux add`, to **propose** a
+after this ruling it is read by exactly three things: `foxx add`, to **propose** a
 decoder on the one fetch it performs; a refusal rule that matches on
 `content_type`; and the magic floor, **only** for a format the line's decoder has
 no signature for. **Nothing on the routing path reads it.** A fetcher still
@@ -648,7 +648,7 @@ and only there.** The header-then-URL-extension-then-prose ladder ran on **every
 ingest**, which made *which decoder read a document* a function of what the
 server happened to say that morning — a heuristic in the maintenance path, with
 [L4](0006_LAW-4-deterministic.md) resting on the server being consistent. The
-ladder is not deleted; it **moves to `fux add`** (`urlsrc.propose_decoder`),
+ladder is not deleted; it **moves to `foxx add`** (`urlsrc.propose_decoder`),
 where it runs once, against a response somebody is watching, and its answer is
 written into a committed line. **Same resolution, one execution, diffable
 result.**
@@ -670,35 +670,35 @@ rewrite their URL lines, so the ramp protected nothing the major had not broken.
 
 <!-- L12-NOTE-START -->
 
-**`src/fux/templates/` holds no fetcher** since W-289 — the two left for their
-packages — and is [SR-DOTFUX](0102_fux-directory.md)'s: the one home of every
+**`src/foxx/templates/` holds no fetcher** since W-289 — the two left for their
+packages — and is [SR-DOTFOXX](0102_foxx-directory.md)'s: the one home of every
 shipped tunable value ([SR-LAW-12](0014_LAW-12-values-live-in-config.md)
-decision 5), the files `fux setup` writes.
+decision 5), the files `foxx setup` writes.
 
 <!-- L12-NOTE-END -->
 
-**`src/fux/templates/` gained `formats-limits.toml.txt`** ([L12](0014_LAW-12-values-live-in-config.md) decision 9b, W-225 stage 4a, 2026-09-27) — the decoders' caps, owned in substance by [SR-DECODE](0139_decode.md); no fetcher template changed.
+**`src/foxx/templates/` gained `formats-limits.toml.txt`** ([L12](0014_LAW-12-values-live-in-config.md) decision 9b, W-225 stage 4a, 2026-09-27) — the decoders' caps, owned in substance by [SR-DECODE](0139_decode.md); no fetcher template changed.
 
 **`templates/refusals.toml.txt` gained `[scan]`** ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 4b, 2026-09-27) — owned in substance by [SR-REFUSAL](0146_refusals.md) decision 9a.
 
-**`src/fux/templates/` gained `inspect.toml.txt`** ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 4c, 2026-09-28) — owned in substance by [SR-INSPECT](0156_inspect.md) decision 23.
+**`src/foxx/templates/` gained `inspect.toml.txt`** ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 4c, 2026-09-28) — owned in substance by [SR-INSPECT](0156_inspect.md) decision 23.
 
-**No fetcher decision moved** ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 5b, 2026-09-28). `src/fux/templates/formats-limits.toml.txt`, which this record's claim on `templates/` covers, gained four decoder caps ([SR-DECODE](0139_decode.md), [SR-TYPES](0128_types-list.md) decision 14).
+**No fetcher decision moved** ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 5b, 2026-09-28). `src/foxx/templates/formats-limits.toml.txt`, which this record's claim on `templates/` covers, gained four decoder caps ([SR-DECODE](0139_decode.md), [SR-TYPES](0128_types-list.md) decision 14).
 
 **The rate-limit backoff doubles by shift** (`1 << attempt`) and a fetcher's `(bytes, content type)` pair is recognised by its arity. Retries and base are stage 5e's. ([L12](0014_LAW-12-values-live-in-config.md) decision 6a, W-225 stage 5c, 2026-09-28)
 
-**An undeclared fetcher's parallelism is `constants.toml [fetch] undeclared_max_parallel`** (1) ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 5e, 2026-09-28), fixed by decision 5's *declared, never detected*; the "that is a lot of connections" note fires at `fux.toml [sources.url] parallel_warn_at`.
+**An undeclared fetcher's parallelism is `constants.toml [fetch] undeclared_max_parallel`** (1) ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 5e, 2026-09-28), fixed by decision 5's *declared, never detected*; the "that is a lot of connections" note fires at `foxx.toml [sources.url] parallel_warn_at`.
 
-**No fetcher decision moved** ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 5f, 2026-09-28). `src/fux/templates/fux.toml.txt`, under this record's claim on `templates/`, gained `[doctor] acquired_warn_share` ([SR-CONFIG](0113_config.md) decision 18).
+**No fetcher decision moved** ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 5f, 2026-09-28). `src/foxx/templates/foxx.toml.txt`, under this record's claim on `templates/`, gained `[doctor] acquired_warn_share` ([SR-CONFIG](0113_config.md) decision 18).
 
 **No decision here moved** ([L12](0014_LAW-12-values-live-in-config.md) decision 6a R8, W-225 stage 6, 2026-09-28). A function this record owns or describes lost a boolean or value parameter default; every caller now passes the value the default had, so behaviour is unchanged.
 
 
-`src/fux/templates/` also carries `identifiers.toml.txt` ([SR-IDENTIFIERS](0160_identifiers.md)), and `inspect.toml.txt` gained `[identifiers]`; no fetcher template changed.
+`src/foxx/templates/` also carries `identifiers.toml.txt` ([SR-IDENTIFIERS](0160_identifiers.md)), and `inspect.toml.txt` gained `[identifiers]`; no fetcher template changed.
 
-**No decision here moved** (W-225 stage 5f, 2026-10-04): `templates/inspect.toml.txt` gains `[floors]` ([SR-INSPECT](0156_inspect.md) decision 23a). This record owns `src/fux/templates/` by path, not by subject.
+**No decision here moved** (W-225 stage 5f, 2026-10-04): `templates/inspect.toml.txt` gains `[floors]` ([SR-INSPECT](0156_inspect.md) decision 23a). This record owns `src/foxx/templates/` by path, not by subject.
 
-**No decision here moved** (W-255, 2026-10-04): `fux.toml` and its template gained `[doctor] pii_rule_budget_ms` ([SR-CONFIG](0113_config.md), [SR-PII](0148_pii.md) decision 23); no other key moved.
+**No decision here moved** (W-255, 2026-10-04): `foxx.toml` and its template gained `[doctor] pii_rule_budget_ms` ([SR-CONFIG](0113_config.md), [SR-PII](0148_pii.md) decision 23); no other key moved.
 
 **No decision here moved** (W-248, 2026-10-04): the "nothing readable" URL reason is spelled from `decoders.reason_nothing_readable`, the same constant the queue reader classifies by.
 
@@ -708,13 +708,13 @@ decision 5), the files `fux setup` writes.
 
 **No decision here moved** (W-273, 2026-10-11): `templates/tune.toml.txt`'s `section_weight` comment now describes the gain-only term ([SR-TUNE](0135_tuning.md), [SR-SECTIONS](0161_sections.md) decision 5); comment bytes only.
 
-**No decision here moved** (W-278, 2026-10-13): `src/fux/templates/tune.toml.txt` changed the `section_weight` comment only ([SR-TUNE](0135_tuning.md)).
+**No decision here moved** (W-278, 2026-10-13): `src/foxx/templates/tune.toml.txt` changed the `section_weight` comment only ([SR-TUNE](0135_tuning.md)).
 
 **No decision here moved** (W-273 phase 2, 2026-10-13): the `section_weight` and `section_records` comments in the templates name `1.0` as the measured value.
 
-**No decision here moved** (W-287, 2026-10-19): `src/fux/templates` gains two template keys — `.fux/config/tune.toml [ranking] table_column_weight` and `.fux/config/formats.toml [limits.html|xlsx] header_fill_percent` ([SR-TUNE](0135_tuning.md), [SR-DECODE](0139_decode.md) decision 23). ⚠ **A fetched HTML page's Markdown changes** through the shared `html` decoder at its next refresh — header rows, spans, captions, nested tables, escaped pipes — which is SR-DECODE decision 23's, not a fetcher's.
+**No decision here moved** (W-287, 2026-10-19): `src/foxx/templates` gains two template keys — `.foxx/config/tune.toml [ranking] table_column_weight` and `.foxx/config/formats.toml [limits.html|xlsx] header_fill_percent` ([SR-TUNE](0135_tuning.md), [SR-DECODE](0139_decode.md) decision 23). ⚠ **A fetched HTML page's Markdown changes** through the shared `html` decoder at its next refresh — header rows, spans, captions, nested tables, escaped pipes — which is SR-DECODE decision 23's, not a fetcher's.
 
-**W-289 phase 2 (2026-10-20) — no decision here moved.** Under this record's claim, `acquire/urlsrc.py` gained the decoder half of [SR-PLUGINS](0165_plugins.md) P3: a `decoder=` naming a first-party module whose package is not declared is a named skip at ingest (*"read by fux-decoder-pdf, which .fux/config/plugins.toml does not declare"*), never prose; `fux add` still proposes the first-party stem for an observed response whether or not its package is declared, and a retained blob still takes that module's own first suffix. The fetch contract is untouched.
+**W-289 phase 2 (2026-10-20) — no decision here moved.** Under this record's claim, `acquire/urlsrc.py` gained the decoder half of [SR-PLUGINS](0165_plugins.md) P3: a `decoder=` naming a first-party module whose package is not declared is a named skip at ingest (*"read by foxx-decoder-pdf, which .foxx/config/plugins.toml does not declare"*), never prose; `foxx add` still proposes the first-party stem for an observed response whether or not its package is declared, and a retained blob still takes that module's own first suffix. The fetch contract is untouched.
 
 ### Consequences
 
@@ -727,11 +727,11 @@ decision 5), the files `fux setup` writes.
   policy about the source.
 
 - 🔴 **W-194 (2026-09-20) removed a layer from `urlsrc.resolve_urls` and a key
-  from the shipped `fux.toml` template — both components this record owns.**
+  from the shipped `foxx.toml` template — both components this record owns.**
   `meta` is deleted outright (Arpit's ruling), so `UrlEntry` no longer carries
   it, `resolve_urls` resolves **one** attribute through all three layers
-  (`fetch`), and `templates/fux.toml.txt` no longer writes
-  `meta = "hashed"` into every repo `fux setup` touches.
+  (`fetch`), and `templates/foxx.toml.txt` no longer writes
+  `meta = "hashed"` into every repo `foxx setup` touches.
   - **Decision 5 is untouched and is what made this cheap.** *Declared, never
     detected* — a fetcher is chosen by a line, never escalated to — means
     removing a *policy* attribute cannot change which fetcher runs for any URL.
@@ -740,7 +740,7 @@ decision 5), the files `fux setup` writes.
     pattern. The rule is unchanged; the illustration thinned.
   - **A repo whose committed list still says `meta=` fails to load with a named
     error**, because the attribute key set is closed — the same mechanism that
-    refuses a typo. No deprecation window, on the `fux update` precedent (W-177).
+    refuses a typo. No deprecation window, on the `foxx update` precedent (W-177).
 
 - **The contract survived gaining a second caller unchanged.** The refer plane
   needed a fetch and nothing more, so it reuses this contract instead of adding
@@ -760,17 +760,17 @@ decision 5), the files `fux setup` writes.
   flight, via a counter inside a test fetcher — with a control arm proving a
   fetcher declaring more genuinely does run concurrently, so a pool that never
   parallelised could not pass by doing nothing.
-- **The shipped fetchers import nothing from `fux`.** Fux imports the fetcher
-  and the fetcher imports nothing of fux, which is what keeps *"it is your
+- **The shipped fetchers import nothing from `foxx`.** Foxx imports the fetcher
+  and the fetcher imports nothing of foxx, which is what keeps *"it is your
   code"* literally true: a consumer's committed copy depends on no internal
-  module layout of fux, so renaming anything under `decode/` cannot break one.
+  module layout of foxx, so renaming anything under `decode/` cannot break one.
   For a time (W-86 P1 to W-199) a shipped fetcher carried
-  `from fux.decode.html import …` and inverted that direction; W-199 moved
-  decoding to the line's `decoder=`, and neither fetcher imports `fux` today —
+  `from foxx.decode.html import …` and inverted that direction; W-199 moved
+  decoding to the line's `decoder=`, and neither fetcher imports `foxx` today —
   a test holds it, now that each is its own package (`tests/test_plugin_packages.py`).
 - **Conversion left the fetchers entirely.** Both templates used to hold their
   own copy of the HTML→Markdown pass — **four hand-maintained copies of one
-  converter**, and the templates are what `fux setup` writes into every new
+  converter**, and the templates are what `foxx setup` writes into every new
   consumer's repo, so the duplication was **shipped**. `http.py`'s own docstring
   had stated the consequence as a rule nothing enforced: *both fetchers must
   produce the same markdown from the same bytes, or which fetcher retrieved a
@@ -780,7 +780,7 @@ decision 5), the files `fux setup` writes.
   block**, and decision 7 makes it a stopped run with instructions rather than a
   silent wrong fetch.
 - **Fetchers are not linted.** They live in a dotdir, and ruff skips those by
-  default. Accepted — it is consumer code, not a fux CI target.
+  default. Accepted — it is consumer code, not a foxx CI target.
 - **Decision 4 constrains any future fetcher work.** A chained fetcher is not
   merely disfavoured, it contradicts an accepted record; taking it means
   superseding this one, not amending it.
@@ -818,20 +818,20 @@ line changed in any of them. The decision is
 [SR-REFUSAL](0146_refusals.md) decision 11; the storage is
 [SR-MAINTENANCE](0129_hooks.md)'s `url-state.json`.
 
-**No decision here moved** (W-279, 2026-10-13): `src/fux/templates/agents/` changed: the `fux-index` and `fux-usage` guides teach `fux register` ([SR-AGENT-POLICY](0132_agent-policy.md)). No fetcher template moved. The register's shape is [SR-INGEST](0106_ingest.md) decision 22's.
+**No decision here moved** (W-279, 2026-10-13): `src/foxx/templates/agents/` changed: the `foxx-index` and `foxx-usage` guides teach `foxx register` ([SR-AGENT-POLICY](0132_agent-policy.md)). No fetcher template moved. The register's shape is [SR-INGEST](0106_ingest.md) decision 22's.
 
 ### Reference (required)
 
-- Fux's half of the contract —
-  [`src/fux/acquire/urlsrc.py`](../src/fux/acquire/urlsrc.py):
+- Foxx's half of the contract —
+  [`src/foxx/acquire/urlsrc.py`](../src/foxx/acquire/urlsrc.py):
   `load_fetcher`, `configure_fetcher`, `resolve_parallel`, `fetch_all`.
 - The shipped fetchers — the packages
-  [`packages/fux-fetcher-http/`](../packages/fux-fetcher-http/) and
-  [`packages/fux-fetcher-cdp/`](../packages/fux-fetcher-cdp/), each a real fetcher
+  [`packages/foxx-fetcher-http/`](../packages/foxx-fetcher-http/) and
+  [`packages/foxx-fetcher-cdp/`](../packages/foxx-fetcher-cdp/), each a real fetcher
   implementing the contract ([SR-HTTP-FETCHER](0119_http-fetcher.md),
   [SR-CDP-FETCHER](0118_cdp-fetcher.md)), loaded through
   [SR-PLUGINS](0165_plugins.md).
-- The retired-key error — [`src/fux/config.py`](../src/fux/config.py).
+- The retired-key error — [`src/foxx/config.py`](../src/foxx/config.py).
 - The behaviour around the contract — [SR-URL-INGEST](0107_url-ingest.md),
   captured in
   [`work/regression/2026-08-18-ingest-and-index/`](../work/regression/2026-08-18-ingest-and-index/report.md) §6.
@@ -853,7 +853,7 @@ decision 3's argument against "middleware" collapses.
   edit away from auto-lowering it, which ruling 12 refused.
 - **A raising predicate stops warning.** It reverts to the silent failure Arpit
   ruled out on 2026-08-28, and every test still passes.
-- **A fetcher template acquires a `fux` import.** The isolation that refused a
+- **A fetcher template acquires a `foxx` import.** The isolation that refused a
   typed `RateLimited` exception has been spent on something else, and the
   argument in decision 13 should be re-run rather than assumed.
 
@@ -870,28 +870,28 @@ decision 3's argument against "middleware" collapses.
 
 ```bash
 # 1. one fetcher per URL: the config holds a path, never a list
-grep -n "fetcher" src/fux/config.py | grep -c "list\|tuple\|\[\]"
+grep -n "fetcher" src/foxx/config.py | grep -c "list\|tuple\|\[\]"
 # expect: 0
 
 # 2. core still holds zero network lines
-grep -rn "urllib\|http.client\|socket\|requests" src/fux/ --include=*.py
+grep -rn "urllib\|http.client\|socket\|requests" src/foxx/ --include=*.py
 # expect: no output — urlsrc.py loads a file, it does not open a connection
 
 # 3. the retired key still stops the run
-grep -c 'middleware' src/fux/config.py
+grep -c 'middleware' src/foxx/config.py
 # expect: the guard and its message, nothing else
 
-# 4. no fetcher is engine code: none under src/fux/, and no engine module
+# 4. no fetcher is engine code: none under src/foxx/, and no engine module
 #    imports a fetcher package by name (decision 6, SR-PLUGINS P10)
-ls src/fux/templates/*.py* 2>/dev/null; grep -rn "import fux_fetcher_" src/fux/
+ls src/foxx/templates/*.py* 2>/dev/null; grep -rn "import foxx_fetcher_" src/foxx/
 # expect: no output
 
 # 5. decision 11: the registry is asked with `root`, so consumer decoders apply
-grep -n "decode_mod\.\(decode\|claims\)" src/fux/acquire/urlsrc.py
+grep -n "decode_mod\.\(decode\|claims\)" src/foxx/acquire/urlsrc.py
 # expect: every call passes `root` as its last argument
 
 # 6. decision 11: no skip reason is assembled from the content type
-grep -n "no decoder for {content_type" src/fux/acquire/urlsrc.py
+grep -n "no decoder for {content_type" src/foxx/acquire/urlsrc.py
 # expect: exactly one — the branch where NOTHING claims the type
 ```
 
@@ -904,7 +904,7 @@ grep -n "no decoder for {content_type" src/fux/acquire/urlsrc.py
 document is never listed here — the body may name one, but archive is not
 evidence.*
 
-**Records** — [SR-LAWS](0001_LAWS.md) · [SR-DOTFUX](0102_fux-directory.md) ·
+**Records** — [SR-LAWS](0001_LAWS.md) · [SR-DOTFOXX](0102_foxx-directory.md) ·
 [SR-URL-INGEST](0107_url-ingest.md) · [SR-RECORD](0109_index-record.md) ·
 [SR-CONFIG](0113_config.md) · [SR-EXTRACTED](0115_extracted-mode.md) ·
 [SR-SOURCES](0116_url-list.md) · [SR-CDP-FETCHER](0118_cdp-fetcher.md) ·
@@ -913,11 +913,11 @@ evidence.*
 
 **Code**
 
-- [`packages/fux-fetcher-cdp/`](../packages/fux-fetcher-cdp/)
-- [`packages/fux-fetcher-http/`](../packages/fux-fetcher-http/)
-- [`src/fux/config.py`](../src/fux/config.py)
-- [`src/fux/acquire/urlsrc.py`](../src/fux/acquire/urlsrc.py)
-- [`src/fux/plugins.py`](../src/fux/plugins.py)
+- [`packages/foxx-fetcher-cdp/`](../packages/foxx-fetcher-cdp/)
+- [`packages/foxx-fetcher-http/`](../packages/foxx-fetcher-http/)
+- [`src/foxx/config.py`](../src/foxx/config.py)
+- [`src/foxx/acquire/urlsrc.py`](../src/foxx/acquire/urlsrc.py)
+- [`src/foxx/plugins.py`](../src/foxx/plugins.py)
 - [`tests/ingest/test_url_parallel.py`](../tests/ingest/test_url_parallel.py)
 
 **Measured evidence**

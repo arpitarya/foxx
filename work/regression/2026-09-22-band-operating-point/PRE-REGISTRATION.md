@@ -5,7 +5,7 @@ run: 2026-09-22-band-operating-point
 item: W-213
 filed: 2026-09-22
 measured: "not yet"
-engine: 7d41fdab (fux-engine 3.0.0-alpha.2)
+engine: 7d41fdab (foxx 3.0.0-alpha.2)
 prediction: W-213-BAND-OPERATING-POINT
 ---
 <!-- ADDENDUM 2026-09-22, before the primary rung was captured: the `prediction:`
@@ -21,7 +21,7 @@ prediction: W-213-BAND-OPERATING-POINT
 ## What is being asked
 
 [W-204 phase D](../2026-09-22-golden-final-score/FINAL-SCORE.md) measured what
-fux's abstention **costs**: HEAD withheld on **818 of 2 992** questions and the
+foxx's abstention **costs**: HEAD withheld on **818 of 2 992** questions and the
 key says **747 of those were answerable**. On sets 2 and 3, **fourteen answerable
 questions are sacrificed for every unanswerable one caught.** The rates barely
 move across a **357×** corpus range, so this is where the threshold sits and not
@@ -43,7 +43,7 @@ threshold below is fixed now, and it does not move afterwards.
 ## The arms
 
 **Baseline:** `[confidence] separation_floor = 0.10` — the shipped engine
-default (`src/fux/query/confidence.py::SEPARATION_FLOOR`).
+default (`src/foxx/query/confidence.py::SEPARATION_FLOOR`).
 
 **Treatment:** `separation_floor ∈ {0.00, 0.02, 0.05, 0.15, 0.20, 0.30}`.
 `0.00` is *the clause off* — `separation < 0.0` is never true — and it is in the
@@ -60,7 +60,7 @@ grid because *"does this gate earn its place at all"* is a legitimate arm.
 block **once per question** and re-evaluates the band at each candidate floor by
 **constructing the engine's own `Confidence` object** with a different floor.
 
-⚠ **It imports `fux.query.confidence` rather than reimplementing the rule.** A
+⚠ **It imports `foxx.query.confidence` rather than reimplementing the rule.** A
 second copy of the band policy in a measurement tool is the restatement
 [SR-LAW-0](../../../records/0002_LAW-0-authority.md) decision 1 forbids by its
 own test: the tool and the engine could disagree while both looked correct, and
@@ -76,7 +76,7 @@ model exists to price.
 
 **Primary endpoint: total utility at the published `c = 2`**, per question:
 
-| fux did | the question | utility |
+| foxx did | the question | utility |
 |---|---|---|
 | answered (`answerable: true`) | the proxy says it quoted the key's evidence | **+1** |
 | answered | the proxy says it did not | **−2** |
@@ -87,7 +87,7 @@ confidence target `t = 0.75`, frozen before any score in this project existed,
 and this run does not touch it (decision 10b).
 
 **What is traded, stated plainly:** lowering the floor buys answers and pays in
-wrong ones; raising it buys silence and pays in answers fux could have given.
+wrong ones; raising it buys silence and pays in answers foxx could have given.
 The utility is the exchange rate, and it was set before the rate was known.
 
 ## The answer-quality arm — a NAMED PROXY, and its bias is declared in advance
@@ -97,7 +97,7 @@ in the report** (W-213 DoD 2: *"choosing neither, silently, is how this item
 becomes a number-lowering exercise"*).
 
 **The proxy is `evidence_quoted`** — `tools/golden-score/score.py`'s existing
-mechanical test: does the key's evidence quote appear in fux's answer text,
+mechanical test: does the key's evidence quote appear in foxx's answer text,
 whitespace-collapsed and case-folded. **It is imported, not re-written.**
 
 ⚠ **A judged arm was considered and is not available.** The `judged` series
@@ -106,7 +106,7 @@ is barred by [L1](../../../records/0003_LAW-1-zero-cost.md) and no local judge i
 set up in this repository. **Waiting for one would park the item indefinitely.**
 
 🔴 **The proxy's bias has a DIRECTION, and it is stated before the numbers
-exist.** A substring test **under-detects correct answers** — fux can answer
+exist.** A substring test **under-detects correct answers** — foxx can answer
 correctly and paraphrase, matching nothing. It cannot over-detect: a quote that
 is present is present. So answering is systematically **under**-valued, and:
 
@@ -202,7 +202,7 @@ and it is not enough to claim the engine is better.
 🔴 **The rungs are rebuilt per arm and never in place.** `corpora/golden/rung-*/`
 is **kept, not scratch** (Arpit, 2026-09-12), and HEAD refuses its shards
 outright (*"written by analyzer 'v2', this reader is 'v3'"*). `arm_corpus.py`
-copies each rung to `fux-lab/arms/runs/w213-head/` and ingests it with HEAD's own
+copies each rung to `foxx-lab/arms/runs/w213-head/` and ingests it with HEAD's own
 engine, per SR-RS decision 24b.
 
 ⚠ **The rebuild flattens per-document commit dates to one stamp**, so any
@@ -216,7 +216,7 @@ result generalises to, and that limit is named here rather than discovered later
 ```console
 $ for r in seed 00100 00200 00500 01000 02000 05000 10000; do \
     .venv/bin/python tools/quality-controls/arm_corpus.py \
-      --rung rung-$r --arm w213-head --fux "$PWD/.venv/bin/fux"; done
+      --rung rung-$r --arm w213-head --foxx "$PWD/.venv/bin/foxx"; done
 $ .venv/bin/python tools/quality-controls/band_sweep.py capture \
     --arm w213-head --out work/regression/2026-09-22-band-operating-point/evidence
 $ .venv/bin/python tools/quality-controls/band_sweep.py sweep \
@@ -226,7 +226,7 @@ $ .venv/bin/python tools/quality-controls/band_sweep.py sweep \
 
 ## What this run may NOT claim
 
-- **That fux's answers are better or worse.** `evidence_quoted` is a substring
+- **That foxx's answers are better or worse.** `evidence_quoted` is a substring
   test and is named as a proxy everywhere it appears.
 - **Anything about a blind measurement.** There is no blind arm and there cannot
   be one on retired data.

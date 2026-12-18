@@ -20,7 +20,7 @@ import zlib
 
 import pytest
 
-from fux.decode import decode
+from foxx.decode import decode
 
 # -- fixture builders -------------------------------------------------------
 
@@ -207,7 +207,7 @@ def _sheet(rows: list[list[str]], *, phantoms: bool = False) -> bytes:
 
 
 def _tuned(tmp_path, text: str):
-    from fux.tune import TUNE_NAME
+    from foxx.tune import TUNE_NAME
 
     path = tmp_path / TUNE_NAME
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -248,8 +248,8 @@ def test_an_xlsx_wider_than_max_cols_discloses_the_dropped_columns():
     column cap. The notice carries a NUMBER where the row notice does not: a
     sheet's width is a property of the sheet, so the text is stable, while a row
     count would move every time the file grows. The cap is read from the
-    template `fux setup` writes, never typed here (W-225 stage 4a, SR-LAW-12)."""
-    from fux.decode.ext.limits import template_limits
+    template `foxx setup` writes, never typed here (W-225 stage 4a, SR-LAW-12)."""
+    from foxx.decode.ext.limits import template_limits
 
     MAX_COLS = template_limits()["xlsx"]["max_cols"]
     out = decode(_sheet([[f"c{i}" for i in range(MAX_COLS + 5)]]), "book.xlsx", root=configured_root())
@@ -362,7 +362,7 @@ def test_every_registered_extension_survives_garbage_without_raising():
     """A corrupt file among ten thousand must not end the run. Some decoders
     return None and some raise DecodeFailed; neither may be an uncaught error.
     """
-    from fux.decode import DecodeFailed, registry
+    from foxx.decode import DecodeFailed, registry
 
     for ext in sorted(registry()):
         try:
@@ -444,7 +444,7 @@ def test_yaml_block_scalars_are_dedented_by_their_own_indent():
     assert "restart after draining\nthen verify" in out
 
 def test_csv_truncates_rather_than_indexing_a_dataset():
-    """The limit is `.fux/config/tune.toml [index] max_table_rows`, default 20 000 since 2026-09-06.
+    """The limit is `.foxx/config/tune.toml [index] max_table_rows`, default 20 000 since 2026-09-06.
     It was a hard-coded 500, and that number silently dropped the tail of every
     file over it — a fact in row 600 was not decoded, not indexed and not
     citable, with only this notice as the signal."""

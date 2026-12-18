@@ -1,14 +1,14 @@
 ---
 type: Proposal
 title: Index stores — the index may live in git or in a database; one store boundary, a writer and a reader
-description: Arpit's ask (2026-10-04, clarified 2026-10-05) — today the index is committed to a repository; in future it may live in a database outside any repository, with fux's writer and reader as separate modules against it, and both kinds of index existing in parallel. Proposes lifting the existing store/reader + store/writer seam into one store boundary with two implementations (`git` = today's JSONL shards, `sql` = SQLite first, Postgres second), one writer publishing generations, readers syncing a generation into the local derived plane so `fux ask` stays a local, offline process. Reader and writer ship as separate packages over a shared core — the writer Python only, the reader Python and Node (ruled 2026-10-05) — while `fux-engine` stays the all-in-one distribution exactly as today, and the generation carries the ranking knobs so a repo-less reader ranks identically. Database research: SQLite is the format (a generation file at a path or on object storage/static HTTPS), PostgreSQL the one hosted server. Nothing committed changes shape. Seven forks are Arpit's; F4 (a Node writer) is ruled no.
+description: Arpit's ask (2026-10-04, clarified 2026-10-05) — today the index is committed to a repository; in future it may live in a database outside any repository, with foxx's writer and reader as separate modules against it, and both kinds of index existing in parallel. Proposes lifting the existing store/reader + store/writer seam into one store boundary with two implementations (`git` = today's JSONL shards, `sql` = SQLite first, Postgres second), one writer publishing generations, readers syncing a generation into the local derived plane so `foxx ask` stays a local, offline process. Reader and writer ship as separate packages over a shared core — the writer Python only, the reader Python and Node (ruled 2026-10-05) — while `foxx` stays the all-in-one distribution exactly as today, and the generation carries the ranking knobs so a repo-less reader ranks identically. Database research: SQLite is the format (a generation file at a path or on object storage/static HTTPS), PostgreSQL the one hosted server. Nothing committed changes shape. Seven forks are Arpit's; F4 (a Node writer) is ruled no.
 status: proposed
 timestamp: 2026-10-05T00:30:00Z
 ---
 
 # Index stores — git today, a database tomorrow, the same index either way
 
-**Arpit, 2026-10-04 (Cowork):** *"Right now fux writes everything in JSONL
+**Arpit, 2026-10-04 (Cowork):** *"Right now foxx writes everything in JSONL
 files. I want a feature where it can write the data in a vector DB or an SQL
 DB as well … the configuration can write it either into a DB or into a JSONL
 file."*
@@ -16,7 +16,7 @@ file."*
 **Arpit, 2026-10-05, clarifying the first draft:** *"I don't want SQLite to be
 git-committed. The way I was thinking about it: right now the index is present
 in git, but in future the index can be present in a DB, not in a repository.
-Fux can have a writer and a reader, two separate modules, and everybody can use
+Foxx can have a writer and a reader, two separate modules, and everybody can use
 it. Both can exist in parallel."*
 
 ⚠ **§8 graduated 2026-10-18 into W-282 (closed — [the layer map](../../records/README.md), [SR-WORK-RELEASE](../../records/0063_WORK-release.md) d15)** — Arpit: *"we are going to build it out."* §8's finding that the split already exists in the module tree is **wrong**: about 125 imports cross its own lines; W-282 §Research has the count, and three placements below are corrected there. The rest of this file stays parked. **Order ruled 2026-10-18 (W-282 F3):** the split ships first; this proposal is then rewritten against the split packages. ⚠ **The split is built (2026-10-18, W-282 Steps 1–2):** what §8 proposed is now [`records/README.md` §The layer map](../../records/README.md) and [SR-WORK-RELEASE](../../records/0063_WORK-release.md) decision 15 — `cli.py` and the decoders, fetchers and PII engine are core, not reader; there is no per-distribution `hatch_build.py` but one `packages/layer_hook.py`. §8 below is the proposal as written; read those for what exists, and rewrite §8 against them before B-272 graduates.
@@ -31,17 +31,17 @@ below, because one piece of it survives as the bridge between the two stores.)*
 
 1. **Name the seam that already exists and make it the boundary.** Every
    Python read of the committed index goes through one function,
-   [`store/reader.py::read_index(root)`](../../src/fux/store/reader.py) (19
+   [`store/reader.py::read_index(root)`](../../src/foxx/store/reader.py) (19
    call sites: query, graph, mcp, serve, doctor, enrich, correct, sources),
    and every write through one,
-   [`store/writer.py::write_index(root, records)`](../../src/fux/store/writer.py)
+   [`store/writer.py::write_index(root, records)`](../../src/foxx/store/writer.py)
    (ingest, maintain). Node mirrors it in
    [`node/src/store/reader.mjs`](../../node/src/store/reader.mjs). **The
    writer and the reader Arpit asked for are already two modules** — what they
    lack is a second implementation and a config key that picks one. This is
    Lucene's `Directory` move: the engine talks to an abstract store; where the
    bytes live is the implementation's business.
-2. **Two stores, same records.** `store = "git"` is today's `.fux/index/*.jsonl`,
+2. **Two stores, same records.** `store = "git"` is today's `.foxx/index/*.jsonl`,
    byte for byte, no change. `store = "sql"` is the index held in a database
    **outside any repository** — a SQLite file at any path (zero dependencies in
    both runtimes), or a Postgres database by DSN (a dependency each side,
@@ -49,7 +49,7 @@ below, because one piece of it survives as the bridge between the two stores.)*
    the canonical JSON object SR-INDEX-RECORD already defines. A sql store holds
    the same `id · loc · sha · terms · edges …` — hashes, never content (L3) —
    and nothing a git store could not.
-3. **One writer, many readers, by generation.** The writer (`fux ingest` on
+3. **One writer, many readers, by generation.** The writer (`foxx ingest` on
    CI, or one person's machine) writes a complete record set under a new
    **generation** in one transaction, then flips the store's `current` pointer
    — the database form of today's tmp-file-and-rename. Readers only ever see
@@ -57,10 +57,10 @@ below, because one piece of it survives as the bridge between the two stores.)*
    and says so (optimistic; the merge driver's *higher `ver` wins* stays the
    per-record rule). In sql mode the generation **replaces** `write.lock`
    (SR-LOCKS) — the transaction is the mutex.
-4. **The reader syncs, it does not query the server.** `fux ask` stays *"a
-   local process reading local files"* (`.fux/README.md`): a reader fetches
-   the current generation once into its derived plane (`.fux/runtime/`, or
-   `~/.cache/fux/<index>/` when there is no repo) and builds the accelerator
+4. **The reader syncs, it does not query the server.** `foxx ask` stays *"a
+   local process reading local files"* (`.foxx/README.md`): a reader fetches
+   the current generation once into its derived plane (`.foxx/runtime/`, or
+   `~/.cache/foxx/<index>/` when there is no repo) and builds the accelerator
    from those records exactly as it builds it from shards today. The sync is
    the **third fenced, opt-in networked path** under L5 (after URL ingest and
    `answer`'s refer), announced on stderr like the other two. Ranking, the
@@ -69,22 +69,22 @@ below, because one piece of it survives as the bridge between the two stores.)*
    once** (§3 says how), and it is **F1** if Arpit wants the other model.
 5. **"Both in parallel" is true at two levels.** Across repos: some run
    `git`, some `sql`, same engine, same verbs, same `--json`. Within one repo:
-   a `git` index may be **published** into a `sql` store (`fux publish`, the
+   a `git` index may be **published** into a `sql` store (`foxx publish`, the
    surviving half of the sink draft — shape C) so a team server mirrors what
    the repo commits; the repo stays the source of truth. The reverse (a sql
    index written back into a repo) is not offered: it would make `git` a
-   cache of a server, which inverts what fux is.
+   cache of a server, which inverts what foxx is.
 6. **Deterministic at the record level, stated once.** L4 today reads as
    *same sources → byte-identical shards*. The property that actually
    carries the engine is *same sources → byte-identical canonical record set
    and root digest*; the git store makes that into file bytes, the sql store
-   keeps it as a digest column. `fux ingest --check` compares digests on
+   keeps it as a digest column. `foxx ingest --check` compares digests on
    either store. One clarifying sentence in SR-INDEX-LIFECYCLE, no change to
    the law text — **F6**.
 
-7. **Reader and writer ship as separate packages** (`fux-reader`,
-   `fux-writer`, over a shared `fux-core`; **the writer is Python only, the
-   reader Python and Node** — ruled 2026-10-05) **and `fux-engine` stays
+7. **Reader and writer ship as separate packages** (`foxx-reader`,
+   `foxx-writer`, over a shared `foxx-core`; **the writer is Python only, the
+   reader Python and Node** — ruled 2026-10-05) **and `foxx` stays
    everything combined, exactly as today** — same name, same install, same
    verbs on PyPI and npm; the split adds two smaller doors, it closes none — a chat agent's backend installs only the reader, a git hook
    only the writer. The generation **carries the ranking knobs** so a reader
@@ -99,9 +99,9 @@ below, because one piece of it survives as the bridge between the two stores.)*
 
 | case | why git cannot be the store | what the sql store gives |
 |---|---|---|
-| **A knowledge base with no repo** — a wiki, a Confluence space, a shared drive, read by agents | there is no tree to commit into; the "repo" would exist only to hold `.fux/` | one index, one DSN, every agent and MCP server reads it; the writer is a scheduled `fux ingest` |
+| **A knowledge base with no repo** — a wiki, a Confluence space, a shared drive, read by agents | there is no tree to commit into; the "repo" would exist only to hold `.foxx/` | one index, one DSN, every agent and MCP server reads it; the writer is a scheduled `foxx ingest` |
 | **Org-wide, many repos, one question** | each repo holds its own index; nothing asks across them | one store, many indexes (`index_id`), or one index whose `loc` carries a source prefix — **F3** |
-| **Scale** — this repo is 2 177 documents / 40 MB of shards; at 100 000 documents the committed plane is ~2 GB of JSONL in every clone | SR-INDEX-LIFECYCLE: *"committed index size is measured, never gated"* — honest, and a ceiling | the clone carries `.fux/` config only; the reader syncs one generation (a 40 MB download, once, not a 2 GB history forever) |
+| **Scale** — this repo is 2 177 documents / 40 MB of shards; at 100 000 documents the committed plane is ~2 GB of JSONL in every clone | SR-INDEX-LIFECYCLE: *"committed index size is measured, never gated"* — honest, and a ceiling | the clone carries `.foxx/` config only; the reader syncs one generation (a 40 MB download, once, not a 2 GB history forever) |
 | **Readers who are not developers** — a support team's agent, a dashboard | they do not clone repos | a DSN and the Node bundle |
 | **Access control on the index itself** | git grants the whole tree | the database grants the index; the sources keep their own ACLs (L3 unchanged) |
 
@@ -140,7 +140,7 @@ edges       (gen, id, dst, kind, grade, al)
 same bytes a shard line would hold — so the reader rebuilds records
 byte-identically and the root digest is computable without trusting the
 flattened columns. The flattened columns exist for SQL consumers and for
-`fux doctor`; `terms`/`edges` exist so a future direct-query reader (shape B)
+`foxx doctor`; `terms`/`edges` exist so a future direct-query reader (shape B)
 has something to query without a redesign. `written_at` is on `generations`,
 never on a record: a wall clock is a fact about a run (the W-199 `outcome`
 lesson), and a generation is a run.
@@ -153,34 +153,34 @@ store   = "git"                        # "git" | "sql"
 shards  = 256                          # git only
 git_timeout_s = 120                    # git only
 
-# Present only when store = "sql". The index then lives HERE and .fux/index/ is absent.
+# Present only when store = "sql". The index then lives HERE and .foxx/index/ is absent.
 # [index.sql]
-# url      = "env:FUX_INDEX_URL"       # sqlite:///abs/path/index.sqlite  |  postgres://host/db
+# url      = "env:FOXX_INDEX_URL"       # sqlite:///abs/path/index.sqlite  |  postgres://host/db
 # index_id = "acme-knowledge"          # one database may hold many indexes
-# sync_dir = ".fux/runtime"            # where a reader keeps the synced generation; "~/.cache/fux" when no repo
+# sync_dir = ".foxx/runtime"            # where a reader keeps the synced generation; "~/.cache/foxx" when no repo
 ```
 
 **`env:` is how a secret satisfies L12**: the key is present and names where
-the value is; fux refuses a missing variable by name, exactly as it refuses a
+the value is; foxx refuses a missing variable by name, exactly as it refuses a
 missing key. A DSN with a password is never a committed literal.
 
 **What the verbs do in sql mode.**
 
 | verb | git store (today) | sql store |
 |---|---|---|
-| `fux ingest` | writes shards, REGISTER, then builds | writes one generation, flips `current`, then syncs + builds locally |
-| `fux ingest --check` | re-derives, compares shard bytes | re-derives, compares root digest to `current` |
-| `fux build` | derives runtime from shards | **syncs** `current` if the local generation differs, then derives — the one networked step, fenced and announced |
-| `fux ask/find/answer/explain/graph/path`, `fux mcp`, `fux serve` | local | **local** — same code, same bytes, after one `build` |
-| `fux doctor` | shard health, register drift | reachability, `current` vs local generation, who wrote it, how stale |
-| `fux hooks` / merge driver | yes | **not applicable** — doctor says so instead of installing them |
-| `fux publish` *(new, shape C, F5)* | — | push a git store's current record set into a sql store as a generation |
+| `foxx ingest` | writes shards, REGISTER, then builds | writes one generation, flips `current`, then syncs + builds locally |
+| `foxx ingest --check` | re-derives, compares shard bytes | re-derives, compares root digest to `current` |
+| `foxx build` | derives runtime from shards | **syncs** `current` if the local generation differs, then derives — the one networked step, fenced and announced |
+| `foxx ask/find/answer/explain/graph/path`, `foxx mcp`, `foxx serve` | local | **local** — same code, same bytes, after one `build` |
+| `foxx doctor` | shard health, register drift | reachability, `current` vs local generation, who wrote it, how stale |
+| `foxx hooks` / merge driver | yes | **not applicable** — doctor says so instead of installing them |
+| `foxx publish` *(new, shape C, F5)* | — | push a git store's current record set into a sql store as a generation |
 
-**What stays in the repository when the index does not.** All of `.fux/`
-except `index/`: `fux.toml`, `sources/`, `decoders/`, `fetchers/`,
+**What stays in the repository when the index does not.** All of `.foxx/`
+except `index/`: `foxx.toml`, `sources/`, `decoders/`, `fetchers/`,
 `observers/`, `enrich/`, `pii.toml`, `tune.toml`, the agent guides. The
 consumer-owned code and the policy are still the repo's; only the derived
-statistics moved. SR-DOTFUX's table gains one word on the `index/` row:
+statistics moved. SR-DOTFOXX's table gains one word on the `index/` row:
 *committed — when `[index] store = "git"`*.
 
 **Node.** The Node bundle today reads shards (`reader.mjs`) and, after W-242
@@ -199,17 +199,17 @@ is a reader-side derivation and is untouched by this. F4 is closed.
   No model, no clock on a record. The reader rebuilds the accelerator from
   the synced records with the same code → Python and Node stay byte-equal.
 - **L5 — offline by default.** The read verbs never open a socket; **only the
-  sync inside `fux build`** does, fenced, opt-in by `[index.sql]`'s presence,
+  sync inside `foxx build`** does, fenced, opt-in by `[index.sql]`'s presence,
   announced on stderr. A reader that has synced once works on a plane.
 - **L9 — a use record is never committed.** This is the strongest reason for
   the sync model over direct querying: a database server **logs statements**.
   A reader that ran its postings lookups against a shared Postgres would
   leave every term hash of every question in the server's log — a use record
-  on a shared host, outside anyone's repo and outside fux's control. A sync
+  on a shared host, outside anyone's repo and outside foxx's control. A sync
   fetches a generation and never sends a query. Shape B cannot pass this.
 - **L3 — content never durable.** Unchanged: the store holds hashes, paths,
   display headings — what the shards hold. A sql store is more exposed than a
-  repo only in who can reach it, which is the database's ACL, not fux's.
+  repo only in who can reach it, which is the database's ACL, not foxx's.
 - **L6 — say "index", not "db".** Kept, and sharper: the index *lives in* a
   database; it is not one. The key is `store`, the values are `git` and `sql`;
   no flag says `db`. SR-LAW-6's "so where's the data?" still has the answer
@@ -219,7 +219,7 @@ is a reader-side derivation and is untouched by this. F4 is closed.
   **and the first ones on the read path**, which L2's amendment should be read
   against before F2 is ruled. **Refused on L2 as much as on L4:** `pg_search` /
   ParadeDB — BM25 inside Postgres — is **AGPL-3.0**, and would put a second
-  scorer where fux has one.
+  scorer where foxx has one.
 - **L10 — bundled output.** Store implementations are engine code, bundled;
   nothing readable lands on the consumer's machine. No new exemption — unlike
   the first draft.
@@ -228,14 +228,14 @@ is a reader-side derivation and is untouched by this. F4 is closed.
 
 ## §4 — Why a vector database is still not a store
 
-A store holds fux's records; an embedding is not a record — it is a model's
+A store holds foxx's records; an embedding is not a record — it is a model's
 output (L4), usually fetched (L5), never free in the sense L2 means. So
-`store = "vector"` does not exist in this proposal, and nothing in fux computes
+`store = "vector"` does not exist in this proposal, and nothing in foxx computes
 an embedding. **What a Postgres store does give the consumer for free** is a
 place: pgvector or `sqlite-vec` tables **beside** the generation, written by
 the consumer's own job (which re-reads the source by `loc`, exactly as the
 refer plane does), read by the consumer's own application, and **never opened
-by `fux ask`**. A hybrid-ranking arm, if ever wanted, is a separate proposal
+by `foxx ask`**. A hybrid-ranking arm, if ever wanted, is a separate proposal
 measured on the golden ladder — not a column.
 
 ## §5 — Shapes compared
@@ -244,14 +244,14 @@ measured on the golden ladder — not a column.
 |---|---|---|---|---|---|---|
 | **A** store boundary; `git` + `sql`; reader **syncs** a generation, queries locally | this proposal | ✓ | ✓ one fenced step | ✓ | ✓ (SQLite) · deps for Postgres | **recommended** |
 | **B** `sql` store queried **directly** — postings, or BM25, computed by the server | fewer local files; a server per question | ✗ a second scorer / server-side arithmetic | ✗ socket per `ask` | ✗ server logs hold term hashes | ✗ pg_search AGPL | **refused for v1**; the schema leaves the door open |
-| **C** `git` store + `fux publish` into a `sql` store | the first draft's sink, as a bridge | ✓ | ✓ | ✓ | ✓ | **kept as the within-one-repo "parallel"** — F5 |
+| **C** `git` store + `foxx publish` into a `sql` store | the first draft's sink, as a bridge | ✓ | ✓ | ✓ | ✓ | **kept as the within-one-repo "parallel"** — F5 |
 | **D** object store (S3-style) as a third store | same boundary, blob per generation | ✓ | ✓ | ✓ | ✓ | later; nothing in A blocks it |
 | **E** SQLite file **committed** in the repo | the first draft's misreading | ✗ bytes | ✓ | ✓ | ✓ | **refused** — SR-INDEX-LIFECYCLE already did, and Arpit confirmed 2026-10-05 |
 
-**Why the sync model and not direct query, in one line each:** `fux ask`
+**Why the sync model and not direct query, in one line each:** `foxx ask`
 stays offline (L5); no question leaves the machine (L9); one scorer, two
 languages, byte-equal (L4); a dead server degrades to *stale*, not *down*
-(`fux doctor` names the generation age) — the `answer` verb's `cached` verdict
+(`foxx doctor` names the generation age) — the `answer` verb's `cached` verdict
 already taught readers what that word means.
 
 **Prior art, each cited for one point.** Lucene's `Directory` — the engine
@@ -277,12 +277,12 @@ AGPL, and is the thing shape B would become.
 - ~~**F4 — the Node writer.**~~ **Ruled 2026-10-05: no.** The writer is Python only;
   the reader is Python and Node. (W-242's Node build of the derived runtime is
   not an index write and stands.)
-- **F5 — `fux publish`.** Whether the git→sql bridge ships (shape C), and as a
-  verb or a `fux build` flag.
+- **F5 — `foxx publish`.** Whether the git→sql bridge ships (shape C), and as a
+  verb or a `foxx build` flag.
 - **F7 — a reader in the browser.** Not v1; the SPA's backend is the reader.
   Reachable later from a SQLite generation on static HTTPS (§8, §9).
-- **F8 — the package split.** Three distributions (`fux-core`, `fux-reader`,
-  `fux-writer`) beside `fux-engine`, which stays the combined one, in the same change as the store boundary
+- **F8 — the package split.** Three distributions (`foxx-core`, `foxx-reader`,
+  `foxx-writer`) beside `foxx`, which stays the combined one, in the same change as the store boundary
   or as a second step after it. §8 recommends the same change: the boundary is
   what makes the split cut cleanly.
 - **F6 — the L4 sentence.** Add to SR-INDEX-LIFECYCLE: *byte-identity is a
@@ -291,31 +291,31 @@ AGPL, and is the thing shape B would become.
 
 ## §7 — What building it would touch (for the W-nn this graduates into)
 
-- `src/fux/store/` — `boundary.py` (the protocol), `git/` (today's
+- `src/foxx/store/` — `boundary.py` (the protocol), `git/` (today's
   `reader.py`, `writer.py`, `format.py`, `resident.py` moved), `sql/`
   (`sqlite.py`, `postgres.py`, `schema.sql`, `sync.py`); `store/__init__.py`
   picks by `[index] store`. The 19 `read_index` call sites change one import.
-- `src/fux/derive/_build.py` — sync before derive in sql mode.
-- `src/fux/maintain/` — `write.lock` bypassed in sql mode; hooks and the merge
+- `src/foxx/derive/_build.py` — sync before derive in sql mode.
+- `src/foxx/maintain/` — `write.lock` bypassed in sql mode; hooks and the merge
   driver refuse with a message.
-- `src/fux/config.py`, `fux.toml` template, `constants.toml` — `[index] store`,
+- `src/foxx/config.py`, `foxx.toml` template, `constants.toml` — `[index] store`,
   `[index.sql]`, `env:` resolution.
-- `src/fux/doctor.py` — reachability, generation age, writer identity.
+- `src/foxx/doctor.py` — reachability, generation age, writer identity.
 - `node/src/store/` — `reader.mjs` behind the same boundary; `sqlite.mjs` via
   `node:sqlite`.
 - Records amended in the same change: [SR-INDEX-LIFECYCLE](../../records/0108_index-lifecycle.md)
-  (the boundary, F6's sentence, `--check` by digest), [SR-DOTFUX](../../records/0102_fux-directory.md)
+  (the boundary, F6's sentence, `--check` by digest), [SR-DOTFOXX](../../records/0102_foxx-directory.md)
   (`index/` conditional), [SR-LOCKS](../../records/0140_locks.md) (generation in sql mode),
   [SR-CONFIG](../../records/0113_config.md), [SR-ACCELERATOR](../../records/0110_accelerator.md)
   (built from records, not from shards), [SR-LAW-5](../../records/0007_LAW-5-offline-by-default.md)
   (the third fenced path — his word), [SR-MERGE-DRIVER](../../records/0130_merge-driver.md)
   and [SR-HOOKS](../../records/0129_hooks.md) (git-only), [SR-NODE-SEARCH](../../records/0153_node-search.md),
-  [SR-DOCTOR](../../records/0152_doctor.md), `.fux/README.md` (`index/` row; the *What fux is* paragraph gains *"or in a store you run"*).
-- Packaging (§8, F8): `pyproject.toml` → a `uv` workspace with `fux-core`, `fux-reader`, `fux-writer` and `fux-engine` (the combined one, unchanged for its users); `node/` → one reader bundle, core inlined (no Node writer — ruled); `hatch_build.py` per distribution; [SR-CLI](../../records/0101_cli-surface.md) and [SR-API](../../records/0154_api.md) name which package owns each verb and the library surface.
+  [SR-DOCTOR](../../records/0152_doctor.md), `.foxx/README.md` (`index/` row; the *What foxx is* paragraph gains *"or in a store you run"*).
+- Packaging (§8, F8): `pyproject.toml` → a `uv` workspace with `foxx-core`, `foxx-reader`, `foxx-writer` and `foxx` (the combined one, unchanged for its users); `node/` → one reader bundle, core inlined (no Node writer — ruled); `hatch_build.py` per distribution; [SR-CLI](../../records/0101_cli-surface.md) and [SR-API](../../records/0154_api.md) name which package owns each verb and the library surface.
 - Tests: the same record set written to `git` and to `sql` yields the same
-  root digest and the same `fux ask --json` on both; a reader with a synced
+  root digest and the same `foxx ask --json` on both; a reader with a synced
   generation answers with the network fenced off; a second writer against a
-  moved `current` exits 1 naming both generations; `fux doctor` reports
+  moved `current` exits 1 naming both generations; `foxx doctor` reports
   generation age; the import-fence test lists `store/sql/sync.py` as the third
   networked module and nothing else.
 
@@ -326,40 +326,40 @@ a separate chat agent in a single-page application, you don't need a writer —
 you just need a reader. If you're updating the DB through hooks, you just need
 a writer — you don't need a reader. How can the package be structured?"*
 
-⚠ **Corrected 2026-10-18 (W-282 (closed — [the layer map](../../records/README.md), [SR-WORK-RELEASE](../../records/0063_WORK-release.md) d15) §Research):** the sentence below is wrong — 86 reader→writer and 36 writer→reader imports; `derive/` belongs to the reader; `answer` needs decoders, fetchers and PII; `@fux` on npm is taken; PEP 420 conflicts with `fux/__init__.py`.
+⚠ **Corrected 2026-10-18 (W-282 (closed — [the layer map](../../records/README.md), [SR-WORK-RELEASE](../../records/0063_WORK-release.md) d15) §Research):** the sentence below is wrong — 86 reader→writer and 36 writer→reader imports; `derive/` belongs to the reader; `answer` needs decoders, fetchers and PII; `@foxx` on npm is taken; PEP 420 conflicts with `foxx/__init__.py`.
 
 **Finding: the split already exists in the module tree; only the distribution
-hides it.** `src/fux/` is one wheel (`fux-engine`, `dependencies = []`) and
-`node/` is one bundle (`fux-engine`, `fux.mjs`). Inside, the modules sort
+hides it.** `src/foxx/` is one wheel (`foxx`, `dependencies = []`) and
+`node/` is one bundle (`foxx`, `foxx.mjs`). Inside, the modules sort
 cleanly:
 
 | package | holds today's | verbs | installs for |
 |---|---|---|---|
-| **`fux-core`** · Python + Node | `store/format.py`, `canonical.py`, `recordschema.py`, `schema.py`, `constants.py` + `constants.toml`, `schemas/`, `text/tokenize.py` (the analyzer), `config.py`, `errors.py` — pure functions, **no I/O, no socket** | none | everyone, transitively |
-| **`fux-reader`** · **Python + Node** | the store boundary's **read** half (`git`, `sqlite`; `[postgres]` extra), `query/`, `graph/`, `refer/`, `serve/`, `mcp.py`, `api.py`, `observe.py`, `doctor`'s read checks | `ask` `find` `answer` `lexical` `explain` `graph` `path` `serve` `mcp` `verify` | the SPA's backend, an MCP server, any agent host — **no decoders, no fetchers, no CDP, no PII engine, no git** |
-| **`fux-writer`** · **Python only** (ruled) | the store boundary's **write** half, `ingest/`, `decode/`, `derive/` (build), `maintain/` (hooks, daemon, merge driver), `enrich.py`, `correct.py`, `identifiers_cmd.py`, `setup.py` + `templates/`, `sources.py`, `tune.py`, `output_config.py` | `setup` `ingest` `build` `add` `remove` `enrich` `correct` `identifiers` `hooks` `daemon` `tune` `output` | CI, a git hook, the one machine that writes — **no ranking, no serve, no MCP** |
-| **`fux-engine`** — **everything combined, exactly as today** (Arpit, 2026-10-05) | the CLI; depends on core + reader + writer, or keeps shipping as the single wheel / single bundle it is now | all | what a developer installs today — same name on PyPI and npm, same verbs, same `--json`; nothing changes for them |
+| **`foxx-core`** · Python + Node | `store/format.py`, `canonical.py`, `recordschema.py`, `schema.py`, `constants.py` + `constants.toml`, `schemas/`, `text/tokenize.py` (the analyzer), `config.py`, `errors.py` — pure functions, **no I/O, no socket** | none | everyone, transitively |
+| **`foxx-reader`** · **Python + Node** | the store boundary's **read** half (`git`, `sqlite`; `[postgres]` extra), `query/`, `graph/`, `refer/`, `serve/`, `mcp.py`, `api.py`, `observe.py`, `doctor`'s read checks | `ask` `find` `answer` `lexical` `explain` `graph` `path` `serve` `mcp` `verify` | the SPA's backend, an MCP server, any agent host — **no decoders, no fetchers, no CDP, no PII engine, no git** |
+| **`foxx-writer`** · **Python only** (ruled) | the store boundary's **write** half, `ingest/`, `decode/`, `derive/` (build), `maintain/` (hooks, daemon, merge driver), `enrich.py`, `correct.py`, `identifiers_cmd.py`, `setup.py` + `templates/`, `sources.py`, `tune.py`, `output_config.py` | `setup` `ingest` `build` `add` `remove` `enrich` `correct` `identifiers` `hooks` `daemon` `tune` `output` | CI, a git hook, the one machine that writes — **no ranking, no serve, no MCP** |
+| **`foxx`** — **everything combined, exactly as today** (Arpit, 2026-10-05) | the CLI; depends on core + reader + writer, or keeps shipping as the single wheel / single bundle it is now | all | what a developer installs today — same name on PyPI and npm, same verbs, same `--json`; nothing changes for them |
 
 **Mechanism (Python).** One repository, one `uv` workspace, three
-distributions sharing the `fux` import namespace as PEP 420 packages
-(`fux.core`, `fux.reader`, `fux.writer`); **`fux-engine` stays the
+distributions sharing the `foxx` import namespace as PEP 420 packages
+(`foxx.core`, `foxx.reader`, `foxx.writer`); **`foxx` stays the
 all-in-one distribution** — it depends on all three and owns `cli.py`, so
-`pip install fux-engine` installs what it installs today, and a consumer who
-never hears the words *reader* or *writer* loses nothing. `pip install fux-reader[postgres]` is the SPA
+`pip install foxx` installs what it installs today, and a consumer who
+never hears the words *reader* or *writer* loses nothing. `pip install foxx-reader[postgres]` is the SPA
 backend's whole install. **Mechanism (Node, L10).** **Node is reader-only — ruled**
-(Arpit, 2026-10-05). One bundle, `@fux/reader`, with core inlined so it stays
-ONE artefact; **no `@fux/writer` ever**. **`fux-engine` on npm stays what it
+(Arpit, 2026-10-05). One bundle, `@foxx/reader`, with core inlined so it stays
+ONE artefact; **no `@foxx/writer` ever**. **`foxx` on npm stays what it
 is today — the one combined bundle, which on Node *is* the reader** (its own
-description already says *"Read a fux index from Node"*). The Python side
-alone carries `fux-writer`.
+description already says *"Read a foxx index from Node"*). The Python side
+alone carries `foxx-writer`.
 
-**Doctor splits too.** `fux-reader` ships the read checks (store reachable,
-generation age, runtime matches generation); `fux-writer` the write checks
+**Doctor splits too.** `foxx-reader` ships the read checks (store reachable,
+generation age, runtime matches generation); `foxx-writer` the write checks
 (sources, decoders, PII rules, register drift). The CLI's `doctor` runs both.
 
 **The one thing a repo-less reader needs that it does not have today: the
 ranking knobs.** `tune.toml`, `output.toml`, the identifier digest and the
-analyzer version live in the repo's `.fux/` — an SPA backend has no repo.
+analyzer version live in the repo's `.foxx/` — an SPA backend has no repo.
 **So the writer publishes them with the generation**: the `generations` row
 carries `tune`, `output`, `identifiers`, `analyzer`, `_format` as columns, and
 a sql-store reader takes its knobs **from the generation, never from a local
@@ -369,7 +369,7 @@ a new generation, visible as such. In git mode nothing moves: the files beside
 the index are the generation.
 
 **The SPA, concretely.** Browser → the SPA's Node (or Python) backend →
-`import { ask } from '@fux/reader'` → the backend synced a generation from the
+`import { ask } from '@foxx/reader'` → the backend synced a generation from the
 sql store at start and on `NOTIFY`/poll → ranks locally → returns `--json`'s
 shape (SR-API: *one schema for three readers*). The backend holds the DSN; the
 browser never does. **A reader in the browser itself is F7**: the ranking code
@@ -378,8 +378,8 @@ page-by-page with `Range` requests (sql.js-httpvfs's pattern) — so a
 zero-backend SPA is reachable later without a redesign, but it is a new build
 target and not v1.
 
-**The hook, concretely.** `pip install fux-writer`; `fux hooks` installs
-post-commit → `fux ingest` → one generation → `current` flipped. The hook
+**The hook, concretely.** `pip install foxx-writer`; `foxx hooks` installs
+post-commit → `foxx ingest` → one generation → `current` flipped. The hook
 machine needs the DSN and nothing else; it never ranks. On CI the same two
 commands, no hook.
 
@@ -396,7 +396,7 @@ commands, no hook.
 4. Reachable from an SPA's backend over an ordinary network; eventually from a
    browser (F7).
 5. Lets the consumer put *their* tables beside the index (vectors, joins) —
-   without fux ever reading them (§4).
+   without foxx ever reading them (§4).
 6. Operational burden proportional to the consumer's size.
 
 | candidate | licence | Py / Node driver | no-server mode | atomic generation | shared writers | SPA / browser | verdict |
@@ -419,7 +419,7 @@ commands, no hook.
   fetches `current`, then the generation it names, once. One writer by rule,
   many readers by construction, no database server anywhere, zero
   dependencies in both runtimes, and F7's browser reader falls out of the same
-  file. This is the shape that matches fux's own philosophy — *a local process
+  file. This is the shape that matches foxx's own philosophy — *a local process
   reading local files* — extended by one fetch.
 - **Hosted store = PostgreSQL**, when a consumer wants a server: several
   writers (advisory lock + `current` compare-and-set), ACL per `index_id`
@@ -434,7 +434,7 @@ commands, no hook.
   gen = current`) rebuilds the same canonical records either way; the root
   digest proves it.
 - **Refused:** MongoDB (SSPL), hosted vector stores (§4), BM25-in-the-database
-  of any brand (`pg_search` AGPL; LanceDB/tantivy) — one scorer, in fux, in two
+  of any brand (`pg_search` AGPL; LanceDB/tantivy) — one scorer, in foxx, in two
   languages, byte-equal.
 - **Watch, don't adopt:** libSQL embedded replicas — if Turso's Rust database
   ships a stable Python driver and a maintained server, it is the §2 sync model
@@ -442,8 +442,8 @@ commands, no hook.
   a redesign.
 
 **One sentence on cost for the two consumers Arpit named.** The SPA team
-installs `fux-reader`, points it at a DSN or a static URL, and never learns
-what a decoder is. The hooks machine installs `fux-writer`, gets a DSN or a
+installs `foxx-reader`, points it at a DSN or a static URL, and never learns
+what a decoder is. The hooks machine installs `foxx-writer`, gets a DSN or a
 bucket credential, and never ranks anything.
 
 ## Graduation trigger
@@ -455,7 +455,7 @@ W-266 (the register's shape) notes which half of it applies to the sql store.
 
 ## References
 
-- [`src/fux/store/reader.py`](../../src/fux/store/reader.py), [`writer.py`](../../src/fux/store/writer.py), [`node/src/store/reader.mjs`](../../node/src/store/reader.mjs) — the seam that becomes the boundary.
+- [`src/foxx/store/reader.py`](../../src/foxx/store/reader.py), [`writer.py`](../../src/foxx/store/writer.py), [`node/src/store/reader.mjs`](../../node/src/store/reader.mjs) — the seam that becomes the boundary.
 - [SR-INDEX-LIFECYCLE](../../records/0108_index-lifecycle.md) §Alternatives — SQLite *as the committed plane* refused; this proposal does not reopen it.
 - [SR-LOCKS](../../records/0140_locks.md) — the one mutex a generation replaces.
 - [SR-LAW-5](../../records/0007_LAW-5-offline-by-default.md) — *"paths, plural"*: the sync is the third.

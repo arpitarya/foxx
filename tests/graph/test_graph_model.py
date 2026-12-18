@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from fux.graph.model import Edge, Graph, edges_from_records
+from foxx.graph.model import Edge, Graph, edges_from_records
 
 
 def _record(doc_id: str, edges: list[dict]) -> dict:

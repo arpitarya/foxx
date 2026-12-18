@@ -77,7 +77,7 @@ a measured reason to say so rather than a procedural one.
    grew by 8 documents, the ext tail lost 8 per rung, and every
    `index_root_sha256` moved. Where this report says a property *reproduces*, it
    means the property held on a new corpus — **never that two numbers matched.**
-2. 🔴 **`0 declines` is not `0 abstentions`.** `fux answer` returned text on all
+2. 🔴 **`0 declines` is not `0 abstentions`.** `foxx answer` returned text on all
    2 992 calls, including the **648** the band called unanswerable. The decline
    signal is the band flag. A phase-D `abstain_correct` computed from a null
    answer would be **0 by construction** and would look like a measurement.
@@ -89,12 +89,12 @@ a measured reason to say so rather than a procedural one.
 
 **Neither of the 2026-09-20 pass's two forced mid-run repairs was needed.** No
 rung carried `meta = "hashed"`; none carried `b = 0.75`. Both were consequences of
-rungs created by a `fux setup` from 2026-09-12 and read by a 2026-09-20 engine —
+rungs created by a `foxx setup` from 2026-09-12 and read by a 2026-09-20 engine —
 **W-144's upgrade trap, and it is gone because the rungs were rebuilt, not because
 anything fixed it.**
 
 ⚠ **So the trap is still there for every consumer**, and this run is not evidence
-against it: `fux setup` writes defaults out in full, a repository set up before a
+against it: `foxx setup` writes defaults out in full, a repository set up before a
 ruling keeps the old value for ever, and the only thing that cleared it here was
 recreating the repository. That is not available to a consumer with a corpus.
 

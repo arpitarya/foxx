@@ -61,16 +61,16 @@ frontmatter. **This arm builds the first one only**:
 | pattern | `\b((?:[A-Z][a-z]+[\s-]+){1,6}[A-Za-z]+)\s+\(([A-Z][A-Za-z]{1,6})\)`, on the document's own text | the regex the tag and the ruled pool were counted with. A different pattern would measure a different input |
 | a pair | short side = `analyze(short)`; long side = `analyze(long)` with a leading `The ` dropped. Hashes, through the one shared analyzer | the same hashes ingest writes and the query side computes |
 | where it lives | **on the declaring document's own committed record**, as a sorted, de-duplicated list of `[short_hashes, long_hashes]`, absent when there is none | 🔴 **the step-1 invariant**: *a committed per-document byte is a function of that document alone; everything corpus-wide is a read-time fold* (W-168 §RULED 2026-09-15). Hashes are statistics, not content ([L2](../../../records/0004_LAW-2-content-never-durable.md)) |
-| format | a new record property → **`_format` bumps** ([SR-INDEX-LIFECYCLE](../../../records/0108_index-lifecycle.md) decision 9.1), riding the unreleased 3.0 major | the same cost step 1 paid: a whole-corpus diff and `fux ingest --full` |
+| format | a new record property → **`_format` bumps** ([SR-INDEX-LIFECYCLE](../../../records/0108_index-lifecycle.md) decision 9.1), riding the unreleased 3.0 major | the same cost step 1 paid: a whole-corpus diff and `foxx ingest --full` |
 | the table | the union of every record's pairs, **folded at read time**, never committed; built identically by the scan and by the accelerator's derived plane | corpus-wide, so it is a fold |
 | the fold | for query hashes `Q`, each pair `(A, B)`: if `A ⊆ Q` and `B ⊄ Q`, add `B \ Q`; if `B ⊆ Q` and `A ⊄ Q`, add `A \ Q`. Pairs visited in sorted order, added hashes de-duplicated first-seen | set containment, both directions; deterministic under [L3](../../../records/0005_LAW-3-deterministic.md) |
 | scoring | **through `query/expand.build`**, every added hash at the arm weight, `required` = the original query's hashes | [SR-EXPAND](../../../records/0149_expand.md)'s refusal holds: a document matching none of the user's own words is dropped |
 | the key | **`[ranking] mined_weight`**, default **`0.0`**. `0.0` folds nothing and must be **byte-identical** to the engine before the key existed, asserted by a test | its own key, not `expand_weight`: the arms sweep it, and sweeping `expand_weight` would move a caller's `--expand` too |
 | a caller's `--expand` | **stacks**, as the proposal says; a hash in both takes the caller's weight | the caller's words are the more deliberate act. The harness passes none, so this does not reach the measurement |
-| `fux lexical` | **never folds** ([SR-CLI](../../../records/0101_cli-surface.md) decision 12) | the frozen baseline is the words the user typed |
+| `foxx lexical` | **never folds** ([SR-CLI](../../../records/0101_cli-surface.md) decision 12) | the frozen baseline is the words the user typed |
 | Node | `node/` folds identically, in the same change | the differential law |
 
-**Held for every arm:** the index, the rung's committed `.fux/tune.toml` as
+**Held for every arm:** the index, the rung's committed `.foxx/tune.toml` as
 it stands, `expand_weight`, the corpus and the questions. ⚠ **That tune pins
 `[bm25f] anchor = 0.0`**, while the engine default has been `1.0` since step 1's
 PASS. The pool was counted at `0.0`, so the arms keep it. **How step 4
@@ -84,7 +84,7 @@ it.
 
 🔴 **The build changes the record shape, so the frozen rung cannot be used as
 it is.** Both arms run on **a copy** of `rung-01000`, re-ingested with
-`fux ingest --full` by the build's engine. **The ladder rung itself is never
+`foxx ingest --full` by the build's engine. **The ladder rung itself is never
 re-ingested** (corpora are kept, never scratch). Both arms resolve the same 80
 questions against **one** index root, at **one** engine commit, and the report
 records both ([SR-RS](../../../records/0133_predictions.md) d21c).
@@ -170,7 +170,7 @@ For each arm value, against the baseline arm, on the same engine and index:
 | **INCONCLUSIVE** | a positive net below d19's floor with 2 held, or anything this table does not name | written up with per-query rows under `evidence/` and **handed to Arpit**, not decided by the session that ran it |
 
 ⚠ **On FAIL, what happens to the code is Arpit's.** The proposal says *"the
-table is not consulted; the miner stays as a `fux inspect` lens"*. On RM3's
+table is not consulted; the miner stays as a `foxx inspect` lens"*. On RM3's
 second FAIL he ruled the code removed (W-224). Neither default is assumed here.
 
 **Reported beside every arm, gating nothing:** `primary@1` wins and losses on
@@ -210,7 +210,7 @@ The first clearing value ships as the `[ranking] mined_weight` default, with
 same change**. It also needs byte equality across scan, accelerator, the Node
 reader and the bundle, and a CHANGELOG line. ⚠ **A `[ranking]` default changes
 every consumer's ranking on upgrade** unless their `tune.toml` pins it, and
-`fux setup` writes values out in full.
+`foxx setup` writes values out in full.
 
 ⚠ **A PASS here is `informed` and on one Claude-authored set.** It supports
 *mined `Term (ABBR)` pairs move rank 1 on set-3-u without new misses*; it says

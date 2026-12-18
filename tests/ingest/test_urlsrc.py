@@ -1,5 +1,5 @@
-"""URL source (SR-URL-INGEST, relocated by SR-DOTFUX): the consumer-fetcher
-contract, the committed URL list (the `urls:` section of `.fux/sources.yaml`
+"""URL source (SR-URL-INGEST, relocated by SR-DOTFOXX): the consumer-fetcher
+contract, the committed URL list (the `urls:` section of `.foxx/sources.yaml`
 since W-294), the opaque config table,
 offline-by-default carry-forward, and determinism. No
 test here touches the network — the fetcher under test is a fake written
@@ -8,29 +8,29 @@ into the tmp repo, which is exactly the trust boundary the design draws."""
 from __future__ import annotations
 
 from l12_fixtures import config_file, render_sources, sources_path, write_dirs
-from l12_fixtures import configured_root, scoring, template_fux_toml, url_limits, write_config
+from l12_fixtures import configured_root, scoring, template_foxx_toml, url_limits, write_config
 import pytest
 
-from fux import store
-from fux.config import load as load_config
-from fux.errors import FuxError
-from fux.ingest.run import run
-from fux.acquire.urlsrc import UrlEntry, fetch_all, load_fetcher, read_urls
-from fux.text.tokenize import tokenize
-from fux.store.format import term_hash
+from foxx import store
+from foxx.config import load as load_config
+from foxx.errors import FoxxError
+from foxx.ingest.run import run
+from foxx.acquire.urlsrc import UrlEntry, fetch_all, load_fetcher, read_urls
+from foxx.text.tokenize import tokenize
+from foxx.store.format import term_hash
 
-_TTL = template_fux_toml()["sources"]["url"]["ttl"]
+_TTL = template_foxx_toml()["sources"]["url"]["ttl"]
 
 
 def _write_fetcher(root, text, name="mw.py", encoding="utf-8"):
     """Write a fixture fetcher where the resolver looks for it.
 
-    ⚠ **`.fux/fetchers/` is the only place now.** Until 2026-09-20 a fixture
+    ⚠ **`.foxx/fetchers/` is the only place now.** Until 2026-09-20 a fixture
     could put a fetcher anywhere and point `[sources.url] fetcher` at it; that
     key is deleted (W-199 D2) and the directory is fixed, so the fixture creates
-    it rather than relying on `fux setup` having run.
+    it rather than relying on `foxx setup` having run.
     """
-    path = root / ".fux" / "fetchers" / name
+    path = root / ".foxx" / "fetchers" / name
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
     return path
@@ -53,7 +53,7 @@ def fetch(url):
     return (f"# Page {name}\\n\\nrendered body about {name}\\n".encode(), "text/markdown")
 '''
 
-URLS_FILE = ".fux/sources.yaml"
+URLS_FILE = ".foxx/sources.yaml"
 
 
 def _urls(tmp_path, rel=URLS_FILE):
@@ -61,12 +61,12 @@ def _urls(tmp_path, rel=URLS_FILE):
     return [e.value for e in read_urls(tmp_path, rel)]
 
 
-def _entries(urls, fetcher=".fux/fetchers/mw.py", decoder="prose"):
+def _entries(urls, fetcher=".foxx/fetchers/mw.py", decoder="prose"):
     """Hand-resolved entries, so `fetch_all` can be exercised without a config.
 
     ⚠ **`fetcher_path` is a PATH and `fetch` is a stem.** They were both `mw.py`
     while the fetchers directory was wherever `[sources.url] fetcher` pointed;
-    since 2026-09-20 the directory is fixed at `.fux/fetchers/` and a stem
+    since 2026-09-20 the directory is fixed at `.foxx/fetchers/` and a stem
     resolves against it, so the two are different strings and the default here
     is the path `fetcher_for("mw")` would produce.
     """
@@ -77,10 +77,10 @@ def _entries(urls, fetcher=".fux/fetchers/mw.py", decoder="prose"):
 
 
 def _write_toml(tmp_path, text, dirs=("docs",)):
-    """Write `fux.toml` and the committed directory list it now implies."""
-    (tmp_path / "fux.toml").write_text(text, encoding="utf-8")
+    """Write `foxx.toml` and the committed directory list it now implies."""
+    (tmp_path / "foxx.toml").write_text(text, encoding="utf-8")
     write_dirs(tmp_path, "".join(f"{d}{chr(10)}" for d in dirs))
-    # SR-PII decision 17: a repo without .fux/config/pii.toml refuses; empty redacts nothing.
+    # SR-PII decision 17: a repo without .foxx/config/pii.toml refuses; empty redacts nothing.
     (config_file(tmp_path, "pii")).write_text("", encoding="utf-8")
     write_config(tmp_path)
 
@@ -88,7 +88,7 @@ def _write_toml(tmp_path, text, dirs=("docs",)):
 def _yaml_entry(line: str) -> list[str]:
     """One retired-grammar URL line as a `urls:` entry block — verbatim, with
     no validation, so a fault in the line is the READER's to find."""
-    from fux.acquire.sourcesfile import render_scalar
+    from foxx.acquire.sourcesfile import render_scalar
 
     head, sep, tail = line.partition(" #")
     url, *attrs = head.split()
@@ -106,7 +106,7 @@ def _write_urls(tmp_path, lines):
 
     The cases are still spelled one URL per line in the retired `urls` grammar
     (`<url> key=value  # note`) — the shortest way to say what a case is about —
-    and this writes each as its `.fux/sources.yaml` entry (W-294), beside
+    and this writes each as its `.foxx/sources.yaml` entry (W-294), beside
     whatever `paths:` the case already listed. Comment lines stay comments; a
     duplicate or a bad attribute is written as-is, for the reader to refuse.
 
@@ -119,7 +119,7 @@ def _write_urls(tmp_path, lines):
     one states it and this leaves it alone**, which is what keeps the grammar
     cases honest.
     """
-    from fux.acquire import sourcesfile
+    from foxx.acquire import sourcesfile
 
     path = sources_path(tmp_path)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -153,7 +153,7 @@ def _write_urls(tmp_path, lines):
 
 
 def _line_of(tmp_path, needle):
-    """The 1-based line of `.fux/sources.yaml` holding `needle` — what an
+    """The 1-based line of `.foxx/sources.yaml` holding `needle` — what an
     error names now that the file's layout, not the case's list, sets lines."""
     lines = sources_path(tmp_path).read_text(encoding="utf-8").split("\n")
     return next(i for i, l in enumerate(lines, 1) if needle in l)
@@ -180,12 +180,12 @@ def test_config_parses_url_source(tmp_path):
     _init(tmp_path, urls=["https://x.test/a"])
     cfg = load_config(tmp_path)
     assert cfg.url.routes == {}  # `fetcher` was deleted 2026-09-20 (W-199 D2)
-    assert cfg.url.sources_file == ".fux/sources.yaml"
+    assert cfg.url.sources_file == ".foxx/sources.yaml"
     assert cfg.url.config == {}
     assert not hasattr(cfg.url, "meta"), "`meta` is deleted (W-194), not defaulted"
 
 
-def test_config_paths_default_into_the_fux_dir(tmp_path):
+def test_config_paths_default_into_the_foxx_dir(tmp_path):
     _write_toml(tmp_path, "[sources]\n[sources.url]\nmax_parallel = 4\n")
     cfg = load_config(tmp_path)
     # 🔴 **There is no default fetcher any more** (W-199 D2, 2026-09-20). A
@@ -193,41 +193,41 @@ def test_config_paths_default_into_the_fux_dir(tmp_path):
     # this key's slot holds now is the routes table, empty until a repo writes
     # one, and an empty table resolves nothing rather than falling back.
     assert cfg.url.routes == {}
-    assert cfg.url.sources_file == ".fux/sources.yaml"
+    assert cfg.url.sources_file == ".foxx/sources.yaml"
 
 
 def test_config_rejects_a_meta_key_outright(tmp_path):
     """W-194: deleted, not deprecated. `meta = "plain"` is as dead as
     `meta = "cleartext"` — the key is unknown, and an unknown key in a
     committed config is a named error, never a warning or a silent ignore."""
-    (tmp_path / "fux.toml").write_text(
+    (tmp_path / "foxx.toml").write_text(
         '[sources]\n[sources.url]\nmeta = "plain"\n'
     )
     write_config(tmp_path)  # every other key, so the unknown key is what fires
-    with pytest.raises(FuxError, match=r"\[sources\.url\] meta is not a fux\.toml key"):
+    with pytest.raises(FoxxError, match=r"\[sources\.url\] meta is not a foxx\.toml key"):
         load_config(tmp_path)
 
 
 def test_config_rejects_an_inline_urls_list_and_names_the_file(tmp_path):
     # It names the KEY that holds the list's path — since W-225 stage 3b there
     # is no default path in code for the message to name.
-    (tmp_path / "fux.toml").write_text(
+    (tmp_path / "foxx.toml").write_text(
         '[sources]\n[sources.url]\nurls = ["https://x.test/a"]\n'
     )
     write_config(tmp_path)
-    with pytest.raises(FuxError, match=r"`\[sources\] sources_file` names"):
+    with pytest.raises(FoxxError, match=r"`\[sources\] sources_file` names"):
         load_config(tmp_path)
 
 
 def test_config_table_is_opaque_but_must_be_a_table(tmp_path):
-    _init(tmp_path, urls=[], config='cdp_port = 9333\nanything_at_all = "fux never reads this"\n')
-    assert load_config(tmp_path).url.config == {"cdp_port": 9333, "anything_at_all": "fux never reads this"}
+    _init(tmp_path, urls=[], config='cdp_port = 9333\nanything_at_all = "foxx never reads this"\n')
+    assert load_config(tmp_path).url.config == {"cdp_port": 9333, "anything_at_all": "foxx never reads this"}
 
-    (tmp_path / "fux.toml").write_text(
+    (tmp_path / "foxx.toml").write_text(
         '[sources]\n[sources.url]\nconfig = 9222\n'
     )
     write_config(tmp_path)  # every other key, so the table check is what fires
-    with pytest.raises(FuxError, match=r"\[sources.url.config\] must be a table"):
+    with pytest.raises(FoxxError, match=r"\[sources.url.config\] must be a table"):
         load_config(tmp_path)
 
 
@@ -253,14 +253,14 @@ def test_read_urls_refuses_a_duplicate_naming_the_first_line(tmp_path):
     twice is now an error naming where it first appeared."""
     _write_urls(tmp_path, ["https://x.test/b", "https://x.test/a", "https://x.test/b"])
     first = _line_of(tmp_path, "https://x.test/b")
-    with pytest.raises(FuxError, match=rf"listed twice \(first on line {first}\)"):
+    with pytest.raises(FoxxError, match=rf"listed twice \(first on line {first}\)"):
         read_urls(tmp_path, URLS_FILE)
 
 
 def test_read_urls_rejects_a_non_http_line_with_its_line_number(tmp_path):
     _write_urls(tmp_path, ["https://x.test/a", "# note", "ftp://x.test/c"])
     line = _line_of(tmp_path, "ftp://")
-    with pytest.raises(FuxError, match=rf"sources\.yaml:{line}: not an http\(s\) URL"):
+    with pytest.raises(FoxxError, match=rf"sources\.yaml:{line}: not an http\(s\) URL"):
         read_urls(tmp_path, URLS_FILE)
 
 
@@ -270,14 +270,14 @@ def test_read_urls_empty_file_is_a_valid_zero_url_state(tmp_path):
 
 
 def test_read_urls_missing_file_fails_loudly(tmp_path):
-    with pytest.raises(FuxError, match=r"\.fux/sources\.yaml not found"):
+    with pytest.raises(FoxxError, match=r"\.foxx/sources\.yaml not found"):
         read_urls(tmp_path, URLS_FILE)
 
 
 def test_a_manifest_with_no_urls_section_lists_zero_urls(tmp_path):
     """Re-premised by W-294. The URL list used to be its own file, and a missing
     one was tolerated while no `url:` record needed reconciling. URLs are a
-    SECTION of `.fux/sources.yaml` now: the file cannot be missing for URLs
+    SECTION of `.foxx/sources.yaml` now: the file cannot be missing for URLs
     alone, and a manifest whose `urls:` is absent is a valid zero-URL state on
     an offline run and a networked one alike."""
     _init(tmp_path, urls=["https://x.test/a"])
@@ -289,14 +289,14 @@ def test_a_manifest_with_no_urls_section_lists_zero_urls(tmp_path):
 
 
 def test_missing_fetcher_file_fails_loudly(tmp_path):
-    with pytest.raises(FuxError, match="fetcher not found"):
+    with pytest.raises(FoxxError, match="fetcher not found"):
         load_fetcher(tmp_path, "nope.py")
 
 
 def test_fetcher_without_fetch_fails_loudly(tmp_path):
     _write_fetcher(tmp_path, "x = 1\n")
-    with pytest.raises(FuxError, match="no fetch"):
-        load_fetcher(tmp_path, ".fux/fetchers/mw.py")
+    with pytest.raises(FoxxError, match="no fetch"):
+        load_fetcher(tmp_path, ".foxx/fetchers/mw.py")
 
 
 def test_fetch_all_calls_hooks_once_and_skips_failures(tmp_path):
@@ -307,7 +307,7 @@ def test_fetch_all_calls_hooks_once_and_skips_failures(tmp_path):
     assert [f.url for f in fetched] == ["https://x.test/a", "https://x.test/b"]  # sorted, deterministic
     assert [s.rel_path for s in skipped] == ["https://x.test/boom"]
     assert "no such page" in skipped[0].reason
-    module = load_fetcher(tmp_path, ".fux/fetchers/mw.py")  # fresh module: counters reset
+    module = load_fetcher(tmp_path, ".foxx/fetchers/mw.py")  # fresh module: counters reset
     assert callable(module.connect) and callable(module.close)
 
 
@@ -327,7 +327,7 @@ def test_a_fetcher_returning_a_str_is_a_named_skip_not_a_crash(tmp_path):
     assert [f.url for f in fetched] == ["https://x.test/new"]
     assert [s.rel_path for s in skipped] == ["https://x.test/old"]
     assert "tuple[bytes, str]" in skipped[0].reason
-    assert ".fux/fetchers/mw.py" in skipped[0].reason
+    assert ".foxx/fetchers/mw.py" in skipped[0].reason
 
 
 # A fake fetcher records what it saw next to itself — `fetch_all` imports
@@ -351,13 +351,13 @@ def test_config_table_reaches_configure_verbatim(tmp_path):
         urls=["https://x.test/a"],
         config='flag = true\n[sources.url.config.mw]\ncdp_port = 9333\nnested = {deep = [1, 2]}\n',
     )
-    from fux.config import load
+    from foxx.config import load
 
     cfg = load(tmp_path)
-    got = cfg.url.config_for(".fux/fetchers/mw.py")
+    got = cfg.url.config_for(".foxx/fetchers/mw.py")
     assert got == {"flag": True, "cdp_port": 9333, "nested": {"deep": [1, 2]}}
     # A fetcher that is not `mw` sees the shared key and nothing else.
-    assert cfg.url.config_for(".fux/fetchers/other.py") == {"flag": True}
+    assert cfg.url.config_for(".foxx/fetchers/other.py") == {"flag": True}
 
 def test_configure_is_optional_and_absent_table_is_empty(tmp_path):
     _write_fetcher(tmp_path, 
@@ -369,7 +369,7 @@ def test_configure_is_optional_and_absent_table_is_empty(tmp_path):
         encoding="utf-8",
     )
     fetch_all(tmp_path, _entries(["https://x.test/a"]), {}, **url_limits())  # an empty table
-    assert (tmp_path / ".fux" / "fetchers" / "log.txt").read_text(encoding="utf-8") == "{}"
+    assert (tmp_path / ".foxx" / "fetchers" / "log.txt").read_text(encoding="utf-8") == "{}"
 
     _write_fetcher(tmp_path, 'def fetch(url):\n    return ("# T\\n\\nbody\\n".encode(), "text/markdown")\n', encoding="utf-8")
     fetched, _ = fetch_all(tmp_path, _entries(["https://x.test/a"]), {"k": 1}, **url_limits())  # no configure defined
@@ -390,7 +390,7 @@ def test_configure_runs_before_connect(tmp_path):
         encoding="utf-8",
     )
     fetch_all(tmp_path, _entries(["https://x.test/a"]), {}, **url_limits())
-    assert (tmp_path / ".fux" / "fetchers" / "log.txt").read_text(encoding="utf-8") == "configure,connect"
+    assert (tmp_path / ".foxx" / "fetchers" / "log.txt").read_text(encoding="utf-8") == "configure,connect"
 
 
 def test_configure_raising_is_a_loud_failure_not_a_skip(tmp_path):
@@ -399,7 +399,7 @@ def test_configure_raising_is_a_loud_failure_not_a_skip(tmp_path):
         'def fetch(url):\n    return ("# T\\n\\nbody\\n".encode(), "text/markdown")\n',
         encoding="utf-8",
     )
-    with pytest.raises(FuxError, match="configure\\(\\) failed: unknown key"):
+    with pytest.raises(FoxxError, match="configure\\(\\) failed: unknown key"):
         fetch_all(tmp_path, _entries(["https://x.test/a"]), {"prot": 1}, **url_limits())
 
 
@@ -475,7 +475,7 @@ def test_a_delisted_url_disappears_on_an_offline_run(tmp_path):
     survived until someone ran `--refresh-urls` — and the module docstring
     stated that as the design. It was a defect either way: it made removing a
     document require the one capability removal has no use for, and it is why
-    `fux remove <URL>` could not have worked offline.
+    `foxx remove <URL>` could not have worked offline.
 
     The fetcher is replaced with one that raises on call, so "offline" here is
     asserted rather than assumed.
@@ -530,7 +530,7 @@ def test_an_offline_run_with_url_records_and_no_list_fails_loudly(tmp_path):
     run(tmp_path, refresh_urls=True, full=False)
 
     (tmp_path / URLS_FILE).unlink()
-    with pytest.raises(FuxError, match=r"\.fux/sources\.yaml not found"):
+    with pytest.raises(FoxxError, match=r"\.foxx/sources\.yaml not found"):
         run(tmp_path, refresh_urls=False, full=False)
     assert "url:https://x.test/a" in store.read_index(tmp_path)
 
@@ -559,7 +559,7 @@ def test_refresh_without_url_config_fails_loudly(tmp_path):
     _write_toml(tmp_path, "[sources]\n")
     (tmp_path / "docs").mkdir()
     (tmp_path / "docs" / "a.md").write_text("# A\n\nbody\n", encoding="utf-8")
-    with pytest.raises(FuxError, match="no \\[sources.url\\]"):
+    with pytest.raises(FoxxError, match="no \\[sources.url\\]"):
         run(tmp_path, refresh_urls=True, full=False)
 
 
@@ -602,33 +602,33 @@ def test_a_fragment_bearing_line_can_still_carry_attributes(tmp_path):
 def test_an_unknown_attribute_errors_at_file_lineno(tmp_path):
     _write_urls(tmp_path, ["https://x.test/a", "https://x.test/b kep=false"])
     line = _line_of(tmp_path, "kep:")
-    with pytest.raises(FuxError, match=rf"sources\.yaml:{line}: unknown key `kep` in a `urls` entry"):
+    with pytest.raises(FoxxError, match=rf"sources\.yaml:{line}: unknown key `kep` in a `urls` entry"):
         read_urls(tmp_path, URLS_FILE)
 
 
 def test_an_unknown_attribute_value_errors_at_file_lineno(tmp_path):
     _write_urls(tmp_path, ["https://x.test/a keep=maybe"])
     line = _line_of(tmp_path, "keep:")
-    with pytest.raises(FuxError, match=rf"sources\.yaml:{line}: keep: `maybe` is not one of"):
+    with pytest.raises(FoxxError, match=rf"sources\.yaml:{line}: keep: `maybe` is not one of"):
         read_urls(tmp_path, URLS_FILE)
 
 
 def test_a_line_still_carrying_meta_is_a_named_error(tmp_path):
-    """W-194 deleted `meta` outright, on the `fux update` precedent (W-177):
+    """W-194 deleted `meta` outright, on the `foxx update` precedent (W-177):
     no deprecation window and no accept-and-ignore. A repo whose committed
     list still says `meta=hashed` **fails to load, by name and line**, because
     the attribute set is closed — which is the same mechanism that would
     refuse a typo, and is why nothing extra had to be written to get it."""
     _write_urls(tmp_path, ["https://x.test/a meta=hashed"])
     line = _line_of(tmp_path, "meta:")
-    with pytest.raises(FuxError, match=rf"sources\.yaml:{line}: unknown key `meta`"):
+    with pytest.raises(FoxxError, match=rf"sources\.yaml:{line}: unknown key `meta`"):
         read_urls(tmp_path, URLS_FILE)
 
 
 def test_a_duplicate_with_conflicting_attributes_names_both_lines(tmp_path):
     _write_urls(tmp_path, ["https://x.test/a keep=false", "# note", "https://x.test/a fetch=cdp"])
     first = _line_of(tmp_path, "https://x.test/a")
-    with pytest.raises(FuxError, match=rf"sources\.yaml:\d+: .*listed twice \(first on line {first}\)"):
+    with pytest.raises(FoxxError, match=rf"sources\.yaml:\d+: .*listed twice \(first on line {first}\)"):
         read_urls(tmp_path, URLS_FILE)
 
 
@@ -637,7 +637,7 @@ def test_a_duplicate_that_agrees_is_an_error_too(tmp_path):
     artefact, deduped silently. A hand-edited file now says so — a silent
     dedupe is exactly what hides the merge mistake."""
     _write_urls(tmp_path, ["https://x.test/a keep=true", "https://x.test/a keep=true"])
-    with pytest.raises(FuxError, match=r"listed twice"):
+    with pytest.raises(FoxxError, match=r"listed twice"):
         read_urls(tmp_path, URLS_FILE)
 
 
@@ -683,7 +683,7 @@ def test_fetch_routes_per_line_and_only_loads_what_it_needs(tmp_path):
 
 
 def test_a_missing_fetcher_names_setup_when_nothing_is_beside_it(tmp_path):
-    """Nothing in the directory, so `fux setup` IS the remedy."""
+    """Nothing in the directory, so `foxx setup` IS the remedy."""
     _write_toml(
         tmp_path,
         '[sources]\n[sources.url]\nmax_parallel = 4\n',
@@ -691,7 +691,7 @@ def test_a_missing_fetcher_names_setup_when_nothing_is_beside_it(tmp_path):
     (tmp_path / "docs").mkdir(parents=True, exist_ok=True)
     (tmp_path / "docs" / "a.md").write_text("# Doc A\n\nrepo body\n", encoding="utf-8")
     _write_urls(tmp_path, ["https://x.test/a fetch=cdp"])
-    with pytest.raises(FuxError, match=r"fetcher not found: \.fux/fetchers/cdp\.py.*fux setup"):
+    with pytest.raises(FoxxError, match=r"fetcher not found: \.foxx/fetchers/cdp\.py.*foxx setup"):
         run(tmp_path, refresh_urls=True, full=False)
 
 
@@ -700,9 +700,9 @@ def test_a_missing_fetcher_names_ITS_SIBLINGS_when_there_are_any(tmp_path):
 
     `fetch=` names any module in the fetchers directory now, so the common
     failure is a **typo** — `glasbox` beside a real `glassbox.py`. The old
-    message said *"run `fux setup` to write the shipped fetchers"* and nothing
+    message said *"run `foxx setup` to write the shipped fetchers"* and nothing
     else: correct for an empty directory, and actively misleading here, because
-    `fux setup` writes two files and neither is the one the line names.
+    `foxx setup` writes two files and neither is the one the line names.
 
     ⚠ **And the stakes are why it matters.** `load_fetcher` raises rather than
     skipping the line, so a one-character typo exits 1 and indexes **zero**
@@ -716,17 +716,17 @@ def test_a_missing_fetcher_names_ITS_SIBLINGS_when_there_are_any(tmp_path):
     (tmp_path / "docs").mkdir(parents=True, exist_ok=True)
     (tmp_path / "docs" / "a.md").write_text("# Doc A\n\nrepo body\n", encoding="utf-8")
     _write_urls(tmp_path, ["https://x.test/a fetch=glasbox"])
-    fetchers = tmp_path / ".fux" / "fetchers"
+    fetchers = tmp_path / ".foxx" / "fetchers"
     fetchers.mkdir(parents=True, exist_ok=True)
     for stem in ("http", "glassbox"):
         (fetchers / f"{stem}.py").write_text("def fetch(url):\n    return ''\n", encoding="utf-8")
 
-    with pytest.raises(FuxError) as exc:
+    with pytest.raises(FoxxError) as exc:
         run(tmp_path, refresh_urls=True, full=False)
     message = str(exc.value)
     assert "glassbox" in message, "the file that IS there must be named"
-    assert "fux setup" not in message, "setup does not write the module being asked for"
-    assert "fux doctor" in message, "the check that would have caught it first"
+    assert "foxx setup" not in message, "setup does not write the module being asked for"
+    assert "foxx doctor" in message, "the check that would have caught it first"
 
 
 # -- W-47's defect, and what survives it after W-194 ------------------------
@@ -737,7 +737,7 @@ def test_a_url_ingest_produces_an_index_the_build_accepts(tmp_path):
 
     It was: `meta = "hashed"` wrote a bare 16-hex `title_h`, which is a quoted
     16-hex token outside `terms`, which the scan counts toward a df and the
-    accelerator does not — so `fux build` refused the index. **27.2 ms became
+    accelerator does not — so `foxx build` refused the index. **27.2 ms became
     4 248.8 ms at RFC scale, the whole M2 result forfeited by following the
     documentation.** `title_h` no longer exists, so the default cannot produce
     that index.
@@ -747,7 +747,7 @@ def test_a_url_ingest_produces_an_index_the_build_accepts(tmp_path):
     trip is still armed — `tests/derive/test_differential.py` exercises that
     directly now.
     """
-    from fux.derive import build
+    from foxx.derive import build
 
     _init(tmp_path, urls=["https://x.test/a", "https://x.test/b"])
     run(tmp_path, refresh_urls=True, full=False)
@@ -777,7 +777,7 @@ def test_a_url_record_shows_its_real_title(tmp_path):
     """⚠ **REWRITTEN.** This asserted the opposite — *"enough to identify a
     document across two answers, never enough to read"* — and checked that a
     verb showed `term_hash("Page a")`. W-194 deleted the opaque title."""
-    from fux.query import scan
+    from foxx.query import scan
 
     _init(tmp_path, urls=["https://x.test/a"])
     run(tmp_path, refresh_urls=True, full=False)
@@ -867,8 +867,8 @@ def test_no_surviving_record_points_at_an_id_this_run_does_not_hold(tmp_path):
 
 # --- The skip reason must say which of two very different things happened ----
 #
-# Measured 2026-08-27 against `https://httpbin.org/uuid` in the fux-lab daemon
-# environment: fux reported `no decoder for application/json` while `json`
+# Measured 2026-08-27 against `https://httpbin.org/uuid` in the foxx-lab daemon
+# environment: foxx reported `no decoder for application/json` while `json`
 # was built in, claimed `.json`, ran, and correctly dropped a bare UUID —
 # leaving nothing to index. The message sent a reader looking for a decoder
 # that was already there. `decode.reason()` has always drawn this distinction
@@ -882,10 +882,10 @@ def test_a_decoder_that_ran_and_found_nothing_is_not_reported_as_missing():
     the change unaltered — it is simply keyed on what the line said instead of
     on what the server said.
     """
-    from fux.acquire.urlsrc import _decode_fetched
+    from foxx.acquire.urlsrc import _decode_fetched
 
     uuid_only = b'{\n  "uuid": "23f0c01c-4067-49f9-99cd-b19564aa930e"\n}\n'
-    # `configured_root()`: the json decoder reads its caps from `.fux/config/formats.toml
+    # `configured_root()`: the json decoder reads its caps from `.foxx/config/formats.toml
     # [limits.json]`, and with no root there is none to read (W-225 stage 4a).
     markdown, why = _decode_fetched(uuid_only, "json", "https://httpbin.org/uuid", configured_root())
 
@@ -903,9 +903,9 @@ def test_a_stem_nothing_provides_still_says_no_decoder():
     it.** It used to be *a content type no decoder claims* (`image/webp`), which
     a server could produce at any time; it is now *a `decoder=` naming no
     module*, which only a committed line can say. The unreadable format is
-    caught one step earlier now — `fux add` refuses to write a line for it.
+    caught one step earlier now — `foxx add` refuses to write a line for it.
     """
-    from fux.acquire.urlsrc import _decode_fetched
+    from foxx.acquire.urlsrc import _decode_fetched
 
     markdown, why = _decode_fetched(b"RIFF....WEBP", "webp", "https://x.test/y.webp")
     assert markdown is None
@@ -915,7 +915,7 @@ def test_a_stem_nothing_provides_still_says_no_decoder():
 
 def test_json_with_prose_in_it_decodes_rather_than_skipping():
     """The control: the skip above is about the CONTENT, not the stem."""
-    from fux.acquire.urlsrc import _decode_fetched
+    from foxx.acquire.urlsrc import _decode_fetched
 
     markdown, why = _decode_fetched(
         b'{"note": "the paging rotation"}', "json", "https://x.test/y", configured_root()
@@ -929,16 +929,16 @@ def test_a_consumer_decoder_reaches_url_content_too(tmp_path):
 
     `decode_mod.decode(raw, rel)` was called with **no `root`**, so
     `registry(None)` returned built-ins only and a decoder the consumer wrote
-    into `.fux/decoders/` never applied to a fetched document — at exactly the
+    into `.foxx/decoders/` never applied to a fetched document — at exactly the
     boundary where a strange content type is most likely to arrive.
 
     ⚠ **The line now NAMES the consumer module** rather than arriving at it
     through an extension the registry happened to resolve, which is
     `decoder_named`'s job; `root` is still what makes it reachable at all.
     """
-    from fux.acquire.urlsrc import _decode_fetched
+    from foxx.acquire.urlsrc import _decode_fetched
 
-    decoders = tmp_path / ".fux" / "decoders"
+    decoders = tmp_path / ".foxx" / "decoders"
     decoders.mkdir(parents=True)
     (decoders / "vndthing.py").write_text(
         "EXTENSIONS = ('.vndthing',)\n"
@@ -956,7 +956,7 @@ def test_a_consumer_decoder_reaches_url_content_too(tmp_path):
 
 def test_a_consumer_decoder_is_unreachable_without_the_root():
     """The control for the case above, and it is why `root` is threaded."""
-    from fux.acquire.urlsrc import _decode_fetched
+    from foxx.acquire.urlsrc import _decode_fetched
 
     markdown, why = _decode_fetched(b"payload", "vndthing", "https://x.test/doc", None)
     assert markdown is None and "no decoder module named 'vndthing'" in why
@@ -964,7 +964,7 @@ def test_a_consumer_decoder_is_unreachable_without_the_root():
 
 # --- URLs reach the enrichment queue too (Arpit, 2026-08-28) ---------------
 #
-# The file path routed an unreadable document into `.fux/enrich/queue.tsv` with
+# The file path routed an unreadable document into `.foxx/enrich/queue.tsv` with
 # its reason; the URL path routed it nowhere, so a URL that needed a model could
 # never be queued for one. SR-FETCHER decision 11 named the asymmetry; this is
 # it closed.
@@ -975,7 +975,7 @@ def test_a_fetch_failure_is_not_queued_for_a_model():
     would put a permanent work item in front of the whole team that no amount of
     model time closes.
     """
-    from fux.acquire.gitdir import UNFETCHED, UNREADABLE, Skipped
+    from foxx.acquire.gitdir import UNFETCHED, UNREADABLE, Skipped
 
     dead = Skipped(rel_path="https://x.test/gone", reason="fetch failed: 404", kind=UNFETCHED)
     unreadable = Skipped(rel_path="https://x.test/scan", reason="pdf: no text layer")
@@ -991,7 +991,7 @@ def test_the_kind_is_set_at_the_skip_site_not_read_back_from_the_reason():
     would be one string edit away from silently wrong."""
     import inspect
 
-    from fux.acquire import urlsrc
+    from foxx.acquire import urlsrc
 
     source = inspect.getsource(urlsrc.fetch_all)
     assert "kind=UNFETCHED" in source

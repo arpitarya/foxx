@@ -3,7 +3,7 @@
 
 Four steps, each one a decision W-112 would inherit:
 
-1. **int8, per vector, `scale = 127 / max|x|`.** The quantisation `.fux/vectors/`
+1. **int8, per vector, `scale = 127 / max|x|`.** The quantisation `.foxx/vectors/`
    would commit. Measuring float vectors would measure a plane nobody proposes.
 2. **max-sim per document, never mean-sim.** A document that answers the
    question in one section and discusses nine other things is exactly what
@@ -14,7 +14,7 @@ Four steps, each one a decision W-112 would inherit:
    `k = 60` is Cormack et al. 2009's constant, unchanged.
 4. **Graded on RANK against the goldens**, never on score -- `check.py`'s rule.
 
-⚠ **Nothing here is `src/fux/` code and nothing here proposes a default.**
+⚠ **Nothing here is `src/foxx/` code and nothing here proposes a default.**
 This answers one question -- *does a contextual embedder fix vocabulary-gap
 failures?* -- and its output is a count, not a switch.
 """
@@ -56,7 +56,7 @@ def bm25f_ranks(corpus: Path, queries: list[dict], top: int, engine_src: Path) -
     out = {}
     for q in queries:
         proc = subprocess.run(
-            [sys.executable, "-m", "fux.cli", "ask", q["q"], "--json", "--top", str(top)],
+            [sys.executable, "-m", "foxx.cli", "ask", q["q"], "--json", "--top", str(top)],
             cwd=corpus, capture_output=True, text=True, encoding="utf-8", env=env, check=True,
         )
         out[q["id"]] = [r["loc"] for r in json.loads(proc.stdout)["results"]]
@@ -65,7 +65,7 @@ def bm25f_ranks(corpus: Path, queries: list[dict], top: int, engine_src: Path) -
 
 def rrf(rank_lists: list[list[str]], k: int = 60) -> list[str]:
     """Reciprocal rank fusion. Ties break on the document id, never on
-    iteration order -- the same determinism rule the rest of fux keeps."""
+    iteration order -- the same determinism rule the rest of foxx keeps."""
     score: dict[str, float] = {}
     for ranks in rank_lists:
         for i, doc in enumerate(ranks):

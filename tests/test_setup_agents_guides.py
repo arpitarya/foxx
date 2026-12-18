@@ -29,7 +29,7 @@ from importlib import resources
 
 import pytest
 
-from fux import setup as setup_mod
+from foxx import setup as setup_mod
 
 #: A pointer holds rules and a skill name, never a procedure. ~0.9 KB each at
 #: introduction; the bound catches one that doubled.
@@ -40,12 +40,12 @@ POINTER_MAX_BYTES = 1200
 COMMITTED_WRITE_PLANES = {"sources", "decoder", "enrich", "fetcher", "pii", "config"}
 
 #: Every job that writes something committed: the planes above, plus `index`
-#: (`fux setup`, `fux ingest`) and `maintain` (`fux hooks` edits `.gitattributes`).
+#: (`foxx setup`, `foxx ingest`) and `maintain` (`foxx hooks` edits `.gitattributes`).
 WRITES_COMMITTED = COMMITTED_WRITE_PLANES | {"index", "maintain"}
 
 
 def _text(name: str) -> str:
-    return (resources.files("fux") / "templates" / "agents" / name).read_text(encoding="utf-8")
+    return (resources.files("foxx") / "templates" / "agents" / name).read_text(encoding="utf-8")
 
 
 def _split(text: str) -> tuple[str, str]:
@@ -59,7 +59,7 @@ def _pointers() -> dict[str, tuple[str, str]]:
     out = {}
     for vendor, files in setup_mod.AGENT_FILES.items():
         for rel, tpl in files:
-            if tpl.startswith(("steering-fux-", "rule-fux-")) and tpl != "steering-fux-archived-results.md":
+            if tpl.startswith(("steering-foxx-", "rule-foxx-")) and tpl != "steering-foxx-archived-results.md":
                 out[tpl] = (vendor, rel)
             elif tpl.endswith("-files.instructions.md"):
                 out[tpl] = (vendor, rel)
@@ -69,10 +69,10 @@ def _pointers() -> dict[str, tuple[str, str]]:
 def test_the_pointer_roster_is_exactly_the_declared_topics():
     names = set(_pointers())
     expected = (
-        {f"steering-fux-{t}-files.md" for t in setup_mod.PATH_SCOPED_TOPICS}
-        | {f"rule-fux-{t}-files.md" for t in setup_mod.PATH_SCOPED_TOPICS}
-        | {f"fux-{t}-files.instructions.md" for t in setup_mod.PATH_SCOPED_TOPICS}
-        | {f"steering-fux-{t}-guide.md" for t in setup_mod.AUTO_GUIDE_TOPICS}
+        {f"steering-foxx-{t}-files.md" for t in setup_mod.PATH_SCOPED_TOPICS}
+        | {f"rule-foxx-{t}-files.md" for t in setup_mod.PATH_SCOPED_TOPICS}
+        | {f"foxx-{t}-files.instructions.md" for t in setup_mod.PATH_SCOPED_TOPICS}
+        | {f"steering-foxx-{t}-guide.md" for t in setup_mod.AUTO_GUIDE_TOPICS}
     )
     assert names == expected
     assert len(names) == 26
@@ -93,9 +93,9 @@ def test_a_pointer_is_never_always_on(name):
     front, _body = _split(_text(name))
     assert "inclusion: always" not in front, name
     assert not re.search(r'applyTo:\s*"\*\*"', front), name
-    if name.startswith("steering-fux-"):
+    if name.startswith("steering-foxx-"):
         assert re.search(r"^inclusion: (fileMatch|auto)$", front, re.M), name
-    elif name.startswith("rule-fux-"):
+    elif name.startswith("rule-foxx-"):
         assert re.search(r"^paths:\n(  - \".+\"\n?)+", front + "\n", re.M), (
             f"{name}: a Claude rule with no `paths:` loads at launch, every session"
         )
@@ -103,7 +103,7 @@ def test_a_pointer_is_never_always_on(name):
         match = re.search(r'^applyTo: "(.+)"$', front, re.M)
         assert match, name
         for glob in match.group(1).split(","):
-            assert glob.startswith((".fux/", "fux.toml")), f"{name}: {glob} is not scoped to fux's files"
+            assert glob.startswith((".foxx/", "foxx.toml")), f"{name}: {glob} is not scoped to foxx's files"
 
 
 def test_a_committed_write_topic_is_never_description_triggered():
@@ -118,9 +118,9 @@ def test_one_body_per_path_scoped_topic_across_vendors(topic):
     bodies = {
         name: _split(_text(name))[1]
         for name in (
-            f"steering-fux-{topic}-files.md",
-            f"rule-fux-{topic}-files.md",
-            f"fux-{topic}-files.instructions.md",
+            f"steering-foxx-{topic}-files.md",
+            f"rule-foxx-{topic}-files.md",
+            f"foxx-{topic}-files.instructions.md",
         )
     }
     assert len(set(bodies.values())) == 1, (
@@ -131,9 +131,9 @@ def test_one_body_per_path_scoped_topic_across_vendors(topic):
 
 @pytest.mark.parametrize("topic", setup_mod.PATH_SCOPED_TOPICS)
 def test_one_glob_set_per_path_scoped_topic_across_vendors(topic):
-    kiro, _ = _split(_text(f"steering-fux-{topic}-files.md"))
-    claude, _ = _split(_text(f"rule-fux-{topic}-files.md"))
-    copilot, _ = _split(_text(f"fux-{topic}-files.instructions.md"))
+    kiro, _ = _split(_text(f"steering-foxx-{topic}-files.md"))
+    claude, _ = _split(_text(f"rule-foxx-{topic}-files.md"))
+    copilot, _ = _split(_text(f"foxx-{topic}-files.instructions.md"))
     kiro_globs = re.findall(r'"([^"]+)"', re.search(r"^fileMatchPattern: (.+)$", kiro, re.M).group(1))
     claude_globs = re.findall(r'^  - "([^"]+)"$', claude, re.M)
     copilot_globs = re.search(r'^applyTo: "(.+)"$', copilot, re.M).group(1).split(",")
@@ -142,8 +142,8 @@ def test_one_glob_set_per_path_scoped_topic_across_vendors(topic):
 
 @pytest.mark.parametrize("topic", setup_mod.AUTO_GUIDE_TOPICS)
 def test_an_auto_guide_carries_the_name_and_description_kiro_requires(topic):
-    front, _ = _split(_text(f"steering-fux-{topic}-guide.md"))
-    assert re.search(rf"^name: fux-{topic}-guide$", front, re.M), topic
+    front, _ = _split(_text(f"steering-foxx-{topic}-guide.md"))
+    assert re.search(rf"^name: foxx-{topic}-guide$", front, re.M), topic
     description = re.search(r"^description: (.+)$", front, re.M)
     assert description and ": " not in description.group(1), (
         f"{topic}: the description must be one plain YAML scalar"
@@ -161,7 +161,7 @@ def test_a_pointer_names_a_skill_its_vendor_actually_gets(name):
 
 #: Codex lists every installed skill's description inside a budget of about
 #: 8,000 characters and shortens descriptions first when it overflows. Thirteen
-#: fux skills at <= 500 characters stay under it with room for the consumer's own.
+#: foxx skills at <= 500 characters stay under it with room for the consumer's own.
 SKILL_DESCRIPTION_MAX = 500
 
 

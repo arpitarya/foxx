@@ -1,6 +1,6 @@
 /** Is the derived plane fresh? And the scan's section attachment from it.
  *
- * Twin of `src/fux/derive/accel.py`: its `is_fresh` and
+ * Twin of `src/foxx/derive/accel.py`: its `is_fresh` and
  * `attach_sections_by_id`. Split out of
  * `accel.mjs` (W-278) because the scan needs both, and `accel.mjs` imports the
  * scan: the bundle refuses an import cycle. `accel.mjs` re-exports `isFresh`

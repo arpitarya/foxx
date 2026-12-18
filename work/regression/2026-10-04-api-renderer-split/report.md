@@ -1,6 +1,6 @@
 ---
 type: Report
-description: "W-247, the renderer split: cmd_ask / cmd_find / cmd_answer render what query.build_ask / build_find / build_answer compute, and fux.api reads the same builders. Stdout, stderr and exit code byte-identical on 537 invocations (291 on this repo, 246 on gen-1 rung-01000 re-ingested at v7); the library's own results byte-identical on 93 calls; Node differential 0 of 225."
+description: "W-247, the renderer split: cmd_ask / cmd_find / cmd_answer render what query.build_ask / build_find / build_answer compute, and foxx.api reads the same builders. Stdout, stderr and exit code byte-identical on 537 invocations (291 on this repo, 246 on gen-1 rung-01000 re-ingested at v7); the library's own results byte-identical on 93 calls; Node differential 0 of 225."
 run: 2026-10-04-api-renderer-split
 item: W-247
 classification: informed
@@ -21,8 +21,8 @@ same two snapshot roots, in one invocation order.
 
 | set | corpus | invocations | identical | different |
 |---|---|---:|---:|---:|
-| `repo` | this repository's committed index, `git archive HEAD` plus a copied `.fux/runtime` | 291 | **291** | **0** |
-| `lab` | fux-lab `corpora/golden/rung-01000`, 1 000 documents | 246 | **246** | **0** |
+| `repo` | this repository's committed index, `git archive HEAD` plus a copied `.foxx/runtime` | 291 | **291** | **0** |
+| `lab` | foxx-lab `corpora/golden/rung-01000`, 1 000 documents | 246 | **246** | **0** |
 | | | **537** | **537** | **0** |
 
 "Identical" means the exit code, stdout and stderr all match, byte for byte
@@ -37,13 +37,13 @@ has: prose, `--json`, `--band` (with and without `--json`), `--why` (both),
 `answer`: `--no-refer`, `--audit`, `--receipt`, both together with `--band
 --json`, `--cache-ttl`. Queries include a no-match gibberish query, an
 archived-document query and a multi-document one. Four answers per two queries
-run back to back **without** resetting `.fux/runtime/last-cited.json`, so the
+run back to back **without** resetting `.foxx/runtime/last-cited.json`, so the
 "nothing has changed since you last asked" stderr report is exercised. The
 list is `evidence/capture.py::invocations`.
 
 ## The library
 
-`fux.api` was rewritten onto the same builders, so it is held to the same bar:
+`foxx.api` was rewritten onto the same builders, so it is held to the same bar:
 `evidence/library_dump.py` calls `find` (default, `top=2`, `under=`), `ask`
 (default, `band=False, sections=False`, `queries=` fusion) and `answer` (refer
 and `--no-refer`, with and without audit and receipt) and dumps `as_dict()` plus
@@ -59,20 +59,20 @@ published bundle (8 queries x 3 verbs).
   first on `PYTHONPATH`; **after = the working tree**. Same interpreter, same
   snapshot roots, same order. Raw captures (about 4 MB) were kept outside the
   repo; the digests are filed.
-- **Both roots are copies.** `fux answer` writes `.fux/runtime/last-cited.json`
+- **Both roots are copies.** `foxx answer` writes `.foxx/runtime/last-cited.json`
   and a live repo moves under a concurrent session, so neither the repo nor
-  fux-lab was run in place. Every invocation starts with that file removed
+  foxx-lab was run in place. Every invocation starts with that file removed
   (except the deliberate `!keep` ones).
 - **The `lab` copy is not the rung as it stands.** The rung's index is
-  `fux.index.v5` and its `output.toml` predates `max_headings`, so this engine
-  refuses every verb on it. In the *copy only* I ran `fux doctor --fix` and
-  `fux ingest --full`, then `fux build`. The 1 000 documents are the rung's, the
-  v7 index is regenerated. The original under `fux-lab/` was not touched
-  (`git status` there shows only the `fux.toml` that was already untracked).
-  `fux build` was also run in the repo snapshot, so the graph tier and the
+  `foxx.index.v5` and its `output.toml` predates `max_headings`, so this engine
+  refuses every verb on it. In the *copy only* I ran `foxx doctor --fix` and
+  `foxx ingest --full`, then `foxx build`. The 1 000 documents are the rung's, the
+  v7 index is regenerated. The original under `foxx-lab/` was not touched
+  (`git status` there shows only the `foxx.toml` that was already untracked).
+  `foxx build` was also run in the repo snapshot, so the graph tier and the
   related tier are live in both.
 - **Not covered:** `--journal` (it writes `provenance.jsonl`), a live URL fetch
-  (both corpora are local files), `fux lexical --fast`, and `fux mcp` / `serve`,
+  (both corpora are local files), `foxx lexical --fast`, and `foxx mcp` / `serve`,
   which read `run_query` directly and do not go through these functions.
 - The first "after" pass differed on 40 and 59 `answer` invocations by one stderr
   line, `nothing has changed since you last asked`. That was the capture, not the
@@ -95,12 +95,12 @@ print the same bytes.
 
 ```bash
 git archive HEAD src | tar -x -C "$OLD"          # the tree before
-git archive HEAD | tar -x -C "$SNAP"; cp -a .fux/runtime "$SNAP/.fux/runtime"
-(cd "$SNAP" && ../.venv/bin/python -m fux build)
+git archive HEAD | tar -x -C "$SNAP"; cp -a .foxx/runtime "$SNAP/.foxx/runtime"
+(cd "$SNAP" && ../.venv/bin/python -m foxx build)
 PYTHONPATH="$OLD/src" .venv/bin/python work/regression/2026-10-04-api-renderer-split/evidence/capture.py run --set repo --root "$SNAP" --out before/repo
 PYTHONPATH="$PWD/src" .venv/bin/python work/regression/2026-10-04-api-renderer-split/evidence/capture.py run --set repo --root "$SNAP" --out after/repo
 .venv/bin/python work/regression/2026-10-04-api-renderer-split/evidence/capture.py diff before/repo after/repo
 ```
 
-`lab` is the same against a copy of `fux-lab/corpora/golden/rung-01000` after
-`fux doctor --fix`, `fux ingest --full` and `fux build` in the copy.
+`lab` is the same against a copy of `foxx-lab/corpora/golden/rung-01000` after
+`foxx doctor --fix`, `foxx ingest --full` and `foxx build` in the copy.

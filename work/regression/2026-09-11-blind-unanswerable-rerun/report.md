@@ -146,7 +146,7 @@ and none of it is offered as one:
   re-ranked every document containing a fenced block. ⚠ **Landed as defect fixes
   and never measured**; W-116 is that measurement and this run is not it.
 - **`[index]`** — `max_phrases` 12 → 32, and `max_table_rows` moved to
-  `.fux/tune.toml`.
+  `.foxx/tune.toml`.
 
 **The plausible mechanism for the band drift is `max_phrases`**: more committed
 headings move `coverage` and `doc_coverage`, both of which feed the band. Both
@@ -182,9 +182,9 @@ would be a different run with its own pre-registration.
 
 | | |
 |---|---|
-| engine | `fux-engine` 2.0.0-alpha.7, fux `94d7a76` |
-| corpus | `fux-playground` `fece5a3`, `docs/` only — ten documents, sha256 of the sorted file digests `871c492f…` |
-| where | `~/my_programs/fux-lab/2026-09-11-blind-unanswerable-rerun` — a **copy**; `fux-playground` was not touched |
+| engine | `foxx` 2.0.0-alpha.7, foxx `94d7a76` |
+| corpus | `foxx-playground` `fece5a3`, `docs/` only — ten documents, sha256 of the sorted file digests `871c492f…` |
+| where | `~/my_programs/foxx-lab/2026-09-11-blind-unanswerable-rerun` — a **copy**; `foxx-playground` was not touched |
 | python | 3.14.3 · **os** Darwin arm64 |
 
 ⚠ **Whether the ten documents are the same bytes the 2026-08-28 run read could
@@ -203,15 +203,15 @@ could not.
 
 ```bash
 # the lab environment persists; recreate it from the playground's commit
-LAB=~/my_programs/fux-lab/2026-09-11-blind-unanswerable-rerun
-cd ~/my_programs/fux-playground && git archive --format=tar fece5a3 -o /tmp/pg.tar
+LAB=~/my_programs/foxx-lab/2026-09-11-blind-unanswerable-rerun
+cd ~/my_programs/foxx-playground && git archive --format=tar fece5a3 -o /tmp/pg.tar
 mkdir -p "$LAB" && tar -xf /tmp/pg.tar -C "$LAB" && cd "$LAB"
-/Users/arpitarya/my_programs/fux/.venv/bin/python -m fux.cli ingest --full
+/Users/arpitarya/my_programs/foxx/.venv/bin/python -m foxx.cli ingest --full
 
 # the corpus hash this report states
 find docs -name '*.md' -type f | sort | xargs shasum -a 256 | shasum -a 256
 
 # one query, the command the 2026-08-28 report froze
-/Users/arpitarya/my_programs/fux/.venv/bin/python -m fux.cli ask \
+/Users/arpitarya/my_programs/foxx/.venv/bin/python -m foxx.cli ask \
   "What are the names of all four Calder Group regions?" --json --band --top 5
 ```

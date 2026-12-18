@@ -1,5 +1,5 @@
 /** `explain` · `graph` · `path` — the group that does NOT rank.
- *  Twin of `src/fux/graph/__init__.py` (R4's one-to-many off the verb split).
+ *  Twin of `src/foxx/graph/__init__.py` (R4's one-to-many off the verb split).
  *
  * | verb | question | answer |
  * |---|---|---|
@@ -15,7 +15,7 @@
  * **Emptiness is an answer here.** `path` returning no route is a fact about
  * the corpus, not a failure to search hard enough.
  *
- * 🔴 Node reads `.fux/runtime/graph.json` when it is fresh and rebuilds the
+ * 🔴 Node reads `.foxx/runtime/graph.json` when it is fresh and rebuilds the
  * plane in memory from the committed records when it is not (W-259,
  * SR-NODE-SEARCH decision 9) — `graph/plane.mjs::planeFor`. The differential
  * arm forces the rebuild: the digest must EQUAL Python's, and Node reading
@@ -32,7 +32,7 @@ import { ALL_KINDS, EDGE_KINDS, EXPANSION_BUDGET, expand, routes } from "../grap
 import { graphRecords, Shards } from "../store/reader.mjs";
 import { runQuery } from "../query/run.mjs";
 import { loadTune } from "../config/tune.mjs";
-import { FuxError } from "../errors.mjs";
+import { FoxxError } from "../errors.mjs";
 import { fixed } from "../config/constants.mjs";
 import { refuse as refusePkg } from "../refer/pkgsrc.mjs";
 
@@ -66,17 +66,17 @@ export function lazyRecords(root, shards) {
 function refuseUnknown(recordsOf, plane, nodeId, flag) {
   if (nodeId.startsWith(TAG_PREFIX)) {
     if (!plane.graph.nodes.includes(nodeId)) {
-      throw new FuxError(
-        `${nodeId} is not a tag in this index. \`fux explain\` on a document ` +
+      throw new FoxxError(
+        `${nodeId} is not a tag in this index. \`foxx explain\` on a document ` +
         "lists the tags it declares",
       );
     }
     return;
   }
   if (!recordsOf().some((r) => r.id === nodeId)) {
-    throw new FuxError(
-      `${nodeId} is not in the index${flag}. \`fux find\` locates a document; ` +
-      "`fux add` puts one in",
+    throw new FoxxError(
+      `${nodeId} is not in the index${flag}. \`foxx find\` locates a document; ` +
+      "`foxx add` puts one in",
     );
   }
 }
@@ -101,14 +101,14 @@ function locOf(nodeId) {
 // Each takes the plane and the lazy record reader its caller chose: the CLI's
 // `planeFor` (graph.json when fresh), the library's in-memory rebuild.
 
-/** `fux explain --json`'s payload: `{doc, edges, community}`. Throws
- *  `FuxError` for an id neither the index nor the plane knows. */
+/** `foxx explain --json`'s payload: `{doc, edges, community}`. Throws
+ *  `FoxxError` for an id neither the index nor the plane knows. */
 export function explainPayload(recordsOf, plane, doc) {
   const docId = resolveDoc(doc);
   const edges = plane.graph.outEdges(docId);
   const label = plane.communityOf(docId);
   if (!edges.length && label === null) {
-    // **Three states, not two** (W-63): a `fux remove`d document answering as
+    // **Three states, not two** (W-63): a `foxx remove`d document answering as
     // though it were still indexed is the case that made it visible.
     refuseUnknown(recordsOf, plane, docId, "");
   }
@@ -155,7 +155,7 @@ function walkParameters(args) {
     const named = args.kinds.split(",").map((k) => k.trim()).filter(Boolean);
     const unknown = named.filter((k) => !EDGE_KINDS.includes(k)).sort();
     if (unknown.length) {
-      throw new FuxError(
+      throw new FoxxError(
         `--kinds names ${unknown.join(", ")}, which is not an edge kind. ` +
         `The kinds this index mints are ${EDGE_KINDS.join(", ")}`,
       );
@@ -179,9 +179,9 @@ function seedsOf(root, args, recordsOf, plane, tune, shards) {
   const given = args.seed ?? [];
   const query = args.query ?? "";
   if (given.length && query) {
-    throw new FuxError(
-      'pass a query or --seed, not both. `fux graph "<q>"` walks from the ' +
-      "query's best answers; `fux graph --seed <id>` walks from the documents " +
+    throw new FoxxError(
+      'pass a query or --seed, not both. `foxx graph "<q>"` walks from the ' +
+      "query's best answers; `foxx graph --seed <id>` walks from the documents " +
       "you name, in the order you name them",
     );
   }
@@ -200,20 +200,20 @@ function seedsOf(root, args, recordsOf, plane, tune, shards) {
     ];
   }
   if (!query) {
-    throw new FuxError(
-      "`fux graph` needs a query or at least one --seed. " +
-      '`fux graph "how does ranking work"` walks from the best answers; ' +
-      "`fux graph --seed docs/a.md` walks from a document you name",
+    throw new FoxxError(
+      "`foxx graph` needs a query or at least one --seed. " +
+      '`foxx graph "how does ranking work"` walks from the best answers; ' +
+      "`foxx graph --seed docs/a.md` walks from a document you name",
     );
   }
   // 🔴 **The seed query is `lexical`, NOT `ask`** — `compose: false`. After
   // W-161 `ask` composes a graph tier, and seeding the walk from a list the
-  // walk already re-ordered would make `fux graph "<q>"` a walk over its own
+  // walk already re-ordered would make `foxx graph "<q>"` a walk over its own
   // output: the seeds would move when the tier moved, and the orientation verb
   // would quietly become path-dependent. SR-GRAPH decision 13.
   const { results } = runQuery(root, query, tune.seedDepth, {
     tune, useTune: true, wantConfidence: false, compose: false, shards,
-    // `--fast` for the seed query, as `fux graph --fast` in Python (W-242 Tier 1).
+    // `--fast` for the seed query, as `foxx graph --fast` in Python (W-242 Tier 1).
     fast: args.fast === true,
   });
   return [
@@ -222,7 +222,7 @@ function seedsOf(root, args, recordsOf, plane, tune, shards) {
   ];
 }
 
-/** `fux graph --json`'s payload: `{nodes}` — seeds first, then the walk.
+/** `foxx graph --json`'s payload: `{nodes}` — seeds first, then the walk.
  *
  * `opts` carries `query`, `seed`, `kinds` (comma-separated), `linkIdf`,
  * `maxHops` and `fast`; an absent one is not requested. `tune` is loaded ONCE
@@ -279,7 +279,7 @@ export function runGraph(root, args) {
   return 0;
 }
 
-/** `fux path --json`'s payload: `{from, to, paths, truncated}`. */
+/** `foxx path --json`'s payload: `{from, to, paths, truncated}`. */
 export function pathPayload(recordsOf, plane, tune, srcGiven, dstGiven, hops) {
   const src = resolveDoc(srcGiven);
   const dst = resolveDoc(dstGiven);
@@ -315,7 +315,7 @@ export function runPath(root, args) {
   }
   const shards = new Shards(root);
   const plane = planeFor(root, shards);
-  const hops = args.hops; // `.fux/config/output.toml [cli.path] hops`, resolved before dispatch
+  const hops = args.hops; // `.foxx/config/output.toml [cli.path] hops`, resolved before dispatch
   const tune = loadTune(root, { enabled: args.noTune !== true });
   const payload = pathPayload(lazyRecords(root, shards), plane, tune, args._[0], args._[1], hops);
   const { from: src, to: dst, truncated } = payload;

@@ -1,4 +1,4 @@
-"""W-82 §3.1 — the URL health state and what `fux doctor` renders from it."""
+"""W-82 §3.1 — the URL health state and what `foxx doctor` renders from it."""
 
 from __future__ import annotations
 
@@ -6,16 +6,16 @@ import json
 
 import pytest
 
-from fux.acquire import urlstate
-from l12_fixtures import template_fux_toml
+from foxx.acquire import urlstate
+from l12_fixtures import template_foxx_toml
 
 #: `[sources.url] failing_streak` as the template ships it (W-225 stage 5e).
-_STREAK = template_fux_toml()["sources"]["url"]["failing_streak"]
+_STREAK = template_foxx_toml()["sources"]["url"]["failing_streak"]
 
 
 @pytest.fixture
 def root(tmp_path):
-    (tmp_path / "fux.toml").write_text("", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("", encoding="utf-8")
     return tmp_path
 
 
@@ -34,13 +34,13 @@ def root(tmp_path):
     ],
 )
 def test_read_never_raises_and_degrades_to_empty(root, written):
-    """A report must not be able to break `fux doctor`.
+    """A report must not be able to break `foxx doctor`.
 
     The dirty list makes the same promise for the same reason: "cannot tell"
     degrades to "nothing known" rather than raising on a reporting path.
     """
     if written is not None:
-        directory = root / ".fux" / "runtime"
+        directory = root / ".foxx" / "runtime"
         directory.mkdir(parents=True)
         (directory / urlstate.STATE_NAME).write_text(written, encoding="utf-8")
 
@@ -63,7 +63,7 @@ def test_written_file_is_sorted_with_a_trailing_newline(root):
         root,
         urlstate.UrlState(run_seq=1, urls={"https://z": urlstate.UrlHealth(), "https://a": urlstate.UrlHealth()}),
     )
-    text = (root / ".fux" / "runtime" / urlstate.STATE_NAME).read_text(encoding="utf-8")
+    text = (root / ".foxx" / "runtime" / urlstate.STATE_NAME).read_text(encoding="utf-8")
     assert text.endswith("\n")
     assert text.index("https://a") < text.index("https://z")
 
@@ -123,7 +123,7 @@ def test_a_url_not_attempted_this_run_is_not_marked_failing(root):
 def test_shas_sidecar_drops_delisted_urls_too(root):
     urlstate.observe(root, fetched={"https://a": "s"}, failed=[], listed=["https://a"])
     urlstate.observe(root, fetched={}, failed=[], listed=[])
-    raw = json.loads((root / ".fux" / "runtime" / "url-shas.json").read_text(encoding="utf-8"))
+    raw = json.loads((root / ".foxx" / "runtime" / "url-shas.json").read_text(encoding="utf-8"))
     assert raw == {}
 
 
@@ -183,7 +183,7 @@ def test_every_declared_field_survives_a_round_trip(tmp_path):
     This walks the DECLARED shape rather than a hard-coded list, so a field added
     tomorrow is covered without editing this test.
     """
-    from fux.acquire import urlstate
+    from foxx.acquire import urlstate
 
     declared = set(urlstate._health_schema().fields)
 

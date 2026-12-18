@@ -1,5 +1,5 @@
 /** Walking the graph: PPR-lite expansion, and bounded route enumeration.
- *  Twin of `src/fux/graph/walk.py`.
+ *  Twin of `src/foxx/graph/walk.py`.
  *
  * ## The walk is LAZY, and a plain one is wrong here
  *
@@ -28,7 +28,7 @@
 import { cmpCodePoints } from "../compat/pyfloat.mjs";
 import { fixed } from "../config/constants.mjs";
 
-//: `damping`, `iterations`, `laziness` and `hopDecay` are `.fux/config/tune.toml
+//: `damping`, `iterations`, `laziness` and `hopDecay` are `.foxx/config/tune.toml
 //: [graph]`'s and arrive as arguments (L12); why each is what the template
 //: ships is said beside its key in `templates/tune.toml.txt`.
 

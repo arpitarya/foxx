@@ -40,7 +40,7 @@ number entirely. §The corpus states exactly what was picked and why, because
 
 ## The corpus
 
-`~/my_programs/fux-lab/2026-08-27-p3-sha-stability` — a **new** lab environment,
+`~/my_programs/foxx-lab/2026-08-27-p3-sha-stability` — a **new** lab environment,
 never a rebuild of the lab. One local Markdown file plus **19 real external
 documentation URLs**, verbatim in [`evidence/corpus.txt`](evidence/corpus.txt).
 
@@ -59,9 +59,9 @@ control arm instead, where their job is to change.
 
 ## The measurement
 
-`fux update`, twice. `.fux/runtime/url-shas.json` is url → **sanitized** sha and
+`foxx update`, twice. `.foxx/runtime/url-shas.json` is url → **sanitized** sha and
 is copied after each run; [`evidence/compare.py`](evidence/compare.py) diffs two
-copies and calls no fux code.
+copies and calls no foxx code.
 
 **Run 1 `17:25:41Z` · Run 2 `17:25:53Z` — 12 seconds apart.**
 
@@ -91,7 +91,7 @@ comparison is live, the sanitizer is not flattening everything to a constant,
 and the 100 % above is a property of the corpus rather than of the harness.
 
 ⚠ **`httpbin.org/html` was in the list twice** — once in the corpus, once
-mistakenly re-added as a control — and fux **deduplicated it correctly**
+mistakenly re-added as a control — and foxx **deduplicated it correctly**
 (`sorted(set(...))` in `_fetch_group`). 21 listed lines, 20 unique URLs, 20
 shas. Recorded because the discrepancy looked like a silently dropped URL for
 several minutes and was not one.
@@ -138,8 +138,8 @@ a blind number.
 ## Reproduce
 
 ```bash
-cd ~/my_programs/fux-lab/2026-08-27-p3-sha-stability/repo
-fux update && cp .fux/runtime/url-shas.json /tmp/a.json
-fux update && cp .fux/runtime/url-shas.json /tmp/b.json
-python3 <fux>/work/regression/2026-08-27-p3-sha-stability/evidence/compare.py /tmp/a.json /tmp/b.json
+cd ~/my_programs/foxx-lab/2026-08-27-p3-sha-stability/repo
+foxx update && cp .foxx/runtime/url-shas.json /tmp/a.json
+foxx update && cp .foxx/runtime/url-shas.json /tmp/b.json
+python3 <foxx>/work/regression/2026-08-27-p3-sha-stability/evidence/compare.py /tmp/a.json /tmp/b.json
 ```

@@ -38,7 +38,7 @@ has.
 | may see | must NOT see |
 |---|---|
 | the ten corpus documents, in full | `goldens/queries.jsonl` — any of it |
-| the fux CLI and its output shapes | `tools/quality-controls/decoys.jsonl` |
+| the foxx CLI and its output shapes | `tools/quality-controls/decoys.jsonl` |
 | this brief | any run report, verdict, or per-query score |
 | | the `known_failure` list, or which queries are sealed |
 
@@ -102,7 +102,7 @@ may never be adjudicated by the system it controls.**
 **What to do instead — ground truth first, engine second:**
 
 1. **A second session, blind to the engine's output, reads the corpus and rules
-   each question answerable or not.** It must be told not to run `fux`. That
+   each question answerable or not.** It must be told not to run `foxx`. That
    ruling is the ground truth, and the drop count comes from *it*.
 2. **Then** run the engine and record its verdict per question **beside** the
    ground truth, as two columns. Disagreement is a finding about the engine,
@@ -121,7 +121,7 @@ set, not in the engine:
 ```bash
 while read -r line; do
   q=$(python3 -c 'import json,sys;print(json.loads(sys.argv[1])["query"])' "$line")
-  fux ask "$q" --json --band | python3 -c '
+  foxx ask "$q" --json --band | python3 -c '
 import json,sys
 p=json.load(sys.stdin); c=p.get("confidence",{})
 print(("KEEP " if not c.get("answerable", True) else "DROP "), c.get("band"), "|", len(p.get("results",[])), "results")'

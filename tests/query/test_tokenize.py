@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from fux.text.tokenize import tokenize
+from foxx.text.tokenize import tokenize
 
 
 def test_tokenize():

@@ -1,5 +1,5 @@
 /** Build the derived T1 accelerator from the committed shards alone.
- *  Twin of `src/fux/derive/_build.py` (W-242 Tier 2).
+ *  Twin of `src/foxx/derive/_build.py` (W-242 Tier 2).
  *
  * **The output is Python's, byte for byte**, on every file but `stamp.json`
  * (mtimes are not reproducible by construction): every `DETERMINISTIC_FILES`
@@ -16,7 +16,7 @@
  */
 import { mkdirSync, readFileSync, readdirSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { FuxError } from "../errors.mjs";
+import { FoxxError } from "../errors.mjs";
 import { fixed } from "../config/constants.mjs";
 import { cmpCodePoints } from "../compat/pyfloat.mjs";
 import { pyDumps } from "../compat/pyjson.mjs";
@@ -62,7 +62,7 @@ function assertInvariants(path, lineno, text, record) {
   while ((m = QUOTED_HASH_RE.exec(text)) !== null) if (!termKeys.has(m[1])) stray.push(m[1]);
   if (stray.length) {
     const example = stray.sort()[0];
-    throw new FuxError(
+    throw new FoxxError(
       `${path}:${lineno}: the quoted 16-hex token '${example}' appears outside \`terms\` in ` +
       `record ${pyRepr(record.id)}. \`query/scan.py\` counts it toward that term's df from ` +
       "the raw bytes, and the accelerator counts from the postings, so the two paths would " +
@@ -73,16 +73,16 @@ function assertInvariants(path, lineno, text, record) {
     const hasAt = edge.at !== undefined && edge.at !== null;
     const hasAl = edge.al !== undefined && edge.al !== null;
     if (hasAt !== hasAl) {
-      throw new FuxError(
+      throw new FoxxError(
         `${path}:${lineno}: record ${pyRepr(record.id)} has an edge to ${pyRepr(edge.dst)} carrying ` +
         `${hasAl ? "at" : "al"} without the other. Anchor terms and their token count are ` +
-        "written together or not at all. Re-run `fux ingest --full`.",
+        "written together or not at all. Re-run `foxx ingest --full`.",
       );
     }
     if (hasAt) {
       const sum = Object.values(edge.at).reduce((a, b) => a + b, 0);
       if (edge.al !== sum) {
-        throw new FuxError(
+        throw new FoxxError(
           `${path}:${lineno}: record ${pyRepr(record.id)} has an edge to ${pyRepr(edge.dst)} with ` +
           `al=${edge.al} but its anchor terms sum to ${sum}. \`query/scan.py\` reads \`al\` off the ` +
           "raw bytes and the accelerator sums `at`; the two feed the same `avg_wlen`. Refusing to build.",
@@ -93,7 +93,7 @@ function assertInvariants(path, lineno, text, record) {
   const fromRegex = regexFlen(text);
   const parsed = "flen" in record ? [...record.flen] : null;
   if (JSON.stringify(fromRegex) !== JSON.stringify(parsed)) {
-    throw new FuxError(
+    throw new FoxxError(
       `${path}:${lineno}: record ${pyRepr(record.id)} has flen ${pyRepr(parsed)} but the ` +
       `byte-level regex reads ${pyRepr(fromRegex)}. \`query/scan.py\` derives avg_wlen from the ` +
       "regex and scores from the parse; they must agree. Refusing to build.",
@@ -200,7 +200,7 @@ function readSectionPlane(root, shardStamp) {
       const fromRegex = regexFlen(line.toString("latin1")) ?? [];
       const parsed = [...(record.flen ?? [])];
       if (FLEN_RE.exec(line.toString("latin1")) === null || JSON.stringify(fromRegex) !== JSON.stringify(parsed)) {
-        throw new FuxError(
+        throw new FoxxError(
           `${path}:${lineno}: section ${pyRepr(record.id)} has flen ` +
           `${pyRepr(record.flen ?? null)} but the byte-level regex reads ${pyRepr(fromRegex)}. ` +
           "Refusing to build.",
@@ -224,9 +224,9 @@ function sectionPlanes(docs, sectionLines) {
   for (const [parent, k, flen, terms] of sectionLines) {
     const idx = docidxOf.get(parent);
     if (idx === undefined) {
-      throw new FuxError(
+      throw new FoxxError(
         `the section plane holds ${pyRepr(sectionId(parent, k))}, whose document ` +
-        `${pyRepr(parent)} is not in the index. The two planes disagree; run \`fux ingest\` ` +
+        `${pyRepr(parent)} is not in the index. The two planes disagree; run \`foxx ingest\` ` +
         "to rewrite both. Refusing to build.",
       );
     }
@@ -236,10 +236,10 @@ function sectionPlanes(docs, sectionLines) {
   for (const doc of docs) {
     const held = counts.get(doc.id) ?? 0;
     if (doc.nsec !== held) {
-      throw new FuxError(
+      throw new FoxxError(
         `${pyRepr(doc.id)} declares nsec=${doc.nsec} but the section plane holds ` +
         `${held} section(s) for it. The two planes disagree; run ` +
-        "`fux ingest` to rewrite both. Refusing to build.",
+        "`foxx ingest` to rewrite both. Refusing to build.",
       );
     }
   }
@@ -290,7 +290,7 @@ function perFieldMax(block) {
   for (const [, tf] of block) tf.forEach((count, i) => { if (count > out[i]) out[i] = count; });
   for (const value of out) {
     if (value > MAX_TF) {
-      throw new FuxError(
+      throw new FoxxError(
         `term frequency ${value} exceeds the u16 the offset table packs. ` +
         "A truncated `mx` under-estimates the block bound and loses documents, " +
         "so the build refuses rather than writing one.",
@@ -378,8 +378,8 @@ function clear(directory) {
   }
 }
 
-/** Materialize `.fux/runtime/` from the committed index, then verify and
- *  inflate every pinned index package into `.fux/runtime/pkg/` (SR-PKG-INDEX
+/** Materialize `.foxx/runtime/` from the committed index, then verify and
+ *  inflate every pinned index package into `.foxx/runtime/pkg/` (SR-PKG-INDEX
  *  d8, `segments.mjs`). The report counts the repository alone. */
 export function build(root) {
   const report = buildOwn(root);
@@ -387,7 +387,7 @@ export function build(root) {
   return report;
 }
 
-/** `.fux/runtime/` from the committed index at `root`, and nothing else —
+/** `.foxx/runtime/` from the committed index at `root`, and nothing else —
  *  what a pinned segment's own runtime is built with. */
 export function buildOwn(root) {
   const { docs, postings, anchors, stats, shardStamp, records, sections } = readCommitted(root);

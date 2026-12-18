@@ -16,7 +16,7 @@ Node arm compares scores at `round(9)`. This is the measurement he picks from.
 | artifact | author | could reach |
 |---|---|---|
 | the probe, the dump, the Node scorer, the comparator | Claude Code, 2026-09-05 | the corpora and the code; **no evaluation judgments exist for this question** |
-| the query sets | pre-existing (playground goldens, `fux-benchmark` `pairs.jsonl`) | — |
+| the query sets | pre-existing (playground goldens, `foxx-benchmark` `pairs.jsonl`) | — |
 | this report | Claude Code | everything |
 
 **`blind` on its own terms.** There is no relevance judgment, no golden and no
@@ -30,7 +30,7 @@ ranking anyone graded. The corpora were not selected on any prior result.
 |---|---|
 | Python | CPython **3.14.2**, macOS 26.3.1, arm64 (Apple libm) |
 | Node | **v24.13.0**, V8 13.6.233.17, darwin/arm64 (fdlibm port) |
-| corpora | `fux-playground` **re-derived**, 10 documents, its 50 goldens · `fux-benchmark` **`t10000`**, **10 000 documents**, its 240 `pairs.jsonl` queries |
+| corpora | `foxx-playground` **re-derived**, 10 documents, its 50 goldens · `foxx-benchmark` **`t10000`**, **10 000 documents**, its 240 `pairs.jsonl` queries |
 
 **One script, two runtimes.** `evidence/dump.py` pulls the scoring inputs out of
 `query/scan.py`'s own candidate pass — the same `df`, `n` and `avg_wlen` the
@@ -57,7 +57,7 @@ test. Doubles cross the boundary as **hex**, never decimal.
   magnitude below what that rounding can see.
 
 🔴 **The `idf` population is 13 distinct values, and that is a fact about these
-two corpora, not about fux.** `idf` is a function of `(df, n)`, and both corpora
+two corpora, not about foxx.** `idf` is a function of `(df, n)`, and both corpora
 have narrow `df` distributions — the playground has ten documents, and
 `t10000`'s queries are synthetic and near-unique. **A corpus with a wide `df`
 spread samples far more of the argument space, and a zero here is not proof
@@ -108,12 +108,12 @@ proceed on the assumption. Re-running `evidence/logprobe.py` +
 
 ```bash
 # the 10 000-document corpus
-cp -R ~/my_programs/fux-benchmark/corpora/t10000/repo /tmp/t10000
-cd /tmp/t10000 && printf '[sources]\n' > fux.toml \
-  && mkdir -p .fux/sources && printf 'docs\n' > .fux/sources/dirs && fux ingest
+cp -R ~/my_programs/foxx-benchmark/corpora/t10000/repo /tmp/t10000
+cd /tmp/t10000 && printf '[sources]\n' > foxx.toml \
+  && mkdir -p .foxx/sources && printf 'docs\n' > .foxx/sources/dirs && foxx ingest
 
 E=work/regression/2026-09-05-node-log-divergence/evidence
-python $E/dump.py /tmp/t10000 ~/my_programs/fux-benchmark/corpora/t10000/eval/pairs.jsonl /tmp/t10k.json
+python $E/dump.py /tmp/t10000 ~/my_programs/foxx-benchmark/corpora/t10000/eval/pairs.jsonl /tmp/t10k.json
 node   $E/score.mjs /tmp/t10k.json /tmp/t10k-scored.json
 python $E/compare.py /tmp/t10k-scored.json /tmp/per-query.csv
 
@@ -122,7 +122,7 @@ python $E/logprobe.py /tmp/t10k.json /tmp/logargs.json
 node   $E/logprobe.mjs /tmp/logargs.json
 
 # the latency bar
-python $E/latency.py /tmp/t10000 ~/my_programs/fux-benchmark/corpora/t10000/eval/pairs.jsonl
+python $E/latency.py /tmp/t10000 ~/my_programs/foxx-benchmark/corpora/t10000/eval/pairs.jsonl
 ```
 
 ## Nothing is claimed above 10 000 documents

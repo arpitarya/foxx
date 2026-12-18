@@ -6,8 +6,8 @@ import subprocess
 
 import pytest
 
-from fux import doctor, health
-from l12_fixtures import template_fux_toml, refusals_scan, write_config
+from foxx import doctor, health
+from l12_fixtures import template_foxx_toml, refusals_scan, write_config
 
 
 def _git_repo(tmp_path):
@@ -37,26 +37,26 @@ def test_repo_root_found_from_a_git_checkout(tmp_path):
     assert root.detail == str(tmp_path.resolve())
 
 
-def test_fux_dir_writable_after_root_found(tmp_path):
+def test_foxx_dir_writable_after_root_found(tmp_path):
     (tmp_path / ".git").mkdir()
-    (tmp_path / ".fux" / "config").mkdir(parents=True, exist_ok=True)
+    (tmp_path / ".foxx" / "config").mkdir(parents=True, exist_ok=True)
     checks = doctor.run(tmp_path)
-    writable = next(c for c in checks if c.name == ".fux/ writable")
+    writable = next(c for c in checks if c.name == ".foxx/ writable")
     assert writable.ok
-    assert writable.detail == str(tmp_path / ".fux")
+    assert writable.detail == str(tmp_path / ".foxx")
 
 
 def test_doctor_creates_nothing_at_all(tmp_path):
-    """🔴 **It created `.fux/` and `.fux/runtime/CACHEDIR.TAG`** (W-140 row 7).
+    """🔴 **It created `.foxx/` and `.foxx/runtime/CACHEDIR.TAG`** (W-140 row 7).
 
     Read-only is the first sentence of SR-DOCTOR and of the README's
     description of this verb, and it was untrue in the plainest way: running
-    the health command on a repo that had never seen fux left two directories
-    behind. Two causes, both fixed 2026-09-12 — `doctor` mkdir'd `.fux/` to
+    the health command on a repo that had never seen foxx left two directories
+    behind. Two causes, both fixed 2026-09-12 — `doctor` mkdir'd `.foxx/` to
     probe it, and `maintain/daemon.py`'s path helper called `derived_dir`,
     which creates and tags, from a pure read.
 
-    ⚠ **The assertion is on the WHOLE TREE, not on `.fux/`.** The second cause
+    ⚠ **The assertion is on the WHOLE TREE, not on `.foxx/`.** The second cause
     was two modules away from the check that exposed it; naming the paths this
     session happens to know about would miss the next one.
     """
@@ -64,12 +64,12 @@ def test_doctor_creates_nothing_at_all(tmp_path):
     before = {p.relative_to(tmp_path).as_posix() for p in tmp_path.rglob("*")}
     doctor.run(tmp_path)
     after = {p.relative_to(tmp_path).as_posix() for p in tmp_path.rglob("*")}
-    assert after == before, f"fux doctor created: {sorted(after - before)}"
+    assert after == before, f"foxx doctor created: {sorted(after - before)}"
 
     # ...and the writability question is still answered, against the directory
     # that would actually be written.
-    writable = next(c for c in doctor.run(tmp_path) if c.name == ".fux/ writable")
-    assert writable.ok and ".fux/ absent" in writable.detail
+    writable = next(c for c in doctor.run(tmp_path) if c.name == ".foxx/ writable")
+    assert writable.ok and ".foxx/ absent" in writable.detail
 
 
 def test_no_root_reports_single_failing_check(tmp_path):
@@ -78,28 +78,28 @@ def test_no_root_reports_single_failing_check(tmp_path):
     assert not checks[1].ok
 
 
-# -- the .fux layout checks (SR-DOTFUX) -------------------------------------
+# -- the .foxx layout checks (SR-DOTFOXX) -------------------------------------
 
 
 def _check(checks, name):
     return next(c for c in checks if c.name == name)
 
 
-# -- does fux.toml load? (SR-DOCTOR / SR-DOTFUX decision 6) -----------------
+# -- does foxx.toml load? (SR-DOCTOR / SR-DOTFOXX decision 6) -----------------
 
 
-def test_a_fux_toml_the_loader_refuses_makes_doctor_red(tmp_path):
+def test_a_foxx_toml_the_loader_refuses_makes_doctor_red(tmp_path):
     """🔴 **The defect this closes: a green doctor beside an exit-1 ingest.**
 
-    Every config-dependent check degrades to `skipped (no readable fux.toml)` at
+    Every config-dependent check degrades to `skipped (no readable foxx.toml)` at
     warn level — each individually correct, and collectively they reported `[OK]`
-    for a repo where `fux ingest` exits 1. The one verb whose job is to name the
+    for a repo where `foxx ingest` exits 1. The one verb whose job is to name the
     fix was the one verb that did not name it."""
     _git_repo(tmp_path)
     # the missing-key refusal (W-85's `max_parallel`, every key since SR-LAW-12)
-    (tmp_path / "fux.toml").write_text("[sources.url]\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[sources.url]\n", encoding="utf-8")
     checks = doctor.run(tmp_path)
-    loads = _check(checks, "fux.toml loads")
+    loads = _check(checks, "foxx.toml loads")
     assert not loads.ok
     assert loads.level == "error"
     # the loader's own words, verbatim — not a second wording that can drift
@@ -107,51 +107,51 @@ def test_a_fux_toml_the_loader_refuses_makes_doctor_red(tmp_path):
     assert not all(c.ok for c in checks)
 
 
-def test_a_loadable_fux_toml_passes(tmp_path):
+def test_a_loadable_foxx_toml_passes(tmp_path):
     _git_repo(tmp_path)
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
     write_config(tmp_path)
-    assert _check(doctor.run(tmp_path), "fux.toml loads").ok
+    assert _check(doctor.run(tmp_path), "foxx.toml loads").ok
 
 
-def test_no_fux_toml_at_all_is_a_warning_not_a_failure(tmp_path):
+def test_no_foxx_toml_at_all_is_a_warning_not_a_failure(tmp_path):
     """`find_root` accepts a bare `.git` checkout, and a repo that has not run
-    `fux setup` has no config to refuse. Failing here would fire on every one of
+    `foxx setup` has no config to refuse. Failing here would fire on every one of
     them — the false positive that trains people to ignore a red doctor."""
     _git_repo(tmp_path)
-    loads = _check(doctor.run(tmp_path), "fux.toml loads")
+    loads = _check(doctor.run(tmp_path), "foxx.toml loads")
     assert loads.ok and loads.level == "warn"
 
 
 def test_index_ignored_by_a_blanket_rule_is_an_error(tmp_path):
     _git_repo(tmp_path)
-    (tmp_path / ".gitignore").write_text(".fux/*\n", encoding="utf-8")
+    (tmp_path / ".gitignore").write_text(".foxx/*\n", encoding="utf-8")
     check = _check(doctor.run(tmp_path), "index not gitignored")
     assert not check.ok
     assert check.level == "error"
-    assert ".fux/index is committed" in check.detail
+    assert ".foxx/index is committed" in check.detail
 
 
 def test_index_not_ignored_passes(tmp_path):
     _git_repo(tmp_path)
-    (tmp_path / ".gitignore").write_text(".fux/runtime/\n.fux/cache/\n", encoding="utf-8")
+    (tmp_path / ".gitignore").write_text(".foxx/runtime/\n.foxx/cache/\n", encoding="utf-8")
     assert _check(doctor.run(tmp_path), "index not gitignored").ok
 
 
 def test_check_ignore_is_skipped_outside_a_git_checkout(tmp_path):
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
-    dirs = tmp_path / ".fux" / "sources" / "dirs"
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
+    dirs = tmp_path / ".foxx" / "sources" / "dirs"
     dirs.parent.mkdir(parents=True, exist_ok=True)
     write_dirs(tmp_path, "docs\n")
     check = _check(doctor.run(tmp_path), "index not gitignored")
     assert check.ok and "skipped" in check.detail
 
 
-def test_undeclared_fux_entry_warns_without_failing_the_command(tmp_path):
+def test_undeclared_foxx_entry_warns_without_failing_the_command(tmp_path):
     (tmp_path / ".git").mkdir()
-    (tmp_path / ".fux" / "config").mkdir(parents=True, exist_ok=True)
-    (tmp_path / ".fux" / "scratch").mkdir()
-    check = _check(doctor.run(tmp_path), ".fux/ layout declared")
+    (tmp_path / ".foxx" / "config").mkdir(parents=True, exist_ok=True)
+    (tmp_path / ".foxx" / "scratch").mkdir()
+    check = _check(doctor.run(tmp_path), ".foxx/ layout declared")
     assert not check.ok
     assert check.level == "warn"
     assert "scratch" in check.detail
@@ -159,28 +159,28 @@ def test_undeclared_fux_entry_warns_without_failing_the_command(tmp_path):
 
 def test_declared_entries_do_not_warn(tmp_path):
     (tmp_path / ".git").mkdir()
-    from fux.store import fuxdir
+    from foxx.store import foxxdir
 
-    fuxdir.ensure_layout(tmp_path)
-    fuxdir.derived_dir(tmp_path, "runtime")
-    (tmp_path / ".fux" / "index").mkdir()
-    assert _check(doctor.run(tmp_path), ".fux/ layout declared").ok
+    foxxdir.ensure_layout(tmp_path)
+    foxxdir.derived_dir(tmp_path, "runtime")
+    (tmp_path / ".foxx" / "index").mkdir()
+    assert _check(doctor.run(tmp_path), ".foxx/ layout declared").ok
 
 
 def test_cmd_doctor_exit_code_ignores_warnings(tmp_path, monkeypatch, capsys):
     (tmp_path / ".git").mkdir()
-    (tmp_path / ".fux" / "config").mkdir(parents=True, exist_ok=True)
-    # SR-PII decision 17: a repo without .fux/config/pii.toml refuses; empty redacts nothing.
+    (tmp_path / ".foxx" / "config").mkdir(parents=True, exist_ok=True)
+    # SR-PII decision 17: a repo without .foxx/config/pii.toml refuses; empty redacts nothing.
     (config_file(tmp_path, "pii")).write_text("", encoding="utf-8")
     # A repo that does not fetch: `write_config` alone would write the whole
-    # template `fux.toml`, whose `[sources.url.config.*]` tables name fetchers
+    # template `foxx.toml`, whose `[sources.url.config.*]` tables name fetchers
     # this bare repo has not got — an error row, not the warning under test.
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
     write_config(tmp_path)
-    (tmp_path / ".fux" / "scratch").mkdir()
+    (tmp_path / ".foxx" / "scratch").mkdir()
     monkeypatch.chdir(tmp_path)
     assert doctor.cmd_doctor(None) == 0
-    assert "[WARN] .fux/ layout declared" in capsys.readouterr().out
+    assert "[WARN] .foxx/ layout declared" in capsys.readouterr().out
 
 
 # -- the derived accelerator check (M2, SR-T1-ACCELERATOR) ---------------------------
@@ -200,8 +200,8 @@ def test_accelerator_absent_warns_but_does_not_fail(tmp_path):
 
 
 def test_accelerator_reports_fresh_after_a_build(tmp_path):
-    from fux.derive import build
-    from fux.store import term_hash, write_index
+    from foxx.derive import build
+    from foxx.store import term_hash, write_index
 
     _git_repo(tmp_path)
     write_index(
@@ -228,8 +228,8 @@ def test_accelerator_reports_fresh_after_a_build(tmp_path):
 
 
 def test_accelerator_goes_stale_when_the_index_changes(tmp_path):
-    from fux.derive import build
-    from fux.store import shard_path, term_hash, write_index
+    from foxx.derive import build
+    from foxx.store import shard_path, term_hash, write_index
 
     _git_repo(tmp_path)
     record = {
@@ -255,7 +255,7 @@ def test_accelerator_goes_stale_when_the_index_changes(tmp_path):
 
 
 def _url_index(tmp_path, urls):
-    from fux.store import term_hash, write_index
+    from foxx.store import term_hash, write_index
 
     write_index(
         tmp_path,
@@ -306,8 +306,8 @@ def test_url_check_names_listed_urls_that_have_never_been_fetched(tmp_path):
     the row did not exist** (W-140 row 13, built 2026-09-12).
 
     5a forbids any git hook from touching the network — including the commit
-    that edits `.fux/sources/urls` — and the cost it states is *"that is a
-    delay, not a silence: `fux doctor` reports them."* **Every other line of
+    that edits `.foxx/sources/urls` — and the cost it states is *"that is a
+    delay, not a silence: `foxx doctor` reports them."* **Every other line of
     this check is computed from `url:` records IN THE INDEX**, and a URL that
     has never been fetched has no record, so the single case the law's cost
     depends on was the single case the check could not see.
@@ -318,9 +318,9 @@ def test_url_check_names_listed_urls_that_have_never_been_fetched(tmp_path):
     """
     _git_repo(tmp_path)
     _url_index(tmp_path, ["https://a"])
-    (tmp_path / "fux.toml").write_text("[sources]\n[sources.url]\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[sources]\n[sources.url]\n", encoding="utf-8")
     write_config(tmp_path)
-    urls = tmp_path / ".fux" / "sources" / "urls"
+    urls = tmp_path / ".foxx" / "sources" / "urls"
     urls.parent.mkdir(parents=True, exist_ok=True)
     write_urls(tmp_path, "https://a fetch=http decoder=prose\nhttps://never-fetched fetch=http decoder=prose\n")
 
@@ -333,11 +333,11 @@ def test_url_check_names_listed_urls_that_have_never_been_fetched(tmp_path):
 
 
 def test_url_check_states_the_concurrency_a_networked_run_will_use(tmp_path):
-    """W-83. The number a person needs BEFORE pointing `fux update` at a
+    """W-83. The number a person needs BEFORE pointing `foxx update` at a
     corporate wiki, said by the command whose job is to say what will happen."""
     _git_repo(tmp_path)
     _url_index(tmp_path, ["https://a"])
-    (tmp_path / "fux.toml").write_text("[sources]\n[sources.url]\nmax_parallel = 3\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[sources]\n[sources.url]\nmax_parallel = 3\n", encoding="utf-8")
     write_config(tmp_path)
     check = _check(doctor.run(tmp_path), "url sources")
     assert "fetches <= 3 at a time" in check.detail
@@ -351,7 +351,7 @@ def test_a_config_missing_max_parallel_leaves_doctor_silent_rather_than_crashing
     inventing a number it cannot know."""
     _git_repo(tmp_path)
     _url_index(tmp_path, ["https://a"])
-    (tmp_path / "fux.toml").write_text("[sources]\n[sources.url]\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[sources]\n[sources.url]\n", encoding="utf-8")
     check = _check(doctor.run(tmp_path), "url sources")  # must not raise
     assert "fetches <=" not in check.detail
 
@@ -360,12 +360,12 @@ def test_the_concurrency_is_stated_before_the_first_url_is_indexed(tmp_path):
     """The branch that matters most, and the one that short-circuited first.
 
     An empty corpus with `[sources.url]` configured is a repo about to run its
-    first `fux add <URL>` — the moment the number is worth knowing, and the
+    first `foxx add <URL>` — the moment the number is worth knowing, and the
     only moment nobody can infer it from a previous run.
     """
     _git_repo(tmp_path)
     _url_index(tmp_path, [])
-    (tmp_path / "fux.toml").write_text("[sources]\n[sources.url]\nmax_parallel = 3\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[sources]\n[sources.url]\nmax_parallel = 3\n", encoding="utf-8")
     write_config(tmp_path)
     check = _check(doctor.run(tmp_path), "url sources")
     assert "none indexed" in check.detail
@@ -377,7 +377,7 @@ def test_no_url_source_means_no_concurrency_line_at_all(tmp_path):
     value is that its output is worth reading."""
     _git_repo(tmp_path)
     _url_index(tmp_path, [])
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
     check = _check(doctor.run(tmp_path), "url sources")
     assert check.detail == "none indexed"
 
@@ -385,7 +385,7 @@ def test_no_url_source_means_no_concurrency_line_at_all(tmp_path):
 def test_url_check_reports_a_configured_max_parallel(tmp_path):
     _git_repo(tmp_path)
     _url_index(tmp_path, ["https://a"])
-    (tmp_path / "fux.toml").write_text(
+    (tmp_path / "foxx.toml").write_text(
         "[sources]\n[sources.url]\nmax_parallel = 2\n", encoding="utf-8"
     )
     write_config(tmp_path)
@@ -397,24 +397,24 @@ def test_url_check_reports_a_configured_max_parallel(tmp_path):
 def test_doctor_never_imports_the_consumers_fetcher_to_read_its_declaration(tmp_path):
     """The effective value is `min(configured, declared)` and doctor reports
     only the first half — because reading the second means importing a
-    consumer-owned Python file, and `fux doctor` is the command a person runs
+    consumer-owned Python file, and `foxx doctor` is the command a person runs
     when something is ALREADY wrong. A booby-trapped fetcher must not detonate
     on a health check."""
     _git_repo(tmp_path)
     _url_index(tmp_path, ["https://a"])
-    fetchers = tmp_path / ".fux" / "fetchers"
+    fetchers = tmp_path / ".foxx" / "fetchers"
     fetchers.mkdir(parents=True, exist_ok=True)
     (fetchers / "http.py").write_text(
         "raise SystemExit('doctor imported the fetcher')\n", encoding="utf-8"
     )
-    (tmp_path / "fux.toml").write_text("[sources]\n[sources.url]\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[sources]\n[sources.url]\n", encoding="utf-8")
     write_config(tmp_path)
     check = _check(doctor.run(tmp_path), "url sources")  # must not raise
     assert "fetches <=" in check.detail
 
 
 def test_url_check_reports_what_the_last_run_confirmed(tmp_path):
-    from fux.acquire import urlstate
+    from foxx.acquire import urlstate
 
     _git_repo(tmp_path)
     _url_index(tmp_path, ["https://a", "https://b"])
@@ -432,21 +432,21 @@ def test_url_check_names_a_persistently_failing_url_and_refuses_to_delete_it(tmp
     So the check reports and points at the file a human must edit — and the
     record is still in the index afterwards, which is the property under test.
     """
-    from fux.acquire import urlstate
-    from fux.store import reader
+    from foxx.acquire import urlstate
+    from foxx.store import reader
 
     _git_repo(tmp_path)
     # A present [sources.url] is what gives the streak a bar (`failing_streak`).
-    (tmp_path / "fux.toml").write_text("[sources.url]\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[sources.url]\n", encoding="utf-8")
     _url_index(tmp_path, ["https://dead"])
-    for _ in range(template_fux_toml()["sources"]["url"]["failing_streak"]):
+    for _ in range(template_foxx_toml()["sources"]["url"]["failing_streak"]):
         urlstate.observe(tmp_path, fetched={}, failed=["https://dead"], listed=["https://dead"])
 
     check = _check(doctor.run(tmp_path), "url sources")
     assert not check.ok
     assert check.level == "warn"  # never fails the command
     assert "https://dead" in check.detail
-    assert ".fux/sources/urls" in check.detail
+    assert ".foxx/sources/urls" in check.detail
     assert "url:https://dead" in reader.read_index(tmp_path)
 
 
@@ -460,7 +460,7 @@ def test_url_check_reports_a_rate_limited_host_when_urls_are_indexed(tmp_path):
     persists was unreachable through its only reader in every repo that has
     URLs -- that is, in every repo where a rate limit can happen at all.
     """
-    from fux.acquire import urlstate
+    from foxx.acquire import urlstate
 
     _git_repo(tmp_path)
     _url_index(tmp_path, ["https://a", "https://b"])
@@ -474,7 +474,7 @@ def test_url_check_reports_a_rate_limited_host_when_urls_are_indexed(tmp_path):
 def test_url_check_reports_a_rate_limited_host_with_nothing_indexed(tmp_path):
     """The no-URLs branch is where a rate limit is most likely to be the REASON
     nothing is indexed, so it is reported there too -- and stays reported."""
-    from fux.acquire import urlstate
+    from foxx.acquire import urlstate
 
     _git_repo(tmp_path)
     _url_index(tmp_path, [])
@@ -489,7 +489,7 @@ def test_the_rate_limit_note_names_the_worst_hosts_first_and_stops_at_three(tmp_
     """Worst first, capped at three: the point is to name the host worth acting
     on, not to print the whole tally. The cap is silent because the count it
     drops is by construction smaller than the three it kept."""
-    from fux.acquire import urlstate
+    from foxx.acquire import urlstate
 
     _git_repo(tmp_path)
     _url_index(tmp_path, ["https://a"])
@@ -516,11 +516,11 @@ def test_url_state_carries_no_wall_clock(tmp_path):
     """
     import json
 
-    from fux.acquire import urlstate
+    from foxx.acquire import urlstate
 
-    (tmp_path / "fux.toml").write_text("", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("", encoding="utf-8")
     urlstate.observe(tmp_path, fetched={"https://a": "sha"}, failed=[], listed=["https://a"])
-    raw = json.loads((tmp_path / ".fux" / "runtime" / urlstate.STATE_NAME).read_text(encoding="utf-8"))
+    raw = json.loads((tmp_path / ".foxx" / "runtime" / urlstate.STATE_NAME).read_text(encoding="utf-8"))
 
     flat = json.dumps(raw)
     assert "_at" not in flat and "time" not in flat and "stamp" not in flat
@@ -534,21 +534,21 @@ def test_every_check_detail_is_ascii_in_every_branch(tmp_path):
 
     The e2e smoke test forces `PYTHONIOENCODING=ascii` on a *healthy* repo, so
     it only ever exercised the passing strings. Two failure-branch details
-    carried em-dashes for weeks and would have crashed `fux doctor` on a
+    carried em-dashes for weeks and would have crashed `foxx doctor` on a
     Windows console exactly when a user most needed it to print. This drives
     every branch it can and asserts on the detail text itself.
     """
-    from fux.store import fuxdir
+    from foxx.store import foxxdir
 
     scenarios = []
 
     _git_repo(tmp_path)
-    (tmp_path / ".gitignore").write_text(".fux/*\n", encoding="utf-8")
-    (tmp_path / ".fux" / "config").mkdir(parents=True, exist_ok=True)
-    (tmp_path / ".fux" / "scratch").mkdir()
+    (tmp_path / ".gitignore").write_text(".foxx/*\n", encoding="utf-8")
+    (tmp_path / ".foxx" / "config").mkdir(parents=True, exist_ok=True)
+    (tmp_path / ".foxx" / "scratch").mkdir()
     scenarios.append(doctor.run(tmp_path))
 
-    fuxdir.ensure_layout(tmp_path)
+    foxxdir.ensure_layout(tmp_path)
     scenarios.append(doctor.run(tmp_path))
     scenarios.append(doctor.run(tmp_path / "nowhere"))
 
@@ -559,17 +559,17 @@ def test_every_check_detail_is_ascii_in_every_branch(tmp_path):
             check.detail.encode("ascii")  # raises UnicodeEncodeError on a regression
             check.name.encode("ascii")
 
-    assert {"index not gitignored", ".fux/ layout declared", "accelerator"} <= seen
+    assert {"index not gitignored", ".foxx/ layout declared", "accelerator"} <= seen
 
 
 # -- the types list (W: setup wrote a file ingest refused) ------------------
 
 
 def test_doctor_flags_a_types_file_with_no_live_pattern(tmp_path, monkeypatch):
-    """SR-DOTFUX decision 6's ⚠: the fixed template reaches new repos only."""
-    from fux import doctor as doctor_mod
+    """SR-DOTFOXX decision 6's ⚠: the fixed template reaches new repos only."""
+    from foxx import doctor as doctor_mod
 
-    (tmp_path / "fux.toml").write_text("", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("", encoding="utf-8")
     types = config_file(tmp_path, "formats")
     types.parent.mkdir(parents=True, exist_ok=True)
     types.write_text('# every line a comment\n# include = ["*.md"]\n', encoding="utf-8")
@@ -579,21 +579,21 @@ def test_doctor_flags_a_types_file_with_no_live_pattern(tmp_path, monkeypatch):
 
 
 def test_doctor_flags_a_leftover_line_grammar_types_file(tmp_path):
-    """SR-DOTFUX decision 6's mechanism for SR-TYPES decision 12: the move reaches
+    """SR-DOTFOXX decision 6's mechanism for SR-TYPES decision 12: the move reaches
     an existing repo as a `doctor` row that names the command, never a rewrite."""
-    from fux import doctor as doctor_mod
+    from foxx import doctor as doctor_mod
 
-    (tmp_path / "fux.toml").write_text("", encoding="utf-8")
-    (tmp_path / ".fux" / "sources").mkdir(parents=True)
-    (tmp_path / ".fux" / "sources" / "types").write_text("*.md\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("", encoding="utf-8")
+    (tmp_path / ".foxx" / "sources").mkdir(parents=True)
+    (tmp_path / ".foxx" / "sources" / "types").write_text("*.md\n", encoding="utf-8")
     check = doctor_mod._types_health(tmp_path)
     assert not check.ok
-    assert "fux setup" in check.detail and ".fux/config/formats.toml" in check.detail
+    assert "foxx setup" in check.detail and ".foxx/config/formats.toml" in check.detail
 
 
 def test_doctor_passes_a_types_file_setup_wrote(tmp_path):
-    from fux import doctor as doctor_mod
-    from fux import setup as setup_mod
+    from foxx import doctor as doctor_mod
+    from foxx import setup as setup_mod
 
     setup_mod.run(tmp_path)
     assert doctor_mod._types_health(tmp_path).ok
@@ -605,32 +605,32 @@ def test_doctor_fails_when_there_is_no_types_file(tmp_path):
     default applied. The file now holds the decoders' caps, which have no copy
     in code, so absent is a failing row naming the file and the command that
     restores it."""
-    from fux import doctor as doctor_mod
+    from foxx import doctor as doctor_mod
 
     check = doctor_mod._types_health(tmp_path)
     assert not check.ok
-    assert ".fux/config/formats.toml is missing" in check.detail
-    assert "fux doctor --fix" in check.detail
+    assert ".foxx/config/formats.toml is missing" in check.detail
+    assert "foxx doctor --fix" in check.detail
 
 
 # --- the fetcher-capability notice, added 2026-08-28 ------------------------
 #
 # SR-FETCHER decision 12's measured gap: a repo created before the decision
 # learned 0 of 7 `validate()` tokens until its `http.py` was replaced by hand.
-# `fux setup` is write-if-missing, so the mechanism is a doctor NOTICE, never a
-# rewrite (SR-DOTFUX decision 6) — `_types_health` above is the precedent.
+# `foxx setup` is write-if-missing, so the mechanism is a doctor NOTICE, never a
+# rewrite (SR-DOTFOXX decision 6) — `_types_health` above is the precedent.
 
 def _url_repo(root, fetcher_body: str) -> None:
-    (root / "fux.toml").write_text("[sources]\n[sources.url]\n", encoding="utf-8")
+    (root / "foxx.toml").write_text("[sources]\n[sources.url]\n", encoding="utf-8")
     write_config(root)
-    f = root / ".fux" / "fetchers" / "http.py"
+    f = root / ".foxx" / "fetchers" / "http.py"
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(fetcher_body, encoding="utf-8")
 
 
 def test_doctor_names_the_optional_functions_an_old_fetcher_lacks(tmp_path):
     """The measured case: a pre-decision fetcher, silently forfeiting both."""
-    from fux import doctor as doctor_mod
+    from foxx import doctor as doctor_mod
 
     _url_repo(tmp_path, "def fetch(url):\n    return b''\n")
     check = doctor_mod._fetcher_capabilities(tmp_path)
@@ -640,7 +640,7 @@ def test_doctor_names_the_optional_functions_an_old_fetcher_lacks(tmp_path):
 
 
 def test_doctor_is_quiet_when_the_fetcher_implements_both(tmp_path):
-    from fux import doctor as doctor_mod
+    from foxx import doctor as doctor_mod
 
     _url_repo(
         tmp_path,
@@ -654,9 +654,9 @@ def test_doctor_is_quiet_when_the_fetcher_implements_both(tmp_path):
 
 def test_doctor_skips_the_fetcher_check_when_the_repo_does_not_fetch(tmp_path):
     """No `[sources.url]` means the fetcher is not a fact about this repo."""
-    from fux import doctor as doctor_mod
+    from foxx import doctor as doctor_mod
 
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
     write_config(tmp_path)
     check = doctor_mod._fetcher_capabilities(tmp_path)
     assert check.ok and "does not fetch" in check.detail
@@ -668,17 +668,17 @@ def test_the_shipped_template_implements_every_optional_function(tmp_path):
     That would be the loudest possible symptom of the wrong bug, so it is
     gated here rather than left to be discovered in a consumer's doctor output.
     """
-    from fux import doctor as doctor_mod
-    from fux import setup as setup_mod
+    from foxx import doctor as doctor_mod
+    from foxx import setup as setup_mod
 
-    from fux import plugins
+    from foxx import plugins
 
     setup_mod.run(tmp_path)
-    (tmp_path / "fux.toml").write_text("[sources]\n[sources.url]\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[sources]\n[sources.url]\n", encoding="utf-8")
     write_config(tmp_path)
     # W-289: the shipped fetcher is a package the repository declares (P8).
     plugins.path(tmp_path).write_text(
-        plugins.render([plugins.pin("fux-fetcher-http")]), encoding="utf-8"
+        plugins.render([plugins.pin("foxx-fetcher-http")]), encoding="utf-8"
     )
     plugins.reset()
     check = doctor_mod._fetcher_capabilities(tmp_path)
@@ -690,7 +690,7 @@ def test_the_shipped_template_implements_every_optional_function(tmp_path):
 
 def _daemon_status(root, payload):
     import json
-    d = root / ".fux" / "runtime"
+    d = root / ".foxx" / "runtime"
     d.mkdir(parents=True, exist_ok=True)
     (d / "daemon.status").write_text(json.dumps(payload), encoding="utf-8")
 
@@ -700,9 +700,9 @@ def test_doctor_reports_a_sweep_that_looked_ok_and_skipped_documents(tmp_path):
 
     `outcome: "ok"` with `skipped: 2` is a healthy-looking sweep that did not
     index two documents. Two of seven URLs were skipped in the 2026-08-27
-    real-network run and nothing outside a foreground `fux update` said so.
+    real-network run and nothing outside a foreground `foxx update` said so.
     """
-    from fux.doctor import _daemon
+    from foxx.doctor import _daemon
 
     _daemon_status(tmp_path, {"outcome": "ok", "fetched": 5, "skipped": 2,
                               "reason": "2 skipped, first: fetch failed: HTTP Error 404"})
@@ -715,10 +715,10 @@ def test_doctor_reports_a_sweep_that_looked_ok_and_skipped_documents(tmp_path):
 
 
 def test_doctor_reports_why_a_sweep_failed(tmp_path):
-    from fux.doctor import _daemon
+    from foxx.doctor import _daemon
 
     _daemon_status(tmp_path, {"outcome": "failed",
-                              "reason": "FuxError: [sources.url] max_parallel is required"})
+                              "reason": "FoxxError: [sources.url] max_parallel is required"})
     check = _daemon(tmp_path)
 
     assert check is not None and check.ok is False
@@ -728,13 +728,13 @@ def test_doctor_reports_why_a_sweep_failed(tmp_path):
 def test_doctor_is_silent_about_a_daemon_that_never_ran(tmp_path):
     """Not a finding. Most repos never start one, and a check that fires for
     everyone is a check people learn to skip."""
-    from fux.doctor import _daemon
+    from foxx.doctor import _daemon
 
     assert _daemon(tmp_path) is None
 
 
 def test_a_clean_sweep_is_reported_as_clean(tmp_path):
-    from fux.doctor import _daemon
+    from foxx.doctor import _daemon
 
     _daemon_status(tmp_path, {"outcome": "ok", "fetched": 4, "skipped": 0})
     check = _daemon(tmp_path)
@@ -747,7 +747,7 @@ def test_a_clean_sweep_is_reported_as_clean(tmp_path):
 #
 # One pass at `doctor.py` for five things that were each reachable only from
 # inside a run that had already finished — or, in the freshness case, from
-# nowhere at all. SR-DOTFUX's fourth worked instance.
+# nowhere at all. SR-DOTFOXX's fourth worked instance.
 
 
 def _record(doc_id="file:a.md", loc="a.md", **extra):
@@ -770,7 +770,7 @@ def _record(doc_id="file:a.md", loc="a.md", **extra):
 
 
 def _refusals_toml(tmp_path, *names):
-    from fux.acquire import refusals
+    from foxx.acquire import refusals
 
     body = "".join(
         f'[[rule]]\nname = "{n}"\nreason = "no"\nbody_contains = ["{n}"]\n\n' for n in names
@@ -799,7 +799,7 @@ def test_refusal_rules_that_have_never_fired_are_named(tmp_path):
 
 
 def test_refusal_counts_are_reported_per_rule(tmp_path):
-    from fux.acquire import urlstate
+    from foxx.acquire import urlstate
 
     _git_repo(tmp_path)
     _refusals_toml(tmp_path, "sso", "paywall")
@@ -811,7 +811,7 @@ def test_refusal_counts_are_reported_per_rule(tmp_path):
 
 def test_refusals_with_no_surviving_url_document_is_the_loud_case(tmp_path):
     """The failure this check exists for: a rule that empties the URL half."""
-    from fux.acquire import urlstate
+    from foxx.acquire import urlstate
 
     _git_repo(tmp_path)
     _refusals_toml(tmp_path, "sso")
@@ -823,8 +823,8 @@ def test_refusals_with_no_surviving_url_document_is_the_loud_case(tmp_path):
 
 
 def test_a_surviving_url_document_keeps_the_refusal_line_quiet(tmp_path):
-    from fux.acquire import urlstate
-    from fux.store import write_index
+    from foxx.acquire import urlstate
+    from foxx.store import write_index
 
     _git_repo(tmp_path)
     _refusals_toml(tmp_path, "sso")
@@ -836,7 +836,7 @@ def test_a_surviving_url_document_keeps_the_refusal_line_quiet(tmp_path):
 
 
 def test_refusal_counts_accumulate_across_runs(tmp_path):
-    from fux.acquire import urlstate
+    from foxx.acquire import urlstate
 
     _git_repo(tmp_path)
     urlstate.record_refusals(tmp_path, {"sso": 2})
@@ -846,7 +846,7 @@ def test_refusal_counts_accumulate_across_runs(tmp_path):
 
 
 def test_a_malformed_refusals_file_is_an_error_not_a_traceback(tmp_path):
-    from fux.acquire import refusals
+    from foxx.acquire import refusals
 
     _git_repo(tmp_path)
     path = refusals.rules_path(tmp_path)
@@ -859,10 +859,10 @@ def test_a_malformed_refusals_file_is_an_error_not_a_traceback(tmp_path):
 
 def test_magic_floor_is_a_reserved_rule_name(tmp_path):
     """A counter keyed by rule name needs one key that cannot collide."""
-    from fux.errors import FuxError
-    from fux.acquire import refusals
+    from foxx.errors import FoxxError
+    from foxx.acquire import refusals
 
-    with pytest.raises(FuxError, match="reserved"):
+    with pytest.raises(FoxxError, match="reserved"):
         refusals.parse(
             {
                 "rule": [{"name": refusals.MAGIC_FLOOR, "reason": "x", "max_bytes": 10}],
@@ -874,7 +874,7 @@ def test_magic_floor_is_a_reserved_rule_name(tmp_path):
 
 def test_refusal_returns_the_rule_name_structurally(tmp_path):
     """`refused()` renders; `refusal()` is what the counter reads."""
-    from fux.acquire import refusals
+    from foxx.acquire import refusals
 
     rules = refusals.parse(
         {
@@ -889,7 +889,7 @@ def test_refusal_returns_the_rule_name_structurally(tmp_path):
 
 
 def test_the_magic_floor_is_counted_under_its_reserved_name():
-    from fux.acquire import refusals
+    from foxx.acquire import refusals
 
     hit = refusals.refusal((), "https://x/a.pdf", "application/pdf", b"<html>nope")
     assert hit is not None
@@ -917,12 +917,12 @@ def test_a_binding_naming_a_missing_module_is_an_error(tmp_path):
 
 
 def test_a_generated_binding_that_matches_nothing_is_not_reported(tmp_path):
-    """The check must stay quiet on a fresh `fux setup` — 27 of 36 match nothing."""
-    from fux import decode
-    from fux.store import write_index
+    """The check must stay quiet on a fresh `foxx setup` — 27 of 36 match nothing."""
+    from foxx import decode
+    from foxx.store import write_index
 
     _git_repo(tmp_path)
-    from fux.acquire import typesfile
+    from foxx.acquire import typesfile
 
     bindings = {ext.lstrip("."): name for ext, name in decode.builtin_bindings().items()}
     types = config_file(tmp_path, "formats")
@@ -936,7 +936,7 @@ def test_a_generated_binding_that_matches_nothing_is_not_reported(tmp_path):
 
 
 def test_a_hand_written_binding_that_matches_nothing_is_reported(tmp_path):
-    from fux.store import write_index
+    from foxx.store import write_index
 
     _git_repo(tmp_path)
     types = config_file(tmp_path, "formats")
@@ -951,7 +951,7 @@ def test_a_hand_written_binding_that_matches_nothing_is_reported(tmp_path):
 
 
 def test_a_hand_written_binding_with_documents_is_quiet(tmp_path):
-    from fux.store import write_index
+    from foxx.store import write_index
 
     _git_repo(tmp_path)
     types = config_file(tmp_path, "formats")
@@ -967,7 +967,7 @@ def test_a_hand_written_binding_with_documents_is_quiet(tmp_path):
 
 
 def test_a_corpus_with_no_mtime_reports_the_recency_prior_as_off(tmp_path):
-    from fux.store import write_index
+    from foxx.store import write_index
 
     _git_repo(tmp_path)
     write_index(tmp_path, [_record()])
@@ -985,7 +985,7 @@ def test_a_corpus_with_no_mtime_names_what_it_actually_costs(tmp_path):
     no prior to configure, so it names the two things a missing `mtime` still
     costs: no date reaches a caller, and the tie-break's date key is inert.
     """
-    from fux.store import write_index
+    from foxx.store import write_index
 
     _git_repo(tmp_path)
     write_index(tmp_path, [_record()])
@@ -997,7 +997,7 @@ def test_a_corpus_with_no_mtime_names_what_it_actually_costs(tmp_path):
 
 
 def test_a_corpus_where_every_document_has_an_mtime_passes(tmp_path):
-    from fux.store import write_index
+    from foxx.store import write_index
 
     _git_repo(tmp_path)
     write_index(tmp_path, [_record(mtime=1788330315)])
@@ -1010,7 +1010,7 @@ def test_a_corpus_where_every_document_has_an_mtime_passes(tmp_path):
 def test_a_partly_covered_corpus_names_the_documents_with_no_date(tmp_path):
     """A split corpus is a fact about the input, not a broken install — so it
     passes, and still says which half a caller gets no date for."""
-    from fux.store import write_index
+    from foxx.store import write_index
 
     _git_repo(tmp_path)
     write_index(
@@ -1030,10 +1030,10 @@ def test_a_partly_covered_corpus_names_the_documents_with_no_date(tmp_path):
 def _journal(tmp_path, labels):
     import json
 
-    from fux.query import provenance
-    from fux.store import fuxdir
+    from foxx.query import provenance
+    from foxx.store import foxxdir
 
-    fuxdir.derived_dir(tmp_path, "runtime")
+    foxxdir.derived_dir(tmp_path, "runtime")
     payload = {
         "predicate": {"verdicts": [{"id": f"d{i}", "freshness": label} for i, label in enumerate(labels)]}
     }
@@ -1070,16 +1070,16 @@ def test_crossing_the_veto_share_warns_and_names_both_records(tmp_path):
 
 
 def test_the_veto_share_is_machine_readable_in_json(tmp_path, monkeypatch, capsys):
-    """Both records say to check the veto with `fux doctor --json`."""
+    """Both records say to check the veto with `foxx doctor --json`."""
     import json
 
-    from fux import doctor as doctor_mod
+    from foxx import doctor as doctor_mod
 
     _git_repo(tmp_path)
     _journal(tmp_path, ["current", "as-ingested"])
     monkeypatch.chdir(tmp_path)
     # W-282: the `--json` payload is rendered by `health`, which resolves the root.
-    from fux import health
+    from foxx import health
 
     monkeypatch.setattr(health, "find_root", lambda *a, **k: tmp_path)
     doctor_mod.cmd_doctor(type("A", (), {"json": True})())
@@ -1088,11 +1088,11 @@ def test_the_veto_share_is_machine_readable_in_json(tmp_path, monkeypatch, capsy
 
 
 def test_a_corrupt_journal_line_cannot_break_doctor(tmp_path):
-    from fux.query import provenance
-    from fux.store import fuxdir
+    from foxx.query import provenance
+    from foxx.store import foxxdir
 
     _git_repo(tmp_path)
-    fuxdir.derived_dir(tmp_path, "runtime")
+    foxxdir.derived_dir(tmp_path, "runtime")
     provenance.journal_path(tmp_path).write_text("{not json\n", encoding="utf-8")
     assert doctor.freshness_counts(tmp_path) == {}
 
@@ -1101,7 +1101,7 @@ def test_a_corrupt_journal_line_cannot_break_doctor(tmp_path):
 
 
 def test_pii_line_says_no_ingest_has_recorded_counts_yet(tmp_path):
-    from fux.acquire import pii
+    from foxx.acquire import pii
 
     _git_repo(tmp_path)
     path = pii.rules_path(tmp_path)
@@ -1112,7 +1112,7 @@ def test_pii_line_says_no_ingest_has_recorded_counts_yet(tmp_path):
 
 
 def test_recorded_counts_are_reported_with_their_denominator(tmp_path):
-    from fux.acquire import pii
+    from foxx.acquire import pii
 
     _git_repo(tmp_path)
     path = pii.rules_path(tmp_path)
@@ -1125,7 +1125,7 @@ def test_recorded_counts_are_reported_with_their_denominator(tmp_path):
 
 
 def test_zero_recorded_redactions_is_not_the_same_as_none_recorded(tmp_path):
-    from fux.acquire import pii
+    from foxx.acquire import pii
 
     _git_repo(tmp_path)
     path = pii.rules_path(tmp_path)
@@ -1137,7 +1137,7 @@ def test_zero_recorded_redactions_is_not_the_same_as_none_recorded(tmp_path):
 
 
 def test_partial_enrichment_counts_say_they_are_partial(tmp_path):
-    from fux.acquire import pii
+    from foxx.acquire import pii
 
     _git_repo(tmp_path)
     path = pii.rules_path(tmp_path)
@@ -1152,22 +1152,22 @@ def test_partial_enrichment_counts_say_they_are_partial(tmp_path):
 
 
 def test_a_corrupt_counts_file_reads_as_nothing_recorded(tmp_path):
-    from fux.acquire import pii
-    from fux.store import fuxdir
+    from foxx.acquire import pii
+    from foxx.store import foxxdir
 
     _git_repo(tmp_path)
-    fuxdir.derived_dir(tmp_path, "runtime")
+    foxxdir.derived_dir(tmp_path, "runtime")
     pii.counts_path(tmp_path).write_text("{oops", encoding="utf-8")
     assert pii.read_counts(tmp_path) is None
 
 
 def test_the_counts_file_is_gitignored_like_every_derived_plane(tmp_path):
-    """L9 and SR-DOTFUX: a use-shaped record never reaches a committed byte."""
-    from fux.acquire import pii
-    from fux.store import fuxdir
+    """L9 and SR-DOTFOXX: a use-shaped record never reaches a committed byte."""
+    from foxx.acquire import pii
+    from foxx.store import foxxdir
 
     _git_repo(tmp_path)
-    fuxdir.ensure_layout(tmp_path)
+    foxxdir.ensure_layout(tmp_path)
     pii.record_counts(tmp_path, body={"email": 1}, enrichment={}, partial=False, documents=1)
     assert doctor._is_git_ignored(tmp_path, pii.counts_path(tmp_path)) is True
 
@@ -1176,7 +1176,7 @@ def test_the_counts_file_is_gitignored_like_every_derived_plane(tmp_path):
 
 
 def _tune(tmp_path, body):
-    (tmp_path / ".fux" / "config").mkdir(parents=True, exist_ok=True)
+    (tmp_path / ".foxx" / "config").mkdir(parents=True, exist_ok=True)
     (config_file(tmp_path, "tune")).write_text(f"[ranking]\n{body}\n", encoding="utf-8")
     write_config(tmp_path)
 
@@ -1189,7 +1189,7 @@ def test_the_shipped_defaults_are_disclosed_as_switched_off(tmp_path):
     a measurement showed no global value works for any of them. What is left is
     `rerank_weight`, which ships OFF rather than neutral.
     """
-    from fux.store import write_index
+    from foxx.store import write_index
 
     _git_repo(tmp_path)
     write_index(tmp_path, [_record()])
@@ -1199,7 +1199,7 @@ def test_the_shipped_defaults_are_disclosed_as_switched_off(tmp_path):
     assert check.level == "warn"  # a default is not a broken install
     assert "rerank_weight" in check.detail
     # Removed on 2026-09-13 — a removed knob is not a switched-off one. Read off
-    # the LISTED part, before the "fux states this" prose, which still cites
+    # the LISTED part, before the "foxx states this" prose, which still cites
     # `superseded_weight` as the one change ever measured.
     listed = check.detail.split(". Each is implemented")[0]
     for gone in ("superseded_weight", "archived_weight", "recency_half_life_days"):
@@ -1217,7 +1217,7 @@ def test_the_row_carries_no_count_for_a_prior_with_no_record_field(tmp_path):
     disclosure having worked rather than the check having weakened: it is what
     made them visible enough to be ruled on.
     See `work/regression/2026-09-11-four-priors-headroom/`."""
-    from fux.store import write_index
+    from foxx.store import write_index
 
     _git_repo(tmp_path)
     write_index(tmp_path, [_record("file:a.md", "a.md", archived=True), _record("file:b.md", "b.md")])
@@ -1233,7 +1233,7 @@ def test_the_row_carries_no_count_for_a_prior_with_no_record_field(tmp_path):
 
 
 def test_a_prior_that_is_switched_ON_is_not_listed(tmp_path):
-    from fux.store import write_index
+    from foxx.store import write_index
 
     _git_repo(tmp_path)
     _tune(tmp_path, "rerank_weight = 0.5")
@@ -1247,7 +1247,7 @@ def test_a_prior_that_is_switched_ON_is_not_listed(tmp_path):
 def test_it_refuses_to_recommend_a_value(tmp_path):
     """🔴 Load-bearing. Recommending one is the remeasure's job (W-94), and the
     only change measured so far fixed two queries and broke two."""
-    from fux.store import write_index
+    from foxx.store import write_index
 
     _git_repo(tmp_path)
     write_index(tmp_path, [_record()])
@@ -1266,7 +1266,7 @@ def test_a_missing_pii_file_is_an_error_row_and_fails_the_command(tmp_path, monk
     monkeypatch.chdir(tmp_path)
     row = _check(doctor.run(tmp_path), "pii rules")
     assert not row.ok and row.level == "error"
-    assert "fux setup" in row.detail
+    assert "foxx setup" in row.detail
     assert doctor.cmd_doctor(argparse.Namespace(json=False)) == 1
 
 
@@ -1276,14 +1276,14 @@ def test_a_missing_pii_file_is_an_error_row_and_fails_the_command(tmp_path, monk
 def test_a_broken_tune_file_fails_the_doctor(tmp_path):
     """🔴 It left doctor GREEN, which is the worst shape for this file.
 
-    `fux ingest` reads only `[index]` from `tune.toml`, so a bad ranking knob
+    `foxx ingest` reads only `[index]` from `tune.toml`, so a bad ranking knob
     deliberately does not stop an ingest (SR-TUNE decision 13) — while `ask`,
     `find` and `answer` refuse. The repo therefore indexes cleanly, doctor
     reports every row fine, and every query in it fails.
     """
     _git_repo(tmp_path)
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
-    (tmp_path / ".fux" / "config").mkdir(parents=True, exist_ok=True)
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
+    (tmp_path / ".foxx" / "config").mkdir(parents=True, exist_ok=True)
     (config_file(tmp_path, "tune")).write_text("[ranking]\nrerank_weight = 'not a number'\n", encoding="utf-8")
     write_config(tmp_path)
 
@@ -1296,18 +1296,18 @@ def test_a_broken_tune_file_fails_the_doctor(tmp_path):
 def test_the_tune_row_quotes_the_loaders_own_words(tmp_path):
     """One wording, from the parser that actually refuses — never a second one
     here that can drift from it."""
-    from fux import tune
-    from fux.errors import FuxError
+    from foxx import tune
+    from foxx.errors import FoxxError
 
     _git_repo(tmp_path)
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
-    (tmp_path / ".fux" / "config").mkdir(parents=True, exist_ok=True)
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
+    (tmp_path / ".foxx" / "config").mkdir(parents=True, exist_ok=True)
     (config_file(tmp_path, "tune")).write_text("[ranking]\nrerank_weight = 'nope'\n", encoding="utf-8")
     write_config(tmp_path)
 
     try:
         tune.load(tmp_path, enabled=True)
-    except FuxError as exc:
+    except FoxxError as exc:
         loader_said = str(exc)
     else:  # pragma: no cover - the fixture is invalid by construction
         pytest.fail("the fixture stopped being invalid")
@@ -1317,8 +1317,8 @@ def test_the_tune_row_quotes_the_loaders_own_words(tmp_path):
 
 def test_a_valid_tune_file_passes(tmp_path):
     _git_repo(tmp_path)
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
-    (tmp_path / ".fux" / "config").mkdir(parents=True, exist_ok=True)
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
+    (tmp_path / ".foxx" / "config").mkdir(parents=True, exist_ok=True)
     (config_file(tmp_path, "tune")).write_text("[ranking]\nrerank_weight = 0.5\n", encoding="utf-8")
     write_config(tmp_path)
     assert _check(doctor.run(tmp_path), "tune.toml loads").ok
@@ -1328,27 +1328,27 @@ def test_no_tune_file_fails_the_doctor_and_names_the_fix(tmp_path):
     """L12: there is no engine default to fall back to, so an absent file is the
     same failure every ranked verb would hit — and the row names the remedy."""
     _git_repo(tmp_path)
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
     check = _check(doctor.run(tmp_path), "tune.toml loads")
     assert not check.ok and check.level == "error"
-    assert "is missing" in check.detail and "fux doctor --fix" in check.detail
+    assert "is missing" in check.detail and "foxx doctor --fix" in check.detail
 
 
 def test_doctor_fix_writes_the_missing_file_and_then_passes(tmp_path, monkeypatch, capsys):
-    """`fux doctor --fix` is one of the two writers of a missing key (L12 decision 3)."""
+    """`foxx doctor --fix` is one of the two writers of a missing key (L12 decision 3)."""
     import argparse
 
     _git_repo(tmp_path)
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
     monkeypatch.chdir(tmp_path)
     doctor.cmd_doctor(argparse.Namespace(fix=True, json=True))
-    assert "fixed: .fux/config/tune.toml: written" in capsys.readouterr().err
+    assert "fixed: .foxx/config/tune.toml: written" in capsys.readouterr().err
     assert _check(doctor.run(tmp_path), "tune.toml loads").ok
 
 
-# --- the `fux on PATH` row (SR-NODE-SEARCH R1a mitigation 3) ----------------
+# --- the `foxx on PATH` row (SR-NODE-SEARCH R1a mitigation 3) ----------------
 #
-# The row exists because `npm i -g fux-engine` puts a second `fux` on PATH with
+# The row exists because `npm i -g foxx` puts a second `foxx` on PATH with
 # a DIFFERENT verb set. R1a deferred it on the reasoning "no global bin ships in
 # the first npm release"; the bin shipped on 2026-09-12 and Arpit ruled it stays,
 # so the premise is gone and the row is owed. These tests are what stop it from
@@ -1360,19 +1360,19 @@ NPM_CMD_SHIM = (
     "@ECHO off\r\nSETLOCAL\r\n"
     'CALL :find_dp0\r\n'
     'IF EXIST "%dp0%\\node.exe" (SET "_prog=%dp0%\\node.exe") ELSE (SET "_prog=node")\r\n'
-    'endLocal & "%_prog%" "%dp0%\\node_modules\\fux-engine\\fux.mjs" %*\r\n'
+    'endLocal & "%_prog%" "%dp0%\\node_modules\\foxx\\foxx.mjs" %*\r\n'
 )
 
 #: npm's Unix launcher: a symlink to a script that begins with a shebang.
-NPM_UNIX_SHIM = "#!/usr/bin/env node\nimport('../fux.mjs')\n"
+NPM_UNIX_SHIM = "#!/usr/bin/env node\nimport('../foxx.mjs')\n"
 
 
 def _fake_bin(directory, body, name=None):
-    """A launcher `shutil.which('fux')` can actually resolve **on this platform**.
+    """A launcher `shutil.which('foxx')` can actually resolve **on this platform**.
 
     ⚠ **The name is platform-dependent and that is the whole of W-159's test
-    half.** `which` honours PATHEXT, so an extensionless `fux` is invisible on
-    Windows — `npm i -g fux-engine` writes `fux.cmd` there. The fixture wrote the
+    half.** `which` honours PATHEXT, so an extensionless `foxx` is invisible on
+    Windows — `npm i -g foxx` writes `foxx.cmd` there. The fixture wrote the
     Unix shape unconditionally, the Windows job could not resolve it, and the
     test was skipped with a reason that blamed the ROW. The row was fine; the
     fixture was building a file Windows would never find.
@@ -1380,7 +1380,7 @@ def _fake_bin(directory, body, name=None):
     import stat
 
     directory.mkdir(parents=True, exist_ok=True)
-    p = directory / (name or ("fux.cmd" if os.name == "nt" else "fux"))
+    p = directory / (name or ("foxx.cmd" if os.name == "nt" else "foxx"))
     p.write_text(body, encoding="utf-8")
     p.chmod(p.stat().st_mode | stat.S_IEXEC)
     return p
@@ -1391,34 +1391,34 @@ def _node_shim_body():
     return NPM_CMD_SHIM if os.name == "nt" else NPM_UNIX_SHIM
 
 
-def test_no_fux_on_path_is_not_a_problem(monkeypatch, tmp_path):
+def test_no_foxx_on_path_is_not_a_problem(monkeypatch, tmp_path):
     monkeypatch.setenv("PATH", str(tmp_path / "empty"))
-    row = doctor._fux_on_path()
+    row = doctor._foxx_on_path()
     assert row.ok and row.level == "warn"
     assert "nothing to shadow" in row.detail
 
 
-def test_this_interpreters_fux_resolving_first_is_fine(monkeypatch):
+def test_this_interpreters_foxx_resolving_first_is_fine(monkeypatch):
     import shutil
     import sys
     from pathlib import Path
 
     ours = Path(sys.executable).parent
-    if shutil.which("fux", path=str(ours)) is None:
+    if shutil.which("foxx", path=str(ours)) is None:
         pytest.skip("no console script in this interpreter's bin")
     monkeypatch.setenv("PATH", str(ours))
-    row = doctor._fux_on_path()
+    row = doctor._foxx_on_path()
     assert row.ok
     assert "this interpreter's" in row.detail
 
 
-def test_a_node_fux_shadowing_python_is_reported(monkeypatch, tmp_path):
+def test_a_node_foxx_shadowing_python_is_reported(monkeypatch, tmp_path):
     """The whole point: npm's launcher earlier on PATH than Python's.
 
     ⚠ **This was SKIPPED on Windows until 2026-09-14 (W-159), and the skip
     reason blamed the wrong thing.** It read *"the ROW is what is unbuilt, not
     the test"*. The row is built and fires there: `shutil.which` resolves
-    through PATHEXT, which is precisely how it finds the `fux.cmd` npm writes.
+    through PATHEXT, which is precisely how it finds the `foxx.cmd` npm writes.
     What could not be constructed was this fixture's **extensionless** shim, and
     a skipped test was read back as evidence about the code it could not reach.
     `_fake_bin` builds the shape the platform actually uses now.
@@ -1430,8 +1430,8 @@ def test_a_node_fux_shadowing_python_is_reported(monkeypatch, tmp_path):
     monkeypatch.setenv(
         "PATH", f"{tmp_path / 'npm'}{os.pathsep}{Path(sys.executable).parent}"
     )
-    row = doctor._fux_on_path()
-    assert not row.ok, "a node `fux` ahead of Python's was not reported"
+    row = doctor._foxx_on_path()
+    assert not row.ok, "a node `foxx` ahead of Python's was not reported"
     assert row.level == "warn", "having both installed is legitimate, not an error"
     assert "NODE reader" in row.detail
     assert "--version" in row.detail, "the row must name the one command that disambiguates"
@@ -1443,25 +1443,25 @@ def test_a_node_fux_shadowing_python_is_reported(monkeypatch, tmp_path):
 def test_both_npm_shim_shapes_are_recognised_everywhere(tmp_path):
     """⚠ **Neither end-to-end test can run on both platforms**, so this does.
 
-    `which('fux')` finds `fux.cmd` only on Windows and extensionless `fux` only
+    `which('foxx')` finds `foxx.cmd` only on Windows and extensionless `foxx` only
     on Unix — so the row's own test exercises one shape per platform, forever,
     and the half that was actually wrong (what counts as a node launcher) would
     stay half-covered. Split out as `_is_node_shim` to be testable here.
     """
-    unix = _fake_bin(tmp_path / "u", NPM_UNIX_SHIM, name="fux")
-    win = _fake_bin(tmp_path / "w", NPM_CMD_SHIM, name="fux.cmd")
+    unix = _fake_bin(tmp_path / "u", NPM_UNIX_SHIM, name="foxx")
+    win = _fake_bin(tmp_path / "w", NPM_CMD_SHIM, name="foxx.cmd")
     assert doctor._is_node_shim(unix), "the `#!/usr/bin/env node` shebang shape"
-    assert doctor._is_node_shim(win), "npm's `fux.cmd`, which has no shebang at all"
+    assert doctor._is_node_shim(win), "npm's `foxx.cmd`, which has no shebang at all"
 
 
 def test_a_powershell_shim_counts_too(tmp_path):
-    """npm writes `fux.ps1` beside `fux.cmd`; PATHEXT can be configured to reach it."""
-    ps1 = _fake_bin(tmp_path / "p", '$exe="node"\n& "$exe" "$PSScriptRoot/fux.mjs" $args\n', name="fux.ps1")
+    """npm writes `foxx.ps1` beside `foxx.cmd`; PATHEXT can be configured to reach it."""
+    ps1 = _fake_bin(tmp_path / "p", '$exe="node"\n& "$exe" "$PSScriptRoot/foxx.mjs" $args\n', name="foxx.ps1")
     assert doctor._is_node_shim(ps1)
 
 
 def test_an_unrelated_shell_script_is_not_a_node_shim(tmp_path):
-    assert not doctor._is_node_shim(_fake_bin(tmp_path / "o", "#!/bin/sh\necho unrelated\n", name="fux"))
+    assert not doctor._is_node_shim(_fake_bin(tmp_path / "o", "#!/bin/sh\necho unrelated\n", name="foxx"))
 
 
 def test_a_compiled_launcher_is_never_read_as_text(tmp_path):
@@ -1470,23 +1470,23 @@ def test_a_compiled_launcher_is_never_read_as_text(tmp_path):
     A Windows console script is a small `.exe`, and the classifier used to read
     whatever `which` returned with `errors="replace"` and look for the word
     `node` in the first 512 bytes. Three letters occurring by chance in a
-    binary would have reported an ordinary Python `fux` as the Node reader —
+    binary would have reported an ordinary Python `foxx` as the Node reader —
     telling someone their working install only reads, which is the exact
     misdiagnosis this row exists to prevent.
     """
     directory = tmp_path / "bin"
     directory.mkdir()
-    exe = directory / "fux.exe"
+    exe = directory / "foxx.exe"
     exe.write_bytes(b"MZ\x90\x00" + b"\x00" * 64 + b"node" + b"\x00" * 64)
     assert not doctor._is_node_shim(exe), "a .exe is a binary launcher, not a shim"
 
 
 def test_a_missing_launcher_is_not_a_node_shim(tmp_path):
-    assert not doctor._is_node_shim(tmp_path / "nope" / "fux")
+    assert not doctor._is_node_shim(tmp_path / "nope" / "foxx")
 
 
-def test_some_other_fux_is_reported_but_not_blamed_on_node(monkeypatch, tmp_path):
-    """An unrelated `fux` on PATH is worth saying; calling it the Node reader is not."""
+def test_some_other_foxx_is_reported_but_not_blamed_on_node(monkeypatch, tmp_path):
+    """An unrelated `foxx` on PATH is worth saying; calling it the Node reader is not."""
     import sys
     from pathlib import Path
 
@@ -1494,26 +1494,26 @@ def test_some_other_fux_is_reported_but_not_blamed_on_node(monkeypatch, tmp_path
     monkeypatch.setenv(
         "PATH", f"{tmp_path / 'other'}{os.pathsep}{Path(sys.executable).parent}"
     )
-    row = doctor._fux_on_path()
+    row = doctor._foxx_on_path()
     assert row.ok
     assert "NODE reader" not in row.detail
 
 
 def test_doctor_run_includes_the_row(tmp_path):
     (tmp_path / ".git").mkdir()
-    (tmp_path / ".fux" / "config").mkdir(parents=True, exist_ok=True)
+    (tmp_path / ".foxx" / "config").mkdir(parents=True, exist_ok=True)
     (config_file(tmp_path, "pii")).write_text("", encoding="utf-8")
     write_config(tmp_path)
     names = [c.name for c in doctor.run(tmp_path)]
-    assert "fux on PATH" in names
+    assert "foxx on PATH" in names
 
 
 # -- W-163: the setup-drift rows --------------------------------------------
 #
-# 🔴 **One cause, eight rows.** `fux setup` writes once and never rewrites, so
+# 🔴 **One cause, eight rows.** `foxx setup` writes once and never rewrites, so
 # everything in a template freezes in every repo set up before the template
 # changed, and nothing tells the repo. Each row below has a source record that
-# named `fux doctor` as the place this should be visible.
+# named `foxx doctor` as the place this should be visible.
 #
 # ⚠ Every one is `warn` and report-only. None stops a verb; an error here would
 # make doctor red on working repos, which is how people learn to ignore it.
@@ -1522,10 +1522,10 @@ def test_doctor_run_includes_the_row(tmp_path):
 def _drift_repo(tmp_path):
     """A minimal repo the drift rows can read, with nothing planted."""
     (tmp_path / ".git").mkdir()
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
-    (tmp_path / ".fux" / "sources").mkdir(parents=True)
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
+    (tmp_path / ".foxx" / "sources").mkdir(parents=True)
     write_dirs(tmp_path, "docs\n")
-    # SR-PII decision 17: a repo without .fux/config/pii.toml refuses; empty redacts nothing.
+    # SR-PII decision 17: a repo without .foxx/config/pii.toml refuses; empty redacts nothing.
     (config_file(tmp_path, "pii")).write_text("", encoding="utf-8")
     write_config(tmp_path)
     (tmp_path / "docs").mkdir()
@@ -1540,7 +1540,7 @@ def _row(tmp_path, name):
 def test_every_drift_row_is_a_warning_and_none_is_an_error(tmp_path):
     """The shared property, asserted once rather than eight times.
 
-    A row that failed the command would make `fux doctor` exit non-zero on a
+    A row that failed the command would make `foxx doctor` exit non-zero on a
     repo where nothing is broken — drift is not breakage, and a red doctor
     people learn to ignore is worse than no doctor.
     """
@@ -1549,7 +1549,7 @@ def test_every_drift_row_is_a_warning_and_none_is_an_error(tmp_path):
     # actually FIRING. `level` is only consulted when `ok` is false — asserting
     # it on a passing row tests nothing and fails on the dataclass default.
     (root / ".github" / "skills").mkdir(parents=True)
-    (root / ".fux" / "README.md").write_text("# old\n", encoding="utf-8")
+    (root / ".foxx" / "README.md").write_text("# old\n", encoding="utf-8")
     (config_file(root, "tune")).write_text("[bm25f]\nk1 = 1.2\n", encoding="utf-8")
     (config_file(root, "output")).write_text("[cli]\ntop = 5\n", encoding="utf-8")
     (config_file(root, "formats")).write_text('include = ["*.md", "*.zzz"]\n', encoding="utf-8")
@@ -1621,12 +1621,12 @@ def test_the_live_skills_directory_is_not_reported(tmp_path):
     assert _row(root, "retired agent folders").ok
 
 
-# -- the .fux/README.md section set -----------------------------------------
+# -- the .foxx/README.md section set -----------------------------------------
 
 
 def test_a_readme_missing_template_sections_is_reported(tmp_path):
     root = _drift_repo(tmp_path)
-    (root / ".fux" / "README.md").write_text("# .fux\n\nan old one\n", encoding="utf-8")
+    (root / ".foxx" / "README.md").write_text("# .foxx\n\nan old one\n", encoding="utf-8")
     row = _row(root, "README.md current")
     assert not row.ok
     assert "section(s)" in row.detail
@@ -1639,11 +1639,11 @@ def test_a_readme_a_consumer_annotated_is_NOT_reported(tmp_path):
     comparison would fire on every repo where somebody added a line — a row
     wrong more often than right. An EXTRA heading is the feature, not drift.
     """
-    from fux.store import fuxdir
+    from foxx.store import foxxdir
 
     root = _drift_repo(tmp_path)
-    (root / ".fux" / "README.md").write_text(
-        fuxdir._readme() + "\n## Our own notes\n\nread the runbook first.\n",
+    (root / ".foxx" / "README.md").write_text(
+        foxxdir._readme() + "\n## Our own notes\n\nread the runbook first.\n",
         encoding="utf-8",
     )
     assert _row(root, "README.md current").ok
@@ -1651,10 +1651,10 @@ def test_a_readme_a_consumer_annotated_is_NOT_reported(tmp_path):
 
 def test_the_current_template_satisfies_its_own_row(tmp_path):
     """A freshly written README must never be reported as stale."""
-    from fux.store import fuxdir
+    from foxx.store import foxxdir
 
     root = _drift_repo(tmp_path)
-    (root / ".fux" / "README.md").write_text(fuxdir._readme(), encoding="utf-8")
+    (root / ".foxx" / "README.md").write_text(foxxdir._readme(), encoding="utf-8")
     assert _row(root, "README.md current").ok
 
 
@@ -1664,7 +1664,7 @@ def test_the_current_template_satisfies_its_own_row(tmp_path):
 def test_the_current_refusal_starter_is_not_listed_as_retired():
     """🔴 **The one way this row can be catastrophically wrong.**
 
-    `RETIRED_REFUSAL_STARTERS` holds digests of starters fux has REPLACED. Adding
+    `RETIRED_REFUSAL_STARTERS` holds digests of starters foxx has REPLACED. Adding
     the current one would report every freshly set-up repo in the world as
     carrying stale rules — the row firing on exactly the population it exists to
     exclude.
@@ -1672,9 +1672,9 @@ def test_the_current_refusal_starter_is_not_listed_as_retired():
     import hashlib
     from pathlib import Path
 
-    import fux
+    import foxx
 
-    starter = Path(fux.__file__).parent / "templates" / "refusals.toml.txt"
+    starter = Path(foxx.__file__).parent / "templates" / "refusals.toml.txt"
     digest = hashlib.sha256(starter.read_bytes()).hexdigest()
     assert digest not in doctor.RETIRED_REFUSAL_STARTERS, (
         "the CURRENT starter is listed as retired: every repo set up today would "
@@ -1721,12 +1721,12 @@ def test_a_tune_file_missing_a_key_the_engine_gained_is_reported(tmp_path):
     (config_file(root, "tune")).write_text("[bm25f]\nk1 = 1.2\n", encoding="utf-8")
     row = _row(root, "tune.toml current")
     assert not row.ok
-    assert "fux doctor --fix" in row.detail, "the row names the one remedy"
+    assert "foxx doctor --fix" in row.detail, "the row names the one remedy"
 
 
 def test_a_complete_tune_file_is_not_reported(tmp_path):
-    """The file `fux tune` itself writes must satisfy its own row."""
-    from fux import tune as tune_mod
+    """The file `foxx tune` itself writes must satisfy its own row."""
+    from foxx import tune as tune_mod
 
     root = _drift_repo(tmp_path)
     lines = []
@@ -1748,7 +1748,7 @@ def test_this_repos_own_output_toml_satisfies_the_row():
 
     The first build expected `cli.explain`, `cli.hops`, `cli.no_refer` and three
     more at those exact paths, and reported **six keys missing from a file that
-    carries every one of them** — `.fux/config/output.toml` nests per verb on purpose
+    carries every one of them** — `.foxx/config/output.toml` nests per verb on purpose
     (`[cli.ask] explain`, `[cli.path] hops`, `[cli.json] enabled`), because a
     rendering default means different things to different verbs.
 
@@ -1760,7 +1760,7 @@ def test_this_repos_own_output_toml_satisfies_the_row():
 
     root = Path(__file__).resolve().parents[1]
     if not (config_file(root, "output")).is_file():  # pragma: no cover
-        pytest.skip("this checkout has no .fux/config/output.toml")
+        pytest.skip("this checkout has no .foxx/config/output.toml")
     row = next(c for c in doctor._frozen_keys(root) if c.name == "output.toml current")
     assert row.ok, row.detail
 
@@ -1824,7 +1824,7 @@ def test_a_listed_path_that_is_not_on_disk_is_reported(tmp_path):
 def test_an_exclusion_matching_nothing_is_not_reported(tmp_path):
     """⚠ An exclusion names a PATTERN. One matching nothing today is what a
     pattern is for, and reporting it would be reporting a non-event. Since
-    W-294 it lives in `.fux/.fuxignore` (the helper moves the `!` line there),
+    W-294 it lives in `.foxx/.foxxignore` (the helper moves the `!` line there),
     and only the manifest's paths are checked against the disk."""
     root = _drift_repo(tmp_path)
     write_dirs(root, "docs\n!docs/nothing-here\n")
@@ -1845,14 +1845,14 @@ def test_thin_urls_is_silent_without_an_acquired_plane(tmp_path):
 
 def _pinned_repo(tmp_path, *, urls=("https://x.test/a fetch=http decoder=prose",), flag="fetch_at_answer = false\n"):
     root = _drift_repo(tmp_path)
-    (root / "fux.toml").write_text("[sources]\n[sources.url]\n" + flag, encoding="utf-8")
+    (root / "foxx.toml").write_text("[sources]\n[sources.url]\n" + flag, encoding="utf-8")
     write_config(root)  # every other key from the template (SR-LAW-12)
     write_urls(root, "".join(f"{u}\n" for u in urls))
     return root
 
 
 def test_pinned_row_is_silent_while_fetch_at_answer_is_on(tmp_path):
-    """The template's value. There is nothing to warn about while fux may still look."""
+    """The template's value. There is nothing to warn about while foxx may still look."""
     row = _row(_pinned_repo(tmp_path, flag=""), "pinned url bytes")
     assert row.ok
     assert "fetch_at_answer is on" in row.detail
@@ -1895,7 +1895,7 @@ def test_a_warn_row_renders_WARN_and_still_exits_zero(tmp_path, capsys):
     """
     import types
 
-    from fux.doctor import Check, cmd_doctor
+    from foxx.doctor import Check, cmd_doctor
 
     root = _pinned_repo(tmp_path, urls=("https://x.test/a fetch=http decoder=prose",))
     monkey = _row(root, "pinned url bytes")
@@ -1903,7 +1903,7 @@ def test_a_warn_row_renders_WARN_and_still_exits_zero(tmp_path, capsys):
 
     # Render a minimal set through the real renderer rather than the real run,
     # so this asserts the mark rule and not this repository's health.
-    import fux.doctor as doctor_mod
+    import foxx.doctor as doctor_mod
 
     original = doctor_mod.run
     doctor_mod.run = lambda *a, **k: [
@@ -1921,7 +1921,7 @@ def test_a_warn_row_renders_WARN_and_still_exits_zero(tmp_path, capsys):
 
 
 def test_pinned_row_is_quiet_when_every_url_has_bytes(tmp_path):
-    from fux.store import acquired
+    from foxx.store import acquired
 
     root = _pinned_repo(tmp_path)
     blob = acquired.save(root, "https://x.test/a", b"# A\n\nbody\n", "text/markdown", ".md")
@@ -1935,7 +1935,7 @@ def test_pinned_row_is_quiet_when_every_url_has_bytes(tmp_path):
 def test_pinned_row_never_raises_on_an_unreadable_repo(tmp_path):
     """A traceback out of a health command is the worst answer to *what is
     wrong*. Every reader on this path degrades, and this one is no exception."""
-    (tmp_path / "fux.toml").write_text("[sources\n", encoding="utf-8")  # invalid TOML
+    (tmp_path / "foxx.toml").write_text("[sources\n", encoding="utf-8")  # invalid TOML
     row = _row(tmp_path, "pinned url bytes")
     assert row.ok
 
@@ -1946,9 +1946,9 @@ def test_doctor_names_a_fetcher_that_declares_parallelism(tmp_path):
     `ast`, never imported (the fetcher below would raise if it were). W-246 (B-084)."""
     _git_repo(tmp_path)
     _url_index(tmp_path, ["https://a"])
-    (tmp_path / "fux.toml").write_text("[sources]\n[sources.url]\nmax_parallel = 3\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[sources]\n[sources.url]\nmax_parallel = 3\n", encoding="utf-8")
     write_config(tmp_path)
-    fetchers = tmp_path / ".fux" / "fetchers"
+    fetchers = tmp_path / ".foxx" / "fetchers"
     fetchers.mkdir(parents=True, exist_ok=True)
     (fetchers / "wiki.py").write_text("raise RuntimeError('imported')\nMAX_PARALLEL = 6\n", encoding="utf-8")
     (fetchers / "serial.py").write_text("MAX_PARALLEL = 1\n", encoding="utf-8")
@@ -1964,9 +1964,9 @@ def test_accelerator_warns_on_a_same_size_same_mtime_byte_flip(tmp_path):
     query path) now checks it against the sha the build recorded. W-246 (B-086)."""
     import os
 
-    from fux.derive import build
-    from fux.derive.accel import is_fresh
-    from fux.store import iter_shard_paths, term_hash, write_index
+    from foxx.derive import build
+    from foxx.derive.accel import is_fresh
+    from foxx.store import iter_shard_paths, term_hash, write_index
 
     _git_repo(tmp_path)
     write_index(

@@ -4,7 +4,7 @@ description: "Three instruments built for three items that had none: W-142's re-
 items: W-142, W-144, W-115
 run: 2026-09-12-reaim-and-instruments
 classification: informed
-engine: fux-engine 2.0.0-alpha.7
+engine: foxx 2.0.0-alpha.7
 filed: 2026-09-12
 ---
 
@@ -119,7 +119,7 @@ returned zero.
 🔴 **A correction is registered here, before any number.** The previous run's
 diagnosis — *"the ladder carries `.md`, `.txt`, `.yaml`, `.eml` and `.html` —
 not one of the formats W-115 touches"* — **is wrong**, and re-deriving it
-changed the fix. `git diff 94231b2 676e973 -- src/fux/ingest/extract.py` shows
+changed the fix. `git diff 94231b2 676e973 -- src/foxx/ingest/extract.py` shows
 `.rst`, `.adoc` and `.org` already had their own regexes **before** W-115 and
 were **not changed by it**. What changed for ranking is:
 

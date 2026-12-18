@@ -11,9 +11,9 @@ import json
 
 import pytest
 
-from fux.maintain.mergedriver import MergeConflict, main, merge_shards
+from foxx.maintain.mergedriver import MergeConflict, main, merge_shards
 
-HEADER = '{"fux":"index","v":1}'
+HEADER = '{"foxx":"index","v":1}'
 
 
 def _line(doc_id: str, ver: int = 1, sha: str = "aaa") -> str:
@@ -142,8 +142,8 @@ def test_a_header_change_is_never_auto_merged():
     with pytest.raises(MergeConflict):
         merge_shards(
             _shard(_line("file:a.md")),
-            '{"fux":"index","v":1}\n',
-            '{"fux":"index","v":2}\n',
+            '{"foxx":"index","v":1}\n',
+            '{"foxx":"index","v":2}\n',
         )
 
 
@@ -215,7 +215,7 @@ def test_crlf_input_merges_and_output_is_lf_only(tmp_path):
 # --- the register (W-199 D4) merges three-way on `loc` -----------------------
 
 #: The v2 header is TWO lines (W-279): the format line, then the columns.
-_REG_HEAD = "# fux.register.v2\trules=5\n# loc\tsha\tdecoder\t[k=v ...]"
+_REG_HEAD = "# foxx.register.v2\trules=5\n# loc\tsha\tdecoder\t[k=v ...]"
 
 
 def _reg(*rows: tuple[str, str]) -> str:
@@ -226,7 +226,7 @@ def _merge_reg(tmp_path, base, ours, theirs) -> str:
     o = _write(tmp_path, "O", base)
     a = _write(tmp_path, "A", ours)
     b = _write(tmp_path, "B", theirs)
-    assert main([str(o), str(a), str(b), ".fux/index/REGISTER"]) == 0
+    assert main([str(o), str(a), str(b), ".foxx/index/REGISTER"]) == 0
     return a.read_text(encoding="utf-8")
 
 
@@ -257,7 +257,7 @@ def test_register_both_changed_one_row_ours_wins_and_never_conflicts(tmp_path):
 
 
 def test_register_keeps_both_header_lines(tmp_path):
-    """A driver that kept only the first `#` line handed `fux ingest` a file to
+    """A driver that kept only the first `#` line handed `foxx ingest` a file to
     rewrite after every merge, for no change in the corpus (L4)."""
     base = _reg(("x.md", "x"))
     out = _merge_reg(tmp_path, base, base, _reg(("x.md", "x"), ("y.md", "y")))
@@ -277,5 +277,5 @@ def test_register_a_v1_side_is_merged_as_rows_too(tmp_path):
 def test_register_with_no_ancestor_is_the_union_ours_first(tmp_path):
     a = _write(tmp_path, "A", _reg(("x.md", "ours"), ("a.md", "a")))
     b = _write(tmp_path, "B", _reg(("x.md", "theirs"), ("b.md", "b")))
-    assert main([str(tmp_path / "missing"), str(a), str(b), ".fux/index/REGISTER"]) == 0
+    assert main([str(tmp_path / "missing"), str(a), str(b), ".foxx/index/REGISTER"]) == 0
     assert a.read_text(encoding="utf-8") == _reg(("a.md", "a"), ("b.md", "b"), ("x.md", "ours"))

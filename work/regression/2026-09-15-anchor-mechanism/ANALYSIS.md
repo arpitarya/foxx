@@ -26,14 +26,14 @@ link edge is inert on it, regardless of what questions anyone writes.
 Confirmed at the CLI, not only in the index:
 
 ```bash
-cd ~/my_programs/fux-lab/corpora/golden/rung-01000
-.../fux/.venv/bin/python -m fux graph --seed seed/01-sop-temperature-excursion.md
+cd ~/my_programs/foxx-lab/corpora/golden/rung-01000
+.../foxx/.venv/bin/python -m foxx graph --seed seed/01-sop-temperature-excursion.md
 #     #1  seed     seed/01-sop-temperature-excursion.md      <- and nothing else
 ```
 
 That seed document **is** superseded, so even the supersession edges are not
 reached: the `ask` walk is narrowed to `ref` by
-[`tune.py`](../../../src/fux/tune.py) `ask_kinds: str = "ref"`.
+[`tune.py`](../../../src/foxx/tune.py) `ask_kinds: str = "ref"`.
 
 ## 🔴 The correction this forces on the queue
 
@@ -58,7 +58,7 @@ linked documents, not key access.
 | # | change | where | repro / check |
 |---|---|---|---|
 | 1 | row 8's obligation becomes **documents first, then questions**, and its reason stops citing key access | [`W-168`](../../open/W-168-search-improvements.md) §gating table | — |
-| 2 | W-161's *"waits on link-dependent questions"* becomes *"waits on `ref` edges in the corpus, then questions"* | [`W-161`](../../open/W-161-graph-composed-ask.md) | `fux graph --seed` above |
+| 2 | W-161's *"waits on link-dependent questions"* becomes *"waits on `ref` edges in the corpus, then questions"* | [`W-161`](../../open/W-161-graph-composed-ask.md) | `foxx graph --seed` above |
 | 3 | W-176 step 10 records that its `unknown` degradation is **currently the only reachable outcome** | [`W-176`](../../open/W-176-abstention-gates.md) | — |
 | 4 | both frozen pre-registrations gain a pointer to this run under *What the data must contain* — **no threshold moves** | [`anchor-text`](../2026-09-15-anchor-text/PRE-REGISTRATION.md), [`graph-ask`](../2026-09-14-graph-ask/PRE-REGISTRATION.md) | SR-RS d10b: a pointer is not a threshold |
 | 5 | the Codex prompt gains the corpus obligation | [`work/golden/prompts/`](../../golden/prompts/) | — |

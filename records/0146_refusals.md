@@ -3,30 +3,30 @@ type: Standing Record
 kind: component
 name: SR-REFUSAL
 title: "SR-REFUSAL (0146) — the response the server sent instead of the document"
-description: "A declarative refusal table, every condition pure over the response bytes, plus an always-on magic-byte floor fux owns and no consumer can switch off."
+description: "A declarative refusal table, every condition pure over the response bytes, plus an always-on magic-byte floor foxx owns and no consumer can switch off."
 status: accepted
 date: 2026-09-01
 amended: 2026-10-20
 feature: refusal detection before decode
-owns: [src/fux/acquire/refusals.py@39e2a244262f, src/fux/templates/refusals.toml.txt@66d038617b23, tools/refusal-probe@5979308bfe8a, .fux/config/refusals.toml@66d038617b23]
+owns: [src/foxx/acquire/refusals.py@5150a2f61acd, src/foxx/templates/refusals.toml.txt@32d81b062f01, tools/refusal-probe@b1d3f7d81595, .foxx/config/refusals.toml@32d81b062f01]
 laws: [L2, L4]
 timestamp: 2026-09-01T00:00:00Z
-content_sha: 26fcdc3c1eebbc71816f8253a0f990cf882396c52a349b6ed835f930a2f82089
+content_sha: 978f043fd50742a151a89fea2d44d7fb9b3873922f2d2a041ae03986a1f7d825
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
 
 **Owns** — the components this record decides:
 
-- [`.fux/config/refusals.toml`](../.fux/config/refusals.toml) · file
-- [`src/fux/acquire/refusals.py`](../src/fux/acquire/refusals.py) · file
-- [`src/fux/templates/refusals.toml.txt`](../src/fux/templates/refusals.toml.txt) · file
+- [`.foxx/config/refusals.toml`](../.foxx/config/refusals.toml) · file
+- [`src/foxx/acquire/refusals.py`](../src/foxx/acquire/refusals.py) · file
+- [`src/foxx/templates/refusals.toml.txt`](../src/foxx/templates/refusals.toml.txt) · file
 - [`tools/refusal-probe/`](../tools/refusal-probe) · dir
 
 **Describes** — reaches into, does not own:
 
-- [`src/fux/acquire/urlsrc.py`](../src/fux/acquire/urlsrc.py) · owned by [SR-FETCHER](0117_fetcher.md)
-- [`src/fux/acquire/urlstate.py`](../src/fux/acquire/urlstate.py) · owned by [SR-MAINTENANCE](0129_hooks.md)
+- [`src/foxx/acquire/urlsrc.py`](../src/foxx/acquire/urlsrc.py) · owned by [SR-FETCHER](0117_fetcher.md)
+- [`src/foxx/acquire/urlstate.py`](../src/foxx/acquire/urlstate.py) · owned by [SR-MAINTENANCE](0129_hooks.md)
 
 <!-- COMPONENTS-END -->
 
@@ -41,12 +41,12 @@ perfectly. Nothing downstream can tell it from the real thing, so it lands in
 the index as a document, and the failure surfaces weeks later as a confident
 wrong answer that a human has to notice.
 
-`.fux/config/refusals.toml` names those responses. It is a table of rules, matched
+`.foxx/config/refusals.toml` names those responses. It is a table of rules, matched
 against the response **before** it is decoded, and a match records a skip
-rather than a record. Fux ships no knowledge of any vendor: the rules are the
+rather than a record. Foxx ships no knowledge of any vendor: the rules are the
 consumer's, and the shipped starter is a starting point they own and edit.
 
-Underneath it sits one check that is fux's and cannot be turned off. If a
+Underneath it sits one check that is foxx's and cannot be turned off. If a
 response declares itself an `.xlsx` and does not begin `PK\x03\x04`, it is not
 one. That is a fact about **formats**, which is engine business; everything
 above it is a fact about somebody's identity provider, which is not.
@@ -57,7 +57,7 @@ flowchart LR
     M -- no --> S["Skipped"]
     M -- yes --> R{"any rule<br/>matches?"}
     R -- yes --> S
-    R -- no --> A[".fux/acquired/"]
+    R -- no --> A[".foxx/acquired/"]
     A --> D["decode"]
 ```
 
@@ -65,9 +65,9 @@ flowchart LR
 <summary><b>ASCII twin</b> — the same diagram, for terminals, diffs, and any reader without a Mermaid renderer</summary>
 
 ```text
-                     fux's, always on        the consumer's, additive
+                     foxx's, always on        the consumer's, additive
                     +------------------+    +-------------------+
-  fetch() --------> | magic-byte floor | -> | .fux/config/refusals.toml| -> acquired -> decode
+  fetch() --------> | magic-byte floor | -> | .foxx/config/refusals.toml| -> acquired -> decode
                     +------------------+    +-------------------+
                             | no                    | match
                             v                       v
@@ -137,7 +137,7 @@ displays workbooks, and a fetcher cannot tell that from an answer.
 **Output — the failure as it appeared, before any rule existed:**
 
 ```console
-$ fux add "https://1drv.ms/x/c/.../TOKEN?e=PtMf2M"
+$ foxx add "https://1drv.ms/x/c/.../TOKEN?e=PtMf2M"
 note: https://1drv.ms/x/c/.../TOKEN?e=PtMf2M
       decoded to 2 word(s) from 160,068 bytes (0.0 words/KB) - indexed, but that is thin enough to be an
       application shell or a redirect stub rather than the document. If you asked for a
@@ -154,12 +154,12 @@ was written. The document in the index is the viewer's chrome.
    keep the wrong bytes and make them look authoritative
    ([SR-ACQUIRED](0145_acquired-plane.md) decision 6).
 
-2. **The rules table is `.fux/config/refusals.toml` — a consumer file, in a fixed
-   location, additive only.** It sits beside `.fuxignore`, `tune.toml` and
+2. **The rules table is `.foxx/config/refusals.toml` — a consumer file, in a fixed
+   location, additive only.** It sits beside `.foxxignore`, `tune.toml` and
    `output.toml`, none of which are relocatable either. A rule can only **add**
    a refusal; there is no syntax that exempts a response from the floor.
 
-3. **Fux ships no vendor knowledge.** The starter table is written by `fux
+3. **Foxx ships no vendor knowledge.** The starter table is written by `foxx
    setup`, write-if-missing, and is the consumer's from that moment. No rule in
    the engine names Microsoft, Okta or anyone else; the shipped file does,
    because it is an example a consumer edits rather than a behaviour the engine
@@ -173,7 +173,7 @@ was written. The document in the index is the viewer's chrome.
    ⚠ **This is [SR-FETCHER](0117_fetcher.md) decision 13 holding, and it was
    nearly broken here.** The first Phase 2 specification carried `status`,
    `final_url_host`, `final_url_contains` and an always-on off-origin check.
-   Decision 13 says fux *never reads a status code, a header, or an error
+   Decision 13 says foxx *never reads a status code, a header, or an error
    string* — and its own veto check names this module's caller by path, so
    building the spec as written would have tripped a veto condition on an
    accepted record. The build stopped rather than proceeding. `content_type` is
@@ -194,7 +194,7 @@ was written. The document in the index is the viewer's chrome.
    One rule is one signature. A rule that declares no conditions would refuse
    every document, so it is refused at load.
 
-6. **The magic-byte floor is fux's, always on, and not configurable.** Five
+6. **The magic-byte floor is foxx's, always on, and not configurable.** Five
    types have a fixed unambiguous signature (`PK\x03\x04` for the OOXML and ODF
    family, `%PDF-` for PDF). A type absent from that table is simply not
    checked — guessing a signature would turn the floor into a source of false
@@ -216,7 +216,7 @@ was written. The document in the index is the viewer's chrome.
    nothing is a rule that reads as protection and is not.
 
 9. **The body scan is bounded at 1 MiB, and the number is measured** — `[scan]
-   body_scan_bytes` in `.fux/config/refusals.toml` since W-225 stage 4b (decision 9a). The first value
+   body_scan_bytes` in `.foxx/config/refusals.toml` since W-225 stage 4b (decision 9a). The first value
    was 64 KiB, reasoning about the wrong risk: the cost it feared was scanning
    a 40 MB workbook for a login string, but a workbook is binary and
    `_searchable_text` already declines to decode it. What reaches this path is
@@ -255,11 +255,11 @@ was written. The document in the index is the viewer's chrome.
     `&download=1` — because the reader of that message is trying to ingest a
     workbook, not diagnose a viewer.
 
-11. **Every networked run counts its refusals by rule, and `fux doctor`
+11. **Every networked run counts its refusals by rule, and `foxx doctor`
     reports them** (W-101, 2026-09-05).
 
     ⚠ **Which command that is changed on 2026-09-15, and it widened the
-    population.** `fux ingest` absorbed `fux update`
+    population.** `foxx ingest` absorbed `foxx update`
     ([SR-CLI](0101_cli-surface.md) decision 16), so the run that counts
     refusals is now the **default verb** rather than a second one somebody
     chose to type. **Nothing in this decision moves** — the count is taken in
@@ -277,7 +277,7 @@ was written. The document in the index is the viewer's chrome.
       fact about a host, and a refusal count is a fact about *this file*. It
       goes in `url-state.json` rather than a new file because that is already
       the declared home for repeat-URL facts, and
-      [`skipnotice`](../src/fux/ingest/skipnotice.py) refuses a second one
+      [`skipnotice`](../src/foxx/ingest/skipnotice.py) refuses a second one
       on the grounds that it would put the answer in two places.
     - **The name is returned structurally.** `refusal()` returns
       `(name, reason)` and `refused()` renders `"{reason} [{name}]"` over it —
@@ -285,7 +285,7 @@ was written. The document in the index is the viewer's chrome.
       string would put the counter one string edit away from being silently
       wrong, which is the defect `skipnotice`'s two blocks already refuse.
     - **`magic-floor` is a reserved rule name** for decision 6's always-on
-      check, which is fux's and not the consumer's, and `_rule` now refuses a
+      check, which is foxx's and not the consumer's, and `_rule` now refuses a
       rule that claims it. A counter keyed by rule name needs exactly one key
       that cannot collide.
     - **An offline run never touches the counter**, exactly like
@@ -303,26 +303,26 @@ was written. The document in the index is the viewer's chrome.
 **Output — the strictness, every branch:**
 
 ```console
-$ # no .fux/config/refusals.toml at all
+$ # no .foxx/config/refusals.toml at all
   -> 0 rule(s), no error
 
 $ # malformed TOML
-  -> FuxError: .../refusals.toml: invalid TOML (Expected ']]' at the end of an
+  -> FoxxError: .../refusals.toml: invalid TOML (Expected ']]' at the end of an
      array declaration (at line 1, column 7))
 
 $ # a typo'd condition
-  -> FuxError: .../refusals.toml: rule 'x': unknown condition(s): body_contain —
+  -> FoxxError: .../refusals.toml: rule 'x': unknown condition(s): body_contain —
      known: content_type, requested_suffix, requested_suffix_not, body_contains,
      body_starts_with, max_bytes. A typo'd condition would silently do nothing,
      leaving a rule that reads as protection and is not
 
 $ # a rule with no conditions
-  -> FuxError: .../refusals.toml: rule 'x': declares no conditions, so it would
+  -> FoxxError: .../refusals.toml: rule 'x': declares no conditions, so it would
      refuse every document. Add at least one of: content_type, requested_suffix,
      requested_suffix_not, body_contains, body_starts_with, max_bytes
 
 $ # an empty content_type prefix
-  -> FuxError: .../refusals.toml: rule 'x': 'content_type' contains an empty
+  -> FoxxError: .../refusals.toml: rule 'x': 'content_type' contains an empty
      string, which would match every response — remove it, or state the value
      you meant
 
@@ -342,10 +342,10 @@ and no fresh record is written) and it is archived (so its carried record still
 carries the flag). Neither fact suppresses the other, and a reader who assumed
 "refused" implied "unknown" would get that backwards.
 
-⚠ **`.fux/config/refusals.toml` was cited by name as precedent on 2026-09-11.** The
+⚠ **`.foxx/config/refusals.toml` was cited by name as precedent on 2026-09-11.** The
 [types-as-TOML comparison](../archive/compare/types-toml.compare.md) §1 (archived 2026-09-24; its argument is in SR-TYPES decision 12) listed
-it among the four hand-edited `.fux/` policy files already in TOML, and that
-list was part of why `.fux/sources/types` became `.fux/config/formats.toml`.
+it among the four hand-edited `.foxx/` policy files already in TOML, and that
+list was part of why `.foxx/sources/types` became `.foxx/config/formats.toml`.
 
 **No refusal decision is amended.** The consequence worth recording is that this
 file's form now carries weight outside this record — a later proposal to change
@@ -360,7 +360,7 @@ a refusal rule describes what a *fetched response* may not be, and there is no
 response. **What it means in practice is that a document indexed before it
 started serving a login page stays indexed**, with a citation that says
 `as-ingested`, and no refusal counter moves. The rules never fired, so nothing
-in `fux doctor`'s never-fired list is evidence either way for a pinned URL.
+in `foxx doctor`'s never-fired list is evidence either way for a pinned URL.
 
 **The two suffix-based starter rules know the server-page extensions** (W-140
 row 17, 2026-09-11). `requested_suffix_not` means *this URL plainly asked for a
@@ -383,12 +383,12 @@ those is the document, not an auth wall. `.action`, `.aspx`, `.asp`, `.php` and
   moving first.
 - ⚠ **Write-if-missing, so no existing repo gets any of this.** A repo set up
   before today keeps the rules that refuse its wiki, and nothing tells it —
-  [SR-DOTFUX](0102_fux-directory.md) decision 6's standing problem, and
+  [SR-DOTFOXX](0102_foxx-directory.md) decision 6's standing problem, and
   `doctor`'s `refusal rules` row (which counts hits per rule) is where a
   consumer would notice.
 
 
-**2026-09-14 — `src/fux/acquire/urlsrc.py` changed under this record and NOTHING this record
+**2026-09-14 — `src/foxx/acquire/urlsrc.py` changed under this record and NOTHING this record
 decides moved.** The line that changed is the `configure()` call — each fetcher is handed its
 own slice of `[sources.url.config]` ([SR-CONFIG](0113_config.md) decision 8a).
 The refusal check's **position** is what this record owns and it has not moved:
@@ -400,7 +400,7 @@ co-owner's file changing under this one is exactly the case where a reader needs
 to be told *"not yours"* in writing.
 ⚠ **Refusal is per-URL; a missing FETCHER is per-run** (2026-09-15, W-178).
 This record's whole shape rests on a refusal being a skip: the URL is recorded,
-the run continues, and `fux doctor` counts it. `load_fetcher` raises instead —
+the run continues, and `foxx doctor` counts it. `load_fetcher` raises instead —
 so a `fetch=` name with no file exits 1 and indexes **zero** documents, every
 URL-free directory in the corpus included.
 
@@ -436,19 +436,19 @@ those is not checked here and the decoder's own *nothing readable* path records
 the skip. Guessing a signature would turn an always-on floor into a source of
 false refusals, and a floor that cries wolf gets switched off.
 
-⚠ **Still not configurable, and still fux's.** A format signature is a fact;
+⚠ **Still not configurable, and still foxx's.** A format signature is a fact;
 `refusals.toml` adds refusals and can never subtract one.
 
 <!-- L12-VALUES-START -->
 
 **Where this record's fixed values live — [L12](0014_LAW-12-values-live-in-config.md), W-225, 2026-09-27.**
 Each name below keeps its spelling in code and holds no literal: it is read from
-[`src/fux/constants.toml`](../src/fux/constants.toml), and a missing key stops the
+[`src/foxx/constants.toml`](../src/foxx/constants.toml), and a missing key stops the
 process naming it ([SR-CONSTANTS](0159_constants.md)). **The values are unchanged** —
 this moved where they are written, not what they are.
 
-- `src/fux/acquire/refusals.py` — `RULES_NAME` ← `[files] refusals_name`, `MAGIC` ← `[decoders] magic_by_mime`, `MAGIC_BY_DECODER` ← every built-in decoder's `[decoders.<name>.format] magic` ([L12](0014_LAW-12-values-live-in-config.md) decision 6b, R13, 2026-09-28) — the floor is still fux's and not a consumer's knob: `constants.toml` ships inside the engine
-- `src/fux/acquire/urlstate.py` — `STATE_NAME` ← `[maintain] url_state`, `SCHEMA_NAME` ← `[maintain] url_state_schema`
+- `src/foxx/acquire/refusals.py` — `RULES_NAME` ← `[files] refusals_name`, `MAGIC` ← `[decoders] magic_by_mime`, `MAGIC_BY_DECODER` ← every built-in decoder's `[decoders.<name>.format] magic` ([L12](0014_LAW-12-values-live-in-config.md) decision 6b, R13, 2026-09-28) — the floor is still foxx's and not a consumer's knob: `constants.toml` ships inside the engine
+- `src/foxx/acquire/urlstate.py` — `STATE_NAME` ← `[maintain] url_state`, `SCHEMA_NAME` ← `[maintain] url_state_schema`
 
 <!-- L12-VALUES-END -->
 
@@ -460,7 +460,7 @@ body_scan_bytes` and `[scan] always_scan_under`, whole numbers of bytes `>= 1`;
 the template writes 1 MiB and 8 KiB. `load()` returns a `RuleSet` — a tuple of
 the rules carrying the two bounds — so every caller that iterates is unchanged.
 
-- **A present file must carry `[scan]`**, named in one error with the `fux
+- **A present file must carry `[scan]`**, named in one error with the `foxx
   doctor --fix` sentence; `--fix` adds the table.
 - **An ABSENT file is still legal and still means *no rules***: deleting it is
   how a consumer opts out of the starter rules, so `--fix` never recreates it
@@ -469,7 +469,7 @@ the rules carrying the two bounds — so every caller that iterates is unchanged
 
 **No decision here moved** ([L12](0014_LAW-12-values-live-in-config.md) decision 6a, W-225 stage 5c, 2026-09-28). A component this record owns or describes lost a numeral — to `constants.toml` ([SR-CONSTANTS](0159_constants.md)) or to a refactor that removed it — and behaves byte-identically; JSON it prints is indented by `[json] indent`.
 
-**No decision here moved** ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 5e, 2026-09-28). A component this record owns or describes now reads a value from `fux.toml` or `constants.toml` that it held in code ([SR-CONFIG](0113_config.md) decision 18); every value is unchanged.
+**No decision here moved** ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 5e, 2026-09-28). A component this record owns or describes now reads a value from `foxx.toml` or `constants.toml` that it held in code ([SR-CONFIG](0113_config.md) decision 18); every value is unchanged.
 
 **No decision here moved** ([L12](0014_LAW-12-values-live-in-config.md) decision 6a R8, W-225 stage 6, 2026-09-28). A function this record owns or describes lost a boolean or value parameter default; every caller now passes the value the default had, so behaviour is unchanged.
 
@@ -479,14 +479,14 @@ the rules carrying the two bounds — so every caller that iterates is unchanged
 
 **No decision here moved** (W-248, 2026-10-04): in `urlsrc.py` the "nothing readable" skip reason is spelled from `decoders.reason_nothing_readable`; nothing this record decides moved.
 
-**No decision here moved** (W-289, 2026-10-20): `acquire/urlsrc.py`'s `load_fetcher` now resolves a fetcher from a declared package when the consumer has no file of that name ([SR-PLUGINS](0165_plugins.md) P8). The refusal check still sits in `fetch_all()` after `_unpack` and before persist and decode (decision 1), whatever loaded the fetcher. `templates/refusals.toml.txt`'s row now notes `templates/` is SR-DOTFUX's.
+**No decision here moved** (W-289, 2026-10-20): `acquire/urlsrc.py`'s `load_fetcher` now resolves a fetcher from a declared package when the consumer has no file of that name ([SR-PLUGINS](0165_plugins.md) P8). The refusal check still sits in `fetch_all()` after `_unpack` and before persist and decode (decision 1), whatever loaded the fetcher. `templates/refusals.toml.txt`'s row now notes `templates/` is SR-DOTFOXX's.
 
 **W-289 phase 2 (2026-10-20) — no decision here moved.** `acquire/urlsrc.py`, which this record describes, gained [SR-PLUGINS](0165_plugins.md) P3's named skip for an undeclared decoder package. No refusal rule moved.
 
 ### Consequences
 
 - ⚠ **W-200 (2026-09-20) added the ingest provenance ledger**,
-  `.fux/runtime/ingest-log.jsonl` — one runtime line per consumed document
+  `.foxx/runtime/ingest-log.jsonl` — one runtime line per consumed document
   naming its decoder and, for a URL, its fetcher
   ([SR-INGEST](0106_ingest.md) decision 19). A refused URL gets a `skipped:` row carrying the refusal reason, which is the one place a refusal becomes visible after the run that produced it. The matcher itself is unchanged. **This record's decisions
   are unaffected**, and the line is here because the freshness gate asks a
@@ -495,24 +495,24 @@ the rules carrying the two bounds — so every caller that iterates is unchanged
 - ⚠ **W-194 (2026-09-20) moved a component this record describes, and changed
   nothing it decides.** Hashed display meta was deleted outright: `meta` and
   `title_h` left the record shape, `store/displaycache.py` and
-  `assert_meta_policy` were deleted, `fux.index` stepped to **v4**, and law ex-L5
+  `assert_meta_policy` were deleted, `foxx.index` stepped to **v4**, and law ex-L5
   retired ([ex-SR-LAW-5](../archive/records/0007_LAW-5-hashed-meta.md), superseded). Nothing in `acquire/refusals.py`, `refusals.toml.txt` or `tools/refusal-probe/` changed. A refusal is a judgement about the BYTES a server returned, taken before a record exists; `meta` only ever decided what a record could hold afterwards, so the two never met.
   **This record's decisions are unaffected**, and the line is here because the
   freshness gate asks a describer to say so rather than to be silent.
 
 - ✅ **A never-edited, superseded starter is REPORTED (2026-09-14, W-163).**
-  `fux doctor`'s `refusal rules current` row fires when `.fux/config/refusals.toml` is
-  byte-identical to a starter fux has **REPLACED**: rules that decide what enters
-  the index, shipped as a starting point, that nobody ever looked at and that fux
+  `foxx doctor`'s `refusal rules current` row fires when `.foxx/config/refusals.toml` is
+  byte-identical to a starter foxx has **REPLACED**: rules that decide what enters
+  the index, shipped as a starting point, that nobody ever looked at and that foxx
   itself has moved on from.
   ⚠ **Byte equality is the right test here and the opposite call from the
-  `.fux/README.md` row**, which compares sections. That file is prose a consumer
+  `.foxx/README.md` row**, which compares sections. That file is prose a consumer
   annotates; this one is policy, and identical-to-the-starter means unexamined.
   🔴 **Matching the CURRENT starter is NOT a finding** — a repo set up yesterday
   is supposed to look exactly like that, and conflating the two would report every
-  fresh `fux setup` in the world as frozen.
+  fresh `foxx setup` in the world as frozen.
   🔴 **`doctor.RETIRED_REFUSAL_STARTERS` is appended to BY HAND in the same
-  change that edits `templates/refusals.toml.txt`.** fux ships exactly one
+  change that edits `templates/refusals.toml.txt`.** foxx ships exactly one
   starter, so *"byte-equal to a previous starter"* is unanswerable from the tree
   alone; without the outgoing digest the row cannot fire. It is **empty today,
   and that is correct rather than unfinished** — the starter has not been
@@ -525,7 +525,7 @@ reason a human can act on, and the reason names the fix rather than the
 symptom. A consumer with a corporate SSO writes two rules once and every URL
 behind it is covered.
 
-**Harder.** `.fux/config/refusals.toml` is a file that can be wrong in a way nothing
+**Harder.** `.foxx/config/refusals.toml` is a file that can be wrong in a way nothing
 else notices — a rule too broad silently drops real documents. Decision 8's
 strictness catches malformed and typo'd rules; it cannot catch a
 *well-formed rule that is wrong about the world*, and nothing can. That is why
@@ -554,7 +554,7 @@ away from firing on real short documents. It warns and never refuses, because
   A refusal page and a genuinely terse document both decode short, and the
   action for each is opposite. Both mechanisms now exist, separately, and the
   post-decode one warns rather than refusing.
-- **A `[refusals]` table in `fux.toml`.** Rejected for the reason
+- **A `[refusals]` table in `foxx.toml`.** Rejected for the reason
   SR-SOURCES gives for the source list: a growing list of multi-line entries in
   a TOML array is one diff hunk and one merge conflict.
 - **Making the magic-byte floor configurable.** Rejected under decision 6. Its
@@ -564,12 +564,12 @@ away from firing on real short documents. It warns and never refuses, because
 
 ### Reference (required)
 
-- [`src/fux/acquire/refusals.py`](../src/fux/acquire/refusals.py) — the matcher, and the module docstring that argues decision 4 in place
-- [`src/fux/templates/refusals.toml.txt`](../src/fux/templates/refusals.toml.txt) — the six shipped rules
+- [`src/foxx/acquire/refusals.py`](../src/foxx/acquire/refusals.py) — the matcher, and the module docstring that argues decision 4 in place
+- [`src/foxx/templates/refusals.toml.txt`](../src/foxx/templates/refusals.toml.txt) — the six shipped rules
 - [`tests/ingest/test_refusals.py`](../tests/ingest/test_refusals.py) — 37 tests over the matcher, including the `""`-suffix case and the two fixtures that were wrong before the code was
 - [`tools/refusal-probe/`](../tools/refusal-probe/README.md) — the shipped rules against real captured responses; [`tests/ingest/test_refusal_probe.py`](../tests/ingest/test_refusal_probe.py) runs its cases in CI
-- [`src/fux/schemas/state.schema.json`](../src/fux/schemas/state.schema.json) — `refused`, declared beside `rate_limited` (decision 11)
-- [`src/fux/doctor.py`](../src/fux/doctor.py) — `_refusal_health`, where decision 11's counts surface
+- [`src/foxx/schemas/state.schema.json`](../src/foxx/schemas/state.schema.json) — `refused`, declared beside `rate_limited` (decision 11)
+- [`src/foxx/doctor.py`](../src/foxx/doctor.py) — `_refusal_health`, where decision 11's counts surface
 - [SR-FETCHER](0117_fetcher.md) decision 13 — the boundary this record holds, and whose veto check named this module's caller
 
 ### Veto condition
@@ -604,16 +604,16 @@ expressible, and the two responses that must **not** be refused are not.
 document is never listed here — the body may name one, but archive is not
 evidence.*
 
-**Records** — [SR-LAWS](0001_LAWS.md) · [SR-DOTFUX](0102_fux-directory.md) ·
+**Records** — [SR-LAWS](0001_LAWS.md) · [SR-DOTFOXX](0102_foxx-directory.md) ·
 [SR-URL-INGEST](0107_url-ingest.md) · [SR-SOURCES](0116_url-list.md) ·
 [SR-FETCHER](0117_fetcher.md) · [SR-DECODE](0139_decode.md) ·
 [SR-ACQUIRED](0145_acquired-plane.md)
 
 **Code**
 
-- [`src/fux/acquire/refusals.py`](../src/fux/acquire/refusals.py)
-- [`src/fux/acquire/urlsrc.py`](../src/fux/acquire/urlsrc.py)
-- [`src/fux/templates/refusals.toml.txt`](../src/fux/templates/refusals.toml.txt)
+- [`src/foxx/acquire/refusals.py`](../src/foxx/acquire/refusals.py)
+- [`src/foxx/acquire/urlsrc.py`](../src/foxx/acquire/urlsrc.py)
+- [`src/foxx/templates/refusals.toml.txt`](../src/foxx/templates/refusals.toml.txt)
 - [`tests/ingest/test_refusals.py`](../tests/ingest/test_refusals.py)
 - [`tests/ingest/test_refusal_probe.py`](../tests/ingest/test_refusal_probe.py)
 - [`tools/refusal-probe/probe.py`](../tools/refusal-probe/probe.py)

@@ -10,7 +10,7 @@ feature: the rationale, history and reopen-trigger of L7
 owns: []
 laws: [L7]
 timestamp: 2026-08-18T00:00:00Z
-content_sha: 0edbda1603b35c7d0b27f3fe60af5ca65354c908a71bc0f48507d323b4864fb0
+content_sha: 894051376f2840d9dcb98130deecbec7b9d62142814bb3636d65ebb38d516671
 ---
 
 # SR-LAW-7 — L7 — Python ≥ 3.12
@@ -35,7 +35,7 @@ table. ⚠ **A handle is not the law**; read the law in §2 below.
 
 | what 3.11 gives | the dependency it replaced |
 |---|---|
-| `tomllib` | `tomli` / `toml` — and every config file fux reads is TOML |
+| `tomllib` | `tomli` / `toml` — and every config file foxx reads is TOML |
 | PEP 604 `X \| Y`, PEP 585 generics | `typing_extensions` |
 | `ExceptionGroup`, `except*` | hand-rolled aggregation in the fetch pool |
 | `Self`, `LiteralString` | `typing_extensions` again |
@@ -47,7 +47,7 @@ table. ⚠ **A handle is not the law**; read the law in §2 below.
 | PEP 701 f-strings (nested quotes, multi-line expressions) | `.format()` workarounds inside f-strings |
 | `itertools.batched`, `Path.walk()`, `Path.relative_to(walk_up=True)` | the hand-rolled chunker and `os.walk` + path glue |
 
-**`tomllib` is the load-bearing one.** `.fux/config/tune.toml`, `.fux/config/output.toml`, `.fux/config/pii.toml`, `.fux/config/refusals.toml` and `fux.toml` are all read with it. Under 3.10 every one of those needs a third-party parser — which, before 2026-09-06, [L2](0004_LAW-2-zero-cost.md) forbade outright.
+**`tomllib` is the load-bearing one.** `.foxx/config/tune.toml`, `.foxx/config/output.toml`, `.foxx/config/pii.toml`, `.foxx/config/refusals.toml` and `foxx.toml` are all read with it. Under 3.10 every one of those needs a third-party parser — which, before 2026-09-06, [L2](0004_LAW-2-zero-cost.md) forbade outright.
 
 ⚠ **L2's amendment weakened this law's justification without changing the law.** A TOML parser is now installable. **3.11 remained the floor until 2026-09-28** — the typing and `ExceptionGroup` arguments stand on their own, and lowering it would buy compatibility with a Python nobody is deploying — but the *strongest* argument for it is no longer *"there is no alternative"*.
 
@@ -122,7 +122,7 @@ on 2026-09-06 at Arpit's ruling.
 
 ### Decision
 
-**1. Python ≥ 3.12 is the floor,** declared in `requires-python`, asserted by the classifier list, and read by `fux doctor` from `src/fux/constants.toml` `[python] min`.
+**1. Python ≥ 3.12 is the floor,** declared in `requires-python`, asserted by the classifier list, and read by `foxx doctor` from `src/foxx/constants.toml` `[python] min`.
 
 ⚠ **Amended 2026-09-28 on Arpit's ruling** (Cowork, W-234): *"law 7 which says python 311, change it to Python 312"*, and asked when, *"Python 3.12 breaks in the next release."* **It is a breaking change**, listed under **Breaking** in the CHANGELOG: a 3.11 install that upgrades is refused by pip rather than failing at runtime. The CI matrix dropped 3.11 in the same change.
 
@@ -135,12 +135,12 @@ on 2026-09-06 at Arpit's ruling.
 ### Consequences
 
 - **Easier:** every config path, with no parser to vendor or install.
-- **Harder:** an enterprise fleet pinned to 3.11 or older cannot run fux at all (3.9 and 3.10 were already out before 2026-09-28). That is a real deployment cost in exactly the environments fux targets, and the floor was chosen knowing it.
+- **Harder:** an enterprise fleet pinned to 3.11 or older cannot run foxx at all (3.9 and 3.10 were already out before 2026-09-28). That is a real deployment cost in exactly the environments foxx targets, and the floor was chosen knowing it.
 - ⚠ **The justification narrowed on 2026-09-06** without the law moving. Recorded here so a later session does not find the `tomllib` argument, notice it is now optional, and conclude the floor is.
 
 ### Alternatives considered
 
-- **Support 3.9+ with a vendored TOML parser.** Rejected when written: it was hand-rolling a parser to avoid a dependency, to support a Python that gets nothing else fux wants. ⚠ Reopenable in principle since L2's amendment; **still refused**, because the cost is a permanent compatibility surface for a shrinking population.
+- **Support 3.9+ with a vendored TOML parser.** Rejected when written: it was hand-rolling a parser to avoid a dependency, to support a Python that gets nothing else foxx wants. ⚠ Reopenable in principle since L2's amendment; **still refused**, because the cost is a permanent compatibility surface for a shrinking population.
 - **Require 3.12+.** Rejected when written: nothing in the build needed it, and each bump strands deployments for free. ⚠ **Adopted 2026-09-28** (decision 1) on Arpit's ruling. The stranding cost is real, and it was accepted, not refuted.
 - **Stay on 3.11 until it reaches end of life (October 2027).** Not chosen: Arpit ruled the bump for the next release.
 

@@ -1,5 +1,5 @@
 /** `pkg:` locations — a pinned package's file, read where it is installed.
- *  Twin of `src/fux/acquire/pkgsrc.py` (W-301).
+ *  Twin of `src/foxx/acquire/pkgsrc.py` (W-301).
  *
  * [SR-PKG-INDEX](../../../records/0166_pkg-index.md) decision 11. A hit from a
  * pinned index segment is addressed in the DOCS package the segment's manifest
@@ -7,7 +7,7 @@
  * — the npm name when `content` has one, else the PyPI name, so both runtimes
  * spell the same string. Python reads `content.pypi` through `importlib`; this
  * reads `content.npm` through `createRequire(<repo>/package.json)` — **from the
- * repository root**, never from fux's own install. An installed docs version
+ * repository root**, never from foxx's own install. An installed docs version
  * other than `content.version` is refused, the fragment is contained inside the
  * package root after `..` collapses (`source.mjs::contain`), and the file is
  * read in place and hashed with `contentSha` — never copied (L3).
@@ -16,7 +16,7 @@
  */
 import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { FuxError } from "../errors.mjs";
+import { FoxxError } from "../errors.mjs";
 import { fixed } from "../config/constants.mjs";
 import { indexes, installedVersion, locateIndex, packageDir } from "../config/plugins.mjs";
 import { contentSha } from "../store/format.mjs";
@@ -30,7 +30,7 @@ const SCHEME = () => fixed("pkg_location", "scheme");
 
 function readContent(pin, directory) {
   const manifest = fixed("plugins.index", "manifest");
-  const bad = () => new FuxError(refusal("content", { index: pin.name, index_version: pin.version, manifest }));
+  const bad = () => new FoxxError(refusal("content", { index: pin.name, index_version: pin.version, manifest }));
   let data;
   try { data = JSON.parse(readFileSync(join(directory, manifest), "utf8")); } catch { throw bad(); }
   const raw = data !== null && typeof data === "object" && !Array.isArray(data) ? data.content : null;
@@ -69,7 +69,7 @@ export function hitFields(recordId, loc, seg = null) {
 
 /** `pkgsrc.parse` — `[name, version, path]`, or refused. */
 export function parse(text) {
-  if (!isPkg(text)) throw new FuxError(refusal("malformed", { location: text }));
+  if (!isPkg(text)) throw new FoxxError(refusal("malformed", { location: text }));
   const body = text.slice(SCHEME().length);
   const cut = body.indexOf(fixed("pkg_location", "fragment"));
   const spec = cut === -1 ? body : body.slice(0, cut);
@@ -78,7 +78,7 @@ export function parse(text) {
   const name = at === -1 ? "" : spec.slice(0, at);
   const version = at === -1 ? "" : spec.slice(at + fixed("pkg_location", "version_sep").length);
   if (cut === -1 || !path || at === -1 || !name || !version) {
-    throw new FuxError(refusal("malformed", { location: text }));
+    throw new FoxxError(refusal("malformed", { location: text }));
   }
   return [name, version, path];
 }
@@ -88,7 +88,7 @@ export function findSegment(root, name, version, text) {
   for (const seg of segments(root)) {
     if (seg.content.version === version && (seg.content.npm === name || seg.content.pypi === name)) return seg;
   }
-  throw new FuxError(refusal("not_pinned", { location: text, name, version }));
+  throw new FoxxError(refusal("not_pinned", { location: text, name, version }));
 }
 
 /** `pkgsrc.docs_root` — the installed docs package's root, version-checked. */
@@ -96,7 +96,7 @@ export function docsRoot(root, seg) {
   const { content, pin } = seg;
   const manifest = fixed("plugins.index", "manifest");
   if (!content.npm) {
-    throw new FuxError(refusal("no_registry", {
+    throw new FoxxError(refusal("no_registry", {
       name: content.name, version: content.version, key: "npm", index: pin.name, manifest,
     }));
   }
@@ -104,10 +104,10 @@ export function docsRoot(root, seg) {
   const install = `${fixed("plugins.index", "npm_install")} ${name}@${content.version}`;
   const common = { name, version: content.version, index: pin.name, index_version: pin.version, install };
   const have = installedVersion(root, name);
-  if (have === null) throw new FuxError(refusal("missing", common));
-  if (have !== content.version) throw new FuxError(refusal("drifted", { ...common, have }));
+  if (have === null) throw new FoxxError(refusal("missing", common));
+  if (have !== content.version) throw new FoxxError(refusal("drifted", { ...common, have }));
   const dir = packageDir(root, name);
-  if (dir === null) throw new FuxError(refusal("no_root", { ...common, have }));
+  if (dir === null) throw new FoxxError(refusal("no_root", { ...common, have }));
   return dir;
 }
 
@@ -117,10 +117,10 @@ export function read(root, text) {
   const seg = findSegment(root, name, version, text);
   const base = docsRoot(root, seg);
   const target = contain(base, fragment);
-  if (target === null) throw new FuxError(refusal("outside", { location: text, name, version }));
+  if (target === null) throw new FoxxError(refusal("outside", { location: text, name, version }));
   let isFileNow = false;
   try { isFileNow = statSync(target).isFile(); } catch { isFileNow = false; }
-  if (!isFileNow) throw new FuxError(refusal("not_file", { location: text, name, version }));
+  if (!isFileNow) throw new FoxxError(refusal("not_file", { location: text, name, version }));
   const raw = readFileSync(target);
   return { location: text, loc: fragment, path: target, content: raw, sha: contentSha(raw) };
 }
@@ -134,5 +134,5 @@ export function readPackage(root, text) {
 /** `pkgsrc.refuse` — the by-name refusal for a verb that reads only the
  *  repository's own documents. */
 export function refuse(given, verb) {
-  if (isPkg(given)) throw new FuxError(refusal("refused", { given, verb }));
+  if (isPkg(given)) throw new FoxxError(refusal("refused", { given, verb }));
 }

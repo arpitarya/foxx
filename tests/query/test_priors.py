@@ -26,11 +26,11 @@ from __future__ import annotations
 from l12_fixtures import scoring, write_config
 import pytest
 
-from fux.derive import accel, build
-from fux.ingest.priors import superseded_ids
-from fux.query import scan
-from fux.query.rank import Weighting
-from fux.store import TF_FIELDS, term_hash, write_index
+from foxx.derive import accel, build
+from foxx.ingest.priors import superseded_ids
+from foxx.query import scan
+from foxx.query.rank import Weighting
+from foxx.store import TF_FIELDS, term_hash, write_index
 
 BODY = TF_FIELDS.index("body")
 DAY = 86400

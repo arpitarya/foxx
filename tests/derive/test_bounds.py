@@ -17,11 +17,11 @@ from __future__ import annotations
 from l12_fixtures import scoring, write_config
 import pytest
 
-from fux.derive import accel, build
-from fux.derive import format as fmt
-from fux.derive.format import _FIELD_COUNT
-from fux.query.bm25f import derive_wlen, score_record
-from fux.store import term_hash, write_index
+from foxx.derive import accel, build
+from foxx.derive import format as fmt
+from foxx.derive.format import _FIELD_COUNT
+from foxx.query.bm25f import derive_wlen, score_record
+from foxx.store import term_hash, write_index
 
 
 def _rec(doc_id, title, flen, terms) -> dict:
@@ -209,7 +209,7 @@ def test_bound_is_not_vacuous(built):
 def test_a_v3_runtime_plane_is_refused_with_an_actionable_message(tmp_path):
     """The upgrade door, at the one surface that does not go through `is_fresh`.
 
-    `RUNTIME_SCHEMA` moved to `fux.runtime.v4` on 2026-08-24 because
+    `RUNTIME_SCHEMA` moved to `foxx.runtime.v4` on 2026-08-24 because
     `stats.json` stopped storing a pre-weighted `total_wlen` (SR-TUNE). The
     CLI never reaches this — `is_fresh` refuses a stale schema and the query
     falls back to the scan — but `accel.accel_candidates` is also a direct
@@ -220,8 +220,8 @@ def test_a_v3_runtime_plane_is_refused_with_an_actionable_message(tmp_path):
 
     import pytest
 
-    from fux.derive import accel, format as fmt
-    from fux.errors import FuxError
+    from foxx.derive import accel, format as fmt
+    from foxx.errors import FoxxError
 
     directory = fmt.runtime_dir(tmp_path)
     directory.mkdir(parents=True, exist_ok=True)
@@ -229,5 +229,5 @@ def test_a_v3_runtime_plane_is_refused_with_an_actionable_message(tmp_path):
         json.dumps({"n": 3, "total_wlen": 300}), encoding="utf-8"
     )
     runtime = accel.Runtime(tmp_path)
-    with pytest.raises(FuxError, match=r"run `fux build`"):
+    with pytest.raises(FoxxError, match=r"run `foxx build`"):
         accel.accel_candidates(runtime, ["deadbeefdeadbeef"], 5, scoring=scoring(), skipping=True)

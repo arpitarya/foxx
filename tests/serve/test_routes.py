@@ -1,12 +1,12 @@
-"""`fux serve`'s four routes, its one bind address, and the promise that makes
+"""`foxx serve`'s four routes, its one bind address, and the promise that makes
 the page honest: **`/ask` is byte-identical to the CLI.**
 
 🔴 **The byte-equality test is the load-bearing one.** The whole design of
-[`serve/`](../../src/fux/serve/__init__.py) rests on the page being a *renderer*
+[`serve/`](../../src/foxx/serve/__init__.py) rests on the page being a *renderer*
 — nothing in it computes a score, a band or a rank — and that is only true if
-the bytes it renders are the ones `fux ask --json --why` prints. A second
+the bytes it renders are the ones `foxx ask --json --why` prints. A second
 payload builder would be a second contract, free to drift a key at a time with
-nothing to notice, and the page would quietly start describing a ranking fux did
+nothing to notice, and the page would quietly start describing a ranking foxx did
 not do.
 
 The route answers by **running the command**, so this test cannot really fail
@@ -29,8 +29,8 @@ from pathlib import Path
 
 import pytest
 
-from fux.errors import FuxError
-from fux.serve import HOST, PAGE, _bind_address, make_server
+from foxx.errors import FoxxError
+from foxx.serve import HOST, PAGE, _bind_address, make_server
 from l12_fixtures import write_config
 
 DOCS = {
@@ -48,23 +48,23 @@ DOCS = {
 def corpus(tmp_path_factory) -> Path:
     """A three-document repository, ingested once for this module.
 
-    ⚠ **`.fux/config/pii.toml` must exist or every verb refuses** — `work/MACHINE.md`
+    ⚠ **`.foxx/config/pii.toml` must exist or every verb refuses** — `work/MACHINE.md`
     §Two test invocations names a hand-built repo without it as one of the two
     failures that are not failures.
     """
     root = tmp_path_factory.mktemp("serve-corpus")
-    (root / "fux.toml").write_text("[sources]\n", encoding="utf-8")
-    fux = root / ".fux"
-    (fux / "sources").mkdir(parents=True)
-    write_dirs(fux.parent, "docs\n")
-    (config_file(fux.parent, "pii")).write_text("", encoding="utf-8")
-    write_config((fux).parent)
+    (root / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
+    foxx = root / ".foxx"
+    (foxx / "sources").mkdir(parents=True)
+    write_dirs(foxx.parent, "docs\n")
+    (config_file(foxx.parent, "pii")).write_text("", encoding="utf-8")
+    write_config((foxx).parent)
     docs = root / "docs"
     docs.mkdir()
     for name, body in DOCS.items():
         (docs / name).write_text(body, encoding="utf-8")
     subprocess.run(
-        [sys.executable, "-m", "fux.cli", "ingest"],
+        [sys.executable, "-m", "foxx.cli", "ingest"],
         cwd=root, capture_output=True, text=True, check=True,
     )
     return root
@@ -115,7 +115,7 @@ def test_any_other_bind_address_is_refused_by_name(host):
     this function, so a future `--host` would have to delete the refusal rather
     than pass through it — which is a diff somebody reviews.
     """
-    with pytest.raises(FuxError, match="binds 127.0.0.1"):
+    with pytest.raises(FoxxError, match="binds 127.0.0.1"):
         _bind_address(host)
 
 
@@ -134,7 +134,7 @@ def test_health_names_the_engine_and_the_index(server):
     assert status == 200
     payload = json.loads(body)
     assert payload["host"] == HOST
-    assert payload["schema"].startswith("fux.index.")
+    assert payload["schema"].startswith("foxx.index.")
     assert payload["version"] and payload["analyzer"]
 
 
@@ -215,17 +215,17 @@ def test_every_writing_method_is_refused_with_a_reason(server, method):
 @pytest.mark.parametrize("query", ["saturation length", "zzz nothing matches this"])
 @pytest.mark.parametrize("no_refer", [False, True])
 def test_answer_is_byte_identical_to_the_cli(server, corpus, query, no_refer):
-    """🔴 **`/answer` IS `fux answer --json --band`'s stdout** — the Answer tab's
+    """🔴 **`/answer` IS `foxx answer --json --band`'s stdout** — the Answer tab's
     promise is `/ask`'s, for the same reason: the route runs the command."""
     _, served, _ = get(server, "/answer?q=" + urllib.parse.quote(query) + ("&no_refer=1" if no_refer else ""))
-    argv = [sys.executable, "-m", "fux.cli", "answer", query, "--json", "--band"] + (["--no-refer"] if no_refer else [])
+    argv = [sys.executable, "-m", "foxx.cli", "answer", query, "--json", "--band"] + (["--no-refer"] if no_refer else [])
     cli = subprocess.run(argv, cwd=corpus, capture_output=True, text=True, encoding="utf-8")
     assert served == cli.stdout
 
 
 @pytest.mark.parametrize("query", ["saturation length", "the walk", "zzz nothing matches this"])
 def test_ask_is_byte_identical_to_the_cli(server, corpus, query):
-    """🔴 **The route's output IS `fux ask --json --why --band`'s stdout.**
+    """🔴 **The route's output IS `foxx ask --json --why --band`'s stdout.**
 
     Byte for byte, including key order, float repr and whitespace — because the
     route runs that command rather than rebuilding its payload. If this ever
@@ -238,7 +238,7 @@ def test_ask_is_byte_identical_to_the_cli(server, corpus, query):
     """
     _, served, _ = get(server, "/ask?q=" + urllib.parse.quote(query))
     cli = subprocess.run(
-        [sys.executable, "-m", "fux.cli", "ask", query, "--json", "--why", "--band"],
+        [sys.executable, "-m", "foxx.cli", "ask", query, "--json", "--why", "--band"],
         cwd=corpus, capture_output=True, text=True, encoding="utf-8",
     )
     assert served == cli.stdout

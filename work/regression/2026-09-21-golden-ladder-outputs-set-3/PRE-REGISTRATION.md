@@ -1,6 +1,6 @@
 ---
 type: Pre-Registration
-description: "W-204 phase A, re-run: every question of all THREE golden sets through `fux ask` and `fux answer` on the eight rungs rebuilt with set 3's documents, at one frozen HEAD. It files NO score and predicts NOTHING about correctness — its only claims are the surface ones, per set. The 2026-09-20 pass stays filed as the pre-set-3 baseline."
+description: "W-204 phase A, re-run: every question of all THREE golden sets through `foxx ask` and `foxx answer` on the eight rungs rebuilt with set 3's documents, at one frozen HEAD. It files NO score and predicts NOTHING about correctness — its only claims are the surface ones, per set. The 2026-09-20 pass stays filed as the pre-set-3 baseline."
 run: 2026-09-21-golden-ladder-outputs-set-3
 item: W-204
 status: frozen
@@ -42,7 +42,7 @@ that no correctness column exists anywhere in this run.
 ## 2 · What this run is, and what it explicitly is NOT
 
 **It is an output pass.** For every question in all three sets, on every rung, it
-records **what `fux ask` ranked, what `fux answer` returned or declined, and what
+records **what `foxx ask` ranked, what `foxx answer` returned or declined, and what
 it cited** — and stops there. The deliverable is one human-readable
 `RUNG-NNNNN.md` per rung, derived mechanically from the machine hand-offs so the
 two cannot disagree.
@@ -70,8 +70,8 @@ is as closed as sets 1 and 2 until prompt 9.
 | | |
 |---|---|
 | engine commit | 🔴 **`7a88a1657a183157a1cd842e5d392d55f65823f2`** — frozen here, before any call |
-| engine version | `fux 3.0.0-alpha.1` |
-| index format written | **`fux.index.v4`**, analyzer `v2` |
+| engine version | `foxx 3.0.0-alpha.1` |
+| index format written | **`foxx.index.v4`**, analyzer `v2` |
 | reader | Python only. The Node reader is not an arm of this run |
 
 **Later commits in this run touch no engine byte, and that is checkable rather
@@ -84,7 +84,7 @@ git diff --stat 7a88a1657a183157a1cd842e5d392d55f65823f2..HEAD -- src node   # m
 and the closing report states the result of running it.
 
 🔴 **This run must finish before W-205 part 2 changes a line of
-`src/fux/query/analyzer.py`.** Part 2 changes what the analyzer emits, which
+`src/foxx/query/analyzer.py`.** Part 2 changes what the analyzer emits, which
 changes the committed postings; a run straddling that change would file rows
 from two engines under one header. The ordering is stated here so that a later
 reader can see it was chosen before the numbers, not after.
@@ -111,8 +111,8 @@ what two authors were commissioned to expose, and this run prints no such figure
 **Both verbs, per question, from inside the rung directory:**
 
 ```
-fux ask    "<question>" --json --band --top 10
-fux answer "<question>" --json
+foxx ask    "<question>" --json --band --top 10
+foxx answer "<question>" --json
 ```
 
 **374 questions × 2 verbs × 8 rungs = 5 984 calls.**
@@ -126,8 +126,8 @@ fux answer "<question>" --json
 ⚠ **Both are checked on every rung before the first call, and the check is the
 lesson of the baseline pass rather than a formality.** The 2026-09-20 run found
 `b = 0.75` in all eight rung `tune.toml` files — W-144's upgrade trap, written by
-a `fux setup` from 2026-09-12 — and had to edit them mid-run. This run's rungs
-were created by a `fux setup` at HEAD on 2026-09-21, so both values are HEAD's
+a `foxx setup` from 2026-09-12 — and had to edit them mid-run. This run's rungs
+were created by a `foxx setup` at HEAD on 2026-09-21, so both values are HEAD's
 own defaults with no edit; the report prints the eight files' `b` and `anchor`
 lines as evidence rather than asserting it.
 
@@ -161,9 +161,9 @@ Before the first call here:
 
 | # | surface claim | how it is computed |
 |---|---|---|
-| S1 | **decline rate** — how many questions `fux answer` declined | the answer JSON's payload being empty |
-| S2 | **band distribution** — how the confidence band falls | the `band` field of `fux ask --band` |
-| S3 | **empty ranked lists** — how many questions `fux ask` returned nothing for | `len(ranked) == 0` |
+| S1 | **decline rate** — how many questions `foxx answer` declined | the answer JSON's payload being empty |
+| S2 | **band distribution** — how the confidence band falls | the `band` field of `foxx ask --band` |
+| S3 | **empty ranked lists** — how many questions `foxx ask` returned nothing for | `len(ranked) == 0` |
 | S4 | **latency tail** — the slowest calls, per verb | wall-clock per call, reported as a tail, never as a benchmark |
 
 **Two findings the baseline pass filed are re-examined here, and they are
@@ -230,15 +230,15 @@ more reason the word `blind` may never be attached to a set-3 number.
 **What this run reads:** `work/golden/seed/`, the three `questions/set-N.jsonl`
 (**ids and text only**), `work/golden/ladder/`, `work/golden/README.md`,
 `work/golden/prompts/`, and the eight rung directories under
-`~/my_programs/fux-lab/corpora/golden/`. **Nothing else, and nothing at either
+`~/my_programs/foxx-lab/corpora/golden/`. **Nothing else, and nothing at either
 spelling of the sealed-key directory L11 decision 5 closes.**
 
 ## 10 · The reproduce command
 
 ```bash
-cd ~/my_programs/fux-lab/corpora/golden/<RUNG>
-/Users/arpitarya/my_programs/fux/.venv/bin/fux ask    "<question>" --json --band --top 10
-/Users/arpitarya/my_programs/fux/.venv/bin/fux answer "<question>" --json
+cd ~/my_programs/foxx-lab/corpora/golden/<RUNG>
+/Users/arpitarya/my_programs/foxx/.venv/bin/foxx ask    "<question>" --json --band --top 10
+/Users/arpitarya/my_programs/foxx/.venv/bin/foxx answer "<question>" --json
 ```
 
 with the engine at `7a88a1657a183157a1cd842e5d392d55f65823f2`, `b = 0.15`, `anchor = 0.0`, and the rung as

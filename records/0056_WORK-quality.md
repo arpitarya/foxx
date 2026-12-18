@@ -3,14 +3,14 @@ type: Standing Record
 kind: process
 name: SR-WORK-QUALITY
 title: "SR-WORK-QUALITY (0056) — what \"good\" means: the four-gate funnel, the declared mix, and the published cost of an error"
-description: "Fux measured rigorously for months and never wrote down what it was measuring. This record declares the quantity: a four-gate funnel with recall@k as the headline, a versioned query mix, unanswerable queries inside the gate, and a published confidence target that fixes the cost of a wrong citation before any score exists."
+description: "Foxx measured rigorously for months and never wrote down what it was measuring. This record declares the quantity: a four-gate funnel with recall@k as the headline, a versioned query mix, unanswerable queries inside the gate, and a published confidence target that fixes the cost of a wrong citation before any score exists."
 status: accepted
 date: 2026-08-27
-feature: the quality contract — what a fux quality number means
-owns: [tools/quality@97e3d196df53]
+feature: the quality contract — what a foxx quality number means
+owns: [tools/quality@67862f95e14f]
 laws: [L2, L3, L4, L5, L9]
 timestamp: 2026-08-27T00:00:00Z
-content_sha: b0beb28531ff714739a8c595bc1897b2fb5f896654e7ea0914a220a20af16bf2
+content_sha: e8e61e1afae70345d3ff6943578aacd0f69536085f1112ba8f937e230cbcee93
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -35,7 +35,7 @@ content_sha: b0beb28531ff714739a8c595bc1897b2fb5f896654e7ea0914a220a20af16bf2
 > survives only in `work/WORKLOG.md`, `CHANGELOG.md` and `archive/`, which are
 > history and are not rewritten.
 
-**Fux has always measured carefully and has never said what it was measuring.**
+**Foxx has always measured carefully and has never said what it was measuring.**
 [SR-RS](0133_predictions.md) governs *how* a claim is frozen and is silent on
 *what quantity is worth freezing*. Every quality number this project has
 produced therefore carries an undeclared query distribution and an implicit cost
@@ -51,7 +51,7 @@ gate, because no gate knew what it was looking at.
 **This record declares the quantity.** A query is scored against a **declared,
 versioned mix**; it passes through **four gates**, each attributing failure to a
 different owner; the headline is **`recall@k`**, because retrieval bounds
-everything downstream and it is the gate fux most fully controls; and an error
+everything downstream and it is the gate foxx most fully controls; and an error
 costs a **published, pre-committed** amount, stated as a confidence target
 rather than an arbitrary weight.
 
@@ -88,7 +88,7 @@ flowchart LR
 
 ### Context
 
-**The gap is not that fux measures badly. It is that fux never declared the
+**The gap is not that foxx measures badly. It is that foxx never declared the
 quantity**, so a number could satisfy its threshold and still not mean what the
 reader took it to mean. Both recorded instances of that failure were caught by
 judgment.
@@ -100,8 +100,8 @@ what follows, and each is load-bearing rather than decorative:
    never retrieved, and the retrieval divergence term dominates the error bound
    ([RAGChecker](https://proceedings.neurips.cc/paper_files/paper/2024/file/27245589131d17368cccdfa990cbf16e-Paper-Datasets_and_Benchmarks_Track.pdf);
    [Retrieval as the Weakest Link](https://medium.com/@nikitamehrotra493/retrieval-as-the-weakest-link-generalization-bounds-for-rag-systems-ccf76e4f0400)).
-   **Fux is the retrieval half** — the gate that bounds everything is also the
-   one fux fully controls, which is why the headline is a retrieval metric and
+   **Foxx is the retrieval half** — the gate that bounds everything is also the
+   one foxx fully controls, which is why the headline is a retrieval metric and
    not an end-to-end one.
 2. **Accuracy-only scoring pays for fabrication.** It does not merely fail to
    notice a guess; it rewards one over an abstention
@@ -110,7 +110,7 @@ what follows, and each is load-bearing rather than decorative:
    evaluator re-runs showed zero coupling between May and June 2026
    ([Who Drifted](https://arxiv.org/abs/2606.15474)).
 
-**Fux's two known failure modes are staleness and confident retrieval of retired
+**Foxx's two known failure modes are staleness and confident retrieval of retired
 content.** A contract that cannot see either would be measuring around the
 problem, which is the reason decision 5 is not negotiable.
 
@@ -150,7 +150,7 @@ problem, which is the reason decision 5 is not negotiable.
    consequences below, so nothing has to be re-run to check the claim.
 
 3. **`nDCG` and `MRR` are diagnostics, not the headline**, and the demotion is
-   structural rather than stylistic. Two conditions both hold in fux: a
+   structural rather than stylistic. Two conditions both hold in foxx: a
    **reranker follows retrieval** ([SR-RERANK](0138_rerank.md)), so the
    retriever's ordering is discarded before any consumer sees it; and LLM
    attention over long context is **U-shaped**, so a monotonically decaying
@@ -183,12 +183,12 @@ problem, which is the reason decision 5 is not negotiable.
      [performance measures with rejection](https://arxiv.org/pdf/1504.02763)).
    - **The confidence-target form is what makes it arguable.** It converts an
      unanswerable question (*what is a stale citation worth?*) into a defensible
-     one (*how sure should fux be before it cites?*), and it is the form used to
+     one (*how sure should foxx be before it cites?*), and it is the form used to
      state penalties in the open
      ([Why Language Models Hallucinate](https://arxiv.org/pdf/2509.04664)).
    - ⚠ **The ordering is the whole discipline.** Weights set after a score is
      seen are tuning, and a metric chosen to flatter is undetectable later.
-     Under-weighting `currency` and `unanswerable` would raise every number fux
+     Under-weighting `currency` and `unanswerable` would raise every number foxx
      reports while hiding exactly the two failure modes it has.
 7. **Every quality verdict publishes a weight-stability interval** — the range of
    `c` over which the verdict does not change. It turns a contested judgment into
@@ -288,8 +288,8 @@ problem, which is the reason decision 5 is not negotiable.
     as zero.** Ruled on the evidence, 2026-09-22 (W-212).
 
     🔴 **The counts are perishable.** `reachable` and `in window` are computed
-    for every query and discarded unless the caller asks — in fux they are
-    [`fux ask --json --why`](0103_ask.md)'s `derivation.gates`. **They cannot be
+    for every query and discarded unless the caller asks — in foxx they are
+    [`foxx ask --json --why`](0103_ask.md)'s `derivation.gates`. **They cannot be
     recovered from a filed run**: the corpus, the engine sha and the tune are all
     pinned and re-deriving them would be a different measurement at a later
     engine. [W-204 phase D](../work/regression/2026-09-22-golden-final-score/FINAL-SCORE.md)
@@ -311,7 +311,7 @@ problem, which is the reason decision 5 is not negotiable.
     `computed: false` and why, or it says nothing.
 
     ⚠ **The flag is per arm, and hardcoding it is the mirror failure.**
-    `fux-engine 1.0.0`'s `ask` has neither `--band` nor `--why` and argparse
+    `foxx 1.0.0`'s `ask` has neither `--band` nor `--why` and argparse
     exits `2` on an unknown flag, so an old arm asked for gates records an empty
     result for **every** question — a flag error wearing the shape of a ranking
     collapse. Measured 2026-09-22 against the arm venv W-204 phase B ran.
@@ -323,7 +323,7 @@ problem, which is the reason decision 5 is not negotiable.
 > 2026-08-28.**
 
 ⚠ **The command below is HISTORY, not an instruction.** It was run on
-2026-08-28 against `fux-playground/goldens/queries.jsonl`, and
+2026-08-28 against `foxx-playground/goldens/queries.jsonl`, and
 [SR-WORK-ENVIRONMENTS](0052_WORK-environments.md) retired that corpus on 2026-09-11. The output
 stands as measured; the path is kept so the number can be traced to what
 produced it, and **`goldens.py` takes whatever path you give it.**
@@ -399,7 +399,7 @@ future session can be held to.
   agreeing at κ = 0.960 — and it is what revealed the schema defect decision 12
   fixes. **The remaining blocker is migration, not annotation**: the goldens
   must carry `relevant` + `relevance` before a recall number can be computed
-  over them. 🔴 **And that file was in `fux-playground`**, which
+  over them. 🔴 **And that file was in `foxx-playground`**, which
   [SR-WORK-ENVIRONMENTS](0052_WORK-environments.md) closed to every agent on 2026-09-11 — so the
   migration has no subject. **`recall@k` is now blocked on a golden set that
   declares a relevance set at all**: the ladder's questions
@@ -433,7 +433,7 @@ on 2026-08-27.
 - **Costs derived from real downstream consequence** — measure what a stale
   citation actually costs a consuming agent, and set `c` from that. **The most
   principled option, and it is the reopen trigger rather than the decision:**
-  it needs incident or query-log data fux does not have. Adopting it later
+  it needs incident or query-log data foxx does not have. Adopting it later
   replaces a declared prior with evidence, visibly, which is what decision 4 is
   designed to allow.
 - **A full C/W/L user model** — derive the whole metric from a stated model of
@@ -467,10 +467,10 @@ on 2026-08-27.
 **Reopen this decision if any of the following is true.** Each is a condition to
 check today, not an event to wait for.
 
-1. **`src/fux/query/rerank.py` no longer exists, or `ask` no longer feeds a
+1. **`src/foxx/query/rerank.py` no longer exists, or `ask` no longer feeds a
    downstream consumer.** Decision 3's demotion of `nDCG` rests on both; without
    them the classical ranking metrics regain the headline.
-   **Check:** `test -f src/fux/query/rerank.py && grep -rn "rerank" src/fux/query/__init__.py`
+   **Check:** `test -f src/foxx/query/rerank.py && grep -rn "rerank" src/foxx/query/__init__.py`
 2. **A `judged` series and the deterministic series disagree on direction across
    three consecutive filed runs.** One of the two is measuring the wrong thing,
    and which one is not obvious in advance.
@@ -509,7 +509,7 @@ evidence.*
 **Code**
 
 - [`tools/quality/mix.toml`](../tools/quality/mix.toml)
-- [`src/fux/query/rerank.py`](../src/fux/query/rerank.py)
+- [`src/foxx/query/rerank.py`](../src/foxx/query/rerank.py)
 
 **Measured evidence**
 

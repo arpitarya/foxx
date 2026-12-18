@@ -13,7 +13,7 @@ not, in any form.
    defines (*"a file whose bytes differ from the asking checkout's indexed copy —
    committed on its branch or not"*) with one mechanism, and it is the machinery
    phase 3 already built: a worktree's manifest is the same file, written under the
-   asking checkout's `.fux/runtime/overlay/pending/`.
+   asking checkout's `.foxx/runtime/overlay/pending/`.
 2. **git is out.** Even run six-wide in parallel, `git diff --name-only` costs
    100.7 ms — twice the bar — and sequentially 233.8 ms. Adding untracked files
    makes it worse (146.8 ms). The cost is process start-up, not work; it does not
@@ -30,7 +30,7 @@ not, in any form.
 
 **Specific changes that follow** (each lands in this change):
 
-- `src/fux/pending.py` finds a worktree's changed files with the phase 3 manifest
+- `src/foxx/pending.py` finds a worktree's changed files with the phase 3 manifest
   machinery, run over the OTHER worktree's files and compared against the ASKING
   checkout's index — one manifest and one cache per registered worktree.
 - The pending lane is gated on **only worktrees whose changed documents carry a
@@ -39,7 +39,7 @@ not, in any form.
 - **A 10 000-document corpus would put method A near 90 ms for six worktrees**
   (four times 23 ms, extrapolated, **not measured**). That is over the bar at the
   design point. It is stated in SR-WORKTREES as a known limit and filed as a
-  backlog row, rather than claimed met: the bar was set for six worktrees of fux's
+  backlog row, rather than claimed met: the bar was set for six worktrees of foxx's
   own size, and a corpus four times the size needs either a coarser fingerprint
   (a directory-level one, which misses same-directory edits) or Arpit's ruling on
   the bar.

@@ -7,10 +7,10 @@
 because they are re-read from the working tree. A `url:` document has no working
 tree, so its record carried forward **verbatim** whenever the fetch did not
 happen — and under `update=never` that is permanent, `--full` included. The
-bytes were sitting in `.fux/acquired/` the whole time.
+bytes were sitting in `.foxx/acquired/` the whole time.
 
 ⚠ **The shape of the failure is why it is worth a file of its own:** a consumer
-adds a redaction rule, `fux ingest` reports success, `fux doctor` is green, and
+adds a redaction rule, `foxx ingest` reports success, `foxx doctor` is green, and
 the value the rule was written to remove is still in the committed index that
 everyone clones.
 """
@@ -22,8 +22,8 @@ import json
 
 import pytest
 
-from fux.ingest.run import STALE_REDACTION_FILE, run
-from fux.store import acquired, read_index
+from foxx.ingest.run import STALE_REDACTION_FILE, run
+from foxx.store import acquired, read_index
 from l12_fixtures import write_config, write_dirs, write_urls
 
 LOC = "https://wiki/runbook"
@@ -39,13 +39,13 @@ RULE = '[[rule]]\nname = "token"\npattern = "zarquon[0-9]{4}"\n'
 
 
 def _repo(tmp_path, *, keep=True):
-    (tmp_path / ".fux" / "sources").mkdir(parents=True)
+    (tmp_path / ".foxx" / "sources").mkdir(parents=True)
     line = f"{LOC} fetch=http decoder=html keep={'true' if keep else 'false'}\n"
     write_urls(tmp_path, line)
     write_dirs(tmp_path, "docs\n")
     (tmp_path / "docs").mkdir()
     (tmp_path / "docs" / "a.md").write_text("# A\n\nbody\n", encoding="utf-8")
-    (tmp_path / "fux.toml").write_text(
+    (tmp_path / "foxx.toml").write_text(
         "[sources]\n\n[sources.url]\n"
         "max_parallel = 2\n",
         encoding="utf-8",
@@ -94,8 +94,8 @@ def _fake_fetch_all(root, entries, *a, **kw):
     `refer.source.from_acquired` imports them: a second copy of this pipeline
     drifts by one line and makes a passing test prove the wrong thing.
     """
-    from fux.acquire import urlsrc
-    from fux.acquire.urlsrc import _decode_fetched, sanitize
+    from foxx.acquire import urlsrc
+    from foxx.acquire.urlsrc import _decode_fetched, sanitize
 
     out = []
     for entry in entries:
@@ -115,9 +115,9 @@ def seeded(tmp_path, monkeypatch):
 
     `fetch_all` is patched to hand back the retained bytes — the one place this
     file simulates the network, and it simulates it by returning exactly what
-    `.fux/acquired/` already holds.
+    `.foxx/acquired/` already holds.
     """
-    from fux.acquire import urlsrc
+    from foxx.acquire import urlsrc
 
     root = _repo(tmp_path)
     _retain(root)
@@ -154,8 +154,8 @@ def test_a_new_pii_rule_re_extracts_the_url_from_retained_bytes(seeded):
 
 def test_the_redacted_term_actually_leaves_the_index(seeded):
     """The point of all of it. A re-extraction that kept the term fixes nothing."""
-    from fux.text.tokenize import tokenize
-    from fux.store import term_hash
+    from foxx.text.tokenize import tokenize
+    from foxx.store import term_hash
 
     (config_file(seeded, "pii")).write_text(RULE, encoding="utf-8")
     write_config(seeded)
@@ -177,7 +177,7 @@ def test_the_file_half_of_the_corpus_is_re_extracted_too(seeded):
 
 def test_a_decoder_bump_also_reaches_a_retained_url(seeded, monkeypatch):
     """Not only PII. A decoder change is the other input to a url's extraction."""
-    import fux_decoder_html.html as html_mod
+    import foxx_decoder_html.html as html_mod
 
     before = _url_record(seeded)
     monkeypatch.setattr(html_mod, "VERSION", html_mod.VERSION + 1)
@@ -209,7 +209,7 @@ def test_a_stranded_url_is_recorded_for_doctor(seeded):
     write_config(seeded)
     run(seeded, refresh_urls=False, full=False)
 
-    path = seeded / ".fux" / "runtime" / STALE_REDACTION_FILE
+    path = seeded / ".foxx" / "runtime" / STALE_REDACTION_FILE
     assert json.loads(path.read_text(encoding="utf-8")) == [LOC]
 
 
@@ -230,17 +230,17 @@ def test_the_stranded_state_clears_once_the_bytes_are_back(seeded):
     (config_file(seeded, "pii")).write_text(RULE, encoding="utf-8")
     write_config(seeded)
     run(seeded, refresh_urls=False, full=False)
-    assert (seeded / ".fux" / "runtime" / STALE_REDACTION_FILE).is_file()
+    assert (seeded / ".foxx" / "runtime" / STALE_REDACTION_FILE).is_file()
 
     _retain(seeded)
     (config_file(seeded, "pii")).write_text(RULE + "\n# touched\n", encoding="utf-8")
     write_config(seeded)
     run(seeded, refresh_urls=False, full=False)
-    assert not (seeded / ".fux" / "runtime" / STALE_REDACTION_FILE).is_file()
+    assert not (seeded / ".foxx" / "runtime" / STALE_REDACTION_FILE).is_file()
 
 
 def test_doctor_names_a_stranded_url(seeded):
-    from fux import doctor
+    from foxx import doctor
 
     acquired.write_manifest(seeded, {})
     (config_file(seeded, "pii")).write_text(RULE, encoding="utf-8")
@@ -259,7 +259,7 @@ def test_doctor_is_clean_when_nothing_is_stranded(seeded):
     write_config(seeded)
     run(seeded, refresh_urls=False, full=False)
 
-    from fux import doctor
+    from foxx import doctor
 
     row = next(c for c in doctor.run(seeded) if c.name == "url redaction current")
     assert row.ok
@@ -272,10 +272,10 @@ def test_re_derivation_is_byte_identical_to_what_a_fetch_would_produce(seeded, m
     """The reason `from_acquired` is imported rather than reimplemented.
 
     Re-deriving offline and re-fetching the same bytes must land on the same
-    record — including its `sha`, which fingerprints the SOURCE and not fux's
+    record — including its `sha`, which fingerprints the SOURCE and not foxx's
     redacted view of it.
     """
-    from fux.acquire import urlsrc
+    from foxx.acquire import urlsrc
 
     (config_file(seeded, "pii")).write_text(RULE, encoding="utf-8")
     write_config(seeded)

@@ -15,7 +15,7 @@ Arpit — not to redefine the term.
 ## 1. The question
 
 Does document-centric KL top-*k* static pruning preserve ranking quality on
-Fux's corpora, with Fux's scorer?
+Foxx's corpora, with Foxx's scorer?
 
 If it does not, the committed index cannot be small and the index-and-refer
 architecture is falsified at its foundation.
@@ -124,7 +124,7 @@ seed, index token excluded), `phrase` (a verbatim 5-token body span).
 
 ## 6. Metrics — exact definitions
 
-Retrieval is at **document** level, matching `fux find`: the top 200 chunks are
+Retrieval is at **document** level, matching `foxx find`: the top 200 chunks are
 scored, then aggregated per file by **max chunk score**, sorted by
 `(-round(score, 9), path)` — the archived `_run_find` rule, unchanged.
 

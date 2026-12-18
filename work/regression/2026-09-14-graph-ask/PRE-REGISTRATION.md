@@ -1,6 +1,6 @@
 ---
 type: Pre-registration
-description: "The two frozen arms W-161's graph-composed `ask` is judged on — Tier A's RRF boost against `fux lexical`, and Tier B's `related` recall on link-dependent questions — each with both directions, a stated floor from SR-RS decision 19, and the `related` length cap. Written and committed BEFORE a line of the composition was built, and before any golden number exists: the link-dependent question set is Codex's to author and Codex is available 2026-09-30."
+description: "The two frozen arms W-161's graph-composed `ask` is judged on — Tier A's RRF boost against `foxx lexical`, and Tier B's `related` recall on link-dependent questions — each with both directions, a stated floor from SR-RS decision 19, and the `related` length cap. Written and committed BEFORE a line of the composition was built, and before any golden number exists: the link-dependent question set is Codex's to author and Codex is available 2026-09-30."
 run: 2026-09-14-graph-ask
 item: W-161
 filed: 2026-09-14
@@ -22,7 +22,7 @@ pre-registration's was not.** That file was written after its numbers and said
 so. This one is written before the *mechanism* exists: the commit that carries
 it contains no composition code, no `[graph] ask_*` key, and no `related` tier —
 `git show` on it is the proof, and `git log --diff-filter=A` on
-`src/fux/query/compose.py` dates the build after this file.
+`src/foxx/query/compose.py` dates the build after this file.
 
 **Nothing in W-161 is built before this file is committed** — the item's own
 Verification section, and the compare doc's §7 step 4.
@@ -61,7 +61,7 @@ no threshold below moves.** [The anchor mechanism probe](../2026-09-15-anchor-me
 counted the ladder's edges directly: **0 `ref` edges on all eight rungs**, every
 edge `supersedes`, and no link syntax anywhere in `work/golden/seed/`.
 `[graph] ask_kinds` follows **`ref` alone**, so on this corpus the `ask` walk has
-nothing to traverse — `fux graph --seed` on a *superseded* document returns the
+nothing to traverse — `foxx graph --seed` on a *superseded* document returns the
 seed and nothing else.
 
 **Consequence for each arm, by arithmetic rather than prediction:**
@@ -111,8 +111,8 @@ never a smaller floor.
 
 ## Arm A — Tier A's RRF boost. Both directions, frozen.
 
-**Baseline:** `fux lexical` on the same index, same tune, same `top`.
-**Treatment:** `fux ask` with `[graph] ask_boost = true`.
+**Baseline:** `foxx lexical` on the same index, same tune, same `top`.
+**Treatment:** `foxx ask` with `[graph] ask_boost = true`.
 **Metric:** whether the golden answer document is at or above rank `k`.
 **k = 5**, chosen before any number, because it is the `top` every other golden
 measurement in this repo uses.

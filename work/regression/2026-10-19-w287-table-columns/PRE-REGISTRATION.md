@@ -46,7 +46,7 @@ clears SR-RS decision 19's floor"*), and loosens nothing.
   and — in `services.xlsx`, the one document with several tables — its `table`
   is the answer's sheet. A prose question: the passage is in the answer document
   and its text holds the answer phrase.
-- **`cell1`** (slice only) — `hit1`, **and** the first cell `fux answer` prints
+- **`cell1`** (slice only) — `hit1`, **and** the first cell `foxx answer` prints
   for that row is the asked column: `Citation.record`'s order, the cells the
   query's columns named first, then the rest, empty cells left out. The asked
   column is the question's `column_index` into the row's own header, so a
@@ -61,10 +61,10 @@ clears SR-RS decision 19's floor"*), and loosens nothing.
 |---|---|---|
 | passage `hit5` (the answer among the first five citations) | falls by at most **1** | L13 `hit@5` |
 | `quoted` — the answer among ALL citations `answer` seats | falls by at most **2** | L13 `section@1`: whether the answer is quoted at all |
-| `grounded` band count (`fux answer --band`) | falls by at most **2** | L13 `grounded` |
-| `fux ask` median at `rung-10000`, decided − baseline | at most **100 ms**, three interleaved runs, standalone | L13 latency |
-| `fux ask` output | **byte-identical** on every question, both arms | work item: B touches passages only |
-| `fux answer` p95 on a 20 000-row sheet, decided ÷ baseline | at most **1.2** | work item: SR-TABULAR's ~2.6 s case |
+| `grounded` band count (`foxx answer --band`) | falls by at most **2** | L13 `grounded` |
+| `foxx ask` median at `rung-10000`, decided − baseline | at most **100 ms**, three interleaved runs, standalone | L13 latency |
+| `foxx ask` output | **byte-identical** on every question, both arms | work item: B touches passages only |
+| `foxx answer` p95 on a 20 000-row sheet, decided ÷ baseline | at most **1.2** | work item: SR-TABULAR's ~2.6 s case |
 
 ⚠ **How each L13 guardrail is mapped is a reading, stated so it can be
 challenged.** L13 decision 3 names golden-set measures; this run has no golden
@@ -118,7 +118,7 @@ record-field lookups, **P** 19 prose. Slice = F1–F4, 83.
 **One session wrote the engine, the data, the instrument and the bar.** Under
 [SR-RS](../../../records/0133_predictions.md) the result is `informed`,
 permanently: a measurement of a mechanism on data built so it can move, not an
-estimate of fux on tables nobody wrote for it.
+estimate of foxx on tables nobody wrote for it.
 
 ⚠ **The build exists before this bar, and that departs from L13 decision 4's
 order** (*the decider is frozen before any build code exists*). Stages A–C were
@@ -133,9 +133,9 @@ here so a reader can weigh it.
 
 ## Procedure
 
-1. `corpus.py ~/my_programs/fux-lab/w287-tables/base/repo` (done; hashes
-   below), `fux.setup.fill_missing`, sources `docs`.
-2. `capture.py --env ~/my_programs/fux-lab/w287-tables --questions
+1. `corpus.py ~/my_programs/foxx-lab/w287-tables/base/repo` (done; hashes
+   below), `foxx.setup.fill_missing`, sources `docs`.
+2. `capture.py --env ~/my_programs/foxx-lab/w287-tables --questions
    evidence/questions.jsonl --out evidence/captures` — six arm copies, each
    ingested `--full` with this engine; no score computed.
 3. `g0.py --repo …/arms/tc-0.0/repo --questions evidence/questions.jsonl >
@@ -170,7 +170,7 @@ here so a reader can weigh it.
 | `tools/quality-controls/verdict.py` | `8839fb19809bcf75344c7033c844a64a5a90bf446b80937b08cb01138a458e9a` |
 | `tools/quality-controls/resolution.py` | `07e283e4404c16a14f9c3e1f4911908efdd095ff2ff549c7aed95b8c158ee76c` |
 | the corpus — `corpus-sha256.txt` (every file's sha256) | `3dbf85d6cd788b279805269e062edec0e7916eeec01b54fc1a01ef7a04941aaf` |
-| the engine — every file under `src/fux/`, path + bytes | `aa13bc6239db36b3ea76c261c7675a634ce27ffcec5918e62a48512987c4bdcb` (the working tree on `896382fb`, **uncommitted**) |
+| the engine — every file under `src/foxx/`, path + bytes | `aa13bc6239db36b3ea76c261c7675a634ce27ffcec5918e62a48512987c4bdcb` (the working tree on `896382fb`, **uncommitted**) |
 | scores on this set | **none exist** |
 
 ⚠ **Frozen by hash, not by commit.** This session was not asked to commit, so
@@ -194,7 +194,7 @@ identical (`evidence/stop-1/g0.json`).
   pins it.
 - **What did not change:** this bar, the corpus, the questions, and every
   frozen script — their hashes above still hold. **Only the engine moved:**
-  `src/fux/` digest **`daabfe4c2c48f44123f4349d68b9c56e32939bd45cb4c7ff3f9e98bcf73543e4`**.
+  `src/foxx/` digest **`daabfe4c2c48f44123f4349d68b9c56e32939bd45cb4c7ff3f9e98bcf73543e4`**.
 - **What was seen:** the G1 digests and the two G0 rows, both gates. **No
   endpoint was computed on the stopped capture, and `decide.py` was not run.**
   The stopped capture is kept unscored in `evidence/stop-1/` and is read by
@@ -218,7 +218,7 @@ shape, **behaviour-neutral by construction and by measurement**:
 - **G0** on the new capture: 0 of 102 differ, 0 tie reorders.
 
 The replaced capture and its gates are kept in `evidence/superseded-engine-2/`,
-unscored. **The engine:** `src/fux/` digest
+unscored. **The engine:** `src/foxx/` digest
 **`d942320c21944af501da3701b2920efe1c2117bdcb8a77035a8f175dbbffa009`**; latency
 is re-measured on it. The bar, the data and every frozen script are unchanged.
 **Still no endpoint computed, and `decide.py` not run.**

@@ -7,10 +7,10 @@ description: "The ref/tag/code edges ingest already extracts become a queryable 
 status: accepted
 date: 2026-08-20
 feature: the graph lane — three relational verbs, a derived plane, and a lazy walk
-owns: [src/fux/graph@0b34a8be3410, tools/graph-bench@9c330ea14b42, node/src/graph/community.mjs@94709cb9eeae, node/src/graph/model.mjs@a8751d45fc90, node/src/graph/plane.mjs@0e6e0160b69f, node/src/graph/walk.mjs@354460948a96, node/src/verbs/graph.mjs@ffd5788a46a4, src/fux/schemas/graph.schema.json@19bd4c486035]
+owns: [src/foxx/graph@581c484e63f8, tools/graph-bench@bb930434e87b, node/src/graph/community.mjs@be10661a0823, node/src/graph/model.mjs@9300b5ed0b7e, node/src/graph/plane.mjs@a9882a2ba056, node/src/graph/walk.mjs@e790b7862a45, node/src/verbs/graph.mjs@dbe879e84a1e, src/foxx/schemas/graph.schema.json@7ad268f399b7]
 laws: [L2, L3, L4, L5]
 timestamp: 2026-08-20T00:00:00Z
-content_sha: ff0c569c71d001c8f5c906d03130d74c4f7fa3cabfaa49e9c2cf13bcdaa51982
+content_sha: 3b71a9225e67fb1fceb917a551085909cb5473ab2309cd13690bdf943757331e
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -22,8 +22,8 @@ content_sha: ff0c569c71d001c8f5c906d03130d74c4f7fa3cabfaa49e9c2cf13bcdaa51982
 - [`node/src/graph/plane.mjs`](../node/src/graph/plane.mjs) · file
 - [`node/src/graph/walk.mjs`](../node/src/graph/walk.mjs) · file
 - [`node/src/verbs/graph.mjs`](../node/src/verbs/graph.mjs) · file
-- [`src/fux/graph/`](../src/fux/graph) · dir
-- [`src/fux/schemas/graph.schema.json`](../src/fux/schemas/graph.schema.json) · file
+- [`src/foxx/graph/`](../src/foxx/graph) · dir
+- [`src/foxx/schemas/graph.schema.json`](../src/foxx/schemas/graph.schema.json) · file
 - [`tools/graph-bench/`](../tools/graph-bench) · dir
 
 <!-- COMPONENTS-END -->
@@ -32,7 +32,7 @@ content_sha: ff0c569c71d001c8f5c906d03130d74c4f7fa3cabfaa49e9c2cf13bcdaa51982
 
 ## §1 — For humans
 
-Fux extracts `ref` / `tag` / `code` edges at ingest. This lane makes them
+Foxx extracts `ref` / `tag` / `code` edges at ingest. This lane makes them
 answerable. Three verbs — `explain`, `graph`, `path` — and none of them ranks
 documents by relevance: that is `ask`, and `ask` is byte-identical with this
 lane present or absent.
@@ -50,8 +50,8 @@ property and committing it would turn a one-file commit into a corpus-wide diff.
 
 ```mermaid
 flowchart LR
-    R[".fux/index/*.jsonl<br/>committed records<br/>(edges live here)"] --> B["fux build"]
-    B --> P[".fux/runtime/graph.json<br/>derived · gitignored<br/>edges + communities"]
+    R[".foxx/index/*.jsonl<br/>committed records<br/>(edges live here)"] --> B["foxx build"]
+    B --> P[".foxx/runtime/graph.json<br/>derived · gitignored<br/>edges + communities"]
     P --> E["explain<br/>outbound edges"]
     P --> G["graph<br/>seeds + PPR-lite"]
     P --> T["path<br/>routes + reliability"]
@@ -62,9 +62,9 @@ flowchart LR
 <summary><b>ASCII twin</b> — the same diagram, for terminals, diffs, and any reader without a Mermaid renderer</summary>
 
 ```text
-  .fux/index/*.jsonl                                     +--> explain  (outbound edges)
-  committed records      +-----------+   .fux/runtime/   |
-  (edges live here)  --> | fux build | --> graph.json  --+--> graph    (seeds + PPR-lite)
+  .foxx/index/*.jsonl                                     +--> explain  (outbound edges)
+  committed records      +-----------+   .foxx/runtime/   |
+  (edges live here)  --> | foxx build | --> graph.json  --+--> graph    (seeds + PPR-lite)
                          +-----------+   derived,        |
                                          gitignored      +--> path     (routes + reliability)
 
@@ -76,7 +76,7 @@ flowchart LR
 ### Examples
 
 ```console
-$ fux explain docs/adr-storage.md
+$ foxx explain docs/adr-storage.md
 file:docs/adr-storage.md
   ref   file:docs/runbook-rollback.md  (grade 10)
   ref   file:docs/study-capacity.md  (grade 10)
@@ -87,12 +87,12 @@ file:docs/adr-storage.md
 ```
 
 ```console
-$ fux path docs/adr-storage.md docs/rota-oncall.md --hops 2
+$ foxx path docs/adr-storage.md docs/rota-oncall.md --hops 2
 0.5000  file:docs/adr-storage.md -> [ref] file:docs/runbook-rollback.md -> [ref] file:docs/rota-oncall.md
 ```
 
 ```console
-$ fux path docs/adr-storage.md docs/unrelated.md --hops 2
+$ foxx path docs/adr-storage.md docs/unrelated.md --hops 2
 No route from file:docs/adr-storage.md to file:docs/unrelated.md within 2 hop(s).
 ```
 
@@ -153,7 +153,7 @@ targets precisely because they are what no amount of term statistics can answer.
 ### Decision
 
 **1. Three flat verbs — `explain`, `graph`, `path`.** No subcommand tree;
-`fux graph path` would be the first nesting on this surface and
+`foxx graph path` would be the first nesting on this surface and
 [SR-CLI](0101_cli-surface.md)'s constraint is that there is none.
 
 **2. `explain` reports outbound edges and the document's community.** Outbound,
@@ -199,7 +199,7 @@ can legally change the label of a document it has no edge to. Committing that
 turns a one-file commit into a corpus-wide diff, which is the opposite of what
 the committed plane is optimised for.
 
-**8. The plane is `.fux/runtime/graph.json`, and this record owns it** rather
+**8. The plane is `.foxx/runtime/graph.json`, and this record owns it** rather
 than a separate companion record — it is named here, by the feature that
 generates and reads it.
 
@@ -208,7 +208,7 @@ generates and reads it.
 plus the 4-tuple `[src, kind, dst, grade]` an edge is, and `plane.load`
 validates the payload before trusting it.
 
-⚠ **This was the largest derived structure fux writes and the one with no guard
+⚠ **This was the largest derived structure foxx writes and the one with no guard
 at all.** The doc table at least carries `DOCS_FIELDS`, which the runtime
 version checks; the graph had neither. And unlike the doc table it is one of
 `DETERMINISTIC_FILES`, so a drifted shape does not merely break a verb — **it
@@ -269,7 +269,7 @@ test asserts it does.
 `1.0` / `1` divergence that settled it.
 
 **The library obeys this decision too, since 2026-10-05** (W-262; Arpit,
-2026-10-04, W-251 #4). `fux.api.Index.graph` and `index.mjs`'s `graph` used to
+2026-10-04, W-251 #4). `foxx.api.Index.graph` and `index.mjs`'s `graph` used to
 seed a hop-ring walk from `find` — the boosted ranking — which is the *walk over
 its own output* the paragraph above forbids. Both now call this lane's own
 payload builder (`graph_payload` / `graphPayload`), so the library's seeds are
@@ -364,11 +364,11 @@ plane, so a divergence there means the tier is reading something path-dependent.
 Deleting the test would have lost that, and the three composition tests beside
 it do not cover it: they compare verbs, not candidate paths.
 
-**16b. `fux graph "<q>"` seeds from `lexical`, and after W-161 that has to be
+**16b. `foxx graph "<q>"` seeds from `lexical`, and after W-161 that has to be
 written in code.** Decision 13 defines the query form as `--seed` over the
 query's top-k. While `ask` and `lexical` were one body, calling `run_query` gave
 that for free; now `ask` composes a tier, and seeding the walk from a list the
-walk already re-ordered would make `fux graph "<q>"` **a walk over its own
+walk already re-ordered would make `foxx graph "<q>"` **a walk over its own
 output** — the seeds would move when the tier moved, `graph "<q>"` would stop
 equalling `graph --seed <lexical top-k>`, and the orientation verb would become
 path-dependent with nothing saying so. Both readers force the tier off for the
@@ -378,14 +378,14 @@ seed query.
 Decision 14 exposed three parameters for exactly this moment, and here is what
 each caller sets:
 
-| | `fux graph` (orientation) | `ask`'s tier (answering) |
+| | `foxx graph` (orientation) | `ask`'s tier (answering) |
 |---|---|---|
 | `kinds` | `ALL_KINDS` | `ref` only — a `tag` edge makes the graph bipartite and one shared tag is a 200-document hub |
 | `link_idf_on` | `False` | `True` — a link everybody makes says little about the document it comes from |
 | `max_hops` | `None` | `1` — for orientation two hops is right; for an answer a second-hop document is a guess about a guess |
 
 ⚠ **So a composition test may not compare `ask`'s `related` against bare
-`fux graph` output.** It has to pass `--kinds ref --link-idf --max-hops 1`, or
+`foxx graph` output.** It has to pass `--kinds ref --link-idf --max-hops 1`, or
 it is comparing two different walks and calling the difference a failure.
 
 **16d. A `related` row's route names only an edge kind the walk was allowed to
@@ -415,7 +415,7 @@ search that found three routes may have missed a better one, so the flag cannot
 be an empty-list sentinel — which is why it is a second return value.
 
 > *"no route within 6 hops"* and *"no route found in the first 200 000
-> expansions"* are **different claims**, and `fux path` has shipped this exact
+> expansions"* are **different claims**, and `foxx path` has shipped this exact
 > ambiguity once already.
 
 **17c. It is in `--json`, and that is the half that matters.** stderr is
@@ -425,8 +425,8 @@ sentence when nothing was found and a trailing note when routes were.
 
 ⚠ **There is no MCP surface for it, because there is no `path` tool.** The
 compare doc's *"`--json` and MCP carry `truncated`"* names a surface that does
-not exist — `fux_related` returns a neighbourhood, not a route. **Stated rather
-than quietly dropped**: if a `fux_path` tool is ever added, this field is part
+not exist — `foxx_related` returns a neighbourhood, not a route. **Stated rather
+than quietly dropped**: if a `foxx_path` tool is ever added, this field is part
 of its contract from the first commit.
 
 **17d. The budget is NOT tunable**, for this record's standing reason: a tune
@@ -438,7 +438,7 @@ preference.
 the value — it is that exceeding it is **reported** rather than absorbed. The
 failure mode is a stated *incomplete* instead of a confident *no route*.
 
-**17e. The cost, stated: `fux path` can now return an INCOMPLETE result**, and
+**17e. The cost, stated: `foxx path` can now return an INCOMPLETE result**, and
 every consumer has one more state to handle. That is real, and it is the reason
 option (a) was tempting. It is accepted because the alternative is a verb that
 **hangs** — and a hang is also an incomplete result, one that says nothing at
@@ -454,7 +454,7 @@ nothing else, so the plane's bytes, its schema and its byte-identity assertion
 across two builds are unchanged.
 
 🔴 **The reverse map ranking needs is a SEPARATE derived structure**, in
-`.fux/runtime/anchors/`, and keeping it out of `graph.json` is deliberate: the
+`.foxx/runtime/anchors/`, and keeping it out of `graph.json` is deliberate: the
 graph plane is read whole by `explain`, `graph` and `path`, and a query needs
 one term's in-edges, not every edge's words. Sharded by term hash, it opens one
 small file per query term.
@@ -477,7 +477,7 @@ yet.
 
 **Where this record's fixed values live — [L12](0014_LAW-12-values-live-in-config.md), W-225, 2026-09-27.**
 Each name below keeps its spelling in code and holds no literal: it is read from
-[`src/fux/constants.toml`](../src/fux/constants.toml), and a missing key stops the
+[`src/foxx/constants.toml`](../src/foxx/constants.toml), and a missing key stops the
 process naming it ([SR-CONSTANTS](0159_constants.md)). **The values are unchanged** —
 this moved where they are written, not what they are.
 
@@ -485,9 +485,9 @@ this moved where they are written, not what they are.
 - `node/src/graph/model.mjs` — `TAG_PREFIX` ← `[graph] tag_prefix`
 - `node/src/graph/plane.mjs` — `SCHEMA` ← `[graph] schema`, `GRAPH_NAME` ← `[graph] file`
 - `node/src/graph/walk.mjs` — `EXTRACTED_GRADE` ← `[graph] grade_extracted`, `EDGE_KINDS` ← `[graph] edge_kinds`, `EXPANSION_BUDGET` ← `[graph] path_expansion_budget`
-- `src/fux/graph/community.py` — `MAX_SWEEPS` ← `[graph] community_max_sweeps`
-- `src/fux/graph/plane.py` — `GRAPH_NAME` ← `[graph] file`, `SCHEMA` ← `[graph] schema`
-- `src/fux/graph/walk.py` — `EDGE_KINDS` ← `[graph] edge_kinds`, `hops` ← `[graph] path_expansion_budget`
+- `src/foxx/graph/community.py` — `MAX_SWEEPS` ← `[graph] community_max_sweeps`
+- `src/foxx/graph/plane.py` — `GRAPH_NAME` ← `[graph] file`, `SCHEMA` ← `[graph] schema`
+- `src/foxx/graph/walk.py` — `EDGE_KINDS` ← `[graph] edge_kinds`, `hops` ← `[graph] path_expansion_budget`
 
 <!-- L12-VALUES-END -->
 
@@ -497,9 +497,9 @@ this moved where they are written, not what they are.
 
 **No decision here moved** (W-235, 2026-09-29). `node/src/verbs/graph.mjs` builds the plane from `graphRecords`, which parses only `id` and `edges`; the plane is byte-identical. The cost note is [SR-NODE-SEARCH](0153_node-search.md) decision 9's.
 
-**No decision here moved** (W-242 (closed 2026-10-03) Tier 0, 2026-09-30; [SR-NODE-SEARCH](0153_node-search.md) decision 24): Node's `fux graph` reads its plane records and its seed query from one `Shards`, so each committed shard is read once per call; the plane it builds is unchanged. Output is byte-identical.
+**No decision here moved** (W-242 (closed 2026-10-03) Tier 0, 2026-09-30; [SR-NODE-SEARCH](0153_node-search.md) decision 24): Node's `foxx graph` reads its plane records and its seed query from one `Shards`, so each committed shard is read once per call; the plane it builds is unchanged. Output is byte-identical.
 
-**No decision here moved** (W-242 Tier 1, 2026-10-03): Node's `fux graph --fast` seeds from the derived plane when it is fresh, as Python's does; the seeds are the same documents either way.
+**No decision here moved** (W-242 Tier 1, 2026-10-03): Node's `foxx graph --fast` seeds from the derived plane when it is fresh, as Python's does; the seeds are the same documents either way.
 
 **No decision here moved** (W-259, 2026-10-04): `node/src/graph/plane.mjs` gained `loadFresh` and `planeFor`, and `verbs/graph.mjs` takes `planeFor`, so Node's `explain`, `graph` and `path` read a fresh `graph.json` instead of rebuilding it, and read the records only when a refusal needs them ([SR-NODE-SEARCH](0153_node-search.md) decision 9); the plane and the output are byte-identical.
 
@@ -512,7 +512,7 @@ this moved where they are written, not what they are.
 - **`ask` is untouched, and that is asserted.**
   `tests_e2e/test_relational.py::test_the_graph_lane_does_not_move_ask` runs the
   differential through the CLI on the graph fixture. The graph plane is built by
-  the same `fux build` as the accelerator, so **a leak into the lexical path is
+  the same `foxx build` as the accelerator, so **a leak into the lexical path is
   a live possibility and needs a test, not a promise.**
 - **`edges_from_records` lifts without validating, and that is safe only because
   ingest re-checks a carried record's edges.** Its docstring once claimed
@@ -524,7 +524,7 @@ this moved where they are written, not what they are.
   decision 10) — validating on lift would have made every graph read pay for a
   defect in the write, and would have hidden a wrong committed record rather
   than fixing it.
-- **`fux graph`'s seed query is an ordinary `run_query`**, so it inherits
+- **`foxx graph`'s seed query is an ordinary `run_query`**, so it inherits
   `ask`'s path choice and takes the same `--fast`/`--scan` flags. Deliberately
   not a separate policy: one verb reaching for the accelerator while its sibling
   does not is exactly the divergence [SR-ASK](0103_ask.md) decision 4 exists to
@@ -541,7 +541,7 @@ this moved where they are written, not what they are.
   product is a relationship**, and one read out of a stale plane is wrong in the
   single way its reader cannot check.
   - **Made true rather than edited away:** `load()` now calls
-    `derive.accel.is_fresh(root)` — reused, not reimplemented, because `fux
+    `derive.accel.is_fresh(root)` — reused, not reimplemented, because `foxx
     build` writes this plane and the accelerator in one pass from the same
     shards, so the same sizes and mtimes invalidate both and a second staleness
     rule would be a second thing to drift.
@@ -556,9 +556,9 @@ this moved where they are written, not what they are.
   ints when they are strings (`c0`). ⚠ **This is worse than a stale comment:**
   `plane.load()` validates the payload against that file before trusting it, so
   the fiction was one type check away from refusing every real graph on the
-  machine. Re-derived from `.fux/runtime/graph.json` on this repo — 4 446 edges,
+  machine. Re-derived from `.foxx/runtime/graph.json` on this repo — 4 446 edges,
   three kinds, two grades.
-- **`fux build` writes one more file** and `DETERMINISTIC_FILES` covers
+- **`foxx build` writes one more file** and `DETERMINISTIC_FILES` covers
   `graph.json`, so two builds of the same index are asserted byte-identical
   including the communities. **This makes the accelerator's build a two-lane
   build.**
@@ -577,11 +577,11 @@ this moved where they are written, not what they are.
 - ⚠ **PPR has three values and no measurement behind two of them.** The
   template ships `damping = 0.85`, PageRank's published value, and `iterations =
   3` and `laziness = 0.5`, conventional choices — all `[graph]` keys, read from
-  `.fux/config/tune.toml` (L12). **Only the *need* for laziness is measured.** They are
+  `.foxx/config/tune.toml` (L12). **Only the *need* for laziness is measured.** They are
   honest starting values, not tuned ones — and a knob does not
   measure them: a consumer varying them is evidence-gathering, not evidence.
 - ⚠ **The plane's load cost is profiled, and it is the plane, not the
-  algorithms.** A run put **9.34 s of a 9.54 s `fux graph` (98 %) in
+  algorithms.** A run put **9.34 s of a 9.54 s `foxx graph` (98 %) in
   `plane.load()`**; PPR-lite itself is 0.197 s and `path` sub-millisecond. That
   does not reopen decision 8 by itself — the profile is explicitly not a gate
   and no threshold was pre-registered — but it is real evidence the format
@@ -618,11 +618,11 @@ this moved where they are written, not what they are.
 
 ### Reference (required)
 
-- The lane itself: [`src/fux/graph/`](../src/fux/graph/); the declared plane
+- The lane itself: [`src/foxx/graph/`](../src/foxx/graph/); the declared plane
   shape: `schemas/graph.schema.json`; the profiler:
   [`tools/graph-bench/`](../tools/graph-bench/).
 - The edge vocabulary and grades this lane consumes:
-  [`src/fux/ingest/edges.py`](../src/fux/ingest/edges.py).
+  [`src/foxx/ingest/edges.py`](../src/foxx/ingest/edges.py).
 - The eval, its corpus and its stated adaptation:
   [`tests_e2e/eval/README-relational.md`](../tests_e2e/eval/README-relational.md).
 - Raghavan, Albert & Kumara, *Near linear time algorithm to detect community
@@ -634,7 +634,7 @@ this moved where they are written, not what they are.
 - Page, Brin, Motwani & Winograd, *The PageRank Citation Ranking* (1999) — the
   0.85 damping default — <http://ilpubs.stanford.edu:8090/422/>
 
-**`fux graph` carries the pending-re-index declaration; `explain` and `path` do
+**`foxx graph` carries the pending-re-index declaration; `explain` and `path` do
 not.** `graph` seeds from a ranked query, so it pays the reference scan on a
 fresh clone exactly as `ask` does. The other two address a document by id rather
 than by a ranked query, so the accelerator is not what makes them fast and the
@@ -649,7 +649,7 @@ this surface — stderr never stdout, ASCII only, declares never gates.
    same committed index. That is the L4 claim, and it is the one this record
    most depends on.
 
-   **Checked and did not fire.** `.fux/runtime/graph.json` over the
+   **Checked and did not fire.** `.foxx/runtime/graph.json` over the
    `graph-acceptance` corpus hashes to
    `3ede58638eca67857fd9919e21632c8ce0964b3c6ce273de73d11daf1ca30a53` on **both**
    an x86-64 Linux sandbox and an arm64 macOS machine — all 64 hex characters,
@@ -662,17 +662,17 @@ this surface — stderr never stdout, ASCII only, declares never gates.
 
    ```console
    # x86-64 Linux, cloud sandbox
-   $ ./setup.sh && shasum -a 256 .fux/runtime/graph.json
+   $ ./setup.sh && shasum -a 256 .foxx/runtime/graph.json
    3ede58638eca67857fd9919e21632c8ce0964b3c6ce273de73d11daf1ca30a53
 
    # arm64 macOS - independent run, corpus regenerated
-   $ ./setup.sh && shasum -a 256 .fux/runtime/graph.json
+   $ ./setup.sh && shasum -a 256 .foxx/runtime/graph.json
    ingested 66 docs (66 changed, 0 carried forward), 0 skipped, 59 shards written
    accelerator rebuilt from the committed index: 66 docs, 433 terms, 3696 postings
    3ede58638eca67857fd9919e21632c8ce0964b3c6ce273de73d11daf1ca30a53
    ```
 
-2. **A corpus exists where `fux graph` ranks a node farther from the seed above
+2. **A corpus exists where `foxx graph` ranks a node farther from the seed above
    a nearer one.** That is the defect laziness was added to remove; its return
    means three iterations is too few for real structure, and `[graph] iterations`
    becomes a measured value rather than an inherited one.
@@ -695,7 +695,7 @@ this surface — stderr never stdout, ASCII only, declares never gates.
 ```bash
 # 1 — determinism, here and on the other machine; the bytes must match
 uv run pytest -q tests/graph/test_community.py
-fux build && shasum -a 256 .fux/runtime/graph.json
+foxx build && shasum -a 256 .foxx/runtime/graph.json
 
 # 2 — monotonicity by distance
 uv run pytest -q tests/graph/test_walk.py
@@ -719,8 +719,8 @@ evidence.*
 
 **Code**
 
-- [`src/fux/graph/`](../src/fux/graph/)
-- [`src/fux/ingest/edges.py`](../src/fux/ingest/edges.py)
+- [`src/foxx/graph/`](../src/foxx/graph/)
+- [`src/foxx/ingest/edges.py`](../src/foxx/ingest/edges.py)
 - [`tools/graph-bench/`](../tools/graph-bench/)
 - [`tests_e2e/eval/README-relational.md`](../tests_e2e/eval/README-relational.md)
 

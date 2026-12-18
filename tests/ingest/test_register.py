@@ -1,4 +1,4 @@
-"""The committed register — `.fux/index/REGISTER` (W-199 D4; shape v2, W-279).
+"""The committed register — `.foxx/index/REGISTER` (W-199 D4; shape v2, W-279).
 
 🔴 **The one property that makes a derived file safe to commit is byte-identity
 across runs**, and it is the property a reviewer cannot see. Everything else
@@ -17,19 +17,19 @@ from pathlib import Path
 
 import pytest
 
-from fux.errors import FuxError
-from fux.ingest import register
-from fux.ingest.extract import RULES_VERSION
+from foxx.errors import FoxxError
+from foxx.ingest import register
+from foxx.ingest.extract import RULES_VERSION
 from l12_fixtures import write_config
 
 
 def _repo(tmp_path: Path, *, dirs: str = "docs\n") -> Path:
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
-    fux = tmp_path / ".fux"
-    (fux / "sources").mkdir(parents=True)
-    write_dirs(fux.parent, dirs)
-    (config_file(fux.parent, "pii")).write_text("", encoding="utf-8")
-    write_config((fux).parent)
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
+    foxx = tmp_path / ".foxx"
+    (foxx / "sources").mkdir(parents=True)
+    write_dirs(foxx.parent, dirs)
+    (config_file(foxx.parent, "pii")).write_text("", encoding="utf-8")
+    write_config((foxx).parent)
     docs = tmp_path / "docs"
     docs.mkdir()
     (docs / "a.md").write_text("# A\n\nthe rota hands over Monday\n", encoding="utf-8")
@@ -38,7 +38,7 @@ def _repo(tmp_path: Path, *, dirs: str = "docs\n") -> Path:
 
 
 def _ingest(root: Path) -> None:
-    from fux.ingest.run import run
+    from foxx.ingest.run import run
 
     run(root, refresh_urls=False, full=False)
 
@@ -82,7 +82,7 @@ def test_the_file_opens_with_the_format_line_then_the_column_header(tmp_path):
     root = _repo(tmp_path)
     _ingest(root)
     lines = register.path_for(root).read_text(encoding="utf-8").splitlines()
-    assert lines[0] == f"# fux.register.v2\trules={RULES_VERSION}"
+    assert lines[0] == f"# foxx.register.v2\trules={RULES_VERSION}"
     assert lines[0] == register.format_line(RULES_VERSION)
     assert lines[1] == register.HEADER == "# loc\tsha\tdecoder\t[k=v ...]"
     assert lines[2:] == [
@@ -160,8 +160,8 @@ def test_a_url_rows_decoder_and_fetcher_come_from_the_committed_list(tmp_path):
     this run and an offline run knows nothing. If the row read the run, the
     file would change with the KIND of run that wrote it. It reads the list."""
     root = _repo(tmp_path)
-    (root / "fux.toml").write_text("[sources]\n[sources.url]\nmax_parallel = 4\n", encoding="utf-8")
-    fetchers = root / ".fux" / "fetchers"
+    (root / "foxx.toml").write_text("[sources]\n[sources.url]\nmax_parallel = 4\n", encoding="utf-8")
+    fetchers = root / ".foxx" / "fetchers"
     fetchers.mkdir(parents=True, exist_ok=True)
     (fetchers / "cdp.py").write_text("def fetch(url): ...\n", encoding="utf-8")
     write_urls(root, "https://x.test/a fetch=cdp decoder=prose\n")
@@ -202,10 +202,10 @@ def test_the_writer_refuses_a_key_the_record_does_not_state():
     reader keeps unknown keys so an older engine survives a newer file; the
     writer is this engine, and a key decision 22 does not state is a bug."""
     row = register.Row(loc="a.md", sha="s", decoder="prose", attrs=(("asked", "why"),))
-    with pytest.raises(FuxError, match="asked"):
+    with pytest.raises(FoxxError, match="asked"):
         register.render([row], rules=RULES_VERSION)
     spaced = register.Row(loc="a.md", sha="s", decoder="prose", attrs=(("fetch", "two words"),))
-    with pytest.raises(FuxError, match="whitespace"):
+    with pytest.raises(FoxxError, match="whitespace"):
         register.render([spaced], rules=RULES_VERSION)
 
 
@@ -213,7 +213,7 @@ def test_the_writer_refuses_a_key_the_record_does_not_state():
 
 def test_a_v1_file_reads_as_old_format_not_as_missing(tmp_path):
     root = _repo(tmp_path)
-    (root / ".fux" / "index").mkdir(parents=True, exist_ok=True)
+    (root / ".foxx" / "index").mkdir(parents=True, exist_ok=True)
     register.path_for(root).write_text(
         f"{register.HEADER_V1}\ndocs/a.md\tfile\tabc\tprose\t-\n", encoding="utf-8"
     )
@@ -222,10 +222,10 @@ def test_a_v1_file_reads_as_old_format_not_as_missing(tmp_path):
 
 
 def test_an_unknown_tail_key_is_kept(tmp_path):
-    """So an older engine survives a newer file — and `fux doctor` can still
+    """So an older engine survives a newer file — and `foxx doctor` can still
     compare the columns it does know."""
     root = _repo(tmp_path)
-    (root / ".fux" / "index").mkdir(parents=True, exist_ok=True)
+    (root / ".foxx" / "index").mkdir(parents=True, exist_ok=True)
     register.path_for(root).write_text(
         f"{register.format_line(RULES_VERSION)}\n{register.HEADER}\n"
         "docs/a.md\tabc\tprose\tsections=4\tarchived=true\n",
@@ -242,7 +242,7 @@ def test_a_missing_file_reads_as_missing(tmp_path):
 
 def test_a_truncated_row_describes_nothing(tmp_path):
     root = _repo(tmp_path)
-    (root / ".fux" / "index").mkdir(parents=True, exist_ok=True)
+    (root / ".foxx" / "index").mkdir(parents=True, exist_ok=True)
     register.path_for(root).write_text(
         f"{register.format_line(RULES_VERSION)}\n{register.HEADER}\nnot\tenough\n", encoding="utf-8"
     )
@@ -251,7 +251,7 @@ def test_a_truncated_row_describes_nothing(tmp_path):
 
 
 def test_the_format_line_is_read_by_key_not_by_position():
-    reg = register.parse(f"# fux.register.v2\tcomment=x\trules=7\n{register.HEADER}\n")
+    reg = register.parse(f"# foxx.register.v2\tcomment=x\trules=7\n{register.HEADER}\n")
     assert reg.rules == 7 and reg.state == "v2"
 
 
@@ -259,19 +259,19 @@ def test_the_format_line_is_read_by_key_not_by_position():
 
 def test_a_write_that_cannot_happen_is_swallowed(tmp_path, monkeypatch):
     """A register that can fail an ingest is worse than one that is a run
-    behind — `fux doctor`'s `register` row reports the second, and nothing can
+    behind — `foxx doctor`'s `register` row reports the second, and nothing can
     report the first."""
     root = _repo(tmp_path)
     monkeypatch.setattr(Path, "write_text", lambda *a, **k: (_ for _ in ()).throw(OSError("full")))
     register.write(root, [register.Row(loc="a", sha="s", decoder="d")], rules=RULES_VERSION)
 
 
-# --- `fux register [--json]` — the same rows, from the index -------------------
+# --- `foxx register [--json]` — the same rows, from the index -------------------
 
-def test_fux_register_prints_the_files_bytes_on_a_current_index(tmp_path):
+def test_foxx_register_prints_the_files_bytes_on_a_current_index(tmp_path):
     """The verb derives the rows from the index, the decoder digest table and
-    the URL list — the same inputs `fux ingest` wrote the file from — so on a
-    current index `fux register | diff - .fux/index/REGISTER` is empty."""
+    the URL list — the same inputs `foxx ingest` wrote the file from — so on a
+    current index `foxx register | diff - .foxx/index/REGISTER` is empty."""
     root = _repo(tmp_path, dirs="docs\nold archived=true\n")
     (root / "old").mkdir()
     (root / "old" / "r.md").write_text("# R\n\nretired\n", encoding="utf-8")
@@ -309,7 +309,7 @@ def test_json_names_a_consumer_decoder_by_name_and_digest():
 
 
 def test_the_verb_is_the_same_rows_via_the_cli(tmp_path, monkeypatch, capsys):
-    from fux.cli import main
+    from foxx.cli import main
 
     root = _repo(tmp_path)
     _ingest(root)

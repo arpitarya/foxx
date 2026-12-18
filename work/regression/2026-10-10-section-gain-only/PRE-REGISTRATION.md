@@ -49,7 +49,7 @@ S(d)  = ( S_doc(d) + λ · G(d) ) · w(d)
 | `S_self` | the document's own record cut to the body and heading slots, scored the same way under the same section statistics |
 | sectionless | `G = 0`, and **no arithmetic runs**: the score is byte-identical to `λ = 0` |
 | `section` key | the section that earned the gain, or `null` when `G = 0`; present only when `λ ≠ 0` |
-| everything else | W-236's: the plane, the section rule, the record, `_format` `fux.index.v8`, the accelerator's skip ceiling (still a bound, since `G ≤ max_k S_sec`) |
+| everything else | W-236's: the plane, the section rule, the record, `_format` `foxx.index.v8`, the accelerator's skip ceiling (still a bound, since `G ≤ max_k S_sec`) |
 | `b` | **untouched** (`0.15`). Raising it is a separate ruling |
 
 **Held for every arm:** the engine, the index root, the copy's `tune.toml` apart
@@ -70,11 +70,11 @@ from `section_weight`, the corpus and the questions.
   exposure to clause 2 across the grid is the same. **No value is added after a
   number exists.**
 - 🔴 **Every arm runs on a COPY**, never the rung. Source:
-  `fux-lab/corpora/golden/rung-01000` at **`e776146f`**. The base is a `cp -a`
-  to `fux-lab/arms/runs/gain-base/rung-01000`. On it: `fux doctor --fix` (every
-  key it writes is recorded), then **`fux ingest --full`** with the W-269 build
+  `foxx-lab/corpora/golden/rung-01000` at **`e776146f`**. The base is a `cp -a`
+  to `foxx-lab/arms/runs/gain-base/rung-01000`. On it: `foxx doctor --fix` (every
+  key it writes is recorded), then **`foxx ingest --full`** with the W-269 build
   engine. Each arm is a `cp -a` of that base to
-  `fux-lab/arms/runs/gain-sw-<λ>/rung-01000`, with only the `section_weight`
+  `foxx-lab/arms/runs/gain-sw-<λ>/rung-01000`, with only the `section_weight`
   line changed. `diff -r` must show nothing else. W-236's `sw-*` copies are not
   reused and are not written to.
 - Every arm resolves all 90 questions against **one** index root at **one**
@@ -89,7 +89,7 @@ from `section_weight`, the corpus and the questions.
 |---|---|
 | question set | **`set-5-claude`**, 90 questions, `work/golden/questions/set-5-claude.jsonl`, sha256 at §Freeze |
 | corpus | gen-4 **`rung-01000`** at `e776146f`, copied and re-ingested as above |
-| harness | `tools/quality-controls/golden_run.py --sets 5-claude --arm sw-<λ> --engine-commit <build> --fux <pinned>`, unchanged: `ask --json --band --why --top 10` + `answer --json` |
+| harness | `tools/quality-controls/golden_run.py --sets 5-claude --arm sw-<λ> --engine-commit <build> --foxx <pinned>`, unchanged: `ask --json --band --why --top 10` + `answer --json` |
 | scoring | `tools/golden-score/score.py`, **started by Arpit from his own shell** ([L11](../../../records/0013_LAW-11-sealed-answer-key.md)); no agent invokes it |
 | decider | [`evidence/decide.py`](evidence/decide.py), frozen by hash at §Freeze: W-236's decider with the arm names changed and a G3 refusal in front |
 

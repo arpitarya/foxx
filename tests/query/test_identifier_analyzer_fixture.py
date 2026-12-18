@@ -47,7 +47,7 @@ from pathlib import Path
 
 import pytest
 
-from fux.text.analyzer import _STOPWORDS, analyze
+from foxx.text.analyzer import _STOPWORDS, analyze
 
 #: The separators an identifier is split on for the *derived flags* below. This
 #: is the check's own notion of "the parts a human would read", deliberately

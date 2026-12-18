@@ -1,0 +1,25 @@
+# W-289: one of the fifteen plugin packages, built from this tree (SR-PLUGINS).
+# Released on foxx's own version, in lockstep (P11); a repository runs it only
+# when `.foxx/config/plugins.toml` declares it, pinned (P2-P4).
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "foxx-decoder-html"
+version = "5.1.1"
+description = "Foxx decoder package: HTML."
+readme = "README.md"
+requires-python = ">=3.12"
+# L2: an OSI-approved licence by SPDX identifier, foxx's own (records/0004_LAW-2-zero-cost.md).
+license = "MIT"
+authors = [{ name = "arpit arya", email = "arpitarya.me@gmail.com" }]
+# The pins are the release's one version, held equal by scripts/check-version-parity.py.
+dependencies = ["foxx-core==5.1.1", "foxx-extension-table==5.1.1"]
+
+[project.urls]
+Homepage = "https://github.com/arpitarya/foxx"
+Repository = "https://github.com/arpitarya/foxx"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/foxx_decoder_html"]

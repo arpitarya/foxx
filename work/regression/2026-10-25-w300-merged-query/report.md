@@ -66,7 +66,7 @@ Every one of the 16 package-slice questions was a baseline miss, so the slice's 
 ## The void run
 
 The first run voided itself on G0c (12 of 30 differed). The post-commit hook
-re-ingested `.fux/index` in the middle of the run, so the baseline arm read a
+re-ingested `.foxx/index` in the middle of the run, so the baseline arm read a
 different index. That run is kept in [`evidence/run1-void/`](evidence/run1-void/),
 and the numbers above are the clean rerun's.
 

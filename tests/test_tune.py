@@ -1,7 +1,7 @@
-"""`.fux/config/tune.toml` — the loader, the closed key set, and the two refusals.
+"""`.foxx/config/tune.toml` — the loader, the closed key set, and the two refusals.
 
 [SR-TUNE](../records/0135_tuning.md) is the record. The boundary rule it
-turns on — *changing any key here leaves `.fux/index/` byte-identical* — has
+turns on — *changing any key here leaves `.foxx/index/` byte-identical* — has
 its own module, `tests/test_tune_boundary.py`, because it needs a built corpus
 and these do not.
 """
@@ -17,8 +17,8 @@ from pathlib import Path
 
 import pytest
 
-from fux.errors import FuxError
-from fux.tune import TUNE_NAME, Tune, load, specimen, template_text
+from foxx.errors import FoxxError
+from foxx.tune import TUNE_NAME, Tune, load, specimen, template_text
 
 ENGINE = Path(__file__).resolve().parents[1]
 
@@ -38,10 +38,10 @@ def load_on(root) -> Tune:
 
 
 def test_no_file_is_an_error_that_names_the_file(tmp_path):
-    """L12 decision 3: fux holds no copy of these values, so absent is loud."""
-    with pytest.raises(FuxError, match=r"\.fux[/\\]config[/\\]tune\.toml is missing") as exc:
+    """L12 decision 3: foxx holds no copy of these values, so absent is loud."""
+    with pytest.raises(FoxxError, match=r"\.foxx[/\\]config[/\\]tune\.toml is missing") as exc:
         load_on(tmp_path)
-    assert "fux doctor --fix" in str(exc.value)
+    assert "foxx doctor --fix" in str(exc.value)
 
 
 def test_a_missing_key_is_an_error_that_names_the_table_and_the_key(tmp_path):
@@ -49,20 +49,20 @@ def test_a_missing_key_is_an_error_that_names_the_table_and_the_key(tmp_path):
         line for line in template_text().splitlines() if not line.startswith("mined_weight")
     )
     _write(tmp_path, text)
-    with pytest.raises(FuxError, match=r"\[ranking\] mined_weight is missing") as exc:
+    with pytest.raises(FoxxError, match=r"\[ranking\] mined_weight is missing") as exc:
         load_on(tmp_path)
-    assert "fux doctor --fix" in str(exc.value), "a missing key names its remedy"
+    assert "foxx doctor --fix" in str(exc.value), "a missing key names its remedy"
 
 
 def test_an_empty_file_names_every_missing_key(tmp_path):
     _write(tmp_path, "")
-    with pytest.raises(FuxError, match=r"\[bm25f\] k1 is missing") as exc:
+    with pytest.raises(FoxxError, match=r"\[bm25f\] k1 is missing") as exc:
         load_on(tmp_path)
     assert "more" in str(exc.value), "every key is missing, so the list is capped"
 
 
 def test_the_template_loads_and_is_what_setup_writes(tmp_path):
-    """What `fux setup` writes parses back to the template's own `Tune`."""
+    """What `foxx setup` writes parses back to the template's own `Tune`."""
     _write(tmp_path, specimen())
     assert load_on(tmp_path) == template_tune()
     assert specimen() == template_text()
@@ -73,12 +73,12 @@ def test_no_tune_reads_the_template_and_never_the_file(tmp_path):
 
     It must not merely ignore the values — a file that cannot be parsed must
     not error either, or the flag would be useless in exactly the situation
-    that makes someone reach for it. Since L12 it reads the template `fux setup`
+    that makes someone reach for it. Since L12 it reads the template `foxx setup`
     writes, never a value in code (L12 decision 7).
     """
     _write(tmp_path, "this is not TOML at all {{{")
     assert load(tmp_path, enabled=False) == template_tune()
-    with pytest.raises(FuxError):
+    with pytest.raises(FoxxError):
         load_on(tmp_path)
 
 
@@ -87,25 +87,25 @@ def test_no_tune_reads_the_template_and_never_the_file(tmp_path):
 
 def test_an_unknown_table_is_a_loud_error(tmp_path):
     _write(tmp_path, "[rankings]\narchived_weight = 0.5\n")
-    with pytest.raises(FuxError, match="unknown table"):
+    with pytest.raises(FoxxError, match="unknown table"):
         load_on(tmp_path)
 
 
 def test_an_unknown_key_is_a_loud_error_and_names_the_known_ones(tmp_path):
     _write(tmp_path, "[bm25f]\nk2 = 1.4\n")
-    with pytest.raises(FuxError, match=r"unknown key.*k2") as exc:
+    with pytest.raises(FoxxError, match=r"unknown key.*k2") as exc:
         load_on(tmp_path)
     assert "k1" in str(exc.value), "the message must name what WAS available"
 
 
 def test_a_bare_key_outside_a_table_is_refused(tmp_path):
     _write(tmp_path, "priority = 2\n")
-    with pytest.raises(FuxError, match="must be a table"):
+    with pytest.raises(FoxxError, match="must be a table"):
         load_on(tmp_path)
 
 
 def test_priority_is_the_one_open_table(tmp_path):
-    """Its keys are the consumer's own source entries; fux cannot know them."""
+    """Its keys are the consumer's own source entries; foxx cannot know them."""
     _write(tmp_path, tune_text(priority={"anything/at/all": 2.0}))
     assert load_on(tmp_path).priority == (("anything/at/all", 2.0),)
 
@@ -115,13 +115,13 @@ def test_priority_is_the_one_open_table(tmp_path):
 
 def test_k1_must_be_positive(tmp_path):
     _write(tmp_path, tune_text(bm25f={"k1": 0}))
-    with pytest.raises(FuxError, match="k1 must be greater than zero"):
+    with pytest.raises(FoxxError, match="k1 must be greater than zero"):
         load_on(tmp_path)
 
 
 def test_b_is_a_fraction_and_the_message_says_what_the_ends_mean(tmp_path):
     _write(tmp_path, tune_text(bm25f={"b": 1.5}))
-    with pytest.raises(FuxError, match="0 turns the effect off") as exc:
+    with pytest.raises(FoxxError, match="0 turns the effect off") as exc:
         load_on(tmp_path)
     assert "between 0 and 1" in str(exc.value)
 
@@ -147,21 +147,21 @@ def test_a_non_integer_field_weight_is_legal(tmp_path):
 
 def test_min_passage_must_be_below_max_passage(tmp_path):
     _write(tmp_path, tune_text(refer={"min_passage_bytes": 5000, "max_passage_bytes": 100}))
-    with pytest.raises(FuxError, match="must be smaller than"):
+    with pytest.raises(FoxxError, match="must be smaller than"):
         load_on(tmp_path)
 
 
 def test_a_bool_is_not_a_number(tmp_path):
     """`bool` is an `int` subclass in Python — `true` is not a weight."""
     _write(tmp_path, tune_text(ranking={"rerank_weight": True}))
-    with pytest.raises(FuxError, match="must be a number"):
+    with pytest.raises(FoxxError, match="must be a number"):
         load_on(tmp_path)
 
 
 def test_semantic_errors_are_reported_together(tmp_path):
     """One at a time turns a hand-edited file into a guessing game (decision 10b)."""
     _write(tmp_path, tune_text(bm25f={"k1": -1, "b": 9}, graph={"iterations": 0}))
-    with pytest.raises(FuxError) as exc:
+    with pytest.raises(FoxxError) as exc:
         load_on(tmp_path)
     message = str(exc.value)
     assert "k1" in message and "b" in message and "iterations" in message
@@ -170,7 +170,7 @@ def test_semantic_errors_are_reported_together(tmp_path):
 def test_the_error_list_is_capped(tmp_path):
     """An unbounded list buries the first error, which is usually the cause."""
     _write(tmp_path, tune_text(priority={f"entry-{i}": -1 for i in range(25)}))
-    with pytest.raises(FuxError, match="and 15 more"):
+    with pytest.raises(FoxxError, match="and 15 more"):
         load_on(tmp_path)
 
 
@@ -179,19 +179,19 @@ def test_the_error_list_is_capped(tmp_path):
 
 def test_a_negative_priority_is_refused_as_broken_not_as_aggressive(tmp_path):
     _write(tmp_path, tune_text(priority={"docs/": -2.0}))
-    with pytest.raises(FuxError, match="inverts the ordering"):
+    with pytest.raises(FoxxError, match="inverts the ordering"):
         load_on(tmp_path)
 
 
 def test_a_zero_priority_is_refused_and_names_the_two_homes_of_exclusion(tmp_path):
-    """Zero means exclude; never indexed is `.fuxignore`'s, never shown is `off:`'s (W-306)."""
+    """Zero means exclude; never indexed is `.foxxignore`'s, never shown is `off:`'s (W-306)."""
     _write(tmp_path, tune_text(priority={"vendor/": 0}))
-    with pytest.raises(FuxError, match=r"\.fux/\.fuxignore.*`off:` entry in \.fux/sources\.yaml"):
+    with pytest.raises(FoxxError, match=r"\.foxx/\.foxxignore.*`off:` entry in \.foxx/sources\.yaml"):
         load_on(tmp_path)
 
 
 def test_a_large_priority_is_allowed_and_not_clamped(tmp_path):
-    """Both directions are the consumer's call; fux states the cost, not a limit."""
+    """Both directions are the consumer's call; foxx states the cost, not a limit."""
     _write(tmp_path, tune_text(priority={"docs/": 50.0, "vendor/": 0.01}))
     tune = load_on(tmp_path)
     assert dict(tune.priority) == {"docs/": 50.0, "vendor/": 0.01}
@@ -205,7 +205,7 @@ def test_a_merge_conflict_gets_its_own_message(tmp_path):
         tmp_path,
         "[bm25f]\n<<<<<<< HEAD\nk1 = 1.2\n=======\nk1 = 1.5\n>>>>>>> theirs\n",
     )
-    with pytest.raises(FuxError, match="unresolved merge conflict"):
+    with pytest.raises(FoxxError, match="unresolved merge conflict"):
         load_on(tmp_path)
 
 
@@ -219,7 +219,7 @@ def test_a_utf8_bom_is_stripped_rather_than_diagnosed(tmp_path):
 
 def test_invalid_toml_says_so(tmp_path):
     _write(tmp_path, "[bm25f\nk1 = 1.2\n")
-    with pytest.raises(FuxError, match="invalid TOML"):
+    with pytest.raises(FoxxError, match="invalid TOML"):
         load_on(tmp_path)
 
 
@@ -256,8 +256,8 @@ def test_tune_is_frozen(tmp_path):
 
 
 def test_every_specimen_table_is_in_the_schema():
-    """The file `fux setup` writes cannot contain a table the loader refuses."""
-    from fux.tune import _SCHEMA
+    """The file `foxx setup` writes cannot contain a table the loader refuses."""
+    from foxx.tune import _SCHEMA
 
     tables = [
         line.strip().strip("[]").split("]")[0]
@@ -283,7 +283,7 @@ def test_every_schema_key_appears_in_the_specimen():
     inconsistency -- its keys are the consumer's own source entries, not
     tunables with defaults). So the check is now on a declaration, either way.
     """
-    from fux.tune import _SCHEMA
+    from foxx.tune import _SCHEMA
 
     text = specimen()
     missing = [
@@ -304,27 +304,27 @@ def test_a_retired_dense_table_names_its_removal_rather_than_reading_as_a_typo(t
     defaulted to `off` anyway.
     """
     _write(tmp_path, '[dense]\nmode = "always"\n')
-    with pytest.raises(FuxError, match="REMOVED on 2026-08-25"):
+    with pytest.raises(FoxxError, match="REMOVED on 2026-08-25"):
         load_on(tmp_path)
 
 
 def test_a_removed_ranking_key_names_its_removal_rather_than_reading_as_a_typo(tmp_path):
-    """🔴 `superseded_weight` went on 2026-09-13 (W-151), and `fux setup` had
-    WRITTEN it into every `.fux/config/tune.toml` it ever created.
+    """🔴 `superseded_weight` went on 2026-09-13 (W-151), and `foxx setup` had
+    WRITTEN it into every `.foxx/config/tune.toml` it ever created.
 
     So the generic *"unknown key"* would send a consumer hunting for a typo in a
-    line fux typed for them. The error has to name the removal, its date, and
+    line foxx typed for them. The error has to name the removal, its date, and
     that their ranking has not moved — it shipped at `1.0`.
     """
     _write(tmp_path, "[ranking]\nsuperseded_weight = 0.5\n")
-    with pytest.raises(FuxError, match="REMOVED on 2026-09-13"):
+    with pytest.raises(FoxxError, match="REMOVED on 2026-09-13"):
         load_on(tmp_path)
 
 
 def test_a_removed_key_is_named_even_beside_a_genuine_typo(tmp_path):
     """The removal is the finding; an unknown key beside it must not mask it."""
     _write(tmp_path, "[ranking]\nsuperseded_weight = 0.5\nnot_a_key = 1\n")
-    with pytest.raises(FuxError, match="REMOVED on 2026-09-13"):
+    with pytest.raises(FoxxError, match="REMOVED on 2026-09-13"):
         load_on(tmp_path)
 
 
@@ -333,13 +333,13 @@ def test_rm3_weight_is_refused_by_both_readers(tmp_path):
     gated on a `grounded` first pass it FAILED again, and was removed a second
     time on 2026-10-03. The one refusal names both removals.
 
-    `fux setup` wrote `rm3_weight` into every `.fux/config/tune.toml` from 3.0.0-alpha.3
+    `foxx setup` wrote `rm3_weight` into every `.foxx/config/tune.toml` from 3.0.0-alpha.3
     on, so the refusal names the removal (SR-TUNE decision 15) — never a silent
     ignore, never an alias. Both readers refuse the same file, or one of them
     shrugs at a line the other stops on.
     """
     _write(tmp_path, "[ranking]\nrm3_weight = 0.0\n")
-    with pytest.raises(FuxError, match=r"`rm3_weight` was REMOVED on 2026-09-27 \(W-224\)") as caught:
+    with pytest.raises(FoxxError, match=r"`rm3_weight` was REMOVED on 2026-09-27 \(W-224\)") as caught:
         load_on(tmp_path)
     assert "second time on 2026-10-03 (W-237)" in str(caught.value)
     assert not hasattr(template_tune(), "rm3_weight")
@@ -359,7 +359,7 @@ def test_rm3_weight_is_refused_by_both_readers(tmp_path):
 
 def test_a_removed_key_is_gone_from_the_closed_key_set(tmp_path):
     """Schema and refusal table move together, or the removal is a trap."""
-    from fux.tune import _REMOVED_KEYS, _SCHEMA
+    from foxx.tune import _REMOVED_KEYS, _SCHEMA
 
     for table, key in _REMOVED_KEYS:
         assert key not in _SCHEMA[table], f"{table}.{key} is both removed and live"
@@ -375,7 +375,7 @@ def test_a_confidence_floor_must_be_a_fraction_and_the_message_says_why(tmp_path
     """Both floors gate a value already clamped to [0,1]; outside it they are
     either dead (>1 for separation is unreachable) or meaningless."""
     _write(tmp_path, tune_text(confidence={"separation_floor": 1.4}))
-    with pytest.raises(FuxError) as e:
+    with pytest.raises(FoxxError) as e:
         load_on(tmp_path)
     assert "separation_floor" in str(e.value)
     assert "between 0 and 1" in str(e.value)
@@ -402,9 +402,9 @@ def test_the_template_ships_the_confidence_floors_its_comment_describes(tmp_path
 
 
 def test_index_limits_refuse_when_there_is_no_file(tmp_path):
-    from fux.tune import index_limits
+    from foxx.tune import index_limits
 
-    with pytest.raises(FuxError, match=r"tune\.toml is missing"):
+    with pytest.raises(FoxxError, match=r"tune\.toml is missing"):
         index_limits(tmp_path)
 
 
@@ -414,7 +414,7 @@ def test_the_template_ships_the_measured_index_limits():
 
 
 def test_index_limits_are_read_from_the_index_table(tmp_path):
-    from fux.tune import index_limits
+    from foxx.tune import index_limits
 
     _write(tmp_path, tune_text(index={"max_phrases": 5, "max_table_rows": 250}))
     limits = index_limits(tmp_path)
@@ -424,37 +424,37 @@ def test_index_limits_are_read_from_the_index_table(tmp_path):
 @pytest.mark.parametrize("key", ["max_phrases", "max_table_rows"])
 @pytest.mark.parametrize("bad", ["0", "-1", '"all"', "true", "12.5"])
 def test_a_nonsense_index_limit_refuses_on_both_readers(tmp_path, key, bad):
-    """`fux ingest` and `fux ask` share one validator, so they cannot disagree."""
-    from fux.tune import index_limits
+    """`foxx ingest` and `foxx ask` share one validator, so they cannot disagree."""
+    from foxx.tune import index_limits
 
     _write(tmp_path, tune_text(index={key: _raw(bad)}))
-    with pytest.raises(FuxError, match=key):
+    with pytest.raises(FoxxError, match=key):
         index_limits(tmp_path)
-    with pytest.raises(FuxError, match=key):
+    with pytest.raises(FoxxError, match=key):
         load_on(tmp_path)
 
 
 def test_ingest_never_fails_on_a_bad_ranking_knob(tmp_path):
     """`index_limits` reads `[index]` alone — a typo elsewhere is `ask`'s to report."""
-    from fux.tune import index_limits
+    from foxx.tune import index_limits
 
     _write(tmp_path, tune_text(bm25f={"k1": -4}, index={"max_phrases": 7}))
     assert index_limits(tmp_path).max_phrases == 7
-    with pytest.raises(FuxError, match="k1"):
+    with pytest.raises(FoxxError, match="k1"):
         load_on(tmp_path)
 
 
 def test_an_unknown_index_key_is_a_loud_error(tmp_path):
-    from fux.tune import index_limits
+    from foxx.tune import index_limits
 
     _write(tmp_path, "[index]\nmax_phrase = 7\n")
-    with pytest.raises(FuxError, match="max_phrase"):
+    with pytest.raises(FoxxError, match="max_phrase"):
         index_limits(tmp_path)
 
 
 def test_no_tune_does_not_reach_the_index_limits(tmp_path):
     """The index was built under these; `--no-tune` cannot un-build it."""
-    from fux.tune import IndexLimits, index_limits
+    from foxx.tune import IndexLimits, index_limits
 
     _write(tmp_path, tune_text(index={"max_phrases": 7}))
     assert load(tmp_path, enabled=False) == template_tune()
@@ -464,9 +464,9 @@ def test_no_tune_does_not_reach_the_index_limits(tmp_path):
 
 def test_a_decoder_reads_the_configured_row_limit(tmp_path):
     """`decode/ext/limits.py`: a two-name decoder seeing committed config. The
-    csv decoder also reads `[limits.csv]` from `.fux/config/formats.toml`, so the repo
-    gets the rest of its config as `fux setup` writes it (W-225 stage 4a)."""
-    from fux.decode import decode
+    csv decoder also reads `[limits.csv]` from `.foxx/config/formats.toml`, so the repo
+    gets the rest of its config as `foxx setup` writes it (W-225 stage 4a)."""
+    from foxx.decode import decode
 
     _write(tmp_path, tune_text(index={"max_table_rows": 3}))
     write_config(tmp_path)
@@ -477,13 +477,13 @@ def test_a_decoder_reads_the_configured_row_limit(tmp_path):
 
 
 def test_the_row_limit_is_not_leaked_between_documents(tmp_path):
-    from fux.decode import decode
-    from fux.decode.ext.limits import max_table_rows
+    from foxx.decode import decode
+    from foxx.decode.ext.limits import max_table_rows
 
     _write(tmp_path, tune_text(index={"max_table_rows": 3}))
     write_config(tmp_path)
     decode(b"col\nv1\nv2\nv3\nv4\nv5\n", "a.csv", tmp_path)
-    with pytest.raises(FuxError, match="no repository in context"):
+    with pytest.raises(FoxxError, match="no repository in context"):
         max_table_rows()  # unbound again, and there is no default to fall back to
 
 

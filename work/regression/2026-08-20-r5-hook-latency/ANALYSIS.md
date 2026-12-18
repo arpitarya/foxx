@@ -18,7 +18,7 @@ The attribution says where, and it is not where a reader would guess:
   index rather than the tree.
 - **Process spawn is 38 ms** and irrelevant at every size.
 - **Two O(corpus) passes are the entire cost, split almost evenly** —
-  `fux ingest` 51.5 %, `fux build` 47.6 %.
+  `foxx ingest` 51.5 %, `foxx build` 47.6 %.
 
 **Delta ingest already took the easy half.** At 100 000 documents `ingest` costs
 21.3 s *without re-extracting a single unchanged document*
@@ -73,14 +73,14 @@ floor with both passes removed is 0.38 s.
 .venv/bin/python tools/maintenance-bench/attribute.py --sizes 1000 10000 100000
 ```
 
-**B — `fux hooks --install` should say what it is about to cost.** It installs
+**B — `foxx hooks --install` should say what it is about to cost.** It installs
 a hook that is comfortable at 1 000 documents and unusable at 100 000, and it
 currently says nothing about which side of that line the repository is on. The
 corpus size is already known at install time.
 
 ```bash
 # the repository being wired, and the number that matters for it
-fux hooks --install && ls .fux/index/*.jsonl | wc -l
+foxx hooks --install && ls .foxx/index/*.jsonl | wc -l
 ```
 
 **Not implemented in this change.** It is a behaviour change that presupposes
@@ -107,6 +107,6 @@ work/regression/2026-08-20-r5-hook-latency/evidence/reproduce.sh
   robust and holds at three sizes. The absolute seconds belong to this surface
   (Darwin 25.3.0 arm64, Python 3.14.2) and to documents more uniform than real
   documentation.
-- **The derived pass was measured as `fux build`, which rebuilds T1 *and* the
+- **The derived pass was measured as `foxx build`, which rebuilds T1 *and* the
   graph plane together.** Nothing here separates them, so "derive is 47.6 %"
   does not say which half of the derived plane is expensive.

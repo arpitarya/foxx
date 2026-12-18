@@ -7,14 +7,14 @@ import inspect
 
 import pytest
 
-from fux import store as store_mod
-from fux.refer import Policy, refer
-from fux.refer.arc import ARC
-from fux.acquire.freshness import ALWAYS, NEVER
+from foxx import store as store_mod
+from foxx.refer import Policy, refer
+from foxx.refer.arc import ARC
+from foxx.acquire.freshness import ALWAYS, NEVER
 from l12_fixtures import template_tune, write_config, write_urls
-from l12_fixtures import template_fux_toml
+from l12_fixtures import template_foxx_toml
 
-_TIMEOUT = template_fux_toml()["refer"]["timeout_seconds"]
+_TIMEOUT = template_foxx_toml()["refer"]["timeout_seconds"]
 
 DOC = """# Rollback runbook
 
@@ -46,9 +46,9 @@ def _list_url(root, url, decoder="prose"):
     by the response header (`urlsrc.declared_decoder`), so a fixture that cites
     a URL has to list it.
     """
-    (root / "fux.toml").write_text("[sources]\n[sources.url]\n", encoding="utf-8")
+    (root / "foxx.toml").write_text("[sources]\n[sources.url]\n", encoding="utf-8")
     write_config(root)  # every other key from the template (SR-LAW-12)
-    listing = root / ".fux" / "sources" / "urls"
+    listing = root / ".foxx" / "sources" / "urls"
     listing.parent.mkdir(parents=True, exist_ok=True)
     write_urls(root, f"{url} fetch=http decoder={decoder}\n")
 
@@ -206,8 +206,8 @@ def test_no_module_in_the_plane_imports_a_network_library():
     """L5's import fence, extended to the plane that most wants to break it.
 
     ⚠ **This scanned three FUNCTIONS instead of three modules until 2026-08-27.**
-    `fux.refer` re-exported `assemble`, `chunk` and `rescore`, shadowing its own
-    submodules of those names, so `from fux.refer import assemble` handed back
+    `foxx.refer` re-exported `assemble`, `chunk` and `rescore`, shadowing its own
+    submodules of those names, so `from foxx.refer import assemble` handed back
     the function — and `inspect.getsource` works on a function, so nothing ever
     failed. **The fence silently stopped covering three files.**
 
@@ -215,10 +215,10 @@ def test_no_module_in_the_plane_imports_a_network_library():
     `tests/test_no_shadowed_submodules.py`. The modules are now `_assemble`,
     `_chunk` and `_rescore`, and are imported by their real names here.
     """
-    import fux.refer as plane
-    from fux.refer import _assemble, _rescore, arc
-    from fux.text import chunk as _chunk
-    from fux.acquire import freshness, source
+    import foxx.refer as plane
+    from foxx.refer import _assemble, _rescore, arc
+    from foxx.text import chunk as _chunk
+    from foxx.acquire import freshness, source
 
     for module in (plane, arc, _assemble, _chunk, freshness, _rescore, source):
         tree = ast.parse(inspect.getsource(module))

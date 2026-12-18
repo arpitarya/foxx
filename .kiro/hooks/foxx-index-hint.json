@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "foxx index hint",
+      "trigger": "PreToolUse",
+      "matcher": "grep|rg|ripgrep",
+      "action": {
+        "type": "command",
+        "command": ".kiro/hooks/foxx-index-hint.sh"
+      }
+    }
+  ]
+}

@@ -7,10 +7,10 @@ description: "One map of every file that governs how this repo is worked on — 
 status: accepted
 date: 2026-09-14
 feature: the governance map — which file governs what, who reads it, and what enforces it
-owns: [tests/test_record_paths_resolve.py@02158f28f2e2, tests/test_work_queue_rules_have_one_home.py@be2e38b86b0d]
+owns: [tests/test_record_paths_resolve.py@eb8627b7c337, tests/test_work_queue_rules_have_one_home.py@be2e38b86b0d]
 laws: [L0]
 timestamp: 2026-09-14T00:00:00Z
-content_sha: 68244360a1dfe6f9b8c189c961c8ad7008cfae5c25eb366dfb19b34e8d5b6132
+content_sha: 6fd9c5845a613dedf8a16c20f22237c1733ad44d307cb64dc86c4cc0e87569e4
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -121,8 +121,8 @@ still listed `DOGFOOD.md`, which no longer exists, and named neither
    | file | governs | audience | enforced by | update trigger |
    |---|---|---|---|---|
    | [`CLAUDE.md`](../CLAUDE.md) | the agent contract — triage, scope, lifecycle, layout, the generated law block | **agent** (read first, every session) | [`tests/test_claude_md_laws.py`](../tests/test_claude_md_laws.py) holds the generated block byte-equal to [SR-LAWS](0001_LAWS.md); the rest is convention | any rule changes |
-   | [`AGENTS.md`](../AGENTS.md) | how any agent runs fux here — the rung list, the vocabulary-gap rule, search before grep | **agent**, every vendor surface | the agent-surface set under [SR-AGENT-SURFACES](0155_agent-surfaces.md) | the surfaces or the run instructions change |
-   | [`README.md`](../README.md) | what fux is, for a reader outside the process | **human** | none | status, guarantees or architecture change |
+   | [`AGENTS.md`](../AGENTS.md) | how any agent runs foxx here — the rung list, the vocabulary-gap rule, search before grep | **agent**, every vendor surface | the agent-surface set under [SR-AGENT-SURFACES](0155_agent-surfaces.md) | the surfaces or the run instructions change |
+   | [`README.md`](../README.md) | what foxx is, for a reader outside the process | **human** | none | status, guarantees or architecture change |
    | [`CHANGELOG.md`](../CHANGELOG.md) | release history | **human** | convention; link-exempt by [SR-WORK-DOCS](0059_WORK-docs.md) decision 12 | every released change |
 
 4. **`work/` — the live session-memory layer.**
@@ -145,7 +145,7 @@ still listed `DOGFOOD.md`, which no longer exists, and named neither
    | [`regression/`](../work/regression/README.md) | measured evidence other docs cite | both | [`test_regression_runs.py`](../tests/test_regression_runs.py) | every measurement run |
    | [`setup/`](../work/setup/README.md) | how the three siblings are stood up; their jobs are [SR-WORK-ENVIRONMENTS](0052_WORK-environments.md)'s | human | [`test_setup_docs.py`](../tests/test_setup_docs.py) · [`test_work_environments.py`](../tests/test_work_environments.py) | any sibling changes |
    | [`golden/`](../work/golden/README.md) | the sealed benchmark's test data | agent | [`.claude/hooks/guard-golden-answer.sh`](../.claude/hooks/guard-golden-answer.sh) · [`test_golden_schema.py`](../tests/test_golden_schema.py) | the key's authors change it, never a session |
-   | [`docs/paper/`](../docs/paper/the-fux-index-paper.md) | architecture of record and its falsifiable predictions | both | [`test_prediction_register.py`](../tests/test_prediction_register.py) | architecture changes, or a prediction is measured |
+   | [`docs/paper/`](../docs/paper/the-foxx-index-paper.md) | architecture of record and its falsifiable predictions | both | [`test_prediction_register.py`](../tests/test_prediction_register.py) | architecture changes, or a prediction is measured |
    | `architecture-*.svg` | visual architecture; `docs/architecture-*.png` are rendered from them | human | none | the plane, verb, reader or record shape one draws changes |
 
 5. **`docs/` + `records/` — what the project is.**
@@ -284,5 +284,5 @@ evidence.*
 
 - [`CLAUDE.md`](../CLAUDE.md) · [`AGENTS.md`](../AGENTS.md) · [`README.md`](../README.md) · [`CHANGELOG.md`](../CHANGELOG.md)
 - [`work/OPEN-WORK.md`](../work/OPEN-WORK.md) · [`work/BACKLOG.md`](../work/BACKLOG.md) · [`work/BLOCKED.json`](../work/BLOCKED.json) · [`work/INTERVIEW.md`](../work/INTERVIEW.md) · [`work/IMPLEMENTATION.md`](../work/IMPLEMENTATION.md) · [`work/WORKLOG.md`](../work/WORKLOG.md) · [`work/LESSONS.md`](../work/LESSONS.md) · [`work/NOW.md`](../work/NOW.md) · [`work/MACHINE.md`](../work/MACHINE.md) · [`work/DOC-REGISTRY.md`](0067_WORK-registry.md)
-- [`work/compare/README.md`](../work/compare/README.md) · [`work/proposals/README.md`](../work/proposals/README.md) · [`work/regression/README.md`](../work/regression/README.md) · [`work/setup/README.md`](../work/setup/README.md) · [`work/golden/README.md`](../work/golden/README.md) · [`docs/paper/the-fux-index-paper.md`](../docs/paper/the-fux-index-paper.md)
+- [`work/compare/README.md`](../work/compare/README.md) · [`work/proposals/README.md`](../work/proposals/README.md) · [`work/regression/README.md`](../work/regression/README.md) · [`work/setup/README.md`](../work/setup/README.md) · [`work/golden/README.md`](../work/golden/README.md) · [`docs/paper/the-foxx-index-paper.md`](../docs/paper/the-foxx-index-paper.md)
 - [`docs/index.md`](../docs/index.md) · [`docs/GLOSSARY.md`](../docs/GLOSSARY.md)

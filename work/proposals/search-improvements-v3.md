@@ -94,7 +94,7 @@ the gain on the target questions **and** zero new misses elsewhere.
 | # | unit tests prove | measured on | keep if | remove if (and what is removed) |
 |---|---|---|---|---|
 | 1 anchor text | the field is populated only from `ref` edges; determinism (same edges → same field bytes) | golden questions answerable only via linker wording | recall@k gain clears the floor, no new misses | fails → the field stays indexed at weight 0 (no index change on removal), the record says so |
-| 2 corpus-mined expansion | the mined table is deterministic and contains only patterns the record names; the refusal still holds | acronym / house-term questions | same | fails → the table is not consulted; the miner stays as a `fux inspect` lens (it is useful as a report) |
+| 2 corpus-mined expansion | the mined table is deterministic and contains only patterns the record names; the refusal still holds | acronym / house-term questions | same | fails → the table is not consulted; the miner stays as a `foxx inspect` lens (it is useful as a report) |
 | 3 identifier field | ids survive the analyzer byte-exact; a stemmed collision test | id-queries | recall@1 on id-queries clears the floor | fails → removed outright (a field nobody hits costs postings) |
 | 4 RM3 | the expansion is a pure function of the top-k; weight 0 is byte-identical to today | under-specified questions | gain clears the floor **and drift bound holds**: no answerable question loses its top-1 | any drift → removed; RM3 stays reachable only as an agent's manual `--expand` |
 | 5 supersession | the `supersedes` edge demotes exactly its target; no effect without the edge | superseded/successor pairs | the successor wins on ≥ the registered fraction; no demotion of a live doc | fails → the demotion weight is 0 (edge still indexed for `graph`) |
@@ -132,6 +132,6 @@ comparison that changed two things cannot attribute the delta.
 - Carbonell & Goldstein — MMR, SIGIR 1998 (#7).
 - Jardine & van Rijsbergen — the cluster hypothesis, 1971 (#7).
 - Kamps et al. — element/section retrieval at INEX (#10).
-- Live code: [`src/fux/query/expand.py`](../../src/fux/query/expand.py),
-  [`src/fux/text/analyzer.py`](../../src/fux/text/analyzer.py),
-  [`src/fux/graph/`](../../src/fux/graph/).
+- Live code: [`src/foxx/query/expand.py`](../../src/foxx/query/expand.py),
+  [`src/foxx/text/analyzer.py`](../../src/foxx/text/analyzer.py),
+  [`src/foxx/graph/`](../../src/foxx/graph/).

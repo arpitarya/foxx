@@ -4,8 +4,8 @@ W-199 D3 (Arpit, 2026-09-20). [SR-FETCHER](../../records/0117_fetcher.md)
 decision 16.
 
 🔴 **The property most worth holding is a NEGATIVE one**: resolving a route must
-never import a fetcher. `fux doctor` is offline by contract and
-`fux ingest --check` promises it opens no socket — a fetcher is free to open a
+never import a fetcher. `foxx doctor` is offline by contract and
+`foxx ingest --check` promises it opens no socket — a fetcher is free to open a
 session at module level, so an import on this path is L5 lost exactly where
 nobody would look. It is read with `ast`, and
 `test_resolving_never_imports_a_fetcher` is the gate.
@@ -15,8 +15,8 @@ from __future__ import annotations
 
 import pytest
 
-from fux.errors import FuxError
-from fux.acquire import routes
+from foxx.errors import FoxxError
+from foxx.acquire import routes
 from l12_fixtures import write_config, write_urls
 
 
@@ -59,13 +59,13 @@ def test_a_regex_is_anchored_at_LOAD_not_at_match():
 
 @pytest.mark.parametrize("bad", ["", "HTTP://x", "example.com/path", "*example.com", "re:("])
 def test_a_pattern_that_is_neither_shape_is_a_named_error(bad):
-    with pytest.raises(FuxError):
+    with pytest.raises(FoxxError):
         _table({bad: "cdp"})
 
 
 def test_a_route_value_must_be_a_module_stem():
-    for value in ("cdp.py", ".fux/fetchers/cdp.py", "", 7):
-        with pytest.raises(FuxError, match="module stem|module name"):
+    for value in ("cdp.py", ".foxx/fetchers/cdp.py", "", 7):
+        with pytest.raises(FoxxError, match="module stem|module name"):
             _table({"example.com": value})
 
 
@@ -91,18 +91,18 @@ def test_a_regex_never_competes_on_specificity_it_COLLIDES():
     the error names both patterns.
     """
     table = _table({"example.com": "http", r"re:^example\.com$": "cdp"})
-    with pytest.raises(FuxError, match="matches 2 routes"):
+    with pytest.raises(FoxxError, match="matches 2 routes"):
         routes.resolve("example.com", table, where="t")
 
 
 def test_two_regexes_matching_one_host_are_refused_too():
     table = _table({"re:.*[.]example[.]com": "http", r"re:^a\..*$": "cdp"})
-    with pytest.raises(FuxError, match="matches 2 routes"):
+    with pytest.raises(FoxxError, match="matches 2 routes"):
         routes.resolve("a.example.com", table, where="t")
 
 
 def test_nothing_matching_is_None_and_never_a_default():
-    """🔴 There is no default layer (W-199 D2). `None` means *fux cannot
+    """🔴 There is no default layer (W-199 D2). `None` means *foxx cannot
     retrieve this URL*, and the caller refuses rather than falling back."""
     assert routes.resolve("nowhere.test", _table({"example.com": "http"}), where="t") is None
     assert routes.resolve("anything.test", _table({}), where="t") is None
@@ -135,7 +135,7 @@ def test_a_url_with_no_port_never_matches_a_host_port_pattern():
 # --- the claim reader, and the import it must never do -----------------------
 
 def _fetcher(tmp_path, name, body):
-    d = tmp_path / ".fux" / "fetchers"
+    d = tmp_path / ".foxx" / "fetchers"
     d.mkdir(parents=True, exist_ok=True)
     (d / name).write_text(body, encoding="utf-8")
     return d
@@ -179,17 +179,17 @@ def test_resolving_never_imports_a_fetcher(tmp_path, monkeypatch):
     'ROUTES = dict(a="cdp")\n',
 ])
 def test_a_malformed_claim_is_a_HARD_ERROR_naming_the_file(tmp_path, body):
-    """⚠ Not a skip. A claim fux silently could not read is a routing rule its
+    """⚠ Not a skip. A claim foxx silently could not read is a routing rule its
     author believes is in force — the same defect an ignored config key is."""
     d = _fetcher(tmp_path, "bad.py", body)
-    with pytest.raises(FuxError, match="bad.py"):
+    with pytest.raises(FoxxError, match="bad.py"):
         routes.claims(d)
 
 
 def test_two_fetchers_claiming_one_pattern_is_refused(tmp_path):
     d = _fetcher(tmp_path, "a.py", 'ROUTES = {"x.test": "a"}\n')
     (d / "b.py").write_text('ROUTES = {"x.test": "b"}\n', encoding="utf-8")
-    with pytest.raises(FuxError, match="two fetchers claim"):
+    with pytest.raises(FoxxError, match="two fetchers claim"):
         routes.claims(d)
 
 
@@ -215,8 +215,8 @@ def test_the_answer_path_resolves_through_resolve_urls_and_nothing_else(monkeypa
     answer plane is how the two come apart, so this asserts the answer plane
     goes through the one function rather than re-deriving a path.
     """
-    from fux.acquire import urlsrc
-    from fux.query import refer_answer
+    from foxx.acquire import urlsrc
+    from foxx.query import refer_answer
 
     seen = []
     real = urlsrc.resolve_urls
@@ -227,12 +227,12 @@ def test_the_answer_path_resolves_through_resolve_urls_and_nothing_else(monkeypa
 
     monkeypatch.setattr(urlsrc, "resolve_urls", _spy)
 
-    (tmp_path / "fux.toml").write_text("[sources]\n[sources.url]\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[sources]\n[sources.url]\n", encoding="utf-8")
     write_config(tmp_path)  # every other key from the template (SR-LAW-12)
-    fetchers = tmp_path / ".fux" / "fetchers"
+    fetchers = tmp_path / ".foxx" / "fetchers"
     fetchers.mkdir(parents=True)
     (fetchers / "http.py").write_text('def fetch(url):\n    return "# T\\n\\nbody\\n"\n', encoding="utf-8")
-    src = tmp_path / ".fux" / "sources"
+    src = tmp_path / ".foxx" / "sources"
     src.mkdir(parents=True, exist_ok=True)
     write_urls(tmp_path, "https://x.test/a fetch=http decoder=prose\n")
 
@@ -250,11 +250,11 @@ def test_fetcher_for_joins_the_declared_directory_and_nothing_else():
 
     It used to be the parent of `[sources.url] fetcher`, so a consumer could
     relocate every fetcher with one key. That key is deleted and the directory
-    is SR-DOTFUX's declared `.fux/fetchers/` — which is where it always pointed
+    is SR-DOTFOXX's declared `.foxx/fetchers/` — which is where it always pointed
     in practice, and the loss is stated in `config.FETCHERS_DIR`'s docstring
     rather than left to be discovered.
     """
-    from fux.config import FETCHERS_DIR
-    from fux.acquire.urlsrc import fetcher_for
+    from foxx.config import FETCHERS_DIR
+    from foxx.acquire.urlsrc import fetcher_for
 
     assert fetcher_for("cdp") == f"{FETCHERS_DIR}/cdp.py"

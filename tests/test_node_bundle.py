@@ -1,6 +1,6 @@
 """The Node reader's bundle — one artefact, and it must ANSWER like its sources.
 
-`fux.store.nodebundle` is what makes [L10](../records/0012_LAW-10-bundled-output.md)
+`foxx.store.nodebundle` is what makes [L10](../records/0012_LAW-10-bundled-output.md)
 possible: a consumer gets one generated `.mjs`, never `node/src/**`. Two things
 have to hold, and they are different claims:
 
@@ -28,8 +28,8 @@ from pathlib import Path
 
 import pytest
 
-from fux.errors import FuxError
-from fux.store import nodebundle
+from foxx.errors import FoxxError
+from foxx.store import nodebundle
 from l12_fixtures import write_config
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -60,12 +60,12 @@ def test_the_bundle_is_byte_identical_across_builds():
 
 def test_the_payload_is_the_bundle_and_its_sidecars_only():
     names = [rel for rel, _ in nodebundle.bundle_files(NODE)]
-    assert names == sorted(["fux.mjs", "package.json", "mcp-tools.json", "README.md"])
+    assert names == sorted(["foxx.mjs", "package.json", "mcp-tools.json", "README.md"])
 
 
 def test_no_module_path_survives_in_the_bundle(built: Path):
     """The point of the exercise: nothing imports a relative file any more."""
-    text = (built / "fux.mjs").read_text(encoding="utf-8")
+    text = (built / "foxx.mjs").read_text(encoding="utf-8")
     assert re.search(r'^import .*from "\./', text, re.M) is None
     assert re.search(r'^import .*from "\.\./', text, re.M) is None
     # Every surviving import is a Node builtin, and they are all at the top.
@@ -77,7 +77,7 @@ def test_no_module_path_survives_in_the_bundle(built: Path):
 
 def test_the_shebang_is_line_one_and_appears_once(built: Path):
     """`bin` points at this file, so a `#!` anywhere else is a syntax error."""
-    text = (built / "fux.mjs").read_text(encoding="utf-8")
+    text = (built / "foxx.mjs").read_text(encoding="utf-8")
     assert text.startswith("#!/usr/bin/env node\n")
     assert text.count("#!/usr/bin/env node") == 1
 
@@ -88,7 +88,7 @@ def test_every_module_of_the_reader_is_in_the_bundle(built: Path):
     Counted from the tree rather than from a list: a new module must appear in
     the bundle without anybody remembering to add it here.
     """
-    text = (built / "fux.mjs").read_text(encoding="utf-8")
+    text = (built / "foxx.mjs").read_text(encoding="utf-8")
     reachable = {rel for rel in _reachable()}
     for rel in reachable:
         assert f"// ── {rel} " in text, f"{rel} is missing from the bundle"
@@ -116,7 +116,7 @@ def _reachable() -> set[str]:
 
 
 def test_the_library_surface_is_exported(built: Path):
-    text = (built / "fux.mjs").read_text(encoding="utf-8")
+    text = (built / "foxx.mjs").read_text(encoding="utf-8")
     assert re.search(r"^export \{ open, Index \};$", text, re.M)
 
 
@@ -137,7 +137,7 @@ def _tree(tmp_path: Path, entry: str, **extra: str) -> Path:
     (node / "package.json").write_text('{"version": "9.9.9"}', encoding="utf-8")
     (node / "mcp-tools.json").write_text('{"tools": []}', encoding="utf-8")
     (node / "README.md").write_text("# x\n", encoding="utf-8")
-    (node / "fux.mjs").write_text(entry, encoding="utf-8")
+    (node / "foxx.mjs").write_text(entry, encoding="utf-8")
     for name, text in extra.items():
         (node / "src" / f"{name}.mjs").write_text(text, encoding="utf-8")
     return node
@@ -160,7 +160,7 @@ def test_an_unsupported_form_raises_rather_than_being_dropped(tmp_path, entry, e
     path at all.
     """
     node = _tree(tmp_path, entry, a="export const a = 1;\n")
-    with pytest.raises(FuxError) as exc:
+    with pytest.raises(FoxxError) as exc:
         nodebundle.bundle(node)
     assert expect in str(exc.value)
 
@@ -173,14 +173,14 @@ def test_an_import_cycle_raises(tmp_path):
         a='import { b } from "./b.mjs";\nexport const a = b;\n',
         b='import { a } from "./a.mjs";\nexport const b = a;\n',
     )
-    with pytest.raises(FuxError) as exc:
+    with pytest.raises(FoxxError) as exc:
         nodebundle.bundle(node)
     assert "import cycle" in str(exc.value)
 
 
 def test_a_missing_module_raises(tmp_path):
     node = _tree(tmp_path, 'import { a } from "./src/gone.mjs";\n')
-    with pytest.raises(FuxError) as exc:
+    with pytest.raises(FoxxError) as exc:
         nodebundle.bundle(node)
     assert "imported but absent" in str(exc.value)
 
@@ -193,7 +193,7 @@ def test_a_builtin_name_bound_two_ways_raises(tmp_path):
         'import { a } from "./src/a.mjs";\nimport { join } from "node:path";\nconsole.log(a, join);\n',
         a='import { readFileSync as join } from "node:fs";\nexport const a = join;\n',
     )
-    with pytest.raises(FuxError) as exc:
+    with pytest.raises(FoxxError) as exc:
         nodebundle.bundle(node)
     assert "bind `join` differently" in str(exc.value)
 
@@ -204,10 +204,10 @@ def test_a_builtin_name_bound_two_ways_raises(tmp_path):
 
 def _repo_with_an_index(tmp_path: Path) -> Path:
     """A minimal repo both readers can read: an index and the PII gate."""
-    from fux.store import TF_FIELDS, term_hash, write_index
+    from foxx.store import TF_FIELDS, term_hash, write_index
 
     (tmp_path / ".git").mkdir(exist_ok=True)
-    (tmp_path / ".fux" / "config").mkdir(parents=True, exist_ok=True)
+    (tmp_path / ".foxx" / "config").mkdir(parents=True, exist_ok=True)
     (config_file(tmp_path, "pii")).write_text("", encoding="utf-8")
     write_config(tmp_path)
     docs = tmp_path / "docs"
@@ -262,8 +262,8 @@ def test_the_bundle_answers_exactly_what_the_module_tree_answers(tmp_path, built
     """
     _needs_node()
     root = _repo_with_an_index(tmp_path)
-    tree_code, tree_out = _run(NODE / "fux.mjs", root, argv)
-    bundle_code, bundle_out = _run(built / "fux.mjs", root, argv)
+    tree_code, tree_out = _run(NODE / "foxx.mjs", root, argv)
+    bundle_code, bundle_out = _run(built / "foxx.mjs", root, argv)
     assert (tree_code, tree_out) == (bundle_code, bundle_out)
 
 
@@ -275,7 +275,7 @@ def test_importing_the_bundle_does_not_run_the_cli(tmp_path, built):
     script = (
         # A file URL, not a path: `import("C:\\...")` is
         # ERR_UNSUPPORTED_ESM_URL_SCHEME on Windows.
-        f"const m = await import({json.dumps((built / 'fux.mjs').as_uri())});\n"
+        f"const m = await import({json.dumps((built / 'foxx.mjs').as_uri())});\n"
         "if (process.exitCode !== undefined) { console.log('RAN'); }\n"
         f"const ix = await m.open({json.dumps(str(root))});\n"
         "const r = await ix.find('rollback', { top: 2 });\n"
@@ -293,7 +293,7 @@ def test_importing_the_bundle_does_not_run_the_cli(tmp_path, built):
 def test_the_bundle_finds_its_own_tool_descriptions(tmp_path, built):
     """`mcp-tools.json` sits BESIDE the bundle and two directories up from the
     module — one source file, so the path is resolved rather than constant.
-    Wrong here, `fux mcp` throws ENOENT on a consumer's machine only."""
+    Wrong here, `foxx mcp` throws ENOENT on a consumer's machine only."""
     _needs_node()
     root = _repo_with_an_index(tmp_path)
     calls = (
@@ -303,13 +303,13 @@ def test_the_bundle_finds_its_own_tool_descriptions(tmp_path, built):
         + "\n"
     )
     proc = subprocess.run(
-        ["node", str(built / "fux.mjs"), "mcp"],
+        ["node", str(built / "foxx.mjs"), "mcp"],
         input=calls, capture_output=True, text=True, encoding="utf-8", cwd=root,
     )
     assert proc.returncode == 0, proc.stderr
     listed = json.loads(proc.stdout.splitlines()[1])
     assert [t["name"] for t in listed["result"]["tools"]] == [
-        "fux_search", "fux_passage", "fux_related"
+        "foxx_search", "foxx_passage", "foxx_related"
     ]
 
 
@@ -321,11 +321,11 @@ def test_the_bundle_and_the_tree_agree_on_the_mcp_surface(tmp_path, built):
             {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}},
             {"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}},
             {"jsonrpc": "2.0", "id": 3, "method": "tools/call",
-             "params": {"name": "fux_search", "arguments": {"query": "rollback", "k": 3}}},
+             "params": {"name": "foxx_search", "arguments": {"query": "rollback", "k": 3}}},
         ]
     ) + "\n"
     out = []
-    for entry in (NODE / "fux.mjs", built / "fux.mjs"):
+    for entry in (NODE / "foxx.mjs", built / "foxx.mjs"):
         proc = subprocess.run(
             ["node", str(entry), "mcp"], input=calls,
             capture_output=True, text=True, encoding="utf-8", cwd=root,
@@ -339,6 +339,6 @@ def test_the_bundle_compiles(built: Path):
     """Cheap, and it fails first when the bundler emits something malformed."""
     _needs_node()
     proc = subprocess.run(
-        ["node", "--check", str(built / "fux.mjs")], capture_output=True, text=True, encoding="utf-8"
+        ["node", "--check", str(built / "foxx.mjs")], capture_output=True, text=True, encoding="utf-8"
     )
     assert proc.returncode == 0, proc.stderr

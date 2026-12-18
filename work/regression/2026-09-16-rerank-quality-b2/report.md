@@ -19,7 +19,7 @@ the arm ran.
 **Reproduce:**
 
 ```bash
-git archive HEAD | tar -x -C /tmp/lab            # a scratch copy; the arm writes .fux/tune.toml
+git archive HEAD | tar -x -C /tmp/lab            # a scratch copy; the arm writes .foxx/tune.toml
 .venv/bin/python tools/quality-controls/rerank_partb.py \
   --tree /tmp/lab \
   --contests work/regression/2026-09-15-rerank-quality/evidence/contests-screened.jsonl \
@@ -28,7 +28,7 @@ git archive HEAD | tar -x -C /tmp/lab            # a scratch copy; the arm write
 
 ## The arms
 
-One version of fux, two configurations, interleaved per contest:
+One version of foxx, two configurations, interleaved per contest:
 
 | arm | `[ranking] rerank_weight` |
 |---|---|
@@ -105,7 +105,7 @@ the first one.
 |---|---|
 | the contest generator and set | this project's sessions, from this repository's citations |
 | the pre-registration and the harness repair | this session, before the arm ran |
-| the corpus | **fux's own tree** |
+| the corpus | **foxx's own tree** |
 
 **`informed`.** [SR-RS](../../../records/0133_predictions.md) decisions 11–19a —
 an informed run is **reclassified, not banned**: filed, cited, and never compared

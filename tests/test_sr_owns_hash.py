@@ -4,7 +4,7 @@
 hash so that we can track if something changed — it should be updated in the SR
 if there is a design/functional change."*
 
-`owns: [src/fux/query/rank.py@d95543ea8d13]`. A reader can now compare a record
+`owns: [src/foxx/query/rank.py@d95543ea8d13]`. A reader can now compare a record
 against the code it claims without opening either.
 
 ## Why this is stronger than the freshness gate, and where it stops
@@ -53,7 +53,7 @@ SCRIPT = ROOT / "scripts" / "sr-owns.py"
 
 
 def _mod():
-    spec = importlib.util.spec_from_file_location("fux_sr_owns", SCRIPT)
+    spec = importlib.util.spec_from_file_location("foxx_sr_owns", SCRIPT)
     assert spec and spec.loader
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -109,13 +109,13 @@ def test_a_directory_hash_moves_when_a_file_under_it_changes(owns, tmp_path) -> 
     """The property a directory claim rests on, checked rather than assumed."""
     import hashlib
 
-    d = ROOT / "src" / "fux" / "query"
+    d = ROOT / "src" / "foxx" / "query"
     assert d.is_dir(), "expected a directory component to test against"
-    before = owns.component_digest("src/fux/query")
+    before = owns.component_digest("src/foxx/query")
     assert before and len(before) == 12
     # a pure function of the bytes: same input, same digest
-    assert owns.component_digest("src/fux/query") == before
-    assert owns.component_digest("src/fux/does-not-exist") is None
+    assert owns.component_digest("src/foxx/query") == before
+    assert owns.component_digest("src/foxx/does-not-exist") is None
     assert hashlib.sha256(b"").hexdigest()[:12] != before
 
 

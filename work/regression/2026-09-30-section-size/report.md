@@ -17,25 +17,25 @@ describe **in memory**, encodes them with the engine's canonical encoder and
 counts bytes. No question, key or score is involved, so this run has no per-query rows, and
 it is not a paired run: nothing is compared, so there is no headroom to report. The bar was frozen first: [PRE-REGISTRATION.md](PRE-REGISTRATION.md).
 
-- **Corpus:** `~/my_programs/fux-lab/corpora/golden/` (generation 3), all eight
-  rungs, read only. Their committed index is `fux.index.v5` / analyzer `v3`,
+- **Corpus:** `~/my_programs/foxx-lab/corpora/golden/` (generation 3), all eight
+  rungs, read only. Their committed index is `foxx.index.v5` / analyzer `v3`,
   the format this engine writes.
 - **Engine:** this worktree, based on `ee00d0cd`, Python 3.14.3.
 - **Machine:** macOS, load average 2.28 at start, 22.8 s for all eight rungs.
   Nothing here is timed, so machine load does not affect any number.
-- ⚠ **One declared deviation.** The rungs' `.fux/formats.toml` predates the
+- ⚠ **One declared deviation.** The rungs' `.foxx/formats.toml` predates the
   W-225 `[limits]` keys, and the engine refuses to default a missing key (L12).
   The tool fills in the packaged template's values **in memory**, for missing
-  keys only. That is what `fux doctor --fix` would write. No fux-lab file was
+  keys only. That is what `foxx doctor --fix` would write. No foxx-lab file was
   written.
-- The rungs carry no `.fux/identifiers.toml`, so terms are analysed with no
+- The rungs carry no `.foxx/identifiers.toml`, so terms are analysed with no
   identifier families. Their index was written the same way.
 
 ## Reproduce
 
 ```bash
 .venv/bin/python tools/section-size/measure.py \
-    --ladder ~/my_programs/fux-lab/corpora/golden \
+    --ladder ~/my_programs/foxx-lab/corpora/golden \
     --out work/regression/2026-09-30-section-size/evidence/sizes.json
 ```
 

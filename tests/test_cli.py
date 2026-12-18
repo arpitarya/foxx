@@ -8,8 +8,8 @@ from pathlib import Path
 
 import pytest
 
-from fux import __version__
-from fux.cli import build_parser, main
+from foxx import __version__
+from foxx.cli import build_parser, main
 from l12_fixtures import write_config
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,7 +19,7 @@ def test_version_flag(capsys):
     with pytest.raises(SystemExit) as exc:
         main(["--version"])
     assert exc.value.code == 0
-    assert capsys.readouterr().out.strip() == f"fux {__version__}"
+    assert capsys.readouterr().out.strip() == f"foxx {__version__}"
 
 
 def test_no_command_prints_help_and_exits_1(capsys):
@@ -28,11 +28,11 @@ def test_no_command_prints_help_and_exits_1(capsys):
 
 
 def test_module_invocation_spellings_agree():
-    """`python -m fux` and `python -m fux.cli` are ONE implementation.
+    """`python -m foxx` and `python -m foxx.cli` are ONE implementation.
 
     The ladder's last rung (SR-AGENT-POLICY) exists so a repo with an
     inactive `.venv` still resolves to *the engine is here* rather than
-    `command not found`. `fux.cli` always worked; `fux` is the spelling a
+    `command not found`. `foxx.cli` always worked; `foxx` is the spelling a
     human actually types, and Arpit ruled it supported (2026-08-27, W-82
     §3.6 fork B).
 
@@ -48,10 +48,10 @@ def test_module_invocation_spellings_agree():
             text=True,
             encoding="utf-8",
         )
-        for target in ("fux", "fux.cli")
+        for target in ("foxx", "foxx.cli")
     ]
     assert runs[0].returncode == runs[1].returncode == 0
-    assert runs[0].stdout == runs[1].stdout == f"fux {__version__}\n"
+    assert runs[0].stdout == runs[1].stdout == f"foxx {__version__}\n"
 
 
 def test_parser_has_the_verb_surface():
@@ -67,7 +67,7 @@ def test_parser_has_the_verb_surface():
 
     Seven groups: W-76 Phase 5 added **agent `mcp`**, Phase 8 added
     **enrichment `enrich`** — which plans and validates the text an agent skill
-    generates, and has **no `--model` flag**, because fux never calls one.
+    generates, and has **no `--model` flag**, because foxx never calls one.
 
     Phase 5's `mcp` — the index served to
     coding agents over stdio JSON-RPC ([SR-MCP](../records/0136_mcp.md)). A
@@ -77,7 +77,7 @@ def test_parser_has_the_verb_surface():
     SR-TUNE added **`tune`**, which prints the tunables file and exits. A verb
     rather than `setup --print-tune` because it answers a question on its own —
     *what can I change?* — and it is the one verb that touches neither the repo
-    nor the network, so it works before `fux setup` has ever run.
+    nor the network, so it works before `foxx setup` has ever run.
 
     SR-OUTPUT added **`output`**, the exact twin of `tune` one boundary
     further in: `tune` prints what changes WHICH documents come back, `output`
@@ -91,10 +91,10 @@ def test_parser_has_the_verb_surface():
     adding one costs a line here and a line in SR-CLI rather than a redesign.
 
     **`url` is gone, not deprecated** (W-63). It was four days old, pre-1.0,
-    and its whole surface is `fux add <URL>` / `fux remove <URL>`.
+    and its whole surface is `foxx add <URL>` / `foxx remove <URL>`.
 
     🔴 **`update` is gone too, and so is the hidden `--refresh-urls` alias**
-    (W-177, Arpit 2026-09-15). `fux ingest` absorbed the whole verb — the first
+    (W-177, Arpit 2026-09-15). `foxx ingest` absorbed the whole verb — the first
     ingest and every re-ingest, dirs and URLs alike — so the alias now names
     the default behaviour of the flag's own verb, which is worse than no alias
     at all. **No deprecation shim:** W-63 kept `--refresh-urls` because it was
@@ -123,7 +123,7 @@ def test_parser_has_the_verb_surface():
         "tune",
         # W-82 ruling 10 (Arpit, 2026-08-27). A verb like `mcp`, for the same
         # reason: a long-running process, not a query. `start`/`stop`/`status`
-        # are a positional ARGUMENT, not a subparser — `fux daemon start` must
+        # are a positional ARGUMENT, not a subparser — `foxx daemon start` must
         # not become the first subcommand tree on this surface.
         "daemon",
         # W-296. `init` is a positional action, not a subparser.
@@ -151,7 +151,7 @@ def test_parser_has_the_verb_surface():
         # what a machine calls, and a second committed copy is what it refuses.
         "register",
         # SR-PKG-INDEX (W-302). A verb, not a flag on `ingest`: it runs after
-        # one, reads the committed index, and writes OUTSIDE `.fux/` -- the
+        # one, reads the committed index, and writes OUTSIDE `.foxx/` -- the
         # package author's publish path, read-only on the repository.
         "pack",
         # SR-IDENTIFIERS (W-233, F1). A verb rather than a flag on `inspect`,
@@ -220,10 +220,10 @@ def test_no_verb_grows_a_subcommand_tree():
     (command,) = [a for a in parser._subparsers._group_actions if a.dest == "command"]
     for name, sub in command.choices.items():
         nested = [a for a in sub._subparsers._group_actions] if sub._subparsers else []
-        assert not nested, f"`fux {name}` grew a subcommand tree"
+        assert not nested, f"`foxx {name}` grew a subcommand tree"
 
 
-# -- SR-PII decision 17: no .fux/config/pii.toml, no command -----------------------
+# -- SR-PII decision 17: no .foxx/config/pii.toml, no command -----------------------
 
 
 def _verbs():
@@ -240,8 +240,8 @@ def test_every_verb_is_gated_except_the_named_exemptions(tmp_path, monkeypatch):
     A verb added later is gated by default; exempting one means changing the
     record's table and this set together.
     """
-    from fux.cli import PII_EXEMPT, _require_pii_rules
-    from fux.errors import FuxError
+    from foxx.cli import PII_EXEMPT, _require_pii_rules
+    from foxx.errors import FoxxError
 
     assert PII_EXEMPT == {"setup", "tune", "output", "doctor"}
     assert PII_EXEMPT <= set(_verbs())
@@ -251,7 +251,7 @@ def test_every_verb_is_gated_except_the_named_exemptions(tmp_path, monkeypatch):
         if verb in PII_EXEMPT:
             _require_pii_rules(verb)
         else:
-            with pytest.raises(FuxError, match="pii.toml is missing"):
+            with pytest.raises(FoxxError, match="pii.toml is missing"):
                 _require_pii_rules(verb)
 
 
@@ -259,15 +259,15 @@ def test_the_gate_checks_the_same_file_pii_loads(tmp_path):
     """Every hand-spelled copy of the path, against the one that loads it.
 
     ⚠ **Three copies now, not two.** `cli.py` and `api.py` each spell
-    `.fux/config/pii.toml` inline so the gate costs a stat instead of importing
-    `fux.ingest` (~50 ms of decoders on a warm `fux.open`), and `node/fux.mjs`
+    `.foxx/config/pii.toml` inline so the gate costs a stat instead of importing
+    `foxx.ingest` (~50 ms of decoders on a warm `foxx.open`), and `node/foxx.mjs`
     spells it a third time for the same reason in a runtime that cannot import
     Python at all. The REFUSAL WORDING is not duplicated — it stays in `pii`,
     which is the part that would actually drift.
     """
-    from fux.api import _PII_RULES as api_rules
-    from fux.cli import _PII_RULES
-    from fux.acquire import pii
+    from foxx.api import _PII_RULES as api_rules
+    from foxx.cli import _PII_RULES
+    from foxx.acquire import pii
 
     assert tmp_path.joinpath(*_PII_RULES) == pii.rules_path(tmp_path)
     assert api_rules == _PII_RULES
@@ -278,14 +278,14 @@ def test_the_node_reader_gates_on_the_same_file(tmp_path):
 
     A reader that answers where the CLI refuses is a divergence in the
     PRODUCT, not merely in the code — the gate exists so that a redacted index
-    is the only index anything reads. `fux.mjs` is read as text rather than
+    is the only index anything reads. `foxx.mjs` is read as text rather than
     run, so this costs nothing and still fails if the path is edited there.
     """
-    from fux.acquire import pii
+    from foxx.acquire import pii
 
-    source = (ROOT / "node" / "fux.mjs").read_text(encoding="utf-8")
+    source = (ROOT / "node" / "foxx.mjs").read_text(encoding="utf-8")
     assert 'const PII_RULES = fixed("files", "pii")' in source, (
-        "node/fux.mjs no longer spells the gate's path — a Node-only clone "
+        "node/foxx.mjs no longer spells the gate's path — a Node-only clone "
         "would answer where Python refuses (W-107 O1)"
     )
     assert pii.rules_path(tmp_path) == config_file(tmp_path, "pii")
@@ -296,12 +296,12 @@ def test_the_node_reader_gates_on_the_same_file(tmp_path):
     # built bytes anyway, because "aimed at the source while the consumer runs
     # something else" is exactly the class of defect SR-NODE-SEARCH decisions
     # 9-12 were all instances of.
-    from fux.store import nodebundle
+    from foxx.store import nodebundle
 
     bundled = nodebundle.bundle(ROOT / "node")
     assert 'const PII_RULES = fixed("files", "pii")' in bundled
     # ...and the address it resolves to travels inlined from constants.toml.
-    assert '.fux/config/pii.toml' in bundled
+    assert '.foxx/config/pii.toml' in bundled
 
 
 def test_a_gated_verb_stops_before_dispatch_with_exit_1(tmp_path, monkeypatch, capsys):
@@ -309,15 +309,15 @@ def test_a_gated_verb_stops_before_dispatch_with_exit_1(tmp_path, monkeypatch, c
     monkeypatch.chdir(tmp_path)
     assert main(["find", "anything"]) == 1
     err = capsys.readouterr().err
-    assert err.startswith("error: .fux/config/pii.toml is missing")
-    assert "fux setup" in err
+    assert err.startswith("error: .foxx/config/pii.toml is missing")
+    assert "foxx setup" in err
 
 
 def test_the_file_with_no_rules_opens_the_gate(tmp_path, monkeypatch):
-    from fux.cli import _require_pii_rules
+    from foxx.cli import _require_pii_rules
 
     (tmp_path / ".git").mkdir()
-    (tmp_path / ".fux" / "config").mkdir(parents=True, exist_ok=True)
+    (tmp_path / ".foxx" / "config").mkdir(parents=True, exist_ok=True)
     (config_file(tmp_path, "pii")).write_text("", encoding="utf-8")
     write_config(tmp_path)
     monkeypatch.chdir(tmp_path)
@@ -325,8 +325,8 @@ def test_the_file_with_no_rules_opens_the_gate(tmp_path, monkeypatch):
 
 
 def test_the_gate_does_not_fire_outside_any_root(tmp_path, monkeypatch):
-    from fux.cli import _require_pii_rules
-    from fux.config import find_root
+    from foxx.cli import _require_pii_rules
+    from foxx.config import find_root
 
     monkeypatch.chdir(tmp_path)
     if find_root() is not None:
@@ -334,15 +334,15 @@ def test_the_gate_does_not_fire_outside_any_root(tmp_path, monkeypatch):
     _require_pii_rules("find")
 
 
-def test_the_gate_does_not_import_fux_ingest_when_the_file_exists(tmp_path):
+def test_the_gate_does_not_import_foxx_ingest_when_the_file_exists(tmp_path):
     """~70 ms of decoder imports on every `ask` and `find` is the cost avoided."""
     (tmp_path / ".git").mkdir()
-    (tmp_path / ".fux" / "config").mkdir(parents=True, exist_ok=True)
+    (tmp_path / ".foxx" / "config").mkdir(parents=True, exist_ok=True)
     (config_file(tmp_path, "pii")).write_text("", encoding="utf-8")
     write_config(tmp_path)
     code = (
-        "import sys; from fux.cli import _require_pii_rules; "
-        "_require_pii_rules('find'); print('fux.ingest' in sys.modules)"
+        "import sys; from foxx.cli import _require_pii_rules; "
+        "_require_pii_rules('find'); print('foxx.ingest' in sys.modules)"
     )
     out = subprocess.run(
         [sys.executable, "-c", code], cwd=tmp_path, capture_output=True, text=True, encoding="utf-8", check=True
@@ -354,7 +354,7 @@ def test_the_gate_does_not_import_fux_ingest_when_the_file_exists(tmp_path):
 
 
 def test_hooks_installs_even_when_the_repo_renders_json(tmp_path, monkeypatch, capsys):
-    """🔴 `[cli.json] enabled = true` turned `fux hooks` into a status report.
+    """🔴 `[cli.json] enabled = true` turned `foxx hooks` into a status report.
 
     It selected report-instead-of-install from `args.json`, which the output
     config fills — so in a repo that renders JSON, the command whose whole job
@@ -363,10 +363,10 @@ def test_hooks_installs_even_when_the_repo_renders_json(tmp_path, monkeypatch, c
     """
     import subprocess
 
-    from fux.maintain import cmd_hooks
+    from foxx.maintain import cmd_hooks
 
     subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True, capture_output=True)
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
     monkeypatch.chdir(tmp_path)
 
     class Args:
@@ -384,13 +384,13 @@ def test_hooks_installs_even_when_the_repo_renders_json(tmp_path, monkeypatch, c
 
 
 def test_hooks_status_is_still_selected_by_the_typed_flag(tmp_path, monkeypatch, capsys):
-    """`fux hooks --json` keeps meaning *report*, for whoever scripted it."""
+    """`foxx hooks --json` keeps meaning *report*, for whoever scripted it."""
     import subprocess
 
-    from fux.maintain import cmd_hooks
+    from foxx.maintain import cmd_hooks
 
     subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True, capture_output=True)
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
     monkeypatch.chdir(tmp_path)
 
     class Args:
@@ -405,40 +405,40 @@ def test_hooks_status_is_still_selected_by_the_typed_flag(tmp_path, monkeypatch,
 
 
 def test_a_shard_with_conflict_markers_says_so(tmp_path):
-    """It reported *not a fux index shard, or the file is truncated* — a
+    """It reported *not a foxx index shard, or the file is truncated* — a
     sentence that sends a reader looking for corruption while the answer is an
     unresolved merge two commands away."""
-    from fux import store
-    from fux.errors import FuxError
+    from foxx import store
+    from foxx.errors import FoxxError
 
-    index = tmp_path / ".fux" / "index"
+    index = tmp_path / ".foxx" / "index"
     index.mkdir(parents=True)
     (index / "00.jsonl").write_text(
-        '{"_format":"fux.index.v3"}\n<<<<<<< ours\n{"id":"a"}\n=======\n{"id":"b"}\n>>>>>>> theirs\n',
+        '{"_format":"foxx.index.v3"}\n<<<<<<< ours\n{"id":"a"}\n=======\n{"id":"b"}\n>>>>>>> theirs\n',
         encoding="utf-8",
     )
-    with pytest.raises(FuxError, match="unresolved merge conflict markers"):
+    with pytest.raises(FoxxError, match="unresolved merge conflict markers"):
         store.read_index(tmp_path)
 
 
-def test_a_usage_error_exits_2_and_a_fux_error_exits_1(tmp_path, monkeypatch, capsys):
+def test_a_usage_error_exits_2_and_a_foxx_error_exits_1(tmp_path, monkeypatch, capsys):
     """SR-CLI decision 5, as amended 2026-09-16 (W-193).
 
-    **fux produces `0`, `1`, `130`. `argparse` produces `2`**, for a usage error
+    **foxx produces `0`, `1`, `130`. `argparse` produces `2`**, for a usage error
     raised before `cli.main`'s boundary exists — so decision 4's *"`main` is the
-    only boundary"* holds exactly: the one place fux renders an error never sees
+    only boundary"* holds exactly: the one place foxx renders an error never sees
     a `2`.
 
     🔴 **The old wording — *"`2` is reserved and not produced"* — was true of
-    `FuxError` and misleading about the process**, and W-177 turned that from a
-    latent wrong sentence into a real consequence: `fux update` shipped in 2.0.1,
+    `FoxxError` and misleading about the process**, and W-177 turned that from a
+    latent wrong sentence into a real consequence: `foxx update` shipped in 2.0.1,
     is in people's pipelines, and now returns a `2`. A job that reads anything
     non-`1` as *the runner broke* sees an outage where a verb was renamed.
 
     **Both halves are pinned**, because the contract is the pair and not either
     number alone.
     """
-    from fux.cli import main
+    from foxx.cli import main
 
     # argparse: an unknown verb never reaches the boundary.
     with pytest.raises(SystemExit) as exc:
@@ -452,35 +452,35 @@ def test_a_usage_error_exits_2_and_a_fux_error_exits_1(tmp_path, monkeypatch, ca
     assert exc.value.code == 2
     capsys.readouterr()  # drain, so the next assertion reads only its own output
 
-    # A FuxError reaches the boundary and renders there — exit 1, `error: …`.
+    # A FoxxError reaches the boundary and renders there — exit 1, `error: …`.
     monkeypatch.chdir(tmp_path)
     assert main(["ingest"]) == 1
     assert capsys.readouterr().err.startswith("error: ")
 
 
-def test_no_fux_error_site_passes_exit_code_2():
+def test_no_foxx_error_site_passes_exit_code_2():
     """The half of decision 5 the amendment KEPT, asserted structurally.
 
-    The amendment documents argparse's `2`; it does not license fux code to
-    produce one. A `raise FuxError(..., exit_code=2)` would make the two sources
+    The amendment documents argparse's `2`; it does not license foxx code to
+    produce one. A `raise FoxxError(..., exit_code=2)` would make the two sources
     indistinguishable to a consumer, which is the whole thing the ruling fixed.
     """
     import pathlib
 
-    root = pathlib.Path(__file__).resolve().parents[1] / "src" / "fux"
+    root = pathlib.Path(__file__).resolve().parents[1] / "src" / "foxx"
     offenders = [
         f"{path.relative_to(root)}:{i}"
         for path in root.rglob("*.py")
         for i, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1)
         if "exit_code=2" in line.replace(" ", "")
     ]
-    assert not offenders, f"a FuxError site passes exit_code=2: {offenders}"
+    assert not offenders, f"a FoxxError site passes exit_code=2: {offenders}"
 
 
 def test_every_accepted_flag_is_read_somewhere():
     """SR-CLI §What this costs the capture: a verbatim capture proves a flag is *accepted*,
     never that it does anything. This is the floor under that sentence -- every
-    `add_argument` dest on every verb is read under `src/fux` as `<ns>.<dest>`,
+    `add_argument` dest on every verb is read under `src/foxx` as `<ns>.<dest>`,
     `getattr(<ns>, "<dest>")`, or -- for the source group's attribute flags, which
     `sources.py` reads from a table of dest names -- as a quoted name outside
     `cli.py`; an accepted-but-unread flag (a dead knob that still parses) fails
@@ -500,7 +500,7 @@ def test_every_accepted_flag_is_read_somewhere():
                 yield trail, action.dest
 
     dests = {d: t for t, d in walk(build_parser(), ())}
-    files = sorted((Path(__file__).resolve().parents[1] / "src" / "fux").rglob("*.py"))
+    files = sorted((Path(__file__).resolve().parents[1] / "src" / "foxx").rglob("*.py"))
     src = "\n".join(p.read_text(encoding="utf-8") for p in files)
     elsewhere = "\n".join(p.read_text(encoding="utf-8") for p in files if p.name != "cli.py")
     unread = sorted(
@@ -509,4 +509,4 @@ def test_every_accepted_flag_is_read_somewhere():
         if not re.search(rf"\.{re.escape(d)}\b|getattr\(\s*\w+\s*,\s*[\"']{re.escape(d)}[\"']", src)
         and not re.search(rf"[\"']{re.escape(d)}[\"']", elsewhere)
     )
-    assert not unread, f"accepted but never read under src/fux: {unread}"
+    assert not unread, f"accepted but never read under src/foxx: {unread}"

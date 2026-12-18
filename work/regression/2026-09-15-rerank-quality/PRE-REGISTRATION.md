@@ -71,7 +71,7 @@ screen it had not run.
 
 ## 3 · Arms
 
-One version of fux, two configurations of `.fux/tune.toml`:
+One version of foxx, two configurations of `.foxx/tune.toml`:
 
 | arm | `[ranking] rerank_weight` |
 |---|---|
@@ -111,10 +111,10 @@ the **net of flips** must clear the floor for the observed discordant count, and
 
 ## 6 · Environment, corpus, and the label it carries
 
-- **`fux-lab`** ([SR-WORK-ENVIRONMENTS](../../../records/0052_WORK-environments.md)
+- **`foxx-lab`** ([SR-WORK-ENVIRONMENTS](../../../records/0052_WORK-environments.md)
   decision 2 — every measurement filed under `work/regression/`), on a **scratch
   copy**; no frozen rung and no live checkout is written to.
-- **The corpus is fux's own tree**, because that is where cited-decision
+- **The corpus is foxx's own tree**, because that is where cited-decision
   contests exist. ⚠ **Dogfood, and the verdict says the word.** Records here are
   unusually well structured — numbered decisions, disciplined citation — and
   **no number from this run transfers to another corpus** without that corpus

@@ -66,7 +66,7 @@ which is why the block count is unchanged.
 ## 5 · Amendment, same day — re-run on a REAL 10 000-document corpus
 
 §5 declared *"synthetic corpus"* as the first threat to validity and said a
-real-prose corpus was owed. `fux-lab`'s `2026-08-22-r9-t2` environment became
+real-prose corpus was owed. `foxx-lab`'s `2026-08-22-r9-t2` environment became
 reachable later the same day; this is that run, on its 10 000 generated-prose
 documents, with **queries drawn from the corpus's own vocabulary** rather than
 from a synthetic word list.
@@ -108,7 +108,7 @@ written, not of the generator.
 | tops x weights x modes | 3 x 3 (incl. **500.0**) x 2 = **180 comparisons** |
 | result | **byte-identical in every mode, top and weight** |
 
-And on `fux-playground`'s 10 hand-written documents: **21 376 comparisons,
+And on `foxx-playground`'s 10 hand-written documents: **21 376 comparisons,
 byte-identical**, weight sweep included.
 
 Together these are the strongest available evidence that W-76's record-format

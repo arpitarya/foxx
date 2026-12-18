@@ -21,14 +21,14 @@ decision belongs to a session that did not capture
 
 - **Engine:** `ee00d0cd` plus the uncommitted step-8 build, stamped
   `ee00d0cd+uncommitted.8f5b5d75` in every hand-off (a digest of the
-  `src/fux` and `node/src` diff, unchanged across the capture). The build
+  `src/foxx` and `node/src` diff, unchanged across the capture). The build
   was committed afterwards unchanged; the commit that carries it names this stamp.
-- **Index format:** the build moves the index to `fux.index.v6` (runtime
-  `fux.runtime.v8`), because [SR-INDEX-LIFECYCLE](../../../records/0108_index-lifecycle.md)
+- **Index format:** the build moves the index to `foxx.index.v6` (runtime
+  `foxx.runtime.v8`), because [SR-INDEX-LIFECYCLE](../../../records/0108_index-lifecycle.md)
   decision 9.1 bumps `_format` for a new record property (step 4's `abbr` is
   the precedent). The pre-registration did not decide this.
-- **Arms:** `au-base` is a `cp -a` of `fux-lab/arms/runs/ip-base/rung-01000`,
-  with `intent_weight = 0.1`, then `fux doctor --fix`, then `fux ingest --full`.
+- **Arms:** `au-base` is a `cp -a` of `foxx-lab/arms/runs/ip-base/rung-01000`,
+  with `intent_weight = 0.1`, then `foxx doctor --fix`, then `foxx ingest --full`.
   `doctor --fix` also wrote keys that do not reach ranking
   (`refer.timeout_seconds`, `output [api]`, `inspect [identifiers]`):
   [`evidence/doctor-fix.diff`](evidence/doctor-fix.diff). Each arm is a
@@ -94,5 +94,5 @@ written by [`evidence/describe.py`](evidence/describe.py).
 The capturing session built and captured; it may not decide. It read only
 `questions/set-4-claude.jsonl`: no key, no score file, and no scorer. It
 disclosed one thing: reverting a worktree-only diff of the committed
-`.fux/.fuxignore` showed it that file's existing lines, which name files
+`.foxx/.foxxignore` showed it that file's existing lines, which name files
 under the key directory. It saw names only, no content.

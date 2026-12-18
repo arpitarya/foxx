@@ -45,7 +45,7 @@ INERT_DIRS = ("work/", "docs/")
 INERT_FILES = ("CHANGELOG.md",)
 
 #: `*.md` is inert everywhere EXCEPT under these: Markdown here is a template
-#: `fux setup` writes, a fixture, or source a test asserts on byte-for-byte.
+#: `foxx setup` writes, a fixture, or source a test asserts on byte-for-byte.
 CODE_ROOTS = ("src/", "node/", "tests/", "tests_e2e/")
 
 
@@ -60,10 +60,10 @@ def inert(path: str) -> bool:
 #: wider: everything a wheel is built FROM counts, everything only a test, a
 #: tool or a workflow reads does not. ⚠ `records/README.md` is an input — the
 #: layer map in it decides which file ships in which wheel (packages/layer_hook.py)
-#: — and so are the top-level `README.md` and `LICENSE` (fux-engine's metadata).
+#: — and so are the top-level `README.md` and `LICENSE` (foxx's metadata).
 WHEEL_SCHEMA = "ci-wheels-v1"
 WHEEL_INERT_DIRS = ("tests/", "tests_e2e/", "tools/", "scripts/", ".github/", "archive/",
-                    "vscode/", ".claude/", ".fux/", "records/")
+                    "vscode/", ".claude/", ".foxx/", "records/")
 WHEEL_INPUTS = ("README.md", "LICENSE", "records/README.md")
 WHEEL_CODE_ROOTS = ("src/", "node/", "packages/")
 

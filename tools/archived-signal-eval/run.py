@@ -54,7 +54,7 @@ def load_queries() -> list[dict]:
 
 def ask(query: str) -> list[dict]:
     proc = subprocess.run(
-        [sys.executable, "-m", "fux.cli", "ask", query, "--json", "--top", str(TOP)],
+        [sys.executable, "-m", "foxx.cli", "ask", query, "--json", "--top", str(TOP)],
         cwd=REPO_ROOT,
         capture_output=True,
         text=True,
@@ -70,7 +70,7 @@ def rank_of(doc: str, results: list[dict]) -> int | None:
 
     A substring test would count `docs/a/runbook.md` as a hit for `runbook.md`
     and inflate every slice identically — a harness bug that looks exactly like
-    a good engine. Same rule `fux-playground/check.py` learned.
+    a good engine. Same rule `foxx-playground/check.py` learned.
     """
     locs = [r["loc"] for r in results]
     return locs.index(doc) + 1 if doc in locs else None

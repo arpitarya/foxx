@@ -1,7 +1,7 @@
 ---
 type: Pre-Registration
 name: correction-generalisation
-description: "Frozen before any correction is filed: does a `fux correct` line help phrasings OTHER than its own? N = 12 corrections per arm, M = 5 blind paraphrases each, top-3 before/after, the SR-RS d19 floor computed for this design, and the tilt check. Origin is the compare doc, written before the build."
+description: "Frozen before any correction is filed: does a `foxx correct` line help phrasings OTHER than its own? N = 12 corrections per arm, M = 5 blind paraphrases each, top-3 before/after, the SR-RS d19 floor computed for this design, and the tilt check. Origin is the compare doc, written before the build."
 status: frozen
 item: W-175
 timestamp: 2026-09-15T00:00:00Z
@@ -20,8 +20,8 @@ corrections that do not exist yet.
 
 ## The origin, quoted rather than restated
 
-**This bar is [the compare doc](../../compare/fux-correct.compare.md)'s §6**,
-written **before** `fux correct` was built — which is what makes it a
+**This bar is [the compare doc](../../compare/foxx-correct.compare.md)'s §6**,
+written **before** `foxx correct` was built — which is what makes it a
 pre-registration rather than a rationalisation:
 
 > **generalisation** (the reason (b) beat (a)) — pre-registered on golden: for N
@@ -38,17 +38,17 @@ pre-registration rather than a rationalisation:
 
 ## The claim under test
 
-`fux correct` writes a human-authored question onto the document that answers
-it. [The compare doc](../../compare/fux-correct.compare.md) §1 chose that over
+`foxx correct` writes a human-authored question onto the document that answers
+it. [The compare doc](../../compare/foxx-correct.compare.md) §1 chose that over
 an editorial pin on **one** argument:
 
 > (a) **yes, but brittle** — one phrasing fixed, the next still wrong.
 > (b) **best fit** — generalises across phrasings.
 
-**Every other property of `fux correct` rests on a test.** The verb writes, the
+**Every other property of `foxx correct` rests on a test.** The verb writes, the
 marker survives regeneration, `--check` reports, the pin applies and suspends,
 both readers agree. **Generalisation is the one a test cannot assert**, and it
-is the only one that decides which of (a) and (b) fux should have built.
+is the only one that decides which of (a) and (b) foxx should have built.
 
 ⚠ **`--pin` is not a fallback that makes this moot.** A pin fixes exactly one
 phrasing, which is what (b) was chosen to avoid.
@@ -111,8 +111,8 @@ Arpit accepted all three on 2026-09-14. **W-192 owes the order, and it is:**
 | # | arm | corrections from | paraphrases by | upstream |
 |---|---|---|---|---|
 | **1st** | **(iii) Codex end-to-end** | Codex authors the failures on a corpus no Claude session graded | Codex, blind | 🟢 **none** |
-| **2nd** | **(ii) fux's own tree** | golden-style questions over `records/`, `work/`, `docs/`; Arpit spot-checks the misses and files the corrections | Codex, blind | the questions (agent work), then Arpit |
-| **3rd** | **(i) dogfood** | Arpit running fux on his own repositories, filing `fux correct` as he hits a wrong answer | Codex, blind | **elapsed time** — twelve real failures |
+| **2nd** | **(ii) foxx's own tree** | golden-style questions over `records/`, `work/`, `docs/`; Arpit spot-checks the misses and files the corrections | Codex, blind | the questions (agent work), then Arpit |
+| **3rd** | **(i) dogfood** | Arpit running foxx on his own repositories, filing `foxx correct` as he hits a wrong answer | Codex, blind | **elapsed time** — twelve real failures |
 
 🔴 **(iii) goes first because it has no upstream, and because it is the only arm
 whose corpus the measurer never graded** — which is the compare doc's own
@@ -145,7 +145,7 @@ Per [`README`](../README.md) §Per-run contract: `report.md` (with
 `classification:`), `ANALYSIS.md`, `evidence/` with **one row per paraphrase per
 arm**, a `VERDICT.md` ruling on this file, and a row in the index.
 
-⚠ **`classification` will be `informed` for arm (ii)** — fux's own tree is a
+⚠ **`classification` will be `informed` for arm (ii)** — foxx's own tree is a
 corpus this project's sessions read constantly. Arms (i) and (iii) may be
 `blind` if nothing else disqualifies them; the [authorship
 table](../../../records/0133_predictions.md) decides, not this file.

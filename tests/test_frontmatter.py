@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from fux.frontmatter import Frontmatter, dumps, parse
+from foxx.frontmatter import Frontmatter, dumps, parse
 
 
 def test_basic_parse():

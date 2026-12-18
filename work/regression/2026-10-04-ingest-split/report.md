@@ -1,6 +1,6 @@
 ---
 type: Report
-description: "W-256 section 8 - the delta/full ingest split at fux-lab rung-10000 (v7 scratch copy), 3 interleaved repeats, identical root sha. An unchanged delta costs a median 10.39 s with ZERO extraction, all of it non-extract (full: 15.11 s). Walk+parse is only 24-30 percent of it; the PII redact pass is 5.8-6.0 s (57 percent). N >= 5 s without walk+parse dominant is the frozen split result: it goes to Arpit, neither B-002 closure nor a parse-cache item is licensed."
+description: "W-256 section 8 - the delta/full ingest split at foxx-lab rung-10000 (v7 scratch copy), 3 interleaved repeats, identical root sha. An unchanged delta costs a median 10.39 s with ZERO extraction, all of it non-extract (full: 15.11 s). Walk+parse is only 24-30 percent of it; the PII redact pass is 5.8-6.0 s (57 percent). N >= 5 s without walk+parse dominant is the frozen split result: it goes to Arpit, neither B-002 closure nor a parse-cache item is licensed."
 run: 2026-10-04-ingest-split
 item: W-256
 classification: informed
@@ -17,12 +17,12 @@ no per-query quality rows (the evidence rows are per timed run, with `id` and
 
 ## Setup, as pre-registered
 
-- Lab `fux-lab` HEAD `ed46bfefbe18bc35139ed2a909a2d4382fc15cbd`; rung-10000
-  HEAD `cac5699ce2a48c8ded32a8f5e5df83234d87021e`, one untracked file `fux.toml`.
-  Fux commit `a935d511`.
+- Lab `foxx-lab` HEAD `ed46bfefbe18bc35139ed2a909a2d4382fc15cbd`; rung-10000
+  HEAD `cac5699ce2a48c8ded32a8f5e5df83234d87021e`, one untracked file `foxx.toml`.
+  Foxx commit `a935d511`.
 - `rungs.verify("rung-10000", <lab rung>)` returned `[]` before the copy.
-- Throwaway copy in the session scratchpad; `fux doctor --fix`,
-  `fux ingest --full`, `fux build` in the copy only (10 000 docs, 256 shards).
+- Throwaway copy in the session scratchpad; `foxx doctor --fix`,
+  `foxx ingest --full`, `foxx build` in the copy only (10 000 docs, 256 shards).
   The copy verified against the manifest with the single expected difference,
   the v5 `index_root_sha256` (a v7 index is not a v5 one); **0 documents missing
   or drifted**. The lab was not modified.

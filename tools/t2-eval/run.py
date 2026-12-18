@@ -8,7 +8,7 @@ edited to make a run pass.
 
 ## What is timed, and why in-process
 
-`fux ask --fast` warm, against a built accelerator: the T1 path, which is the
+`foxx ask --fast` warm, against a built accelerator: the T1 path, which is the
 thing T2 would replace. R3 timed the same way — one warm-up run per query, then
 the median of three — and reusing a bar means reusing the method that produced
 it, or the number is not comparable to the bar it is judged against.
@@ -81,7 +81,7 @@ def _df_populations(repo: Path) -> dict[str, list[str]]:
     "the 20 highest-df terms" an exact statement rather than a guess about
     which English word happens to be common in a generated corpus.
     """
-    from fux import store as store_mod
+    from foxx import store as store_mod
 
     df: Counter[str] = Counter()
     for path in store_mod.iter_shard_paths(repo):
@@ -126,8 +126,8 @@ def _p95(values: list[float]) -> float:
 
 
 def measure(repo: Path, docs: int, *, scan_too: bool) -> dict:
-    from fux.derive import accel
-    from fux.query import scan as scan_mod
+    from foxx.derive import accel
+    from foxx.query import scan as scan_mod
 
     populations = _df_populations(repo)
     row: dict = {"corpus_docs": docs, "populations": {}}
@@ -170,13 +170,13 @@ def _index_size(repo: Path) -> dict:
     import shutil
     import tempfile
 
-    index = repo / ".fux" / "index"
+    index = repo / ".foxx" / "index"
     raw = sum(p.stat().st_size for p in index.glob("*.jsonl"))
 
     packed = None
     with tempfile.TemporaryDirectory() as tmp:
         scratch = Path(tmp) / "scratch"
-        shutil.copytree(index, scratch / ".fux" / "index")
+        shutil.copytree(index, scratch / ".foxx" / "index")
         env = {"GIT_AUTHOR_NAME": "bench", "GIT_AUTHOR_EMAIL": "b@f",
                "GIT_COMMITTER_NAME": "bench", "GIT_COMMITTER_EMAIL": "b@f",
                "PATH": "/usr/bin:/bin:/usr/local/bin"}

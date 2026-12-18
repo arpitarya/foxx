@@ -19,12 +19,12 @@ from pathlib import Path
 
 import pytest
 
-from fux import plugins
-from fux.constants import fixed
-from fux.derive import segments
-from fux.errors import FuxError
-from fux.ingest.run import run as ingest
-from fux.schema import load as load_schema
+from foxx import plugins
+from foxx.constants import fixed
+from foxx.derive import segments
+from foxx.errors import FoxxError
+from foxx.ingest.run import run as ingest
+from foxx.schema import load as load_schema
 from l12_fixtures import config_file, write_config, write_dirs
 
 ENGINE = Path(__file__).resolve().parents[1]
@@ -46,7 +46,7 @@ def _fresh_cache():
 
 def _repo(root: Path, docs: Path | None = None) -> Path:
     root.mkdir(parents=True, exist_ok=True)
-    (root / "fux.toml").write_text("[sources]\n", encoding="utf-8")
+    (root / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
     config_file(root, "pii").parent.mkdir(parents=True, exist_ok=True)
     config_file(root, "pii").write_text("", encoding="utf-8")
     write_dirs(root, "docs\n")
@@ -62,7 +62,7 @@ def _repo(root: Path, docs: Path | None = None) -> Path:
 @pytest.fixture(scope="module")
 def segment(tmp_path_factory) -> Path:
     """The packed segment: ingested from the fixture docs, laid out by hand
-    (`fux pack` is W-302's), its manifest validated against the schema."""
+    (`foxx pack` is W-302's), its manifest validated against the schema."""
     author = _repo(tmp_path_factory.mktemp("author") / "repo", FIXTURE / "docs")
     plugins.reset()
     ingest(author, refresh_urls=False, full=False)
@@ -73,13 +73,13 @@ def segment(tmp_path_factory) -> Path:
     shutil.copyfile(author / fixed("files", "identifiers"), out / "identifiers.toml")
     header = json.loads((sorted((out / "index").iterdir())[0]).read_bytes().split(b"\n", 1)[0])
     manifest = {
-        "fux_version": "5.0.0",
+        "foxx_version": "5.0.0",
         "index_header": header,
         "content": {"npm": "acme-docs", "pypi": "acme-docs", "version": VERSION},
         "docs": plugins.segment_docs(out),
         "digest": plugins.segment_digest(out),
     }
-    load_schema(fixed("schema_files", "fux_index")).validate(manifest)
+    load_schema(fixed("schema_files", "foxx_index")).validate(manifest)
     (out / fixed("plugins.index", "manifest")).write_text(json.dumps(manifest), encoding="utf-8")
     return out
 
@@ -155,8 +155,8 @@ def _as_node(message: str | None, version: str = VERSION) -> str | None:
 
 
 def test_an_index_row_is_parsed_beside_package_rows():
-    text = '[[package]]\nname = "fux-decoder-json"\nversion = "1"\n' + _pin_row("sha256:ab")
-    assert set(plugins.parse(text, "f")) == {"fux-decoder-json"}
+    text = '[[package]]\nname = "foxx-decoder-json"\nversion = "1"\n' + _pin_row("sha256:ab")
+    assert set(plugins.parse(text, "f")) == {"foxx-decoder-json"}
     pin = plugins.parse_indexes(text, "f")[NAME]
     assert (pin.version, pin.digest, pin.npm, pin.pypi, pin.import_name) == (VERSION, "sha256:ab", NAME, NAME, IMPORT)
 
@@ -169,18 +169,18 @@ def test_an_index_row_is_parsed_beside_package_rows():
         (_pin_row("") + _pin_row(""), "is declared twice"),
         (_pin_row("", npm=None, pypi=None), "names neither an `npm` nor a `pypi`"),
         ('[[package]]\nname = "Bad/Name"\nkind = "index"\nversion = "1"\npypi = "x"\n', "must match"),
-        ('[[package]]\nname = "fux-decoder-json"\nkind = "decoder"\nversion = "1"\n', "may only be 'index'"),
+        ('[[package]]\nname = "foxx-decoder-json"\nkind = "decoder"\nversion = "1"\n', "may only be 'index'"),
     ],
 )
 def test_a_malformed_index_row_is_refused_by_name(row, words):
-    with pytest.raises(FuxError, match=None) as caught:
+    with pytest.raises(FoxxError, match=None) as caught:
         plugins.parse_indexes(row, "f")
     assert words in str(caught.value)
 
 
 def test_an_index_name_and_a_package_name_cannot_collide():
-    text = '[[package]]\nname = "fux-decoder-json"\nversion = "1"\n' + _pin_row("").replace(NAME, "fux-decoder-json", 1)
-    with pytest.raises(FuxError, match="declared twice"):
+    text = '[[package]]\nname = "foxx-decoder-json"\nversion = "1"\n' + _pin_row("").replace(NAME, "foxx-decoder-json", 1)
+    with pytest.raises(FoxxError, match="declared twice"):
         plugins.parse(text, "f")
 
 
@@ -239,10 +239,10 @@ def test_drift_stops_every_verb(consumer, segment, monkeypatch):
     _declare(consumer, _pin_row(plugins.segment_digest(segment)))
     shard = sorted((Path(sys.path[0]) / IMPORT / "index").iterdir())[0]
     shard.write_bytes(shard.read_bytes() + b"\n")
-    with pytest.raises(FuxError, match="has drifted") as caught:
+    with pytest.raises(FoxxError, match="has drifted") as caught:
         plugins.require(consumer)
     assert f"pip install {NAME}=={VERSION}" in str(caught.value)
-    with pytest.raises(FuxError, match="has drifted"):
+    with pytest.raises(FoxxError, match="has drifted"):
         segments.inflate_all(consumer)
     assert not segments.packages_dir(consumer).exists() or not any(segments.packages_dir(consumer).iterdir())
 
@@ -314,7 +314,7 @@ def test_the_runtime_is_rebuilt_only_when_the_pin_digest_changes(consumer, segme
     assert segments.inflate_all(consumer) == [f"{NAME}@{VERSION}"]
     target = segments.segment_dir(consumer, plugins.indexes(consumer)[NAME])
     assert (target / fixed("plugins.index", "pin_stamp")).read_text(encoding="utf-8") == digest + "\n"
-    assert (target / ".fux" / "runtime" / fixed("runtime", "manifest")).is_file()
+    assert (target / ".foxx" / "runtime" / fixed("runtime", "manifest")).is_file()
     before = {p: p.stat().st_mtime_ns for p in target.rglob("*") if p.is_file()}
     assert segments.inflate_all(consumer) == []
     assert {p: p.stat().st_mtime_ns for p in target.rglob("*") if p.is_file()} == before
@@ -326,8 +326,8 @@ def test_the_runtime_is_rebuilt_only_when_the_pin_digest_changes(consumer, segme
     assert not stale.exists()
 
 
-def test_fux_build_inflates_the_pinned_packages(consumer, segment):
-    from fux.derive import build
+def test_foxx_build_inflates_the_pinned_packages(consumer, segment):
+    from foxx.derive import build
 
     _declare(consumer, _pin_row(plugins.segment_digest(segment)))
     build(consumer)
@@ -377,7 +377,7 @@ def test_python_and_node_verify_and_refuse_identically(consumer, segment, case):
 def test_node_gate_refuses_every_verb_before_reading(consumer, segment):
     _declare(consumer, _pin_row("sha256:" + "0" * 64))
     out = subprocess.run(
-        ["node", str(ENGINE / "node" / "fux.mjs"), "find", "widget"],
+        ["node", str(ENGINE / "node" / "foxx.mjs"), "find", "widget"],
         cwd=consumer, capture_output=True, text=True, encoding="utf-8",
     )
     assert out.returncode == 1
@@ -408,7 +408,7 @@ def test_python_and_node_inflate_byte_identical_runtimes(tmp_path, consumer, seg
 
 
 def test_setup_writes_an_index_row_only_when_told_and_pin_repins_it(consumer, segment):
-    from fux import setup as setup_mod
+    from foxx import setup as setup_mod
 
     setup_mod.run(consumer, agents=False)
     plugins.reset()
@@ -431,7 +431,7 @@ def test_setup_writes_an_index_row_only_when_told_and_pin_repins_it(consumer, se
 
 
 def test_doctor_prints_the_package_rows_and_the_merged_count(consumer, segment, monkeypatch):
-    from fux import health
+    from foxx import health
 
     _declare(consumer, _pin_row(plugins.segment_digest(segment)))
     rows = health._index_packages(consumer)
@@ -479,7 +479,7 @@ def pinned(consumer, segment):
 def _segment_records(root: Path) -> dict:
     """A segment's records, read directly from its inflated repository layout —
     the way every root-keyed reader opens a pinned package."""
-    from fux.store import read_index
+    from foxx.store import read_index
 
     return read_index(segments.segment_dir(root, plugins.indexes(root)[NAME]))
 
@@ -489,7 +489,7 @@ def _location(loc: str) -> str:
 
 
 def test_a_segment_hit_names_the_docs_package_and_the_index_package(pinned):
-    from fux.acquire import pkgsrc
+    from foxx.acquire import pkgsrc
 
     root, _ = pinned
     seg = pkgsrc.segment(plugins.indexes(root)[NAME])
@@ -502,10 +502,10 @@ def test_a_segment_hit_names_the_docs_package_and_the_index_package(pinned):
     assert pkgsrc.hit_fields("file:docs/own.md", "docs/own.md") == {"location": "file:docs/own.md", "package": None}
 
 
-def test_fux_passage_reads_a_package_file_in_place_with_its_fresh_sha(pinned):
-    from fux import mcp
-    from fux.acquire import pkgsrc
-    from fux.store import content_sha
+def test_foxx_passage_reads_a_package_file_in_place_with_its_fresh_sha(pinned):
+    from foxx import mcp
+    from foxx.acquire import pkgsrc
+    from foxx.store import content_sha
 
     root, docs = pinned
     for record in _segment_records(root).values():
@@ -521,22 +521,22 @@ def test_fux_passage_reads_a_package_file_in_place_with_its_fresh_sha(pinned):
     assert one["text"] == (docs / "docs" / "glossary.md").read_text(encoding="utf-8").splitlines()[0]
 
 
-@pytest.mark.parametrize("fragment", ["../../etc/passwd", "docs/../../x", f"../{IMPORT}/fux-index.json", "/etc/passwd"])
+@pytest.mark.parametrize("fragment", ["../../etc/passwd", "docs/../../x", f"../{IMPORT}/foxx-index.json", "/etc/passwd"])
 def test_a_traversal_out_of_the_docs_package_is_refused_after_collapse(pinned, fragment):
-    from fux import mcp
+    from foxx import mcp
 
     root, _ = pinned
-    with pytest.raises(FuxError) as caught:
+    with pytest.raises(FoxxError) as caught:
         mcp._passage(root, {"path": _location(fragment)})
     assert str(caught.value) == f"'{_location(fragment)}' resolves outside {DOCS}@{VERSION}"
 
 
 def test_another_installed_docs_version_is_refused_naming_both_and_the_install_line(consumer, segment):
-    from fux import mcp
+    from foxx import mcp
 
     _declare(consumer, _pin_row(plugins.segment_digest(segment)))
     _install_docs(Path(sys.path[0]), consumer, version="1.0.1")
-    with pytest.raises(FuxError) as caught:
+    with pytest.raises(FoxxError) as caught:
         mcp._passage(consumer, {"path": _location("docs/glossary.md")})
     text = str(caught.value)
     assert f"{DOCS} 1.0.1 is installed" in text and f"indexes {DOCS} {VERSION}" in text
@@ -544,20 +544,20 @@ def test_another_installed_docs_version_is_refused_naming_both_and_the_install_l
 
 
 def test_a_missing_docs_package_an_unpinned_one_and_a_malformed_location_are_refused(consumer, segment):
-    from fux.acquire import pkgsrc
+    from foxx.acquire import pkgsrc
 
     _declare(consumer, _pin_row(plugins.segment_digest(segment)))
-    with pytest.raises(FuxError, match=f"{DOCS} is not installed.*pip install {DOCS}=={VERSION}"):
+    with pytest.raises(FoxxError, match=f"{DOCS} is not installed.*pip install {DOCS}=={VERSION}"):
         pkgsrc.read(consumer, _location("docs/glossary.md"))
-    with pytest.raises(FuxError, match="which no pinned index package describes"):
+    with pytest.raises(FoxxError, match="which no pinned index package describes"):
         pkgsrc.read(consumer, f"pkg:{DOCS}@9.9.9#docs/glossary.md")
     for bad in (f"pkg:{DOCS}#docs/glossary.md", f"pkg:{DOCS}@{VERSION}", f"pkg:@{VERSION}#x"):
-        with pytest.raises(FuxError, match="is not a pkg: location"):
+        with pytest.raises(FoxxError, match="is not a pkg: location"):
             pkgsrc.read(consumer, bad)
 
 
 def test_the_refer_plane_reads_a_pkg_location_locally(pinned):
-    from fux.acquire import source
+    from foxx.acquire import source
 
     root, docs = pinned
     location = _location("docs/rollback.md")
@@ -568,31 +568,31 @@ def test_the_refer_plane_reads_a_pkg_location_locally(pinned):
 
 
 def test_verbs_that_read_only_the_repository_refuse_a_pkg_location_by_name(pinned):
-    from fux import correct, mcp
-    from fux import graph as graph_mod
-    from fux.inspect import xray
+    from foxx import correct, mcp
+    from foxx import graph as graph_mod
+    from foxx.inspect import xray
 
     root, _ = pinned
     location = _location("docs/glossary.md")
     for call, verb in (
-        (lambda: correct._resolve(root, location), "fux correct"),
+        (lambda: correct._resolve(root, location), "foxx correct"),
         (lambda: graph_mod._resolve_doc(root, location), "the graph"),
-        (lambda: mcp._related(root, {"path": location}), "fux_related"),
-        (lambda: xray.document(root, None, location), "fux inspect"),
+        (lambda: mcp._related(root, {"path": location}), "foxx_related"),
+        (lambda: xray.document(root, None, location), "foxx inspect"),
     ):
-        with pytest.raises(FuxError) as caught:
+        with pytest.raises(FoxxError) as caught:
             call()
         assert str(caught.value) == (
             f"'{location}' is a pkg: location, and {verb} reads only this repository's own documents"
-            " - a pinned package's file is read with fux_passage"
+            " - a pinned package's file is read with foxx_passage"
         )
 
 
 def _passage_both(root: Path, path: str) -> tuple[dict, dict]:
-    from fux import mcp
+    from foxx import mcp
 
     message = {"jsonrpc": "2.0", "id": 1, "method": "tools/call",
-               "params": {"name": "fux_passage", "arguments": {"path": path}}}
+               "params": {"name": "foxx_passage", "arguments": {"path": path}}}
     py = mcp._handle(root, message, top=5, max_headings=3)["result"]
     node = _node(
         f"import {{ handle }} from {json.dumps(MCP_MJS.as_uri())};"

@@ -33,7 +33,7 @@ below is a thing one of them paid for.
 
 | # | do | why |
 |---:|---|---|
-| 0.1 | Read [`README.md`](README.md) rules 1–7, [SETUP-BENCHMARK](../setup/fux-benchmark.md), and the pre-registration you will cite, **end to end** | the run may never be used to say the things in its §5, and you need to know them before you can avoid saying them |
+| 0.1 | Read [`README.md`](README.md) rules 1–7, [SETUP-BENCHMARK](../setup/foxx-benchmark.md), and the pre-registration you will cite, **end to end** | the run may never be used to say the things in its §5, and you need to know them before you can avoid saying them |
 | 0.2 | Decide: **is this a new run of a frozen pre-registration, or a new pre-registration?** A later `HEAD`, a different knob, a rebuilt instrument = **new pre-registration, new id letter**. Never edit a frozen one | README, *id spaces* |
 | 0.3 | Decide **`blind` or `informed`** now, not at filing. One session doing everything is `informed` by construction. `blind` needs §6 | CLAUDE.md, *every measured run is blind or informed* |
 | 0.4 | Decide **where each half runs** (§2). Quality and bytes: cloud or laptop. Wall-clock: **laptop only, one session** | SETUP-BENCHMARK, *where it can and cannot run* |
@@ -50,26 +50,26 @@ harness gets believed.
 
 ```bash
 # 1.1 the three siblings exist and are not inside the repo
-ls ~/my_programs            # expect: fux  fux-playground  fux-lab  fux-benchmark
+ls ~/my_programs            # expect: foxx  foxx-playground  foxx-lab  foxx-benchmark
 
 # 1.2 the harness is a git repo with the two entry points
-cd ~/my_programs/fux-benchmark && git status --short | head && ls bin/
+cd ~/my_programs/foxx-benchmark && git status --short | head && ls bin/
 # expect: bench.py  latency.py   — ⚠ not the seven shell scripts an old draft listed
 
 # 1.3 shared/ is the lab's generator, imported not copied
-readlink shared               # expect: ../fux-lab/shared/
+readlink shared               # expect: ../foxx-lab/shared/
 python3 shared/generate/make_corpus.py --selftest
 
 # 1.4 both arms resolve and DIFFER
-arms/A/venv/bin/fux --version
-arms/B/venv/bin/fux --version
+arms/A/venv/bin/foxx --version
+arms/B/venv/bin/foxx --version
 arms/A/venv/bin/python -c 'import sys;print(sys.version_info[:2])'
 arms/B/venv/bin/python -c 'import sys;print(sys.version_info[:2])'   # same minor, ≥ 3.11
 ```
 
 | gate | on failure |
 |---|---|
-| `fux-benchmark` missing | stand it up per SETUP-BENCHMARK §Shape. 🔴 **Never delete or recreate an existing one** — new work is a new `runs/<date>/` inside it |
+| `foxx-benchmark` missing | stand it up per SETUP-BENCHMARK §Shape. 🔴 **Never delete or recreate an existing one** — new work is a new `runs/<date>/` inside it |
 | `shared` is a copy, not a link | fix the link. A forked generator produces numbers that *look* lab-comparable and are not |
 | `--selftest` fails | halt. The instrument is broken before the run |
 | arms resolve to the same version | the second venv was installed from the wrong source; re-install, re-check |
@@ -100,7 +100,7 @@ measured`** — never as *unchanged*.
 
 ```bash
 # 3.1 the HEAD sha, if arm B is the working tree
-cd ~/my_programs/fux && git rev-parse HEAD
+cd ~/my_programs/foxx && git rev-parse HEAD
 #   → write it into the NEW pre-registration's §1, commit that file, THEN continue.
 #   ⚠ a frozen pre-registration already carries its sha; a later HEAD is a new run, new doc.
 
@@ -118,7 +118,7 @@ shasum -a 256 work/benchmark/PRE-REGISTRATION-<X>.md
 ## 4. Corpus — generate, assert, record
 
 ```bash
-cd ~/my_programs/fux-benchmark
+cd ~/my_programs/foxx-benchmark
 
 # 4.1 the instrument asserts its own headroom, or halts
 python3 shared/generate/make_corpus.py --selftest
@@ -147,9 +147,9 @@ python3 shared/generate/make_corpus.py --out corpora/t1200 --docs 1200 --seed 12
 | 4.2 differs | the generator change is not additive. Halt; the prior runs' reproduce commands are now false |
 | a planted structure's count is impossible at a tier (40 chains = 80 % of 100 docs) | use the pre-registered count at the **primary** tier and file the deviation **in the report**, as the v1-vs-HEAD run did (deviation 2) |
 
-⚠ **`fux setup` anchors on the nearest git root, not `cwd`.** Every
-`work/<arm>-<tier>/` corpus copy must be its own git repository or `.fux/`
-lands in `fux-benchmark/` and the corpus has no index. `bench.py prepare` does
+⚠ **`foxx setup` anchors on the nearest git root, not `cwd`.** Every
+`work/<arm>-<tier>/` corpus copy must be its own git repository or `.foxx/`
+lands in `foxx-benchmark/` and the corpus has no index. `bench.py prepare` does
 this; verify with `git -C work/A-t1200 rev-parse --show-toplevel`.
 
 ⚠ **Hand-verify one planted fact.** `shared/` is imported, so a generator bug
@@ -182,12 +182,12 @@ report it descriptively, **never call it the determinism check**.
 
 `bench.py prepare` writes `runs/<run>/ARMS.toml`. Assert, per arm: install
 source, resolved version, Python minor, `separation_floor`, `doc_coverage_floor`,
-`.fux/enrich` **absent** (except a declared B-full arm), corpus `sha256`.
+`.foxx/enrich` **absent** (except a declared B-full arm), corpus `sha256`.
 
 | gate | on failure |
 |---|---|
 | floors differ between two arms that will be paired | 🔴 void for that pair — a pre-registered threshold is moving inside the comparison (SR-CONFIDENCE d13 reopen trigger). Fix the config, re-prepare |
-| `.fux/enrich` present in a core arm | remove it, re-prepare. An enrichment delta is not a version delta |
+| `.foxx/enrich` present in a core arm | remove it, re-prepare. An enrichment delta is not a version delta |
 
 ### 5.3 The differential law — within each arm, before any `--fast` number
 
@@ -218,7 +218,7 @@ python3 bin/bench.py mcnemar --a runs/<run>/rows/A-<primary>.jsonl \
 - Any ablation arm (B-tuned) differs from its base in **exactly one key**, or
   it is void (contested §2).
 - Secondary tiers after the primary; descriptive only.
-- ⚠ **`fux answer` writes its repeat-query `note:` to stderr.** Capture stdout
+- ⚠ **`foxx answer` writes its repeat-query `note:` to stderr.** Capture stdout
   alone or `--json` is intermittently unparseable and reads as a flaky engine.
 
 | gate | on failure |
@@ -229,7 +229,7 @@ python3 bin/bench.py mcnemar --a runs/<run>/rows/A-<primary>.jsonl \
 
 ### 5.5 Bytes and wheel — deterministic, cheap, run early
 
-`.fux/index/` bytes and shard count per tier per arm; built wheel size per arm.
+`.foxx/index/` bytes and shard count per tier per arm; built wheel size per arm.
 Read the record shape from an actual record (`tf_fields`, presence of `code` /
 `vectors` keys) rather than assuming it.
 
@@ -329,7 +329,7 @@ before writing the one-line result. A null is reported in the same font as a win
 | saturated **control** | the predicted null, at 100 % both arms | a control with 0 headroom is `INCONCLUSIVE` |
 | every ranking prior off at the default | B-core ≡ A on ranking | read `tune.py` defaults **before** predicting; say so in §1.1 of the pre-registration |
 | generator bug in `shared/` | identical failures in both arms | hand-verify a planted fact (§4) |
-| `fux setup` anchored on the harness root | corpus with no index, `.fux/` in `fux-benchmark/` | `git -C work/<arm>-<tier> rev-parse --show-toplevel` |
+| `foxx setup` anchored on the harness root | corpus with no index, `.foxx/` in `foxx-benchmark/` | `git -C work/<arm>-<tier> rev-parse --show-toplevel` |
 | stderr merged into `--json` | intermittent parse failures, "flaky engine" | capture stdout only |
 | cross-seed read as determinism | "0 discordant across two seeds" | same-corpus repeat is the gate |
 | one session, blind claimed | — | §6, or file `informed` |

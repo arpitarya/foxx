@@ -35,7 +35,7 @@ The run is `informed` because the harness and the analysis are this session's.
 
 ## The corpus
 
-`fux-playground` re-derived from its ten committed documents — the same corpus
+`foxx-playground` re-derived from its ten committed documents — the same corpus
 as [`2026-09-05-expand`](../2026-09-05-expand/report.md) and
 [`2026-09-05-vector-gate`](../2026-09-05-vector-gate/report.md). Absolute
 numbers here are **not comparable** with any run measured on the enriched
@@ -43,12 +43,12 @@ playground, whose enrichment was never committed and is gone.
 
 ## Arms
 
-| arm | `.fux/enrich/` holds |
+| arm | `.foxx/enrich/` holds |
 |---|---|
 | `none` | nothing |
 | `placebo` | content-free matched-length text — ADR-RS decision 15's control |
 | `real` | the blind author's **98 questions**, all of them |
-| `filtered` | the same, minus the **2** `fux enrich --check` refused (doc2query−−) |
+| `filtered` | the same, minus the **2** `foxx enrich --check` refused (doc2query−−) |
 
 ## The numbers — `recall@k` over the 43 goldens declared `complete`
 
@@ -99,7 +99,7 @@ that ten more files were indexed or that ten documents got longer.
 
 ## ⚠ The doc2query−− filter changed nothing measurable
 
-`fux enrich --check` refused **2 of 98** questions across 2 of 10 files
+`foxx enrich --check` refused **2 of 98** questions across 2 of 10 files
 (`evidence/check-output.txt`), and removing them moved **no** recall number at
 any `k`. Two queries' top-5 *ordering* differed (`q002`, `q045`); their recall
 did not.
@@ -114,9 +114,9 @@ population a treatment actually touched.* Here it is **2 %**.
 ```bash
 E=work/regression/2026-09-05-doc2query/evidence
 # four copies of the corpus; write the blind questions into `real`, then
-# `python tools/quality-controls/placebo.py <real>/.fux/enrich <placebo>/.fux/enrich`
-python $E/enrich_bench.py <scratch-dir> <path-to>/fux/src \
-    ~/my_programs/fux-playground/goldens/queries.jsonl /tmp/rows.csv
+# `python tools/quality-controls/placebo.py <real>/.foxx/enrich <placebo>/.foxx/enrich`
+python $E/enrich_bench.py <scratch-dir> <path-to>/foxx/src \
+    ~/my_programs/foxx-playground/goldens/queries.jsonl /tmp/rows.csv
 ```
 
 ## Evidence

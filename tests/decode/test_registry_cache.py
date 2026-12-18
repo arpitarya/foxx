@@ -1,8 +1,8 @@
 """W-239 — `registry()` and `meta_bindings()` are cached per process.
 
 `registry()` runs two or three times per ingested document, and until
-2026-09-29 each call re-executed every `.fux/decoders/*.py`: 58 000 imports on
-a 1 000-document corpus. `meta_bindings()` re-parsed `.fux/config/formats.toml` per
+2026-09-29 each call re-executed every `.foxx/decoders/*.py`: 58 000 imports on
+a 1 000-document corpus. `meta_bindings()` re-parsed `.foxx/config/formats.toml` per
 document. Both are pure functions of committed files, so they are now cached on
 those files' stat — and the cache must never serve an edit stale.
 """
@@ -15,22 +15,22 @@ from pathlib import Path
 
 import pytest
 
-from fux import decode
-from fux.errors import FuxError
-from fux.acquire import typesfile
+from foxx import decode
+from foxx.errors import FoxxError
+from foxx.acquire import typesfile
 
 
 @pytest.fixture
 def repo(tmp_path: Path) -> Path:
     (tmp_path / ".git").mkdir()
-    (tmp_path / ".fux" / "decoders").mkdir(parents=True)
+    (tmp_path / ".foxx" / "decoders").mkdir(parents=True)
     return tmp_path
 
 
 def _decoder(root: Path, name: str, marker: str) -> Path:
     """A consumer decoder that records each time its module body runs."""
     log = root / f"{name}.imports"
-    path = root / ".fux" / "decoders" / f"{name}.py"
+    path = root / ".foxx" / "decoders" / f"{name}.py"
     path.write_text(
         f"open({str(log)!r}, 'a').write('x')\n"
         f"EXTENSIONS = ('.foo',)\n"
@@ -80,16 +80,16 @@ def test_a_helper_edit_invalidates_too(repo: Path):
     """A `_helper.py` is not a decoder, but a decoder may import it."""
     _decoder(repo, "foo", "one")
     decode.registry(repo)
-    helper = repo / ".fux" / "decoders" / "_shared.py"
+    helper = repo / ".foxx" / "decoders" / "_shared.py"
     helper.write_text("X = 1\n", encoding="utf-8")
     decode.registry(repo)
     assert _imports(repo, "foo") == 2
 
 
 def test_a_broken_decoder_raises_on_every_call(repo: Path):
-    (repo / ".fux" / "decoders" / "bad.py").write_text("raise RuntimeError('no')\n", encoding="utf-8")
+    (repo / ".foxx" / "decoders" / "bad.py").write_text("raise RuntimeError('no')\n", encoding="utf-8")
     for _ in range(2):
-        with pytest.raises(FuxError, match="failed to import"):
+        with pytest.raises(FoxxError, match="failed to import"):
             decode.registry(repo)
 
 

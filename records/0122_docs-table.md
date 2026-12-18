@@ -7,11 +7,11 @@ description: One JSON line per document, sorted by id, so its position (docidx) 
 status: accepted
 amended: 2026-10-05
 date: 2026-08-19
-feature: "`.fux/runtime/docs.jsonl` — the derived doc table and the join key it defines"
-owns: [node/src/derive/docstable.mjs@74dd7c2a91a2, src/fux/derive/docstable.py@8e287539fe3c]
+feature: "`.foxx/runtime/docs.jsonl` — the derived doc table and the join key it defines"
+owns: [node/src/derive/docstable.mjs@a0b773ba32ba, src/foxx/derive/docstable.py@8e287539fe3c]
 laws: [L4]
 timestamp: 2026-08-19T00:00:00Z
-content_sha: 348cf6ce059b9d69ce30b77cc2ffe3c497fff34c3d71cb464319cee23879b12d
+content_sha: b7abdb69320cb6e730e4a9290cd012ffc9775bb0179d993742b3bdbb8f77c4d4
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -19,12 +19,12 @@ content_sha: 348cf6ce059b9d69ce30b77cc2ffe3c497fff34c3d71cb464319cee23879b12d
 **Owns** — the components this record decides:
 
 - [`node/src/derive/docstable.mjs`](../node/src/derive/docstable.mjs) · file
-- [`src/fux/derive/docstable.py`](../src/fux/derive/docstable.py) · file
+- [`src/foxx/derive/docstable.py`](../src/foxx/derive/docstable.py) · file
 
 **Describes** — reaches into, does not own:
 
-- [`src/fux/derive/_build.py::_read_committed`](../src/fux/derive/_build.py) · owned by [SR-T1-ACCELERATOR](0110_accelerator.md)
-- [`src/fux/derive/format.py`](../src/fux/derive/format.py) · owned by [SR-T1-ACCELERATOR](0110_accelerator.md)
+- [`src/foxx/derive/_build.py::_read_committed`](../src/foxx/derive/_build.py) · owned by [SR-T1-ACCELERATOR](0110_accelerator.md)
+- [`src/foxx/derive/format.py`](../src/foxx/derive/format.py) · owned by [SR-T1-ACCELERATOR](0110_accelerator.md)
 
 <!-- COMPONENTS-END -->
 
@@ -44,7 +44,7 @@ lookup table required.**
 
 ```mermaid
 flowchart LR
-    A[".fux/index/*.jsonl records,<br/>doc-major, COMMITTED"] -->|"fux build,<br/>sorted by id"| B["docs.jsonl —<br/>one line per doc"]
+    A[".foxx/index/*.jsonl records,<br/>doc-major, COMMITTED"] -->|"foxx build,<br/>sorted by id"| B["docs.jsonl —<br/>one line per doc"]
     B --> C["docidx = line position, 0-based"]
     C --> D["postings entries reference docidx"]
     C --> E["the field set is pinned in manifest.json"]
@@ -54,9 +54,9 @@ flowchart LR
 <summary><b>ASCII twin</b> — the same diagram, for terminals, diffs, and any reader without a Mermaid renderer</summary>
 
 ```text
-   .fux/index/*.jsonl records, doc-major, COMMITTED
+   .foxx/index/*.jsonl records, doc-major, COMMITTED
               |
-              |  fux build, sorted by id
+              |  foxx build, sorted by id
               v
    docs.jsonl — one line per doc:
      {archived, flen, id, loc, mtime, superseded, title}
@@ -73,13 +73,13 @@ flowchart LR
 
 ### Examples
 
-The first two lines of this repo's `.fux/runtime/docs.jsonl` — `docidx 0` and
+The first two lines of this repo's `.foxx/runtime/docs.jsonl` — `docidx 0` and
 `docidx 1`:
 
 ```console
-$ head -2 .fux/runtime/docs.jsonl
-{"archived":false,"flen":[4913,135,10,2],"id":"file:CLAUDE.md","loc":"CLAUDE.md","mtime":1787383116,"superseded":false,"title":"CLAUDE.md — coding-agent guide for the Fux engine"}
-{"archived":false,"flen":[945,6,1,2],"id":"file:README.md","loc":"README.md","mtime":1787414909,"superseded":false,"title":"Fux"}
+$ head -2 .foxx/runtime/docs.jsonl
+{"archived":false,"flen":[4913,135,10,2],"id":"file:CLAUDE.md","loc":"CLAUDE.md","mtime":1787383116,"superseded":false,"title":"CLAUDE.md — coding-agent guide for the Foxx engine"}
+{"archived":false,"flen":[945,6,1,2],"id":"file:README.md","loc":"README.md","mtime":1787414909,"superseded":false,"title":"Foxx"}
 ```
 
 Note what the table does that the committed record does not: `archived` and
@@ -102,7 +102,7 @@ repeating it inside every postings entry would bloat both the block line and the
 
 ### Decision
 
-**0. This record owns [`src/fux/derive/docstable.py`](../src/fux/derive/docstable.py) and its Node twin [`node/src/derive/docstable.mjs`](../node/src/derive/docstable.mjs)** since 2026-10-05 ([SR-WORK-OWNERSHIP](0054_WORK-ownership.md) decision 11, W-261 — Arpit's ruling that every `kind: component` record owns a file). The docs table's writer is a pure move out of `derive/_build.py` (and `build.mjs`): `write` — one sorted-key JSON row per document, in docidx order, byte-identical. `_build.py` still decides **when** it is written, in `build()`'s order, and computes its inputs in `_read_committed`; `format.py` keeps the constants and `write_json`, the serializer every runtime JSON file shares — both [SR-T1-ACCELERATOR](0110_accelerator.md)'s, both reached by this record's `describes` rows. ⚠ **This decision read *owns nothing, case (a)* until W-261, arguing that carving the file out would give one plane two owners for one pass.** The ruling answered it: the build orchestrates, this record owns the bytes of its one file.
+**0. This record owns [`src/foxx/derive/docstable.py`](../src/foxx/derive/docstable.py) and its Node twin [`node/src/derive/docstable.mjs`](../node/src/derive/docstable.mjs)** since 2026-10-05 ([SR-WORK-OWNERSHIP](0054_WORK-ownership.md) decision 11, W-261 — Arpit's ruling that every `kind: component` record owns a file). The docs table's writer is a pure move out of `derive/_build.py` (and `build.mjs`): `write` — one sorted-key JSON row per document, in docidx order, byte-identical. `_build.py` still decides **when** it is written, in `build()`'s order, and computes its inputs in `_read_committed`; `format.py` keeps the constants and `write_json`, the serializer every runtime JSON file shares — both [SR-T1-ACCELERATOR](0110_accelerator.md)'s, both reached by this record's `describes` rows. ⚠ **This decision read *owns nothing, case (a)* until W-261, arguing that carving the file out would give one plane two owners for one pass.** The ruling answered it: the build orchestrates, this record owns the bytes of its one file.
 
 **1. One JSON object per line: `archived`, `flen`, `id`, `loc`, `mtime`,
 `superseded`, `title`** — the set `derive/format.py::DOCS_FIELDS` names. It is
@@ -156,11 +156,11 @@ the same committed input, verified the same way as `manifest.json` and
 
 **Where this record's fixed values live — [L12](0014_LAW-12-values-live-in-config.md), W-225, 2026-09-27.**
 Each name below keeps its spelling in code and holds no literal: it is read from
-[`src/fux/constants.toml`](../src/fux/constants.toml), and a missing key stops the
+[`src/foxx/constants.toml`](../src/foxx/constants.toml), and a missing key stops the
 process naming it ([SR-CONSTANTS](0159_constants.md)). **The values are unchanged** —
 this moved where they are written, not what they are.
 
-- `src/fux/derive/format.py` — `RUNTIME_DIR` ← `[runtime] dir`, `BLOCK_SIZE` ← `[runtime] block_size`, `RUNTIME_SCHEMA` ← `[runtime] schema`, `DOCS_FIELDS` ← `[runtime] docs_fields`, `DOCS_NAME` ← `[runtime] docs`, `ANCHORS_DIR` ← `[runtime] anchors_dir`, `STATS_NAME` ← `[runtime] stats`, `MINED_NAME` ← `[runtime] mined`, `MANIFEST_NAME` ← `[runtime] manifest`, `STAMP_NAME` ← `[runtime] stamp`, `POSTINGS_DIR` ← `[runtime] postings_dir`, `DETERMINISTIC_FILES` ← `[graph] file`
+- `src/foxx/derive/format.py` — `RUNTIME_DIR` ← `[runtime] dir`, `BLOCK_SIZE` ← `[runtime] block_size`, `RUNTIME_SCHEMA` ← `[runtime] schema`, `DOCS_FIELDS` ← `[runtime] docs_fields`, `DOCS_NAME` ← `[runtime] docs`, `ANCHORS_DIR` ← `[runtime] anchors_dir`, `STATS_NAME` ← `[runtime] stats`, `MINED_NAME` ← `[runtime] mined`, `MANIFEST_NAME` ← `[runtime] manifest`, `STAMP_NAME` ← `[runtime] stamp`, `POSTINGS_DIR` ← `[runtime] postings_dir`, `DETERMINISTIC_FILES` ← `[graph] file`
 
 <!-- L12-VALUES-END -->
 
@@ -175,12 +175,12 @@ this moved where they are written, not what they are.
 
 **No decision here moved** (W-278, 2026-10-13): `derive/_build.py::_section_planes` no longer sums section statistics; the doc table's fields and `_read_committed` are untouched. The scan now reads `docs.jsonl` by byte pattern for a section's parent id when the runtime is fresh ([SR-SECTIONS](0161_sections.md) decision 7).
 
-**No decision here moved** (W-282, 2026-10-18): `derive/format.py` re-imports `runtime_dir` from `store/cachedir.py` (one formula, now core so the resident holder can read the stamp without importing the reader), and `derive/_build.py` gained `cmd_build`, the `fux build` handler, moved out of `ingest/`. Every field, name, byte and order this record states is unchanged; `fux ask/find/answer --json` were checked byte-identical before and after on this repository's own index.
+**No decision here moved** (W-282, 2026-10-18): `derive/format.py` re-imports `runtime_dir` from `store/cachedir.py` (one formula, now core so the resident holder can read the stamp without importing the reader), and `derive/_build.py` gained `cmd_build`, the `foxx build` handler, moved out of `ingest/`. Every field, name, byte and order this record states is unchanged; `foxx ask/find/answer --json` were checked byte-identical before and after on this repository's own index.
 
 ### Consequences
 
 - **`docidx` is meaningful only within one build of one corpus.** It is never
-  persisted outside `.fux/runtime/`, and nothing may treat it as a stable
+  persisted outside `.foxx/runtime/`, and nothing may treat it as a stable
   identifier across builds or across corpora — `id` remains the only durable
   identifier.
 - **Adding or removing one document can shift every later document's `docidx`.**
@@ -207,12 +207,12 @@ this moved where they are written, not what they are.
 
 ### Reference (required)
 
-- Generator — [`src/fux/derive/_build.py`](../src/fux/derive/_build.py)
+- Generator — [`src/foxx/derive/_build.py`](../src/foxx/derive/_build.py)
   (`_write_docs()`, `_read_committed()`); the field set and the postings entry
-  layout — [`src/fux/derive/format.py`](../src/fux/derive/format.py).
+  layout — [`src/foxx/derive/format.py`](../src/foxx/derive/format.py).
 - The consumers of what the table carries —
-  [`src/fux/query/bm25f.py`](../src/fux/query/bm25f.py) (`derive_wlen`) and
-  [`src/fux/query/rank.py`](../src/fux/query/rank.py) (`Weighting.of`).
+  [`src/foxx/query/bm25f.py`](../src/foxx/query/bm25f.py) (`derive_wlen`) and
+  [`src/foxx/query/rank.py`](../src/foxx/query/rank.py) (`Weighting.of`).
 - The parent record — [SR-T1-ACCELERATOR](0110_accelerator.md); the freshness
   check that pins the field set —
   [SR-RUNTIME-MANIFEST](0123_runtime-manifest.md).
@@ -227,12 +227,12 @@ different builds or two different corpora, or if any field in the table is ever
 
 ```bash
 # 1. nothing caches docidx across builds
-grep -rn docidx src/fux/derive/
+grep -rn docidx src/foxx/derive/
 # expect: every consumer reads docidx fresh from the current build; none caches
-# it across builds or writes it anywhere outside .fux/runtime/
+# it across builds or writes it anywhere outside .foxx/runtime/
 
 # 2. every field is carried, not derived
-grep -n '_write_docs' -A 20 src/fux/derive/_build.py
+grep -n '_write_docs' -A 20 src/foxx/derive/_build.py
 # expect: each value read off the record with .get(); no path matching, no
 # directory list, no recomputation
 ```
@@ -253,7 +253,7 @@ evidence.*
 
 **Code**
 
-- [`src/fux/derive/_build.py`](../src/fux/derive/_build.py)
-- [`src/fux/derive/format.py`](../src/fux/derive/format.py)
-- [`src/fux/query/bm25f.py`](../src/fux/query/bm25f.py)
-- [`src/fux/query/rank.py`](../src/fux/query/rank.py)
+- [`src/foxx/derive/_build.py`](../src/foxx/derive/_build.py)
+- [`src/foxx/derive/format.py`](../src/foxx/derive/format.py)
+- [`src/foxx/query/bm25f.py`](../src/foxx/query/bm25f.py)
+- [`src/foxx/query/rank.py`](../src/foxx/query/rank.py)

@@ -7,10 +7,10 @@ description: "Three files every session touches — the append-only worklog, the
 status: accepted
 date: 2026-09-14
 feature: the session contract — the three files, the running pointer, and how an agent narrates and answers
-owns: [scripts/commit-paths.py@aba59e8951c7, .claude/hooks/require-progress.sh@1f18eb786a47, .claude/hooks/block-main.py@57d209ceeed9, .claude/hooks/claim-guard.py@ad102d604eda, lockmaster.toml@fe12d0d45d7f]
+owns: [scripts/commit-paths.py@e262f7c6be7d, .claude/hooks/require-progress.sh@1f18eb786a47, .claude/hooks/block-main.py@57d209ceeed9, .claude/hooks/claim-guard.py@ad102d604eda, lockmaster.toml@ef0f9fe548bd]
 laws: []
 timestamp: 2026-09-14T00:00:00Z
-content_sha: c7c1581a5182b584194cb67b67b22aa8aeb1f3a526586d6e09c6dddd3df2ba3b
+content_sha: 6cf3b189f339575e420dbfa19ba1150c02ac83125142717dca86a01aaf9e4cf5
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -124,7 +124,7 @@ real regression and would have been filed as one.
    and a stop is its own sentence.**
 
    ```text
-   → W-56: building fux-lab from SETUP-LAB
+   → W-56: building foxx-lab from SETUP-LAB
    ✓ W-56 lab environment · → W-56 playground corpus
    ✓ W-56 · → W-59: the R4 measurement
    ```
@@ -156,7 +156,7 @@ real regression and would have been filed as one.
     in exactly the shape a real regression takes — noise gets distrusted, this
     gets filed. Interleaving arms (`A B A B`) defends the *difference* and never
     the absolute number. Recorded as an unguarded gap in
-    [`work/setup/fux-benchmark.md`](../work/setup/fux-benchmark.md) standing rule 0a.
+    [`work/setup/foxx-benchmark.md`](../work/setup/foxx-benchmark.md) standing rule 0a.
 
 13. 🔴 **TWO STRIKES → A GATE. A failure class this file records twice becomes
     a test or a mechanical check IN THE SAME CHANGE that records the second
@@ -206,7 +206,7 @@ real regression and would have been filed as one.
     ([SR-WORK-ARCHIVE](0062_WORK-archive.md) decision 5). **First cut: 3.0.0
     GA.**
 15. 🔴 **Changes land on `main` through lockmaster** (Arpit, 2026-10-26 —
-    lockmaster W-09: *"implement in codelaw and fux"*). An agent session never
+    lockmaster W-09: *"implement in codelaw and foxx"*). An agent session never
     commits to `main`: `.claude/hooks/block-main.py` refuses it (a plain
     `git push` of `main` passes — every option on its allow-list, no `+` or `:`
     refspec; the decider, 2026-10-26), and `claim-guard.py` warns on a write
@@ -216,15 +216,15 @@ real regression and would have been filed as one.
     `lockmaster submit -m "…"`, which lands only the claimed paths, one change
     at a time, after the checks in [`lockmaster.toml`](../lockmaster.toml) —
     and **rebuilds the committed index in every landing** (Arpit, 2026-10-26:
-    *"Rebuild on landing"*), so `main`'s `.fux/index` is always its docs'.
+    *"Rebuild on landing"*), so `main`'s `.foxx/index` is always its docs'.
     **The hooks pinned in `.claude/lockmaster.lock` are lockmaster's kit**
     (`disk-budget`, `now-ledger`, `worktree-cleanup`, `release-locks`,
     `session-lock`, `inject-inbox`, `stop-if-blocked`, `require-progress`,
     `guard-open-work-inbox`, `block-main`, `claim-guard`) — changed in the
     lockmaster repository's `kit/` and re-installed with `lockmaster install .`,
     never edited here; their behaviour is tested there
-    (`tests/test_kit_hooks.py`). The golden guards and `fux-index-hint.sh` stay
-    fux's own. The decider's own terminal can still commit by hand.
+    (`tests/test_kit_hooks.py`). The golden guards and `foxx-index-hint.sh` stay
+    foxx's own. The decider's own terminal can still commit by hand.
 
 ### Consequences
 
@@ -260,7 +260,7 @@ real regression and would have been filed as one.
   statement of the entry format decision 1 requires.
 - [`work/INTERVIEW.md`](../work/INTERVIEW.md) — the succession document
   decision 3 governs.
-- [`work/setup/fux-benchmark.md`](../work/setup/fux-benchmark.md) standing rule
+- [`work/setup/foxx-benchmark.md`](../work/setup/foxx-benchmark.md) standing rule
   0a — where decision 12's hazard is recorded as unguarded.
 - [SR-WORK-OPEN-QUEUE](0051_WORK-open-queue.md) — the queue's own obligations,
   which this record defers to and does not restate.
@@ -290,4 +290,4 @@ evidence.*
 
 - [`work/WORKLOG.md`](../work/WORKLOG.md) · [`work/INTERVIEW.md`](../work/INTERVIEW.md)
 - [`work/IMPLEMENTATION.md`](../work/IMPLEMENTATION.md) · [`work/NOW.md`](../work/NOW.md)
-- [`work/setup/fux-benchmark.md`](../work/setup/fux-benchmark.md)
+- [`work/setup/foxx-benchmark.md`](../work/setup/foxx-benchmark.md)

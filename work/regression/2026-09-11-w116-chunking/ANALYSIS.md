@@ -28,8 +28,8 @@ Three independent things each of which would have caught it:
    siblings under a `# <filename>` title*. ⚠ **And that section was missing from
    the shipped template**, added to the committed rendering and never to its
    source (repaired the same day). **So the guidance existed and could not be
-   read by anyone who installed fux.**
-2. **`fux doctor` has a `decoder bindings` row** — it checks a binding resolves,
+   read by anyone who installed foxx.**
+2. **`foxx doctor` has a `decoder bindings` row** — it checks a binding resolves,
    not that what comes out has a title.
 3. **A test asserting "decoding succeeded" passes on it.** The skill's own
    verification section names this exact trap — *four defects in the shipped
@@ -46,14 +46,14 @@ indexes cleanly.
 
 **The sharpest finding here, and it is not about titles.** Reuse is keyed on the
 document's **content sha**. A decoder fix moves no document's bytes, so
-`fux ingest` **carries the old records forward** and the fix reaches nothing.
+`foxx ingest` **carries the old records forward** and the fix reaches nothing.
 
 **Repro** — this bit during this very session:
 
 ```bash
-cd ~/my_programs/fux   # after fixing jsonl.py
-python -m fux.cli ingest        # titles still "Record 1"
-python -m fux.cli ingest --full # titles repaired
+cd ~/my_programs/foxx   # after fixing jsonl.py
+python -m foxx.cli ingest        # titles still "Record 1"
+python -m foxx.cli ingest --full # titles repaired
 ```
 
 **`pii.toml` and `[index]` each closed this hole with a digest**
@@ -73,12 +73,12 @@ Today, in one session:
 
 | what | reached the repo? |
 |---|---|
-| the chunking section added to `.claude/skills/fux-decoder/SKILL.md` | **not the template** → no user got it |
-| the command-resolution ladder added to `fux.agent.md`'s template | **not this repo's copy** |
-| the `jsonl`/`json` fix in `src/fux/decode/` | **not `.fux/decoders/`**, which is what runs |
+| the chunking section added to `.claude/skills/foxx-decoder/SKILL.md` | **not the template** → no user got it |
+| the command-resolution ladder added to `foxx.agent.md`'s template | **not this repo's copy** |
+| the `jsonl`/`json` fix in `src/foxx/decode/` | **not `.foxx/decoders/`**, which is what runs |
 
 **All three are the same mechanism**: write-if-missing, correct for a consumer,
-wrong for fux's own repository — which is the *source* of what it ships.
+wrong for foxx's own repository — which is the *source* of what it ships.
 **Both are now gated**
 (`test_this_repos_own_agent_files_still_match_the_templates_that_ship`,
 `test_this_repos_own_decoders_still_match_the_package_modules`). ⚠ Neither gate

@@ -1,6 +1,6 @@
 ---
 type: Analysis
-description: "W-257 capture analysis, written before any score exists. It holds no diagnosis of ranking quality, because that needs Arpit's score. What it does diagnose: the two process defects the run surfaced (a one-paragraph placebo, a lab with no fux-enrich skill), each with the specific change and a repro. It also names what stays open."
+description: "W-257 capture analysis, written before any score exists. It holds no diagnosis of ranking quality, because that needs Arpit's score. What it does diagnose: the two process defects the run surfaced (a one-paragraph placebo, a lab with no foxx-enrich skill), each with the specific change and a repro. It also names what stays open."
 run: 2026-10-10-enriched-rung
 item: W-257
 filed: 2026-10-10
@@ -21,21 +21,21 @@ capture.
 - **Change (`79bc22ea`):** `placebo.py --per-line` writes one word-matched line
   per question line, from the same pool, keeping the bullet. The default mode
   is unchanged. Any `skill:` stamp is now replaced (the old code matched only
-  `fux-enrich@1`).
+  `foxx-enrich@1`).
 - **Repro:** `python3 -I tools/quality-controls/placebo.py --per-line
   <enrich-dir> <out>`. On this rung: 0/1,000 line-count mismatches, −1.1 %
   words. Tests: `tests/test_quality_controls.py` (per-line shape, stamp).
 
-## 2. `fux-lab` has no fux-enrich skill, so a blind author falls back to `--help`
+## 2. `foxx-lab` has no foxx-enrich skill, so a blind author falls back to `--help`
 
-- **Cause:** the skill lives in the fux repo's `.claude/skills/`, which the
-  blind protocol forbids opening. `fux-lab` has no copy, and `fux enrich
+- **Cause:** the skill lives in the foxx repo's `.claude/skills/`, which the
+  blind protocol forbids opening. `foxx-lab` has no copy, and `foxx enrich
   --help` does not describe the file format. The author learned the format from
   a probe file's error and chose one question per chunk.
 - **Change (proposed, not made; the lab's contents are Arpit's to change):**
-  copy the shipped skill into `~/my_programs/fux-lab/.claude/skills/fux-enrich/`
+  copy the shipped skill into `~/my_programs/foxx-lab/.claude/skills/foxx-enrich/`
   before the next blind authoring, so "follow the skill" has something to
-  follow. **Repro of the gap:** `ls ~/my_programs/fux-lab/.claude/skills/`.
+  follow. **Repro of the gap:** `ls ~/my_programs/foxx-lab/.claude/skills/`.
 - **Consequence for this run:** amendment 1's sentence travels with every
   verdict.
 
@@ -45,7 +45,7 @@ capture.
 With `ctx` zeroed, enrichment still changes `df` and document length. So
 *"the first-pass refusal rate"* is defined only for the state the author ran
 in. This run keeps the author's. **Unresolved:** whether `--check` should
-neutralise its own enrichment's `df` contribution. That is a `fux enrich`
+neutralise its own enrichment's `df` contribution. That is a `foxx enrich`
 change, out of this run's scope (rule 4). It is noted for SR-ENRICH d16's
 rewrite.
 

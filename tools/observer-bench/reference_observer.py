@@ -7,14 +7,14 @@ real subscriber does**. Cage's observer writes cage's ledger; a `p50` measured
 here must never be reported as a subscriber's.
 
 W-181 resolved the fork it was filed with in favour of running this **first**:
-the seam's cost exists today and is fux's to know, while a subscriber's cost is
-not fux's to write and not fux's to promise. **Cage's real observer is the
+the seam's cost exists today and is foxx's to know, while a subscriber's cost is
+not foxx's to write and not foxx's to promise. **Cage's real observer is the
 reopen trigger**, not an alternative to measuring what can be measured now.
 
 Deliberately the CHEAPEST honest observer:
 
 - one `open`/`write`/`close` per call, no buffering across runs, because a
-  subscriber that batches in memory would be measuring an optimisation fux does
+  subscriber that batches in memory would be measuring an optimisation foxx does
   not control;
 - no import of anything outside the stdlib;
 - no work derived from the record's contents, so the number does not move with
@@ -31,7 +31,7 @@ import os
 
 
 def observe(record: dict) -> None:
-    path = os.environ.get("FUX_REFERENCE_OBSERVER_LOG")
+    path = os.environ.get("FOXX_REFERENCE_OBSERVER_LOG")
     if not path:
         return
     with open(path, "a", encoding="utf-8") as handle:

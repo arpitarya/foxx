@@ -5,7 +5,7 @@
 (laws given their own range) and again on **2026-09-13** (`records/` to the
 repo root, then the WORK range). Both passes repointed the records and the
 queue and **both left the rest of the tree behind**: after the second, 40 dead
-paths sat in `src/fux/` docstrings, 11 in `tests/`, 5 in the decoders `fux
+paths sat in `src/foxx/` docstrings, 11 in `tests/`, 5 in the decoders `foxx
 setup` writes into a consumer's repo, and 24 in the agent skills. Nothing
 failed. A dead `[SR-TUNE](../../records/0038_tuning.md)` in a docstring is
 invisible to every other check here, and CI stayed green through both.
@@ -54,15 +54,15 @@ _FROZEN_PREFIXES = (
 )
 
 #: GENERATED, not authored: these are rebuilt from source and their staleness is
-#: a re-ingest/re-build problem, never a citation to repair by hand. `.fux/`'s
+#: a re-ingest/re-build problem, never a citation to repair by hand. `.foxx/`'s
 #: AUTHORED extension points — `decoders/`, `fetchers/`, `sources/` — are NOT
 #: here and are checked like any other source (L10: they are the one place
 #: readable source IS the contract).
 _GENERATED_PREFIXES = (
-    ".fux/index/",
-    ".fux/runtime/",
-    ".fux/enrich/",
-    ".fux/acquired/",
+    ".foxx/index/",
+    ".foxx/runtime/",
+    ".foxx/enrich/",
+    ".foxx/acquired/",
 )
 
 #: This file names real record paths in its own docstring to say what it flags —
@@ -174,8 +174,8 @@ def test_the_frozen_set_is_exact_paths_and_prefixes_not_a_pattern() -> None:
     assert _is_frozen("tools/maintenance-bench/PRE-REGISTRATION.md")
     assert not _is_frozen("work/WORKLOG-notes.md")
     assert not _is_frozen("work/regression-summary.md")
-    assert not _is_frozen("src/fux/tune.py")
-    # the authored halves of `.fux/` stay checked; only generated planes skip
-    assert _is_frozen(".fux/runtime/graph.json")
-    assert not _is_frozen(".fux/decoders/csv.py")
-    assert not _is_frozen(".fux/fetchers/http.py")
+    assert not _is_frozen("src/foxx/tune.py")
+    # the authored halves of `.foxx/` stay checked; only generated planes skip
+    assert _is_frozen(".foxx/runtime/graph.json")
+    assert not _is_frozen(".foxx/decoders/csv.py")
+    assert not _is_frozen(".foxx/fetchers/http.py")

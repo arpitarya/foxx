@@ -11,7 +11,7 @@ timestamp: 2026-08-27T17:45:00Z
 **Apparatus:** [`tools/quality-controls/decoys.jsonl`](../../../tools/quality-controls/decoys.jsonl),
 built 2026-08-27 as one of [ADR-RS](../../../docs/adr/0036_predictions.md)
 decision 15's three owed controls.
-**Corpus:** `fux-playground`, 10 documents, enriched, reranker on — the state it
+**Corpus:** `foxx-playground`, 10 documents, enriched, reranker on — the state it
 normally grades in.
 
 > **A SURFACE CAPTURE of a control's own behaviour.** It gates no prediction,

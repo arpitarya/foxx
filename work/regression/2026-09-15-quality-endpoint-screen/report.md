@@ -109,6 +109,6 @@ Part B, when it runs, is a paired run and owes the disclosure in full.
 
 - **Nothing about whether proximity reranking helps.** It measures the
   *instrument*, not the feature. `off` vs `on` has not been run.
-- **Nothing about a corpus that is not this one.** The contests are fux's own
+- **Nothing about a corpus that is not this one.** The contests are foxx's own
   tree — **dogfood**, and the Part B pre-registration carries that label.
 - **No default moves.** Output is evidence.

@@ -9,12 +9,12 @@ filed: 2026-09-15
 
 ## 1 · The diagnosis
 
-**`.fux/index/` is committed, and a writer drops an untracked, un-ignored file
+**`.foxx/index/` is committed, and a writer drops an untracked, un-ignored file
 into it for the duration of a rename.** Everything else follows:
 
 - `_atomic_write` writes `<shard>.jsonl.tmp` as a **sibling**, which is correct —
   `os.replace` is only atomic within a filesystem, and a sibling guarantees that.
-- `.fux/.gitignore` ignores **by name**, deliberately: its own header says
+- `.foxx/.gitignore` ignores **by name**, deliberately: its own header says
   *"NEVER add `*` here"*, because a blanket ignore would silently drop the
   committed planes. `*.tmp` is not among the names.
 - `post-commit` **defers** — it returns before the re-index finishes — so a
@@ -22,7 +22,7 @@ into it for the duration of a rename.** Everything else follows:
   working as designed, not a misuse.
 
 **So an ordinary two-commits-in-a-row sequence can fail a consumer's `git add`,
-with a message about fux's internals, on a repository where nothing is wrong.**
+with a message about foxx's internals, on a repository where nothing is wrong.**
 
 ⚠ **`git status` has the same exposure** and is not covered by this capture: it
 also stats what it lists, and a transient `.tmp` in a tracked directory is
@@ -32,8 +32,8 @@ reported as untracked or triggers the same stat failure. Unmeasured here.
 
 | | what it does | assessment |
 |---|---|---|
-| **A · ignore `*.tmp` under `.fux/index/`** | one line in the generated `.gitignore` | cheap, and **it does not close the window** — `git add -A` can still stat a path it listed before the rename, and an ignore rule applied afterwards does not un-fail the stat. ⚠ It also weakens `doctor`'s ignore-rule assertion, whose whole point is that ignores are by name |
-| **B · write the temp file OUTSIDE the committed directory** | `.fux/runtime/` (already gitignored) + `os.replace` | ⚠ **`os.replace` across filesystems is not atomic and raises `OSError`.** `.fux/runtime/` is normally the same filesystem, but "normally" is not a guarantee a writer may rest on |
+| **A · ignore `*.tmp` under `.foxx/index/`** | one line in the generated `.gitignore` | cheap, and **it does not close the window** — `git add -A` can still stat a path it listed before the rename, and an ignore rule applied afterwards does not un-fail the stat. ⚠ It also weakens `doctor`'s ignore-rule assertion, whose whole point is that ignores are by name |
+| **B · write the temp file OUTSIDE the committed directory** | `.foxx/runtime/` (already gitignored) + `os.replace` | ⚠ **`os.replace` across filesystems is not atomic and raises `OSError`.** `.foxx/runtime/` is normally the same filesystem, but "normally" is not a guarantee a writer may rest on |
 | **C · a dot-prefixed temp name in the same directory** | `.<shard>.jsonl.tmp`, sibling, plus the ignore line | ✅ **the sibling property is kept** (same filesystem, still atomic) and the file is no longer picked up by an `-A` walk the way an ordinary name is |
 
 **Recommendation: C, with A's ignore line beside it**, and a soak re-run at
@@ -54,7 +54,7 @@ it. The fix is **W-185**.
 ## 3a · And then it fired in the real suite
 
 The report's addendum records it: `tests_e2e` run 2 of 3, same day,
-`fatal: unable to stat '.fux/index/ad.jsonl.tmp'`, in
+`fatal: unable to stat '.foxx/index/ad.jsonl.tmp'`, in
 `test_post_commit_defers_and_a_detached_runner_drains_the_list`.
 
 **So the mechanism needs no harness.** The soak's contribution turns out to be
@@ -73,7 +73,7 @@ test's own logic.
 
 **Noted rather than silently applied**, per the per-run contract.
 
-§2 said of candidate A (*ignore `*.tmp` under `.fux/index/`*): *"it does not
+§2 said of candidate A (*ignore `*.tmp` under `.foxx/index/`*): *"it does not
 close the window — `git add -A` can still stat a path it listed before the
 rename."* **That is false, and it was reasoning where a measurement was
 available.** An excluded path is not walked at all, so there is no stat to fail.

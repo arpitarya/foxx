@@ -7,11 +7,11 @@ description: n and the RAW per-field token-count totals — computed once at bui
 status: accepted
 date: 2026-08-19
 amended: 2026-10-05
-feature: "`.fux/runtime/stats.json` — the corpus-wide aggregates, and the rule that they are stored raw"
-owns: [node/src/derive/stats.mjs@04eace0fe7a4, src/fux/derive/stats.py@b9882b444f9a]
+feature: "`.foxx/runtime/stats.json` — the corpus-wide aggregates, and the rule that they are stored raw"
+owns: [node/src/derive/stats.mjs@2e031b6c9b5b, src/foxx/derive/stats.py@b9882b444f9a]
 laws: [L4]
 timestamp: 2026-08-19T00:00:00Z
-content_sha: 168c644ba740d47b635bfeed109859154526d31a4400258eddf26916ad1cb1a0
+content_sha: cd3f12acbead792f23abd388d1bc0df6befac0659e1c528237dfa5f99a7ee909
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -19,15 +19,15 @@ content_sha: 168c644ba740d47b635bfeed109859154526d31a4400258eddf26916ad1cb1a0
 **Owns** — the components this record decides:
 
 - [`node/src/derive/stats.mjs`](../node/src/derive/stats.mjs) · file
-- [`src/fux/derive/stats.py`](../src/fux/derive/stats.py) · file
+- [`src/foxx/derive/stats.py`](../src/foxx/derive/stats.py) · file
 
 **Describes** — reaches into, does not own:
 
-- [`src/fux/derive/_build.py::_read_committed`](../src/fux/derive/_build.py) · owned by [SR-T1-ACCELERATOR](0110_accelerator.md)
-- [`src/fux/derive/accel.py`](../src/fux/derive/accel.py) · owned by [SR-T1-ACCELERATOR](0110_accelerator.md)
-- [`src/fux/derive/format.py`](../src/fux/derive/format.py) · owned by [SR-T1-ACCELERATOR](0110_accelerator.md)
-- [`src/fux/query/bm25f.py`](../src/fux/query/bm25f.py) · owned by [SR-RANKING](0111_ranking.md)
-- [`src/fux/query/scan.py`](../src/fux/query/scan.py) · owned by [SR-ASK](0103_ask.md)
+- [`src/foxx/derive/_build.py::_read_committed`](../src/foxx/derive/_build.py) · owned by [SR-T1-ACCELERATOR](0110_accelerator.md)
+- [`src/foxx/derive/accel.py`](../src/foxx/derive/accel.py) · owned by [SR-T1-ACCELERATOR](0110_accelerator.md)
+- [`src/foxx/derive/format.py`](../src/foxx/derive/format.py) · owned by [SR-T1-ACCELERATOR](0110_accelerator.md)
+- [`src/foxx/query/bm25f.py`](../src/foxx/query/bm25f.py) · owned by [SR-RANKING](0111_ranking.md)
+- [`src/foxx/query/scan.py`](../src/foxx/query/scan.py) · owned by [SR-ASK](0103_ask.md)
 
 <!-- COMPONENTS-END -->
 
@@ -58,7 +58,7 @@ than baked in.
 
 ```mermaid
 flowchart LR
-    A[".fux/index/*.jsonl,<br/>every record's flen"] -->|"fux build, one pass:<br/>SUM the raw counts, per field"| B["stats.json:<br/>{n, total_flen}"]
+    A[".foxx/index/*.jsonl,<br/>every record's flen"] -->|"foxx build, one pass:<br/>SUM the raw counts, per field"| B["stats.json:<br/>{n, total_flen}"]
     B -->|"derive_wlen(total_flen, scoring)<br/>AT QUERY TIME"| W["total_wlen<br/>avg_wlen = total_wlen / n"]
     W --> C["BM25F length<br/>normalisation"]
     B -.->|"newest_mtime — REMOVED 2026-09-13<br/>with the recency prior it served"| D["(gone)"]
@@ -68,9 +68,9 @@ flowchart LR
 <summary><b>ASCII twin</b> — the same diagram, for terminals, diffs, and any reader without a Mermaid renderer</summary>
 
 ```text
-   .fux/index/*.jsonl -- every record's flen, one pass
+   .foxx/index/*.jsonl -- every record's flen, one pass
               |
-              |  fux build: total_flen[i] += flen[i]   RAW, never weighted
+              |  foxx build: total_flen[i] += flen[i]   RAW, never weighted
               v
    stats.json: {n: document count,
                 total_flen: five RAW per-field token-count totals}
@@ -100,7 +100,7 @@ and gitignored, and inventing a line of JSON for a build nobody ran is exactly
 the fabricated evidence a dated capture exists to avoid.
 
 ```console
-$ fux build && cat .fux/runtime/stats.json
+$ foxx build && cat .foxx/runtime/stats.json
 ```
 
 ---
@@ -116,7 +116,7 @@ that per query would scale with corpus size on the hot path.
 
 ### Decision
 
-**0. This record owns [`src/fux/derive/stats.py`](../src/fux/derive/stats.py) and its Node twin [`node/src/derive/stats.mjs`](../node/src/derive/stats.mjs)** since 2026-10-05 ([SR-WORK-OWNERSHIP](0054_WORK-ownership.md) decision 11, W-261 — Arpit's ruling that every `kind: component` record owns a file). The stats plane's writer is a pure move out of `derive/_build.py` (and `build.mjs`): `payload` and `write` — the raw totals and their key set, byte-identical. `_build.py` still decides **when** it is written, in `build()`'s order, and computes its inputs in `_read_committed`; `format.py` keeps the constants and `write_json`, the serializer every runtime JSON file shares — both [SR-T1-ACCELERATOR](0110_accelerator.md)'s, both reached by this record's `describes` rows. ⚠ **This decision read *owns nothing, case (a)* until W-261, arguing that carving the file out would give one plane two owners for one pass.** The ruling answered it: the build orchestrates, this record owns the bytes of its one file.
+**0. This record owns [`src/foxx/derive/stats.py`](../src/foxx/derive/stats.py) and its Node twin [`node/src/derive/stats.mjs`](../node/src/derive/stats.mjs)** since 2026-10-05 ([SR-WORK-OWNERSHIP](0054_WORK-ownership.md) decision 11, W-261 — Arpit's ruling that every `kind: component` record owns a file). The stats plane's writer is a pure move out of `derive/_build.py` (and `build.mjs`): `payload` and `write` — the raw totals and their key set, byte-identical. `_build.py` still decides **when** it is written, in `build()`'s order, and computes its inputs in `_read_committed`; `format.py` keeps the constants and `write_json`, the serializer every runtime JSON file shares — both [SR-T1-ACCELERATOR](0110_accelerator.md)'s, both reached by this record's `describes` rows. ⚠ **This decision read *owns nothing, case (a)* until W-261, arguing that carving the file out would give one plane two owners for one pass.** The ruling answered it: the build orchestrates, this record owns the bytes of its one file.
 
 **1. Fields: `n` and `total_flen`.** The membership bar is **corpus-wide,
 unsupplied by any single posting, needed on the hot path**, and both pass it.
@@ -131,13 +131,13 @@ storage nobody can account for. The veto below now fires in both directions.
 
 **2. `total_flen` is RAW, and this is the decision the file exists for.** It was
 once a stored *weighted* total, and that made it a **stored function of a
-tunable**. The moment field weights became `.fux/config/tune.toml` keys, `avg_wlen`
+tunable**. The moment field weights became `.foxx/config/tune.toml` keys, `avg_wlen`
 would move on the scan path — which derives it per query — and **not** on the
 accelerator path, which read the baked number. Same corpus, two `avg_wlen`s: the
 two paths returning different bytes, which is [SR-ASK](0103_ask.md)'s
 differential law breaking.
 
-⚠ **And it would have needed a `fux build` to repair**, which is the part that
+⚠ **And it would have needed a `foxx build` to repair**, which is the part that
 made it unshippable rather than merely wrong. **A knob whose effect requires a
 rebuild is not a knob**, and the whole claim under [SR-TUNE](0135_tuning.md) is
 that editing ordering cannot touch the maintenance path.
@@ -181,10 +181,10 @@ silently and corpus-wide.
 same committed input.
 
 ⚠ **Unchanged by W-210 (2026-09-22), and touched here only because the register
-says so.** That change edited two things in `src/fux/store/fuxdir.py`: the
+says so.** That change edited two things in `src/foxx/store/foxxdir.py`: the
 `runtime` kind's description string, which gained `runtime/trace/`
-([SR-DOTFUX](0102_fux-directory.md); [SR-SERVE](0158_serve.md)), and the verb
-table `_readme()` writes, which gained `fux serve`
+([SR-DOTFOXX](0102_foxx-directory.md); [SR-SERVE](0158_serve.md)), and the verb
+table `_readme()` writes, which gained `foxx serve`
 ([SR-CLI](0101_cli-surface.md)). **Neither reaches this record's claim on that
 file**, and saying so is the point of the freshness gate — the prompt is *re-read
 the record*, and the honest outcome of re-reading it can be *nothing moved*.
@@ -204,11 +204,11 @@ nothing to `stats.json`.
 
 **Where this record's fixed values live — [L12](0014_LAW-12-values-live-in-config.md), W-225, 2026-09-27.**
 Each name below keeps its spelling in code and holds no literal: it is read from
-[`src/fux/constants.toml`](../src/fux/constants.toml), and a missing key stops the
+[`src/foxx/constants.toml`](../src/foxx/constants.toml), and a missing key stops the
 process naming it ([SR-CONSTANTS](0159_constants.md)). **The values are unchanged** —
 this moved where they are written, not what they are.
 
-- `src/fux/derive/format.py` — `RUNTIME_DIR` ← `[runtime] dir`, `BLOCK_SIZE` ← `[runtime] block_size`, `RUNTIME_SCHEMA` ← `[runtime] schema`, `DOCS_FIELDS` ← `[runtime] docs_fields`, `DOCS_NAME` ← `[runtime] docs`, `ANCHORS_DIR` ← `[runtime] anchors_dir`, `STATS_NAME` ← `[runtime] stats`, `MINED_NAME` ← `[runtime] mined`, `MANIFEST_NAME` ← `[runtime] manifest`, `STAMP_NAME` ← `[runtime] stamp`, `POSTINGS_DIR` ← `[runtime] postings_dir`, `DETERMINISTIC_FILES` ← `[graph] file`
+- `src/foxx/derive/format.py` — `RUNTIME_DIR` ← `[runtime] dir`, `BLOCK_SIZE` ← `[runtime] block_size`, `RUNTIME_SCHEMA` ← `[runtime] schema`, `DOCS_FIELDS` ← `[runtime] docs_fields`, `DOCS_NAME` ← `[runtime] docs`, `ANCHORS_DIR` ← `[runtime] anchors_dir`, `STATS_NAME` ← `[runtime] stats`, `MINED_NAME` ← `[runtime] mined`, `MANIFEST_NAME` ← `[runtime] manifest`, `STAMP_NAME` ← `[runtime] stamp`, `POSTINGS_DIR` ← `[runtime] postings_dir`, `DETERMINISTIC_FILES` ← `[graph] file`
 
 <!-- L12-VALUES-END -->
 
@@ -226,11 +226,11 @@ The stats plane is unchanged by identifier families; the scan and the accelerato
 
 **W-236 — section records (2026-10-10; built on branch `w236-sections`, unmerged until [its run](../work/regression/2026-10-10-section-records/PRE-REGISTRATION.md) passes).** Two raw keys join the plane: **`sec_units`** (section records plus sectionless documents) and **`sec_total_flen`** (their raw body and heading totals). They are the section `avg_wlen`, weighted at query time ([SR-SECTIONS](0161_sections.md) decision 5). Raw for the reason `total_flen` is raw.
 
-**W-278 — the section keys leave (2026-10-13; same branch, unmerged).** `sec_units` and `sec_total_flen` are **removed** from `stats.json` on both readers. The third form of the section term scores every unit on the **document** `avg_wlen` ([SR-SECTIONS](0161_sections.md) decision 5), so nothing reads a section average. `RUNTIME_SCHEMA` bumps, so `is_fresh` refuses a plane built with them and the next `fux build` drops them. The differential law has one number fewer to transcribe.
+**W-278 — the section keys leave (2026-10-13; same branch, unmerged).** `sec_units` and `sec_total_flen` are **removed** from `stats.json` on both readers. The third form of the section term scores every unit on the **document** `avg_wlen` ([SR-SECTIONS](0161_sections.md) decision 5), so nothing reads a section average. `RUNTIME_SCHEMA` bumps, so `is_fresh` refuses a plane built with them and the next `foxx build` drops them. The differential law has one number fewer to transcribe.
 
 **No decision here moved** (W-273 phase 2, 2026-10-13): `derive/accel.py`, which reads this plane, lost the scan's section route to `query/sections.py`.
 
-**No decision here moved** (W-282, 2026-10-18): `derive/format.py` re-imports `runtime_dir` from `store/cachedir.py` (one formula, now core so the resident holder can read the stamp without importing the reader), and `derive/_build.py` gained `cmd_build`, the `fux build` handler, moved out of `ingest/`. Every field, name, byte and order this record states is unchanged; `fux ask/find/answer --json` were checked byte-identical before and after on this repository's own index.
+**No decision here moved** (W-282, 2026-10-18): `derive/format.py` re-imports `runtime_dir` from `store/cachedir.py` (one formula, now core so the resident holder can read the stamp without importing the reader), and `derive/_build.py` gained `cmd_build`, the `foxx build` handler, moved out of `ingest/`. Every field, name, byte and order this record states is unchanged; `foxx ask/find/answer --json` were checked byte-identical before and after on this repository's own index.
 
 **Documents turned off (W-306, [SR-LAW-15](0017_LAW-15-off-means-off.md)).** The runtime stats count every document, off ones included — `n`, `df` and `avg_wlen` are the corpus's, so no other document's score moves.
 
@@ -240,7 +240,7 @@ The stats plane is unchanged by identifier families; the scan and the accelerato
   every query.
 - **A corpus change moves length normalisation for every document.** That is the
   intended BM25F behaviour, not a side effect to guard against.
-- **Editing a field weight moves it too, with no `fux build` at all.** That is
+- **Editing a field weight moves it too, with no `foxx build` at all.** That is
   the property the raw-totals shape bought: ordering is editable without
   touching the maintenance path.
 - **`avg_wlen` costs a five-element weighted sum per query rather than a dict
@@ -276,11 +276,11 @@ The stats plane is unchanged by identifier families; the scan and the accelerato
 
 ### Reference (required)
 
-- Generator — [`src/fux/derive/_build.py`](../src/fux/derive/_build.py)
+- Generator — [`src/foxx/derive/_build.py`](../src/foxx/derive/_build.py)
   (`_read_committed()`, the `stats` dict, the write to `fmt.STATS_NAME`).
-- The consumers — [`src/fux/derive/accel.py`](../src/fux/derive/accel.py)
+- The consumers — [`src/foxx/derive/accel.py`](../src/foxx/derive/accel.py)
   reads this file into `rank.Corpus`;
-  [`src/fux/query/scan.py`](../src/fux/query/scan.py) computes the same three
+  [`src/foxx/query/scan.py`](../src/foxx/query/scan.py) computes the same three
   numbers from the shards instead, which is what makes the two paths comparable.
   ⚠ **`rank.py` does not read this file** — it receives a `Corpus`. Pointing a
   veto check at it is what once made the check vacuous.
@@ -288,7 +288,7 @@ The stats plane is unchanged by identifier families; the scan and the accelerato
   [SR-TUNE](0135_tuning.md) decision 15, on
   [VERDICT-W143](../work/regression/2026-09-12-priors-and-tables/VERDICT-W143.md).
 - The weighting function both paths share — `derive_wlen` in
-  [`src/fux/query/bm25f.py`](../src/fux/query/bm25f.py).
+  [`src/foxx/query/bm25f.py`](../src/foxx/query/bm25f.py).
 - The parent record — [SR-T1-ACCELERATOR](0110_accelerator.md); the scorer that
   consumes the result — [SR-RANKING](0111_ranking.md).
 
@@ -310,19 +310,19 @@ fails a grep instead of depending on memory.
 
 ```bash
 # 1. the reader's key set. A fourth key is this veto firing again.
-grep -n 'stats\[\|stats\.get(' src/fux/derive/accel.py
+grep -n 'stats\[\|stats\.get(' src/foxx/derive/accel.py
 # expect: exactly two keys — "n" and "total_flen".
 # NOTHING AT ALL means the reader moved and this check has gone blind —
 # treat that as a failure, not a pass.
 
 # 2. the stored number must stay RAW: a weight applied on the build side is a
 #    stored function of a tunable, and only the accelerator path would see it
-grep -n 'derive_wlen' src/fux/derive/_build.py
+grep -n 'derive_wlen' src/foxx/derive/_build.py
 # expect: no output. build.py sums flen; accel.py weights it per query.
 
 # 3. the removed field must be gone from BOTH paths, or one of them still
 #    computes a number nobody reads and the planes disagree about their shape
-grep -n 'newest_mtime' src/fux/query/scan.py src/fux/derive/_build.py
+grep -n 'newest_mtime' src/foxx/query/scan.py src/foxx/derive/_build.py
 # expect: no output outside a comment recording the removal
 ```
 
@@ -335,15 +335,15 @@ grep -n 'newest_mtime' src/fux/query/scan.py src/fux/derive/_build.py
 document is never listed here — the body may name one, but archive is not
 evidence.*
 
-**Records** — [SR-LAWS](0001_LAWS.md) · [SR-DOTFUX](0102_fux-directory.md) ·
+**Records** — [SR-LAWS](0001_LAWS.md) · [SR-DOTFOXX](0102_foxx-directory.md) ·
 [SR-ASK](0103_ask.md) · [SR-RECORD](0109_index-record.md) ·
 [SR-T1-ACCELERATOR](0110_accelerator.md) · [SR-RANKING](0111_ranking.md) ·
 [SR-RUNTIME-MANIFEST](0123_runtime-manifest.md) · [SR-TUNE](0135_tuning.md)
 
 **Code**
 
-- [`src/fux/derive/accel.py`](../src/fux/derive/accel.py)
-- [`src/fux/derive/_build.py`](../src/fux/derive/_build.py)
-- [`src/fux/query/bm25f.py`](../src/fux/query/bm25f.py)
-- [`src/fux/query/rank.py`](../src/fux/query/rank.py)
-- [`src/fux/query/scan.py`](../src/fux/query/scan.py)
+- [`src/foxx/derive/accel.py`](../src/foxx/derive/accel.py)
+- [`src/foxx/derive/_build.py`](../src/foxx/derive/_build.py)
+- [`src/foxx/query/bm25f.py`](../src/foxx/query/bm25f.py)
+- [`src/foxx/query/rank.py`](../src/foxx/query/rank.py)
+- [`src/foxx/query/scan.py`](../src/foxx/query/scan.py)

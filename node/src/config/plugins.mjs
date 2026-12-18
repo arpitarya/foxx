@@ -1,5 +1,5 @@
-/** `.fux/config/plugins.toml`'s `kind = "index"` rows — the Node half of the
- *  index-package pin. Twin of the index half of `src/fux/plugins.py` (W-299).
+/** `.foxx/config/plugins.toml`'s `kind = "index"` rows — the Node half of the
+ *  index-package pin. Twin of the index half of `src/foxx/plugins.py` (W-299).
  *
  * [SR-PKG-INDEX](../../../records/0166_pkg-index.md) decisions 2–7. A pinned
  * index package is data, never code: this module **locates** it by module
@@ -12,15 +12,15 @@
  * reader validates only what it reads, and the duplicate-name rule across both.
  *
  * 🔴 **Resolution starts at the repository root** —
- * `createRequire(<root>/package.json)` — never at fux's own install location,
- * so two consumers sharing one global fux resolve their own packages (the
+ * `createRequire(<root>/package.json)` — never at foxx's own install location,
+ * so two consumers sharing one global foxx resolve their own packages (the
  * item's third hazard).
  */
 import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
-import { FuxError } from "../errors.mjs";
+import { FoxxError } from "../errors.mjs";
 import { fixed } from "./constants.mjs";
 import { parseToml } from "./toml.mjs";
 
@@ -45,41 +45,41 @@ function parseIndexRow(row, origin, rowKey) {
   const name = row.name;
   const label = typeof name === "string" && name ? name : `a \`[[${rowKey}]]\` index row`;
   if (Object.hasOwn(row, "suffixes")) {
-    throw new FuxError(
+    throw new FoxxError(
       `${origin}: ${label} is an index package, which reads no format - delete its ` +
       "`suffixes` key (SR-PKG-INDEX d2)",
     );
   }
   const unknown = Object.keys(row).filter((k) => !allowed.has(k)).sort();
   if (unknown.length) {
-    throw new FuxError(`${origin}: ${label} carries unknown key(s) ${unknown.join(", ")} (SR-PKG-INDEX d2)`);
+    throw new FoxxError(`${origin}: ${label} carries unknown key(s) ${unknown.join(", ")} (SR-PKG-INDEX d2)`);
   }
   const pattern = fixed("plugins.index", "name_pattern");
   if (typeof name !== "string" || !new RegExp(pattern).test(name)) {
-    throw new FuxError(
+    throw new FoxxError(
       `${origin}: an index row's \`name\` must match ${pattern} (got ${JSON.stringify(name ?? null)}) ` +
-      "- it names a directory under .fux/runtime/ (SR-PKG-INDEX d2)",
+      "- it names a directory under .foxx/runtime/ (SR-PKG-INDEX d2)",
     );
   }
   const version = row.version;
   const digest = row.digest ?? "";
   if (typeof version !== "string" || !version) {
-    throw new FuxError(`${origin}: ${name} has no \`version\` - every package is pinned`);
+    throw new FoxxError(`${origin}: ${name} has no \`version\` - every package is pinned`);
   }
   const prefix = fixed("plugins", "digest_prefix");
   if (typeof digest !== "string" || (digest && !digest.startsWith(prefix))) {
-    throw new FuxError(`${origin}: ${name}'s \`digest\` must read \`${prefix}<hex>\``);
+    throw new FoxxError(`${origin}: ${name}'s \`digest\` must read \`${prefix}<hex>\``);
   }
   const names = {};
   for (const key of ["npm", "pypi"]) {
     const value = row[key];
     if (value !== undefined && (typeof value !== "string" || !value)) {
-      throw new FuxError(`${origin}: ${name}'s \`${key}\` must be a package name`);
+      throw new FoxxError(`${origin}: ${name}'s \`${key}\` must be a package name`);
     }
     names[key] = value ?? null;
   }
   if (!names.npm && !names.pypi) {
-    throw new FuxError(
+    throw new FoxxError(
       `${origin}: ${name} names neither an \`npm\` nor a \`pypi\` package, so nothing can ` +
       "locate it (SR-PKG-INDEX d2)",
     );
@@ -93,37 +93,37 @@ export function parseIndexes(text, origin = FILE) {
   const rowKey = fixed("plugins", "table");
   const rows = data[rowKey] ?? [];
   if (!Array.isArray(rows)) {
-    throw new FuxError(`${origin}: \`${rowKey}\` must be an array of tables, written \`[[${rowKey}]]\``);
+    throw new FoxxError(`${origin}: \`${rowKey}\` must be an array of tables, written \`[[${rowKey}]]\``);
   }
   const kind = fixed("plugins.index", "kind");
   const seen = new Set();
   const out = new Map();
   for (const row of rows) {
     if (row === null || typeof row !== "object" || Array.isArray(row)) {
-      throw new FuxError(`${origin}: every \`[[${rowKey}]]\` entry must be a table`);
+      throw new FoxxError(`${origin}: every \`[[${rowKey}]]\` entry must be a table`);
     }
     if (!Object.hasOwn(row, "kind")) {
       if (typeof row.name === "string") {
-        if (seen.has(row.name)) throw new FuxError(`${origin}: ${row.name} is declared twice`);
+        if (seen.has(row.name)) throw new FoxxError(`${origin}: ${row.name} is declared twice`);
         seen.add(row.name);
       }
       continue;
     }
     if (row.kind !== kind) {
-      throw new FuxError(
+      throw new FoxxError(
         `${origin}: a \`[[${rowKey}]]\` row's \`kind\` may only be '${kind}' - a ` +
         "decoder, fetcher or extension package's kind is its name (SR-PKG-INDEX d2)",
       );
     }
     const pin = parseIndexRow(row, origin, rowKey);
-    if (seen.has(pin.name)) throw new FuxError(`${origin}: ${pin.name} is declared twice`);
+    if (seen.has(pin.name)) throw new FoxxError(`${origin}: ${pin.name} is declared twice`);
     seen.add(pin.name);
     out.set(pin.name, pin);
   }
   return new Map([...out.entries()].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
 }
 
-/** `plugins.indexes` — every index row of `<root>/.fux/config/plugins.toml`; empty without one. */
+/** `plugins.indexes` — every index row of `<root>/.foxx/config/plugins.toml`; empty without one. */
 export function indexes(root) {
   const path = join(root, ...FILE.split("/"));
   if (!isFile(path)) return new Map();
@@ -200,7 +200,7 @@ export function segmentRoot(root, pin) {
   return dir !== null && isFile(join(dir, fixed("plugins.index", "manifest"))) ? dir : null;
 }
 
-/** `plugins.index_install_line` for Node. fux never runs it. */
+/** `plugins.index_install_line` for Node. foxx never runs it. */
 export function indexInstallLine(pin) {
   return `${fixed("plugins.index", "npm_install")} ${pin.npm}@${pin.version}`;
 }
@@ -256,18 +256,18 @@ export function checkIndex(root, pin) {
 /** `plugins.verify_index` then the segment's directory — the only way one is read. */
 export function locateIndex(root, pin) {
   const [, problem] = checkIndex(root, pin);
-  if (problem !== null) throw new FuxError(`${FILE}: ${problem} (SR-PLUGINS P4)`);
+  if (problem !== null) throw new FoxxError(`${FILE}: ${problem} (SR-PLUGINS P4)`);
   return segmentRoot(root, pin);
 }
 
 /** The verb-wide gate: refuse unless every index pin can be read — `plugins.require`'s
- *  index half, run by `fux.mjs` before any verb, beside the PII gate. */
+ *  index half, run by `foxx.mjs` before any verb, beside the PII gate. */
 export function requireIndexPackages(root) {
   const problems = [];
   for (const pin of indexes(root).values()) {
     const [, problem] = checkIndex(root, pin);
     if (problem !== null) problems.push(problem);
   }
-  if (problems.length) throw new FuxError(`${FILE}: ${problems.join("; ")} (SR-PLUGINS P4)`);
+  if (problems.length) throw new FoxxError(`${FILE}: ${problems.join("; ")} (SR-PLUGINS P4)`);
   return indexes(root);
 }

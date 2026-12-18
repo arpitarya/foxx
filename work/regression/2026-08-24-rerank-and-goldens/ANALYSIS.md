@@ -50,7 +50,7 @@ Two things limit the damage, and neither eliminates it:
   measurement and not a prediction. My nine predictions were **5 right, 4
   wrong**, which is itself the argument for having stripped them.
 
-**To remove it:** a second corpus with goldens someone else wrote. `fux-lab`'s
+**To remove it:** a second corpus with goldens someone else wrote. `foxx-lab`'s
 `graph-acceptance` set is the nearest candidate and has the same provenance
 problem.
 
@@ -62,7 +62,7 @@ Every ranking number here comes from a 10-document set. Corpus statistics —
 compensating for.
 
 Only the **latency** figures used the 10 000-document corpus. Quality at 10 000
-is unmeasured, because `fux-lab` has no goldens.
+is unmeasured, because `foxx-lab` has no goldens.
 
 **To remove it:** goldens over the lab corpus. That is a bigger job than this
 one was, and the honest reason it has not been done is that nobody has written

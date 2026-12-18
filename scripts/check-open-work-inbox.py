@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""fux — validates the "Blocked on Arpit" section of work/OPEN-WORK.md against
+"""foxx — validates the "Blocked on Arpit" section of work/OPEN-WORK.md against
 SR-WORK-OPEN-QUEUE rule 45a: when the inbox table carries no rows, the line
 directly beneath it is exactly one `*Empty since YYYY-MM-DD ...*` declaration
 (one logical sentence — it may soft-wrap across physical lines) and nothing
@@ -143,7 +143,7 @@ def check_yellow(open_work: Path):
             elif not FOREIGN_REF.match(ref):
                 errors.append(
                     f"rule {RULE_YELLOW}: {wid} waits on **{ref}** — name a queue item `W-mm`, "
-                    f"or another project's as `<project> <ref>` — `fux W-299`, `fux SR-PKG-INDEX`, `fux 5.1.0`, `fux #12`"
+                    f"or another project's as `<project> <ref>` — `foxx W-299`, `foxx SR-PKG-INDEX`, `foxx 5.1.0`, `foxx #12`"
                 )
     return errors
 

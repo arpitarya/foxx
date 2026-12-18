@@ -1,6 +1,6 @@
 /**
  * W-168 step 9 — a question's intent, and the document type it prefers. Twin
- * of `src/fux/query/intent.py`; the reasons live there and are not repeated.
+ * of `src/foxx/query/intent.py`; the reasons live there and are not repeated.
  *
  * 🔴 The three parity rules, mirrored: ASCII-only case folding and whitespace
  * collapsing; the `s` flag so `.` matches every character, as Python's

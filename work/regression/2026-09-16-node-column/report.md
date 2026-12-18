@@ -14,7 +14,7 @@ fixture. This is the run.** [SR-WORK-BENCHMARK](../../../records/0053_WORK-bench
 decision 6 — *a benchmark rules no threshold* — so this is a **surface capture**
 and files no verdict.
 
-**Reproduce** (from `~/my_programs/fux-benchmark`):
+**Reproduce** (from `~/my_programs/foxx-benchmark`):
 
 ```bash
 python3 bin/bench.py prepare  --run 2026-09-16-node-column --corpus docs-00100
@@ -22,8 +22,8 @@ python3 bin/bench.py latency  --run 2026-09-16-node-column --corpus docs-00100 -
 python3 bin/bench.py hits     --run 2026-09-16-node-column --corpus docs-00100 --node-arms B-node
 python3 bin/bench.py answers  --run 2026-09-16-node-column --corpus docs-00100 --node-arms B-node
 python3 bin/bench.py rankdiff --run 2026-09-16-node-column
-python3 bin/bench.py file     --run 2026-09-16-node-column --dest <fux>/work/regression/2026-09-16-node-column
-~/my_programs/fux/.venv/bin/python bin/bench.py report --dest <fux>/work/regression/2026-09-16-node-column
+python3 bin/bench.py file     --run 2026-09-16-node-column --dest <foxx>/work/regression/2026-09-16-node-column
+~/my_programs/foxx/.venv/bin/python bin/bench.py report --dest <foxx>/work/regression/2026-09-16-node-column
 ```
 
 ⚠ **The last line needs a different interpreter, and that is a real trap.**
@@ -36,8 +36,8 @@ questions, 52 answer-layer questions (10 planted unanswerable):
 
 | arm | what it is |
 |---|---|
-| `A` | `fux-engine` 1.0.0 |
-| `B` | `fux-engine` 2.0.1 |
+| `A` | `foxx` 1.0.0 |
+| `B` | `foxx` 2.0.1 |
 | `B-node` | **the vendored Node reader over `B`'s index** — a column, never a run of its own |
 
 ---
@@ -128,7 +128,7 @@ planted unanswerable. It is [W-176](../../open/W-176-abstention-gates.md)'s.
 
 | what | who |
 |---|---|
-| corpora, queries, judged key | `fux-benchmark`'s generators, deterministic and seeded |
+| corpora, queries, judged key | `foxx-benchmark`'s generators, deterministic and seeded |
 | the harness and this run | this session |
 
 **A surface capture** — no arms compared against a threshold, no judgement

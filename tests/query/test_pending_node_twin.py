@@ -1,12 +1,12 @@
 """W-307 phase 4 — the Node reader shows the same pending lane the Python one did.
 
 Node has no worktree register and cannot build a record: it reads the caches
-Python's lane left under `.fux/runtime/overlay/pending/`, re-verifies them against
+Python's lane left under `.foxx/runtime/overlay/pending/`, re-verifies them against
 this checkout's index, and scores with the same scan. Held here:
 
 - after a Python question, **both readers print the same `pending` entries** for
   the same question — documents, ranks, replaced results, changed lines, clash,
-  lockmaster item — in `ask --json` and in `fux_search`;
+  lockmaster item — in `ask --json` and in `foxx_search`;
 - **the real `results` are the same with and without the lane**, on both;
 - Node shows nothing for a worktree Python has not seen yet (it never guesses),
   and `--no-pending` removes the lane on both.
@@ -28,7 +28,7 @@ import pytest
 import test_pending as base
 
 ENGINE = Path(__file__).resolve().parents[2]
-NODE_ENTRY = ENGINE / "node" / "fux.mjs"
+NODE_ENTRY = ENGINE / "node" / "foxx.mjs"
 
 pytestmark = pytest.mark.skipif(shutil.which("node") is None, reason="node is not on PATH on this machine")
 
@@ -37,7 +37,7 @@ def _run(argv, root: Path, *, node: bool):
     if node:
         cmd, env = ["node", str(NODE_ENTRY), *argv], os.environ
     else:
-        cmd, env = [sys.executable, "-m", "fux", *argv], dict(os.environ, PYTHONPATH=str(ENGINE / "src"))
+        cmd, env = [sys.executable, "-m", "foxx", *argv], dict(os.environ, PYTHONPATH=str(ENGINE / "src"))
     proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", cwd=root, env=env)
     assert proc.returncode == 0, proc.stderr
     return proc.stdout
@@ -100,17 +100,17 @@ def test_the_text_lane_is_the_same_on_both_readers(tmp_path):
     assert "pending in wt-a (W-901, queued)" in lane(py) and "conflicts with wt-b" in lane(py)
 
 
-def test_fux_search_carries_the_same_lane_on_both_readers(tmp_path):
+def test_foxx_search_carries_the_same_lane_on_both_readers(tmp_path):
     main = _two_worktrees(tmp_path)
     py_lane = _ask(main, "node version", node=False)["pending"]
     request = (
         '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},'
         '"clientInfo":{"name":"t","version":"0"}}}\n'
         '{"jsonrpc":"2.0","method":"notifications/initialized"}\n'
-        '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"fux_search","arguments":{"query":"node version"}}}\n'
+        '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"foxx_search","arguments":{"query":"node version"}}}\n'
     )
     for node in (False, True):
-        cmd = ["node", str(NODE_ENTRY), "mcp"] if node else [sys.executable, "-m", "fux", "mcp"]
+        cmd = ["node", str(NODE_ENTRY), "mcp"] if node else [sys.executable, "-m", "foxx", "mcp"]
         env = os.environ if node else dict(os.environ, PYTHONPATH=str(ENGINE / "src"))
         proc = subprocess.run(cmd, input=request, capture_output=True, text=True, encoding="utf-8", cwd=main, env=env)
         replies = [json.loads(line) for line in proc.stdout.splitlines() if line.strip()]

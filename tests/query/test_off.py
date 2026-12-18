@@ -16,14 +16,14 @@ from pathlib import Path
 import pytest
 from l12_fixtures import config_file, scoring, sources_path, write_config, write_dirs
 
-from fux import query
-from fux.acquire import sourcesfile as sf
-from fux.derive import accel, build
-from fux.ingest.run import run
-from fux import off as off_mod
-from fux.query import scan
-from fux.query.rank import Weighting
-from fux.store import term_hash, write_index
+from foxx import query
+from foxx.acquire import sourcesfile as sf
+from foxx.derive import accel, build
+from foxx.ingest.run import run
+from foxx import off as off_mod
+from foxx.query import scan
+from foxx.query.rank import Weighting
+from foxx.store import term_hash, write_index
 
 EMAIL = "me@corp.com"
 
@@ -47,7 +47,7 @@ def _repo(tmp_path: Path, off_yaml: str = "", *, email: "str | None" = EMAIL, fi
         _git(tmp_path, "config", "user.email", email)
     _git(tmp_path, "config", "user.name", "t")
     write_dirs(tmp_path, "docs\n")
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
     write_config(tmp_path)
     config_file(tmp_path, "pii").write_text("", encoding="utf-8")
     files = files or {
@@ -106,9 +106,9 @@ def test_the_off_list_parses_and_a_path_in_it_is_still_indexed():
     ("paths:\n  off:\n    - d\n    - d\n", "twice"),
 ])
 def test_the_bad_shapes_are_refused_with_their_line(text, why):
-    from fux.errors import FuxError
+    from foxx.errors import FoxxError
 
-    with pytest.raises(FuxError, match=r"^t:\d+: ") as err:
+    with pytest.raises(FoxxError, match=r"^t:\d+: ") as err:
         sf.parse(text, origin="t")
     assert why in str(err.value)
 
@@ -122,7 +122,7 @@ def test_the_writer_round_trips_every_shape_and_re_adding_a_path_keeps_its_rule(
     assert sf.set_off(text, "docs/b", "for", ("*@x.com",), origin="t")[1] == "unchanged"
     assert sf.set_off(text, "docs/b", "all", (), origin="t")[1] == "updated"
     assert [r.value for r in sf.parse(text, origin="t").off] == ["docs/a.md", "docs/b", "docs/c"]
-    # `fux add docs/a.md` (no flags) must not drop the rule that makes it off.
+    # `foxx add docs/a.md` (no flags) must not drop the rule that makes it off.
     again, action = sf.set_path(text, "docs/a.md", {}, origin="t")
     assert action == "unchanged" and again == text
     for value in ("docs/c", "docs/a.md", "docs/b"):
@@ -302,11 +302,11 @@ def test_no_git_email_fails_closed(tmp_path, monkeypatch):
 def test_turning_a_document_off_needs_no_reingest(tmp_path):
     root = _repo(tmp_path)
     assert "file:docs/secret.md" in _ids(_ask(root, QUESTION, 20)[0])
-    shards = {p: p.read_bytes() for p in sorted((root / ".fux" / "index").rglob("*")) if p.is_file()}
+    shards = {p: p.read_bytes() for p in sorted((root / ".foxx" / "index").rglob("*")) if p.is_file()}
     path = sources_path(root)
     path.write_text(path.read_text(encoding="utf-8").rstrip("\n") + "\n  off:\n    - docs/secret.md\n", encoding="utf-8")
     assert "file:docs/secret.md" not in _ids(_ask(root, QUESTION, 20)[0])
-    assert shards == {p: p.read_bytes() for p in sorted((root / ".fux" / "index").rglob("*")) if p.is_file()}
+    assert shards == {p: p.read_bytes() for p in sorted((root / ".foxx" / "index").rglob("*")) if p.is_file()}
 
 
 # -- links go silent -----------------------------------------------------------
@@ -337,7 +337,7 @@ def test_an_off_documents_links_go_silent_and_the_scan_answers(tmp_path):
 
 def test_off_beats_a_pin(tmp_path, monkeypatch):
     root = _with_off(tmp_path, "    - docs/secret.md\n")
-    monkeypatch.setattr("fux.store.corrections.pinned_for", lambda r, q: "file:docs/secret.md")
+    monkeypatch.setattr("foxx.store.corrections.pinned_for", lambda r, q: "file:docs/secret.md")
     got, _ = _ask(root, QUESTION, 10)
     assert "file:docs/secret.md" not in _ids(got)
 
@@ -351,7 +351,7 @@ def _edges_corpus() -> dict:
 
 
 def test_an_off_document_is_not_a_node_of_the_graph(tmp_path):
-    from fux.graph import plane as plane_mod
+    from foxx.graph import plane as plane_mod
 
     root = _repo(tmp_path, files=_edges_corpus())
     assert "file:docs/b.md" in plane_mod.load(root).graph.nodes
@@ -364,21 +364,21 @@ def test_an_off_document_is_not_a_node_of_the_graph(tmp_path):
 
 
 def test_the_mcp_tools_answer_an_off_document_as_absent(tmp_path):
-    from fux import mcp
-    from fux.errors import FuxError
+    from foxx import mcp
+    from foxx.errors import FoxxError
 
     root = _with_off(tmp_path, "    - docs/secret.md\n")
-    with pytest.raises(FuxError, match="not a file in this repository"):
+    with pytest.raises(FoxxError, match="not a file in this repository"):
         mcp._passage(root, {"path": "docs/secret.md"})
     assert mcp._passage(root, {"path": "docs/r1.md"})["text"]
-    with pytest.raises(FuxError, match="not in the index"):
+    with pytest.raises(FoxxError, match="not in the index"):
         mcp._related(root, {"path": "docs/secret.md"})
     hits = mcp._search(root, {"query": QUESTION}, top=20, max_headings=0)
     assert all("secret" not in str(h) for h in hits["results"])
 
 
 def test_the_language_server_does_not_know_an_off_document(tmp_path):
-    from fux import lsp
+    from foxx import lsp
 
     root = _with_off(tmp_path, "    - docs/secret.md\n")
     server = lsp.Server(root, top=5)
@@ -405,7 +405,7 @@ def test_the_explorer_prunes_an_off_document_from_every_report():
 
 
 def test_the_receipt_records_the_asker_and_every_rule_that_took_effect(tmp_path):
-    from fux.query import provenance
+    from foxx.query import provenance
 
     root = _with_off(tmp_path, "    - path: docs/secret.md\n      for:\n        - '*@corp.com'\n")
     resolved = off_mod.for_repo(root)
@@ -424,7 +424,7 @@ def test_why_names_the_rule_that_turned_a_document_off(tmp_path):
 
     root = _with_off(tmp_path, "    - docs/secret.md\n")
     out = subprocess.run(
-        [sys.executable, "-m", "fux", "ask", QUESTION, "--why", "--json"],
+        [sys.executable, "-m", "foxx", "ask", QUESTION, "--why", "--json"],
         cwd=root, capture_output=True, text=True, check=True,
     ).stdout
     payload = json.loads(out)

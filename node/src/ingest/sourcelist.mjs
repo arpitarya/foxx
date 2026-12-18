@@ -1,8 +1,8 @@
-/** `.fux/sources.yaml`, read. Twin of `src/fux/acquire/sourcesfile.py::parse`.
+/** `.foxx/sources.yaml`, read. Twin of `src/foxx/acquire/sourcesfile.py::parse`.
  *
  * **Owned by [SR-SOURCES](../../../records/0116_sources.md)** (W-294). The one
  * include manifest — `paths:` flag lists and `urls:` entries — read through the
- * fux YAML subset (`yamlsubset.mjs`).
+ * foxx YAML subset (`yamlsubset.mjs`).
  *
  * ⚠ **Node needs one fact out of it**: which paths are declared `archived`
  * (the query plane's demotion). It parses the WHOLE file anyway, `urls:`
@@ -20,7 +20,7 @@
  * `tests/test_sources_yaml_differential.py` holds the two readers to the same
  * outcome in the same words.
  */
-import { FuxError } from "../errors.mjs";
+import { FoxxError } from "../errors.mjs";
 import { cmpCodePoints } from "../compat/pyfloat.mjs";
 import { fixed, table } from "../config/constants.mjs";
 import { parseYamlSubset } from "./yamlsubset.mjs";
@@ -86,7 +86,7 @@ function format(text, fill) {
 }
 
 function fail(name, origin, line, fill = {}) {
-  return new FuxError(`${origin}:${line}: ` + format(MESSAGES[name], fill));
+  return new FoxxError(`${origin}:${line}: ` + format(MESSAGES[name], fill));
 }
 
 function known(names) {
@@ -277,7 +277,7 @@ function urlEntries(pair, origin) {
 
 const byValue = (a, b) => cmpCodePoints(a.value, b.value);
 
-/** Parse a whole `.fux/sources.yaml`. `origin` is what an error names.
+/** Parse a whole `.foxx/sources.yaml`. `origin` is what an error names.
  *  `{paths, urls}`, each sorted by value by CODE POINT, as Python sorts. A URL
  *  entry's `attrs` are the ones it STATED. */
 export function parseSources(source, origin) {

@@ -1,31 +1,31 @@
-/** The library surface — the half of `fux-engine` that is not a CLI.
+/** The library surface — the half of `foxx` that is not a CLI.
  *
- * Twin of `src/fux/api.py`.
+ * Twin of `src/foxx/api.py`.
  *
- * Mirrors `fux.api` in Python method for method, argument for argument, and
+ * Mirrors `foxx.api` in Python method for method, argument for argument, and
  * returns the same shapes (W-107 R3). A frontend project wants this; shelling
  * out to a binary is the fallback, not the point.
  *
- *     import { open } from 'fux-engine'
+ *     import { open } from 'foxx'
  *     const ix = await open('.')
  *     await ix.find('rollback', { top: 5 })
  *
  * 🔴 **Every ranking method goes through `runQuery`**, which is where
- * `.fux/config/tune.toml` enters. Calling the scan directly — which this file did
+ * `.foxx/config/tune.toml` enters. Calling the scan directly — which this file did
  * until 2026-09-12, and so did `api.py` — returns a different ranking from the
  * CLI on any tuned repo, silently. Three surfaces, one seam, or it is not one
  * API (SR-NODE-SEARCH decision 8; SR-API decision 6).
  *
  * 🔴 **`explain`, `graph` and `path` return what the CLI's `--json` prints**
  * (W-262; Arpit, 2026-10-04, W-251 #4) — computed by `verbs/graph.mjs`'s own
- * payload builders, exactly as `api.py` now calls `fux.graph`'s. Until then
+ * payload builders, exactly as `api.py` now calls `foxx.graph`'s. Until then
  * both libraries returned older shapes of their own (`{id, community, members,
  * edges}`, a breadth-first best route, a walk seeded off the boosted ranking)
  * and both differed from both CLIs; SR-API decision 1's freeze was reopened for
  * these three and the library moved to the ruled shape.
  */
 import { findRoot } from "./config/root.mjs";
-import { FuxError } from "./errors.mjs";
+import { FoxxError } from "./errors.mjs";
 import { runQuery, runFused } from "./query/run.mjs";
 import { headingsFor } from "./query/headings.mjs";
 import { recordFor, graphRecords, Shards } from "./store/reader.mjs";
@@ -64,7 +64,7 @@ class Index {
     this._planeCache = null;
   }
 
-  /** `.fux/config/output.toml`, for the values a caller did not pass — the CLI's own
+  /** `.foxx/config/output.toml`, for the values a caller did not pass — the CLI's own
    *  keys, exactly as `api.py::_output` reads them (L12). */
   _output() { return loadOutput(this.root, { enabled: true }); }
 
@@ -122,9 +122,9 @@ class Index {
   /** One passage, cited, with a freshness verdict on the bytes behind it.
    *
    * ⚠ **Read the verdict.** A caller that ignores it has thrown away the only
-   * thing separating fux from a stale cache with good manners. */
+   * thing separating foxx from a stale cache with good manners. */
   async answer(query, { band = null, noRefer = null, audit } = {}) {
-    if (audit !== true && audit !== false) throw new FuxError("answer: `audit` is required (true or false)");
+    if (audit !== true && audit !== false) throw new FoxxError("answer: `audit` is required (true or false)");
     const output = this._output();
     band = Boolean(output.resolveApi("band", band));
     noRefer = Boolean(output.resolveApi("no_refer", noRefer));
@@ -157,19 +157,19 @@ class Index {
     };
   }
 
-  /** `fux explain --json`: `{doc, edges, community}`. `doc` is an id or the
-   *  `loc` a human types; an id the index does not hold throws `FuxError`. */
+  /** `foxx explain --json`: `{doc, edges, community}`. `doc` is an id or the
+   *  `loc` a human types; an id the index does not hold throws `FoxxError`. */
   async explain(doc) {
     const shards = new Shards(this.root);
     return explainPayload(lazyRecords(this.root, shards), this._plane(), doc);
   }
 
-  /** `fux graph --json`: `{nodes}` — the seeds, then the PPR walk.
+  /** `foxx graph --json`: `{nodes}` — the seeds, then the PPR walk.
    *
    * A query or `seed`, never both. **The query's seeds are `lexical`'s top-k,
    * never `ask`'s boosted list** (SR-GRAPH decision 13). `kinds`, `linkIdf`
    * and `maxHops` are `--kinds`, `--link-idf` and `--max-hops`; the sizes come
-   * from `.fux/config/tune.toml [graph]`, as the CLI's do. */
+   * from `.foxx/config/tune.toml [graph]`, as the CLI's do. */
   async graph(query = null, { seed = null, kinds = null, linkIdf = null, maxHops = null } = {}) {
     const shards = new Shards(this.root);
     const tune = loadTune(this.root, { enabled: true });
@@ -179,7 +179,7 @@ class Index {
     });
   }
 
-  /** `fux path --json`: `{from, to, paths, truncated}` — every simple directed
+  /** `foxx path --json`: `{from, to, paths, truncated}` — every simple directed
    *  route within `hops`, most reliable first. 🔴 **Read `truncated`.** */
   async path(src, dst, { hops = null } = {}) {
     // R4 (Arpit, 2026-09-27): read `[cli.path] hops` like the CLI.
@@ -191,7 +191,7 @@ class Index {
 
   /** The graph plane, rebuilt from the committed records and cached per Index.
    *
-   * Built rather than loaded: `.fux/runtime/graph.json` is derived and
+   * Built rather than loaded: `.foxx/runtime/graph.json` is derived and
    * gitignored, so a library caller on a fresh clone has none — and Python's
    * CLI REFUSES there while this answers (SR-NODE-SEARCH decision 9). */
   _plane() {
@@ -202,11 +202,11 @@ class Index {
   }
 }
 
-/** Open the index at `root`, or at the first fux root above it. */
+/** Open the index at `root`, or at the first foxx root above it. */
 export async function open(root = process.cwd()) {
   const resolved = findRoot(root);
   if (resolved === null) {
-    throw new Error(`no fux root at or above ${root} — no fux.toml and no .git`);
+    throw new Error(`no foxx root at or above ${root} — no foxx.toml and no .git`);
   }
   return new Index(resolved);
 }

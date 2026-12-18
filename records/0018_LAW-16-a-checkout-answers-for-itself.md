@@ -3,14 +3,14 @@ type: Standing Record
 kind: law
 name: SR-LAW-16
 title: "SR-LAW-16 (0018) — L16 — a checkout answers for itself; another checkout's work is shown only as pending"
-description: "With git worktrees there is one committed index per checkout. A question reads only the index of the checkout it is asked from; fux never indexes another checkout's files. A checkout's own edited files are re-read at question time, so its latest bytes answer. What another worktree has changed is shown only beside the checkout's own results, labelled not merged. The list of a machine's worktrees is local and never committed. Ruled by Arpit on 2026-12-10, 2026-12-12 and 2026-12-16; built by W-307."
+description: "With git worktrees there is one committed index per checkout. A question reads only the index of the checkout it is asked from; foxx never indexes another checkout's files. A checkout's own edited files are re-read at question time, so its latest bytes answer. What another worktree has changed is shown only beside the checkout's own results, labelled not merged. The list of a machine's worktrees is local and never committed. Ruled by Arpit on 2026-12-10, 2026-12-12 and 2026-12-16; built by W-307."
 status: accepted
 date: 2026-12-16
-feature: "fux across git worktrees — one index per checkout, own edits win, pending changes labelled — as a law"
+feature: "foxx across git worktrees — one index per checkout, own edits win, pending changes labelled — as a law"
 owns: []
 laws: [L0, L16]
 timestamp: 2026-12-16T00:00:00Z
-content_sha: 71f13b117a4ed4af8523eafaeb531617f8a704d0f4aef1ca8cab7f5a7913300b
+content_sha: 0335d24f2a18fe4f66e0b1b8f05822af57004603b5bd92f30bbf76b318ee0106
 ratifies: "Arpit, 2026-12-10 (voice): I work on work trees … there will be two indexes … How do we make sure that the updated document is the only one that gets fetched? … I am in the main branch and I ask what is the latest node version … in the edited one it says node 20 … the answer should be that it is node 20 but the PR is yet to be merged. → 2026-12-12 (chat): the worktree could be symlinked so i want a place where i can mention the path of worktree dir … it should work with symlinked worktrees as well. → 2026-12-16 (voice), ruling each open question in turn, then: make sure laws are created. Everything that we discussed, we create laws for it."
 ---
 
@@ -20,7 +20,7 @@ ratifies: "Arpit, 2026-12-10 (voice): I work on work trees … there will be two
 
 **The law (L16).**
 
-> **A checkout answers for itself.** A question reads only the index of the checkout it is asked from. fux never indexes another checkout's files. A checkout's own latest edits are what answer. What another worktree has changed is shown only **beside** the answer, labelled **not merged** — never as the answer.
+> **A checkout answers for itself.** A question reads only the index of the checkout it is asked from. foxx never indexes another checkout's files. A checkout's own latest edits are what answer. What another worktree has changed is shown only **beside** the answer, labelled **not merged** — never as the answer.
 
 **Ruled by Arpit, 2026-12-10:** *"I am in the main branch and I ask what is the latest node version. Now in main it says 18 … in the edited one it says node 20 … the answer should be that it is node 20 but the PR is yet to be merged."* Re-ingesting before every question: *"I don't think that is possible … an AI agent is working on five, six work trees in parallel."* On 2026-12-16 he ruled the eight open questions one by one, and then asked for laws.
 
@@ -55,7 +55,7 @@ flowchart TD
 
 </details>
 
-⚠ **Built in part.** The mechanism is [W-307](../work/open/W-307-worktrees.md), in five phases. **Landed:** phase 1 (another checkout is never indexed; hooks install where git runs them), phase 2 (the worktree register, [SR-WORKTREES](0167_worktrees.md)), phase 3 (the freshness overlay — a checkout's own edits win in its own questions, with Node reading the overlay Python built) and phase 4 (the pending lane — other worktrees' changes beside the answer, never in it, on `ask` and `fux_search`, both readers). **Not built:** the lane on `answer` and `serve`, the stale-worktree doctor row, and the docs (5) — their parts of this law are still design.
+⚠ **Built in part.** The mechanism is [W-307](../work/open/W-307-worktrees.md), in five phases. **Landed:** phase 1 (another checkout is never indexed; hooks install where git runs them), phase 2 (the worktree register, [SR-WORKTREES](0167_worktrees.md)), phase 3 (the freshness overlay — a checkout's own edits win in its own questions, with Node reading the overlay Python built) and phase 4 (the pending lane — other worktrees' changes beside the answer, never in it, on `ask` and `foxx_search`, both readers). **Not built:** the lane on `answer` and `serve`, the stale-worktree doctor row, and the docs (5) — their parts of this law are still design.
 
 ---
 
@@ -63,15 +63,15 @@ flowchart TD
 
 ### Context
 
-`.fux/index/` is committed, so every checkout of a repository carries the index
-of its own branch, and `.fux/runtime/` is per checkout. Three things followed,
+`.foxx/index/` is committed, so every checkout of a repository carries the index
+of its own branch, and `.foxx/runtime/` is per checkout. Three things followed,
 all found on 2026-12-10: a worktree in a non-dot folder inside the repository is
 indexed twice by the checkout above it; a worktree answers from the index of its
 branch point until something re-indexes it; and nothing tells a question in
 `main` that a worktree has already changed the document it is citing.
 
 <!-- LAW-TEXT:BEGIN L16 -->
-- **L16** · **A checkout answers for itself.** A question reads only the index of the checkout it is asked from; fux never indexes another checkout's files and never chooses between indexes. A file edited since it was indexed is re-read at question time, so a checkout's own latest bytes are what rank and what is cited — in every checkout, `main` included — and no committed index byte changes for it. What another worktree of the same repository has changed is shown only beside the checkout's own results, always labelled not merged, and never as the current answer. **The list of a machine's worktrees is local and is never committed.**
+- **L16** · **A checkout answers for itself.** A question reads only the index of the checkout it is asked from; foxx never indexes another checkout's files and never chooses between indexes. A file edited since it was indexed is re-read at question time, so a checkout's own latest bytes are what rank and what is cited — in every checkout, `main` included — and no committed index byte changes for it. What another worktree of the same repository has changed is shown only beside the checkout's own results, always labelled not merged, and never as the current answer. **The list of a machine's worktrees is local and is never committed.**
 <!-- LAW-TEXT:END L16 -->
 
 ### Decision
@@ -89,7 +89,7 @@ branch point until something re-indexes it; and nothing tells a question in
    included** (Arpit, 2026-12-16). The file's hash against its index record
    decides what changed; a clock may only choose which files to re-hash
    ([L4](0006_LAW-4-deterministic.md)). The re-indexed copies live in
-   `.fux/runtime/` and are never committed.
+   `.foxx/runtime/` and are never committed.
 5. **Another worktree's change is "pending" and is never the answer.** It is
    shown in a lane beside the asking checkout's results, labelled not merged.
    The asking checkout's own results are byte-identical with and without it.
@@ -103,7 +103,7 @@ branch point until something re-indexes it; and nothing tells a question in
    says what `main` still says.
 9. **Only a checkout of this same repository counts as a worktree.** A path is
    resolved to its real location and accepted only if its git directory leads
-   to this repository's common git directory. fux never reads another
+   to this repository's common git directory. foxx never reads another
    repository because its path was typed.
 10. **Symlinked worktrees work** (Arpit, 2026-12-12). A worktree folder, an
     entry inside it and a single worktree path may each be a symlink; identity
@@ -116,7 +116,7 @@ branch point until something re-indexes it; and nothing tells a question in
     repository on a machine shares. **No folder name is hard-coded** — one
     person's convention is an entry that person writes.
 12. **A missing register means git's own list only** (Arpit, 2026-12-16), and
-    `fux doctor --fix` writes the file. This is the exception
+    `foxx doctor --fix` writes the file. This is the exception
     [L12](0014_LAW-12-values-live-in-config.md) decision 3a states: the file
     never arrives with a clone. A register that exists with a key missing is
     still a hard error.

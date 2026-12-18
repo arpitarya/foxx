@@ -44,7 +44,7 @@ Checked before this file was written, **keys only**: every row carries exactly
 
 | | `ladder/rung-01000.index` | this run |
 |---|---|---|
-| engine | `fux 3.0.0-alpha.5` | **`fux 3.0.0-alpha.5`** |
+| engine | `foxx 3.0.0-alpha.5` | **`foxx 3.0.0-alpha.5`** |
 | engine_commit | `80495b449f063ba69c42a7a82f3a9f0880043892` | **`80495b449f063ba69c42a7a82f3a9f0880043892`** |
 | rung_head_commit | `b73348d56edf5c0e16aa6f344ad629ba1dd00c37` | `b73348d5…` (checked) |
 
@@ -52,21 +52,21 @@ Pinned as a detached `git worktree` at that sha with its own venv, outside the
 repository. **Both match, so phase 5's rule is: use the rung's index, do not
 re-ingest.**
 
-⚠ **Why not HEAD with `fux doctor --fix`, as W-168's next-step line said.** HEAD
+⚠ **Why not HEAD with `foxx doctor --fix`, as W-168's next-step line said.** HEAD
 (`f50eb83a`) carries W-225 stages 2–3b, which refuse this rung until `doctor
 --fix` writes the missing `tune.toml` keys — and that would **edit a frozen
 rung's committed config** to run it. The pin predates stage 2, ranks what the
 rung was built with, and already includes step 4 (`8d401423` is its ancestor).
-`git log 80495b44..HEAD -- src/fux` is W-225 stages 2/3a/3b (config
+`git log 80495b44..HEAD -- src/foxx` is W-225 stages 2/3a/3b (config
 requirement), W-226 (schemas moved) and `serve` — no ranking path. The rows are
 stamped with the pin regardless.
 
 Checked at freezing: `rungs.verify('rung-01000', …, documents_too=True)` → **0
 problems**; `ladder_check.py` → *8 rungs, manifests consistent and nesting
-verified*. The rung's worktree carries one untracked `fux.toml`, written by the
+verified*. The rung's worktree carries one untracked `foxx.toml`, written by the
 builder at build time on every rung; nothing is edited.
 
-## 4 · Ranking configuration — the rung's committed `.fux/tune.toml`, unedited
+## 4 · Ranking configuration — the rung's committed `.foxx/tune.toml`, unedited
 
 `[bm25f] b = 0.15`, **`anchor = 1.0`** (step 1, shipped) · `[ranking]
 rerank_weight = 0.0`, `expand_weight = 0.2` (a no-op without `--expand`),
@@ -82,8 +82,8 @@ baseline any later step compares against.
 ## 5 · The calls
 
 ```
-fux ask    "<question>" --json --band --why --top 10
-fux answer "<question>" --json
+foxx ask    "<question>" --json --band --why --top 10
+foxx answer "<question>" --json
 ```
 
 125 questions × 2 verbs = 250 calls, via
@@ -128,9 +128,9 @@ another set · the word *blind*.
 ```bash
 git worktree add <tmp>/engine-pin 80495b449f063ba69c42a7a82f3a9f0880043892 --detach
 cd <tmp>/engine-pin && uv venv .venv && uv pip install --python .venv/bin/python -e .
-cd ~/my_programs/fux
+cd ~/my_programs/foxx
 .venv/bin/python tools/quality-controls/golden_run.py --rung rung-01000 --sets 4-claude \
-    --fux <tmp>/engine-pin/.venv/bin/fux \
+    --foxx <tmp>/engine-pin/.venv/bin/foxx \
     --engine-commit 80495b449f063ba69c42a7a82f3a9f0880043892 \
     --dest work/regression/2026-09-27-golden-set-4-rung-01000
 ```

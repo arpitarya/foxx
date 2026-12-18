@@ -7,12 +7,12 @@ import inspect
 
 import pytest
 
-from fux.errors import FuxError
-from fux.acquire import freshness
-from fux.acquire.freshness import ALWAYS, NEVER, Policy, decide, verify
-from l12_fixtures import template_fux_toml
+from foxx.errors import FoxxError
+from foxx.acquire import freshness
+from foxx.acquire.freshness import ALWAYS, NEVER, Policy, decide, verify
+from l12_fixtures import template_foxx_toml
 
-_TIMEOUT = template_fux_toml()["refer"]["timeout_seconds"]
+_TIMEOUT = template_foxx_toml()["refer"]["timeout_seconds"]
 
 
 def test_never_is_the_default():
@@ -33,13 +33,13 @@ def test_always_permits_the_fetch():
 def test_an_age_based_mode_is_refused_with_the_reason():
     """W-58: the record carries no ingest time, so an age bound could not be
     honoured. Refusing loudly beats accepting a knob that does nothing."""
-    with pytest.raises(FuxError, match="no ingest time"):
+    with pytest.raises(FoxxError, match="no ingest time"):
         Policy(mode="max_age", timeout_seconds=_TIMEOUT)
 
 
 @pytest.mark.parametrize("bad", [0, -1, "5", 1.5, True])
 def test_a_nonsense_timeout_is_refused(bad):
-    with pytest.raises(FuxError, match="timeout_seconds"):
+    with pytest.raises(FoxxError, match="timeout_seconds"):
         Policy(mode=ALWAYS, timeout_seconds=bad)
 
 

@@ -8,8 +8,8 @@ from __future__ import annotations
 from l12_fixtures import config_file
 import pytest
 
-from fux.errors import FuxError
-from fux.acquire import pii
+from foxx.errors import FoxxError
+from foxx.acquire import pii
 from l12_fixtures import write_config
 
 
@@ -75,7 +75,7 @@ def test_group_zero_is_the_whole_match():
 
 
 def test_a_group_beyond_the_pattern_is_refused_at_load():
-    with pytest.raises(FuxError, match="group 3"):
+    with pytest.raises(FoxxError, match="group 3"):
         rules({"name": "x", "pattern": r"(a)(b)", "group": 3})
 
 
@@ -92,7 +92,7 @@ def test_the_same_input_and_rules_give_the_same_bytes_every_time():
 
 def test_rules_apply_in_FILE_order_and_the_order_is_observable():
     # Narrow-then-broad and broad-then-narrow give different output. This is
-    # not a defect to fix -- it is why the order is the file's and not one fux
+    # not a defect to fix -- it is why the order is the file's and not one foxx
     # computes -- but it must be pinned so it cannot change silently.
     narrow = {"name": "jwt", "pattern": r"eyJ[A-Za-z0-9]+", "replacement": "[J]"}
     broad = {"name": "token", "pattern": r"\b\w{6,}\b", "replacement": "[T]"}
@@ -148,36 +148,36 @@ def test_the_digest_is_stable_across_calls():
 # -- strictness -------------------------------------------------------------
 
 
-def test_a_missing_file_raises_and_names_fux_setup(tmp_path):
+def test_a_missing_file_raises_and_names_foxx_setup(tmp_path):
     # SR-PII decision 17 reversed "missing is silence": a deleted file must not
     # read as a repo that decided to redact nothing.
-    with pytest.raises(FuxError, match=r"\.fux/config/pii\.toml is missing.*fux setup"):
+    with pytest.raises(FoxxError, match=r"\.foxx/config/pii\.toml is missing.*foxx setup"):
         pii.load(tmp_path)
 
 
 def test_a_file_with_no_rules_is_legal_and_redacts_nothing(tmp_path):
     # Missing and empty are different answers: empty is a committed choice.
-    (tmp_path / ".fux" / "config").mkdir(parents=True, exist_ok=True)
+    (tmp_path / ".foxx" / "config").mkdir(parents=True, exist_ok=True)
     (config_file(tmp_path, "pii")).write_text("# every rule commented out\n")
     write_config(tmp_path)
     assert pii.load(tmp_path) == ()
 
 
 def test_a_malformed_file_raises(tmp_path):
-    (tmp_path / ".fux" / "config").mkdir(parents=True, exist_ok=True)
+    (tmp_path / ".foxx" / "config").mkdir(parents=True, exist_ok=True)
     (config_file(tmp_path, "pii")).write_text("[[rule]\nname = 'x'\n")
     write_config(tmp_path)
-    with pytest.raises(FuxError, match="invalid TOML"):
+    with pytest.raises(FoxxError, match="invalid TOML"):
         pii.load(tmp_path)
 
 
 def test_an_unknown_key_raises(tmp_path):
-    with pytest.raises(FuxError, match="unknown key"):
+    with pytest.raises(FoxxError, match="unknown key"):
         rules({**EMAIL, "patern": "typo"})
 
 
 def test_an_unknown_flag_raises():
-    with pytest.raises(FuxError, match="unknown flag"):
+    with pytest.raises(FoxxError, match="unknown flag"):
         rules({**EMAIL, "flags": ["ignorecse"]})
 
 
@@ -187,28 +187,28 @@ def test_a_known_flag_applies():
 
 
 def test_an_invalid_regex_raises_at_LOAD_not_mid_ingest():
-    with pytest.raises(FuxError, match="invalid regex"):
+    with pytest.raises(FoxxError, match="invalid regex"):
         rules({"name": "x", "pattern": "([unclosed"})
 
 
 def test_a_pattern_that_matches_the_empty_string_is_refused():
     # It would fire between every character of every document.
-    with pytest.raises(FuxError, match="empty string"):
+    with pytest.raises(FoxxError, match="empty string"):
         rules({"name": "x", "pattern": r"\d*"})
 
 
 def test_a_duplicate_rule_name_raises():
-    with pytest.raises(FuxError, match="duplicate"):
+    with pytest.raises(FoxxError, match="duplicate"):
         rules(EMAIL, EMAIL)
 
 
 def test_a_missing_pattern_raises():
-    with pytest.raises(FuxError, match="'pattern' is required"):
+    with pytest.raises(FoxxError, match="'pattern' is required"):
         rules({"name": "x"})
 
 
 def test_an_unknown_top_level_key_raises():
-    with pytest.raises(FuxError, match="unknown top-level key"):
+    with pytest.raises(FoxxError, match="unknown top-level key"):
         pii.parse({"rule": [EMAIL], "rules": []}, origin="<t>")
 
 
@@ -220,7 +220,7 @@ def _starter():
 
     template = (
         Path(__file__).resolve().parents[2]
-        / "src" / "fux" / "templates" / "pii.toml.txt"
+        / "src" / "foxx" / "templates" / "pii.toml.txt"
     )
     import tomllib
 
@@ -388,9 +388,9 @@ def test_accepts_is_what_apply_uses():
 
 
 def test_an_unknown_validator_raises_at_load():
-    with pytest.raises(FuxError, match="unknown validator 'lunh'"):
+    with pytest.raises(FoxxError, match="unknown validator 'lunh'"):
         rules({**CARD, "validate": "lunh"})
-    with pytest.raises(FuxError, match="unknown validator"):
+    with pytest.raises(FoxxError, match="unknown validator"):
         rules({**CARD, "validate": ["luhn"]})
 
 
@@ -403,7 +403,7 @@ def test_adding_a_validator_changes_the_digest():
 
 
 def test_a_ruleset_without_validate_keeps_its_pre_checksum_digest():
-    """Upgrading fux must not force a full re-extract nobody's edit caused.
+    """Upgrading foxx must not force a full re-extract nobody's edit caused.
 
     The literal was computed by the `digest()` that shipped before `validate`
     existed. If this fails, every consumer's next ingest after upgrading is a
@@ -433,7 +433,7 @@ def test_the_starters_disabled_checksum_rules_are_valid_once_enabled():
     from pathlib import Path
 
     template = (
-        Path(__file__).resolve().parents[2] / "src" / "fux" / "templates" / "pii.toml.txt"
+        Path(__file__).resolve().parents[2] / "src" / "foxx" / "templates" / "pii.toml.txt"
     ).read_text(encoding="utf-8")
     blocks = re.findall(r"^# \[\[rule\]\]\n(?:# \w+\s*=.*\n)+", template, re.MULTILINE)
     enabled = [b for b in blocks if 'validate' in b]
@@ -501,7 +501,7 @@ def test_every_disabled_rule_in_the_starter_loads_once_enabled():
     from pathlib import Path
 
     template = (
-        Path(__file__).resolve().parents[2] / "src" / "fux" / "templates" / "pii.toml.txt"
+        Path(__file__).resolve().parents[2] / "src" / "foxx" / "templates" / "pii.toml.txt"
     ).read_text(encoding="utf-8")
     blocks = re.findall(r"^# \[\[rule\]\]\n(?:# \w+\s*=.*\n)+", template, re.MULTILINE)
     text = "".join(re.sub(r"^# ", "", b, flags=re.MULTILINE) + "\n" for b in blocks)

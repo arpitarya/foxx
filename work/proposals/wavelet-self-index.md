@@ -21,7 +21,7 @@ Python; the MST keyspace delivers "one thing" at the container level
 without the decode tax.
 
 **Why kept.** Two futures reopen it: (1) Python ships a usable
-bit-manipulation fast path or Fux ever admits a compiled extension for the
+bit-manipulation fast path or Foxx ever admits a compiled extension for the
 runtime plane (a *law change*, needing its own debate); (2) the runtime
 segment inflation cost (P5) ever becomes the bottleneck — a self-index
 needs no inflation, the wire IS the runtime.

@@ -17,8 +17,8 @@ filed: 2026-09-12
 ## The question, and why three corpora could not ask it
 
 *"Did ranking get better?"* — open since 2026-09-06, with **no document
-permitted to cite W-115 as measured**. fux-playground produced a byte-identical
-index; fux's own repo has no goldens; the golden ladder moved **0 of 994**
+permitted to cite W-115 as measured**. foxx-playground produced a byte-identical
+index; foxx's own repo has no goldens; the golden ladder moved **0 of 994**
 documents.
 
 🔴 **The ladder's stated reason was wrong.** *"Not one of the formats W-115

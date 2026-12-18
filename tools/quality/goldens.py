@@ -13,7 +13,7 @@ be **complete**, and the first never promised completeness.
 
 Two blind annotators, agreeing at **Cohen's kappa = 0.960**, judged **25 of 50**
 of the then-live goldens to have more than one genuinely relevant document
-against one asserted for all 50. (Those fifty lived in `fux-playground` and were
+against one asserted for all 50. (Those fifty lived in `foxx-playground` and were
 retired by [SR-WORK-ENVIRONMENTS](../../records/0052_WORK-environments.md) on 2026-09-11; the
 measurement stands, the file is out of reach, and **this schema has no live
 file** — the golden ladder's questions carry no relevance claim.) **Making `doc` a list would have carried the conflation

@@ -1,9 +1,9 @@
 """`LEVERS` and SR-INSPECT decision 12's table are one list, held equal here.
 
 **Why this gate exists.** Every lever is a *recommendation to change what is
-indexed or how it ranks* — a stopword, an `.fuxignore` line, an `archived=`
+indexed or how it ranks* — a stopword, an `.foxxignore` line, an `archived=`
 stamp, a decoder. A report that recommended a knob the records do not describe
-would be fux telling its own consumer to do something nobody decided, and the
+would be foxx telling its own consumer to do something nobody decided, and the
 two copies of the list could disagree while both looked correct: exactly the
 restatement [SR-LAW-0](../records/0002_LAW-0-authority.md) forbids.
 
@@ -17,7 +17,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from fux.inspect.lenses import LEVERS
+from foxx.inspect.lenses import LEVERS
 
 RECORD = Path(__file__).resolve().parents[1] / "records" / "0156_inspect.md"
 
@@ -67,7 +67,7 @@ def test_the_record_names_no_finding_the_report_cannot_print() -> None:
     table = _record_table()
     extra = sorted(set(table) - set(LEVERS))
     assert not extra, (
-        f"SR-INSPECT decision 12 lists findings `fux inspect` never prints: {extra}"
+        f"SR-INSPECT decision 12 lists findings `foxx inspect` never prints: {extra}"
     )
 
 
@@ -75,10 +75,10 @@ def test_the_lever_text_is_the_same_text() -> None:
     """Byte-equal, unlike the verb tables.
 
     ⚠ **This one IS held equal on purpose, and the two cases are not in
-    tension.** `.fux/README.md`'s verb table and SR-CLI's are written for
+    tension.** `.foxx/README.md`'s verb table and SR-CLI's are written for
     different readers and say the same thing in different words. A lever is
     not prose: it is the literal string a consumer will act on, and *"use
-    `.fuxignore`"* versus *"mark it `archived=`"* are different instructions.
+    `.foxxignore`"* versus *"mark it `archived=`"* are different instructions.
     """
     table = _record_table()
     for finding, lever in sorted(LEVERS.items()):

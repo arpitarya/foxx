@@ -13,9 +13,9 @@ import dataclasses
 
 from l12_fixtures import chunk_bounds, scoring, template_tune
 
-from fux.refer._assemble import assemble
-from fux.refer._rescore import rescore
-from fux.text.chunk import chunk
+from foxx.refer._assemble import assemble
+from foxx.refer._rescore import rescore
+from foxx.text.chunk import chunk
 
 TICKETS = (
     "# Tickets\n\n"

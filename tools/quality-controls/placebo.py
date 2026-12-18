@@ -5,7 +5,7 @@ decision 15's second control.
 **What it is for.** *Neural Retrievers are Biased Towards LLM-Generated Content*
 (KDD 2024) establishes **source bias**: retrievers rank LLM-written text higher
 independently of whether it informs, and the effect reaches re-rankers. Every
-fux enrichment arm added ~115 words of fluent LLM prose to nine of ten documents
+foxx enrichment arm added ~115 words of fluent LLM prose to nine of ten documents
 **with no matched control**, so *text presence* and *text content* have never
 been separable in any number this project has filed.
 
@@ -29,7 +29,7 @@ line per question line, each word-matched to its line. Without it the body is
 one paragraph, byte for byte what every earlier run used.
 
 **It is NOT installed anywhere.** It writes to an output directory you name, and
-a measurement swaps it in. Installing a control into `.fux/enrich/` would
+a measurement swaps it in. Installing a control into `.foxx/enrich/` would
 silently replace the corpus everything else is graded against.
 
     python3 tools/quality-controls/placebo.py [--per-line] <enrich-dir> <out-dir>
@@ -139,8 +139,8 @@ def main(src: Path, dst: Path, per_line: bool = False) -> int:
         made = placebo_lines(sha, body) if per_line else placebo_body(sha, target)
         # The marker is in the frontmatter, never in the body: a body marker
         # would be a term the real arm does not have, and the arms must differ
-        # in content alone. ⚠ Any `skill:` stamp, not only `fux-enrich@1` — the
-        # W-257 rung is stamped `skill: fux-enrich` and kept the real label.
+        # in content alone. ⚠ Any `skill:` stamp, not only `foxx-enrich@1` — the
+        # W-257 rung is stamped `skill: foxx-enrich` and kept the real label.
         head = SKILL_LINE.sub("skill: placebo (SR-RS decision 15)", head)
         (dst / f.name).write_text(f"{head}\n{made}\n" if head else f"{made}\n", encoding="utf-8")
         print(f"{f.name}  real {target}w -> placebo {len(made.split())}w")

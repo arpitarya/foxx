@@ -6,7 +6,7 @@ that could run it. `_sweep` read:
     from ..ingest import run as ingest_run
     ingest_run.run(root, refresh_urls=True)
 
-`fux/ingest/__init__.py` re-exports the FUNCTION `run` from the submodule of
+`foxx/ingest/__init__.py` re-exports the FUNCTION `run` from the submodule of
 the same name, so the first line binds a function and the second raises
 `AttributeError`. **The broad `except Exception` that makes a daemon outlive a
 bad sweep turned that into `"failed"`, every sweep, in every repository** — the
@@ -31,25 +31,25 @@ from pathlib import Path
 
 import pytest
 
-from fux.maintain import daemon, runner
+from foxx.maintain import daemon, runner
 from l12_fixtures import write_config
 
-SRC = Path(__file__).resolve().parents[2] / "src" / "fux"
+SRC = Path(__file__).resolve().parents[2] / "src" / "foxx"
 
 
 @pytest.fixture
 def repo(tmp_path, monkeypatch):
     """A repo with URL sources declared, which is what a sweep needs."""
-    (tmp_path / "fux.toml").write_text(
+    (tmp_path / "foxx.toml").write_text(
         "[sources]\n\n[sources.url]\n"
         'max_parallel = 4\n',
         encoding="utf-8",
     )
-    sources = tmp_path / ".fux" / "sources"
+    sources = tmp_path / ".foxx" / "sources"
     sources.mkdir(parents=True)
     write_dirs(tmp_path, "docs\n")
     write_urls(tmp_path, "")
-    # SR-PII decision 17: a repo without .fux/config/pii.toml refuses; empty redacts nothing.
+    # SR-PII decision 17: a repo without .foxx/config/pii.toml refuses; empty redacts nothing.
     (config_file(tmp_path, "pii")).write_text("", encoding="utf-8")
     write_config(tmp_path)
     (tmp_path / "docs").mkdir()
@@ -69,7 +69,7 @@ def test_the_sweep_actually_indexed_something(repo):
     """⚠ **Not `== "ok"` alone.** `_sweep` swallows every exception, so a
     return value is the one thing that cannot prove work happened — that is
     exactly how the defect stayed invisible. Assert the index."""
-    from fux.store import read_index
+    from foxx.store import read_index
 
     daemon._sweep(repo)
 
@@ -79,11 +79,11 @@ def test_the_sweep_actually_indexed_something(repo):
 def test_the_sweep_calls_the_real_ingest_and_a_patch_of_it_is_seen(repo, monkeypatch):
     """The seam the broken test was reaching for, on the right object."""
     calls = []
-    ingest_run = import_module("fux.ingest.run")
+    ingest_run = import_module("foxx.ingest.run")
     monkeypatch.setattr(ingest_run, "run", lambda *a, **k: calls.append((a, k)))
 
     assert daemon._sweep(repo)["outcome"] == "ok"
-    assert len(calls) == 1, "the sweep did not reach fux.ingest.run.run"
+    assert len(calls) == 1, "the sweep did not reach foxx.ingest.run.run"
     assert calls[0][1].get("refresh_urls") is True
 
 
@@ -93,7 +93,7 @@ def test_one_bad_sweep_still_returns_failed_rather_than_raising(repo, monkeypatc
     def _boom(*_a, **_k):
         raise RuntimeError("the network went away")
 
-    monkeypatch.setattr(import_module("fux.ingest.run"), "run", _boom)
+    monkeypatch.setattr(import_module("foxx.ingest.run"), "run", _boom)
 
     assert daemon._sweep(repo)["outcome"] == "failed"
 
@@ -102,7 +102,7 @@ def test_the_ingest_package_never_re_exports_run_under_the_submodule_s_name():
     """**The root cause, guarded where it lives** — not at each call site.
 
     ⚠ **This test was originally the opposite shape.** It swept `src/` for
-    `from fux.ingest import run`, on the reasoning that the form binds a
+    `from foxx.ingest import run`, on the reasoning that the form binds a
     function. That reasoning was correct **only while the package re-exported
     `run` under the bare name**, and it stopped being true on 2026-08-27 when
     Arpit ruled the re-export aliased. A check that keeps asserting a repaired
@@ -110,8 +110,8 @@ def test_the_ingest_package_never_re_exports_run_under_the_submodule_s_name():
     turned around to watch the one line that could bring the hazard back.
 
     With the alias in place, **every import form is safe**:
-    `from fux.ingest import run` now imports the SUBMODULE, and
-    `import fux.ingest.run as x` binds the module. Nothing at a call site needs
+    `from foxx.ingest import run` now imports the SUBMODULE, and
+    `import foxx.ingest.run as x` binds the module. Nothing at a call site needs
     to know this, which is the entire point of fixing it at the source.
     """
     tree = ast.parse((SRC / "ingest" / "__init__.py").read_text(encoding="utf-8"))
@@ -125,8 +125,8 @@ def test_the_ingest_package_never_re_exports_run_under_the_submodule_s_name():
     ]
 
     assert not offenders, (
-        "fux/ingest/__init__.py re-exports `run` under the submodule's own "
-        "name again — that shadows `fux.ingest.run` and every attribute access "
+        "foxx/ingest/__init__.py re-exports `run` under the submodule's own "
+        "name again — that shadows `foxx.ingest.run` and every attribute access "
         "on an imported `run` starts raising AttributeError. It cost three "
         "defects on 2026-08-27, one of them a daemon that reported success "
         "while indexing nothing for a day. Alias it:\n  " + "\n  ".join(offenders)
@@ -143,18 +143,18 @@ def test_every_import_form_of_the_ingest_run_module_now_reaches_the_module():
     from importlib import import_module
     from types import ModuleType
 
-    import fux.ingest
-    import fux.ingest.run as via_import_as
-    from fux.ingest import run as via_from_package
-    from fux.ingest.run import run as via_from_module
+    import foxx.ingest
+    import foxx.ingest.run as via_import_as
+    from foxx.ingest import run as via_from_package
+    from foxx.ingest.run import run as via_from_module
 
     assert isinstance(via_import_as, ModuleType)
     assert isinstance(via_from_package, ModuleType)
-    assert isinstance(import_module("fux.ingest.run"), ModuleType)
+    assert isinstance(import_module("foxx.ingest.run"), ModuleType)
     assert callable(via_from_module), "the function is still reachable, just not shadowing"
-    assert not hasattr(fux.ingest, "run") or isinstance(
-        getattr(fux.ingest, "run"), ModuleType
-    ), "fux.ingest.run resolves to the module, never to a callable"
+    assert not hasattr(foxx.ingest, "run") or isinstance(
+        getattr(foxx.ingest, "run"), ModuleType
+    ), "foxx.ingest.run resolves to the module, never to a callable"
 
 
 # --- The status shape, widened 2026-08-28 (Arpit) ---------------------------
@@ -162,30 +162,30 @@ def test_every_import_form_of_the_ingest_run_module_now_reaches_the_module():
 # The sweep wrote {"outcome": ...} and nothing else, and both halves of that
 # cost something real:
 #
-#   * a FuxError about `max_parallel` and a dead network were the SAME
+#   * a FoxxError about `max_parallel` and a dead network were the SAME
 #     "failed", so a misconfigured repo failed forever with nothing to go on;
 #   * an "ok" sweep could skip URLs SILENTLY -- two of seven did in the
 #     2026-08-27 real-network run, and the only surface that said so was a
-#     foreground `fux update` nobody runs.
+#     foreground `foxx update` nobody runs.
 
 def test_a_failed_sweep_says_why(repo, monkeypatch):
     """The first half: a failure carries its reason and its exception type."""
-    import fux.ingest.run as ingest_run
-    from fux.errors import FuxError
-    from fux.maintain import daemon
+    import foxx.ingest.run as ingest_run
+    from foxx.errors import FoxxError
+    from foxx.maintain import daemon
 
 
     def boom(*a, **k):
-        raise FuxError("[sources.url] max_parallel is required")
+        raise FoxxError("[sources.url] max_parallel is required")
 
     monkeypatch.setattr(ingest_run, "run", boom)
     result = daemon._sweep(repo)
 
     assert result["outcome"] == "failed"
     assert "max_parallel" in result["reason"], result
-    assert "FuxError" in result["reason"], (
+    assert "FoxxError" in result["reason"], (
         "the TYPE distinguishes the repo's own refusal (fix your config) from a "
-        "surprise (fix fux), and a bare message loses that"
+        "surprise (fix foxx), and a bare message loses that"
     )
 
 
@@ -196,9 +196,9 @@ def test_an_ok_sweep_reports_what_it_skipped(repo, monkeypatch):
     index two documents. Before this, that state was indistinguishable from a
     clean run.
     """
-    import fux.ingest.run as ingest_run
-    from fux.acquire.gitdir import Skipped
-    from fux.maintain import daemon
+    import foxx.ingest.run as ingest_run
+    from foxx.acquire.gitdir import Skipped
+    from foxx.maintain import daemon
 
 
     class Report:
@@ -219,8 +219,8 @@ def test_an_ok_sweep_reports_what_it_skipped(repo, monkeypatch):
 
 def test_the_reason_is_bounded(repo, monkeypatch):
     """A file written every sweep may not grow without someone deciding it should."""
-    import fux.ingest.run as ingest_run
-    from fux.maintain import daemon
+    import foxx.ingest.run as ingest_run
+    from foxx.maintain import daemon
 
     monkeypatch.setattr(
         ingest_run, "run", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("x" * 5000))
@@ -234,8 +234,8 @@ def test_a_clean_sweep_carries_no_reason(repo, monkeypatch):
     A field that is always present but usually empty is one a reader learns to
     ignore, which is how the old bare `"failed"` earned its silence.
     """
-    import fux.ingest.run as ingest_run
-    from fux.maintain import daemon
+    import foxx.ingest.run as ingest_run
+    from foxx.maintain import daemon
 
 
     class Clean:

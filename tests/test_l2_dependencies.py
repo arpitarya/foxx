@@ -39,9 +39,9 @@ def _dep_names() -> list[str]:
 
 
 def test_no_feature_extras_other_than_dev():
-    """SR-LAW-2 veto 2: fux ships packaged; `[project.optional-dependencies]` is `{dev}` only."""
+    """SR-LAW-2 veto 2: foxx ships packaged; `[project.optional-dependencies]` is `{dev}` only."""
     extras = set(_project().get("optional-dependencies", {}))
-    assert extras <= {"dev"}, f"L2: fux ships packaged; no feature extras. Found {sorted(extras - {'dev'})}"
+    assert extras <= {"dev"}, f"L2: foxx ships packaged; no feature extras. Found {sorted(extras - {'dev'})}"
 
 
 def test_node_package_has_no_runtime_dependencies():

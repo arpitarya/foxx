@@ -27,7 +27,7 @@ read the judgments. So: `informed`, and **not a generalisation estimate**.
 ⚠ **What "blind" means here, exactly, and its limit.** The expansion author was
 given `{"id","q"}` per query (`evidence/blind-queries-as-given.jsonl`, filed as
 handed over) and the corpus, and was instructed in writing not to open the
-goldens, run any search or evaluation, or read anything under the fux or
+goldens, run any search or evaluation, or read anything under the foxx or
 playground repositories. **Compliance is asserted by that agent and was not
 mechanically verified.** An expansion author must see the *question* — that is
 the task — so this is blindness to **judgments**, which is what W-109's
@@ -36,8 +36,8 @@ definition of done asks for, and not to queries, which is impossible here.
 ## The corpus is the re-derived one
 
 Same corpus as [`2026-09-05-vector-gate`](../2026-09-05-vector-gate/report.md):
-`fux-playground` re-derived from its ten committed documents, **no enrichment**,
-because the playground's committed index is `fux.index.v1` (unreadable by this
+`foxx-playground` re-derived from its ten committed documents, **no enrichment**,
+because the playground's committed index is `foxx.index.v1` (unreadable by this
 engine) and its enrichment files were never committed. Base grade **28 / 50**.
 
 ⚠ **This is a paired before/after on one corpus state**, which is what the gate
@@ -54,7 +54,7 @@ enriched corpus.
 
 | arm | pass | | |
 |---|---|---|---|
-| `base` — `fux ask --json`, as it ships | **28 / 50** | | |
+| `base` — `foxx ask --json`, as it ships | **28 / 50** | | |
 | `expand` — the same, plus the blind author's expansion | **44 / 50** | | |
 
 | | count | ids |
@@ -97,13 +97,13 @@ that it does not cost recall in practice.
 
 ```bash
 E=work/regression/2026-09-05-expand/evidence
-python $E/expand_bench.py <corpus> <path-to>/fux/src \
-    ~/my_programs/fux-playground/goldens/queries.jsonl \
+python $E/expand_bench.py <corpus> <path-to>/foxx/src \
+    ~/my_programs/foxx-playground/goldens/queries.jsonl \
     $E/blind-expansions.jsonl /tmp/rows.csv
 ```
 
-The corpus is a copy of `fux-playground` with `docs` restored to
-`.fux/sources/dirs` and re-ingested; **the playground itself was not modified.**
+The corpus is a copy of `foxx-playground` with `docs` restored to
+`.foxx/sources/dirs` and re-ingested; **the playground itself was not modified.**
 
 ## Evidence
 

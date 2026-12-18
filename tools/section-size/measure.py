@@ -8,7 +8,7 @@ encodes them with the engine's canonical encoder, and counts bytes. It writes
 nothing but the JSON named by `--out`.
 
     .venv/bin/python tools/section-size/measure.py \
-        --ladder ~/my_programs/fux-lab/corpora/golden \
+        --ladder ~/my_programs/foxx-lab/corpora/golden \
         --out work/regression/2026-09-30-section-size/evidence/sizes.json
 
 ⚠ The index-section rule below is SR-SECTIONS decision 2, written here because
@@ -31,22 +31,22 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
-from fux import store  # noqa: E402
-from fux.decode.ext.markdown import headings as md_headings  # noqa: E402
-from fux.decode.ext.markdown import strip_headings  # noqa: E402
-from fux.acquire import pii as pii_mod  # noqa: E402
-from fux.ingest.extract import _headings_and_body  # noqa: E402
-from fux.ingest.parse import parse_document  # noqa: E402
-from fux.text import identifiers as ids_mod  # noqa: E402
-from fux.text.tokenize import tokenize  # noqa: E402
-from fux.text.chunk import _sections  # noqa: E402
+from foxx import store  # noqa: E402
+from foxx.decode.ext.markdown import headings as md_headings  # noqa: E402
+from foxx.decode.ext.markdown import strip_headings  # noqa: E402
+from foxx.acquire import pii as pii_mod  # noqa: E402
+from foxx.ingest.extract import _headings_and_body  # noqa: E402
+from foxx.ingest.parse import parse_document  # noqa: E402
+from foxx.text import identifiers as ids_mod  # noqa: E402
+from foxx.text.tokenize import tokenize  # noqa: E402
+from foxx.text.chunk import _sections  # noqa: E402
 
 def _fill_missing_limits() -> None:
-    """The rungs' `.fux/formats.toml` predates W-225's `[limits]` keys, and the
-    engine refuses a missing key (L12). `fux doctor --fix` would write them
-    from the template; this tool may write nothing into fux-lab, so the same
+    """The rungs' `.foxx/formats.toml` predates W-225's `[limits]` keys, and the
+    engine refuses a missing key (L12). `foxx doctor --fix` would write them
+    from the template; this tool may write nothing into foxx-lab, so the same
     template values are merged IN MEMORY, for a key the rung lacks only."""
-    from fux.decode.ext import limits as _limits
+    from foxx.decode.ext import limits as _limits
 
     original = _limits._load
 
@@ -112,7 +112,7 @@ def pct(xs: list[int], q: float) -> int:
 
 
 def measure(rung: Path) -> dict:
-    # The rungs predate W-233 and carry no `.fux/identifiers.toml`: no
+    # The rungs predate W-233 and carry no `.foxx/identifiers.toml`: no
     # families, which is what their index was written with.
     ids = ids_mod.for_root(rung) if ids_mod.path(rung).exists() else ids_mod.EMPTY
     rules = pii_mod.load(rung)

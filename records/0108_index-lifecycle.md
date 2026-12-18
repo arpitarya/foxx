@@ -8,10 +8,10 @@ status: accepted
 amended: 2026-10-13
 date: 2026-08-18
 feature: generation and update of the committed index, and the refusal that keeps its derived accelerator from diverging
-owns: [src/fux/store@3dc75bdb7804, node/src/store/format.mjs@4fc4a43aafe0, node/src/store/reader.mjs@f5068bc826a4]
+owns: [src/foxx/store@2c1778fa02c9, node/src/store/format.mjs@fea007732a02, node/src/store/reader.mjs@6571becace7a]
 laws: [L2, L3, L4, L6]
 timestamp: 2026-08-18T00:00:00Z
-content_sha: 6189aabead71f146cd5051f2e6a37b507bbd541c8a6c779904ec4b42426c83c5
+content_sha: c45a8338bf0e4aed6dedeb6a9ace1c9351d4df8e4a7f8d7fd5cd760d7628551a
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -20,7 +20,7 @@ content_sha: 6189aabead71f146cd5051f2e6a37b507bbd541c8a6c779904ec4b42426c83c5
 
 - [`node/src/store/format.mjs`](../node/src/store/format.mjs) · file
 - [`node/src/store/reader.mjs`](../node/src/store/reader.mjs) · file
-- [`src/fux/store/`](../src/fux/store) · dir
+- [`src/foxx/store/`](../src/foxx/store) · dir
 
 <!-- COMPONENTS-END -->
 
@@ -30,13 +30,13 @@ content_sha: 6189aabead71f146cd5051f2e6a37b507bbd541c8a6c779904ec4b42426c83c5
 
 There are two indexes, and confusing them is the source of most questions.
 
-The **committed index** is the product: `.fux/index/*.jsonl`, sharded, one
+The **committed index** is the product: `.foxx/index/*.jsonl`, sharded, one
 document per line, in git. It is what a colleague gets when they clone. It is
 written through a single canonical encoder, so the same sources always produce
 the same bytes — that is what makes it diffable and mergeable at all.
 
-The **derived accelerator** is a cache: `.fux/runtime/`, gitignored, rebuilt by
-`fux build`. It exists purely to make queries fast, and it is bound by a law —
+The **derived accelerator** is a cache: `.foxx/runtime/`, gitignored, rebuilt by
+`foxx build`. It exists purely to make queries fast, and it is bound by a law —
 its answers must be **byte-identical** to the reference scan's. If it cannot
 guarantee that, it refuses to build rather than shipping a faster wrong answer.
 
@@ -53,11 +53,11 @@ flowchart TD
     C --> S["shard = blake2b(id, 1 byte)<br/>256 shards"]
     S --> WD{"bytes identical?"}
     WD -->|yes| N["leave the file alone"]
-    WD -->|no| WW[".fux/index/xx.jsonl — COMMITTED"]
-    WW --> B["fux build"]
+    WD -->|no| WW[".foxx/index/xx.jsonl — COMMITTED"]
+    WW --> B["foxx build"]
     B --> INV{"invariants hold?"}
     INV -->|no| ERR["refuse — exit 1"]
-    INV -->|yes| A[".fux/runtime/ — DERIVED<br/>manifest pins per-shard sha"]
+    INV -->|yes| A[".foxx/runtime/ — DERIVED<br/>manifest pins per-shard sha"]
     A --> Q{"manifest matches?"}
     Q -->|yes| FAST["accelerator answers"]
     Q -->|no| SCAN["stale → scan answers"]
@@ -79,15 +79,15 @@ flowchart TD
       |
       no
       v
-  .fux/index/xx.jsonl   COMMITTED  (in git)
+  .foxx/index/xx.jsonl   COMMITTED  (in git)
       |
-      | fux build
+      | foxx build
       v
   invariants hold? --no--> refuse, exit 1 (never a divergent accelerator)
       |
      yes
       v
-  .fux/runtime/   DERIVED  (gitignored; manifest pins a sha per shard)
+  .foxx/runtime/   DERIVED  (gitignored; manifest pins a sha per shard)
       |
       +-- manifest matches committed shas? --yes--> accelerator answers
       |
@@ -101,19 +101,19 @@ flowchart TD
 The committed side — a header line, then one document per line:
 
 ```console
-$ head -1 .fux/index/2e.jsonl
-{"_format":"fux.index.v4","analyzer":"v3","tf_fields":["body","heading","title","path","ctx"]}
+$ head -1 .foxx/index/2e.jsonl
+{"_format":"foxx.index.v4","analyzer":"v3","tf_fields":["body","heading","title","path","ctx"]}
 ```
 
 The derived side refuses rather than diverging, and says so when it is stale:
 
 ```console
-$ fux build
-error: .fux/index/aa.jsonl:2: … Refusing to build a divergent accelerator.
+$ foxx build
+error: .foxx/index/aa.jsonl:2: … Refusing to build a divergent accelerator.
 # exit 1
 
-$ fux doctor
-[OK] accelerator: stale (the committed index changed since it was built) - `ask` falls back to the scan; run `fux build`
+$ foxx doctor
+[OK] accelerator: stale (the committed index changed since it was built) - `ask` falls back to the scan; run `foxx build`
 ```
 
 ---
@@ -147,9 +147,9 @@ bytes.
 
 **3. Every shard file opens with a `_format` header line**, carrying the schema
 id, the analyzer version and the tf-field list, so a reader knows the schema and
-analyzer without a side channel. Today: `fux.index.v4` / `v3` /
+analyzer without a side channel. Today: `foxx.index.v4` / `v3` /
 `["body","heading","title","path","ctx"]`, from
-[`store/format.py`](../src/fux/store/format.py). ⚠ **Both version strings above
+[`store/format.py`](../src/foxx/store/format.py). ⚠ **Both version strings above
 were stale in this record before 2026-09-22** — it read `v2` / `v2` while the
 engine wrote `v4`, because a bump moves the constant and nothing asks this
 sentence. The gate that answers for the *repository's own index* is
@@ -159,8 +159,8 @@ nothing gates the prose, so read the module, not this line.
 **4. Write-if-different.** A shard whose bytes come out identical is left
 untouched, so `git status` stays clean and re-ingest is free to run on a hook.
 
-**5. The derived plane is disposable and never committed.** `.fux/runtime/` is
-a pure function of `.fux/index/` — nothing else is an input. That is what makes
+**5. The derived plane is disposable and never committed.** `.foxx/runtime/` is
+a pure function of `.foxx/index/` — nothing else is an input. That is what makes
 `rm -rf` on it always safe.
 
 **6. The build refuses rather than diverging.** Two invariants are asserted at
@@ -172,7 +172,7 @@ must agree by construction.
 
 **7. Staleness is detected, not assumed.** The runtime manifest pins a sha per
 committed shard. On drift, `ask` falls back to the scan and says so under
-`--explain`; `fux doctor` reports it.
+`--explain`; `foxx doctor` reports it.
 
 **8. Term-hash collisions fail the build**, tracked across the whole run by a
 single shared tracker — two distinct terms sharing an 8-byte digest would
@@ -190,7 +190,7 @@ change does.** Three conditions, all of which must hold:
    ([SR-RANKING](0111_ranking.md)). A display field cannot make a corpus's
    statistics mean something different.
 3. **The old shape is already refused, per record, with the migration named.**
-   `fux build` asserts decision 6 on every record; a `_format` bump would add a
+   `foxx build` asserts decision 6 on every record; a `_format` bump would add a
    second, *coarser* refusal that says strictly less than the one that already
    fires.
 
@@ -221,7 +221,7 @@ have claimed a schema change that did not happen.
 🔴 **A gate built for one field of this header is a gate against one bug.**
 `tests/test_own_index_is_current_format.py` was written on 2026-09-21 for exactly
 this class and checked `_format` **only** — so on 2026-09-22 it stayed green
-while `fux ask` on this repository answered *"written by analyzer 'v2', this
+while `foxx ask` on this repository answered *"written by analyzer 'v2', this
 reader is 'v3'"*. It now parametrises over every field of `HEADER`.
 
 **Nothing tries to migrate, and nothing tries to mix.** `store/reader.py`
@@ -234,7 +234,7 @@ be undetectable at query time and would corrupt every `df`.
 replaces.** `ingest` used to read the prior index unconditionally, before any
 `--full` check, in order to carry `url:` records forward — so the documented
 migration **refused the exact index it exists to replace**, and the only way out
-was `rm -rf .fux/index/`, which silently destroys every `url:` record, the one
+was `rm -rf .foxx/index/`, which silently destroys every `url:` record, the one
 thing in the index that is not a function of a committed file.
 `ingest/run.py::_existing_index` splits the two cases on one line:
 
@@ -244,17 +244,17 @@ thing in the index that is not a function of a committed file.
   (`store/reader.py::foreign_url_ids`). No `url:` records → the old shards are
   discarded and every document is re-extracted from source, losing nothing a
   re-extraction does not restore. Any `url:` records → **refuse**, name them,
-  and point at `fux ingest`, which is the only thing that can rebuild them.
+  and point at `foxx ingest`, which is the only thing that can rebuild them.
 - **A delta run on a foreign index** still refuses outright. Carry-forward
   genuinely cannot proceed across analyzers.
 - **`read_index` still refuses a foreign shard**, unchanged.
 
 ⚠ **And the shard-header error pointed at the delete anyway, until 2026-09-12**
-(W-140 row 9). It read *"delete `.fux/index/` and run `fux ingest`, which is safe
+(W-140 row 9). It read *"delete `.foxx/index/` and run `foxx ingest`, which is safe
 because the index holds statistics, never content"* — the exact remedy this
 decision exists to prevent, with a reassurance that is false for every `url:`
 record. **A reader meets that message with a repo that will not answer a query,
-and does what it says.** It now names `fux ingest --full` and warns off the
+and does what it says.** It now names `foxx ingest --full` and warns off the
 delete by name; pinned by
 `tests/store/test_foreign_index.py::test_the_version_mismatch_error_names_full_and_warns_off_the_delete`,
 which also asserts the reassuring sentence is gone.
@@ -279,7 +279,7 @@ directory by hand and never being told what went with it. Pinned by
 including that `read_index` and delta ingest both still refuse.
 
 **11. The record's shape is declared in one schema file, not four places.**
-[`schemas/index-record.schema.json`](../src/fux/schemas/index-record.schema.json)
+[`schemas/index-record.schema.json`](../src/foxx/schemas/index-record.schema.json)
 declares every field — its type, when it is required, its default, whether it
 carries display text, whether a delta ingest may carry it forward, and whether
 it is omitted rather than written false. `store/recordschema.py` loads it;
@@ -301,9 +301,9 @@ Four properties hold it in place:
   schema's key order is presentation and cannot reach the index — also asserted,
   because if that stops being true the schema silently becomes a wire format.
 - **What *can* reach a byte is the field set, the defaults and `omit_when`**,
-  which is why the schema's `schema` string must equal `SCHEMA_ID`: two fux
+  which is why the schema's `schema` string must equal `SCHEMA_ID`: two foxx
   versions with different shapes must never both call their output
-  `fux.index.v4`. ⚠ **v3 → v4 on 2026-09-20** (W-194): `meta` and `title_h`
+  `foxx.index.v4`. ⚠ **v3 → v4 on 2026-09-20** (W-194): `meta` and `title_h`
   left the record, and **a property disappearing bumps `_format` for the same
   reason one appearing does** (decision 9.1) — a v3 index holds records a v4
   reader has no rule for, and *"this record has no title"* would otherwise be
@@ -324,7 +324,7 @@ something you copy and fill in, which is what `templates/http.py.txt` is. This
 file is not copied anywhere — it declares a shape and is checked against the
 code.
 
-⚠ **It lives in `src/fux/schemas/`, not `src/fux/templates/`, and it is owned
+⚠ **It lives in `src/foxx/schemas/`, not `src/foxx/templates/`, and it is owned
 by SR-RECORD through its own file-level row.** The first commit attempt, into
 `templates/`, was refused: that directory is claimed by
 [SR-FETCHER](0117_fetcher.md), a record with nothing to say about the record
@@ -333,11 +333,11 @@ schema shares `schemas/`, and the per-file carve-out
 [SR-LAWS](0001_LAWS.md) decision 6 requires is what keeps the owner right.
 
 **12. The derived plane has a schema too, and it covers all four shapes.**
-[`schemas/runtime.schema.json`](../src/fux/schemas/runtime.schema.json)
+[`schemas/runtime.schema.json`](../src/foxx/schemas/runtime.schema.json)
 declares the postings block line, the 62-byte offset-table entry, the doc table
 and `stats.json` — deliberately together, because they are written by one build,
 read by one query path, and versioned by **one string** (`RUNTIME_SCHEMA`, today
-`fux.runtime.v5`). Four files would invite three to be updated and the fourth
+`foxx.runtime.v5`). Four files would invite three to be updated and the fourth
 forgotten.
 
 ⚠ **A disposable plane still needs a schema, and the reason is not tidiness.**
@@ -363,7 +363,7 @@ put a private document's title into a committed shard and nothing would have
 refused; a non-git record had to *state* `meta`, and a missing value was refused
 rather than defaulted. `assert_meta_policy` carried a second refusal in the same
 call: a `hashed` record with no matching entry in
-`.fux/runtime/display-cache/` was refused.
+`.foxx/runtime/display-cache/` was refused.
 
 **`assert_meta_policy` and the display cache are both deleted.** 🔴 **The
 placement argument is what survives and it is worth more than the rule was**:
@@ -373,7 +373,7 @@ nowhere else. The leak ex-L5 closed is an accepted exposure
 ([ex-SR-LAW-5](../archive/records/0007_LAW-5-hashed-meta.md), superseded).
 
 
-**14. `_format` bumped to `fux.index.v3` on 2026-09-15** (W-168 step 1), and
+**14. `_format` bumped to `foxx.index.v3` on 2026-09-15** (W-168 step 1), and
 decision 9 is what decided it rather than a judgement call. A `ref` edge gained
 `at` and `al`, so **a property appeared** — 9.1's first condition — and the
 reason 9.1 exists is exactly this case: *a reader cannot know what it is
@@ -388,7 +388,7 @@ W-48 trap, on the edge.
   committed `flen` slot; it is folded from other documents' edges and enters no
   posting. Adding it to `TF_FIELDS` would claim a sixth committed field that
   does not exist.
-- **The migration is the one decision 10a already names**: `fux ingest --full`,
+- **The migration is the one decision 10a already names**: `foxx ingest --full`,
   through the foreign-index seam, which refuses rather than stranding `url:`
   records. There is no in-place path and none was added.
 - ⚠ **The cost is a whole-corpus diff**, which 9's closing paragraph calls
@@ -408,7 +408,7 @@ the substring match, so a stray hash costs a wasted parse and cannot inflate a
 is what would catch anchor terms being smuggled into the postings, which is
 option (a) shipped under (c)'s name.
 
-**15. `_format` bumped to `fux.index.v5` on 2026-09-27** (W-168 step 4), by
+**15. `_format` bumped to `foxx.index.v5` on 2026-09-27** (W-168 step 4), by
 decision 9.1 again: a record may now carry `abbr`, the hashed `Long Form (ABBR)`
 pairs its own text declares ([SR-RECORD](0109_index-record.md)). **A property
 appeared**, and a v4 index could not say whether a corpus declares no
@@ -416,7 +416,7 @@ abbreviations or predates the miner.
 
 - **`analyzer` and `tf_fields` are untouched.** The pairs go through the one
   analyzer and the one term hash; they enter no posting and no `flen`.
-- **The migration is decision 10a's**: `fux ingest --full`. This repo's own
+- **The migration is decision 10a's**: `foxx ingest --full`. This repo's own
   index was re-ingested in the same change; full, delta and a second full run
   gave one hash.
 - ⚠ **The ladder rungs are v4 and this engine refuses them.** They were stale
@@ -435,13 +435,13 @@ membership in `terms`.
 
 **Where this record's fixed values live — [L12](0014_LAW-12-values-live-in-config.md), W-225, 2026-09-27.**
 Each name below keeps its spelling in code and holds no literal: it is read from
-[`src/fux/constants.toml`](../src/fux/constants.toml), and a missing key stops the
+[`src/foxx/constants.toml`](../src/foxx/constants.toml), and a missing key stops the
 process naming it ([SR-CONSTANTS](0159_constants.md)). **The values are unchanged** —
 this moved where they are written, not what they are.
 
 - `node/src/store/format.mjs` — `INDEX_DIR` ← `[index] dir`, `SCHEMA_ID` ← `[index] schema`, `ANALYZER_VERSION` ← `[index] analyzer`, `TF_FIELDS` ← `[index] tf_fields`, `TERM_HASH_BYTES` ← `[index] term_hash_bytes`, `CONTENT_SHA_BYTES` ← `[index] content_sha_bytes`
-- `src/fux/store/format.py` — `INDEX_DIR` ← `[index] dir`, `SCHEMA_ID` ← `[index] schema`, `ANALYZER_VERSION` ← `[index] analyzer`, `TF_FIELDS` ← `[index] tf_fields`, `_TERM_HASH_BYTES` ← `[index] term_hash_bytes`, `_CONTENT_SHA_BYTES` ← `[index] content_sha_bytes`
-- `src/fux/store/recordschema.py` — `SCHEMA_NAME` ← `[schema_files] index_record`, `try` ← `[schema_files] package`
+- `src/foxx/store/format.py` — `INDEX_DIR` ← `[index] dir`, `SCHEMA_ID` ← `[index] schema`, `ANALYZER_VERSION` ← `[index] analyzer`, `TF_FIELDS` ← `[index] tf_fields`, `_TERM_HASH_BYTES` ← `[index] term_hash_bytes`, `_CONTENT_SHA_BYTES` ← `[index] content_sha_bytes`
+- `src/foxx/store/recordschema.py` — `SCHEMA_NAME` ← `[schema_files] index_record`, `try` ← `[schema_files] package`
 
 <!-- L12-VALUES-END -->
 
@@ -457,8 +457,8 @@ addressing, per-shard shas in the manifest — are unchanged.
 **A shard, header line then documents:**
 
 ```console
-$ head -c 240 .fux/index/2e.jsonl
-{"_format":"fux.index.v1","analyzer":"v1","tf_fields":["heading","body"]}
+$ head -c 240 .foxx/index/2e.jsonl
+{"_format":"foxx.index.v1","analyzer":"v1","tf_fields":["heading","body"]}
 {"code":"MlLhv73WJJYbpSiyUpUqGlZkY-rXcOv3D1-yqmU5txU","edges":[],"id":"file:docs/refer.md","loc":"docs/refer.md","mode":"extracted","phrases":["The ref
 ```
 
@@ -478,8 +478,8 @@ file:docs/index-format.md -> e6.jsonl
   "block_size": 128,
   "blocks": 78,
   "docs": 3,
-  "index_schema": "fux.index.v1",
-  "schema": "fux.runtime.v1",
+  "index_schema": "foxx.index.v1",
+  "schema": "foxx.runtime.v1",
   "shards": {
     "2e.jsonl": "2d4f19bcd8f8af905da1103648c3df21007d3255",
     "88.jsonl": "61abfc1c7540bf7b0626fbb9de360a42496b5908",
@@ -493,13 +493,13 @@ file:docs/index-format.md -> e6.jsonl
 would be a serious defect:
 
 ```console
-$ fux ask "who carries the pager" --explain
+$ foxx ask "who carries the pager" --explain
 3.0934  30aef0c52cf11116  (https://example.invalid/handbook/oncall)
 
 [scan]
 
-$ fux doctor
-[OK] accelerator: stale (the committed index changed since it was built) - `ask` falls back to the scan; run `fux build`
+$ foxx doctor
+[OK] accelerator: stale (the committed index changed since it was built) - `ask` falls back to the scan; run `foxx build`
 ```
 
 **A refused build** — the invariant doing its job, exit 1, on an index written
@@ -511,13 +511,13 @@ outside `terms` still refuses the build, and a `title` that happens to be 16 hex
 characters can still be one:
 
 ```console
-$ fux build
-error: .fux/index/aa.jsonl:2: the quoted 16-hex token '30aef0c52cf11116' appears
+$ foxx build
+error: .foxx/index/aa.jsonl:2: the quoted 16-hex token '30aef0c52cf11116' appears
 outside `terms` in record 'url:…/oncall'. `query/scan.py` counts it toward that
 term's df from the raw bytes, and the accelerator counts from the postings, so
 the two paths would score this corpus differently. Refusing to build a divergent
 accelerator. This record's `title_h` predates the `h:` prefix
-(SR-INDEX-LIFECYCLE): re-run `fux ingest` to rewrite it.
+(SR-INDEX-LIFECYCLE): re-run `foxx ingest` to rewrite it.
 ```
 
 **A corpus written today builds clean**, because there is no field that can
@@ -529,15 +529,15 @@ tripwire directly instead.
 **An engine upgrade must say so, and say what to do.** Amended 2026-08-27, on
 [the R10 run](../work/regression/2026-08-27-r10-separation-floor/ANALYSIS.md) §2.
 
-- **The situation.** `fux-playground`'s committed index was `fux.index.v1`; the
-  engine writes `fux.index.v2`. **All 50 goldens failed** with
+- **The situation.** `foxx-playground`'s committed index was `foxx.index.v1`; the
+  engine writes `foxx.index.v2`. **All 50 goldens failed** with
   `shard missing/mismatched _format header`, which reads as **corruption**.
 - ⚠ **It was the least informative of `read_shard`'s three header checks, and
   it guards the likeliest case.** The analyzer and `tf_fields` checks beside it
   have always named found-and-expected; the `_format` one — the one an **engine
   upgrade** trips — named neither.
 - **There is no migrate verb and there is not going to be one.** The way out is
-  deleting `.fux/index/` and re-ingesting, which is safe **because the index
+  deleting `.foxx/index/` and re-ingesting, which is safe **because the index
   holds statistics and never content** (L3 paying off), and the message now says
   exactly that.
 - **A MISSING header is a different failure and says so.** No `_format` at all
@@ -548,13 +548,13 @@ tripwire directly instead.
 
 **A shard carrying conflict markers is diagnosed as that, before the header is
 parsed** (W-140 row 9, 2026-09-11). Until then it fell into the *no `_format`
-header* branch and reported *this is not a fux index shard, or the file is
+header* branch and reported *this is not a foxx index shard, or the file is
 truncated* — which sends a reader hunting for corruption when the answer is an
-unresolved merge and two commands. `.fux/config/tune.toml` and `.fux/config/output.toml`
+unresolved merge and two commands. `.foxx/config/tune.toml` and `.foxx/config/output.toml`
 already refused markers by name; the committed index, the file most likely of
 the three to be merged, did not.
 
-- **The message names taking either side, then `fux ingest`**, and says why
+- **The message names taking either side, then `foxx ingest`**, and says why
   either is safe: the shard is derived.
 - ⚠ **This is a reading error, not a corruption check.** Nothing here validates
   a shard's contents beyond what it always did; a file with markers simply
@@ -573,7 +573,7 @@ the three to be merged, did not.
 
 **The shard header may carry `identifiers`** — the effective identifier-family digest, written by `store.header_for` only when the repo declares families ([SR-IDENTIFIERS](0160_identifiers.md) decision 8). Absent means none, which is true of every earlier index, so `_format` does not move; both readers check `_format`, `analyzer` and `tf_fields` by name and ignore it, and ingest's reuse gate compares the whole expected header.
 
-**16. `_format` bumped to `fux.index.v6` on 2026-09-30** (W-168 step 8), by
+**16. `_format` bumped to `foxx.index.v6` on 2026-09-30** (W-168 step 8), by
 decision 9.1 again: a git-sourced record may now carry `authors` and `commits`
 ([SR-RECORD](0109_index-record.md), [SR-INGEST](0106_ingest.md) decision 24).
 **A property appeared**, and a v5 index could not say whether a document has no
@@ -581,14 +581,14 @@ history or the index predates the counts.
 
 - **`analyzer` and `tf_fields` are untouched.** Two ints enter no posting and no
   `flen`.
-- **The migration is decision 10a's**: `fux ingest --full`. This repo's own
+- **The migration is decision 10a's**: `foxx ingest --full`. This repo's own
   index was re-ingested in the same change.
 - ⚠ **Every v5 index is refused by this engine, including the ladder rungs.**
   Step 8's arms run on a re-ingested copy, never on a rung (the bar, step 3 of
   its arms). ⚠ **Every git-sourced index root moves once on upgrade**, whatever
   `authority_weight` is — the counts are facts, written at `0.0` too.
 
-**17. `_format` bumped to `fux.index.v7` on 2026-10-03** (W-168 step 8 removed),
+**17. `_format` bumped to `foxx.index.v7` on 2026-10-03** (W-168 step 8 removed),
 by decision 9.1 in the other direction: **a property left.** The authority prior
 failed its frozen bar ([verdict](../work/regression/2026-09-28-authority-prior/VERDICT.md)), and Arpit
 ruled option (c): remove the prior's code **and** the two counts. A v7 record has
@@ -599,7 +599,7 @@ exactly v5's property set.
   give two different shapes on disk the same name, which is the trap
   [SR-RECORD](0109_index-record.md) names.
 - **`analyzer` and `tf_fields` are untouched.** The migration is decision 10a's
-  `fux ingest --full`, and this repo's own index was re-ingested in the same
+  `foxx ingest --full`, and this repo's own index was re-ingested in the same
   change. v5 and v6 indexes are refused.
 - Decision 16 stays as the record of v6. v6 was never in a release.
 
@@ -610,9 +610,9 @@ exactly v5's property set.
 **No decision here moved** (W-261, 2026-10-05): `store/cachedir.py` is carved out of this record's `store/` claim to SR-CACHEDIR-TAG; nothing it decides moved.
 
 
-**W-236 — section records (2026-10-10; built on branch `w236-sections`, unmerged until [its run](../work/regression/2026-10-10-section-records/PRE-REGISTRATION.md) passes).** `_format` moves to **`fux.index.v8`** by decision 9.1: a plane and a property appear ([SR-SECTIONS](0161_sections.md) decisions 1 and 3). The new plane is `.fux/index/sections/xx.jsonl`, written by the same `write_index` call under decisions 1–4's rules (sorted, write-if-changed, an empty shard removed, and the directory removed when it empties). The migration is decision 10a's `fux ingest --full`. `analyzer` and `tf_fields` are untouched.
+**W-236 — section records (2026-10-10; built on branch `w236-sections`, unmerged until [its run](../work/regression/2026-10-10-section-records/PRE-REGISTRATION.md) passes).** `_format` moves to **`foxx.index.v8`** by decision 9.1: a plane and a property appear ([SR-SECTIONS](0161_sections.md) decisions 1 and 3). The new plane is `.foxx/index/sections/xx.jsonl`, written by the same `write_index` call under decisions 1–4's rules (sorted, write-if-changed, an empty shard removed, and the directory removed when it empties). The migration is decision 10a's `foxx ingest --full`. `analyzer` and `tf_fields` are untouched.
 
-**No decision here moved** (W-289, 2026-10-20): `store/fuxdir.py` (SR-DOTFUX's) declares `plugins.toml` as a committed child ([SR-PLUGINS](0165_plugins.md) P2); the index planes and their lifecycle are untouched.
+**No decision here moved** (W-289, 2026-10-20): `store/foxxdir.py` (SR-DOTFOXX's) declares `plugins.toml` as a committed child ([SR-PLUGINS](0165_plugins.md) P2); the index planes and their lifecycle are untouched.
 
 ### Consequences
 
@@ -620,7 +620,7 @@ exactly v5's property set.
   shard, and `git diff` shows it.
 - **Merges land per document.** Two branches editing different documents touch
   different lines and usually different shards.
-  `.fux/index/*.jsonl` merges through a custom driver rather than textually
+  `.foxx/index/*.jsonl` merges through a custom driver rather than textually
   ([SR-MERGE-DRIVER](0130_merge-driver.md)); decision 4's write-if-different
   discipline is what makes that safe, because the driver's output is sorted by
   id, so two machines merging the same three inputs produce the same bytes.
@@ -670,25 +670,25 @@ exactly v5's property set.
   policy was the second guarantee named here** and W-194 deleted it on
   2026-09-20; the rejection rests on the encoder alone now, and still holds.
 
-**No decision here moved** (W-279, 2026-10-13): `store/fuxdir.py` changed two README strings — the `index/` row names `REGISTER`, and the template's **lifecycle** verb row gains `register` ([SR-DOTFUX](0102_fux-directory.md), [SR-CLI](0101_cli-surface.md) decision 18). The register's shape is [SR-INGEST](0106_ingest.md) decision 22's.
+**No decision here moved** (W-279, 2026-10-13): `store/foxxdir.py` changed two README strings — the `index/` row names `REGISTER`, and the template's **lifecycle** verb row gains `register` ([SR-DOTFOXX](0102_foxx-directory.md), [SR-CLI](0101_cli-surface.md) decision 18). The register's shape is [SR-INGEST](0106_ingest.md) decision 22's.
 
 ### Reference (required)
 
 - The encoder —
-  [`src/fux/store/canonical.py`](../src/fux/store/canonical.py);
-  addressing — [`format.py`](../src/fux/store/format.py); conditional writes
-  — [`writer.py`](../src/fux/store/writer.py); collisions —
-  [`collisions.py`](../src/fux/store/collisions.py); the declared record
+  [`src/foxx/store/canonical.py`](../src/foxx/store/canonical.py);
+  addressing — [`format.py`](../src/foxx/store/format.py); conditional writes
+  — [`writer.py`](../src/foxx/store/writer.py); collisions —
+  [`collisions.py`](../src/foxx/store/collisions.py); the declared record
   shape —
-  [`index-record.schema.json`](../src/fux/schemas/index-record.schema.json)
-  and [`recordschema.py`](../src/fux/store/recordschema.py).
+  [`index-record.schema.json`](../src/foxx/schemas/index-record.schema.json)
+  and [`recordschema.py`](../src/foxx/store/recordschema.py).
 - The build and its invariants —
-  [`src/fux/derive/_build.py`](../src/fux/derive/_build.py) (the module
+  [`src/foxx/derive/_build.py`](../src/foxx/derive/_build.py) (the module
   docstring states why raw-byte and parsed statistics must agree); the derived
   plane's declared shapes —
-  [`schemas/runtime.schema.json`](../src/fux/schemas/runtime.schema.json).
+  [`schemas/runtime.schema.json`](../src/foxx/schemas/runtime.schema.json).
 - The write-time refusals — `assert_meta_policy` in
-  [`store/writer.py`](../src/fux/store/writer.py); the cache it checks —
+  [`store/writer.py`](../src/foxx/store/writer.py); the cache it checks —
   `store/displaycache.py` (deleted 2026-09-20, W-194).
 - Artifacts and staleness behaviour, captured —
   [`work/regression/2026-08-18-ingest-and-index/`](../work/regression/2026-08-18-ingest-and-index/report.md) §§2–5.
@@ -712,20 +712,20 @@ or if the accelerator is ever observed disagreeing with the scan.
 
 ```bash
 # 1. byte-reproducibility — the property everything else rests on
-sha1sum .fux/index/*.jsonl > /tmp/a && fux ingest >/dev/null \
-  && sha1sum .fux/index/*.jsonl > /tmp/b && diff /tmp/a /tmp/b && echo OK
+sha1sum .foxx/index/*.jsonl > /tmp/a && foxx ingest >/dev/null \
+  && sha1sum .foxx/index/*.jsonl > /tmp/b && diff /tmp/a /tmp/b && echo OK
 
 # 2. the two paths still agree, on this corpus
-diff <(fux ask "any query" --json --fast) <(fux ask "any query" --scan --json) && echo IDENTICAL
+diff <(foxx ask "any query" --json --fast) <(foxx ask "any query" --scan --json) && echo IDENTICAL
 
 # 3. the invariants are still asserted at build time
-grep -n '_assert_invariants' src/fux/derive/_build.py
+grep -n '_assert_invariants' src/foxx/derive/_build.py
 # expect: defined and called per record — removing the call is the veto
 
 # 4. the schema string still matches the code that writes it
-grep -n 'SCHEMA_ID' src/fux/store/format.py
-python3 -c "import json;print(json.load(open('src/fux/schemas/index-record.schema.json'))['schema'])"
-# expect: the same string — two shapes must never both be called fux.index.v2
+grep -n 'SCHEMA_ID' src/foxx/store/format.py
+python3 -c "import json;print(json.load(open('src/foxx/schemas/index-record.schema.json'))['schema'])"
+# expect: the same string — two shapes must never both be called foxx.index.v2
 ```
 
 ---
@@ -744,15 +744,15 @@ evidence.*
 
 **Code**
 
-- [`src/fux/derive/_build.py`](../src/fux/derive/_build.py)
-- [`src/fux/schemas/runtime.schema.json`](../src/fux/schemas/runtime.schema.json)
-- [`src/fux/store/canonical.py`](../src/fux/store/canonical.py)
-- [`src/fux/store/collisions.py`](../src/fux/store/collisions.py)
-- `src/fux/store/displaycache.py` — **DELETED 2026-09-20 (W-194)**, named rather than linked
-- [`src/fux/store/format.py`](../src/fux/store/format.py)
-- [`src/fux/schemas/index-record.schema.json`](../src/fux/schemas/index-record.schema.json)
-- [`src/fux/store/recordschema.py`](../src/fux/store/recordschema.py)
-- [`src/fux/store/writer.py`](../src/fux/store/writer.py)
+- [`src/foxx/derive/_build.py`](../src/foxx/derive/_build.py)
+- [`src/foxx/schemas/runtime.schema.json`](../src/foxx/schemas/runtime.schema.json)
+- [`src/foxx/store/canonical.py`](../src/foxx/store/canonical.py)
+- [`src/foxx/store/collisions.py`](../src/foxx/store/collisions.py)
+- `src/foxx/store/displaycache.py` — **DELETED 2026-09-20 (W-194)**, named rather than linked
+- [`src/foxx/store/format.py`](../src/foxx/store/format.py)
+- [`src/foxx/schemas/index-record.schema.json`](../src/foxx/schemas/index-record.schema.json)
+- [`src/foxx/store/recordschema.py`](../src/foxx/store/recordschema.py)
+- [`src/foxx/store/writer.py`](../src/foxx/store/writer.py)
 - [`tests/store/test_foreign_index.py`](../tests/store/test_foreign_index.py)
 
 **Measured evidence**

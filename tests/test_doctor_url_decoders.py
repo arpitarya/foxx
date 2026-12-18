@@ -1,9 +1,9 @@
-"""`fux doctor`'s two `decoder=` rows — W-199 DoD 10, SR-DOCTOR's register.
+"""`foxx doctor`'s two `decoder=` rows — W-199 DoD 10, SR-DOCTOR's register.
 
 - **`url decoders`** — every `decoder=` on every URL line resolves to a module.
   An **error**: every URL on a line that does not is skipped at ingest.
 - **`observed types`** — a line's declared stem against the `Content-Type` of
-  the bytes fux actually retained. A **finding**, because the line wins and the
+  the bytes foxx actually retained. A **finding**, because the line wins and the
   header loses *silently* by design, so this row is the only place anybody
   learns the two disagree. 🔴 W-200's second provenance finding, which had no
   field to read until this half of the pipe shipped.
@@ -18,28 +18,28 @@ from __future__ import annotations
 
 
 from l12_fixtures import config_file, sources_path, write_urls
-from fux import doctor
-from fux.store import acquired
+from foxx import doctor
+from foxx.store import acquired
 from l12_fixtures import write_config
 
 
 def _repo(tmp_path, *, urls="", decoders=()):
     (tmp_path / ".git").mkdir(exist_ok=True)
-    (tmp_path / "fux.toml").write_text(
+    (tmp_path / "foxx.toml").write_text(
         "[sources]\n[sources.url]\nmax_parallel = 4\n", encoding="utf-8"
     )
-    fetchers = tmp_path / ".fux" / "fetchers"
+    fetchers = tmp_path / ".foxx" / "fetchers"
     fetchers.mkdir(parents=True, exist_ok=True)
     (fetchers / "http.py").write_text("def fetch(url): ...\n", encoding="utf-8")
     if decoders:
-        d = tmp_path / ".fux" / "decoders"
+        d = tmp_path / ".foxx" / "decoders"
         d.mkdir(parents=True, exist_ok=True)
         for stem in decoders:
             (d / f"{stem}.py").write_text(
                 f"EXTENSIONS = ('.{stem}',)\ndef decode(raw, rel_path):\n    return 'x'\n",
                 encoding="utf-8",
             )
-    src = tmp_path / ".fux" / "sources"
+    src = tmp_path / ".foxx" / "sources"
     src.mkdir(parents=True, exist_ok=True)
     write_urls(tmp_path, urls)
     (config_file(tmp_path, "pii")).write_text("", encoding="utf-8")
@@ -79,7 +79,7 @@ def test_a_typo_is_a_FAILURE_naming_the_stem_and_both_vocabularies(tmp_path):
     row = _row(root, "url decoders")
     assert not row.ok
     assert "xlxs" in row.detail
-    assert "Built-ins are" in row.detail and ".fux/decoders/" in row.detail
+    assert "Built-ins are" in row.detail and ".foxx/decoders/" in row.detail
 
 
 def test_a_consumer_decoder_is_checked_by_NAME_and_never_imported(tmp_path):
@@ -89,7 +89,7 @@ def test_a_consumer_decoder_is_checked_by_NAME_and_never_imported(tmp_path):
     directory, which is all it is allowed to do.
     """
     root = _repo(tmp_path, urls="https://x.test/a fetch=http decoder=needy\n")
-    d = root / ".fux" / "decoders"
+    d = root / ".foxx" / "decoders"
     d.mkdir(parents=True, exist_ok=True)
     (d / "needy.py").write_text("import a_library_nobody_has\n", encoding="utf-8")
     row = _row(root, "url decoders")
@@ -156,7 +156,7 @@ def test_a_type_that_maps_to_nothing_is_not_a_finding(tmp_path):
 
 
 def test_both_rows_are_ascii_in_every_branch(tmp_path):
-    """A `FuxError` message may hold an em dash and a Windows console runs
+    """A `FoxxError` message may hold an em dash and a Windows console runs
     cp1252 — a detail that crashes `print()` does it when the repo is already
     broken. The suite-wide check covers the clean branches; these are the two
     failing ones."""

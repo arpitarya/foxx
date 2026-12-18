@@ -146,9 +146,9 @@ golden-guards:
     [ -x .claude/hooks/guard-golden-traversal.sh ] \
         && ok "guard-golden-traversal.sh is executable (W-223)" \
         || bad "guard-golden-traversal.sh missing or not executable"
-    grep -q '^/work/golden ' .fux/.fuxignore \
-        && ok "excluded from fux's own index" \
-        || bad "not excluded in .fux/.fuxignore"
+    grep -q '^/work/golden ' .foxx/.foxxignore \
+        && ok "excluded from foxx's own index" \
+        || bad "not excluded in .foxx/.foxxignore"
     # ⚠ Config surfaces only. `.claude/.locks/` is the per-asset write lock
     # (SR-WORK-BLOCKERS decision 7) and names every file a session EDITS — so a
     # bare `grep -r .claude/` flags the session that hardened score.py as if it
@@ -188,13 +188,13 @@ test-all: test test-e2e test-node
 
 # The published Node bundle (L10).
 bundle:
-    {{py}} -m fux.store.nodebundle node node/dist
+    {{py}} -m foxx.store.nodebundle node node/dist
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Generated views
 # ─────────────────────────────────────────────────────────────────────────────
 
-# This repository's own llms.txt and llms-full.txt, rendered by `fux llms`
+# This repository's own llms.txt and llms-full.txt, rendered by `foxx llms`
 # (W-284, SR-LLMS). tests/test_llms.py fails while either is stale.
 llms:
     {{py}} scripts/gen-llms.py --write

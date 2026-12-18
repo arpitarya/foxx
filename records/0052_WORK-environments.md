@@ -3,15 +3,15 @@ type: Standing Record
 kind: process
 name: SR-WORK-ENVIRONMENTS
 title: "SR-WORK-ENVIRONMENTS (0052) — each sibling environment has one job"
-description: "Which of the three sibling directories may do what. The playground is Arpit's hands only; the lab runs every measurement on golden test data up to 10 000 documents; the benchmark compares two fux versions on its own corpora, capturing what SR-WORK-BENCHMARK says it captures. Why the three were separated, what it voids, and what would reopen it."
+description: "Which of the three sibling directories may do what. The playground is Arpit's hands only; the lab runs every measurement on golden test data up to 10 000 documents; the benchmark compares two foxx versions on its own corpora, capturing what SR-WORK-BENCHMARK says it captures. Why the three were separated, what it voids, and what would reopen it."
 status: accepted
 amended: 2026-09-13
 date: 2026-09-11
 feature: which sibling environment may do what — the playground, the lab and the benchmark, and the rule that keeps them apart
-owns: [tests/test_work_environments.py@3ed28dd3934f]
+owns: [tests/test_work_environments.py@1e803eae6926]
 laws: []
 timestamp: 2026-09-11T00:00:00Z
-content_sha: 5593f06dbd780ca6c68836289f70d73baed9ecef44336b4d7ec124cfa7a8b046
+content_sha: 3ff4257bd3b4406b2a662d264ae642d7629b27e89d315f760aea222b20ac5342
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -34,8 +34,8 @@ content_sha: 5593f06dbd780ca6c68836289f70d73baed9ecef44336b4d7ec124cfa7a8b046
 > which environment may do what is how work is done, not what the engine
 > guarantees — and **the handle `ex-L9` is retired and never reused.**
 
-**The one-line case.** Three sibling directories — `fux-playground`,
-`fux-lab`, `fux-benchmark` — had drifted into doing each other's jobs. The
+**The one-line case.** Three sibling directories — `foxx-playground`,
+`foxx-lab`, `foxx-benchmark` — had drifted into doing each other's jobs. The
 playground, which Arpit keeps for trying things by hand, had become the corpus
 every measurement graded against; the benchmark was going to host the lab's
 test data. **An environment with two jobs serves neither**: a hand-edit to try
@@ -47,23 +47,23 @@ its home.
 
 | environment | its one job | its data | who touches it |
 |---|---|---|---|
-| `fux-playground` | Arpit trying things by hand | whatever he puts there | **Arpit only** |
-| `fux-lab` | every measurement and evaluation run | the golden test data, ≤ 10 000 documents | agents and Arpit |
-| `fux-benchmark` | comparing two fux versions — the captures are [SR-WORK-BENCHMARK](0053_WORK-benchmark.md) | its own 100 → 10 000-document corpora | agents and Arpit |
+| `foxx-playground` | Arpit trying things by hand | whatever he puts there | **Arpit only** |
+| `foxx-lab` | every measurement and evaluation run | the golden test data, ≤ 10 000 documents | agents and Arpit |
+| `foxx-benchmark` | comparing two foxx versions — the captures are [SR-WORK-BENCHMARK](0053_WORK-benchmark.md) | its own 100 → 10 000-document corpora | agents and Arpit |
 
-**Arpit, 2026-09-11, ruling:** *"Fux playground should never be used for
-testing. It is only and only for my usage… Fux Lab should be used for all kinds
-of testing… use golden test data, only ten k… Fux benchmark should do only
-benchmark testing… and benchmark should always use two fux versions, the
+**Arpit, 2026-09-11, ruling:** *"Foxx playground should never be used for
+testing. It is only and only for my usage… Foxx Lab should be used for all kinds
+of testing… use golden test data, only ten k… Foxx benchmark should do only
+benchmark testing… and benchmark should always use two foxx versions, the
 previous major version and the latest version."*
 
 **Diagram — Mermaid and its ASCII twin. Update both, always, together.**
 
 ```mermaid
 flowchart LR
-    A["Arpit's hands"] --> P["fux-playground<br/>(no agent, no test, no number)"]
-    G["work/golden<br/>(golden test data, key sealed)"] --> L["fux-lab<br/>(every measurement, ≤10k docs)"]
-    C["benchmark corpora<br/>(100 … 10 000 docs)"] --> B["fux-benchmark<br/>(current build vs previous major,<br/>captures per SR-WORK-BENCHMARK)"]
+    A["Arpit's hands"] --> P["foxx-playground<br/>(no agent, no test, no number)"]
+    G["work/golden<br/>(golden test data, key sealed)"] --> L["foxx-lab<br/>(every measurement, ≤10k docs)"]
+    C["benchmark corpora<br/>(100 … 10 000 docs)"] --> B["foxx-benchmark<br/>(current build vs previous major,<br/>captures per SR-WORK-BENCHMARK)"]
     L --> R["work/regression<br/>(filed evidence)"]
     B --> R
 ```
@@ -72,11 +72,11 @@ flowchart LR
 <summary><b>ASCII twin</b> — the same diagram, for terminals, diffs, and any reader without a Mermaid renderer</summary>
 
 ```text
-  Arpit's hands ---------------> fux-playground   (no agent, no test, no number)
+  Arpit's hands ---------------> foxx-playground   (no agent, no test, no number)
 
-  work/golden (sealed key) ----> fux-lab          (every measurement, <=10k docs) --+
+  work/golden (sealed key) ----> foxx-lab          (every measurement, <=10k docs) --+
                                                                                    +--> work/regression
-  benchmark corpora -----------> fux-benchmark    (current build vs prev major;   --+
+  benchmark corpora -----------> foxx-benchmark    (current build vs prev major;   --+
    (100 ... 10 000 docs)                           captures: SR-WORK-BENCHMARK)
 ```
 
@@ -92,13 +92,13 @@ flowchart LR
 generated from it and no other file carries a copy — amend it here.
 
 **Each sibling environment has one job** (Arpit, 2026-09-11).
-- **`fux-playground` is Arpit's alone**, for trying things by hand. No agent,
+- **`foxx-playground` is Arpit's alone**, for trying things by hand. No agent,
     script, test, measurement or benchmark ever reads, ingests, grades against,
     copies or files a number from it.
-- **`fux-lab` runs every measurement and evaluation**, on the **golden test data
-    only** (`work/golden/`), **at most 10 000 documents**. fux's own `tests/` and
+- **`foxx-lab` runs every measurement and evaluation**, on the **golden test data
+    only** (`work/golden/`), **at most 10 000 documents**. foxx's own `tests/` and
     `tests_e2e/` keep their built-in fixtures.
-- **`fux-benchmark` runs benchmarks only**, always across **two fux versions** —
+- **`foxx-benchmark` runs benchmarks only**, always across **two foxx versions** —
     the current build and the newest release of the previous major. **What a run
     captures is [SR-WORK-BENCHMARK](0053_WORK-benchmark.md)** and is not restated
     here. Its corpora are folders of **100, 200, 500, 1 000, 2 000, 5 000 and
@@ -110,30 +110,30 @@ generated from it and no other file carries a copy — amend it here.
 ### Context
 
 The three siblings were set up at different times for different reasons —
-[SETUP-PLAYGROUND](../work/setup/fux-playground.md) *grades*,
-[SETUP-LAB](../work/setup/fux-lab.md) *measures*,
-[SETUP-BENCHMARK](../work/setup/fux-benchmark.md) *compares* — and nothing
+[SETUP-PLAYGROUND](../work/setup/foxx-playground.md) *grades*,
+[SETUP-LAB](../work/setup/foxx-lab.md) *measures*,
+[SETUP-BENCHMARK](../work/setup/foxx-benchmark.md) *compares* — and nothing
 stopped one borrowing another's corpus. By 2026-09-11 the playground's 50
 hand-graded goldens were the instrument for the four ranking priors, W-97's veto
 leg, W-87 Part B's proposed retarget and every blind annotation run, while the
 playground's working tree was also where Arpit tried things by hand — the same
 tree whose template overwrite had left it indexing nothing for weeks. The W-136
-golden ladder had just been placed inside `fux-benchmark`.
+golden ladder had just been placed inside `foxx-benchmark`.
 
 ### Decision
 
-**1. `fux-playground` is Arpit's alone.** No agent, script, test suite,
+**1. `foxx-playground` is Arpit's alone.** No agent, script, test suite,
 measurement or benchmark reads, ingests, grades against, copies or files a
 number from it. Arpit may do anything in it by hand.
 
-**2. `fux-lab` runs every measurement and evaluation.** Its data is the golden
+**2. `foxx-lab` runs every measurement and evaluation.** Its data is the golden
 test data ([`work/golden/`](../work/golden/README.md), W-136) and nothing
 else, at **at most 10 000 documents**. **Scope (Arpit, 2026-09-11):** this binds
-measurement and evaluation runs — anything filed under `work/regression/`. fux's
+measurement and evaluation runs — anything filed under `work/regression/`. foxx's
 own `tests/` and `tests_e2e/` keep their built-in fixtures; they test code, not
 quality.
 
-**3. `fux-benchmark` runs benchmarks only** — a version-to-version comparison,
+**3. `foxx-benchmark` runs benchmarks only** — a version-to-version comparison,
 never an adjudication. **It captures quality among other things**
 ([SR-WORK-BENCHMARK](0053_WORK-benchmark.md), Arpit 2026-09-13); what it does
 not do is *rule* on what it captured. A pre-registered bar and its verdict are
@@ -143,7 +143,7 @@ the lab's, under [SR-RS](0133_predictions.md).
   [SR-WORK-BENCHMARK](0053_WORK-benchmark.md) — ranked lists, what moved,
   `hit@k`, the answer layer, index size, speed, and an HTML report. **That
   record is the only statement of them.**
-- **Always two fux versions:** the **current build** and the **newest release of
+- **Always two foxx versions:** the **current build** and the **newest release of
   the previous major** (Arpit, 2026-09-11). Today: `2.0.0-alpha.x` against the
   newest `1.x`.
 - **Corpora:** one folder each for **100, 200, 500, 1 000, 2 000, 5 000 and
@@ -197,14 +197,14 @@ ruled on 2026-09-11.
 - 🔴 **Three pending plans lose their corpus:** the four-priors remeasure's option
   *(a)* (declare `supersedes:` in the playground), W-97's veto leg, and R-11's
   retarget of W-87 Part B. Each moves to the lab's golden data or closes.
-- **The W-136 ladder moves** from `fux-benchmark/corpora/golden/` to `fux-lab`.
+- **The W-136 ladder moves** from `foxx-benchmark/corpora/golden/` to `foxx-lab`.
 - **The benchmark corpora exist.** Built by W-139 (`t100`/`t1000`/`t10000`
   generated with the 1 000-line, table-and-diagram shape, and the
   100/200/500/2 000/5 000 folders), kept and reused rather than regenerated; the
   first run, with its 1.x arm, is filed in
-  [`setup/fux-benchmark.md`](../work/setup/fux-benchmark.md).
+  [`setup/foxx-benchmark.md`](../work/setup/foxx-benchmark.md).
 - **Every benchmark run carries two installs**, so the previous major must stay
-  installable — a pinned `fux-engine==1.x` in its own virtualenv, per SETUP-BENCHMARK.
+  installable — a pinned `foxx==1.x` in its own virtualenv, per SETUP-BENCHMARK.
 - **Easier:** Arpit can break, edit or wipe the playground without moving any
   number anywhere.
 - **Decision 1 is enforced mechanically:**
@@ -229,9 +229,9 @@ ruled on 2026-09-11.
 ### Reference (required)
 
 - `CLAUDE.md` §Non-negotiable constraints — the normative text. Repo path: [`../../CLAUDE.md`](../CLAUDE.md)
-- [SETUP-PLAYGROUND](../work/setup/fux-playground.md) ·
-  [SETUP-LAB](../work/setup/fux-lab.md) ·
-  [SETUP-BENCHMARK](../work/setup/fux-benchmark.md) — the three environments as they were set up
+- [SETUP-PLAYGROUND](../work/setup/foxx-playground.md) ·
+  [SETUP-LAB](../work/setup/foxx-lab.md) ·
+  [SETUP-BENCHMARK](../work/setup/foxx-benchmark.md) — the three environments as they were set up
 - [`work/golden/README.md`](../work/golden/README.md) — the golden test data the lab uses
 - [SR-WORK-BENCHMARK](0053_WORK-benchmark.md) — what a benchmark run captures; this record decides only where it runs
 - [SR-RS](0133_predictions.md) · [SR-WORK-QUALITY](0056_WORK-quality.md) — the measurement rules the lab runs under
@@ -245,10 +245,10 @@ ruled on 2026-09-11.
 
 **Reopen if** any of these becomes true — check them, do not wait for them:
 
-1. **A tool, test, script or filed run reads `fux-playground`** after 2026-09-11.
+1. **A tool, test, script or filed run reads `foxx-playground`** after 2026-09-11.
 2. **A measurement run is filed on data other than the golden test data**, or on
    more than 10 000 documents.
-3. **A benchmark run is filed with one fux version**, or with a pair other than
+3. **A benchmark run is filed with one foxx version**, or with a pair other than
    the current build and the newest release of the previous major.
 4. **A benchmark run files a subset of the captures** — that condition is
    [SR-WORK-BENCHMARK](0053_WORK-benchmark.md)'s to state and
@@ -268,7 +268,7 @@ ruled on 2026-09-11.
 **How to check it:**
 
 ```bash
-grep -rn "fux-playground" tools tests src scripts --include='*.py' --include='*.sh'
+grep -rn "foxx-playground" tools tests src scripts --include='*.py' --include='*.sh'
 # expect: nothing that reads it (W-138 removes today's hits)
 ls work/regression | awk '$0 >= "2026-09-12"'
 # then, per new run: corpus is work/golden (lab) or a benchmark folder, and a

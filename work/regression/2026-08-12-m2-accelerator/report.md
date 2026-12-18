@@ -63,13 +63,13 @@ close enough to the bar for that to be in question.
 ## 2 · The differential law — holds
 
 **Accelerator results equal scan results, byte for byte.** Asserted on the
-serialized `fux ask --json` payload, not on ids or on the top 5.
+serialized `foxx ask --json` payload, not on ids or on the top 5.
 
 | sweep | comparisons | result |
 |---|---|---|
 | this repo, 692 generated queries × 4 `top` × 2 skipping modes | **5,536** | byte-identical |
 | **the RFC corpus, 92 generated queries × 3 `top` × 2 modes** | **552** | **byte-identical** |
-| fux-playground, 50 graded goldens | 50 | accelerator's pass/fail set **identical** to scan's |
+| foxx-playground, 50 graded goldens | 50 | accelerator's pass/fail set **identical** to scan's |
 | unit suite, synthetic corpora (ties, missing `wlen`, `title_h`, multi-block terms) | — | green |
 | e2e, the shipped CLI (`ask` vs `ask --scan`, 4 queries × 3 `top`) | 12 | byte-identical |
 
@@ -147,17 +147,17 @@ the DoD's list. The plan needs correcting.
 > **⚠ 2026-08-20: three of the five commands below no longer reproduce, and
 > that is a defect in this filing rather than a fact about the past.**
 >
-> `~/my_programs/fux-lab/2026-08-12-m2-r3` **does not exist** — the entire lab
+> `~/my_programs/foxx-lab/2026-08-12-m2-r3` **does not exist** — the entire lab
 > was found missing on 2026-08-20 ([W-56](../../open/W-56-sibling-environments-missing.md)),
 > taking `rfc` (8 872 RFCs, the corpus **R3's 27.2 ms p95 was measured on**) and
-> every other baseline with it. `fux-playground` was missing too, so
+> every other baseline with it. `foxx-playground` was missing too, so
 > `playground_grade.py` has no graded corpus to read.
 >
 > | command | status |
 > |---|---|
-> | `bench_r3.py --root ~/my_programs/fux-lab/2026-08-12-m2-r3` | **cannot run** — corpus gone |
+> | `bench_r3.py --root ~/my_programs/foxx-lab/2026-08-12-m2-r3` | **cannot run** — corpus gone |
 > | `run.py --root .` | runs |
-> | `run.py --root ~/my_programs/fux-lab/...` | **cannot run** — corpus gone |
+> | `run.py --root ~/my_programs/foxx-lab/...` | **cannot run** — corpus gone |
 > | `playground_grade.py` | **cannot run** — the graded corpus was rebuilt with new documents and has no goldens yet |
 > | `pytest tests/derive -q` | runs |
 >
@@ -173,15 +173,15 @@ the DoD's list. The plan needs correcting.
 > superseded by a newer measurement, never by a rewrite.
 
 ```bash
-# R3 (the lab run persists at ~/my_programs/fux-lab/2026-08-12-m2-r3)
-python tools/differential/bench_r3.py --root ~/my_programs/fux-lab/2026-08-12-m2-r3
+# R3 (the lab run persists at ~/my_programs/foxx-lab/2026-08-12-m2-r3)
+python tools/differential/bench_r3.py --root ~/my_programs/foxx-lab/2026-08-12-m2-r3
 
 # the differential, this repo
 python tools/differential/run.py --root .
 
 # the differential where skipping is actually load-bearing (slow: the scan
 # oracle re-reads a 230 MB index per query)
-python tools/differential/run.py --root ~/my_programs/fux-lab/2026-08-12-m2-r3 --tops 1 5 20
+python tools/differential/run.py --root ~/my_programs/foxx-lab/2026-08-12-m2-r3 --tops 1 5 20
 
 # the graded corpus, all three modes
 python tools/differential/playground_grade.py

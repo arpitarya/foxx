@@ -25,7 +25,7 @@ session pick one up with the design already written.
 **Every section inherits the rules:** SR-RS d10a (file the run), d10b (a
 pre-registered threshold never moves), d11–d19 (`blind`/`informed`, the paired
 floor — a net of 6 flips), SR-WORK-TESTDATA (the feature's input must exist in
-the data), L9 (never `fux-playground`), L11 (no agent reads a key; Arpit runs
+the data), L9 (never `foxx-playground`), L11 (no agent reads a key; Arpit runs
 `just golden-score`). Every number on an agent-authored set is `informed`.
 
 ---
@@ -52,7 +52,7 @@ as honestly as a PASS. Fallback: the constructed-family design of the `b`-sweep
 (`tools/quality-controls/w144_graded.py`) with ≥ 2 controls that can lose.
 **B-107 needs no run:** recount exact top-5 ties over the filed 2026-09-27
 capture rows; *did a tie decide a golden?* needs his score.
-**B-091:** the endpoint is rank-1 moves of `fux explain`/`ask_boost` on the
+**B-091:** the endpoint is rank-1 moves of `foxx explain`/`ask_boost` on the
 link-bearing questions (sets 3/4 carry `ref` edges, 82 per rung).
 
 ## 2 · Confidence and abstention — B-113 (+B-130), B-114, B-261's gates

@@ -3,15 +3,15 @@ type: Standing Record
 kind: process
 name: SR-WORK-RELEASE
 title: "SR-WORK-RELEASE (0063) — one name in two registries, and what actually blocks a merge"
-description: "fux-engine ships to PyPI and npm from one release trigger — PyPI automatically by OIDC, npm staged for a human to approve — and the version has four hand-written sites plus one derived bundle, held equal by check-version-parity.py. main has no required status checks: history is protected, the quality gate is not, so CI green is the author's to read."
+description: "foxx ships to PyPI and npm from one release trigger — PyPI automatically by OIDC, npm staged for a human to approve — and the version has four hand-written sites plus one derived bundle, held equal by check-version-parity.py. main has no required status checks: history is protected, the quality gate is not, so CI green is the author's to read."
 status: accepted
 date: 2026-10-21
 amended: 2026-10-24
 feature: how a release reaches two registries, how the version stays equal across its sites, and what the branch wall does not do
-owns: [scripts/check-version-parity.py@b861fee901b6, scripts/law-gate.py@2ca0a5fdc452, scripts/smoke.py@c7f9c01e6460, scripts/withdraw.sh@a63b6269b96f, tests/test_law_gate.py@828e39aaf887, tests/test_version_parity.py@f1f8f26280aa, scripts/ci-key.py@6ad8c5a9373f, tests/test_ci_key.py@8ca23c49b8d4, packages@6a99d9ef0124, scripts/npm-scoped.py@4214c9c3380a]
+owns: [scripts/check-version-parity.py@5c012ae51572, scripts/law-gate.py@cebe05bc9329, scripts/smoke.py@5dbdaff61e44, scripts/withdraw.sh@68121cba0d51, tests/test_law_gate.py@2285f1a15ca8, tests/test_version_parity.py@14a0365143af, scripts/ci-key.py@bb8d2f1f515e, tests/test_ci_key.py@d3657f4fa7a8, packages@3c43dc9e12c8, scripts/npm-scoped.py@2f5c3a92dc40]
 laws: []
 timestamp: 2026-10-21T00:00:00Z
-content_sha: e4a3a54d0efa724f59f83aae804822c800d9e75dd7408aeacdd2e83680edebc2
+content_sha: 1db48e58aad2d7ed1bdec32544aa05182e60a03a7ab28c98425770db08754ea4
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -31,7 +31,7 @@ content_sha: e4a3a54d0efa724f59f83aae804822c800d9e75dd7408aeacdd2e83680edebc2
 
 **Describes** — reaches into, does not own:
 
-- `node/dist/fux.mjs` · owned by [SR-NODE-SEARCH](0153_node-search.md)
+- `node/dist/foxx.mjs` · owned by [SR-NODE-SEARCH](0153_node-search.md)
 
 <!-- COMPONENTS-END -->
 
@@ -61,8 +61,8 @@ the wall guarantees.
 
 ```mermaid
 flowchart TD
-    V["src/fux/__init__.py<br/>THE SOURCE (owned by SR-LAWS)"] --> P1["node/package.json"]
-    V --> P2["node/fux.mjs"]
+    V["src/foxx/__init__.py<br/>THE SOURCE (owned by SR-LAWS)"] --> P1["node/package.json"]
+    V --> P2["node/foxx.mjs"]
     V --> P3["node/src/verbs/mcp.mjs"]
     V --> D["the built bundle<br/>a DERIVATION, not a site"]
     P1 --> C["check-version-parity.py"]
@@ -78,9 +78,9 @@ flowchart TD
 <summary><b>ASCII twin</b> — the same diagram, for terminals, diffs, and any reader without a Mermaid renderer</summary>
 
 ```text
-  src/fux/__init__.py  = THE SOURCE (owned by SR-LAWS, not by this record)
+  src/foxx/__init__.py  = THE SOURCE (owned by SR-LAWS, not by this record)
       |-- node/package.json          \
-      |-- node/fux.mjs                >  four hand-written SITES
+      |-- node/foxx.mjs                >  four hand-written SITES
       |-- node/src/verbs/mcp.mjs     /
       |-- the built bundle            = a DERIVATION (checked --with-bundle)
                   |
@@ -114,7 +114,7 @@ rather than a string somebody might forget to edit.
 
 ### Decision
 
-1. **The distribution name is `fux-engine`; the import package is `fux`.** One
+1. **The distribution name is `foxx`; the import package is `foxx`.** One
    name in both registries. ⚠ **Since W-282 it is one of four PyPI
    distributions** — decision 15.
 
@@ -123,12 +123,12 @@ rather than a string somebody might forget to edit.
    not claimed here** — one component, one owner.
 
 3. **It is the SOURCE, not the only copy.** Twenty-three hand-written sites
-   exist today: the source, `node/package.json`, `node/fux.mjs`,
+   exist today: the source, `node/package.json`, `node/foxx.mjs`,
    `node/src/verbs/mcp.mjs`, the distribution pins in `pyproject.toml`,
-   `packages/fux-reader/pyproject.toml` and `packages/fux-writer/pyproject.toml`
+   `packages/foxx-reader/pyproject.toml` and `packages/foxx-writer/pyproject.toml`
    (decision 15), the VS Code extension's `vscode/package.json` (decision 16),
    and **the fifteen plugin packages' `pyproject.toml`** — each a static
-   `version` plus its `fux-core` / `fux-extension-table` pins (decision 15,
+   `version` plus its `foxx-core` / `foxx-extension-table` pins (decision 15,
    [SR-PLUGINS](0165_plugins.md) P11). The plugin sites are the directories on
    disk, so a sixteenth package is checked the day it is added.
 
@@ -172,7 +172,7 @@ rather than a string somebody might forget to edit.
 
    ✅ **What the old rule bought was real, and is what it cost that decided
    it.** A human with 2FA between CI and the registry is a genuine guard
-   against a compromised workflow publishing in fux's name — npm recommends it
+   against a compromised workflow publishing in foxx's name — npm recommends it
    for that reason. What it bought was never exercised: the approval was not a
    review, it was a chore, and the chore did not get done. **A guard that is
    reliably skipped provides no protection and hides the fact that it is
@@ -182,7 +182,7 @@ rather than a string somebody might forget to edit.
 
    ⚠ **Two preconditions of a release now live outside this repository.** The
    direct publish works only while **`Allow npm publish` is ticked on the
-   `fux-engine` trusted publisher at npmjs.com**, and only while that
+   `foxx` trusted publisher at npmjs.com**, and only while that
    publisher's **Environment name reads `npm`** — the same name as
    `publish-npm`'s `environment:` in `publish.yml` (Arpit, 2026-09-29; blank on
    both sides before, so npm releases never appeared under the repository's
@@ -222,7 +222,7 @@ rather than a string somebody might forget to edit.
     is two strikes made into a gate
     ([SR-WORK-SESSION](0060_WORK-session.md) d13): `3.0.0-alpha.2` and
     `3.0.0-alpha.3` were both published over a red `main`. The second time, the
-    red ladder hid a macOS `fux serve` bug and a Windows test bug until the
+    red ladder hid a macOS `foxx serve` bug and a Windows test bug until the
     next push. ⚠ **The gate is `publish.yml`, and this sentence only names
     it.** Decision 10 is unchanged: merges stay ungated.
 
@@ -278,7 +278,7 @@ rather than a string somebody might forget to edit.
       inert is decided by the script and nowhere else**; the rule it follows
       is `work/`, `docs/`, `CHANGELOG.md`, and Markdown outside the four code
       roots (`src/`, `node/`, `tests/`, `tests_e2e/`). The committed
-      `.fux/index/` is code — it is the arm's own corpus.
+      `.foxx/index/` is code — it is the arm's own corpus.
     - ⚠ **`records/` is inert, checked rather than assumed.** Two thirds of
       the unit suite reads `records/`, `work/` or `docs/`, so a documentation
       change CAN redden a test. It is inert anyway because FAST runs the whole
@@ -311,15 +311,15 @@ rather than a string somebody might forget to edit.
 
     | registry | package | carries | built by |
     |---|---|---|---|
-    | PyPI | `fux-core` | the core layer and the `fux` console script | `packages/fux-core/` — wheel |
-    | PyPI | `fux-reader` | the reader layer; depends on `fux-core` | `packages/fux-reader/` — wheel |
-    | PyPI | `fux-writer` | the writer layer and `fux-merge-index`; depends on `fux-core`. **No Node bundle** since W-292 (Arpit, 2026-10-21) — it carried one at `fux/templates/node/` until then | `packages/fux-writer/` — wheel |
-    | PyPI | `fux-engine` | the engine layer; depends on the three — **installs what it installed before** | the root — sdist + wheel |
-    | npm | `fux-engine` | the Node reader bundle — **the only place it ships**: `npm install fux-engine` is the one way to install the Node reader (W-292) | `node/dist/` |
-    | npm | `@fux-engine/reader` | the same bundle under the scope | `scripts/npm-scoped.py` |
-    | PyPI | `fux-decoder-json` · `-config` · `-html` · `-sheet` · `-office` · `-pdf` · `-xml` · `-svg` · `-drawio` · `-image` · `-mail` · `-rtf` | twelve decoder packages; each depends on `fux-core`, and `-html`/`-sheet`/`-office` on `fux-extension-table` | `packages/fux-decoder-*/` — wheel |
-    | PyPI | `fux-fetcher-http` · `fux-fetcher-cdp` | the two fetchers; **depend on nothing**, import nothing from fux | `packages/fux-fetcher-*/` — wheel |
-    | PyPI | `fux-extension-table` | the table extension; depends on `fux-core` | `packages/fux-extension-table/` — wheel |
+    | PyPI | `foxx-core` | the core layer and the `foxx` console script | `packages/foxx-core/` — wheel |
+    | PyPI | `foxx-reader` | the reader layer; depends on `foxx-core` | `packages/foxx-reader/` — wheel |
+    | PyPI | `foxx-writer` | the writer layer and `foxx-merge-index`; depends on `foxx-core`. **No Node bundle** since W-292 (Arpit, 2026-10-21) — it carried one at `foxx/templates/node/` until then | `packages/foxx-writer/` — wheel |
+    | PyPI | `foxx` | the engine layer; depends on the three — **installs what it installed before** | the root — sdist + wheel |
+    | npm | `foxx` | the Node reader bundle — **the only place it ships**: `npm install foxx` is the one way to install the Node reader (W-292) | `node/dist/` |
+    | npm | `@foxx/reader` | the same bundle under the scope | `scripts/npm-scoped.py` |
+    | PyPI | `foxx-decoder-json` · `-config` · `-html` · `-sheet` · `-office` · `-pdf` · `-xml` · `-svg` · `-drawio` · `-image` · `-mail` · `-rtf` | twelve decoder packages; each depends on `foxx-core`, and `-html`/`-sheet`/`-office` on `foxx-extension-table` | `packages/foxx-decoder-*/` — wheel |
+    | PyPI | `foxx-fetcher-http` · `foxx-fetcher-cdp` | the two fetchers; **depend on nothing**, import nothing from foxx | `packages/foxx-fetcher-*/` — wheel |
+    | PyPI | `foxx-extension-table` | the table extension; depends on `foxx-core` | `packages/foxx-extension-table/` — wheel |
 
     - 🔴 **No wheel carries a `.mjs`** (W-292, Arpit 2026-10-21). The bundle is
       built once in `publish.yml` for npm alone; `packages/layer_hook.py`
@@ -327,13 +327,13 @@ rather than a string somebody might forget to edit.
       `publish.yml` fail a build whose wheels hold a `.mjs`
       (`tests_e2e/test_role_packages.py` asserts the same on the built wheels).
     - **The fifteen plugin packages are optional by the repository's choice**
-      ([SR-LAW-2](0004_LAW-2-zero-cost.md) decision 2): `fux-engine` depends on
-      none of them, and a repository runs one only when its `.fux/config/plugins.toml`
+      ([SR-LAW-2](0004_LAW-2-zero-cost.md) decision 2): `foxx` depends on
+      none of them, and a repository runs one only when its `.foxx/config/plugins.toml`
       declares it ([SR-PLUGINS](0165_plugins.md)). Each carries its files in
       its own `src/<import name>/` and is built by hatchling directly — the
       layer map is the engine's, not theirs. `publish.yml`'s
       `publish-pypi-plugins` job uploads them **after** the role packages
-      (every decoder pins `fux-core`) and **does not gate `fux-engine`**, which
+      (every decoder pins `foxx-core`) and **does not gate `foxx`**, which
       depends on none of them.
     - **Which file ships in which is the layer map's**
       ([records/README.md §The layer map](README.md)), read at build time by
@@ -341,39 +341,39 @@ rather than a string somebody might forget to edit.
       lists a file. No two wheels carry the same file (asserted by
       `tests_e2e/test_role_packages.py`, which also installs each wheel alone).
     - **The role packages ship wheels only**: they are built from the
-      repository, and `fux-engine`'s sdist is the buildable source.
+      repository, and `foxx`'s sdist is the buildable source.
     - **One version, held by decision 4**: every distribution reads it from
-      `src/fux/__init__.py`, and the pins between them (`fux-engine` →
-      `fux-core`, `fux-reader`, `fux-writer`; each role → `fux-core`) are
+      `src/foxx/__init__.py`, and the pins between them (`foxx` →
+      `foxx-core`, `foxx-reader`, `foxx-writer`; each role → `foxx-core`) are
       parity sites — a forgotten pin would install a role package from the
       previous release.
     - **Development installs every one from this tree** — `uv sync --extra
-      dev` (a uv workspace whose members include `packages/fux-decoder-*`,
-      `packages/fux-fetcher-*` and `packages/fux-extension-table`), or one pip
+      dev` (a uv workspace whose members include `packages/foxx-decoder-*`,
+      `packages/foxx-fetcher-*` and `packages/foxx-extension-table`), or one pip
       command line naming each `packages/` directory with `-e` beside
       `-e ".[dev]"`. The `dev` extra names the fifteen plugin packages so the
       tests can import them; it is dev tooling, not an install option. CI's
-      `setup-fux` action does the pip form, because PyPI has no copy of an
+      `setup-foxx` action does the pip form, because PyPI has no copy of an
       unreleased version for pip to resolve the pins against.
     - 🔴 **Three hand steps before the first four-package release**, each
-      Arpit's: a PyPI trusted publisher for `fux-core`, `fux-reader` and
-      `fux-writer` bound to `publish.yml` and the `pypi` environment (a
-      pending publisher, before the names exist); the `@fux-engine`
-      organization on npm; and the first `@fux-engine/reader` publish by hand,
+      Arpit's: a PyPI trusted publisher for `foxx-core`, `foxx-reader` and
+      `foxx-writer` bound to `publish.yml` and the `pypi` environment (a
+      pending publisher, before the names exist); the `@foxx`
+      organization on npm; and the first `@foxx/reader` publish by hand,
       since npm binds a trusted publisher to a package that exists. Until each
       is done, its upload fails and the others still publish.
     - 🔴 **Fifteen more hand steps before the first release that carries the
       plugin packages** (W-289 step 6), each Arpit's: a PyPI **pending trusted
-      publisher** for every `fux-decoder-*`, `fux-fetcher-*` and
-      `fux-extension-table` name, bound to `publish.yml` and the `pypi`
+      publisher** for every `foxx-decoder-*`, `foxx-fetcher-*` and
+      `foxx-extension-table` name, bound to `publish.yml` and the `pypi`
       environment. **None exists yet.** Until each does, `publish-pypi-plugins`
-      fails at its upload while `fux-engine`, the role packages and npm still
+      fails at its upload while `foxx`, the role packages and npm still
       publish — and a consumer who declares a package that never reached PyPI
       gets P4's install line naming a version pip cannot find. No agent sets
       these up and no workflow works around them.
 16. **The VS Code extension rides the same release as a GitHub release
     asset** (W-286, 2026-10-19). `publish.yml`'s `publish-vsix` job builds
-    `fux-<version>.vsix` with `scripts/build-vsix.py` after the CI-verdict gate
+    `foxx-<version>.vsix` with `scripts/build-vsix.py` after the CI-verdict gate
     and uploads it to the release being published — `contents: write`, the
     workflow's own token, no registry. Its version is a parity site (decision
     3). **No Marketplace or Open VSX listing**: each needs a publisher and a
@@ -395,16 +395,16 @@ rather than a string somebody might forget to edit.
     [`scripts/law-gate.py`](../scripts/law-gate.py) reads what will ship — the
     wheels, the sdist and the npm directories — and fails when an artefact
     breaks a law it can show: one wheel per distribution on one version (an
-    install that needs a missing one breaks), an OSI licence and `==`-pinned fux
+    install that needs a missing one breaks), an OSI licence and `==`-pinned foxx
     dependencies and **no third-party runtime dependency an accepted record does
     not name** (L2), a Requires-Python floor of 3.12 (L7), `engines.node >=22`
     (L8), and an npm package that is its `files` list and one `.mjs`, with no
-    wheel carrying Node source and only `fux-writer` the one bundle (L10). It
+    wheel carrying Node source and only `foxx-writer` the one bundle (L10). It
     runs in `ci.yml`'s build job on every push and in `publish.yml` on the
     artefacts that upload. Taken from codelaw's gate, whose lesson it is.
 
 19. **The install smoke compares what ships, not the module tree.**
-    [`scripts/smoke.py`](../scripts/smoke.py) installs `fux-engine` from
+    [`scripts/smoke.py`](../scripts/smoke.py) installs `foxx` from
     `dist/` with no index and **no Node on PATH**, packs and installs the npm
     bundle with **no Python on PATH**, sets up a three-document fixture and
     requires both installs to give the same `ask`, `find` and `answer`
@@ -472,7 +472,7 @@ rather than a string somebody might forget to edit.
 `SITES` does not name, or `main` gains a required status check — either changes
 what this record says is true.
 
-**How to check it:** `grep -rn "2\.0\.0\|__version__" node/package.json node/fux.mjs node/src/verbs/mcp.mjs src/fux/__init__.py`
+**How to check it:** `grep -rn "2\.0\.0\|__version__" node/package.json node/foxx.mjs node/src/verbs/mcp.mjs src/foxx/__init__.py`
 against the `SITES` list in the script, and
 `python -c "import json;print(json.load(open('.github/branch-protection.json')).get('required_status_checks'))"`
 — `None` means decision 10 still holds.

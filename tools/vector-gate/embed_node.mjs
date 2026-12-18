@@ -3,7 +3,7 @@
 // The arm a CONSUMER would actually run: a Node host with no Python, an ONNX
 // model, int8 weights, no service. It is one of two implementations of the
 // same model on purpose -- if two runtimes' vectors disagree, the pinned
-// `.fux/vectors/` W-112 proposes is not reproducible and the design is wrong
+// `.foxx/vectors/` W-112 proposes is not reproducible and the design is wrong
 // before it is built.
 //
 // Usage: node embed_node.mjs <prepared.json> <out.json> [model] [pooling] [dtype]

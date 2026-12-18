@@ -17,8 +17,8 @@ ball: arpit
 | step | what we do | what it gives us | state |
 |---|---|---|---|
 | 0 | Arpit says when to run | the go-ahead | 🔴 on hold by his word (2026-10-25) — scope ruled: §1 + §2, §3 parked |
-| 1 | Ask fux questions, take one source offline, ask again (about 20 min, no logins) | proof fux still answers honestly when a source disappears | ⏳ |
-| 2 | Point fux at a real website that rate-limits us | proof a "slow down" page is never indexed as a document | ⏳ |
+| 1 | Ask foxx questions, take one source offline, ask again (about 20 min, no logins) | proof foxx still answers honestly when a source disappears | ⏳ |
+| 2 | Point foxx at a real website that rate-limits us | proof a "slow down" page is never indexed as a document | ⏳ |
 | 3 | Fetch 12+ signed-in pages in parallel Chrome tabs (recommended: park this one) | a safe parallel setting for consumers | parked 2026-10-25 → [B-274](../BACKLOG.md) |
 | 4 | An agent writes the pass bars down first, then reports the results | the records restated on real numbers | ⏳ |
 
@@ -53,16 +53,16 @@ public rate-limiting host) → B-101 (Chrome signed in; the long one).
 - **Record:** SR-ACQUIRED Consequences — the share is computed *"over
   journalled answers … a repo that has never journalled reports unknown"*; veto:
   `as-ingested` *"exceed a quarter of verified citations on a corpus whose
-  sources are all reachable"*; the check is `fux doctor --json`'s freshness
+  sources are all reachable"*; the check is `foxx doctor --json`'s freshness
   block.
 - **Needs:** a `url:` corpus of real, reachable sources with `keep=true`
-  (the default); `fux answer --journal` run N ≥ 20 times; then one source made
+  (the default); `foxx answer --journal` run N ≥ 20 times; then one source made
   unreachable (a page he controls taken down, or a URL to a host that is
   offline) and `answer` run again.
 - **Bar:** `as-ingested` share **< `AS_INGESTED_VETO_SHARE`** (¼) while every
   source is reachable; the taken-down document reports `as-ingested` with
   `match=True` against the acquired bytes; `doctor` names it.
-- **Files:** the journal is `.fux/runtime/` (gitignored, L9); the run's report
+- **Files:** the journal is `.foxx/runtime/` (gitignored, L9); the run's report
   copies the freshness block and the doctor row, never the journal.
 
 ## 2 · B-102 — a real rate limit
@@ -70,13 +70,13 @@ public rate-limiting host) → B-101 (Chrome signed in; the long one).
 - **Record:** SR-MAINTENANCE 9c-i — *"The network was `127.0.0.1`. No proxy, no
   TLS, no SSO, no rate limit, no DNS — so the rate-limit path was never
   exercised."*
-- **Needs:** `fux daemon start` on a repo whose URL list has > 60 lines against
+- **Needs:** `foxx daemon start` on a repo whose URL list has > 60 lines against
   an unauthenticated GitHub API endpoint (its 60/h limit returns 429), or any
   public host known to rate-limit; the shipped `http.py`'s `is_rate_limited`.
 - **Bar:** `url-state.json` shows `rate_limited[host] > 0`; the retries and the
   doubling back-off are visible in the daemon log; the sweep **completes with no
   wrong-body document indexed** (a 429 page never becomes a document);
-  `fux doctor` names the host. The *letter vs spirit* trap W-245 records
+  `foxx doctor` names the host. The *letter vs spirit* trap W-245 records
   (httpbin's always-429 endpoint) is why the host must be real.
 
 ## 3 · B-101 — CDP `MAX_PARALLEL` against session-gated sources
@@ -115,7 +115,7 @@ public rate-limiting host) → B-101 (Chrome signed in; the long one).
 
 ## Hazards
 
-- ⚠ Never on `fux-playground` as a measurement surface (L9) — a scratch repo on
+- ⚠ Never on `foxx-playground` as a measurement surface (L9) — a scratch repo on
   his machine is fine; the *environment* rule is about what is measured where.
 - ⚠ The journal and `url-state.json` are gitignored by design (L9); the report
   quotes shares and host names, never a query.

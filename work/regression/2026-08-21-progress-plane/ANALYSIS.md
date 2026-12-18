@@ -34,7 +34,7 @@ to `extract`, which is the one profiled at 92 % of a full ingest.
 ```bash
 # repro: watch which phases step and which jump
 sh evidence/fixture.sh /tmp/progress-demo && cd /tmp/progress-demo
-python -m fux.cli ingest --progress 2>&1 >/dev/null | tr '\r' '\n' | grep -c '^  write'
+python -m foxx.cli ingest --progress 2>&1 >/dev/null | tr '\r' '\n' | grep -c '^  write'
 ```
 
 **2. `graph` painted nothing, and that is the threshold working.** The fixture's
@@ -84,7 +84,7 @@ while testing nothing:
   un-exclude by design (`!` subtracts and nothing adds back), so an
   `add`-as-reset for `remove` fails, and a second `add docs` reports
   `unchanged` and skips the ingest. Each arm now rewrites
-  `.fux/sources/dirs` directly to a known state instead.
+  `.foxx/sources/dirs` directly to a known state instead.
 
 Two guards were added rather than just the fix: `test_every_progress_verb_is_
 covered` asserts the parametrize list equals `cli.py`'s `_PROGRESS_COMMANDS`,

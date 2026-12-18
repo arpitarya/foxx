@@ -7,11 +7,11 @@ description: A per-shard content-sha map plus schema, counts and the doc-table f
 status: accepted
 amended: 2026-10-05
 date: 2026-08-19
-feature: "`.fux/runtime/manifest.json` — the derived plane's freshness contract"
-owns: [node/src/derive/manifest.mjs@1f56aa34661c, src/fux/derive/manifest.py@4b0c54b89a42]
+feature: "`.foxx/runtime/manifest.json` — the derived plane's freshness contract"
+owns: [node/src/derive/manifest.mjs@4f0f8622c2a4, src/foxx/derive/manifest.py@4b0c54b89a42]
 laws: [L4]
 timestamp: 2026-08-19T00:00:00Z
-content_sha: 03b90282278408577807c77a1472ec4a41efa1d7a3cb2b132e2ec6de4ea258fa
+content_sha: a7c0a79209cc7ec04daf41c2e1dfee0c303d6526348cf00c4b1e7265cb4379e0
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -19,12 +19,12 @@ content_sha: 03b90282278408577807c77a1472ec4a41efa1d7a3cb2b132e2ec6de4ea258fa
 **Owns** — the components this record decides:
 
 - [`node/src/derive/manifest.mjs`](../node/src/derive/manifest.mjs) · file
-- [`src/fux/derive/manifest.py`](../src/fux/derive/manifest.py) · file
+- [`src/foxx/derive/manifest.py`](../src/foxx/derive/manifest.py) · file
 
 **Describes** — reaches into, does not own:
 
-- [`src/fux/derive/_build.py::_read_committed`](../src/fux/derive/_build.py) · owned by [SR-T1-ACCELERATOR](0110_accelerator.md)
-- [`src/fux/derive/format.py`](../src/fux/derive/format.py) · owned by [SR-T1-ACCELERATOR](0110_accelerator.md)
+- [`src/foxx/derive/_build.py::_read_committed`](../src/foxx/derive/_build.py) · owned by [SR-T1-ACCELERATOR](0110_accelerator.md)
+- [`src/foxx/derive/format.py`](../src/foxx/derive/format.py) · owned by [SR-T1-ACCELERATOR](0110_accelerator.md)
 
 <!-- COMPONENTS-END -->
 
@@ -45,8 +45,8 @@ and compares it to this map. A mismatch names exactly which shard drifted;
 
 ```mermaid
 flowchart LR
-    A[".fux/index/*.jsonl,<br/>per-shard content_sha"] --> B["manifest.json:<br/>schema, counts, docs_fields, {shard: sha}"]
-    B -->|"fux doctor / ask --explain"| C{"current shard sha<br/>matches manifest?"}
+    A[".foxx/index/*.jsonl,<br/>per-shard content_sha"] --> B["manifest.json:<br/>schema, counts, docs_fields, {shard: sha}"]
+    B -->|"foxx doctor / ask --explain"| C{"current shard sha<br/>matches manifest?"}
     C -->|yes| D["accelerator is current"]
     C -->|no| E["stale -> ask falls back to the scan"]
 ```
@@ -55,14 +55,14 @@ flowchart LR
 <summary><b>ASCII twin</b> — the same diagram, for terminals, diffs, and any reader without a Mermaid renderer</summary>
 
 ```text
-   .fux/index/*.jsonl -- content_sha computed per shard while reading
+   .foxx/index/*.jsonl -- content_sha computed per shard while reading
               |
               v
    manifest.json: {schema, index_schema, analyzer, block_size,
                     docs_fields, docs, terms, blocks,
                     shards: {shard filename -> content_sha}}
               |
-              |  fux doctor / ask --explain
+              |  foxx doctor / ask --explain
               v
    current shard sha == manifest's sha, for every shard?  --no--> stale,
               |                                                    ask
@@ -75,14 +75,14 @@ flowchart LR
 
 ### Examples
 
-`.fux/runtime/manifest.json` in this repo. The shard map is **abbreviated to two
+`.foxx/runtime/manifest.json` in this repo. The shard map is **abbreviated to two
 real entries**; the full file lists one per committed shard:
 
 ```json
 {
   "analyzer": "v2", "block_size": 128, "blocks": 11801, "docs": 434,
   "docs_fields": ["id","loc","title","flen","archived","superseded","mtime"],
-  "index_schema": "fux.index.v2", "schema": "fux.runtime.v3", "terms": 11399,
+  "index_schema": "foxx.index.v2", "schema": "foxx.runtime.v3", "terms": 11399,
   "shards": {
     "01.jsonl": "69409d3e891ce756997eb7cd6a1e1d0c7df2c64c",
     "05.jsonl": "236eb125db5497a3947de692b08a0bca7ced5011"
@@ -102,12 +102,12 @@ exceeds `terms` (11 399). A block holds 128 postings, so equality would mean
 
 The derived plane must be provably a pure function of the committed shards
 ([SR-T1-ACCELERATOR](0110_accelerator.md)). Proving it — rather than merely
-asserting it — needs a way to answer *"does `.fux/runtime/` still match
-`.fux/index/` as it stands right now?"* without re-running the whole build.
+asserting it — needs a way to answer *"does `.foxx/runtime/` still match
+`.foxx/index/` as it stands right now?"* without re-running the whole build.
 
 ### Decision
 
-**0. This record owns [`src/fux/derive/manifest.py`](../src/fux/derive/manifest.py) and its Node twin [`node/src/derive/manifest.mjs`](../node/src/derive/manifest.mjs)** since 2026-10-05 ([SR-WORK-OWNERSHIP](0054_WORK-ownership.md) decision 11, W-261 — Arpit's ruling that every `kind: component` record owns a file). `manifest.json`'s writer is a pure move out of `derive/_build.py` (and `build.mjs`): `write` — the nine keys and their values, byte-identical. `_build.py` still decides **when** it is written, in `build()`'s order, and computes its inputs in `_read_committed`; `format.py` keeps the constants and `write_json`, the serializer every runtime JSON file shares — both [SR-T1-ACCELERATOR](0110_accelerator.md)'s, both reached by this record's `describes` rows. ⚠ **This decision read *owns nothing, case (a)* until W-261, arguing that carving the file out would give one plane two owners for one pass.** The ruling answered it: the build orchestrates, this record owns the bytes of its one file.
+**0. This record owns [`src/foxx/derive/manifest.py`](../src/foxx/derive/manifest.py) and its Node twin [`node/src/derive/manifest.mjs`](../node/src/derive/manifest.mjs)** since 2026-10-05 ([SR-WORK-OWNERSHIP](0054_WORK-ownership.md) decision 11, W-261 — Arpit's ruling that every `kind: component` record owns a file). `manifest.json`'s writer is a pure move out of `derive/_build.py` (and `build.mjs`): `write` — the nine keys and their values, byte-identical. `_build.py` still decides **when** it is written, in `build()`'s order, and computes its inputs in `_read_committed`; `format.py` keeps the constants and `write_json`, the serializer every runtime JSON file shares — both [SR-T1-ACCELERATOR](0110_accelerator.md)'s, both reached by this record's `describes` rows. ⚠ **This decision read *owns nothing, case (a)* until W-261, arguing that carving the file out would give one plane two owners for one pass.** The ruling answered it: the build orchestrates, this record owns the bytes of its one file.
 
 **1. Nine keys: `schema`, `index_schema`, `analyzer`, `block_size`,
 `docs_fields`, `docs`, `terms`, `blocks`, and `shards`** (shard filename →
@@ -137,7 +137,7 @@ disposable, so that is the cheap outcome and a wrong ranking is not.
 
 **2. The per-shard hash reuses the store's own hash family.** The same
 `content_sha` (blake2b, 20-byte digest) that the committed ledger already uses
-for its own `sha` field ([`store/format.py`](../src/fux/store/format.py)) —
+for its own `sha` field ([`store/format.py`](../src/foxx/store/format.py)) —
 not a second, invented hash function.
 
 **3. `manifest.json` is one of `DETERMINISTIC_FILES`.** `sort_keys=True` JSON,
@@ -150,7 +150,7 @@ accelerator directly comparable to a local one.
 only; **`manifest.json`'s content hashes are what a reader trusts when it needs
 to know, not guess.**
 
-**5. `schema` is `fux.runtime.v9` since 2026-10-03.** v7 (2026-09-27, W-168
+**5. `schema` is `foxx.runtime.v9` since 2026-10-03.** v7 (2026-09-27, W-168
 step 4): the plane gained `mined.json`, and a v6 plane is refused and rebuilt,
 not read as "no pairs". v8 (2026-09-30, W-168 step 8): `docs.jsonl` gained
 `authors` and `commits`. v9 (2026-10-03): those two left with the authority prior
@@ -161,11 +161,11 @@ forward so that a v8 plane is refused rather than read.
 
 **Where this record's fixed values live — [L12](0014_LAW-12-values-live-in-config.md), W-225, 2026-09-27.**
 Each name below keeps its spelling in code and holds no literal: it is read from
-[`src/fux/constants.toml`](../src/fux/constants.toml), and a missing key stops the
+[`src/foxx/constants.toml`](../src/foxx/constants.toml), and a missing key stops the
 process naming it ([SR-CONSTANTS](0159_constants.md)). **The values are unchanged** —
 this moved where they are written, not what they are.
 
-- `src/fux/derive/format.py` — `RUNTIME_DIR` ← `[runtime] dir`, `BLOCK_SIZE` ← `[runtime] block_size`, `RUNTIME_SCHEMA` ← `[runtime] schema`, `DOCS_FIELDS` ← `[runtime] docs_fields`, `DOCS_NAME` ← `[runtime] docs`, `ANCHORS_DIR` ← `[runtime] anchors_dir`, `STATS_NAME` ← `[runtime] stats`, `MINED_NAME` ← `[runtime] mined`, `MANIFEST_NAME` ← `[runtime] manifest`, `STAMP_NAME` ← `[runtime] stamp`, `POSTINGS_DIR` ← `[runtime] postings_dir`, `DETERMINISTIC_FILES` ← `[graph] file`
+- `src/foxx/derive/format.py` — `RUNTIME_DIR` ← `[runtime] dir`, `BLOCK_SIZE` ← `[runtime] block_size`, `RUNTIME_SCHEMA` ← `[runtime] schema`, `DOCS_FIELDS` ← `[runtime] docs_fields`, `DOCS_NAME` ← `[runtime] docs`, `ANCHORS_DIR` ← `[runtime] anchors_dir`, `STATS_NAME` ← `[runtime] stats`, `MINED_NAME` ← `[runtime] mined`, `MANIFEST_NAME` ← `[runtime] manifest`, `STAMP_NAME` ← `[runtime] stamp`, `POSTINGS_DIR` ← `[runtime] postings_dir`, `DETERMINISTIC_FILES` ← `[graph] file`
 
 <!-- L12-VALUES-END -->
 
@@ -176,11 +176,11 @@ this moved where they are written, not what they are.
 **No decision here moved** ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 7, 2026-09-28). A component this record owns or describes now reads an artefact name or a format value from `constants.toml` that it spelled in code; every value is unchanged. The veto test `tests/test_l12_values_live_in_config.py` now holds the rest of its literals to `tests/l12_allow.toml`.
 
 
-**W-236 — section records (2026-10-10; built on branch `w236-sections`, unmerged until [its run](../work/regression/2026-10-10-section-records/PRE-REGISTRATION.md) passes).** `shards` also pins every **section shard**, keyed `sections/<name>` so that the two planes' `00.jsonl` cannot collide (`derive/format.py::stamp_name`). A commit that rewrites only a section shard makes the runtime stale ([SR-SECTIONS](0161_sections.md) decision 7). `fux doctor`'s deep re-hash reads the same keys.
+**W-236 — section records (2026-10-10; built on branch `w236-sections`, unmerged until [its run](../work/regression/2026-10-10-section-records/PRE-REGISTRATION.md) passes).** `shards` also pins every **section shard**, keyed `sections/<name>` so that the two planes' `00.jsonl` cannot collide (`derive/format.py::stamp_name`). A commit that rewrites only a section shard makes the runtime stale ([SR-SECTIONS](0161_sections.md) decision 7). `foxx doctor`'s deep re-hash reads the same keys.
 
-**No decision here moved** (W-278, 2026-10-13): the manifest's `schema` reads `fux.runtime.v11` from `constants.toml`; its fields are unchanged.
+**No decision here moved** (W-278, 2026-10-13): the manifest's `schema` reads `foxx.runtime.v11` from `constants.toml`; its fields are unchanged.
 
-**No decision here moved** (W-282, 2026-10-18): `derive/format.py` re-imports `runtime_dir` from `store/cachedir.py` (one formula, now core so the resident holder can read the stamp without importing the reader), and `derive/_build.py` gained `cmd_build`, the `fux build` handler, moved out of `ingest/`. Every field, name, byte and order this record states is unchanged; `fux ask/find/answer --json` were checked byte-identical before and after on this repository's own index.
+**No decision here moved** (W-282, 2026-10-18): `derive/format.py` re-imports `runtime_dir` from `store/cachedir.py` (one formula, now core so the resident holder can read the stamp without importing the reader), and `derive/_build.py` gained `cmd_build`, the `foxx build` handler, moved out of `ingest/`. Every field, name, byte and order this record states is unchanged; `foxx ask/find/answer --json` were checked byte-identical before and after on this repository's own index.
 
 ### Consequences
 
@@ -188,10 +188,10 @@ this moved where they are written, not what they are.
   it is checked — cheap next to a full accelerator rebuild, but not free, which
   is exactly why `stamp.json` exists as a first-pass filter ahead of it.
 - **The map is per-shard rather than one hash over the whole directory**, so
-  `fux doctor` can name exactly which shard drifted, not just that something
+  `foxx doctor` can name exactly which shard drifted, not just that something
   did.
 - **The counts double as a free summary surface** — used directly in
-  `fux ingest` / `fux build` output.
+  `foxx ingest` / `foxx build` output.
 - ⚠ **Any new column in `docs.jsonl` invalidates every existing accelerator.**
   That is decision 1 working as designed, and it is the right cost: a rebuild of
   a disposable directory against a query path that would otherwise have
@@ -214,13 +214,13 @@ this moved where they are written, not what they are.
 
 ### Reference (required)
 
-- Generator — [`src/fux/derive/_build.py`](../src/fux/derive/_build.py)
+- Generator — [`src/foxx/derive/_build.py`](../src/foxx/derive/_build.py)
   (`build()`, `_read_committed()`).
 - The reused hash function —
-  [`src/fux/store/format.py`](../src/fux/store/format.py) (`content_sha()`).
+  [`src/foxx/store/format.py`](../src/foxx/store/format.py) (`content_sha()`).
 - **The `docs_fields` half of the contract** — the field set at
-  [`derive/format.py`](../src/fux/derive/format.py) (`DOCS_FIELDS`), and the
-  comparison at [`derive/accel.py`](../src/fux/derive/accel.py)
+  [`derive/format.py`](../src/foxx/derive/format.py) (`DOCS_FIELDS`), and the
+  comparison at [`derive/accel.py`](../src/foxx/derive/accel.py)
   (`is_fresh`).
 - The parent record — [SR-T1-ACCELERATOR](0110_accelerator.md); the table it
   pins — [SR-DOCS-TABLE](0122_docs-table.md).
@@ -233,7 +233,7 @@ check is measured as a real cost at corpus scale.
 **How to check it:**
 
 ```bash
-time fux doctor
+time foxx doctor
 # compare against the latency bar in
 # work/regression/2026-08-12-m2-accelerator/report.md
 ```
@@ -254,10 +254,10 @@ evidence.*
 
 **Code**
 
-- [`src/fux/derive/accel.py`](../src/fux/derive/accel.py)
-- [`src/fux/derive/_build.py`](../src/fux/derive/_build.py)
-- [`src/fux/derive/format.py`](../src/fux/derive/format.py)
-- [`src/fux/store/format.py`](../src/fux/store/format.py)
+- [`src/foxx/derive/accel.py`](../src/foxx/derive/accel.py)
+- [`src/foxx/derive/_build.py`](../src/foxx/derive/_build.py)
+- [`src/foxx/derive/format.py`](../src/foxx/derive/format.py)
+- [`src/foxx/store/format.py`](../src/foxx/store/format.py)
 
 **Measured evidence**
 

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from fux.ingest.parse import parse
+from foxx.ingest.parse import parse
 
 
 def test_a_leading_utf8_bom_is_stripped_not_left_as_a_character():

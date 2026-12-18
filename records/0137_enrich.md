@@ -3,15 +3,15 @@ type: Standing Record
 kind: component
 name: SR-ENRICH
 title: "SR-ENRICH (0137) — enrichment as an agent skill, not an API call"
-description: "`fux enrich` plans and validates; a coding agent generates. Fux never calls a model, so L2, L5 and the $0 law are held rather than bracketed — and partial coverage is designed for, because sha-keying makes it the steady state. SUPERSEDES SR-ENRICHED (2026-08-27, W-82 ruling 6): the `enriched` mode taxonomy, its L4 fence, provenance pinning and below-deterministic grading are folded in verbatim, and that mode is still NOT authorized to be built."
+description: "`foxx enrich` plans and validates; a coding agent generates. Foxx never calls a model, so L2, L5 and the $0 law are held rather than bracketed — and partial coverage is designed for, because sha-keying makes it the steady state. SUPERSEDES SR-ENRICHED (2026-08-27, W-82 ruling 6): the `enriched` mode taxonomy, its L4 fence, provenance pinning and below-deterministic grading are folded in verbatim, and that mode is still NOT authorized to be built."
 status: accepted
 date: 2026-08-23
-feature: document enrichment — the deterministic halves fux owns, and the generation it refuses to own
-owns: [src/fux/correct.py@ec580d825bfb, src/fux/enrich.py@bdf3d2863f81, src/fux/templates/agents/ENRICH-SKILL.md@9279a34f85d7, node/src/correct.mjs@bf27e7cc495a, node/test/pins.test.mjs@daebcdb98aac, src/fux/store/corrections.py@be66e8efb505, src/fux/store/enrichfile.py@2f1d9142b1b1]
+feature: document enrichment — the deterministic halves foxx owns, and the generation it refuses to own
+owns: [src/foxx/correct.py@39ce8f91855d, src/foxx/enrich.py@cb6321d091a0, src/foxx/templates/agents/ENRICH-SKILL.md@3c1a9007942d, node/src/correct.mjs@d1a53a7d1f0b, node/test/pins.test.mjs@daebcdb98aac, src/foxx/store/corrections.py@8cb0abe87b99, src/foxx/store/enrichfile.py@ab60d1483237]
 laws: [L2, L3, L4, L5]
 supersedes: SR-ENRICHED
 timestamp: 2026-08-23T00:00:00Z
-content_sha: c6f0977a38cebc2af3852b24b80b7b28e446cb159a9a32c57aab0efbb5006d82
+content_sha: de14006faf5176221fcd2f9ed5b6d3a2907643bc2af42e029d8028b3429e4a36
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -20,11 +20,11 @@ content_sha: c6f0977a38cebc2af3852b24b80b7b28e446cb159a9a32c57aab0efbb5006d82
 
 - [`node/src/correct.mjs`](../node/src/correct.mjs) · file
 - [`node/test/pins.test.mjs`](../node/test/pins.test.mjs) · file
-- [`src/fux/correct.py`](../src/fux/correct.py) · file
-- [`src/fux/enrich.py`](../src/fux/enrich.py) · file
-- [`src/fux/store/corrections.py`](../src/fux/store/corrections.py) · file
-- [`src/fux/store/enrichfile.py`](../src/fux/store/enrichfile.py) · file
-- [`src/fux/templates/agents/ENRICH-SKILL.md`](../src/fux/templates/agents/ENRICH-SKILL.md) · file
+- [`src/foxx/correct.py`](../src/foxx/correct.py) · file
+- [`src/foxx/enrich.py`](../src/foxx/enrich.py) · file
+- [`src/foxx/store/corrections.py`](../src/foxx/store/corrections.py) · file
+- [`src/foxx/store/enrichfile.py`](../src/foxx/store/enrichfile.py) · file
+- [`src/foxx/templates/agents/ENRICH-SKILL.md`](../src/foxx/templates/agents/ENRICH-SKILL.md) · file
 
 <!-- COMPONENTS-END -->
 
@@ -37,44 +37,44 @@ content_sha: c6f0977a38cebc2af3852b24b80b7b28e446cb159a9a32c57aab0efbb5006d82
 > contract was folded in here verbatim; the archived copy at
 > `archive/adr-old/0017_enriched-mode.md`
 > may be named, never cited. **What this decides is who runs the model**, and the answer
-> is: not fux.
+> is: not foxx.
 
 ## §1 — For humans
 
 Enrichment adds vocabulary a document never literally uses, so a query for
 *"idempotency circuit breaker"* reaches a document that discusses the idea
-without those words. **Fux plans it and validates it; a coding agent writes it.**
+without those words. **Foxx plans it and validates it; a coding agent writes it.**
 
 **Diagram — Mermaid and its ASCII twin. Update both, always, together.**
 
 ```mermaid
 flowchart LR
-    D["a declared scope<br/>enrich=true on a dirs line"] --> P["fux enrich --plan<br/>what is MISSING or STALE"]
-    P --> A["the fux-enrich SKILL<br/>in YOUR coding agent"]
-    A --> F[".fux/enrich/&lt;source sha&gt;.md<br/>committed, pinned"]
-    F --> I["fux ingest<br/>body becomes ctx vocabulary"]
-    P -.->|"fux never calls a model"| A
-    F --> C["fux enrich --check<br/>coverage inside a scope"]
+    D["a declared scope<br/>enrich=true on a dirs line"] --> P["foxx enrich --plan<br/>what is MISSING or STALE"]
+    P --> A["the foxx-enrich SKILL<br/>in YOUR coding agent"]
+    A --> F[".foxx/enrich/&lt;source sha&gt;.md<br/>committed, pinned"]
+    F --> I["foxx ingest<br/>body becomes ctx vocabulary"]
+    P -.->|"foxx never calls a model"| A
+    F --> C["foxx enrich --check<br/>coverage inside a scope"]
 ```
 
 <details>
 <summary><b>ASCII twin</b> — the same diagram, for terminals, diffs, and any reader without a Mermaid renderer</summary>
 
 ```text
-  a declared scope (a path in the enrich: list of .fux/sources.yaml)
+  a declared scope (a path in the enrich: list of .foxx/sources.yaml)
         |
         v
-  fux enrich --plan      what is MISSING or STALE, per document, by source sha
+  foxx enrich --plan      what is MISSING or STALE, per document, by source sha
         |
-        |  ... fux stops here. It never calls a model. ...
+        |  ... foxx stops here. It never calls a model. ...
         v
-  the `fux-enrich` SKILL, in YOUR coding agent
+  the `foxx-enrich` SKILL, in YOUR coding agent
         |
         v
-  .fux/enrich/<source sha>.md      committed, pinned, reviewable
+  .foxx/enrich/<source sha>.md      committed, pinned, reviewable
         |
-        +--> fux ingest       the BODY becomes ctx vocabulary
-        +--> fux enrich --check   coverage inside a declared scope
+        +--> foxx ingest       the BODY becomes ctx vocabulary
+        +--> foxx enrich --check   coverage inside a declared scope
 ```
 
 </details>
@@ -82,16 +82,16 @@ flowchart LR
 ### Examples
 
 ```console
-$ fux enrich --plan
+$ foxx enrich --plan
 scope docs/adr (enrich=true)
   records/0111_ranking.md      sha 3f8a1c2d9b04…   9 chunks   MISSING
   records/0031_maintenance.md  sha 9b2e04f1a733…   6 chunks   STALE (was 7c1d4e02b918…)
 
 -> 2 documents, 15 chunks
-   write each to .fux/enrich/<sha>.md
-   invoke the `fux-enrich` skill in your coding agent to generate them
+   write each to .foxx/enrich/<sha>.md
+   invoke the `foxx-enrich` skill in your coding agent to generate them
 
-$ fux enrich --check
+$ foxx enrich --check
 enrichment: 1 scope(s) declared
   docs/adr                     41/41  ok
 ```
@@ -114,29 +114,29 @@ The ruling that shaped this:
 
 ### Decision
 
-**1. Fux does not call a model. L2 and L5 are HELD, not bracketed.** This is
+**1. Foxx does not call a model. L2 and L5 are HELD, not bracketed.** This is
 [SR-FETCHER](0117_fetcher.md)'s pattern applied to a second boundary:
 
-| fux refuses to own | the consumer owns it as |
+| foxx refuses to own | the consumer owns it as |
 |---|---|
-| network I/O | `.fux/fetchers/http.py` — their code, loaded by path, never rewritten |
-| **model calls** | **`.claude/skills/fux-enrich/SKILL.md` — their agent, invoked by them** |
+| network I/O | `.foxx/fetchers/http.py` — their code, loaded by path, never rewritten |
+| **model calls** | **`.claude/skills/foxx-enrich/SKILL.md` — their agent, invoked by them** |
 
-Nothing in `src/fux/enrich.py` imports an SDK, opens a socket or holds a key.
-Fux's networked paths stay exactly two. **The `$0` law survives**: the
+Nothing in `src/foxx/enrich.py` imports an SDK, opens a socket or holds a key.
+Foxx's networked paths stay exactly two. **The `$0` law survives**: the
 developer's existing agent subscription pays.
 
 **2. There is no `--model` flag**, because there is no networked path to fence.
 `--plan` and `--check` are the whole verb.
 
-**3. Fux VERIFIES `source_sha` and merely RECORDS `model`.** A sha mismatch
+**3. Foxx VERIFIES `source_sha` and merely RECORDS `model`.** A sha mismatch
 means stale, computed and checked. `model:` is a **claim** an agent is asked to
 stamp and that nothing here can confirm. ⚠ **That asymmetry is the honest cost
 of decision 1**: provenance downgrades from *measured* to *declared*, mitigated
 by shape validation and by the fact that enrichment lands as a reviewable diff.
 
 **4. Scope is DECLARED, plus what ingest QUEUED because a model is needed.**
-The declared half is a path in the `enrich:` list of `.fux/sources.yaml`, the
+The declared half is a path in the `enrich:` list of `.foxx/sources.yaml`, the
 same flag-list shape as `archived`, for the same reason: **a path heuristic
 is exact for the repo that invented it and a silent convention for everyone
 else.** Enrichment costs money and changes ranking, so which directories get it
@@ -144,15 +144,15 @@ is a human decision written in a diffable line.
 
 **The worklist** (W-248, ratified by delegation 2026-10-03)
 is **declared scope ∪ the queue rows whose reason is *nothing readable*** in
-`.fux/enrich/queue.tsv` ([SR-DECODE](0139_decode.md) decision 12) — a decoder
+`.foxx/enrich/queue.tsv` ([SR-DECODE](0139_decode.md) decision 12) — a decoder
 owns the format and got nothing out of it, so only a model will help.
-- **The queue is read, never written.** `fux enrich` consumes the file
-  `fux ingest` already wrote; enrichment still never runs inside ingest (L4).
+- **The queue is read, never written.** `foxx enrich` consumes the file
+  `foxx ingest` already wrote; enrichment still never runs inside ingest (L4).
   An absent queue (a fresh clone that never ingested) is no queued rows, never
   an error.
 - **Rows whose reason is *no decoder for X* are NOT enrichment work.** The
-  remedy is a decoder, so they are a `fux doctor` row (`queue: no decoder`)
-  naming the extensions and the `fux-decoder` skill. A row is in the worklist or
+  remedy is a decoder, so they are a `foxx doctor` row (`queue: no decoder`)
+  naming the extensions and the `foxx-decoder` skill. A row is in the worklist or
   in that row, never both; a row with any other reason is in neither.
 - **The two origins stay distinct.** `--plan` heads the queued scope
   `(queued: a model is needed)` and `--check` counts it on its own line;
@@ -164,7 +164,7 @@ owns the format and got nothing out of it, so only a model will help.
   folded decision 6, below): the verb gained a second source of documents, and
   nothing else.
 - ⚠ **A queued document's enrichment reaches no index today.** `ingest/run.py`
-  drops an unreadable document before extraction, and `.fux/enrich/<sha>.md` is
+  drops an unreadable document before extraction, and `.foxx/enrich/<sha>.md` is
   read only for a document that parsed, so the worklist names work whose output
   nothing reads yet. Making it reach the index is an ingest change bound up with
   the `enriched` mode question (W-251 §3 #1) and is not made here — found by
@@ -195,7 +195,7 @@ W-257). On the questions the un-enriched part answered under no enrichment
 and won **1** at each coverage, below the paired floor. The shift is visible: 9 of
 90 rank-1 documents fell in the enriched quarter before, and 16 after. It did
 not reach the floor. ⚠ `informed`, one Claude-authored set of 90, on
-enrichment written by a blind author **without the fux-enrich skill** (one
+enrichment written by a blind author **without the foxx-enrich skill** (one
 question per chunk). *Small* means *not detected at this size*, not *zero*.
 
 **7. Orphaned enrichment is never auto-deleted.** A reverted document recovers
@@ -210,7 +210,7 @@ document's searchable terms **and let it match a query for its own metadata.**
 trusting it is silent**: whatever text is in the file becomes searchable
 vocabulary attributed to that document.
 
-**10. `fux-enrich` is INVOKED, never ambient.** **An ambient skill that writes
+**10. `foxx-enrich` is INVOKED, never ambient.** **An ambient skill that writes
 into a committed directory and changes ranking is a different risk class**, so
 it ships only where invocation is explicit, and its description names trigger
 phrases rather than a topic.
@@ -231,7 +231,7 @@ keeping in view rather than deleting:
 
 🔴 **Stating a gap is not closing it, and this is the measured cost of the
 difference.** The exception outlived its argument by weeks, in a record that
-named it, next to `fux-decoder` — **the same sentence, the same risk class** —
+named it, next to `foxx-decoder` — **the same sentence, the same risk class** —
 which shipped to three surfaces while this shipped to one. Nothing failed,
 because **an omission has no test.** What closes it is
 `test_no_committed_write_skill_reaches_an_ambient_surface`, which asserts the
@@ -245,9 +245,9 @@ progressive-disclosure; Copilot's `instructions/` (`applyTo: "**"`) and Kiro's
 `steering/` (`inclusion: always`) remain refused, and adding either is
 [SR-AGENT-POLICY](0132_agent-policy.md) veto 5b.
 
-⚠ **One asymmetry survives, deliberately and on the record**: `fux-enrich`
-reaches `.github/skills/` and `fux-decoder` does not, because the ruling named
-`fux-enrich`. Both are legal under the rule; only one was asked for. The second
+⚠ **One asymmetry survives, deliberately and on the record**: `foxx-enrich`
+reaches `.github/skills/` and `foxx-decoder` does not, because the ruling named
+`foxx-enrich`. Both are legal under the rule; only one was asked for. The second
 test above holds that exception explicitly so it cannot go quiet the way this
 one did. ⚠ *Closed 2026-09-11 by [SR-AGENT-POLICY](0132_agent-policy.md)
 decision 14a — all three skills reach every skill surface, held by
@@ -255,7 +255,7 @@ decision 14a — all three skills reach every skill surface, held by
 
 **11. `--plan` prints the FULL sha.** ⚠ It once printed a 12-character prefix
 while the validator used the whole thing — and since decision 3 makes
-`source_sha` the one field fux *verifies*, and the skill instructs an agent to
+`source_sha` the one field foxx *verifies*, and the skill instructs an agent to
 copy the plan's value into it, **every enrichment written by correctly following
 the skill came back `STALE`**, rendering as:
 
@@ -283,9 +283,9 @@ differently on purpose:
   screen below a comment stating that everything downstream was built from
   redacted text. Redaction now happens in `_enrichment_for`, and the phase
   comment says why it cannot be in the phase named after it.
-- **`fux enrich --check` refuses and never rewrites.** The file is prose a
+- **`foxx enrich --check` refuses and never rewrites.** The file is prose a
   human reviews in a diff; a silent rewrite would make that diff lie. Same
-  discipline as `fux doctor` reporting a lock it will not clear
+  discipline as `foxx doctor` reporting a lock it will not clear
   ([SR-MAINTENANCE](0129_hooks.md) veto 7), and stronger here for that reason.
   🔴 **Redaction is also the wrong remedy at this surface**: a redacted
   enrichment body indexes `[PII:email]` as vocabulary, which is worse than
@@ -310,7 +310,7 @@ documents turns a one-document request into a bulk run.
 - 🔴 **It filters the report; it never widens scope.** A document no
   `enrich=true` line reaches is not in the plan, and naming it says which of
   two things is wrong — *not declared* (a human's edit to a source list) or
-  *not indexed* (`fux ingest`) — rather than enriching it. Decision 4 is
+  *not indexed* (`foxx ingest`) — rather than enriching it. Decision 4 is
   untouched: which directories are enriched stays a declaration.
 - **`n/total` stays the whole scope under a selector.** A single-target run
   must never render as `n/n`; that is the line the skill reads to decide a
@@ -327,7 +327,7 @@ documents turns a one-document request into a bulk run.
 - **It re-plans immediately before writing.** Between reading a document and
   saving an enrichment there is a window in which the document can move, and an
   enrichment written under a superseded sha is **invisible rather than wrong**:
-  fux does not find it and nothing reports an error. ⚠ **This is the whole of
+  foxx does not find it and nothing reports an error. ⚠ **This is the whole of
   the gap** — no second hash, no `doc_hash` field, no sidecar digest. Decision
   3's sha-keying is the staleness mechanism, and a second one could only drift
   against it.
@@ -336,20 +336,20 @@ documents turns a one-document request into a bulk run.
 
 **Where this record's fixed values live — [L12](0014_LAW-12-values-live-in-config.md), W-225, 2026-09-27.**
 Each name below keeps its spelling in code and holds no literal: it is read from
-[`src/fux/constants.toml`](../src/fux/constants.toml), and a missing key stops the
+[`src/foxx/constants.toml`](../src/foxx/constants.toml), and a missing key stops the
 process naming it ([SR-CONSTANTS](0159_constants.md)). **The values are unchanged** —
 this moved where they are written, not what they are.
 
 - `node/src/correct.mjs` — `CORRECTIONS_FILE` ← `[files] corrections`
-- `src/fux/correct.py` — `CORRECTIONS_FILE` ← `[files] corrections`
-- `src/fux/enrich.py` — `ENRICH_DIR` ← `[files] enrich_dir`, `URL_SCOPE` ← `[files] urls`
+- `src/foxx/correct.py` — `CORRECTIONS_FILE` ← `[files] corrections`
+- `src/foxx/enrich.py` — `ENRICH_DIR` ← `[files] enrich_dir`, `URL_SCOPE` ← `[files] urls`
 
 <!-- L12-VALUES-END -->
 
 ### The `enriched` mode — folded verbatim from SR-ENRICHED, 2026-08-27
 
 **14. `--plan` and `--check` spell every path the way the worklist does** —
-`.fux/enrich/<sha>.md`, forward slashes, on every platform.
+`.foxx/enrich/<sha>.md`, forward slashes, on every platform.
 
 🔴 **They did not, and it took a Windows runner to say so.** The worklist built
 its target from `ENRICH_DIR`, a literal; `malformed:` and `refused:` came from
@@ -373,10 +373,10 @@ sentence below uncitable, and §1's calls rest on them. Its numbering is the
 numbering it had there, so a citation of *"SR-ENRICHED decision 4"* still
 resolves to the same words.
 
-⚠ **`enriched` and `fux enrich` are two different things and this is the trap.**
-`fux enrich` — the rest of this record — pins text a coding agent wrote, and the
+⚠ **`enriched` and `foxx enrich` are two different things and this is the trap.**
+`foxx enrich` — the rest of this record — pins text a coding agent wrote, and the
 committed record stays `"mode": "extracted"`, **correctly**: a pinned file is
-bytes fux read, not something fux inferred. The `enriched` MODE below is a
+bytes foxx read, not something foxx inferred. The `enriched` MODE below is a
 second value of a record's `mode` property and **is still not authorized to be
 built.** The name similarity is the trap; **the `mode` value on disk is the
 truth.**
@@ -389,7 +389,7 @@ this section.
 with [SR-EXTRACTED](0115_extracted-mode.md); the pair was one call.
 
 **2. Enrichment never runs inside the maintenance path.** It is a separate
-command or agent skill, invoked deliberately. `fux ingest` gains no model call,
+command or agent skill, invoked deliberately. `foxx ingest` gains no model call,
 no network path, and no `--enrich` flag — not as a convenience, not behind a
 default-off toggle. **L4 is preserved by construction, not by discipline.**
 
@@ -422,7 +422,7 @@ document existed, one per line, and nothing else in the body.
 fixed / −1 broken** — no net gain — and the query it broke was broken by
 *context prose that carried currency words into a superseded record*. That is
 not a fixable style of prose; it is what prose is. A question is a narrower
-object: a retrieval claim about **one** document, which `fux enrich --check`
+object: a retrieval claim about **one** document, which `foxx enrich --check`
 can put to the index and test.
 
 🔴 **Measured 2026-10-10: NO DETECTED CHANGE at `hit@1`, and that is the whole
@@ -434,7 +434,7 @@ of gen-4 `rung-01000` against no enrichment: **6 wins / 4 losses, net +2**, wher
 and did not clear. So it still ships on the argument above — prose measured no
 net gain, and a question is checkable where prose is not. It ships now beside a
 measured null, not a gate it cleared. ⚠ **What was measured is narrower than
-this decision:** a blind author **without the fux-enrich skill** wrote one
+this decision:** a blind author **without the foxx-enrich skill** wrote one
 question per chunk (median 5 per document), template-filled on the
 near-identical `ext` documents. `informed`, one Claude-authored set of 90. A
 rung written with the shipped skill is a different treatment and is not
@@ -457,8 +457,8 @@ reading of a bar that had four, and the verdict says so.
 **16. `--check` refuses a question that does not retrieve its own document in
 the top `[enrich] self_retrieval_k`, `3` as shipped** (ratified by Arpit, 2026-09-05). doc2query−−
 (arXiv 2301.03266) filters generated questions with a separate relevance
-model; fux uses **its own index**, which is cheaper and more honest — the thing
-being predicted is exactly what fux will do.
+model; foxx uses **its own index**, which is cheaper and more honest — the thing
+being predicted is exactly what foxx will do.
 
 🔴 **Scored with `title` AND `ctx` zeroed**, and each is load-bearing:
 
@@ -501,16 +501,16 @@ nobody had built.
 
 **Declared, never inferred**, with `priors.superseded_ids`' three rules: the
 named successor must exist in the corpus, it may not be the document itself,
-and a **malformed enrichment retires nothing** — a file fux would not index
+and a **malformed enrichment retires nothing** — a file foxx would not index
 must not be able to move a ranking either.
 
 **18. 🔴 Extraction reuse is keyed on the enrichment's CONTENT, per document.**
 
 ⚠ **It was not, and enrichment silently did nothing on the common path.** Reuse
 was keyed on the *document's* content sha alone (decision 15), so a newly
-written `.fux/enrich/` file changed no index byte until the document itself
-changed or `--full` ran. `fux enrich --check` reported `ok`, the file was
-committed and reviewed, and its vocabulary never reached `.fux/index/`. **It
+written `.foxx/enrich/` file changed no index byte until the document itself
+changed or `--full` ran. `foxx enrich --check` reported `ok`, the file was
+committed and reviewed, and its vocabulary never reached `.foxx/index/`. **It
 presented as a working feature**, which is why it survived from W-76 Phase 8
 until W-110 found it while testing something else.
 
@@ -532,11 +532,11 @@ means.**
 | **semantic term expansion** | the analyzer sees only literal page vocabulary — a query for "OOM" never reaches a doc that says "memory exhaustion" | *served by other means* — doc2query `ctx` (decision 15), caller `--expand` ([SR-EXPAND](0149_expand.md) decision 1), mined pairs for declared abbreviations (SR-EXPAND decision 18) |
 | **inferred edges** | links two documents mean to have but never wrote — "this design implements that decision", with no hyperlink | *behind B-245's reopen trigger*; must carry `INFERRED` as its grade — **a wrong edge is worse than a missing one because it is invisible** |
 | **retirement / supersession flags** | nothing in the bytes distinguishes a live document from a retired one | *served by other means* — retirement is `superseded_by:` (decision 17), which annotates rather than reorders, as [SR-ARCHIVED-CONTENT](0134_archived-content.md) requires |
-| **richer embeddings** | fux computes no vectors at all ([SR-ASK](0103_ask.md) decision 9) | *behind B-245's reopen trigger*; **L2 collision** — a larger or API-served model may be *called once and pinned*, never imported into the runtime |
+| **richer embeddings** | foxx computes no vectors at all ([SR-ASK](0103_ask.md) decision 9) | *behind B-245's reopen trigger*; **L2 collision** — a larger or API-served model may be *called once and pinned*, never imported into the runtime |
 
-⚠ **Import path moved 2026-08-27, behaviour unchanged.** ``src/fux/enrich.py`` now imports
-`chunk` from **`fux.text.chunk`**: the module was made private because
-`fux.refer` re-exported the `chunk` *function* over its own submodule of that
+⚠ **Import path moved 2026-08-27, behaviour unchanged.** ``src/foxx/enrich.py`` now imports
+`chunk` from **`foxx.text.chunk`**: the module was made private because
+`foxx.refer` re-exported the `chunk` *function* over its own submodule of that
 name, a shape that had already cost four defects and silently narrowed L5's
 network import fence. The function, its signature and its output are untouched —
 see [SR-REFER](0127_refer-plane.md) decision 18 and
@@ -545,16 +545,16 @@ see [SR-REFER](0127_refer-plane.md) decision 18 and
 **11. A `url:` document is enrichable, under one synthetic scope**
 ([SR-PII](0148_pii.md), 2026-09-01). `enrich=` joins the URL list's attribute
 set and resolves through the same three layers as `keep` and `ttl`; every URL
-that opts in reports under a single scope named `.fux/sources.yaml`.
+that opts in reports under a single scope named `.foxx/sources.yaml`.
 
 - **One scope, not one per host.** A path scope is a path prefix, which is a
   grouping a human actually chose. A URL list has no such structure — its lines
   share nothing but being URLs — so per-host scopes would report coverage
   against a grouping nobody declared. Decision 4's *declared, never derived*
   applied to the scope itself.
-- ⚠ **This could not exist before `.fux/acquired/`.** Planning needs the
+- ⚠ **This could not exist before `.foxx/acquired/`.** Planning needs the
   document's text, and for a URL that meant a network fetch **inside
-  `fux enrich --plan`** — an offline, read-only command (L5). The retained
+  `foxx enrich --plan`** — an offline, read-only command (L5). The retained
   bytes are what make the text local, so `_document_text` reads the blob and
   decodes it with ingest's own `_decode_fetched` rather than fetching anything.
 - **`keep=true` is the default, so this works unconfigured.** A line that opted
@@ -564,10 +564,10 @@ that opts in reports under a single scope named `.fux/sources.yaml`.
 
 **A URL's enrichment is committed and indexed like any other**, so decision 12
 covers it unchanged: the body is redacted before it becomes `ctx`, and
-`fux enrich --check` refuses a file whose body matches a `.fux/config/pii.toml` rule.
+`foxx enrich --check` refuses a file whose body matches a `.foxx/config/pii.toml` rule.
 There is nothing URL-specific about that boundary and this section states none.
 
-**19. 🔴 `fux correct` writes a HUMAN question onto the same file, in the same
+**19. 🔴 `foxx correct` writes a HUMAN question onto the same file, in the same
 field, with different rules.** (W-162, accepted by Arpit 2026-09-13 —
 [the compare doc](../archive/compare/fux-correct.compare.md).)
 
@@ -577,14 +577,14 @@ is [doc2query](https://arxiv.org/abs/1904.08375)'s deterministic cousin, which
 is what decision 15 already does; **no new directory, no new field, no new
 ranking code.**
 
-- **`fux correct "<question>" <doc>`** appends the question as a plain body line
+- **`foxx correct "<question>" <doc>`** appends the question as a plain body line
   and bumps **`corrections: N` in the frontmatter**, which says *the last N body
   lines are human*.
   ⚠ **The marker is in the half that is never indexed and the text is in the
   half that is**, and that split is forced by decision 8: the frontmatter is
   stripped before indexing, so a marker there adds no vocabulary while a marker
   in the body would.
-- **`.fux/eval/corrections.tsv` is the durable record, not the marker.** A
+- **`.foxx/eval/corrections.tsv` is the durable record, not the marker.** A
   regenerating agent rewrites the whole file, frontmatter included, so the
   marker cannot survive on its own. The eval file is committed, sorted, and is
   **the human's own claim rather than a record of use** (L9): a row says *this
@@ -596,7 +596,7 @@ ranking code.**
   about it. Decision 16 is unchanged for model lines.
   🔴 **And every human line is checked whatever its punctuation.**
   `is_question` is a line ending in `?`; a correction files *the words people
-  search with*, which need not be a question — so `fux correct "calder rollback
+  search with*, which need not be a question — so `foxx correct "calder rollback
   procedure" <doc>` **escaped the check entirely** until the human set was
   unioned in. Found by filing one and watching `--check` call the file `ok`
   while the line retrieved nothing.
@@ -614,7 +614,7 @@ ranking code.**
   which is the honest claim for a line a person typed.
 - 🔴 **Every refusal happens before any write.** The first cut decided the eval
   row after writing the enrichment file, so a refused command printed
-  `wrote .fux/enrich/<sha>.md` and *then* `error:` — exiting 1 having already
+  `wrote .foxx/enrich/<sha>.md` and *then* `error:` — exiting 1 having already
   changed the repository. Caught by running the suspended-pin path.
 - **`ctx`'s weight is NOT raised.** A correction bites because `ctx` is already
   indexed and already weighted. Raising it so corrections bite harder is a
@@ -623,7 +623,7 @@ ranking code.**
 
 **19a. `--pin` is the editorial escape hatch, and it is deliberately brittle.**
 
-`fux correct --pin` forces one document to #1 for **one exact question**,
+`foxx correct --pin` forces one document to #1 for **one exact question**,
 matched on the **analyzed** form so capitalisation and plurals do not defeat it.
 Solr's `QueryElevationComponent` is the precedent.
 
@@ -638,13 +638,13 @@ Solr's `QueryElevationComponent` is the precedent.
   describes the answer the reader was shown: a pinned #1 the corpus barely
   supports must still say `weak`.
 - **A pin whose document's content sha has moved is SUSPENDED**, and **a plain
-  re-run of `fux correct` does not release it** — `--reaffirm` does, and it is a
-  person saying *still true*. `fux doctor`'s `correction pins` row names every
+  re-run of `foxx correct` does not release it** — `--reaffirm` does, and it is a
+  person saying *still true*. `foxx doctor`'s `correction pins` row names every
   suspended pin, because a suspended pin is silent at query time and that
   silence is correct in the moment and wrong over months.
 - **The vocabulary effect never suspends.** The question is still the question
   somebody asks, whatever happened to the document.
-- **Both readers apply it.** `fux correct` is Python-only (this reader never
+- **Both readers apply it.** `foxx correct` is Python-only (this reader never
   writes), but the *effect* crosses: `node/src/correct.mjs` reads the same file
   and applies the same rule, or one repository answers two ways.
 
@@ -659,14 +659,14 @@ and `--why` exists to tell them apart.
 **2026-09-21 — `_document_text` reads a `url:` blob through the LINE's decoder**
 (the pipe ruling; [SR-URL-INGEST](0107_url-ingest.md) decision 6a).
 
-Planning for a `url:` document reads `.fux/acquired/` — which is what makes it
+Planning for a `url:` document reads `.foxx/acquired/` — which is what makes it
 possible at all under [L5](0007_LAW-5-offline-by-default.md) — and it now passes
 `urlsrc.declared_decoder(root, loc)` to `_decode_fetched` instead of the blob's
 `content_type`.
 
 **Why it matters to a count and not only to tidiness:** ingest decoded those
 bytes by the line, so a chunk count taken off a differently-decoded copy plans
-enrichment for text the index does not hold — and `fux enrich --check`'s whole
+enrichment for text the index does not hold — and `foxx enrich --check`'s whole
 value is the split between *partial coverage across the corpus* (intended) and
 *partial coverage inside a declared scope* (a defect).
 
@@ -674,13 +674,13 @@ value is the split between *partial coverage across the corpus* (intended) and
 a missing blob already is — never a crash inside a planning command.
 
 ⚠ **This changes nothing about the boundary.** Enrichment still never runs inside
-`fux ingest`, and reading a retained blob is not a fetch.
+`foxx ingest`, and reading a retained blob is not a fetch.
 
 **`corrections.tsv` is read by unpacking** in both planes: four required columns, an optional pin. A short line is still skipped. ([L12](0014_LAW-12-values-live-in-config.md) decision 6a, W-225 stage 5c, 2026-09-28)
 
 **No decision here moved** ([L12](0014_LAW-12-values-live-in-config.md) decision 6a R8, W-225 stage 6, 2026-09-28). A function this record owns or describes lost a boolean or value parameter default; every caller now passes the value the default had, so behaviour is unchanged.
 
-**`fux enrich`'s scopes read the CONFIGURED `[sources] sources_file`** ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 7, 2026-09-28) — never a template path, so a repo whose `fux.toml` names another list is read as it says.
+**`foxx enrich`'s scopes read the CONFIGURED `[sources] sources_file`** ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 7, 2026-09-28) — never a template path, so a repo whose `foxx.toml` names another list is read as it says.
 
 **`enrich --check` paints a `check` bar over the enrichment files it opens** (W-238, 2026-09-29; [SR-CLI](0101_cli-surface.md) decision 17). Its self-retrieval filter ranks one query per question: 105 s for 300 files at `rung-10000`. `plan(progress=)` counts only documents that HAVE a file, and paints only when `self_retrieval_k > 0`, so `--plan` stays silent. `enrich` gained `--progress` / `--no-progress` and `--no-output-config`. The report is byte-identical.
 
@@ -693,7 +693,7 @@ a missing blob already is — never a crash inside a planning command.
 
 **W-236 (2026-10-10; branch `w236-sections`, unmerged) — the Node pin row, made equal to Python's.** `node/src/correct.mjs` builds the row for a pinned document the ranking never returned. It now carries `boosted: false` and `route: null`, as Python's `AskResult` always did. That was a parity gap from before W-236, found by its twin test. The row also carries `section: null` while `[ranking] section_weight > 0` ([SR-SECTIONS](0161_sections.md) decision 6).
 
-**No decision here moved** (W-301, 2026-10-25): `fux correct` refuses a `pkg:` location by name instead of looking it up as `file:pkg:…` — a pinned package's file is not this repository's to correct ([SR-PKG-INDEX](0166_pkg-index.md) decision 11). Node's `correct.mjs` gains only a header note: it runs no `fux correct`.
+**No decision here moved** (W-301, 2026-10-25): `foxx correct` refuses a `pkg:` location by name instead of looking it up as `file:pkg:…` — a pinned package's file is not this repository's to correct ([SR-PKG-INDEX](0166_pkg-index.md) decision 11). Node's `correct.mjs` gains only a header note: it runs no `foxx correct`.
 
 ### Consequences
 
@@ -710,7 +710,7 @@ a missing blob already is — never a crash inside a planning command.
   exemption set is pinned by its own test so the check cannot be quietly
   widened ([SR-AGENT-POLICY](0132_agent-policy.md) decision 2a).
 - ⚠ **Who may *author* an enrichment, when it is being MEASURED, is not this
-  record's rule.** `fux enrich` cannot enforce authorship — **fux never calls a
+  record's rule.** `foxx enrich` cannot enforce authorship — **foxx never calls a
   model, so the author is outside the program** — which makes it a
   **measurement-protocol** rule, living in [SR-RS](0133_predictions.md)
   decisions 11–15. Nothing changes about *generating* enrichment; what changes
@@ -721,8 +721,8 @@ a missing blob already is — never a crash inside a planning command.
 
 ### Alternatives considered
 
-- **An SDK call inside `fux enrich`.** Rejected: it would break L2 and L5, put a
-  key and a bill inside fux, and pin a vendor.
+- **An SDK call inside `foxx enrich`.** Rejected: it would break L2 and L5, put a
+  key and a bill inside foxx, and pin a vendor.
 - **Deriving scope from the filesystem.** Rejected under decision 4.
 - **Auto-pruning orphans.** Rejected under decision 7.
 - **Trusting a malformed enrichment and indexing what is there.** Rejected under
@@ -732,9 +732,9 @@ a missing blob already is — never a crash inside a planning command.
 
 ### Reference (required)
 
-- The deterministic halves — [`src/fux/enrich.py`](../src/fux/enrich.py);
+- The deterministic halves — [`src/foxx/enrich.py`](../src/foxx/enrich.py);
   the generation half —
-  [`src/fux/templates/agents/ENRICH-SKILL.md`](../src/fux/templates/agents/ENRICH-SKILL.md);
+  [`src/foxx/templates/agents/ENRICH-SKILL.md`](../src/foxx/templates/agents/ENRICH-SKILL.md);
   the tests — [`tests/test_enrich.py`](../tests/test_enrich.py).
 - The contract this inherits — SR-ENRICHED; the scope
   grammar — [SR-SOURCES](0116_url-list.md); the field it feeds —
@@ -746,23 +746,23 @@ a missing blob already is — never a crash inside a planning command.
 
 **Reopen this decision if any of these becomes true:**
 
-1. **A network call or a model SDK appears under `src/fux/`.** Decision 1 is the
+1. **A network call or a model SDK appears under `src/foxx/`.** Decision 1 is the
    whole record.
-2. **`fux enrich` grows a `--model` flag.** Decision 2.
-3. **`fux-enrich` ships in an ambient rendering.** Decision 10.
+2. **`foxx enrich` grows a `--model` flag.** Decision 2.
+3. **`foxx-enrich` ships in an ambient rendering.** Decision 10.
 4. **A malformed or sha-mismatched enrichment reaches `terms`.** Decision 9.
 
 **How to check them:**
 
 ```bash
 # 1 — no SDK, no socket, no key
-grep -nE '^(import|from) (anthropic|openai|httpx|requests)' -r src/fux/
+grep -nE '^(import|from) (anthropic|openai|httpx|requests)' -r src/foxx/
 # expect: nothing
-grep -n 'model' src/fux/enrich.py
+grep -n 'model' src/foxx/enrich.py
 # expect: only the frontmatter KEY, never a call
 
 # 3 — the skill ships to skill surfaces only
-grep -n 'ENRICH-SKILL' src/fux/setup.py
+grep -n 'ENRICH-SKILL' src/foxx/setup.py
 # expect: under `.claude/skills/` (and `.kiro/skills/` if decision 10's gap closes)
 
 # 2, 4 — the flag that must not exist, and the two ignore paths
@@ -770,8 +770,8 @@ pytest -q tests/test_enrich.py
 ```
 
 
-**Also reopen decision 19 (`fux correct`) if — ported 2026-09-24 from the archived
-[`fux-correct.compare.md`](../archive/compare/fux-correct.compare.md):**
+**Also reopen decision 19 (`foxx correct`) if — ported 2026-09-24 from the archived
+[`foxx-correct.compare.md`](../archive/compare/fux-correct.compare.md):**
 - **Human lines fail to generalise** — a correction fixes only its own exact
   phrasing. Then the pin is the honest mechanism: human lines stop being indexed
   into `ctx` (there is no per-author weight to turn down), stay as eval rows,
@@ -803,9 +803,9 @@ SR-ENRICHED · [SR-FETCHER](0117_fetcher.md) ·
 
 **Code**
 
-- [`src/fux/enrich.py`](../src/fux/enrich.py)
-- [`src/fux/setup.py`](../src/fux/setup.py)
-- [`src/fux/templates/agents/ENRICH-SKILL.md`](../src/fux/templates/agents/ENRICH-SKILL.md)
+- [`src/foxx/enrich.py`](../src/foxx/enrich.py)
+- [`src/foxx/setup.py`](../src/foxx/setup.py)
+- [`src/foxx/templates/agents/ENRICH-SKILL.md`](../src/foxx/templates/agents/ENRICH-SKILL.md)
 - [`tests/test_enrich.py`](../tests/test_enrich.py)
 
 **Project docs**

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fux Handbook</title>
+<title>Foxx Handbook</title>
 <style>
 /* ================= tokens — light is the base, dark redefines only what changes ================= */
 :root{
@@ -231,7 +231,7 @@ body.present #progress{display:block}
 <!-- ============================ SIDEBAR ============================ -->
 <aside id="sidebar">
   <div class="navhead">
-    <div class="brand">Fux Handbook<span>2.0.0-alpha.2</span></div>
+    <div class="brand">Foxx Handbook<span>2.0.0-alpha.2</span></div>
     <button class="iconbtn" id="navclose" title="Collapse index" aria-label="Collapse index">⟨</button>
   </div>
   <nav id="navlist" aria-label="Contents">
@@ -246,7 +246,7 @@ body.present #progress{display:block}
         </ol>
       </li>
       <li>
-        <button class="navgroup" aria-expanded="true"><span class="caret">▼</span><span class="gnum">01</span>How Fux works</button>
+        <button class="navgroup" aria-expanded="true"><span class="caret">▼</span><span class="gnum">01</span>How Foxx works</button>
         <ol>
           <li><a href="#s-mechanism">The mechanism</a></li>
           <li><a href="#s-ingest">Ingest, five steps</a></li>
@@ -315,18 +315,18 @@ body.present #progress{display:block}
 <div class="wrap">
 
 <!-- ------------------------------ COVER ------------------------------ -->
-<section class="slide" id="s-cover" data-title="Fux Handbook">
+<section class="slide" id="s-cover" data-title="Foxx Handbook">
   <p class="kicker">Handbook · index-and-refer</p>
-  <h1>Fux</h1>
-  <div class="plain"><b>in plain terms</b><span>Fux (pronounced &ldquo;fox&rdquo;) is the index for the playbook of how an AI agent should work. It makes everything you have written down searchable by an agent — without copying it anywhere, running a server, or calling a model.</span></div>
+  <h1>Foxx</h1>
+  <div class="plain"><b>in plain terms</b><span>Foxx (pronounced &ldquo;fox&rdquo;) is the index for the playbook of how an AI agent should work. It makes everything you have written down searchable by an agent — without copying it anywhere, running a server, or calling a model.</span></div>
   <p class="lede">A search index for your written knowledge — decisions, runbooks, specs, wiki
   pages — committed to git as text you can read, diff and review. <strong>Nothing to run, nothing
   to call, and no second copy of your documents.</strong></p>
   <div class="pills">
     <span class="pill">2.0.0-alpha.2 + unreleased</span>
-    <span class="pill">fux.index.v2</span>
+    <span class="pill">foxx.index.v2</span>
     <span class="pill">analyzer v2</span>
-    <span class="pill">fux.runtime.v5</span>
+    <span class="pill">foxx.runtime.v5</span>
     <span class="pill ok">lexical only — the engine never calls a model</span>
   </div>
   <div class="grid">
@@ -348,10 +348,10 @@ body.present #progress{display:block}
 </section>
 
 <!-- ============================ 01 · WORKS ============================ -->
-<section class="slide" id="s-what" data-title="What Fux is">
+<section class="slide" id="s-what" data-title="What Foxx is">
   <p class="kicker">00 · Start here</p>
-  <h2>What Fux is</h2>
-  <div class="plain"><b>in plain terms</b><span>Fux writes a small file into your project recording which of your documents contain which words. To answer a question it uses that file to pick documents, then opens the real documents to get the actual text.</span></div>
+  <h2>What Foxx is</h2>
+  <div class="plain"><b>in plain terms</b><span>Foxx writes a small file into your project recording which of your documents contain which words. To answer a question it uses that file to pick documents, then opens the real documents to get the actual text.</span></div>
   <p class="lede">Rank from a small committed index · fetch content from the systems that own it ·
   verify at answer time.</p>
 
@@ -367,7 +367,7 @@ body.present #progress{display:block}
     <div class="card">
       <h4>The index is committed</h4>
       <ul class="tight">
-        <li><code>.fux/index/</code>, 256 JSONL shards</li>
+        <li><code>.foxx/index/</code>, 256 JSONL shards</li>
         <li>One canonical line per document</li>
         <li>Term <em>hashes</em> and counts — plus the path, and the title in clear when the
           source is a git repo</li>
@@ -377,7 +377,7 @@ body.present #progress{display:block}
       <h4>Answers quote the original</h4>
       <ul class="tight">
         <li>The index says <em>which</em> document</li>
-        <li><code>fux answer</code> re-opens it and quotes today's bytes</li>
+        <li><code>foxx answer</code> re-opens it and quotes today's bytes</li>
         <li><code>ask</code> and <code>find</code> do not — they rank, and say so</li>
       </ul>
     </div>
@@ -391,10 +391,10 @@ body.present #progress{display:block}
 </section>
 
 <!-- ------------------------------- WHY ------------------------------- -->
-<section class="slide" id="s-why" data-title="Why Fux exists">
+<section class="slide" id="s-why" data-title="Why Foxx exists">
   <p class="kicker">00 · Start here</p>
-  <h2>Why Fux exists</h2>
-  <div class="plain"><b>in plain terms</b><span>Most tools answer questions about your documents by building a second, opaque copy of them somewhere else. Fux keeps its notes in your repo as readable text, and re-reads the real document before it quotes one.</span></div>
+  <h2>Why Foxx exists</h2>
+  <div class="plain"><b>in plain terms</b><span>Most tools answer questions about your documents by building a second, opaque copy of them somewhere else. Foxx keeps its notes in your repo as readable text, and re-reads the real document before it quotes one.</span></div>
   <p class="lede">The usual way to make documents searchable for an agent is a vector database.
   <strong>A vector database is an index, and that is not the objection.</strong> The objection is
   what the surrounding stack has to be true for it to work.</p>
@@ -414,7 +414,7 @@ body.present #progress{display:block}
       <ul class="tight">
         <li>An embedding is an array of floats</li>
         <li>A diff over it is unreadable, so a ranking change cannot be argued in a PR</li>
-        <li>Fux's index is JSON text — the change is a changed line</li>
+        <li>Foxx's index is JSON text — the change is a changed line</li>
       </ul>
     </div>
     <div class="card">
@@ -422,7 +422,7 @@ body.present #progress{display:block}
       <ul class="tight">
         <li>Approximate nearest-neighbour search trades exactness for speed by design</li>
         <li>Embedding models are versioned, and float maths varies across builds</li>
-        <li>Fux: same inputs → byte-identical index, on any machine</li>
+        <li>Foxx: same inputs → byte-identical index, on any machine</li>
       </ul>
     </div>
     <div class="card">
@@ -431,7 +431,7 @@ body.present #progress{display:block}
         <li>In practice the chunk text is stored too — the model needs it</li>
         <li>And an embedding is not a one-way hash: published inversion work recovers much of the
           source text from embeddings alone</li>
-        <li>Fux keeps term hashes and counts, and never the prose</li>
+        <li>Foxx keeps term hashes and counts, and never the prose</li>
       </ul>
     </div>
     <div class="card">
@@ -439,7 +439,7 @@ body.present #progress{display:block}
       <ul class="tight">
         <li>A store, a model, usually a key and a per-query bill</li>
         <li>Embedding locally is possible — so this is a <em>default</em>, not a law</li>
-        <li>Fux's runtime is the standard library and nothing else</li>
+        <li>Foxx's runtime is the standard library and nothing else</li>
       </ul>
     </div>
   </div>
@@ -464,16 +464,16 @@ body.present #progress{display:block}
   </div>
 
   <details class="more">
-    <summary>The honest counter-case — where a vector store wins <span class="why">and Fux does not
+    <summary>The honest counter-case — where a vector store wins <span class="why">and Foxx does not
     pretend otherwise</span></summary>
     <div class="body">
       <h3>The honest counter-case</h3>
-      <p>Three places a vector store is the right tool and Fux is not.</p>
+      <p>Three places a vector store is the right tool and Foxx is not.</p>
       <ul class="tight">
         <li><strong>Paraphrase.</strong> A question sharing no words with the document that answers
-          it is exactly what dense retrieval is for. Fux stems and weights fields; it does not
-          understand synonyms. <code>fux enrich</code> exists to let an agent add vocabulary to a
-          document — which is Fux conceding the point and refusing to solve it with a model at
+          it is exactly what dense retrieval is for. Foxx stems and weights fields; it does not
+          understand synonyms. <code>foxx enrich</code> exists to let an agent add vocabulary to a
+          document — which is Foxx conceding the point and refusing to solve it with a model at
           ingest time.</li>
         <li><strong>Scale.</strong> The design point is 10 000 documents. A hundred million
           passages is a different problem and this is the wrong tool for it.</li>
@@ -499,21 +499,21 @@ body.present #progress{display:block}
             documents, and it cannot reproduce them.</td></tr>
         <tr><td><strong>term</strong></td>
             <td>A word after standardisation — lower-cased, stripped to its stem. “Running” and
-            “runs” become one term. Fux stores the <em>hash</em> of it, not the word.</td></tr>
+            “runs” become one term. Foxx stores the <em>hash</em> of it, not the word.</td></tr>
         <tr><td><strong>posting</strong></td>
             <td>One entry saying <em>this term appears in that document, this many times</em>. The
             list of all of them for one term is a posting list — the core of any search index.</td></tr>
         <tr><td><strong>field</strong></td>
-            <td>Which part of a document a word sat in: body, heading, title, path or context. Fux
+            <td>Which part of a document a word sat in: body, heading, title, path or context. Foxx
             weights them differently, so a word in a heading counts for more.</td></tr>
         <tr><td><strong>BM25 / BM25F</strong></td>
             <td>The standard model-free formula for “how well does this document match these
             words”. The <strong>F</strong> means each field gets its own weight.</td></tr>
         <tr><td><strong>embedding / vector</strong></td>
             <td>An array of numbers a model produces from text so that similar text lands nearby.
-            <strong>Fux does not use one</strong> — it is here because the comparison keeps coming up.</td></tr>
+            <strong>Foxx does not use one</strong> — it is here because the comparison keeps coming up.</td></tr>
         <tr><td><strong>chunk / passage</strong></td>
-            <td>A slice of a document small enough to quote. Fux cuts on headings, and only at
+            <td>A slice of a document small enough to quote. Foxx cuts on headings, and only at
             answer time, on freshly fetched bytes.</td></tr>
         <tr><td><strong>shard</strong></td>
             <td>One of the 256 files the index is split across, chosen by document id — so two
@@ -523,22 +523,22 @@ body.present #progress{display:block}
             entirely different sha. It is how “has this changed?” is answered without a diff.</td></tr>
         <tr><td><strong>committed / derived</strong></td>
             <td>Committed = goes into git, is the real thing. Derived = a rebuildable cache, ignored
-            by git, safe to delete. Every file Fux writes is declared as one or the other.</td></tr>
+            by git, safe to delete. Every file Foxx writes is declared as one or the other.</td></tr>
         <tr><td><strong>freshness verdict</strong></td>
-            <td>Fux's answer to “did I actually look at that document just now?” — one of
+            <td>Foxx's answer to “did I actually look at that document just now?” — one of
             <code>current</code>, <code>stale</code>, <code>cached</code>, <code>unverified</code>.</td></tr>
         <tr><td><strong>RAG · MCP</strong></td>
             <td><strong>RAG</strong> — retrieval-augmented generation: find relevant documents, put
-            them in a model's prompt. Fux is the <em>find</em> half and refuses the rest.
+            them in a model's prompt. Foxx is the <em>find</em> half and refuses the rest.
             <strong>MCP</strong> — the protocol a coding agent uses to call a tool;
-            <code>fux mcp</code> serves the index over it.</td></tr>
+            <code>foxx mcp</code> serves the index over it.</td></tr>
       </tbody>
     </table>
   </div>
 
   <div class="note key">
     <strong>The one distinction to carry forward.</strong> An <em>index</em> holds statistics and
-    points at documents. A <em>store</em> holds the documents. Everything Fux does differently
+    points at documents. A <em>store</em> holds the documents. Everything Foxx does differently
     follows from being strictly the first.
   </div>
 </section>
@@ -551,14 +551,14 @@ body.present #progress{display:block}
   <p class="lede">Every slide after this one is detail on one of these five.</p>
 
   <ol class="pts">
-    <li><strong>Ingest.</strong> One committed file — <code>.fux/sources.yaml</code>, paths and URLs, includes
+    <li><strong>Ingest.</strong> One committed file — <code>.foxx/sources.yaml</code>, paths and URLs, includes
       only — says what to read. Each document is
       fetched, decoded, analysed into five fields, written out as statistics, and
       <strong>the content is thrown away</strong>.</li>
-    <li><strong>The committed plane.</strong> <code>.fux/index/</code> — 256 JSONL shards, one
+    <li><strong>The committed plane.</strong> <code>.foxx/index/</code> — 256 JSONL shards, one
       canonical line per document, full postings. Sorted and content-sharded, so git itself diffs
       and merges it line by line.</li>
-    <li><strong>The derived plane.</strong> <code>.fux/runtime/</code> — an accelerator rebuilt from
+    <li><strong>The derived plane.</strong> <code>.foxx/runtime/</code> — an accelerator rebuilt from
       those shards, never committed. Bound by a differential law: its results are
       <strong>byte-identical</strong> to the reference scan's, asserted over thousands of
       comparisons rather than spot-checked.</li>
@@ -584,7 +584,7 @@ body.present #progress{display:block}
 
 <!-- ------------------------- MECHANISM DIAGRAM ------------------------- -->
 <section class="slide" id="s-mechanism" data-title="The mechanism">
-  <p class="kicker">01 · How Fux works</p>
+  <p class="kicker">01 · How Foxx works</p>
   <h2>The mechanism, end to end</h2>
   <div class="plain"><b>in plain terms</b><span>The same five steps as the last slide, drawn once. Blue boxes are files that go into git. Plain boxes are files you can delete and rebuild in seconds.</span></div>
   <ul class="tight">
@@ -598,7 +598,7 @@ body.present #progress{display:block}
     <div class="archbox">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 930" class="arch wide"
            font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img"
-           aria-label="The Fux mechanism: ingest, the committed plane, the derived plane, the query path and the freshness loop">
+           aria-label="The Foxx mechanism: ingest, the committed plane, the derived plane, the query path and the freshness loop">
         <defs>
           <marker id="m-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
             <path d="M 0 1.5 L 8.5 5 L 0 8.5" fill="none" stroke="var(--d-accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
@@ -609,8 +609,8 @@ body.present #progress{display:block}
         </defs>
 
         <rect width="1240" height="930" fill="var(--d-bg)"/>
-        <text x="48" y="44" font-size="21" fill="var(--d-ink)" font-weight="600">Fux — the mechanism</text>
-        <text x="48" y="67" font-size="11.5" fill="var(--d-body)">2.0.0-alpha.2 · fux.index.v2 / analyzer v2 / fux.runtime.v5 · lexical only, no model anywhere</text>
+        <text x="48" y="44" font-size="21" fill="var(--d-ink)" font-weight="600">Foxx — the mechanism</text>
+        <text x="48" y="67" font-size="11.5" fill="var(--d-body)">2.0.0-alpha.2 · foxx.index.v2 / analyzer v2 / foxx.runtime.v5 · lexical only, no model anywhere</text>
 
         <rect x="908" y="30" width="13" height="13" rx="3" fill="var(--d-accent-bg)" stroke="var(--d-accent)" stroke-width="1.6"/>
         <text x="928" y="41" font-size="11" fill="var(--d-body)">committed to git</text>
@@ -620,7 +620,7 @@ body.present #progress{display:block}
         <text x="48" y="104" font-size="10.5" fill="var(--d-band)" font-weight="600" letter-spacing="1.1">INGEST — WALK, FETCH, DECODE, ANALYSE, DISCARD</text>
 
         <rect x="48" y="116" width="208" height="92" rx="10" fill="var(--d-accent-bg)" stroke="var(--d-accent)" stroke-width="1.8"/>
-        <text x="64" y="140" font-size="12.5" fill="var(--d-ink)" font-weight="600">.fux/sources/</text>
+        <text x="64" y="140" font-size="12.5" fill="var(--d-ink)" font-weight="600">.foxx/sources/</text>
         <text x="64" y="160" font-size="11" fill="var(--d-body)">dirs · urls · types</text>
         <text x="64" y="178" font-size="11" fill="var(--d-body)">one entry per line</text>
         <text x="64" y="196" font-size="10.5" fill="var(--d-dim)">sorted — file order cannot leak</text>
@@ -655,7 +655,7 @@ body.present #progress{display:block}
         <line x1="960" y1="162" x2="980" y2="162" stroke="var(--d-accent)" stroke-width="1.8" marker-end="url(#m-acc)"/>
 
         <rect x="48" y="248" width="1144" height="170" rx="12" fill="var(--d-accent-bg)" stroke="var(--d-accent)" stroke-width="2.2"/>
-        <text x="68" y="276" font-size="13" fill="var(--d-ink)" font-weight="700">THE COMMITTED PLANE · .fux/index/{00..ff}.jsonl</text>
+        <text x="68" y="276" font-size="13" fill="var(--d-ink)" font-weight="700">THE COMMITTED PLANE · .foxx/index/{00..ff}.jsonl</text>
         <text x="68" y="296" font-size="11" fill="var(--d-body)">256 shards, doc-major, one canonical JSON line per document, sorted by id · the header pins schema + analyzer</text>
 
         <rect x="68" y="310" width="261" height="76" rx="8" fill="var(--d-panel)" stroke="var(--d-stroke)" stroke-width="1.2"/>
@@ -680,7 +680,7 @@ body.present #progress{display:block}
 
         <text x="68" y="408" font-size="10.5" fill="var(--d-accent)" font-weight="600">no prose · no floats · no clocks · no vectors — the dense lane and its model were deleted 2026-08-25</text>
 
-        <text x="48" y="452" font-size="10.5" fill="var(--d-band)" font-weight="600" letter-spacing="1.1">THE DERIVED PLANE · .fux/runtime/ — gitignored, rebuilt by `fux build` in seconds</text>
+        <text x="48" y="452" font-size="10.5" fill="var(--d-band)" font-weight="600" letter-spacing="1.1">THE DERIVED PLANE · .foxx/runtime/ — gitignored, rebuilt by `foxx build` in seconds</text>
 
         <rect x="48" y="464" width="175" height="86" rx="10" fill="var(--d-panel)" stroke="var(--d-stroke)" stroke-width="1.4"/>
         <text x="63" y="488" font-size="12" fill="var(--d-ink)" font-weight="600">postings</text>
@@ -767,9 +767,9 @@ body.present #progress{display:block}
 
 <!-- ------------------------------ INGEST ------------------------------ -->
 <section class="slide" id="s-ingest" data-title="Ingest, five steps">
-  <p class="kicker">01 · How Fux works</p>
+  <p class="kicker">01 · How Foxx works</p>
   <h2>Ingest — five steps, and the content is thrown away</h2>
-  <div class="plain"><b>in plain terms</b><span>The reading stage. Fux opens each document, turns it into plain Markdown, counts the words, writes the counts down — and then forgets the document.</span></div>
+  <div class="plain"><b>in plain terms</b><span>The reading stage. Foxx opens each document, turns it into plain Markdown, counts the words, writes the counts down — and then forgets the document.</span></div>
 
   <figure>
     <div class="archbox">
@@ -787,7 +787,7 @@ body.present #progress{display:block}
         <rect x="40" y="50" width="192" height="106" rx="10" fill="var(--d-accent-bg)" stroke="var(--d-accent)" stroke-width="1.7"/>
         <text x="56" y="74" font-size="10" fill="var(--d-accent)" font-family="ui-monospace,monospace">01</text>
         <text x="56" y="96" font-size="13" fill="var(--d-ink)" font-weight="600">walk</text>
-        <text x="56" y="118" font-size="10.5" fill="var(--d-body)">.fux/sources/ — three</text>
+        <text x="56" y="118" font-size="10.5" fill="var(--d-body)">.foxx/sources/ — three</text>
         <text x="56" y="134" font-size="10.5" fill="var(--d-body)">committed line files,</text>
         <text x="56" y="149" font-size="10.5" fill="var(--d-dim)">deduped and sorted</text>
 
@@ -796,7 +796,7 @@ body.present #progress{display:block}
         <text x="288" y="96" font-size="13" fill="var(--d-ink)" font-weight="600">fetch</text>
         <text x="288" y="118" font-size="10.5" fill="var(--d-body)">URLs only, through</text>
         <text x="288" y="134" font-size="10.5" fill="var(--d-body)">YOUR fetcher file</text>
-        <text x="288" y="149" font-size="10.5" fill="var(--d-dim)">fux ships no HTTP client</text>
+        <text x="288" y="149" font-size="10.5" fill="var(--d-dim)">foxx ships no HTTP client</text>
 
         <rect x="504" y="50" width="192" height="106" rx="10" fill="var(--d-panel)" stroke="var(--d-stroke)" stroke-width="1.4"/>
         <text x="520" y="74" font-size="10" fill="var(--d-accent)" font-family="ui-monospace,monospace">03</text>
@@ -826,7 +826,7 @@ body.present #progress{display:block}
 
         <rect x="40" y="182" width="1120" height="46" rx="9" fill="var(--d-warn-bg)" stroke="var(--d-warn)" stroke-width="1.5"/>
         <text x="58" y="203" font-size="11.5" fill="var(--d-ink)" font-weight="700">Then the text is GONE.</text>
-        <text x="196" y="203" font-size="11.5" fill="var(--d-body)">Never written to .fux/, never cached, never committed — that is L3.</text>
+        <text x="196" y="203" font-size="11.5" fill="var(--d-body)">Never written to .foxx/, never cached, never committed — that is L3.</text>
         <text x="58" y="221" font-size="11" fill="var(--d-body)">It is why the index can live in a repo cloned by people whose document permissions differ from yours.</text>
       </svg>
     </div>
@@ -843,7 +843,7 @@ body.present #progress{display:block}
 
 <!-- --------------------------- ANALYZER --------------------------- -->
 <section class="slide" id="s-analyzer" data-title="The analyzer and the five fields">
-  <p class="kicker">01 · How Fux works</p>
+  <p class="kicker">01 · How Foxx works</p>
   <h2>The analyzer, and the five weighted fields</h2>
   <div class="plain"><b>in plain terms</b><span>Before counting, every word is cut to a standard form, so “Running” and “runs” count as the same thing. A word in a heading counts for three times as much as the same word in the body.</span></div>
 
@@ -928,7 +928,7 @@ body.present #progress{display:block}
         <text x="640" y="216" font-size="11" fill="var(--d-body)">weight the term frequencies first, saturate the total.</text>
       </svg>
     </div>
-    <figcaption>Weights are tunable in <code>.fux/config/tune.toml</code>; these are the defaults.</figcaption>
+    <figcaption>Weights are tunable in <code>.foxx/config/tune.toml</code>; these are the defaults.</figcaption>
 
   <div class="note warn">
     <strong>"Hashed" is not "anonymous" — be precise about which.</strong> The <em>terms</em> are
@@ -937,20 +937,20 @@ body.present #progress{display:block}
     <code>phrases</code>, <strong>in clear, for every source</strong>. So: a shard never reveals a
     document's <em>prose</em>; it always reveals its <em>name</em>.
     <br><br>
-    <strong>This was a per-source policy until fux 3.x and is not one any more.</strong>
+    <strong>This was a per-source policy until foxx 3.x and is not one any more.</strong>
     <code>meta = hashed</code> was the enforced default for non-git sources (law ex-L5): the record
     carried a single <code>title_h</code>, with the readable title only in a gitignored display
     cache. <strong>W-194 deleted the mechanism and retired ex-L5</strong>, so the ACL-mismatch leak it
     closed — a title alone telling a reader that a document they cannot open exists — is now an
     <strong>accepted exposure</strong>. Keep a value out of the index with
-    <code>.fux/config/pii.toml</code>, or do not index the page. See SR-RECORD and ex-SR-LAW-5.
+    <code>.foxx/config/pii.toml</code>, or do not index the page. See SR-RECORD and ex-SR-LAW-5.
   </div>
   </figure>
 </section>
 
 <!-- ---------------------------- TWO PLANES ---------------------------- -->
 <section class="slide" id="s-planes" data-title="The two planes">
-  <p class="kicker">01 · How Fux works</p>
+  <p class="kicker">01 · How Foxx works</p>
   <h2>Two planes — one holds truth, one holds speed</h2>
   <div class="plain"><b>in plain terms</b><span>Two folders. One goes into git and is the real thing. The other is a speed cache you can delete whenever you like.</span></div>
 
@@ -958,7 +958,7 @@ body.present #progress{display:block}
     <div class="archbox">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 350" class="arch med"
            font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img"
-           aria-label="The committed plane and the derived plane, joined by fux build and separated by the differential law">
+           aria-label="The committed plane and the derived plane, joined by foxx build and separated by the differential law">
         <defs>
           <marker id="p-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
             <path d="M 0 1.5 L 8.5 5 L 0 8.5" fill="none" stroke="var(--d-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -971,7 +971,7 @@ body.present #progress{display:block}
 
         <rect x="40" y="50" width="500" height="192" rx="12" fill="var(--d-accent-bg)" stroke="var(--d-accent)" stroke-width="2.2"/>
         <text x="62" y="80" font-size="10.5" fill="var(--d-accent)" font-weight="700" letter-spacing="1">COMMITTED · IN YOUR REPO</text>
-        <text x="62" y="106" font-size="15" fill="var(--d-ink)" font-weight="700">.fux/index/{00..ff}.jsonl</text>
+        <text x="62" y="106" font-size="15" fill="var(--d-ink)" font-weight="700">.foxx/index/{00..ff}.jsonl</text>
         <text x="62" y="132" font-size="11.5" fill="var(--d-body)">· 256 shards of canonical JSON, one line per document</text>
         <text x="62" y="152" font-size="11.5" fill="var(--d-body)">· diffable, mergeable, reviewable in a pull request</text>
         <text x="62" y="172" font-size="11.5" fill="var(--d-body)">· statistics only — no prose, no floats, no clocks</text>
@@ -980,15 +980,15 @@ body.present #progress{display:block}
 
         <rect x="660" y="50" width="500" height="192" rx="12" fill="var(--d-panel)" stroke="var(--d-stroke)" stroke-width="1.6" stroke-dasharray="6 5"/>
         <text x="682" y="80" font-size="10.5" fill="var(--d-band)" font-weight="700" letter-spacing="1">DERIVED · GITIGNORED</text>
-        <text x="682" y="106" font-size="15" fill="var(--d-ink)" font-weight="700">.fux/runtime/</text>
+        <text x="682" y="106" font-size="15" fill="var(--d-ink)" font-weight="700">.foxx/runtime/</text>
         <text x="682" y="132" font-size="11.5" fill="var(--d-body)">· postings, docs table, graph, caches, dirty list</text>
         <text x="682" y="152" font-size="11.5" fill="var(--d-body)">· mmap'd binary segments, optimised for query speed</text>
-        <text x="682" y="172" font-size="11.5" fill="var(--d-body)">· rebuilt by `fux build` in seconds</text>
+        <text x="682" y="172" font-size="11.5" fill="var(--d-body)">· rebuilt by `foxx build` in seconds</text>
         <text x="682" y="192" font-size="11.5" fill="var(--d-body)">· holds the only wall clock in the engine (the TTL cache)</text>
         <text x="682" y="219" font-size="11.5" fill="var(--d-body)" font-weight="700">Delete it whenever you like.</text>
 
         <path d="M 548 116 L 652 116" fill="none" stroke="var(--d-accent)" stroke-width="2" marker-end="url(#p-a)"/>
-        <text x="600" y="106" font-size="10.5" fill="var(--d-accent)" text-anchor="middle" font-weight="600">fux build</text>
+        <text x="600" y="106" font-size="10.5" fill="var(--d-accent)" text-anchor="middle" font-weight="600">foxx build</text>
         <path d="M 652 176 L 548 176" fill="none" stroke="var(--d-warn)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#p-w)"/>
         <text x="600" y="196" font-size="10.5" fill="var(--d-warn)" text-anchor="middle" font-weight="600">rm -rf</text>
         <text x="600" y="210" font-size="10.5" fill="var(--d-warn)" text-anchor="middle" font-weight="600">costs time</text>
@@ -1004,7 +1004,7 @@ body.present #progress{display:block}
 
 <!-- ------------------------------ VERBS ------------------------------ -->
 <section class="slide" id="s-verbs" data-title="ask · find · answer">
-  <p class="kicker">01 · How Fux works</p>
+  <p class="kicker">01 · How Foxx works</p>
   <h2>Line ranges come from <code>answer</code>, never from <code>ask</code></h2>
   <div class="plain"><b>in plain terms</b><span><code>ask</code> tells you <em>which documents</em>. <code>answer</code> opens a document and tells you <em>which lines</em>. Only <code>answer</code> can give line numbers, because only <code>answer</code> reads the file.</span></div>
   <p class="lede">The single most confusing thing about the surface, so it goes first.</p>
@@ -1068,7 +1068,7 @@ body.present #progress{display:block}
   </figure>
 
   <div class="note warn">
-    If you ran <code>fux ask</code> and expected <code>:L12-L40</code>, nothing is broken — it is the
+    If you ran <code>foxx ask</code> and expected <code>:L12-L40</code>, nothing is broken — it is the
     wrong verb for that question.
   </div>
 
@@ -1082,7 +1082,7 @@ body.present #progress{display:block}
 
 <!-- ---------------------------- CITATION ---------------------------- -->
 <section class="slide" id="s-citation" data-title="What a citation is">
-  <p class="kicker">01 · How Fux works</p>
+  <p class="kicker">01 · How Foxx works</p>
   <h2>What a citation actually is</h2>
   <div class="plain"><b>in plain terms</b><span>A citation here is three things: a file, a line range, and a fingerprint of the exact bytes that were read — so you can prove nothing changed underneath it.</span></div>
   <ul class="tight">
@@ -1094,7 +1094,7 @@ body.present #progress{display:block}
     <div class="archbox">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 270" class="arch med"
            font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img"
-           aria-label="Anatomy of a fux citation: path, line range, sha, freshness verdict">
+           aria-label="Anatomy of a foxx citation: path, line range, sha, freshness verdict">
         <rect width="1200" height="270" fill="var(--d-bg)"/>
         <text x="40" y="34" font-size="10.5" fill="var(--d-band)" font-weight="600" letter-spacing="1.1">ANATOMY OF A CITATION</text>
 
@@ -1140,7 +1140,7 @@ body.present #progress{display:block}
   <details class="more">
     <summary>The captured run, and the JSON an agent should read <span class="why">— verbatim, not illustrated</span></summary>
     <div class="body">
-<pre><code>$ fux answer "why did we choose helix"
+<pre><code>$ foxx answer "why did we choose helix"
 
 # Service mesh
 
@@ -1186,7 +1186,7 @@ application code. The alternative was a library in every service.
       <ul class="tight">
         <li>Text before the first heading is its own passage — a preamble is content, and dropping it
           silently is how the one sentence that answers the question disappears.</li>
-        <li><strong>The passages are transient</strong>: never written to <code>.fux/</code>, never
+        <li><strong>The passages are transient</strong>: never written to <code>.foxx/</code>, never
           cached, never indexed. That is L3.</li>
         <li>It also makes the byte budget honest — chunking runs on fetched bytes, so the assembler
           knows every candidate's real size instead of estimating it. A web-scale system has to guess
@@ -1198,7 +1198,7 @@ application code. The alternative was a library in every service.
 
 <!-- ---------------------------- FRESHNESS ---------------------------- -->
 <section class="slide" id="s-freshness" data-title="Freshness verdicts">
-  <p class="kicker">01 · How Fux works</p>
+  <p class="kicker">01 · How Foxx works</p>
   <h2>Four freshness verdicts</h2>
   <div class="plain"><b>in plain terms</b><span>Four honest answers to one question: <em>did you actually look at the document just now?</em></span></div>
   <p class="lede">The fourth exists precisely so the other three stay honest.</p>
@@ -1247,43 +1247,43 @@ application code. The alternative was a library in every service.
 
 <!-- ------------------------------ USING ------------------------------ -->
 <section class="slide" id="s-using" data-title="Using it">
-  <p class="kicker">01 · How Fux works</p>
+  <p class="kicker">01 · How Foxx works</p>
   <h2>Using it</h2>
   <div class="plain"><b>in plain terms</b><span>The commands, roughly in the order you would type them the first time.</span></div>
 
   <div class="grid">
     <div class="card">
       <h4>Install and set up</h4>
-<pre style="margin:8px 0 0"><code>pip install fux-engine
-fux setup
-fux ingest &amp;&amp; fux build</code></pre>
+<pre style="margin:8px 0 0"><code>pip install foxx
+foxx setup
+foxx ingest &amp;&amp; foxx build</code></pre>
     </div>
     <div class="card">
       <h4>Tell it what to index</h4>
-<pre style="margin:8px 0 0"><code>fux add docs/
-fux add README.md
-fux add https://wiki.corp/page
-fux remove docs/legacy/
-fux ingest</code></pre>
+<pre style="margin:8px 0 0"><code>foxx add docs/
+foxx add README.md
+foxx add https://wiki.corp/page
+foxx remove docs/legacy/
+foxx ingest</code></pre>
     </div>
     <div class="card">
       <h4>Ask</h4>
-<pre style="margin:8px 0 0"><code>fux ask "…" --json
-fux find "…"
-fux answer "…"
-fux doctor</code></pre>
+<pre style="margin:8px 0 0"><code>foxx ask "…" --json
+foxx find "…"
+foxx answer "…"
+foxx doctor</code></pre>
     </div>
   </div>
 
   <ul class="tight">
-    <li><code>fux setup</code> writes <strong>files you own</strong> — <code>fux.toml</code>, the
-      source lists, the fetcher and decoder templates, the agent files. Commit them, edit them; fux
+    <li><code>foxx setup</code> writes <strong>files you own</strong> — <code>foxx.toml</code>, the
+      source lists, the fetcher and decoder templates, the agent files. Commit them, edit them; foxx
       will not overwrite them.</li>
-    <li><code>fux add &lt;URL&gt;</code> both <em>records</em> the URL and <em>fetches</em> it.</li>
-    <li><code>fux ingest</code> is the <strong>one verb</strong> for the first ingest and every
+    <li><code>foxx add &lt;URL&gt;</code> both <em>records</em> the URL and <em>fetches</em> it.</li>
+    <li><code>foxx ingest</code> is the <strong>one verb</strong> for the first ingest and every
       re-ingest, for directories and URLs alike. A bare run fetches the URLs known to be stale;
       <code>--refetch-all</code> fetches every one and <code>--no-fetch</code> opens no socket.</li>
-    <li><code>fux ingest --check</code> is read-only: it reports drift, offline, without fetching.</li>
+    <li><code>foxx ingest --check</code> is read-only: it reports drift, offline, without fetching.</li>
   </ul>
 
   <details class="more">
@@ -1293,16 +1293,16 @@ fux doctor</code></pre>
       <table>
         <thead><tr><th>Command</th><th>Gives you</th><th>Reach for it when</th></tr></thead>
         <tbody>
-          <tr><td><code>fux ask</code></td><td>Ranked results with score, loc, archived, confidence</td>
+          <tr><td><code>foxx ask</code></td><td>Ranked results with score, loc, archived, confidence</td>
             <td>You want candidates and will judge them</td></tr>
-          <tr><td><code>fux find</code></td><td>Bare paths</td><td>You are piping into something else</td></tr>
-          <tr><td><code>fux answer</code></td><td>One cited answer, re-scored on current bytes</td>
+          <tr><td><code>foxx find</code></td><td>Bare paths</td><td>You are piping into something else</td></tr>
+          <tr><td><code>foxx answer</code></td><td>One cited answer, re-scored on current bytes</td>
             <td>You want the answer, with a freshness verdict</td></tr>
-          <tr><td><code>fux explain</code></td><td>Edges into and out of one document</td>
+          <tr><td><code>foxx explain</code></td><td>Edges into and out of one document</td>
             <td>You are asking what something depends on</td></tr>
-          <tr><td><code>fux graph</code></td><td>The neighbourhood around the best answers</td>
+          <tr><td><code>foxx graph</code></td><td>The neighbourhood around the best answers</td>
             <td>You are orienting in unfamiliar territory</td></tr>
-          <tr><td><code>fux path</code></td><td>How two documents connect</td>
+          <tr><td><code>foxx path</code></td><td>How two documents connect</td>
             <td>You suspect a relationship and want the chain</td></tr>
         </tbody>
       </table>
@@ -1315,7 +1315,7 @@ fux doctor</code></pre>
 <section class="slide" id="s-conf-why" data-title="Why confidence exists">
   <p class="kicker">02 · Confidence</p>
   <h2>How much the index believes its own answer</h2>
-  <div class="plain"><b>in plain terms</b><span>Every result carries a note saying how much Fux trusts it — so an agent can tell “this is the answer” from “this is the closest thing I could find.”</span></div>
+  <div class="plain"><b>in plain terms</b><span>Every result carries a note saying how much Foxx trusts it — so an agent can tell “this is the answer” from “this is the closest thing I could find.”</span></div>
 
   <div class="note warn">
     <strong>The problem, in one sentence.</strong> An agent handed a ranked list cannot tell
@@ -1493,7 +1493,7 @@ fux doctor</code></pre>
             band is a derived property, so it re-computes and cannot go stale against it.</td></tr>
           <tr><td><code>missing</code></td><td>Which of your words are nowhere in the corpus</td>
             <td>Reports the <strong>surface</strong> form, never the analyzed one. <em>"<code>mtl</code>
-            is not in this corpus"</em> is worse than silence — a reader cannot tell whether fux
+            is not in this corpus"</em> is worse than silence — a reader cannot tell whether foxx
             misunderstood the question or the corpus is genuinely missing the topic.</td></tr>
         </tbody>
       </table>
@@ -1622,7 +1622,7 @@ confidence: none - nothing in the
       you can re-derive the band, but so you can see it <em>is not comparable</em> across repos that
       tuned differently. See <a href="#s-conf-tune">Tuning the floors</a>.</li>
     <li><strong>On the CLI the block needs <code>--band</code></strong> (or <code>band = true</code>
-      in <code>.fux/config/output.toml</code>); the <code>fux_search</code> MCP result carries it always,
+      in <code>.foxx/config/output.toml</code>); the <code>foxx_search</code> MCP result carries it always,
       because a tool call has no flags to pass. <strong>Absent means "not asked for" — it never means
       "not confident".</strong></li>
     <li><strong>Silent at <code>grounded</code>, on purpose.</strong> A note that fires on every
@@ -1687,7 +1687,7 @@ confidence: none - nothing in the
   <h2>Moving the two floors — and what that costs</h2>
   <div class="plain"><b>in plain terms</b><span>You can move the two cutoffs. Here is what each move costs — including the one whose cost has never been measured.</span></div>
 
-  <p class="lede">Both cutoffs live in <code>.fux/config/tune.toml</code>. Neither can move a score or an
+  <p class="lede">Both cutoffs live in <code>.foxx/config/tune.toml</code>. Neither can move a score or an
     ordering: confidence is computed <em>from</em> the ranking and nothing feeds back.</p>
 
 <pre><code>[confidence]
@@ -1698,7 +1698,7 @@ doc_coverage_floor = 0.0   # 0.0 = the clause is OFF</code></pre>
     <div class="card" style="border-color:var(--warn)">
       <h4 style="color:var(--warn)">⚠ <code>separation_floor</code> — cost unmeasured</h4>
       <ul class="tight">
-        <li><strong>Lowering it does not make answers better.</strong> It makes fux quieter about not
+        <li><strong>Lowering it does not make answers better.</strong> It makes foxx quieter about not
           knowing.</li>
         <li>At <code>0.0</code>, <strong>no answer is ever <code>weak</code> again.</strong></li>
         <li>The default <code>0.10</code> is <strong>provisional and unmeasured</strong> —
@@ -1722,7 +1722,7 @@ doc_coverage_floor = 0.0   # 0.0 = the clause is OFF</code></pre>
     <strong>This reverses a decision, and the reversal has a price.</strong> Until 2026-08-28 the
     separation floor was deliberately <em>not</em> tunable, because a consumer who lowers it until
     their answers read <code>grounded</code> is tuning away the <em>signal</em> rather than the
-    ranking — and <strong>nothing mechanical catches that.</strong> It was opened because fux's
+    ranking — and <strong>nothing mechanical catches that.</strong> It was opened because foxx's
     standing rule on knobs is <em>state the cost, do not clamp</em>: refuse what is broken or
     duplicates a tool, warn about what is merely strong. Neither floor is broken at any legal value.
   </div>
@@ -1734,13 +1734,13 @@ doc_coverage_floor = 0.0   # 0.0 = the clause is OFF</code></pre>
       exposing the knob would have made the band silently mean a different thing in every repo —
       worse than either the lock or the knob.</li>
     <li><strong>Read the floor before comparing two bands</strong> from different repositories.
-      Comparing them without it is a comparison fux told you not to make.</li>
-    <li><code>fux ask --no-tune</code> recomputes the band at the <strong>engine</strong> defaults —
+      Comparing them without it is a comparison foxx told you not to make.</li>
+    <li><code>foxx ask --no-tune</code> recomputes the band at the <strong>engine</strong> defaults —
       the same <em>"is it me or the config?"</em> switch it already was for ranking.</li>
     <li>⚠ <strong>A measured run may never compare two arms with different floors.</strong> That is a
       pre-registered threshold moving inside a comparison, and it is the reopen trigger for this
       decision.</li>
-    <li><code>fux setup</code> is <strong>write-if-missing</strong>, so an existing repo never gains
+    <li><code>foxx setup</code> is <strong>write-if-missing</strong>, so an existing repo never gains
       this table on upgrade. An absent <code>[confidence]</code> means the engine floors — nothing
       breaks; what is lost is discoverability.</li>
   </ul>
@@ -1829,7 +1829,7 @@ uv run pytest -q tests_e2e      # the package as a user: the real CLI via subpro
 
   <ul class="tight">
     <li><strong>Prediction R1</strong> — double-ingest must produce byte-identical shards.</li>
-    <li><code>tests_e2e/test_determinism.py</code> runs the real <code>fux ingest</code> twice in a
+    <li><code>tests_e2e/test_determinism.py</code> runs the real <code>foxx ingest</code> twice in a
       subprocess and compares <strong>SHA-256 per shard</strong>.</li>
     <li>It runs on the CI matrix's <strong>Linux, macOS and Windows</strong> runners — so a green run
       is a genuine cross-platform assertion, not a same-machine self-comparison.</li>
@@ -1890,7 +1890,7 @@ uv run pytest -q tests_e2e      # the package as a user: the real CLI via subpro
         <td>A measured run is filed without its <code>blind</code>/<code>informed</code>
           classification, or a verdict is written as an SR instead of a <code>VERDICT.md</code>.</td></tr>
       <tr><td>Import fences</td>
-        <td>Anything under <code>src/fux/</code> imports a network library. L5 is asserted, not
+        <td>Anything under <code>src/foxx/</code> imports a network library. L5 is asserted, not
           trusted.</td></tr>
       <tr><td><code>test_windows_console_safe.py</code></td>
         <td>A fancy dash reaches a Windows console's default codepage, where <code>print()</code>
@@ -1902,10 +1902,10 @@ uv run pytest -q tests_e2e      # the package as a user: the real CLI via subpro
 
 <section class="slide" id="s-quality" data-title="The quality funnel">
   <p class="kicker">03 · How it is tested</p>
-  <h2>What a fux quality number means</h2>
+  <h2>What a foxx quality number means</h2>
   <div class="plain"><b>in plain terms</b><span>“How good is it?” means nothing until you say what you measured and what a wrong answer costs. Both are written down before any score exists.</span></div>
   <ul class="tight">
-    <li>Fux measured carefully for months and <strong>never wrote down what it was measuring</strong>.</li>
+    <li>Foxx measured carefully for months and <strong>never wrote down what it was measuring</strong>.</li>
     <li>Every number therefore carried an undeclared query distribution and an implicit cost model in
       which <strong>a fabricated citation and an honest decline score identically</strong>.</li>
   </ul>
@@ -1980,7 +1980,7 @@ uv run pytest -q tests_e2e      # the package as a user: the real CLI via subpro
 
   <ul class="tight">
     <li><strong><code>recall@k</code> is the headline</strong> — retrieval bounds the whole system,
-      and it is the half fux fully controls. Compared <strong>at equal byte budget or not at
+      and it is the half foxx fully controls. Compared <strong>at equal byte budget or not at
       all</strong>: recall bought with a larger window is not recall earned.</li>
     <li><strong><code>nDCG</code> and <code>MRR</code> are diagnostics</strong> — a reranker follows
       retrieval, and LLM attention over long context is <em>U-shaped</em>, so a decaying discount
@@ -2010,7 +2010,7 @@ uv run pytest -q tests_e2e      # the package as a user: the real CLI via subpro
         <li><strong>Only the cost ratio is identifiable</strong> — Chow's rule fixes the reject
           threshold at <code>(C_r − C_c)/(C_e − C_c)</code>; absolute costs do not move the boundary.</li>
         <li><strong>The confidence-target form is what makes it arguable</strong> — it converts
-          <em>"what is a stale citation worth?"</em> into <em>"how sure should fux be before it
+          <em>"what is a stale citation worth?"</em> into <em>"how sure should foxx be before it
           cites?"</em></li>
         <li><strong>Publishing a metric makes it a target</strong> (Goodhart) — but an unpublished
           rubric makes the headline unauditable, and for a tool whose pitch is an auditable supply
@@ -2109,14 +2109,14 @@ uv run pytest -q tests_e2e      # the package as a user: the real CLI via subpro
 <section class="slide" id="s-merge" data-title="Merge">
   <p class="kicker">04 · Reference</p>
   <h2>Merge — machine planes should never conflict on adjacency</h2>
-  <div class="plain"><b>in plain terms</b><span>If two people each add documents on different branches, git would call that a conflict. A small program shipped with Fux merges them correctly instead.</span></div>
+  <div class="plain"><b>in plain terms</b><span>If two people each add documents on different branches, git would call that a conflict. A small program shipped with Foxx merges them correctly instead.</span></div>
 
   <ul class="tight">
     <li>A shard is a header line plus <strong>one JSON line per document, sorted by <code>id</code></strong>.</li>
     <li>Two branches that each added documents produce two line sets whose <strong>union is the
       correct answer</strong> — a textual three-way merge cannot see that.</li>
-    <li><code>fux hooks --install</code> wires a custom git merge driver:
-      <code>fux-merge-index %O %A %B</code>.</li>
+    <li><code>foxx hooks --install</code> wires a custom git merge driver:
+      <code>foxx-merge-index %O %A %B</code>.</li>
   </ul>
 
   <figure>
@@ -2196,7 +2196,7 @@ uv run pytest -q tests_e2e      # the package as a user: the real CLI via subpro
       <ul class="tight">
         <li><strong>A merge driver is the piece a user cannot debug when it goes wrong</strong>, so
           its failure mode must be <em>refuse and leave both sides</em>. Its error message names the
-          offending ids and the actual fix: <code>fux ingest</code>, which derives the index from the
+          offending ids and the actual fix: <code>foxx ingest</code>, which derives the index from the
           <em>merged content</em> rather than from either side's copy.</li>
         <li><strong>Why the ancestor check precedes <code>ver</code>.</strong> Relying on
           <code>ver</code> alone means a document whose version was not incremented — a hand repair,
@@ -2210,20 +2210,20 @@ uv run pytest -q tests_e2e      # the package as a user: the real CLI via subpro
 <section class="slide" id="s-boundary" data-title="The boundary">
   <p class="kicker">04 · Reference</p>
   <h2>One boundary, used three times</h2>
-  <div class="plain"><b>in plain terms</b><span>Three jobs Fux refuses to do itself — going on the network, calling a model, and parsing exotic file formats. You write those as small files in your own repo, and Fux calls them.</span></div>
+  <div class="plain"><b>in plain terms</b><span>Three jobs Foxx refuses to do itself — going on the network, calling a model, and parsing exotic file formats. You write those as small files in your own repo, and Foxx calls them.</span></div>
   <ul class="tight">
-    <li>Fux refuses to own <strong>network I/O</strong>, <strong>model calls</strong>, and
+    <li>Foxx refuses to own <strong>network I/O</strong>, <strong>model calls</strong>, and
       <strong>third-party parsing libraries</strong>.</li>
-    <li>Each is a file <em>the consumer</em> writes, committed in their repo, that fux loads by path
+    <li>Each is a file <em>the consumer</em> writes, committed in their repo, that foxx loads by path
       and never rewrites.</li>
-    <li>That is how <code>src/fux/</code> stays stdlib-only (L2) and offline by default (L5).</li>
+    <li>That is how <code>src/foxx/</code> stays stdlib-only (L2) and offline by default (L5).</li>
   </ul>
 
   <figure>
     <div class="archbox">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 440" class="arch med"
            font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img"
-           aria-label="The boundary between fux and the consumer's repo: fux owns the contract, the consumer owns the fetcher and decoder code">
+           aria-label="The boundary between foxx and the consumer's repo: foxx owns the contract, the consumer owns the fetcher and decoder code">
         <defs>
           <marker id="b-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
             <path d="M 0 1.5 L 8.5 5 L 0 8.5" fill="none" stroke="var(--d-accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
@@ -2231,16 +2231,16 @@ uv run pytest -q tests_e2e      # the package as a user: the real CLI via subpro
         </defs>
         <rect width="1120" height="440" fill="var(--d-bg)"/>
 
-        <text x="40" y="38" font-size="19" fill="var(--d-ink)" font-weight="600">fux owns the contract · you own the code</text>
-        <text x="40" y="60" font-size="11.5" fill="var(--d-body)">loaded by path, called by signature, never rewritten by fux</text>
+        <text x="40" y="38" font-size="19" fill="var(--d-ink)" font-weight="600">foxx owns the contract · you own the code</text>
+        <text x="40" y="60" font-size="11.5" fill="var(--d-body)">loaded by path, called by signature, never rewritten by foxx</text>
 
         <line x1="566" y1="82" x2="566" y2="392" stroke="var(--d-accent)" stroke-width="1.6" stroke-dasharray="6 5"/>
 
-        <text x="40" y="100" font-size="10.5" fill="var(--d-band)" font-weight="600" letter-spacing="1">FUX — STDLIB ONLY, NEVER OPENS A SOCKET</text>
+        <text x="40" y="100" font-size="10.5" fill="var(--d-band)" font-weight="600" letter-spacing="1">FOXX — STDLIB ONLY, NEVER OPENS A SOCKET</text>
         <text x="596" y="100" font-size="10.5" fill="var(--d-band)" font-weight="600" letter-spacing="1">YOUR REPO — ANYTHING YOU INSTALLED</text>
 
         <rect x="40" y="112" width="240" height="84" rx="10" fill="var(--d-accent-bg)" stroke="var(--d-accent)" stroke-width="1.7"/>
-        <text x="56" y="136" font-size="12" fill="var(--d-ink)" font-weight="600">.fux/sources.yaml</text>
+        <text x="56" y="136" font-size="12" fill="var(--d-ink)" font-weight="600">.foxx/sources.yaml</text>
         <text x="56" y="156" font-size="10.5" fill="var(--d-body)">one entry per URL, with</text>
         <text x="56" y="172" font-size="10.5" fill="var(--d-body)">fetch, decoder and ttl</text>
         <text x="56" y="189" font-size="10.5" fill="var(--d-dim)">routing is DECLARED, not sniffed</text>
@@ -2256,12 +2256,12 @@ uv run pytest -q tests_e2e      # the package as a user: the real CLI via subpro
               transform="rotate(-90 566 154)">fetch(url) -&gt; (bytes, content_type)</text>
 
         <rect x="596" y="112" width="230" height="84" rx="10" fill="var(--d-ok-bg)" stroke="var(--d-ok)" stroke-width="1.6"/>
-        <text x="612" y="136" font-size="12" fill="var(--d-ink)" font-weight="600">.fux/fetchers/http.py</text>
+        <text x="612" y="136" font-size="12" fill="var(--d-ink)" font-weight="600">.foxx/fetchers/http.py</text>
         <text x="612" y="156" font-size="10.5" fill="var(--d-body)">the shipped default</text>
         <text x="612" y="173" font-size="10.5" fill="var(--d-body)">a plain GET</text>
 
         <rect x="842" y="112" width="238" height="84" rx="10" fill="var(--d-ok-bg)" stroke="var(--d-ok)" stroke-width="1.6"/>
-        <text x="858" y="136" font-size="12" fill="var(--d-ink)" font-weight="600">.fux/fetchers/cdp.py</text>
+        <text x="858" y="136" font-size="12" fill="var(--d-ink)" font-weight="600">.foxx/fetchers/cdp.py</text>
         <text x="858" y="156" font-size="10.5" fill="var(--d-body)">a real browser, for pages</text>
         <text x="858" y="173" font-size="10.5" fill="var(--d-warn)" font-weight="600">declares MAX_PARALLEL = 1</text>
 
@@ -2282,13 +2282,13 @@ uv run pytest -q tests_e2e      # the package as a user: the real CLI via subpro
               transform="rotate(-90 566 278)">decode(raw, rel_path) -&gt; str | None</text>
 
         <rect x="596" y="236" width="484" height="84" rx="10" fill="var(--d-ok-bg)" stroke="var(--d-ok)" stroke-width="1.6"/>
-        <text x="612" y="260" font-size="12" fill="var(--d-ink)" font-weight="600">.fux/decoders/&lt;name&gt;.py</text>
+        <text x="612" y="260" font-size="12" fill="var(--d-ink)" font-weight="600">.foxx/decoders/&lt;name&gt;.py</text>
         <text x="612" y="280" font-size="10.5" fill="var(--d-body)">overrides the built-in of the SAME MODULE NAME — wholesale, not per-extension,</text>
         <text x="612" y="296" font-size="10.5" fill="var(--d-body)">so an override is a replacement rather than a race between two files claiming .html</text>
         <text x="612" y="313" font-size="10.5" fill="var(--d-warn)" font-weight="600">a missing dependency FAILS LOUDLY — a silent skip would split the index across machines</text>
 
         <rect x="40" y="348" width="1040" height="52" rx="9" fill="var(--d-panel)" stroke="var(--d-stroke)" stroke-width="1.3" stroke-dasharray="5 4"/>
-        <text x="58" y="370" font-size="11.5" fill="var(--d-ink)" font-weight="600">Parallelism is DECLARED by the fetcher, never detected by fux:</text>
+        <text x="58" y="370" font-size="11.5" fill="var(--d-ink)" font-weight="600">Parallelism is DECLARED by the fetcher, never detected by foxx:</text>
         <text x="452" y="370" font-size="11.5" fill="var(--d-body)">min(declared, configured), and 1 when absent.</text>
         <text x="58" y="389" font-size="11" fill="var(--d-body)">A decoder returning None means "this needs a model to read it" — an image, a scanned PDF. Not an error: it is the signal the enrichment queue is built on.</text>
       </svg>
@@ -2299,20 +2299,20 @@ uv run pytest -q tests_e2e      # the package as a user: the real CLI via subpro
 <section class="slide" id="s-fetcher" data-title="Fetcher">
   <p class="kicker">04 · Reference</p>
   <h2>Fetcher — the contract</h2>
-  <div class="plain"><b>in plain terms</b><span>The file <em>you</em> write so Fux can read a web page. Fux itself never opens a socket.</span></div>
+  <div class="plain"><b>in plain terms</b><span>The file <em>you</em> write so Foxx can read a web page. Foxx itself never opens a socket.</span></div>
 
-<pre><code># .fux/fetchers/&lt;name&gt;.py
+<pre><code># .foxx/fetchers/&lt;name&gt;.py
 
 def fetch(url: str) -&gt; tuple[bytes, str]:
     """The bytes the server sent, plus the Content-Type it declared.
     May raise — that records the URL as skipped, never a crash."""
 
 # optional
-MAX_PARALLEL = 4                     # how many threads fux may run against you
+MAX_PARALLEL = 4                     # how many threads foxx may run against you
 def connect() -&gt; None: ...           # called once before this fetcher's batch
 def close() -&gt; None: ...             # called once after
 def configure(config: dict) -&gt; None: # [sources.url.config], verbatim
-    ...                              # fux never reads a key inside this table</code></pre>
+    ...                              # foxx never reads a key inside this table</code></pre>
 
   <ul class="tight">
     <li><strong>Routing is declared, never detected.</strong> Nothing escalates from one fetcher to
@@ -2320,22 +2320,22 @@ def configure(config: dict) -&gt; None: # [sources.url.config], verbatim
       human writes <code>fetch=cdp</code> on that line.</li>
     <li><strong><code>fetch=</code> is a name, not a menu.</strong> It resolves to
       <code>&lt;fetchers dir&gt;/&lt;name&gt;.py</code>, so <code>fetch=confluence</code> works the
-      moment you write <code>.fux/fetchers/confluence.py</code> — no engine change, no release.
-      The grammar checks the <em>shape</em> of the name; <code>fux doctor</code>'s
+      moment you write <code>.foxx/fetchers/confluence.py</code> — no engine change, no release.
+      The grammar checks the <em>shape</em> of the name; <code>foxx doctor</code>'s
       <code>fetcher bindings</code> row reports one with no file. Same pattern as
-      <code>.fux/decoders/</code>: fetchers and decoders are one consumer plane.</li>
-    <li><strong>Network only inside two fenced paths</strong> — <code>fux add &lt;URL&gt;</code>
-      (scoped to that one URL) and <code>fux ingest</code>, whose bare form goes out for the URLs
-      known to be stale. <code>fux ingest --no-fetch</code> never imports a fetcher, and it is what
+      <code>.foxx/decoders/</code>: fetchers and decoders are one consumer plane.</li>
+    <li><strong>Network only inside two fenced paths</strong> — <code>foxx add &lt;URL&gt;</code>
+      (scoped to that one URL) and <code>foxx ingest</code>, whose bare form goes out for the URLs
+      known to be stale. <code>foxx ingest --no-fetch</code> never imports a fetcher, and it is what
       the git hooks run.</li>
     <li><strong>The line names a decoder too, and that is the pipe.</strong> A fetcher
       <em>retrieves</em>; it never converts. The same line says
       <code>decoder=&lt;stem&gt;</code> — <code>prose</code> for a page that is already text,
-      otherwise a built-in or a file in <code>.fux/decoders/</code> — and it is
+      otherwise a built-in or a file in <code>.foxx/decoders/</code> — and it is
       <strong>mandatory, with no default</strong>. A file's extension picks its decoder; a URL
       has no trustworthy extension (<code>?download=1</code>, <code>/export</code>,
-      <code>application/octet-stream</code>), so fux used to guess from the
-      <code>Content-Type</code> on <em>every</em> ingest. <code>fux add</code> observes the type
+      <code>application/octet-stream</code>), so foxx used to guess from the
+      <code>Content-Type</code> on <em>every</em> ingest. <code>foxx add</code> observes the type
       <strong>once</strong>, writes the stem, and refuses rather than guessing; ingest then reads
       the line. Where the two disagree about a format with a signature, the magic-byte floor
       refuses the response — which is how a sign-in page served honestly as
@@ -2380,7 +2380,7 @@ def configure(config: dict) -&gt; None: # [sources.url.config], verbatim
   <h2>Decoder — bytes become Markdown, or become a queue item</h2>
   <div class="plain"><b>in plain terms</b><span>The file that turns a PDF, a spreadsheet or a web page into Markdown, so its words can be counted.</span></div>
 
-<pre><code># .fux/decoders/&lt;name&gt;.py    (or a built-in of the same module name)
+<pre><code># .foxx/decoders/&lt;name&gt;.py    (or a built-in of the same module name)
 
 EXTENSIONS = (".html", ".htm")          # required; lowercase, with the dot
 
@@ -2422,10 +2422,10 @@ def decode(path: Path, rel_path: str) -&gt; str | None: ...</code></pre>
         <li><strong>The built-in list is an explicit tuple, not a directory scan.</strong> A directory
           listing is filesystem order, and a plane whose dispatch depends on filesystem order is a
           plane whose committed index depends on it too.</li>
-        <li>Dropping a <code>logdoc.py</code> into <code>.fux/decoders/</code> must not silently start
+        <li>Dropping a <code>logdoc.py</code> into <code>.foxx/decoders/</code> must not silently start
           walking every <code>.log</code> in the repo — what counts as a document is a committed line
-          a human wrote in <code>.fux/config/formats.toml</code>.</li>
-        <li>⚠ <strong>The import fence cannot reach <code>.fux/decoders/</code></strong>. Stated rather
+          a human wrote in <code>.foxx/config/formats.toml</code>.</li>
+        <li>⚠ <strong>The import fence cannot reach <code>.foxx/decoders/</code></strong>. Stated rather
           than papered over: a consumer decoder's offline behaviour is a documented obligation,
           checked by reviewing a committed diff.</li>
       </ul>
@@ -2436,59 +2436,59 @@ def decode(path: Path, rel_path: str) -&gt; str | None: ...</code></pre>
 <section class="slide" id="s-cli-1" data-title="CLI · setup and corpus">
   <p class="kicker">04 · Reference</p>
   <h2>CLI — setup and corpus</h2>
-  <div class="plain"><b>in plain terms</b><span>Commands for setting Fux up and for saying what it should index.</span></div>
+  <div class="plain"><b>in plain terms</b><span>Commands for setting Foxx up and for saying what it should index.</span></div>
   <div class="note key">
-    <strong>Every verb is flat.</strong> <code>fux &lt;verb&gt; &lt;subverb&gt;</code> does not exist
-    and is a standing constraint — <code>fux graph path</code> would have been the first subcommand
-    tree on this surface, so it became <code>fux path</code>.
+    <strong>Every verb is flat.</strong> <code>foxx &lt;verb&gt; &lt;subverb&gt;</code> does not exist
+    and is a standing constraint — <code>foxx graph path</code> would have been the first subcommand
+    tree on this surface, so it became <code>foxx path</code>.
   </div>
 
   <div class="tablewrap">
   <table>
     <thead><tr><th>Command</th><th>Does</th><th>Flags</th></tr></thead>
     <tbody>
-      <tr><td><code>fux setup</code></td>
-        <td>Writes the consumer-owned files into <code>.fux/</code> — write-if-missing.</td>
+      <tr><td><code>foxx setup</code></td>
+        <td>Writes the consumer-owned files into <code>.foxx/</code> — write-if-missing.</td>
         <td><code>--no-agents</code></td></tr>
-      <tr><td><code>fux doctor</code></td>
+      <tr><td><code>foxx doctor</code></td>
         <td>Install health, index health, URL health, and where the background re-index stands.</td>
         <td><code>--json</code></td></tr>
-      <tr><td><code>fux tune</code></td>
-        <td>Prints the tunables file to paste into <code>.fux/config/tune.toml</code>. Reads and writes
+      <tr><td><code>foxx tune</code></td>
+        <td>Prints the tunables file to paste into <code>.foxx/config/tune.toml</code>. Reads and writes
           nothing.</td><td>—</td></tr>
-      <tr><td><code>fux identifiers</code></td>
+      <tr><td><code>foxx identifiers</code></td>
         <td>Proposes identifier families (<code>RF-{n}</code>) from the index; <code>--write</code> records them in
-          <code>.fux/config/identifiers.toml [detected]</code> so <code>RF 118</code>, <code>rf118</code> and <code>RF-118</code> are one term. An index change: <code>fux ingest</code> after.</td>
+          <code>.foxx/config/identifiers.toml [detected]</code> so <code>RF 118</code>, <code>rf118</code> and <code>RF-118</code> are one term. An index change: <code>foxx ingest</code> after.</td>
         <td><code>--write --json</code></td></tr>
-      <tr><td><code>fux worktrees</code></td>
+      <tr><td><code>foxx worktrees</code></td>
           <td>Lists this repository's checkouts on this machine — git's own worktree list, folders you name that hold worktrees, and single paths — one row per real path (symlinks resolved), with the branch and a state: <code>ok</code>, <code>missing</code> or <code>not this repository</code>. <code>add PATH [--dir]</code> and <code>remove PATH</code> edit the register, which is one local file in the git common directory and is never committed. <code>--json</code> for scripts.</td>
           <td><code>add remove --dir --json</code></td></tr>
-      <tr><td><code>fux register</code></td>
-          <td>Prints what the index holds, one line per document, <em>from the index</em>: the rows of <code>.fux/index/REGISTER</code> (<code>loc</code>, <code>sha</code>, <code>decoder</code>, a <code>k=v</code> tail such as <code>archived=true</code>). Read-only; <code>--json</code> for scripts; <code>fux register | diff - .fux/index/REGISTER</code> is the drift check by hand.</td>
+      <tr><td><code>foxx register</code></td>
+          <td>Prints what the index holds, one line per document, <em>from the index</em>: the rows of <code>.foxx/index/REGISTER</code> (<code>loc</code>, <code>sha</code>, <code>decoder</code>, a <code>k=v</code> tail such as <code>archived=true</code>). Read-only; <code>--json</code> for scripts; <code>foxx register | diff - .foxx/index/REGISTER</code> is the drift check by hand.</td>
           <td><code>--json</code></td></tr>
-      <tr><td><code>fux add [entry]</code></td>
+      <tr><td><code>foxx add [entry]</code></td>
         <td>List a directory, a file or a URL — and ingest it. Omit the entry to list everything.</td>
         <td><code>--types --cdp --http --archived --keep --no-keep --no-update --ttl --no-ingest --no-fetch --dry-run</code></td></tr>
-      <tr><td><code>fux remove &lt;entry&gt;</code></td>
+      <tr><td><code>foxx remove &lt;entry&gt;</code></td>
         <td>Delete its line, or exclude it if an ancestor is listed.</td>
         <td><code>--types --no-ingest --dry-run</code></td></tr>
-      <tr><td><code>fux ingest [entry]</code></td>
+      <tr><td><code>foxx ingest [entry]</code></td>
         <td>Walk the configured sources into the committed index — the first time and every time
           after, re-fetching the URLs known to be stale.</td>
         <td><code>--check --json --refetch-all --failed --no-fetch --full --list-skipped --no-accelerator --stop</code></td></tr>
-      <tr><td><code>fux build</code></td>
+      <tr><td><code>foxx build</code></td>
         <td>Rebuild the derived accelerator from the committed index.</td>
         <td>progress flags</td></tr>
-      <tr><td><code>fux inspect</code></td>
+      <tr><td><code>foxx inspect</code></td>
         <td>What the index looks like: boilerplate words, documents nobody can find by their own title, near-duplicates. Read-only; <code>--diff</code> compares two reports.</td>
         <td><code>--json --top --retrieval-sample --probe-sample --all --diff --rebuild-dictionary</code></td></tr>
-      <tr><td><code>fux output</code></td>
-        <td>Prints the output-defaults file to paste into <code>.fux/config/output.toml</code>. Writes nothing.</td>
+      <tr><td><code>foxx output</code></td>
+        <td>Prints the output-defaults file to paste into <code>.foxx/config/output.toml</code>. Writes nothing.</td>
         <td>—</td></tr>
-      <tr><td><code>fux observers init</code></td>
-        <td>Creates <code>.fux/observers/</code> and its README, for your own analytics.</td>
+      <tr><td><code>foxx observers init</code></td>
+        <td>Creates <code>.foxx/observers/</code> and its README, for your own analytics.</td>
         <td>—</td></tr>
-      <tr><td><code>fux pack &lt;outdir&gt;</code></td>
+      <tr><td><code>foxx pack &lt;outdir&gt;</code></td>
         <td>Writes the committed index as a shippable segment, for a package author; another repository pins it and one query searches both. Refuses an index with uncommitted changes.</td>
         <td><code>--content NAME@VERSION --npm --pypi</code></td></tr>
     </tbody>
@@ -2505,42 +2505,42 @@ def decode(path: Path, rel_path: str) -&gt; str | None: ...</code></pre>
   <table>
     <thead><tr><th>Command</th><th>Does</th><th>Flags</th></tr></thead>
     <tbody>
-      <tr><td><code>fux ask &lt;q&gt;</code></td><td>Ranked documents, citations, confidence block.</td>
+      <tr><td><code>foxx ask &lt;q&gt;</code></td><td>Ranked documents, citations, confidence block.</td>
         <td><code>--json --top N --explain --fast|--scan --no-tune</code></td></tr>
-      <tr><td><code>fux find &lt;q&gt;</code></td><td>Ranked locations, one bare path per line.</td>
+      <tr><td><code>foxx find &lt;q&gt;</code></td><td>Ranked locations, one bare path per line.</td>
         <td><code>--json --top N --fast|--scan --no-tune</code></td></tr>
-      <tr><td><code>fux lexical &lt;q&gt;</code></td><td>The words-only baseline: <code>ask</code>'s output shape with no graph tier, for comparison.</td>
+      <tr><td><code>foxx lexical &lt;q&gt;</code></td><td>The words-only baseline: <code>ask</code>'s output shape with no graph tier, for comparison.</td>
         <td>the same flags as <code>ask</code></td></tr>
-      <tr><td><code>fux answer &lt;q&gt;</code></td><td>The single best answer — fetched and re-scored.</td>
+      <tr><td><code>foxx answer &lt;q&gt;</code></td><td>The single best answer — fetched and re-scored.</td>
         <td><code>--json --no-refer --fast|--scan --no-tune</code></td></tr>
-      <tr><td><code>fux verify &lt;receipt&gt;</code></td><td>Re-runs a receipt from <code>fux answer --receipt</code> against this tree: reproduced, drifted or unverifiable.</td>
+      <tr><td><code>foxx verify &lt;receipt&gt;</code></td><td>Re-runs a receipt from <code>foxx answer --receipt</code> against this tree: reproduced, drifted or unverifiable.</td>
         <td><code>--json --rerun</code></td></tr>
-      <tr><td><code>fux correct &lt;q&gt; &lt;doc&gt;</code></td><td>Adds the words people ask with to the document that answers — one human question line. <code>--pin</code> forces it to #1 for that exact question, rarely.</td>
+      <tr><td><code>foxx correct &lt;q&gt; &lt;doc&gt;</code></td><td>Adds the words people ask with to the document that answers — one human question line. <code>--pin</code> forces it to #1 for that exact question, rarely.</td>
         <td><code>--pin --no-pin --reaffirm --list --json</code></td></tr>
-      <tr><td><code>fux explain &lt;doc&gt;</code></td><td>One document's outbound edges and community.</td>
+      <tr><td><code>foxx explain &lt;doc&gt;</code></td><td>One document's outbound edges and community.</td>
         <td><code>--json</code></td></tr>
-      <tr><td><code>fux graph &lt;q&gt;</code></td><td>The neighbourhood around a query's best answers.</td>
+      <tr><td><code>foxx graph &lt;q&gt;</code></td><td>The neighbourhood around a query's best answers.</td>
         <td><code>--json --fast|--scan --no-tune</code></td></tr>
-      <tr><td><code>fux path &lt;a&gt; &lt;b&gt;</code></td><td>How two documents connect, most reliable route first.</td>
+      <tr><td><code>foxx path &lt;a&gt; &lt;b&gt;</code></td><td>How two documents connect, most reliable route first.</td>
         <td><code>--hops N --json --no-tune</code></td></tr>
-      <tr><td><code>fux hooks</code></td><td>Install the git hooks and the index merge driver.</td>
+      <tr><td><code>foxx hooks</code></td><td>Install the git hooks and the index merge driver.</td>
         <td><code>--install --status --uninstall --json</code></td></tr>
-      <tr><td><code>fux daemon [start|stop|status]</code></td>
+      <tr><td><code>foxx daemon [start|stop|status]</code></td>
         <td>Run the URL freshness clock in the background. Positional, because the states are
           mutually exclusive and <code>--start --stop</code> should not parse.</td>
         <td><code>--json</code></td></tr>
-      <tr><td><code>fux enrich</code></td><td>Plan and validate what an agent skill generates.
-        <strong>No <code>--model</code> flag</strong> — fux never calls a model, so there is nothing
+      <tr><td><code>foxx enrich</code></td><td>Plan and validate what an agent skill generates.
+        <strong>No <code>--model</code> flag</strong> — foxx never calls a model, so there is nothing
         to fence.</td><td><code>--plan --check</code></td></tr>
-      <tr><td><code>fux mcp</code></td><td>Serve the index over MCP on stdio, for coding agents.</td>
+      <tr><td><code>foxx mcp</code></td><td>Serve the index over MCP on stdio, for coding agents.</td>
         <td>—</td></tr>
-      <tr><td><code>fux lsp</code></td><td>Serve the index over the Language Server Protocol on stdio,
+      <tr><td><code>foxx lsp</code></td><td>Serve the index over the Language Server Protocol on stdio,
         for editors: symbol search, link hovers, backlinks, archived-link warnings. The VS Code
-        extension (a <code>.vsix</code> on each release) runs it and registers <code>fux mcp</code>.</td>
+        extension (a <code>.vsix</code> on each release) runs it and registers <code>foxx mcp</code>.</td>
         <td><code>--no-output-config</code></td></tr>
-      <tr><td><code>fux serve</code></td><td>A local page on 127.0.0.1 that shows why each document ranked, over the real <code>ask</code>.</td>
+      <tr><td><code>foxx serve</code></td><td>A local page on 127.0.0.1 that shows why each document ranked, over the real <code>ask</code>.</td>
         <td><code>--port N --open</code></td></tr>
-      <tr><td><code>fux llms</code></td><td>Print an llms.txt of the indexed documents — or, with
+      <tr><td><code>foxx llms</code></td><td>Print an llms.txt of the indexed documents — or, with
         <code>--full</code>, an llms-full.txt with each prose document's text. Stdout only.</td>
         <td><code>--in --full --title --summary --base-url</code></td></tr>
     </tbody>
@@ -2555,7 +2555,7 @@ def decode(path: Path, rel_path: str) -&gt; str | None: ...</code></pre>
     <li><strong>Every command, every flag and a usage example</strong> — <a href="commands.md">docs/commands.md</a>, generated from the CLI itself (law L17).</li>
     <li><strong>Exit codes</strong> — <code>0</code> ok · <code>1</code> error · <code>2</code>
       blocking (strict) · <code>130</code> interrupted.</li>
-    <li><strong>Errors</strong> are rendered only at the boundary; one <code>FuxError</code>, no
+    <li><strong>Errors</strong> are rendered only at the boundary; one <code>FoxxError</code>, no
       subclass hierarchy.</li>
   </ul>
 </section>
@@ -2564,10 +2564,10 @@ def decode(path: Path, rel_path: str) -&gt; str | None: ...</code></pre>
 <section class="slide" id="s-agents" data-title="Running it as an agent">
   <p class="kicker">05 · Context</p>
   <h2>Running it as an agent</h2>
-  <div class="plain"><b>in plain terms</b><span>How a coding agent should find and run Fux — and why silently concluding “not installed” is the dangerous failure.</span></div>
+  <div class="plain"><b>in plain terms</b><span>How a coding agent should find and run Foxx — and why silently concluding “not installed” is the dangerous failure.</span></div>
 
   <div class="note warn">
-    <strong>The defect this closes was live and silent.</strong> In any repo whose fux lives in an
+    <strong>The defect this closes was live and silent.</strong> In any repo whose foxx lives in an
     unactivated <code>.venv/</code>, an agent got <code>command not found</code>, concluded <em>not
     installed</em>, and <strong>silently fell back to grep</strong> — while the engine sat there and
     the committed index sat beside it. It did not error. It degraded, and the degradation read
@@ -2588,19 +2588,19 @@ def decode(path: Path, rel_path: str) -&gt; str | None: ...</code></pre>
         <text x="40" y="34" font-size="10.5" fill="var(--d-band)" font-weight="600" letter-spacing="1.1">THE INVOCATION LADDER — PROBE EACH RUNG WITH --version</text>
 
         <rect x="40" y="46" width="680" height="46" rx="9" fill="var(--d-panel)" stroke="var(--d-stroke)" stroke-width="1.4"/>
-        <text x="60" y="74" font-size="13" font-family="ui-monospace,monospace" fill="var(--d-ink)">fux --version</text>
-        <text x="330" y="74" font-size="11" fill="var(--d-body)">a venv is active, or fux is global (pipx, uv tool)</text>
+        <text x="60" y="74" font-size="13" font-family="ui-monospace,monospace" fill="var(--d-ink)">foxx --version</text>
+        <text x="330" y="74" font-size="11" fill="var(--d-body)">a venv is active, or foxx is global (pipx, uv tool)</text>
 
         <rect x="40" y="102" width="680" height="46" rx="9" fill="var(--d-panel)" stroke="var(--d-stroke)" stroke-width="1.4"/>
-        <text x="60" y="130" font-size="13" font-family="ui-monospace,monospace" fill="var(--d-ink)">uv run fux --version</text>
+        <text x="60" y="130" font-size="13" font-family="ui-monospace,monospace" fill="var(--d-ink)">uv run foxx --version</text>
         <text x="330" y="130" font-size="11" fill="var(--d-body)">a uv-managed repo</text>
 
         <rect x="40" y="158" width="680" height="46" rx="9" fill="var(--d-accent-bg)" stroke="var(--d-accent)" stroke-width="1.7"/>
-        <text x="60" y="186" font-size="13" font-family="ui-monospace,monospace" fill="var(--d-ink)">./.venv/bin/fux --version</text>
-        <text x="330" y="186" font-size="11" fill="var(--d-body)">venv present, not active · Windows: .venv\Scripts\fux.exe</text>
+        <text x="60" y="186" font-size="13" font-family="ui-monospace,monospace" fill="var(--d-ink)">./.venv/bin/foxx --version</text>
+        <text x="330" y="186" font-size="11" fill="var(--d-body)">venv present, not active · Windows: .venv\Scripts\foxx.exe</text>
 
         <rect x="40" y="214" width="680" height="46" rx="9" fill="var(--d-panel)" stroke="var(--d-stroke)" stroke-width="1.4"/>
-        <text x="60" y="242" font-size="13" font-family="ui-monospace,monospace" fill="var(--d-ink)">python -m fux --version</text>
+        <text x="60" y="242" font-size="13" font-family="ui-monospace,monospace" fill="var(--d-ink)">python -m foxx --version</text>
         <text x="330" y="242" font-size="11" fill="var(--d-body)">importable, no script installed</text>
 
         <path d="M 90 94 L 90 100" stroke="var(--d-warn)" stroke-width="1.6" marker-end="url(#l-a)"/>
@@ -2626,16 +2626,16 @@ def decode(path: Path, rel_path: str) -&gt; str | None: ...</code></pre>
   </figure>
 
   <details class="more">
-    <summary>Where <code>fux setup</code> writes the agent files <span class="why">— and two Kiro traps</span></summary>
+    <summary>Where <code>foxx setup</code> writes the agent files <span class="why">— and two Kiro traps</span></summary>
     <div class="body">
       <div class="tablewrap">
       <table>
         <thead><tr><th>Vendor</th><th>Files</th></tr></thead>
         <tbody>
-          <tr><td>Claude</td><td><code>.claude/skills/fux-usage/</code> ·
-            <code>fux-archived-results/</code> · <code>fux-enrich/</code> · <code>fux-decoder/</code></td></tr>
-          <tr><td>Kiro</td><td><code>.kiro/skills/fux-usage/</code> ·
-            <code>.kiro/steering/fux-archived-results.md</code></td></tr>
+          <tr><td>Claude</td><td><code>.claude/skills/foxx-usage/</code> ·
+            <code>foxx-archived-results/</code> · <code>foxx-enrich/</code> · <code>foxx-decoder/</code></td></tr>
+          <tr><td>Kiro</td><td><code>.kiro/skills/foxx-usage/</code> ·
+            <code>.kiro/steering/foxx-archived-results.md</code></td></tr>
           <tr><td>Copilot</td><td><code>.github/agents/</code> · <code>.github/instructions/</code></td></tr>
         </tbody>
       </table>
@@ -2649,9 +2649,9 @@ def decode(path: Path, rel_path: str) -&gt; str | None: ...</code></pre>
           guidance ships as a <em>skill</em>.</li>
         <li>⚠ Kiro <strong>custom agents load neither skills nor steering by default</strong>: they
           need explicit <code>skill://</code> / <code>file://</code> entries in
-          <code>resources</code>. Fux cannot write someone's agent config, so the skill says it.</li>
-        <li>Agents can also talk to the index directly — <code>fux mcp</code> serves it over MCP on
-          stdio, and <code>fux_search</code> carries the confidence block.</li>
+          <code>resources</code>. Foxx cannot write someone's agent config, so the skill says it.</li>
+        <li>Agents can also talk to the index directly — <code>foxx mcp</code> serves it over MCP on
+          stdio, and <code>foxx_search</code> carries the confidence block.</li>
       </ul>
     </div>
   </details>
@@ -2674,7 +2674,7 @@ def decode(path: Path, rel_path: str) -&gt; str | None: ...</code></pre>
   <div class="law"><b>L4</b><span><strong>Deterministic — no model in the maintenance path.</strong>
     Same sources produce a byte-identical index. Nothing calls a model to build one.</span></div>
   <div class="law"><b>L5</b><span><strong>Offline by default.</strong> Network access only inside
-    explicit, fenced, opt-in paths — <code>fux add &lt;URL&gt;</code> and <code>fux ingest</code>.</span></div>
+    explicit, fenced, opt-in paths — <code>foxx add &lt;URL&gt;</code> and <code>foxx ingest</code>.</span></div>
   <div class="law"><b>ex-L5</b><span><s><strong>Hashed meta is the default</strong> for non-git
     sources, enforced at write time.</s> <strong>RETIRED in 3.x</strong> — the mechanism was
     deleted and the ACL-mismatch leak it closed is now an accepted exposure. The handle is never
@@ -2682,7 +2682,7 @@ def decode(path: Path, rel_path: str) -&gt; str | None: ...</code></pre>
   <div class="law"><b>L6</b><span><strong>Say "index", not "db".</strong> Load-bearing vocabulary.</span></div>
   <div class="law"><b>L7</b><span><strong>Python ≥ 3.12.</strong></span></div>
   <div class="law"><b>L8</b><span><strong>Node ≥ 22.</strong> The Node read plane's floor, L7's twin.</span></div>
-  <div class="law"><b>L9</b><span><strong>A use record is never committed.</strong> Fux may record
+  <div class="law"><b>L9</b><span><strong>A use record is never committed.</strong> Foxx may record
     what was asked and what was answered — <strong>in plaintext, with no law-level size bound</strong>
     — and may print a per-answer provenance receipt on stdout. Every durable trace of use lives on a
     <em>gitignored path</em> and never reaches a committed byte.</span></div>
@@ -2697,9 +2697,9 @@ def decode(path: Path, rel_path: str) -&gt; str | None: ...</code></pre>
     reverted, then narrowed to commits alone (Arpit, 2026-08-27). Hashing, the size bound, the stdout
     prohibition and a transmission clause were all in earlier drafts and <strong>none survives</strong>
     — if you have read an older copy of this handbook, that is the paragraph it got wrong.
-    <strong>Gitignored is the test, not <code>.fux/</code>:</strong> <code>index/</code>,
+    <strong>Gitignored is the test, not <code>.foxx/</code>:</strong> <code>index/</code>,
     <code>sources/</code>, <code>fetchers/</code>, <code>decoders/</code>, <code>tune.toml</code> and
-    <code>.fuxignore</code> are all committed; <code>.fux/runtime/</code> is the only derived
+    <code>.foxxignore</code> are all committed; <code>.foxx/runtime/</code> is the only derived
     directory under it. SR-LAWS decision 8 carries each pass and what it traded away, including the
     gap the last one leaves open.
   </div>
@@ -2805,14 +2805,14 @@ def decode(path: Path, rel_path: str) -&gt; str | None: ...</code></pre>
     <div class="card">
       <h4>The code</h4>
       <ul class="tight">
-        <li><code>src/fux/</code> — every component owned by a record</li>
+        <li><code>src/foxx/</code> — every component owned by a record</li>
         <li><code>tests/</code> + <code>tests_e2e/</code> — both maintained</li>
         <li><code>archive/</code> — the one archive; never evidence</li>
       </ul>
     </div>
   </div>
 
-  <p class="lede" style="margin-top:24px">Fux 2.0.0-alpha.2 · rank from a small committed index ·
+  <p class="lede" style="margin-top:24px">Foxx 2.0.0-alpha.2 · rank from a small committed index ·
   fetch from the systems that own it · verify at answer time.</p>
 </section>
 
@@ -2846,8 +2846,8 @@ def decode(path: Path, rel_path: str) -&gt; str | None: ...</code></pre>
 
   /* ---------- sidebar ---------- */
   function setNav(open){ body.classList.toggle('nav-collapsed', !open);
-    try{ localStorage.setItem('fux.nav', open?'1':'0'); }catch(e){} }
-  try{ if(localStorage.getItem('fux.nav')==='0') body.classList.add('nav-collapsed'); }catch(e){}
+    try{ localStorage.setItem('foxx.nav', open?'1':'0'); }catch(e){} }
+  try{ if(localStorage.getItem('foxx.nav')==='0') body.classList.add('nav-collapsed'); }catch(e){}
   if(window.matchMedia('(max-width:900px)').matches) body.classList.add('nav-collapsed');
   document.getElementById('navclose').onclick=function(){ setNav(false); };
   document.getElementById('navopen').onclick=function(){ setNav(true); };
@@ -2865,9 +2865,9 @@ def decode(path: Path, rel_path: str) -&gt; str | None: ...</code></pre>
     var cur=root.getAttribute('data-theme');
     var next = !cur ? 'light' : (cur==='light' ? 'dark' : '');
     if(next) root.setAttribute('data-theme',next); else root.removeAttribute('data-theme');
-    try{ localStorage.setItem('fux.theme', next); }catch(e){}
+    try{ localStorage.setItem('foxx.theme', next); }catch(e){}
   }
-  try{ var t=localStorage.getItem('fux.theme'); if(t) root.setAttribute('data-theme',t); }catch(e){}
+  try{ var t=localStorage.getItem('foxx.theme'); if(t) root.setAttribute('data-theme',t); }catch(e){}
   document.getElementById('themebtn').onclick=cycleTheme;
 
   /* ---------- slides ---------- */

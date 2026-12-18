@@ -6,8 +6,8 @@ not fully anticipate.** The threshold, arms and verdict rule were frozen in
 produced a number.
 
 - **Engine:** working tree at `fa3ba30` (origin/main; the uncommitted local
-  diff this session does not touch `src/fux/refer/`).
-- **Corpus:** `fux-lab/graph-acceptance` — the same 66-document corpus
+  diff this session does not touch `src/foxx/refer/`).
+- **Corpus:** `foxx-lab/graph-acceptance` — the same 66-document corpus
   [W-57](../../work/open/W-57-graph-lane-acceptance.md) measured against.
 - **Reproduce:** `tools/refer-budget-sweep/budget_sweep.py out.json`.
 - **Raw:** [`evidence/budget-sweep-results.json`](evidence/budget-sweep-results.json).
@@ -19,7 +19,7 @@ produced a number.
 `delta_pct = 100 * (greedy_value - naive_value) / naive_value`, per budget.
 Negative means GREEDY captured **less** value-mass than NAIVE.
 
-### SINGLE (the condition `fux answer` actually ships)
+### SINGLE (the condition `foxx answer` actually ships)
 
 | budget | greedy value | naive value | delta |
 |---|---|---|---|
@@ -63,8 +63,8 @@ this paragraph would misrepresent the finding.
 ## 3 · Why — this was flagged as a likely finding *in the pre-registration*, §8
 
 **The per-document cap (`PER_DOC_FRACTION = 0.5`) fires even when there is
-exactly one candidate document — which is every real `fux answer` call
-today** (`src/fux/query/refer_answer.py` passes `refer()` a single
+exactly one candidate document — which is every real `foxx answer` call
+today** (`src/foxx/query/refer_answer.py` passes `refer()` a single
 `(doc_id, loc, sha)` tuple). The cap exists to stop one document dominating
 *when several are competing for the same budget*. With one candidate, there
 is no other document to protect against, so the cap simply throws away up to
@@ -85,7 +85,7 @@ application, not the packing algorithm.**
   performs identically to naive truncation whenever it's allowed to use the
   budget it's given.
 - **Finds, not settled:** the per-document cap actively costs value on the
-  exact call shape `fux answer` ships today, at the exact budgets a real
+  exact call shape `foxx answer` ships today, at the exact budgets a real
   answer uses (well under `DEFAULT_BUDGET`'s 8000 bytes — a short/medium
   answer is closer to 500–2000 bytes of cited text).
 - **Not decided here, on purpose:** whether to (a) skip the per-doc cap when

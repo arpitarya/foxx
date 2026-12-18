@@ -24,9 +24,9 @@ from pathlib import Path
 
 import pytest
 
-from fux.inspect import as_dict, diff as diff_mod, facts as facts_mod, inspect_index, render_markdown
-from fux.inspect import xray as xray_mod
-from fux.inspect._scan import read_index_view
+from foxx.inspect import as_dict, diff as diff_mod, facts as facts_mod, inspect_index, render_markdown
+from foxx.inspect import xray as xray_mod
+from foxx.inspect._scan import read_index_view
 from l12_fixtures import inspect_template, write_config
 
 DOCS = {
@@ -49,7 +49,7 @@ DOCS = {
 
 def _ingest(root: Path) -> None:
     subprocess.run(
-        [sys.executable, "-m", "fux.cli", "ingest"],
+        [sys.executable, "-m", "foxx.cli", "ingest"],
         cwd=root, capture_output=True, text=True, check=True,
     )
 
@@ -58,12 +58,12 @@ def _ingest(root: Path) -> None:
 def corpus(tmp_path_factory) -> Path:
     root = tmp_path_factory.mktemp("xray-corpus")
     subprocess.run(["git", "init", "-q"], cwd=root, check=True, capture_output=True)
-    (root / "fux.toml").write_text("[sources]\n", encoding="utf-8")
-    fux = root / ".fux"
-    (fux / "sources").mkdir(parents=True)
-    write_dirs(fux.parent, "docs\nwork\n!work/golden\n")
-    (config_file(fux.parent, "pii")).write_text("", encoding="utf-8")
-    write_config((fux).parent)
+    (root / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
+    foxx = root / ".foxx"
+    (foxx / "sources").mkdir(parents=True)
+    write_dirs(foxx.parent, "docs\nwork\n!work/golden\n")
+    (config_file(foxx.parent, "pii")).write_text("", encoding="utf-8")
+    write_config((foxx).parent)
     for rel, body in DOCS.items():
         path = root / rel
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -160,7 +160,7 @@ def test_the_probe_sample_is_evenly_spaced_and_labelled_an_estimate(corpus) -> N
     assert "ESTIMATE" in render_markdown(sampled)
     view = sampled.view
     probed = sorted(i for i, d in enumerate(view.docs) if d.id in sampled.probes.by_id)
-    from fux.inspect.lenses import _sample_indices
+    from foxx.inspect.lenses import _sample_indices
 
     assert probed == _sample_indices(view.n, 2)
 
@@ -182,7 +182,7 @@ def test_an_unchanged_index_recomputes_no_facts(corpus, report) -> None:
 
 
 def test_a_decoder_bump_recomputes_only_that_decoders_documents(corpus, report, monkeypatch) -> None:
-    from fux.acquire import decoderdigest
+    from foxx.acquire import decoderdigest
 
     real = decoderdigest.binding_digests
 
@@ -199,7 +199,7 @@ def test_a_decoder_bump_recomputes_only_that_decoders_documents(corpus, report, 
 
 
 def test_a_rules_version_bump_recomputes_every_document(corpus, report, monkeypatch) -> None:
-    from fux.ingest import extract
+    from foxx.ingest import extract
 
     monkeypatch.setattr(extract, "RULES_VERSION", extract.RULES_VERSION + 100)
     view = read_index_view(corpus)
@@ -223,10 +223,10 @@ def test_one_documents_xray_names_what_was_ingested_indexed_and_linked(corpus, r
     assert [link["id"] for link in ledger["links"]["in"]] == ["file:docs/runbook.md"]
 
 
-def test_an_unknown_document_is_a_fux_error_not_a_traceback(corpus) -> None:
-    from fux.errors import FuxError
+def test_an_unknown_document_is_a_foxx_error_not_a_traceback(corpus) -> None:
+    from foxx.errors import FoxxError
 
-    with pytest.raises(FuxError):
+    with pytest.raises(FoxxError):
         xray_mod.document(corpus, read_index_view(corpus), "docs/nope.md")
 
 
@@ -256,9 +256,9 @@ def test_diff_of_a_report_against_itself_is_empty(report) -> None:
 
 
 def test_diff_refuses_a_report_that_predates_per_document_rows(tmp_path) -> None:
-    from fux.errors import FuxError
+    from foxx.errors import FoxxError
 
     old = tmp_path / "old.json"
     old.write_text(json.dumps({"corpus": {}}), encoding="utf-8")
-    with pytest.raises(FuxError, match="per-document rows"):
+    with pytest.raises(FoxxError, match="per-document rows"):
         diff_mod.load_report(old)

@@ -33,7 +33,7 @@ at that moment, and nothing was watching. The register's renumbering of
 - `CHANGELOG.md` is a **historical record** of released versions.
 - `records/TEMPLATE.md` links **placeholders** (`000N_<short-name>.md`).
 - Targets **outside the repo** cannot be checked from inside it — `README.md`
-  points at the sibling `fux-playground`, deliberately.
+  points at the sibling `foxx-playground`, deliberately.
 
 ⚠ **The cost, stated rather than discovered:** a genuinely broken link inside an
 exempt file is invisible to this test. That is the price of the append-only and
@@ -51,7 +51,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 _SKIP_DIRS = {
     ".git", ".venv", "venv", "node_modules", "__pycache__",
-    ".pytest_cache", ".mypy_cache", "dist", "build", ".fux", "_to_delete",
+    ".pytest_cache", ".mypy_cache", "dist", "build", ".foxx", "_to_delete",
     # `.claude/worktrees/` holds subagent worktrees: whole second checkouts of
     # this repo, often of an older commit. Walking them checks a stale tree.
     "worktrees",
@@ -74,7 +74,7 @@ _FROZEN_FILES = {
 }
 
 # A link may legitimately point at a sibling repo that is not vendored here.
-_EXTERNAL_OK = {"../fux-playground/", "../fux-lab/"}
+_EXTERNAL_OK = {"../foxx-playground/", "../foxx-lab/"}
 
 _LINK = re.compile(r"(?<=\]\()([^)\s]+?)(?=(?:\s+\"[^\"]*\")?\))")
 

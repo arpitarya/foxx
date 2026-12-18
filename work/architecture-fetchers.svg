@@ -23,20 +23,20 @@
 <rect x="772" y="86" width="10" height="10" rx="2.5" fill="#fff4ec" stroke="#c2410c" stroke-width="1.4"/>
 <text x="790" y="95" font-size="11" fill="#626b78">refusal / skipped</text>
 
-<text x="46" y="136" font-size="11" fill="#9aa3af" font-weight="600" letter-spacing="1.1">1 - WHICH FETCHER RETRIEVES THIS URL  (resolved once, at fux add)</text>
+<text x="46" y="136" font-size="11" fill="#9aa3af" font-weight="600" letter-spacing="1.1">1 - WHICH FETCHER RETRIEVES THIS URL  (resolved once, at foxx add)</text>
 <line x1="46" y1="146" x2="1096" y2="146" stroke="#e4e4e0" stroke-width="1"/>
 <rect x="46" y="156" width="330" height="196" rx="10" fill="#eef3fd" stroke="#3d6df2" stroke-width="1.8"/>
 <text x="66" y="182" font-size="13" fill="#14181f" font-weight="600">The URL line: fetch=&lt;stem&gt; decoder=&lt;stem&gt;</text>
 <text x="66" y="204" font-size="11" fill="#4a5260" font-family="ui-monospace, Menlo, monospace">https://x.sharepoint.com/hr/p.xlsx</text>
 <text x="66" y="220" font-size="11" fill="#4a5260" font-family="ui-monospace, Menlo, monospace">  fetch=cdp decoder=xlsx keep=true ttl=24h</text>
 <text x="66" y="246" font-size="11.5" fill="#4a5260" font-weight="600">BOTH MANDATORY, never empty (W-199 D1, DoD 10).</text>
-<text x="66" y="264" font-size="11.5" fill="#4a5260">Written once by fux add; a line missing either</text>
+<text x="66" y="264" font-size="11.5" fill="#4a5260">Written once by foxx add; a line missing either</text>
 <text x="66" y="280" font-size="11.5" fill="#4a5260">fails to parse. Every line is a pin: a route</text>
 <text x="66" y="296" font-size="11.5" fill="#4a5260">changed later does not move it.</text>
-<text x="66" y="316" font-size="11" fill="#626b78">fux doctor's pinned-fetchers row reports the drift;</text>
+<text x="66" y="316" font-size="11" fill="#626b78">foxx doctor's pinned-fetchers row reports the drift;</text>
 <text x="66" y="332" font-size="11" fill="#626b78">--fetch / --decoder pin either by hand, offline.</text>
 <rect x="406" y="156" width="330" height="196" rx="10" fill="#eef3fd" stroke="#3d6df2" stroke-width="1.8"/>
-<text x="426" y="182" font-size="13" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">fux.toml [sources.url.routes]</text>
+<text x="426" y="182" font-size="13" fill="#14181f" font-weight="600" font-family="ui-monospace, Menlo, monospace">foxx.toml [sources.url.routes]</text>
 <text x="426" y="204" font-size="11" fill="#4a5260" font-family="ui-monospace, Menlo, monospace">"*.sharepoint.com" = "cdp"</text>
 <text x="426" y="220" font-size="11" fill="#4a5260" font-family="ui-monospace, Menlo, monospace">"wiki.acme.in:8443" = "http"</text>
 <text x="426" y="236" font-size="11" fill="#4a5260" font-family="ui-monospace, Menlo, monospace">"re:^docs-\d+\.acme\.in$" = "own"</text>
@@ -44,17 +44,17 @@
 <text x="426" y="278" font-size="11.5" fill="#4a5260">or a re: pattern. Literals rank host:port &gt;</text>
 <text x="426" y="294" font-size="11.5" fill="#4a5260">host &gt; *.host; *.host never matches the apex.</text>
 <text x="426" y="316" font-size="11" fill="#c2410c">A regex never competes: two matches = HARD ERROR.</text>
-<text x="426" y="332" font-size="11" fill="#626b78">fux doctor's fetcher-routes row checks the table.</text>
+<text x="426" y="332" font-size="11" fill="#626b78">foxx doctor's fetcher-routes row checks the table.</text>
 <rect x="766" y="156" width="330" height="196" rx="10" fill="#eef3fd" stroke="#3d6df2" stroke-width="1.8"/>
 <text x="786" y="182" font-size="13" fill="#14181f" font-weight="600">ROUTES claim in the module</text>
-<text x="786" y="204" font-size="11" fill="#4a5260" font-family="ui-monospace, Menlo, monospace">.fux/fetchers/own.py:</text>
+<text x="786" y="204" font-size="11" fill="#4a5260" font-family="ui-monospace, Menlo, monospace">.foxx/fetchers/own.py:</text>
 <text x="786" y="220" font-size="11" fill="#4a5260" font-family="ui-monospace, Menlo, monospace">ROUTES = {"*.atlassian.net": "own"}</text>
 <text x="786" y="246" font-size="11.5" fill="#4a5260">Drop a file in and it works. Read from</text>
 <text x="786" y="262" font-size="11.5" fill="#4a5260" font-weight="600">source with ast, NEVER imported --</text>
 <text x="786" y="278" font-size="11.5" fill="#4a5260">doctor stays offline and a consumer's</text>
 <text x="786" y="294" font-size="11.5" fill="#4a5260">missing dependency cannot break resolve.</text>
 <text x="786" y="316" font-size="11" fill="#626b78">The shipped http.py / cdp.py claim nothing: a</text>
-<text x="786" y="332" font-size="11" fill="#626b78">shipped claim would be fux's opinion about your hosts.</text>
+<text x="786" y="332" font-size="11" fill="#626b78">shipped claim would be foxx's opinion about your hosts.</text>
 <path d="M402,254 L380,254" fill="none" stroke="#3d6df2" stroke-width="1.6" marker-end="url(#a)"/>
 <rect x="374" y="233" width="34" height="16" rx="5" fill="#fcfcfb" stroke="none"/>
 <text x="391" y="245" font-size="10.5" fill="#626b78" text-anchor="middle">wins</text>
@@ -63,8 +63,8 @@
 <text x="751" y="245" font-size="10.5" fill="#626b78" text-anchor="middle">wins</text>
 <rect x="46" y="366" width="1050" height="58" rx="8" fill="#fff4ec" stroke="#c2410c" stroke-width="1.4"/>
 <text x="66" y="389" font-size="11.5" fill="#c2410c" font-weight="600">THERE IS NO DEFAULT LAYER (W-199 D2).</text>
-<text x="336" y="389" font-size="11.5" fill="#4a5260">--fetch not given, no route, no claim  -&gt;  fux add REFUSES, naming the hosts it tried and the fetcher stems on disk.</text>
-<text x="66" y="409" font-size="11" fill="#4a5260">[sources.url] fetcher is gone and the directory is fixed at .fux/fetchers/. Nothing escalates from http to cdp -- a human writes fetch=cdp on the line.</text>
+<text x="336" y="389" font-size="11.5" fill="#4a5260">--fetch not given, no route, no claim  -&gt;  foxx add REFUSES, naming the hosts it tried and the fetcher stems on disk.</text>
+<text x="66" y="409" font-size="11" fill="#4a5260">[sources.url] fetcher is gone and the directory is fixed at .foxx/fetchers/. Nothing escalates from http to cdp -- a human writes fetch=cdp on the line.</text>
 
 <text x="46" y="466" font-size="11" fill="#9aa3af" font-weight="600" letter-spacing="1.1">2 - THE PROTOCOL A FETCHER IMPLEMENTS</text>
 <line x1="46" y1="476" x2="1096" y2="476" stroke="#e4e4e0" stroke-width="1"/>
@@ -84,7 +84,7 @@
 <text x="66" y="642" font-size="11.5" fill="#626b78" font-family="ui-monospace, Menlo, monospace">def is_rate_limited(exc) -&gt; bool</text>
 <text x="380" y="642" font-size="11" fill="#8a93a0" font-family="ui-monospace, Menlo, monospace"># declared, never sniffed</text>
 <text x="66" y="672" font-size="11" fill="#8a93a0">Retrieval only. A fetcher that returned Markdown made the index depend on WHICH fetcher</text>
-<text x="66" y="688" font-size="11" fill="#8a93a0">ran (W-86 P8). Fux never sees a status code: the fetcher speaks HTTP (or CDP); fux does not.</text>
+<text x="66" y="688" font-size="11" fill="#8a93a0">ran (W-86 P8). Foxx never sees a status code: the fetcher speaks HTTP (or CDP); foxx does not.</text>
 <rect x="656" y="486" width="440" height="218" rx="10" fill="#ffffff" stroke="#c9cfd8" stroke-width="1.4"/>
 <text x="676" y="512" font-size="13" fill="#14181f" font-weight="600">What the return value means</text>
 <text x="676" y="536" font-size="11" fill="#4a5260" font-family="ui-monospace, Menlo, monospace">(bytes, type)   -&gt;  refusal rules, then the LINE's decoder</text>
@@ -104,7 +104,7 @@
 <text x="121" y="818" font-size="10.5" fill="#4a5260" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">fetch=cdp decoder=xlsx</text>
 <path d="M196,807 L224,807" fill="none" stroke="#3d6df2" stroke-width="1.6" marker-end="url(#a)"/>
 <rect x="226" y="772" width="150" height="70" rx="8" fill="#eef3fd" stroke="#3d6df2" stroke-width="1.6"/>
-<text x="301" y="800" font-size="11.5" fill="#14181f" text-anchor="middle" font-weight="600">.fux/fetchers/cdp.py</text>
+<text x="301" y="800" font-size="11.5" fill="#14181f" text-anchor="middle" font-weight="600">.foxx/fetchers/cdp.py</text>
 <text x="301" y="818" font-size="10.5" fill="#4a5260" text-anchor="middle">fetch(url)</text>
 <path d="M376,807 L404,807" fill="none" stroke="#3d6df2" stroke-width="1.6" marker-end="url(#a)"/>
 <rect x="406" y="772" width="150" height="70" rx="8" fill="#ffffff" stroke="#c9cfd8" stroke-width="1.4"/>
@@ -113,10 +113,10 @@
 <path d="M556,807 L584,807" fill="none" stroke="#3d6df2" stroke-width="1.6" marker-end="url(#a)"/>
 <rect x="586" y="772" width="150" height="70" rx="8" fill="#eef3fd" stroke="#3d6df2" stroke-width="1.6"/>
 <text x="661" y="800" font-size="11.5" fill="#14181f" text-anchor="middle" font-weight="600">acquired blob</text>
-<text x="661" y="818" font-size="10.5" fill="#4a5260" text-anchor="middle">.fux/acquired/ (keep=true)</text>
+<text x="661" y="818" font-size="10.5" fill="#4a5260" text-anchor="middle">.foxx/acquired/ (keep=true)</text>
 <path d="M736,807 L764,807" fill="none" stroke="#3d6df2" stroke-width="1.6" marker-end="url(#a)"/>
 <rect x="766" y="772" width="150" height="70" rx="8" fill="#eef3fd" stroke="#3d6df2" stroke-width="1.6"/>
-<text x="841" y="800" font-size="11.5" fill="#14181f" text-anchor="middle" font-weight="600">.fux/decoders/xlsx.py</text>
+<text x="841" y="800" font-size="11.5" fill="#14181f" text-anchor="middle" font-weight="600">.foxx/decoders/xlsx.py</text>
 <text x="841" y="818" font-size="10.5" fill="#4a5260" text-anchor="middle">the line's decoder=  *</text>
 <path d="M916,807 L944,807" fill="none" stroke="#3d6df2" stroke-width="1.6" marker-end="url(#a)"/>
 <rect x="946" y="772" width="150" height="70" rx="8" fill="#ffffff" stroke="#c9cfd8" stroke-width="1.4"/>
@@ -126,16 +126,16 @@
 <rect x="226" y="870" width="330" height="104" rx="8" fill="#fff4ec" stroke="#c2410c" stroke-width="1.4"/>
 <text x="246" y="892" font-size="11.5" fill="#c2410c" font-weight="600">refused: a skipped row, nothing retained</text>
 <text x="246" y="910" font-size="11" fill="#4a5260">1. the magic floor, always on, vs the LINE's decoder</text>
-<text x="246" y="926" font-size="11" fill="#4a5260">2. .fux/refusals.toml rules, file order, first match wins</text>
+<text x="246" y="926" font-size="11" fill="#4a5260">2. .foxx/refusals.toml rules, file order, first match wins</text>
 <text x="246" y="944" font-size="11" fill="#626b78">missing file = no rules; malformed = the run stops before</text>
-<text x="246" y="960" font-size="11" fill="#626b78">the first socket opens. Rule hit counts reach fux doctor.</text>
+<text x="246" y="960" font-size="11" fill="#626b78">the first socket opens. Rule hit counts reach foxx doctor.</text>
 <text x="586" y="892" font-size="11" fill="#4a5260">* decoder= is the ONLY thing consulted (DoD 10, shipped 2026-09-21).</text>
-<text x="586" y="908" font-size="11" fill="#4a5260">The Content-Type is observed ONCE, by fux add, to propose the stem;</text>
+<text x="586" y="908" font-size="11" fill="#4a5260">The Content-Type is observed ONCE, by foxx add, to propose the stem;</text>
 <text x="586" y="924" font-size="11" fill="#4a5260">ingest never reads the header. The blob's extension comes from the</text>
-<text x="586" y="940" font-size="11" fill="#4a5260">decoder too, so .fux/acquired/ names files by what they are.</text>
+<text x="586" y="940" font-size="11" fill="#4a5260">decoder too, so .foxx/acquired/ names files by what they are.</text>
 <path d="M1021,842 L1021,956" fill="none" stroke="#3d6df2" stroke-width="1.6" marker-end="url(#a)"/>
 <rect x="586" y="958" width="510" height="72" rx="8" fill="#eef3fd" stroke="#3d6df2" stroke-width="1.6"/>
-<text x="606" y="980" font-size="11.5" fill="#14181f" font-weight="600">.fux/index/REGISTER  (W-199 D4) -- committed beside the index it describes</text>
+<text x="606" y="980" font-size="11.5" fill="#14181f" font-weight="600">.foxx/index/REGISTER  (W-199 D4) -- committed beside the index it describes</text>
 <text x="606" y="998" font-size="10.5" fill="#4a5260" font-family="ui-monospace, Menlo, monospace">loc . kind . sha . decoder . fetcher</text>
 <text x="606" y="1012" font-size="10" fill="#8a93a0">one sorted line per indexed document; no clock, no run id (L4); paths and hashes, never content (L3).</text>
 <text x="606" y="1024" font-size="10" fill="#8a93a0">The ruled fifth column, outcome, is a fact about a run -- kind (file / url) replaced it (SR-INGEST d22).</text>
@@ -143,10 +143,10 @@
 <text x="46" y="1070" font-size="11" fill="#9aa3af" font-weight="600" letter-spacing="1.1">4 - THE SAME PAIR AT ANSWER TIME  (the refer plane)</text>
 <line x1="46" y1="1080" x2="1096" y2="1080" stroke="#e4e4e0" stroke-width="1"/>
 <rect x="46" y="1092" width="1050" height="92" rx="8" fill="#eaf7f0" stroke="#1d8a5e" stroke-width="1.6"/>
-<text x="66" y="1114" font-size="11.5" fill="#14181f" font-weight="600">fux answer cites a URL -&gt; the SAME pinned fetcher re-fetches it, the SAME declared decoder re-decodes it, a fresh sha is compared.</text>
+<text x="66" y="1114" font-size="11.5" fill="#14181f" font-weight="600">foxx answer cites a URL -&gt; the SAME pinned fetcher re-fetches it, the SAME declared decoder re-decodes it, a fresh sha is compared.</text>
 <text x="66" y="1132" font-size="11" fill="#4a5260">Fetchers are loaded per URL from the line's fetch= (one connect per module); the decoder is declared_decoder(), read off the same committed line ingest read.</text>
-<text x="66" y="1150" font-size="11" fill="#4a5260">Verdicts: current . stale . cached (within ttl=) . as-ingested (source unreachable; the retained bytes in .fux/acquired/ still match) . unverified.</text>
-<text x="66" y="1168" font-size="11" fill="#1d8a5e">[sources.url] fetch_at_answer = false opens no socket at answer time and answers from .fux/acquired/. This is why the pair lives on the line, not in a fetcher.</text>
+<text x="66" y="1150" font-size="11" fill="#4a5260">Verdicts: current . stale . cached (within ttl=) . as-ingested (source unreachable; the retained bytes in .foxx/acquired/ still match) . unverified.</text>
+<text x="66" y="1168" font-size="11" fill="#1d8a5e">[sources.url] fetch_at_answer = false opens no socket at answer time and answers from .foxx/acquired/. This is why the pair lives on the line, not in a fetcher.</text>
 
 <text x="46" y="1224" font-size="11" fill="#9aa3af" font-weight="600" letter-spacing="1.1">THE TWO ASYMMETRIES THAT MATTER</text>
 <line x1="46" y1="1234" x2="1096" y2="1234" stroke="#e4e4e0" stroke-width="1"/>
@@ -155,9 +155,9 @@
 <text x="46" y="1280" font-size="11.5" fill="#4a5260" font-weight="600">A link found inside a decoded page is an EDGE, never a fetch.</text>
 <text x="500" y="1280" font-size="11.5" fill="#4a5260">edges.py: a ref edge if its target is already in the index; otherwise nothing. The corpus is the list.</text>
 <text x="46" y="1302" font-size="10.5" fill="#8a93a0">Following links at ingest would make the index depend on a crawl frontier (L4), reach beyond the fenced list (L5) and index pages nobody declared (L3).</text>
-<text x="46" y="1318" font-size="10.5" fill="#8a93a0">cdp.py ships extract_links() and nothing in fux calls it: a crawl, if you want one, is the fetcher's to write, because the decoder plane may not open a socket.</text>
+<text x="46" y="1318" font-size="10.5" fill="#8a93a0">cdp.py ships extract_links() and nothing in foxx calls it: a crawl, if you want one, is the fetcher's to write, because the decoder plane may not open a socket.</text>
 <line x1="46" y1="1330" x2="1096" y2="1330" stroke="#e4e4e0" stroke-width="1"/>
-<text x="46" y="1344" font-size="10.5" fill="#8a93a0">Drawn from the code, 2026-10-05. src/fux/acquire/urlsrc.py, routes.py, register.py, refusals.py, edges.py, src/fux/templates/http.py.txt, cdp.py.txt, refusals.toml.txt,</text>
-<text x="46" y="1358" font-size="10.5" fill="#8a93a0">src/fux/acquire/source.py, src/fux/query/refer_answer.py. SR-FETCHER (0117) - SR-HTTP-FETCHER (0119) - SR-CDP-FETCHER (0118) - SR-URL-LIST (0116) - SR-CONFIG (0113) - SR-REFUSAL (0146) -</text>
+<text x="46" y="1344" font-size="10.5" fill="#8a93a0">Drawn from the code, 2026-10-05. src/foxx/acquire/urlsrc.py, routes.py, register.py, refusals.py, edges.py, src/foxx/templates/http.py.txt, cdp.py.txt, refusals.toml.txt,</text>
+<text x="46" y="1358" font-size="10.5" fill="#8a93a0">src/foxx/acquire/source.py, src/foxx/query/refer_answer.py. SR-FETCHER (0117) - SR-HTTP-FETCHER (0119) - SR-CDP-FETCHER (0118) - SR-URL-LIST (0116) - SR-CONFIG (0113) - SR-REFUSAL (0146) -</text>
 <text x="46" y="1372" font-size="10.5" fill="#8a93a0">SR-ACQUIRED (0145) - SR-URL-FRESHNESS (0147) - SR-REFER-PLANE (0127). Decoders: architecture-decoders.svg. The model-vs-built comparison: architecture-fetchers-compare.svg.</text>
 </svg>

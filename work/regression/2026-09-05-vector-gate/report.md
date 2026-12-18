@@ -28,14 +28,14 @@ generalisation estimate**, and no delta is claimed against any other run.
 
 ## 🔴 The corpus problem — why no verdict may be filed
 
-`fux-playground` is empty in two independent ways, and **neither is
+`foxx-playground` is empty in two independent ways, and **neither is
 recoverable**:
 
-1. **Its committed index is `_format: fux.index.v1`.** This engine writes `v2`
+1. **Its committed index is `_format: foxx.index.v1`.** This engine writes `v2`
    and refuses to read v1 outright — *"there is no in-place migration"*. So the
    committed bytes cannot be graded at all; a re-ingest is mandatory.
 2. **Its ten enrichment files were never committed.**
-   `git log -- .fux/enrich` in that repo returns nothing. The corpus
+   `git log -- .foxx/enrich` in that repo returns nothing. The corpus
    [`2026-08-28-first-recall`](../2026-08-28-first-recall/report.md) measured is
    gone from the working tree and absent from the history.
 
@@ -58,9 +58,9 @@ the failure the pre-registration discipline exists to prevent.
 
 Model **`BAAI/bge-small-en-v1.5`** (the Node arms load `Xenova/bge-small-en-v1.5`,
 its ONNX conversion — transformers.js needs ONNX weights). 384 dimensions,
-10 documents → **75 chunks** by `fux.refer._chunk.chunk`, 50 queries.
+10 documents → **75 chunks** by `foxx.refer._chunk.chunk`, 50 queries.
 int8 per vector at `127/max|x|`, max-sim per document, RRF `k = 60` against
-`fux ask --json`'s ranks, graded on **rank**.
+`foxx ask --json`'s ranks, graded on **rank**.
 
 ## Result 1 — retrieval: neither correctly-configured arm nets anything, and neither reaches 0 broken
 
@@ -115,8 +115,8 @@ Three things fall out, and the second is the finding:
 ## Reproduce
 
 See [`tools/vector-gate/README.md`](../../../tools/vector-gate/README.md). The
-corpus is a copy of `fux-playground` with `docs` restored to
-`.fux/sources/dirs` and re-ingested; **the playground itself was not modified.**
+corpus is a copy of `foxx-playground` with `docs` restored to
+`.foxx/sources/dirs` and re-ingested; **the playground itself was not modified.**
 
 ## Evidence
 

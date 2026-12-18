@@ -1,8 +1,8 @@
-"""`fux register [--json]` as a user runs it — the real CLI via subprocess.
+"""`foxx register [--json]` as a user runs it — the real CLI via subprocess.
 
 SR-INGEST decision 22d (W-279): the verb prints the committed register's rows
 FROM the index, so on a current index its text output is the file's bytes and
-`--json` is one object per document. `fux doctor`'s `register` row names its
+`--json` is one object per document. `foxx doctor`'s `register` row names its
 three states — missing, old format, drift.
 
 ⚠ **Named `test_register_verb.py`** for the reason `test_inspect_verb.py` gives:
@@ -20,37 +20,37 @@ from pathlib import Path
 from l12_fixtures import write_config
 
 
-def _fux(root: Path, *argv: str) -> subprocess.CompletedProcess:
+def _foxx(root: Path, *argv: str) -> subprocess.CompletedProcess:
     return subprocess.run(
-        [sys.executable, "-m", "fux.cli", *argv],
+        [sys.executable, "-m", "foxx.cli", *argv],
         capture_output=True, text=True, encoding="utf-8", cwd=root,
     )
 
 
 def _repo(tmp_path: Path) -> Path:
     (tmp_path / ".git").mkdir()
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
-    fux = tmp_path / ".fux"
-    (fux / "sources").mkdir(parents=True)
-    write_dirs(fux.parent, "docs\nold archived=true\n")
-    (config_file(fux.parent, "pii")).write_text("", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
+    foxx = tmp_path / ".foxx"
+    (foxx / "sources").mkdir(parents=True)
+    write_dirs(foxx.parent, "docs\nold archived=true\n")
+    (config_file(foxx.parent, "pii")).write_text("", encoding="utf-8")
     write_config(tmp_path)
     (tmp_path / "docs").mkdir()
     (tmp_path / "docs" / "rota.md").write_text("# Rota\n\nthe rota hands over Monday\n", encoding="utf-8")
     (tmp_path / "old").mkdir()
     (tmp_path / "old" / "cold.md").write_text("# Cold store\n\nretired in March\n", encoding="utf-8")
-    ingest = _fux(tmp_path, "ingest", "--no-accelerator", "--no-progress")
+    ingest = _foxx(tmp_path, "ingest", "--no-accelerator", "--no-progress")
     assert ingest.returncode == 0, ingest.stderr
     return tmp_path
 
 
 def test_register_prints_the_file_bytes_on_a_current_index(tmp_path):
     root = _repo(tmp_path)
-    out = _fux(root, "register")
+    out = _foxx(root, "register")
     assert out.returncode == 0, out.stderr
-    assert out.stdout == (root / ".fux" / "index" / "REGISTER").read_text(encoding="utf-8")
+    assert out.stdout == (root / ".foxx" / "index" / "REGISTER").read_text(encoding="utf-8")
     lines = out.stdout.splitlines()
-    assert lines[0].startswith("# fux.register.v2\trules=")
+    assert lines[0].startswith("# foxx.register.v2\trules=")
     assert lines[1] == "# loc\tsha\tdecoder\t[k=v ...]"
     assert lines[2].startswith("docs/rota.md\t") and lines[2].endswith("\tprose")
     assert lines[3].startswith("old/cold.md\t") and lines[3].endswith("\tprose\tarchived=true")
@@ -58,7 +58,7 @@ def test_register_prints_the_file_bytes_on_a_current_index(tmp_path):
 
 def test_register_json_is_one_object_per_document(tmp_path):
     root = _repo(tmp_path)
-    out = _fux(root, "register", "--json")
+    out = _foxx(root, "register", "--json")
     assert out.returncode == 0, out.stderr
     rows = [json.loads(line) for line in out.stdout.splitlines()]
     assert [r["loc"] for r in rows] == ["docs/rota.md", "old/cold.md"]
@@ -69,19 +69,19 @@ def test_register_json_is_one_object_per_document(tmp_path):
 
 def test_register_writes_nothing(tmp_path):
     root = _repo(tmp_path)
-    index = root / ".fux" / "index"
+    index = root / ".foxx" / "index"
     before = {p.name: p.read_bytes() for p in index.iterdir()}
-    assert _fux(root, "register").returncode == 0
-    assert _fux(root, "register", "--json").returncode == 0
+    assert _foxx(root, "register").returncode == 0
+    assert _foxx(root, "register", "--json").returncode == 0
     assert {p.name: p.read_bytes() for p in index.iterdir()} == before
 
 
 def test_doctor_names_the_three_register_states(tmp_path):
     root = _repo(tmp_path)
-    path = root / ".fux" / "index" / "REGISTER"
+    path = root / ".foxx" / "index" / "REGISTER"
 
     def row() -> dict:
-        out = _fux(root, "doctor", "--json", "--no-progress")
+        out = _foxx(root, "doctor", "--json", "--no-progress")
         return next(c for c in json.loads(out.stdout)["checks"] if c["name"] == "register")
 
     assert row()["ok"] is True
@@ -100,6 +100,6 @@ def test_doctor_names_the_three_register_states(tmp_path):
     assert drift["ok"] is False and "docs/gone.md" in drift["detail"] and "docs/rota.md" in drift["detail"]
 
     # The next ingest rewrites it, and then the verb and the file agree again.
-    assert _fux(root, "ingest", "--no-accelerator", "--no-progress").returncode == 0
+    assert _foxx(root, "ingest", "--no-accelerator", "--no-progress").returncode == 0
     assert row()["ok"] is True
-    assert _fux(root, "register").stdout == path.read_text(encoding="utf-8")
+    assert _foxx(root, "register").stdout == path.read_text(encoding="utf-8")

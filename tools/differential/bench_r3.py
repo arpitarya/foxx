@@ -20,7 +20,7 @@ scan and both accelerator modes side by side, so the speedup is attributable
 rather than asserted.
 
 Usage:
-    python tools/differential/bench_r3.py --root ~/my_programs/fux-lab/2026-08-12-m2-r3
+    python tools/differential/bench_r3.py --root ~/my_programs/foxx-lab/2026-08-12-m2-r3
 """
 
 from __future__ import annotations
@@ -36,9 +36,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # the harness's own modules
 
-from fux.derive import accel  # noqa: E402
-from fux.derive import format as fmt  # noqa: E402
-from fux.query import scan  # noqa: E402
+from foxx.derive import accel  # noqa: E402
+from foxx.derive import format as fmt  # noqa: E402
+from foxx.query import scan  # noqa: E402
 
 #: The pre-registered bar. Do not edit this constant to make a run pass.
 R3_BUDGET_MS = 150.0

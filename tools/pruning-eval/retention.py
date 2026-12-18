@@ -58,7 +58,7 @@ def main() -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--corpus", nargs="+", default=["acme", "orbit", "synth"],
                     choices=corpora.CORPORA)
-    ap.add_argument("--work", type=Path, default=Path.home() / ".cache" / "fux-pruning-eval")
+    ap.add_argument("--work", type=Path, default=Path.home() / ".cache" / "foxx-pruning-eval")
     ap.add_argument("--synth-docs", type=int, default=100_000)
     ap.add_argument("--k", nargs="+", type=int, default=[128, 64])
     ap.add_argument("--out", type=Path, default=None)

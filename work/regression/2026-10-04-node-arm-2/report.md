@@ -1,7 +1,7 @@
 ---
 type: Report
 name: node-arm-2
-description: "W-252 — the Node differential arm on fux-lab rung-01000 and rung-10000, re-ingested to index v7 in throwaway copies, run under the frozen PRE-REG-NODE-3. 0 discordant of 801 on all four passes, graph digests identical, Node-built plane equal to Python-built on every file Node writes. Parity, not quality; informed."
+description: "W-252 — the Node differential arm on foxx-lab rung-01000 and rung-10000, re-ingested to index v7 in throwaway copies, run under the frozen PRE-REG-NODE-3. 0 discordant of 801 on all four passes, graph digests identical, Node-built plane equal to Python-built on every file Node writes. Parity, not quality; informed."
 run: 2026-10-04-node-arm-2
 item: W-252
 classification: informed
@@ -32,13 +32,13 @@ is parity, and a transcription error shared by both would pass.
 
 | | |
 |---|---|
-| engine | fux `9e2aa57f73ba17a02f94f291c047bed52d96c438` (the freeze commit; `src/`, `node/`, `tools/differential/` clean against it) |
-| lab | `fux-lab` `ed46bfefbe18bc35139ed2a909a2d4382fc15cbd`; rung heads `b73348d56edf5c0e16aa6f344ad629ba1dd00c37` (01000), `cac5699ce2a48c8ded32a8f5e5df83234d87021e` (10000); each with only `?? fux.toml` |
+| engine | foxx `9e2aa57f73ba17a02f94f291c047bed52d96c438` (the freeze commit; `src/`, `node/`, `tools/differential/` clean against it) |
+| lab | `foxx-lab` `ed46bfefbe18bc35139ed2a909a2d4382fc15cbd`; rung heads `b73348d56edf5c0e16aa6f344ad629ba1dd00c37` (01000), `cac5699ce2a48c8ded32a8f5e5df83234d87021e` (10000); each with only `?? foxx.toml` |
 | lab rungs vs manifest, before the copy | `rungs.verify` returned `[]` for both |
-| copies | `cp -R` into the session scratchpad, `fux doctor --fix`, `fux ingest --full`, `fux build` by this engine (v5 to v7); documents verified against `rung-NNNNN.sha256`: 0 missing, 0 drifted, both rungs |
-| nothing in `fux-lab` was modified, re-ingested, rebuilt or deleted | |
+| copies | `cp -R` into the session scratchpad, `foxx doctor --fix`, `foxx ingest --full`, `foxx build` by this engine (v5 to v7); documents verified against `rung-NNNNN.sha256`: 0 missing, 0 drifted, both rungs |
+| nothing in `foxx-lab` was modified, re-ingested, rebuilt or deleted | |
 | machine | macOS arm64, Python 3.14.3, Node v24.13.0, one OS, nobody else running anything heavy |
-| W-242 tier | Tier 2: Node reads a Python-built plane for the arm jobs; a second copy had `.fux/runtime/` removed and was rebuilt by `node fux.mjs build` |
+| W-242 tier | Tier 2: Node reads a Python-built plane for the arm jobs; a second copy had `.foxx/runtime/` removed and was rebuilt by `node foxx.mjs build` |
 
 Commands were §5 of the pre-registration, run from one script
 ([`evidence/run.log`](evidence/run.log) is its output, with the scratchpad path
@@ -72,7 +72,7 @@ Python's runtime directory holds 602 files; 6 exist only on the Python side:
 `decoder-digests.json`, `extract-config-digest`, `ingest-log.jsonl`,
 `last-cited.json`, `pii-counts.json`, `pii-digest`. These are **ingest-side**
 files, and they are absent from the Node copy because the procedure ran
-`rm -rf .fux/runtime` before the Node build. Node's build does not write them
+`rm -rf .foxx/runtime` before the Node build. Node's build does not write them
 and was never meant to. See ANALYSIS.md for why this is reported rather than
 smoothed.
 

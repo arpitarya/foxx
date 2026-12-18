@@ -19,7 +19,7 @@ from importlib import resources
 
 import pytest
 
-from fux.derive import format as fmt
+from foxx.derive import format as fmt
 from l12_fixtures import write_config
 
 SCHEMA_NAME = "runtime.schema.json"
@@ -27,7 +27,7 @@ SCHEMA_NAME = "runtime.schema.json"
 
 @pytest.fixture(scope="module")
 def schema() -> dict:
-    return json.loads((resources.files("fux.schemas") / SCHEMA_NAME).read_text("utf-8"))
+    return json.loads((resources.files("foxx.schemas") / SCHEMA_NAME).read_text("utf-8"))
 
 
 # -- the schema and the code agree -------------------------------------------
@@ -60,10 +60,10 @@ def test_the_docs_table_field_set_matches(schema):
 
 
 def test_the_stats_field_set_matches_a_real_stats_file(schema, tmp_path):
-    """Built, not hand-written: the assertion is against what `fux build`
+    """Built, not hand-written: the assertion is against what `foxx build`
     actually emits."""
-    from fux.derive import build
-    from fux.store import term_hash, write_index
+    from foxx.derive import build
+    from foxx.store import term_hash, write_index
 
     write_index(
         tmp_path,

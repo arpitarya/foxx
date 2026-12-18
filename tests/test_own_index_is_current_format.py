@@ -8,14 +8,14 @@ not, and nothing said so*:
   it, and the WORKLOG records that *"the committed index had to move and nobody
   had said so"*. Sixty shards were re-ingested by hand, after the fact.
 - **2026-09-21** — `meta = "hashed"` was deleted, `SCHEMA_ID` stepped
-  **v3 → v4**, and the repo's own `.fux/index/` stayed at v3 through 47
+  **v3 → v4**, and the repo's own `.foxx/index/` stayed at v3 through 47
   commits. 🔴 **Both suites were green the whole time.** What went red was
-  `node-arm`, on a `fux build` — a workflow nobody runs locally — and only on
+  `node-arm`, on a `foxx build` — a workflow nobody runs locally — and only on
   the push that finally reached CI.
 - **2026-09-22** — 🔴 **the same class, past the gate built for it.** W-205 part
   2 family (a) stepped `ANALYZER_VERSION` **v2 → v3**; `SCHEMA_ID` stayed v4,
   correctly, because no property appeared. This file checked `_format` **and
-  nothing else**, so it stayed green while `fux ask` on this repository answered
+  nothing else**, so it stayed green while `foxx ask` on this repository answered
   *"written by analyzer 'v2', this reader is 'v3'"*. **A gate built against one
   field of a header is a gate against one bug.**
 
@@ -42,15 +42,15 @@ from pathlib import Path
 
 import pytest
 
-from fux.store.format import HEADER
+from foxx.store.format import HEADER
 
 ROOT = Path(__file__).resolve().parents[1]
-HEADER_SHARD = ROOT / ".fux" / "index" / "00.jsonl"
+HEADER_SHARD = ROOT / ".foxx" / "index" / "00.jsonl"
 
 FIX = (
     "The engine moved and this repository's own index did not — run "
-    "`fux ingest --full` then `fux build`, and commit `.fux/index/`. "
-    "Do NOT delete `.fux/index/` by hand: `url:` records are the one thing "
+    "`foxx ingest --full` then `foxx build`, and commit `.foxx/index/`. "
+    "Do NOT delete `.foxx/index/` by hand: `url:` records are the one thing "
     "in it that no re-extraction can rebuild."
 )
 
@@ -71,6 +71,6 @@ def test_the_committed_index_declares_what_this_engine_writes(field):
     """
     found = _committed_header().get(field)
     assert found == HEADER[field], (
-        f".fux/index/ declares {field}={found!r} and this engine writes "
+        f".foxx/index/ declares {field}={found!r} and this engine writes "
         f"{HEADER[field]!r}. " + FIX
     )

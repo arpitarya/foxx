@@ -52,7 +52,7 @@ story into a rejected one.
 |---|---|---|
 | 1 | **Nothing in the engine.** `SEPARATION_FLOOR` stays `0.10`; no test edited; no default moved | the pre-registration's outcome 2. `0.00` was in the grid and did not clear either, so *"turn it off"* has no more support than *"lower it"* |
 | 2 | **W-214 to Arpit** — the band's *premise* is now measured and unsupported on this corpus | reversing W-176 gate 1 (*"`weak` IS a refusal"*) is **his ruling**, 2026-09-14. A measurement is not a licence to undo one |
-| 3 | **A judged arm on the assumption Result 2 rests on** — does the proxy under-detect correctness *equally* on both sides of the gate? | if fux paraphrases more on high-separation queries, the cancellation fails and Result 2 weakens. **This is the one way the finding breaks**, so it is the first thing to check |
+| 3 | **A judged arm on the assumption Result 2 rests on** — does the proxy under-detect correctness *equally* on both sides of the gate? | if foxx paraphrases more on high-separation queries, the cancellation fails and Result 2 weakens. **This is the one way the finding breaks**, so it is the first thing to check |
 | 4 | **`doc_coverage_floor` is the untested sibling** — it ships at `0.0`, the clause OFF, and was held there | it is the clause the decoy control bought (SR-CONFIDENCE decision 12), it measures *does the top document cover the question*, and that is **much closer to correctness than separation is**. It was never in this grid and this run says nothing about it |
 
 ```console
@@ -74,7 +74,7 @@ lead as a finding.
   style, and this run cannot separate *set-1 is easier* from *the proxy matches
   Codex's evidence quotes more often*. **Unresolved, and it is a reason not to
   pool the sets for anything.**
-- **Whether the finding holds for `fux ask` consumers rather than `fux answer`
+- **Whether the finding holds for `foxx ask` consumers rather than `foxx answer`
   ones.** The proxy is computed on `answer`'s text. A consumer that reads the
   ranked list and never calls `answer` experiences the band differently, and
   nothing here measures that.

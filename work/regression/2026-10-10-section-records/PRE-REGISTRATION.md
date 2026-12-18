@@ -31,7 +31,7 @@ this bar adds nothing to it.
 
 | fork | ruled | what it means here |
 |---|---|---|
-| unit | **U2**: `doc#s<k>` records in the committed index | a new plane `.fux/index/sections/`, a `_format` bump, `fux ingest --full` on the copy |
+| unit | **U2**: `doc#s<k>` records in the committed index | a new plane `.foxx/index/sections/`, a `_format` bump, `foxx ingest --full` on the copy |
 | blend | **B2**: `S(d) = (S_doc(d) + λ · max_k S_sec(d#s_k)) · w(d)` | `λ = [ranking] section_weight`, default **`0.0`**, which never opens the plane |
 | endpoint | **E1**: `hit@1` on the `step10_section` pool, `section@1` beside it | below |
 
@@ -74,12 +74,12 @@ change goes to the record first, before any arm runs.
 |---|---|
 | section rule | d2: heading depth via `_chunk._sections`; a bodiless section folds forward into a strictly deeper one; 0 or 1 section → sectionless; **no tunable** |
 | record | d3: `{"id": "<doc id>#s<k>", "flen", "terms"}`, `body` and `heading` slots only; the document gains `nsec` |
-| plane | d1 and d4: `.fux/index/sections/<shard_for(parent)>.jsonl` |
+| plane | d1 and d4: `.foxx/index/sections/<shard_for(parent)>.jsonl` |
 | score | d5: the same `score_record`, document `df` and `n`, a section `avg_wlen`; a sectionless document is its own single section; ties to the lowest `k` |
 | output | d6: one result per document; a `section` key on each hit **only when `λ ≠ 0`** |
 | off | d7: at `0.0` neither reader opens the plane |
-| format | d8: `_format` → `fux.index.v8`; `extract_rules` bumps |
-| `fux lexical` | never applies it ([SR-CLI](../../../records/0101_cli-surface.md) decision 12) |
+| format | d8: `_format` → `foxx.index.v8`; `extract_rules` bumps |
+| `foxx lexical` | never applies it ([SR-CLI](../../../records/0101_cli-surface.md) decision 12) |
 
 **Held for every arm:** the engine, the index root, the copy's `tune.toml` apart
 from `section_weight`, the corpus and the questions. The tune is whatever the
@@ -97,10 +97,10 @@ so the arms measure step 10 on top of every step that shipped.
   so `λ = 1.0` gives the two units equal standing, the natural top. The lower
   three follow step 9's spacing. **No value is added after a number exists.**
 - 🔴 **Every arm runs on a COPY**, never the rung (corpora are kept, never
-  scratch). Source: `fux-lab/corpora/golden/rung-01000` at **`e776146f`**
+  scratch). Source: `foxx-lab/corpora/golden/rung-01000` at **`e776146f`**
   (`work/golden/ladder/rung-01000.index`). The copy is `cp -a` to
-  `fux-lab/arms/runs/sw-base/rung-01000`. On it: `fux doctor --fix` (every key it
-  writes is recorded), then **`fux ingest --full`** with the build engine. Each
+  `foxx-lab/arms/runs/sw-base/rung-01000`. On it: `foxx doctor --fix` (every key it
+  writes is recorded), then **`foxx ingest --full`** with the build engine. Each
   arm is a `cp -a` of that base, with only the `section_weight` line changed;
   `diff -r` must show nothing else.
 - Every arm resolves all 90 questions against **one** index root at **one**
@@ -115,7 +115,7 @@ so the arms measure step 10 on top of every step that shipped.
 |---|---|
 | question set | **`set-5-claude`**, 90 questions, `work/golden/questions/set-5-claude.jsonl`, sha256 at §Freeze |
 | corpus | gen-4 **`rung-01000`** at `e776146f`, copied and re-ingested as above |
-| harness | `tools/quality-controls/golden_run.py --sets 5-claude --arm sw-<λ> --engine-commit <build> --fux <pinned>`: `ask --json --band --why --top 10` + `answer --json` |
+| harness | `tools/quality-controls/golden_run.py --sets 5-claude --arm sw-<λ> --engine-commit <build> --foxx <pinned>`: `ask --json --band --why --top 10` + `answer --json` |
 | scoring | `tools/golden-score/score.py`, **started by Arpit from his own shell** ([L11](../../../records/0013_LAW-11-sealed-answer-key.md)); no agent invokes it |
 | decider | [`evidence/decide.py`](evidence/decide.py), frozen by hash at §Freeze |
 
@@ -129,14 +129,14 @@ except `ask_ms` and `answer_ms`.** One difference stops the run as a build
 defect. This is a check on the build, not an arm.
 
 **G1 — the size bar at `rung-10000`** (W-251 #9, post-hoc-informed). A copy of
-`fux-lab/corpora/golden/rung-10000` at `99fe0b4`, ingested `--full` by the
+`foxx-lab/corpora/golden/rung-10000` at `99fe0b4`, ingested `--full` by the
 build engine:
 
 | | bar |
 |---|---|
 | section plane bytes ÷ document plane bytes | **≤ 2.0** |
-| total committed `.fux/index/` | **≤ 55 000 000 B** |
-| largest committed file under `.fux/index/` | **≤ 1 048 576 B** |
+| total committed `.foxx/index/` | **≤ 55 000 000 B** |
+| largest committed file under `.foxx/index/` | **≤ 1 048 576 B** |
 | totality misses (d3) and `nsec` disagreements (d9) | **0** |
 
 A failure stops the item and puts U3 to Arpit, as the handoff says. It is
@@ -203,7 +203,7 @@ the fraction of hits whose index `section` differs between arms. Headroom per
 
 The first clearing value ships as the `[ranking] section_weight` default, and
 the branch merges with SR-SECTIONS' Consequences list in the same change:
-SR-TUNE, SR-RECORD's schema, SR-API's `section` key, SR-DOTFUX, `.gitattributes`,
+SR-TUNE, SR-RECORD's schema, SR-API's `section` key, SR-DOTFOXX, `.gitattributes`,
 the merge driver's parent rule, both readers, the build invariant, the record's
 `owns`, and a **Breaking** CHANGELOG line (every consumer re-ingests).
 

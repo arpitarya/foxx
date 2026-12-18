@@ -19,7 +19,7 @@ frozen and is run by a hand that did not capture
 shell:
 
 ```bash
-cd ~/my_programs/fux/work/regression/2026-10-19-w287-table-columns/evidence
+cd ~/my_programs/foxx/work/regression/2026-10-19-w287-table-columns/evidence
 python3 decide.py --questions ../questions.jsonl --captures captures \
     --g0 g0.json --latency latency.json > decision.json
 ```
@@ -63,11 +63,11 @@ claim, not a measured pool, and the decider's number is the one that counts.
 
 | | |
 |---|---|
-| corpus | `evidence/corpus.py`, seed 287 — 25 documents, regenerated twice byte-identical; built at `~/my_programs/fux-lab/w287-tables/base/repo` (kept) |
+| corpus | `evidence/corpus.py`, seed 287 — 25 documents, regenerated twice byte-identical; built at `~/my_programs/foxx-lab/w287-tables/base/repo` (kept) |
 | questions | 102 — F1 40 · F2 12 · F3 16 · F4 15 · P 19; slice 83 — `questions.jsonl` at the run root (a question set is not evidence rows, SR-RS d21b) |
 | arms | `tc-0.0` (baseline), `tc-1.0` (decided), `tc-1.0-noB3`, `-noB4`, `-noB5`, `-B2` (reported) |
 | per arm | each question's `answer --json --band` passages (up to 10: document, ordinal, locator, table, row, cells, `columns_matched`, text, score), the band, and `ask --top 10` — `evidence/captures/<arm>.jsonl` |
-| engine | `src/fux/` digest `d942320c…` (re-frozen after STOP 1, and again for the one-table-module refactor — the pre-registration's two notes) |
+| engine | `src/foxx/` digest `d942320c…` (re-frozen after STOP 1, and again for the one-table-module refactor — the pre-registration's two notes) |
 
 ## Gates — run by the capturing hand, as the pre-registration says
 
@@ -102,10 +102,10 @@ file. Read by the decider; not interpreted here.
 
 | # | capture | where |
 |---|---|---|
-| 1 | the engine | `src/fux/` digest in the pre-registration's STOP 1 note; `captures/meta.json` names the import path and version |
+| 1 | the engine | `src/foxx/` digest in the pre-registration's STOP 1 note; `captures/meta.json` names the import path and version |
 | 2 | the corpus | `corpus.py` + `corpus-sha256.txt` in the lab env (hashed in the freeze) |
 | 3 | the questions | `evidence/questions.jsonl` (hashed) |
-| 4 | the config | each arm's `.fux/tune.toml` differs from the base in `table_column_weight` alone (`capture.py::_set_weight`) |
+| 4 | the config | each arm's `.foxx/tune.toml` differs from the base in `table_column_weight` alone (`capture.py::_set_weight`) |
 | 5 | per-query rows | `captures/<arm>.jsonl`; the decider writes `per_query` (SR-RS 19a) |
 | 6 | the surface | above |
 | 7 | the instrument | `capture.py`, `g0.py`, `latency.py`, `decide.py`, all hashed before any arm |

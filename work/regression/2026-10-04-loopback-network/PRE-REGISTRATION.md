@@ -32,7 +32,7 @@ loopback shows the mechanism is wired, not that a real host behaves.
 
 Everything runs on `127.0.0.1` in a temporary repository
 (`tools/quality-controls/loopback_network.py`, stdlib `http.server`, the shipped
-`.fux/fetchers/http.py`, the real `fux` verbs as subprocesses of this tree).
+`.foxx/fetchers/http.py`, the real `foxx` verbs as subprocesses of this tree).
 No real host is contacted; the lab and the playground are not touched
 ([L9](../../../records/0011_LAW-9-use-record.md), SR-WORK-OPEN-QUEUE rule 53).
 Loopback proves the **mechanism is connected end to end** - the fetcher's flag,
@@ -44,14 +44,14 @@ about real corpora and **are not ruled by this run**.
 ## 2 - B-102 loopback: a 429 on loopback
 
 **Claims under test** ([SR-FETCHER](../../../records/0117_fetcher.md) decision
-13, W-82 ruling 12; `src/fux/ingest/urlsrc.py`): the fetcher *declares* a
-rate-limit refusal through `is_rate_limited`; fux retries a bounded number of
+13, W-82 ruling 12; `src/foxx/ingest/urlsrc.py`): the fetcher *declares* a
+rate-limit refusal through `is_rate_limited`; foxx retries a bounded number of
 times with doubling backoff, counts refusals **by host**, reports and persists
-them for `fux doctor`, and never lowers `max_parallel`.
+them for `foxx doctor`, and never lowers `max_parallel`.
 
 **Setup.** Four URLs on one loopback port, `--http --decoder prose --keep
---ttl 0`, listed with `fux add --no-fetch` (no request is made by the adds),
-then one networked `fux ingest`:
+--ttl 0`, listed with `foxx add --no-fetch` (no request is made by the adds),
+then one networked `foxx ingest`:
 
 | path | server behaviour |
 |---|---|
@@ -59,7 +59,7 @@ then one networked `fux ingest`:
 | `always` | `429` on every request |
 | `ok` | `200` (control) |
 
-`RETRIES` and `BACKOFF` are **read from `src/fux/constants.toml [fetch]`**
+`RETRIES` and `BACKOFF` are **read from `src/foxx/constants.toml [fetch]`**
 (`rate_limit_retries`, `rate_limit_backoff_s`), not restated; at freeze they
 are 3 and 1.0 s. The scenario's own shape (2 refusals, the four paths, a 1.5 s
 timing slack) is fixed in the script and may not change after a number exists.
@@ -69,10 +69,10 @@ timing slack) is fixed in the script and may not change after a number exists.
 | id | what must be observed |
 |---|---|
 | R1 | server-side request counts: each `flaky-*` path **3** (= refusals + 1); `always` **RETRIES + 1 = 4**; `ok` **1** |
-| R2 | `fux ingest` exits **0** (a refused URL does not fail the run - per-URL isolation); `flaky-1`, `flaky-2` and `ok` are **in the committed index**; `always` is **not** |
+| R2 | `foxx ingest` exits **0** (a refused URL does not fail the run - per-URL isolation); `flaky-1`, `flaky-2` and `ok` are **in the committed index**; `always` is **not** |
 | R3 | the doubling backoff, measured on the **server's own timestamps**: for each path the gap before retry *i* lies in `[BACKOFF x 2^i, BACKOFF x 2^i + 1.5 s]` (1 s, 2 s for a `flaky-*`; 1, 2, 4 s for `always`) and the number of gaps is exactly the number of retries |
-| R4 | `.fux/runtime/url-state.json` `rate_limited["127.0.0.1:<port>"]` equals **2 + 2 + 4 = 8** - refusals counted (SR-FETCHER 13: *refusals, not retries*, by host), persisted |
-| R5 | `fux doctor --json`'s `url sources` row contains exactly `rate-limited by 127.0.0.1:<port> x8` |
+| R4 | `.foxx/runtime/url-state.json` `rate_limited["127.0.0.1:<port>"]` equals **2 + 2 + 4 = 8** - refusals counted (SR-FETCHER 13: *refusals, not retries*, by host), persisted |
+| R5 | `foxx doctor --json`'s `url sources` row contains exactly `rate-limited by 127.0.0.1:<port> x8` |
 
 **What a failure means.** R1 off by one = the retry bound or the counting is
 wrong; R3 outside the window = the backoff is not the documented doubling (or a
@@ -86,17 +86,17 @@ does not read what the engine wrote. None of these is a threshold to loosen.
 **Claims under test** ([SR-URL-FRESHNESS](../../../records/0147_url-freshness.md),
 [SR-ACQUIRED](../../../records/0145_acquired-plane.md),
 [SR-PROVENANCE](../../../records/0142_provenance.md) decision 10):
-with `keep=true` the fetched bytes are retained in `.fux/acquired/`; an answer
+with `keep=true` the fetched bytes are retained in `.foxx/acquired/`; an answer
 whose source is unreachable verifies against them and reports `as-ingested`;
-`--journal` writes the verdicts locally (L9, gitignored); `fux doctor --json`
+`--journal` writes the verdicts locally (L9, gitignored); `foxx doctor --json`
 reports the `as-ingested` count against the total of verified citations and
 warns when the share exceeds **a quarter** (`constants.toml [doctor]
 as_ingested_veto_share`, read, not restated; 0.25 at freeze).
 
 **Setup.** **8** documents (`doc0`..`doc7`) on one loopback port, `keep=true`,
 `ttl 0` (so every answer fetches live while the server is up - no `cached`
-verdict can intervene), one networked `fux ingest`. Then, with
-`fux answer --journal --json "<docN>-term7 runbook"` (one query aimed at each
+verdict can intervene), one networked `foxx ingest`. Then, with
+`foxx answer --journal --json "<docN>-term7 runbook"` (one query aimed at each
 document in rotation):
 
 | stage | server | answers | purpose |
@@ -113,14 +113,14 @@ and A5-fires is the guard that the design worked.)
 
 | id | what must be observed |
 |---|---|
-| A1 | after the one ingest, `.fux/acquired/` holds retained bytes for the corpus (>= 8 files) |
+| A1 | after the one ingest, `.foxx/acquired/` holds retained bytes for the corpus (>= 8 files) |
 | A2 | stage `up`: **every** new journalled verdict is `current` - none is `as-ingested` while the source is reachable |
 | A3 | stages `down-1` and `down-2`: **every** new verdict is `as-ingested` (never `unverified`, never `stale`), **and** each carries `fetched_sha == indexed_sha` - the taken-down document reports `as-ingested` **with `match=True`** (`Verdict.current`), i.e. the retained bytes agree with the index (the mismatched outcome - an index defect - is the thing this excludes) |
-| A4 | at the end of every stage `fux doctor --json`'s `freshness` block **equals** an independent count of the `verdicts` in `.fux/runtime/provenance.jsonl`, label by label |
+| A4 | at the end of every stage `foxx doctor --json`'s `freshness` block **equals** an independent count of the `verdicts` in `.foxx/runtime/provenance.jsonl`, label by label |
 | A5 | at the end of every stage doctor's `freshness verdicts` row warns (contains `reopen condition`) **if and only if** `as-ingested / total > as_ingested_veto_share`, where the share is computed from the observed journal |
 | A5-fires | the veto fires **at least once, and only in a `down` stage** - the check that the share genuinely crossed the quarter, so A5's "not before" is not satisfied vacuously |
 
-**L9, checked.** Everything the scenario writes is `.fux/runtime/` in a
+**L9, checked.** Everything the scenario writes is `.foxx/runtime/` in a
 temporary repository that is deleted at the end; nothing committed to this
 repository carries a query, an answer or a journal line - only the observation
 rows (booleans, counts, shas, labels) and the request log are filed.
@@ -144,8 +144,8 @@ SR-MAINTENANCE 9c-i (section 0).
 - The machine's load average is recorded before each scenario; R3 windows are
   not widened for it. A run whose R3 alone fails under a load above half the
   core count is re-taken once and **both attempts are filed**.
-- Python, the engine commit and `src/fux/ingest/urlsrc.py`'s and
-  `src/fux/doctor.py`'s sha at run time are recorded; a change to either between
+- Python, the engine commit and `src/foxx/ingest/urlsrc.py`'s and
+  `src/foxx/doctor.py`'s sha at run time are recorded; a change to either between
   freeze and run voids the run.
 
 ## 6 - The endpoint, and what a result means
@@ -176,7 +176,7 @@ is not wired" from the list of reasons a real run could surprise.
 
 ## 8 - What would make this pre-registration wrong
 
-- `fux add --no-fetch` fetching anyway (section 5's empty-log condition).
+- `foxx add --no-fetch` fetching anyway (section 5's empty-log condition).
 - The 429 being surfaced by a path other than the shipped `http.py` flag
   (R4 absent with R1 true is that, and is reported as such).
 - `provenance.jsonl`'s `verdicts` shape differing from the one `doctor.py`

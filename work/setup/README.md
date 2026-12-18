@@ -3,9 +3,9 @@ type: Index
 description: "Index of the three sibling environments — how each is stood up, and which is which."
 ---
 
-# `work/setup/` — the things fux needs that fux does not contain
+# `work/setup/` — the things foxx needs that foxx does not contain
 
-**How to use this directory.** Fux depends on three working directories that sit
+**How to use this directory.** Foxx depends on three working directories that sit
 **next to** the repo and are not part of it. None is shipped, none is a
 submodule, and none can be reconstructed from anything in this tree. This
 directory is where each one's setup and operational contract is written down, so
@@ -13,9 +13,9 @@ a session on a fresh machine can stand them up rather than discover them.
 
 | document | thing | location | what it is |
 |---|---|---|---|
-| [SETUP-PLAYGROUND](fux-playground.md) | `fux-playground` | `~/my_programs/fux-playground` | a **sibling git repository** — Arpit's sandbox |
-| [SETUP-LAB](fux-lab.md) | `fux-lab` | `~/my_programs/fux-lab` | a **scratch working directory** — the measurement environment |
-| [SETUP-BENCHMARK](fux-benchmark.md) | `fux-benchmark` | `~/my_programs/fux-benchmark` | a **scratch git repository** — the two-version timing harness |
+| [SETUP-PLAYGROUND](foxx-playground.md) | `foxx-playground` | `~/my_programs/foxx-playground` | a **sibling git repository** — Arpit's sandbox |
+| [SETUP-LAB](foxx-lab.md) | `foxx-lab` | `~/my_programs/foxx-lab` | a **scratch working directory** — the measurement environment |
+| [SETUP-BENCHMARK](foxx-benchmark.md) | `foxx-benchmark` | `~/my_programs/foxx-benchmark` | a **scratch git repository** — the two-version timing harness |
 
 ## Which is which
 
@@ -27,8 +27,8 @@ exists because the three get confused, and it points at the right document.
 | if you want to | go to |
 |---|---|
 | try something by hand, break it, wipe it | the playground — **and you are Arpit, or you are in the wrong place** |
-| produce a number anyone will cite: quality, size, accuracy, a verdict | [SETUP-LAB](fux-lab.md) |
-| know how fast a query is, or whether a ranking moved between two versions | [SETUP-BENCHMARK](fux-benchmark.md) |
+| produce a number anyone will cite: quality, size, accuracy, a verdict | [SETUP-LAB](foxx-lab.md) |
+| know how fast a query is, or whether a ranking moved between two versions | [SETUP-BENCHMARK](foxx-benchmark.md) |
 
 ⚠ **Before 2026-09-11 the playground was the grading corpus**, and roughly forty
 documents, tools and plans in this repo used it as an instrument. SR-WORK-ENVIRONMENTS ended that;

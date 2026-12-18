@@ -22,11 +22,11 @@ import json
 
 import pytest
 
-from fux import store
-from fux.derive import accel, build
-from fux.ingest.run import run
-from fux.query import scan
-from fux.query.bm25f import Scoring
+from foxx import store
+from foxx.derive import accel, build
+from foxx.ingest.run import run
+from foxx.query import scan
+from foxx.query.bm25f import Scoring
 ANCHOR = template_tune().anchor_weight
 DEFAULT_SCORING = scoring()
 
@@ -34,17 +34,17 @@ DEFAULT_SCORING = scoring()
 #: silently replaced by `ANCHOR`.
 ON = dataclasses.replace(scoring(), anchor=2.0)
 #: OFF — the pre-2026-09-24 default, and still what `anchor = 0` in a repo's
-#: `tune.toml` selects (every `fux setup` run before the PASS wrote exactly that).
+#: `tune.toml` selects (every `foxx setup` run before the PASS wrote exactly that).
 OFF = dataclasses.replace(scoring(), anchor=0.0)
 
 TOPS = (1, 5, 20)
 
 
 def _init(tmp_path, files: dict[str, str]) -> None:
-    listing = tmp_path / ".fux" / "sources" / "dirs"
+    listing = tmp_path / ".foxx" / "sources" / "dirs"
     listing.parent.mkdir(parents=True, exist_ok=True)
     write_dirs(tmp_path, "docs\n")
-    (tmp_path / "fux.toml").write_text("[sources]\n", encoding="utf-8")
+    (tmp_path / "foxx.toml").write_text("[sources]\n", encoding="utf-8")
     (config_file(tmp_path, "pii")).write_text("", encoding="utf-8")
     write_config(tmp_path)
     for rel, text in files.items():
@@ -149,7 +149,7 @@ def test_anchor_terms_do_not_move_df(corpus):
 
 
 def _payload(results) -> str:
-    """Exactly what `fux ask --json` prints — the surface under test."""
+    """Exactly what `foxx ask --json` prints — the surface under test."""
     return json.dumps({"results": [r.__dict__ for r in results]}, indent=2)
 
 
@@ -206,7 +206,7 @@ def test_OFF_scores_byte_identically_to_no_anchor_field(corpus, query):
     """`0.0` is not "weight zero" — every anchor branch is skipped entirely, so
     a repo that pins `anchor = 0` does the float arithmetic it did before the
     field existed. That is the `term_weights` precedent, and it is what keeps
-    every repo that ran `fux setup` before the PASS scoring as it did."""
+    every repo that ran `foxx setup` before the PASS scoring as it did."""
     assert not OFF.anchor_on
     expected = _payload(scan.ask(corpus, query, top=20, scoring=OFF))
     assert _payload(accel.ask(corpus, query, top=20, scoring=OFF, skipping=True)) == expected
@@ -229,13 +229,13 @@ def test_a_stale_runtime_is_refused_rather_than_read(corpus):
     minutes earlier still being read, and `--scan` and `--fast` weighted the
     same document differently.
     """
-    from fux.derive import format as fmt
+    from foxx.derive import format as fmt
 
     manifest_path = fmt.runtime_dir(corpus) / fmt.MANIFEST_NAME
     manifest = json.loads(manifest_path.read_bytes())
-    assert manifest["schema"] == "fux.runtime.v11"
+    assert manifest["schema"] == "foxx.runtime.v11"
     assert "alen" in manifest["docs_fields"]  # W-236 appended `nsec` after it
-    manifest["schema"] = "fux.runtime.v6"
+    manifest["schema"] = "foxx.runtime.v6"
     manifest_path.write_bytes(json.dumps(manifest).encode("utf-8"))
     assert not accel.is_fresh(corpus)
 

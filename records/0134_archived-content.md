@@ -8,10 +8,10 @@ status: accepted
 amended: 2026-10-20
 date: 2026-08-22
 feature: what happens once a document is declared archived — the record property, ranking, the marker, and the disclaimer
-owns: [tools/archived-signal-eval@30fb75fa7476]
+owns: [tools/archived-signal-eval@326798ac203c]
 laws: [L4, L6]
 timestamp: 2026-08-22T00:00:00Z
-content_sha: 96e84d727709749abfcf93339a770f94aa1c59f3ec20fab3bb19845b71f964d0
+content_sha: bb23943775bf2accb0b657226c48e4d5d9e65b54a7c79bae6bfc8331b50bee65
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -22,9 +22,9 @@ content_sha: 96e84d727709749abfcf93339a770f94aa1c59f3ec20fab3bb19845b71f964d0
 
 **Describes** — reaches into, does not own:
 
-- [`src/fux/acquire/sourcelist.py`](../src/fux/acquire/sourcelist.py) · owned by [SR-SOURCES](0116_url-list.md)
-- [`src/fux/acquire/urlsrc.py`](../src/fux/acquire/urlsrc.py) · owned by [SR-FETCHER](0117_fetcher.md)
-- [`src/fux/ingest/run.py`](../src/fux/ingest/run.py) · owned by [SR-INGEST](0106_ingest.md)
+- [`src/foxx/acquire/sourcelist.py`](../src/foxx/acquire/sourcelist.py) · owned by [SR-SOURCES](0116_url-list.md)
+- [`src/foxx/acquire/urlsrc.py`](../src/foxx/acquire/urlsrc.py) · owned by [SR-FETCHER](0117_fetcher.md)
+- [`src/foxx/ingest/run.py`](../src/foxx/ingest/run.py) · owned by [SR-INGEST](0106_ingest.md)
 
 <!-- COMPONENTS-END -->
 
@@ -36,15 +36,15 @@ content_sha: 96e84d727709749abfcf93339a770f94aa1c59f3ec20fab3bb19845b71f964d0
 ## §1 — For humans
 
 A path (listed under `paths: archived:`) or a URL (`archived: true` on its
-entry) can be declared archived in `.fux/sources.yaml`. **It is still
+entry) can be declared archived in `.foxx/sources.yaml`. **It is still
 indexed** — an archived document is the honest answer to *"why does this look
-the way it does,"* and Fux never stops answering that question. What this record
+the way it does,"* and Foxx never stops answering that question. What this record
 decides is everything that happens **after** the declaration: does the record
 say so, does ranking change, does a verb tell you, and can you ask for a
 document like that to matter less.
 
 ```console
-$ cat .fux/sources.yaml
+$ cat .foxx/sources.yaml
 paths:
   include:
     - docs
@@ -88,7 +88,7 @@ flowchart LR
 **A · Without the signal — what the engine did before it.**
 
 ```console
-$ fux ask "what is the ingest cache" --top 5
+$ foxx ask "what is the ingest cache" --top 5
 5.9021  Ingest cache and chunker        (archive/v0.26-docs/adr/0002-ingest-cache-chunker.md)
 4.8813  Per-file cache invalidation     (archive/v0.26-docs/adr/0006-cache-invalidation.md)
 3.9902  Chunker tuning                 (archive/v0.26-docs/adr/0009-chunk-sizing.md)
@@ -102,7 +102,7 @@ forbids porting back. **Nothing says so.** The only signal is a path prefix.
 **B · With the signal. There is no weight to set.**
 
 ```console
-$ fux ask "what is the ingest cache" --top 5
+$ foxx ask "what is the ingest cache" --top 5
 5.9021  [archived] Ingest cache and chunker     (archive/v0.26-docs/adr/0002-...)
 4.8813  [archived] Per-file cache invalidation  (archive/v0.26-docs/adr/0006-...)
 3.9902  [archived] Chunker tuning               (archive/v0.26-docs/adr/0009-...)
@@ -136,13 +136,13 @@ branches on `archived: bool`; a human sees `[archived]` and the note.**
 should not parse a title:
 
 ```console
-$ fux ask "what is the ingest cache" --top 1 --json
+$ foxx ask "what is the ingest cache" --top 1 --json
 {"results": [{"id": "...", "title": "Ingest cache and chunker",
               "loc": "archive/v0.26-docs/adr/0002-ingest-cache-chunker.md",
               "score": 5.9021, "archived": true}]}
 ```
 
-> **`fux find` is why the note is not on stdout.** `find` prints bare paths so
+> **`foxx find` is why the note is not on stdout.** `find` prints bare paths so
 > it can pipe, and a note there would be piped with them. **So the note goes to
 > stderr**, and `--json` carries `archived` per result.
 
@@ -153,7 +153,7 @@ improve a result, and **not to tell the reader what to conclude from it**
 
 ---
 
-**2026-09-21 — `src/fux/ingest/run.py` and `src/fux/doctor.py` changed under
+**2026-09-21 — `src/foxx/ingest/run.py` and `src/foxx/doctor.py` changed under
 this record and NOTHING this record decides moved.** W-205 part 1 added a
 `root=` argument to the `extract_fields` call and a `meta fields` row to
 `doctor`. `_archived_url_ids` and `_with_archived` are untouched, and the
@@ -184,7 +184,7 @@ ingest and stored per record — the way `mode` already is, and for
 the rule it was written under rather than having it inferred by whoever reads
 it.** Absent when false, so no existing record changes shape.
 
-**1a. Both halves of `.fux/sources.yaml` carry `archived`** — a path through
+**1a. Both halves of `.foxx/sources.yaml` carry `archived`** — a path through
 the `archived:` list, a URL through `archived: true` on its entry (W-126,
 Arpit's ask).
 
@@ -193,11 +193,11 @@ Arpit's ask).
   rather than by two definitions that agree today.
 - 🔴 **A URL must be declarable as retired.** Without it **a retired page
   behind a URL could not be declared retired at all** — and that is the
-  document fux is *worst* at
+  document foxx is *worst* at
   without the declaration, because decision 8 below is measured: BM25F cannot
   see negation, so a page that honestly says *"no longer current"* hands the
   query the token `current`.
-- ⚠ **`.fux/config/formats.toml` does not carry `archived` and could not**
+- ⚠ **`.foxx/config/formats.toml` does not carry `archived` and could not**
   ([SR-TYPES](0128_types-list.md)) — a type pattern
   names an extension, and retirement is a property of a document.
 - **Line-level only. There is no `[sources.url] archived`**, where `keep`,
@@ -265,7 +265,7 @@ still return a result that embarrasses the feature. It returned
 
 **6. Archived documents were demotable, and are NOT.** ⚠ **REVERSED
 2026-09-13 by Arpit's ruling** ([SR-TUNE](0135_tuning.md) decision 15a, W-152).
-`archived_weight` is removed; retirement is a fact, and fux does not scale a
+`archived_weight` is removed; retirement is a fact, and foxx does not scale a
 score by a fact.
 
 - **The evidence:** `0.75` was the best candidate over 26 intent-split probes.
@@ -280,7 +280,7 @@ score by a fact.
 - **The reasoning that stood behind it is kept, because it binds a replacement.**
   Any future treatment of retirement must key off **the declaration, never a
   path** ([SR-SOURCES](0116_url-list.md)), and must not become a
-  per-source attribute in `.fux/sources.yaml` — **a weight is a ranking parameter, not
+  per-source attribute in `.foxx/sources.yaml` — **a weight is a ranking parameter, not
   a source attribute.**
 - **This is not `df`.** A score multiplier on a finished score is a different
   mechanism from computing `df` over a different population, and decision 4 is
@@ -314,7 +314,7 @@ disclaimer.**
   and only the fact — which is what this decision always said it was for.
 
   An earlier wording — *archived content may be named, but the build is based on
-  the records* — **silently assumed the reader was building.** Fux is queried
+  the records* — **silently assumed the reader was building.** Foxx is queried
   from at least three stances and the same archived document is a different
   thing under each:
 
@@ -327,7 +327,7 @@ disclaimer.**
   **A single sentence cannot instruct all three, and the list is not closed.**
   So the disclaimer states the fact and stops. **What to do about the fact is
   the consumer's policy, not the engine's** — [SR-AGENT-POLICY](0132_agent-policy.md).
-- **Fux does not take an `--intent` flag, and that is a decision.** Carrying a
+- **Foxx does not take an `--intent` flag, and that is a decision.** Carrying a
   taxonomy of reader intents means shipping an enum that is **provably
   incomplete on the day it ships**, and putting policy inside an engine whose
   whole argument is that it ships **facts**. The
@@ -340,7 +340,7 @@ disclaimer.**
   compare bytes, so the disclaimer is stderr-only —
   [SR-CLI](0101_cli-surface.md)'s call, taken there.
 
-**8. How fux can and cannot know a document is retired — three routes and one
+**8. How foxx can and cannot know a document is retired — three routes and one
 refusal, stated here so nobody has to reconstruct them.** W-127, filed from
 Arpit's question of 2026-09-11: *"a document might look like a legal document
 and say nothing about being retired — or ten documents could say it ten
@@ -350,7 +350,7 @@ across four records and two runs.**
 | route | verdict |
 |---|---|
 | **infer from the text** — *"obsolete"*, *"deprecated"*, *"no longer in force"* | 🔴 **refused, and measured to BACKFIRE** |
-| **`archived` declared in `.fux/sources.yaml`** (a path's `archived:` list, or a URL entry's `archived: true`) | ✅ exact; needs a human, and is per source rather than per document |
+| **`archived` declared in `.foxx/sources.yaml`** (a path's `archived:` list, or a URL entry's `archived: true`) | ✅ exact; needs a human, and is per source rather than per document |
 | **`supersedes:` in the successor's frontmatter** | ✅ exact; needs a human, and **cannot cover a document retired before its successor existed** |
 | **`superseded_by:` in an enrichment** ([SR-ENRICH](0137_enrich.md) decision 17) | ✅ exact, **and never touches the original** — the answer for a document you cannot edit |
 
@@ -369,8 +369,8 @@ failing loudly.
 
 ⚠ **And the hard limit no ranking function escapes:** if nothing in the corpus
 declares the document retired, **the fact is not in the text**, and nothing
-recovers it — not BM25F, not the reranker, not embeddings. **Fux should say it
-does not know**, which is what `fux doctor`'s `ranking priors` row does for the
+recovers it — not BM25F, not the reranker, not embeddings. **Foxx should say it
+does not know**, which is what `foxx doctor`'s `ranking priors` row does for the
 knob half of the same gap.
 
 ⚠ **`superseded_by:` in an enrichment is the answer for an untouchable original
@@ -397,7 +397,7 @@ it was. ⚠ **An `archived=true` line and an `update=never` line are independent
 pinning a retired page is legal and means what both words mean.
 
 
-**2026-09-14 — `src/fux/acquire/urlsrc.py and src/fux/ingest/run.py` changed under this record and NOTHING this record
+**2026-09-14 — `src/foxx/acquire/urlsrc.py and src/foxx/ingest/run.py` changed under this record and NOTHING this record
 decides moved.** Two unrelated edits: per-fetcher `[sources.url.config]` resolution in
 `urlsrc` ([SR-CONFIG](0113_config.md) decision 8a), and in `run.py` a
 `config.url is not None else DEFAULT_URLS_FILE` fallback collapsing to one
@@ -462,21 +462,21 @@ what the words mean. What it demotes is the document, not the vocabulary.
 
 **Where this record's fixed values live — [L12](0014_LAW-12-values-live-in-config.md), W-225, 2026-09-27.**
 Each name below keeps its spelling in code and holds no literal: it is read from
-[`src/fux/constants.toml`](../src/fux/constants.toml), and a missing key stops the
+[`src/foxx/constants.toml`](../src/foxx/constants.toml), and a missing key stops the
 process naming it ([SR-CONSTANTS](0159_constants.md)). **The values are unchanged** —
 this moved where they are written, not what they are.
 
-- `src/fux/ingest/run.py` — `PII_DIGEST_FILE` ← `[index] pii_digest`, `EXTRACT_CONFIG_DIGEST_FILE` ← `[index] extract_config_digest`, `ENRICH_DIGEST_FILE` ← `[index] enrich_digests`, `DECODER_DIGEST_FILE` ← `[index] decoder_digests` (it stores reuse keys — the `pkg:<dist>@<version>/` head stripped, W-289 ruling 1), `STALE_REDACTION_FILE` ← `[runtime] stale_redaction`
+- `src/foxx/ingest/run.py` — `PII_DIGEST_FILE` ← `[index] pii_digest`, `EXTRACT_CONFIG_DIGEST_FILE` ← `[index] extract_config_digest`, `ENRICH_DIGEST_FILE` ← `[index] enrich_digests`, `DECODER_DIGEST_FILE` ← `[index] decoder_digests` (it stores reuse keys — the `pkg:<dist>@<version>/` head stripped, W-289 ruling 1), `STALE_REDACTION_FILE` ← `[runtime] stale_redaction`
 
 <!-- L12-VALUES-END -->
 
-**The archived declaration's list is `[sources] sources_file`, with no default path** ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 3b, 2026-09-27). An absent `fux.toml` still means *nothing archived*; a present one that lacks the key, in Python or Node, is an error naming it rather than a silent default path ([SR-CONFIG](0113_config.md) decision 17).
+**The archived declaration's list is `[sources] sources_file`, with no default path** ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 3b, 2026-09-27). An absent `foxx.toml` still means *nothing archived*; a present one that lacks the key, in Python or Node, is an error naming it rather than a silent default path ([SR-CONFIG](0113_config.md) decision 17).
 
 **No archived-content rule changed by stage 4a** ([L12](0014_LAW-12-values-live-in-config.md) decision 9b, W-225 stage 4a, 2026-09-27). `ingest/run.py` checks the decoders' caps up front and digests them ([SR-INGEST](0106_ingest.md)).
 
 **No decision here moved** ([L12](0014_LAW-12-values-live-in-config.md) decision 6a, W-225 stage 5c, 2026-09-28). A component this record owns or describes lost a numeral — to `constants.toml` ([SR-CONSTANTS](0159_constants.md)) or to a refactor that removed it — and behaves byte-identically; JSON it prints is indented by `[json] indent`.
 
-**No decision here moved** ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 5e, 2026-09-28). A component this record owns or describes now reads a value from `fux.toml` or `constants.toml` that it held in code ([SR-CONFIG](0113_config.md) decision 18); every value is unchanged.
+**No decision here moved** ([L12](0014_LAW-12-values-live-in-config.md), W-225 stage 5e, 2026-09-28). A component this record owns or describes now reads a value from `foxx.toml` or `constants.toml` that it held in code ([SR-CONFIG](0113_config.md) decision 18); every value is unchanged.
 
 **No decision here moved** ([L12](0014_LAW-12-values-live-in-config.md) decision 6a R8, W-225 stage 6, 2026-09-28). A function this record owns or describes lost a boolean or value parameter default; every caller now passes the value the default had, so behaviour is unchanged.
 
@@ -491,12 +491,12 @@ A carried `url:` record re-derived because the identifier-family digest moved ke
 
 **No decision here moved** (W-261, 2026-10-05): the archived-path reader moved out of `acquire/gitdir.py` — it is `sourcesfile.archived_paths` (SR-SOURCES's), and the URL branch of `ingest/run.py` to `ingest/urlingest.py` (SR-URL-INGEST's). `is_archived_loc`, `_archived_url_ids` and `_with_archived` stayed where they were; the declaration reaches a record exactly as before.
 
-**No decision here moved** (W-274, 2026-10-11): `ingest/run.py` builds section records only when `fux.toml [index] section_records = true`, and refuses a delta run after that key flips (SR-SECTIONS decision 11). Archived marking is untouched.
+**No decision here moved** (W-274, 2026-10-11): `ingest/run.py` builds section records only when `foxx.toml [index] section_records = true`, and refuses a delta run after that key flips (SR-SECTIONS decision 11). Archived marking is untouched.
 
 
 **W-236 — section records (2026-10-10; branch `w236-sections`, unmerged).** `rank()` gains the best-section term ([SR-SECTIONS](0161_sections.md) decision 5). It is added **before** the document weight and never reads `archived`, so decision 2's veto still holds: the marker moves nothing, with the term on or off.
 
-**No decision here moved** (W-288, 2026-10-20): `ingest/run.py` imports the limits seam as `fux.decode.ext.limits` ([SR-DECODE](0139_decode.md) decision 24). `_archived_url_ids` and `_with_archived` are untouched.
+**No decision here moved** (W-288, 2026-10-20): `ingest/run.py` imports the limits seam as `foxx.decode.ext.limits` ([SR-DECODE](0139_decode.md) decision 24). `_archived_url_ids` and `_with_archived` are untouched.
 
 **No decision here moved** (W-289, 2026-10-20): `acquire/urlsrc.py`'s `load_fetcher` resolves a declared fetcher package when the consumer has no file of that name ([SR-PLUGINS](0165_plugins.md) P8); `UrlEntry.archived` and its two layers are untouched.
 
@@ -505,7 +505,7 @@ A carried `url:` record re-derived because the identifier-family digest moved ke
 ### Consequences
 
 - ⚠ **W-200 (2026-09-20) added the ingest provenance ledger**,
-  `.fux/runtime/ingest-log.jsonl` — one runtime line per consumed document
+  `.foxx/runtime/ingest-log.jsonl` — one runtime line per consumed document
   naming its decoder and, for a URL, its fetcher
   ([SR-INGEST](0106_ingest.md) decision 19). An `archived=true` source's documents get rows like any other; `archived` is a fact about a document and the ledger records how the document was READ, so the two never meet. **This record's decisions
   are unaffected**, and the line is here because the freshness gate asks a
@@ -513,20 +513,20 @@ A carried `url:` record re-derived because the identifier-family digest moved ke
 
 - **A re-derived `url:` record keeps its archived declaration** (2026-09-14,
   W-166). A policy change now re-extracts a retained `url:` record from
-  `.fux/acquired/` instead of carrying it forward, and that path builds the
+  `.foxx/acquired/` instead of carrying it forward, and that path builds the
   record through `_with_archived` like any other fresh one — so `archived=true`
   on the line still reaches it without a fetch, which is decision 1a's whole
   point. ⚠ **A STRANDED record — no retained bytes — is left untouched**, so its
   archived flag is as correct as it ever was: nothing about it is re-derived,
   including this.
-- ⚠ **A bare `fux ingest` reaches `_with_archived` through a FETCH now**
-  (2026-09-15, W-177). `fux ingest` absorbed `fux update`
+- ⚠ **A bare `foxx ingest` reaches `_with_archived` through a FETCH now**
+  (2026-09-15, W-177). `foxx ingest` absorbed `foxx update`
   ([SR-CLI](0101_cli-surface.md) decision 16), so the default verb goes out for
   the URLs known to be stale and re-derives their records rather than carrying
   them forward. **Decision 1a is unaffected** — `archived=true` on the line
   reaches a record on the fetch path and on the carry-forward path alike, which
   is why it was written that way. The offline behaviour this record describes is
-  `fux ingest --no-fetch`'s.
+  `foxx ingest --no-fetch`'s.
 - **The archived note's stream is now the rule rather than the exception**
   (2026-09-14, W-165 fix 2). Decision 3's note has always gone to stderr, and
   the reason given — a `[archived]` prefix on stdout would be read as part of a
@@ -567,7 +567,7 @@ A carried `url:` record re-derived because the identifier-family digest moved ke
 | **Down-rank archived documents by default** | rejected under decision 2: *annotate, never reorder*. A rank change needs a measurement on a second corpus |
 | **Filter archived results out by default** | rejected: it makes the historical question unanswerable, which is the reason the set is indexed at all, and **trades a visible wrong answer for an invisible missing one**. Prototyped and set aside — see below |
 | **Two attributes, `archived` and `retired`** | rejected: one word, one meaning (L6) |
-| **A per-source weight in `.fux/sources.yaml`** | rejected under decision 6: a weight is a ranking parameter, not a source attribute |
+| **A per-source weight in `.foxx/sources.yaml`** | rejected under decision 6: a weight is a ranking parameter, not a source attribute |
 | **An `--intent` flag** | rejected under decision 7: a provably incomplete enum, and policy inside an engine that ships facts |
 
 > **Output — the rejected exclusion option, prototyped and never committed.**
@@ -578,7 +578,7 @@ A carried `url:` record re-derived because the identifier-family digest moved ke
 > leaves an empty answer:
 
 ```console
-$ FUX_PROTO_E=1 fux ask "what commands does the fux command line have" --top 5
+$ FOXX_PROTO_E=1 foxx ask "what commands does the foxx command line have" --top 5
                                             # stdout: empty
 note: 5 archived result(s) hidden - pass --archived to include them.
 ```
@@ -590,7 +590,7 @@ note: 5 archived result(s) hidden - pass --archived to include them.
 > under the shipped behaviour and is otherwise never seen:
 
 ```console
-$ fux ask "what commands does the fux command line have" --top 8   # shipped behaviour
+$ foxx ask "what commands does the foxx command line have" --top 8   # shipped behaviour
 1. 8.1544 [ARCH] archive/v0.26-docs/example/SKILLS.md
 2. 7.5620 [ARCH] archive/v0.1/docs/scrape-howto-cli-handoff.md
    … 5 lines omitted, all archived …
@@ -639,7 +639,7 @@ cost on Windows, is stated once in
 marker; if a score or an order differs between an index built with the property
 and one without it; if an archived document is returned with no disclaimer; or
 if **any** mechanism that lets retirement move a score reappears — a tune key, a
-per-source weight in `.fux/sources.yaml`, or a multiply in `rank()` — without a
+per-source weight in `.foxx/sources.yaml`, or a multiply in `rank()` — without a
 pre-registered query set *and* a second corpus.
 
 ⚠ **The first three conditions were written when a weight existed and are
@@ -650,27 +650,27 @@ because there is no weight, so any difference at all is the veto firing.
 
 ```bash
 # 1. no archived document is returned unmarked
-fux find "ingest cache" --json | python3 -c "import json,sys; rs=json.load(sys.stdin)['results']; \
+foxx find "ingest cache" --json | python3 -c "import json,sys; rs=json.load(sys.stdin)['results']; \
 print([r['loc'] for r in rs if r.get('archived') is None and 'archive' in r['loc']])"
 # expect: []  (the test is the DECLARATION, not the path — the path is a hint)
 
 # 2. byte-identical with and without the declaration
-fux ask "<a query with an archived hit>" --top 5 --json > /tmp/a.json
-# move the path out of `archived:` in .fux/sources.yaml, re-ingest, re-run; diff empty
-diff /tmp/a.json <(fux ask "<same query>" --top 5 --json)
+foxx ask "<a query with an archived hit>" --top 5 --json > /tmp/a.json
+# move the path out of `archived:` in .foxx/sources.yaml, re-ingest, re-run; diff empty
+diff /tmp/a.json <(foxx ask "<same query>" --top 5 --json)
 
 # 3. NO weight exists — the removal, asserted
-grep -rn "archived_weight" src/fux/ node/src/ --include='*.py' --include='*.mjs'
+grep -rn "archived_weight" src/foxx/ node/src/ --include='*.py' --include='*.mjs'
 # expect: only tune.py/tune.mjs `_REMOVED_KEYS`, which REFUSES the key by name
 ```
 
 > **Output — run against this repo's own corpus. Not fired.**
 
 ```console
-$ fux find "ingest cache" --json | python3 -c "...archived is None..."
+$ foxx find "ingest cache" --json | python3 -c "...archived is None..."
 []                                        # 1 - nothing returned unmarked
 
-$ diff /tmp/a.json <(fux ask "what is the ingest cache" --top 5 --json)
+$ diff /tmp/a.json <(foxx ask "what is the ingest cache" --top 5 --json)
                                           # 2 - empty; byte-identical at the default
 ```
 
@@ -680,7 +680,7 @@ $ diff /tmp/a.json <(fux ask "what is the ingest cache" --top 5 --json)
 - **The divergence check comes back divergent** — the live and archived `df`
   shapes differ materially (today's Jensen-Shannon divergence is **0.1514**).
   Then a two-corpus gate has a real motivation.
-- **fux gains a second statistical universe for another reason** — per-team
+- **foxx gains a second statistical universe for another reason** — per-team
   ACL-scoped indexes or multi-tenant corpora — so a split `df`'s cost is already
   paid.
 - ⚠ The doc's third condition — *a majority-archived corpus crowding out live
@@ -704,9 +704,9 @@ evidence.*
 
 **Code**
 
-- [`src/fux/acquire/gitdir.py`](../src/fux/acquire/gitdir.py)
-- [`src/fux/query/rank.py`](../src/fux/query/rank.py)
-- [`src/fux/tune.py`](../src/fux/tune.py)
+- [`src/foxx/acquire/gitdir.py`](../src/foxx/acquire/gitdir.py)
+- [`src/foxx/query/rank.py`](../src/foxx/query/rank.py)
+- [`src/foxx/tune.py`](../src/foxx/tune.py)
 - [`tools/archived-signal-eval/`](../tools/archived-signal-eval/)
 
 **Measured evidence**

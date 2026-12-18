@@ -10,7 +10,7 @@ status: PASS — the chosen method adds 23 ms against a 50 ms bar
 # 2026-12-17 — W-307 step 4.0: what it costs to learn what six other worktrees changed — **PASS (23 ms vs the 50 ms bar)**
 
 **The question** (W-307 phase 4, step 4.0, a bar Arpit set on 2026-12-12 and ruled on
-2026-12-16): *how can fux find another worktree's changed files within **≤ 50 ms
+2026-12-16): *how can foxx find another worktree's changed files within **≤ 50 ms
 added to a warm question with six worktrees**?* Candidates, in the item's order:
 lockmaster's claimed paths · a per-worktree stat manifest · one `git diff` per
 worktree.
@@ -50,7 +50,7 @@ one with a committed edit. Each method is timed on a **warm** question — media
 
 ## Limits, stated
 
-- **One machine, one corpus shape.** fux's own repository is 2 584 documents per
+- **One machine, one corpus shape.** foxx's own repository is 2 584 documents per
   checkout; the synthetic one is 2 500. A corpus of 10 000 documents (the design
   point) scales method A to roughly four times this — about 90 ms for six worktrees —
   and is **not measured here** (SR-WORK-SCALE: nothing above 10 000 may be

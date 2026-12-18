@@ -27,7 +27,7 @@ That is the argument for the capture rule, restated with evidence.
 
 ## 1. `update` claimed a network call it did not make
 
-**What happened.** After the capture removed the last URL, `fux update`
+**What happened.** After the capture removed the last URL, `foxx update`
 printed `fetching every listed URL (network)` on stderr — against a list with
 no lines in it. It then made no request, correctly.
 
@@ -44,16 +44,16 @@ it cannot be true and vacuous at the same time.
 
 ```bash
 sh evidence/fixture.sh /tmp/d && cd /tmp/d
-python -m fux.cli remove https://wiki.corp/runbook   # empties the list
-python -m fux.cli update                             # printed the fetch line anyway
+python -m foxx.cli remove https://wiki.corp/runbook   # empties the list
+python -m foxx.cli update                             # printed the fetch line anyway
 ```
 
 ## 2. Adding one file type removed every other
 
-**What happened.** `.fux/sources/types` **replaces** the built-in allowlist
+**What happened.** `.foxx/sources/types` **replaces** the built-in allowlist
 rather than extending it (ADR-TYPES) — absent means `DEFAULT_TYPES` applies,
 and the moment the file exists it is the whole list. So
-`fux add '*.pdf' --types` on a repo with no types file wrote a one-line file
+`foxx add '*.pdf' --types` on a repo with no types file wrote a one-line file
 and un-indexed every markdown document in the corpus. Exit 0, no warning; the
 next `ingest` reported them as `not an indexed file type`.
 
@@ -68,9 +68,9 @@ one instead of being replaced by one, which is what the user meant.
 
 ```bash
 sh evidence/fixture.sh /tmp/d && cd /tmp/d
-python -m fux.cli ingest                       # 2 docs
-python -m fux.cli add '*.pdf' --types
-python -m fux.cli ingest                       # 0 docs; every .md now "not an indexed file type"
+python -m foxx.cli ingest                       # 2 docs
+python -m foxx.cli add '*.pdf' --types
+python -m foxx.cli ingest                       # 0 docs; every .md now "not an indexed file type"
 ```
 
 ## 3. A type-allowlist skip was reported as a failed fetch
@@ -78,7 +78,7 @@ python -m fux.cli ingest                       # 0 docs; every .md now "not an i
 **What happened.** `cmd_add` checked whether the entry appeared in the run's
 `skipped` list and, if so, printed `the line is written; the fetch failed: …`
 and exited 1. It did that for **any** skip reason — so
-`fux add docs/architecture.pdf` exited 1 claiming a fetch had failed for a
+`foxx add docs/architecture.pdf` exited 1 claiming a fetch had failed for a
 local file nothing had tried to fetch.
 
 **Fix.** The failure branch is now gated on a fetch having been attempted. A
@@ -89,7 +89,7 @@ the allowlist case says what would change it.
 
 ```bash
 sh evidence/fixture.sh /tmp/d && cd /tmp/d
-python -m fux.cli add docs/architecture.pdf    # exit 1, "the fetch failed"
+python -m foxx.cli add docs/architecture.pdf    # exit 1, "the fetch failed"
 ```
 
 ## 4. `explain` could not tell "no edges" from "not in the corpus"
@@ -100,8 +100,8 @@ no edges *and* for a document that is not in the index at all. Its own comment
 said the two were different — `# Not in the graph at all — which is different
 from "has no edges"` — directly above the branch that treated them the same.
 
-**W-63 is what made it reachable in one command:** `fux remove docs/x.md` then
-`fux explain docs/x.md`, which reports a deleted document as a known one.
+**W-63 is what made it reachable in one command:** `foxx remove docs/x.md` then
+`foxx explain docs/x.md`, which reports a deleted document as a known one.
 
 **Fix.** `explain` now checks the committed index — not the graph plane, since
 an edgeless document is absent from one and present in the other — and raises
@@ -112,9 +112,9 @@ for a document the corpus does not hold. It belongs to
 
 ```bash
 sh evidence/fixture.sh /tmp/d && cd /tmp/d
-python -m fux.cli ingest
-python -m fux.cli remove docs/pruning.md
-python -m fux.cli explain docs/pruning.md      # "has no recorded relationships", exit 0
+python -m foxx.cli ingest
+python -m foxx.cli remove docs/pruning.md
+python -m foxx.cli explain docs/pruning.md      # "has no recorded relationships", exit 0
 ```
 
 ---
@@ -126,7 +126,7 @@ python -m fux.cli explain docs/pruning.md      # "has no recorded relationships"
   so on stderr and counts them separately rather than reporting them as fresh.
   Whether `--check --fetch` should exist is **not decided here** — it is a new
   flag on a new verb and wants its own call.
-- **`fux update --check` reports drift on `dirs` only, per document.** It has
+- **`foxx update --check` reports drift on `dirs` only, per document.** It has
   no view of a *new* file that no record covers yet; that is what a plain
-  `fux update` finds. Naming it here rather than implying `--check` is a
+  `foxx update` finds. Naming it here rather than implying `--check` is a
   complete answer.

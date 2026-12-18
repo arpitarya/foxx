@@ -216,7 +216,7 @@ def utility_c2_retrieval_proxy(group: list[dict]) -> dict:
     `t = 0.75` → `c = 2`. There is no answer-text verdict in this pass
     (`score.py` emits `answer_text_verdict: null` always and no agent fills it),
     so *correct* here means **the key's primary document was inside the top 5** —
-    `in window`, gate 2 — and nothing about whether the prose fux wrote was true.
+    `in window`, gate 2 — and nothing about whether the prose foxx wrote was true.
 
     ⚠ **This number may not be read as decision 6's utility**, and it may not be
     fused into a headline (decision 9's rule for the judged series applies with

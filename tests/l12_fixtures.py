@@ -1,13 +1,13 @@
 """The config files every hand-built test repo now needs — L12 (W-225).
 
 [SR-LAW-12](../records/0014_LAW-12-values-live-in-config.md): the engine holds
-no value in code, so a repository with no `.fux/config/tune.toml` stops the ranked
-verbs and `fux ingest` naming the file. A test that hand-builds a repository
-writes the files `fux setup` would, from the same packaged templates, through
+no value in code, so a repository with no `.foxx/config/tune.toml` stops the ranked
+verbs and `foxx ingest` naming the file. A test that hand-builds a repository
+writes the files `foxx setup` would, from the same packaged templates, through
 this module — never from literals of its own, so a shipped value changes in one
 place (the template) and the suite follows it.
 
-`template_tune()` is the resolved `Tune` a fresh `fux setup` gives: what
+`template_tune()` is the resolved `Tune` a fresh `foxx setup` gives: what
 `--no-tune` reads, and what a test that needs "the shipped scoring" compares
 against.
 """
@@ -18,15 +18,15 @@ import dataclasses
 from functools import lru_cache
 from pathlib import Path
 
-from fux import tune as tune_mod
-from fux.constants import fixed
+from foxx import tune as tune_mod
+from foxx.constants import fixed
 
 
 def config_file(root: "Path | str", name: str) -> Path:
-    """`<root>/.fux/config/<name>.toml` -- THE shared address of a policy file (W-295).
+    """`<root>/.foxx/config/<name>.toml` -- THE shared address of a policy file (W-295).
 
     The address comes from `constants.toml [files]` and the parent directory is
-    created, so a hand-built repository never spells `.fux/config/` itself and a
+    created, so a hand-built repository never spells `.foxx/config/` itself and a
     test that writes `pii.toml` need not remember the directory exists.
     """
     path = Path(root) / fixed("files", name)
@@ -36,7 +36,7 @@ def config_file(root: "Path | str", name: str) -> Path:
 
 @lru_cache(maxsize=1)
 def template_tune() -> "tune_mod.Tune":
-    """The template's `Tune` — `--no-tune`'s, and a fresh `fux setup`'s."""
+    """The template's `Tune` — `--no-tune`'s, and a fresh `foxx setup`'s."""
     return tune_mod.load(Path("/nonexistent-l12-fixture"), enabled=False)
 
 
@@ -56,7 +56,7 @@ def chunk_bounds() -> dict[str, int]:
 
 
 def write_tune(root: Path, text: "str | None" = None) -> Path:
-    """Write `.fux/config/tune.toml` — the template verbatim, or `text` when given."""
+    """Write `.foxx/config/tune.toml` — the template verbatim, or `text` when given."""
     path = config_file(root, "tune")
     path.write_text(tune_mod.template_text() if text is None else text, encoding="utf-8")
     return path
@@ -110,7 +110,7 @@ def _toml(value: object) -> str:
 
 @lru_cache(maxsize=1)
 def template_index() -> "tune_mod.IndexLimits":
-    """The template's `[index]` — what `fux ingest` reads in a fresh repo."""
+    """The template's `[index]` — what `foxx ingest` reads in a fresh repo."""
     import tomllib
 
     data = tomllib.loads(tune_mod.template_text())["index"]
@@ -120,34 +120,34 @@ def template_index() -> "tune_mod.IndexLimits":
 
 
 def write_config(root: Path) -> "list[str]":
-    """Give a hand-built repo every config key L12 requires, as `fux setup` would.
+    """Give a hand-built repo every config key L12 requires, as `foxx setup` would.
 
-    Runs the engine's own writer (`setup.fill_missing`, which `fux doctor --fix`
+    Runs the engine's own writer (`setup.fill_missing`, which `foxx doctor --fix`
     uses too): a file the test wrote keeps every line it wrote, and gains only
     the keys it lacks, from the packaged templates.
     """
-    from fux import setup as setup_mod
+    from foxx import setup as setup_mod
 
     changed = setup_mod.fill_missing(root)
     if write_plugins(root):
-        changed.append(".fux/config/plugins.toml: written")
+        changed.append(".foxx/config/plugins.toml: written")
     return changed
 
 
 def write_plugins(root: Path, names: "list[str] | None" = None, *, force: bool = False) -> bool:
-    """Declare plugin packages in `root/.fux/config/plugins.toml` — THE shared fixture
+    """Declare plugin packages in `root/.foxx/config/plugins.toml` — THE shared fixture
     for W-289 phase 2 (SR-PLUGINS).
 
     Since phase 2 a repository decodes nothing until it declares the package
     that reads a format (P3). A hand-built test repository that decodes `.json`,
     `.pdf` or `.html` therefore needs this file, pinned to what is installed —
-    exactly what `fux setup --pin` writes. `names=None` declares every
+    exactly what `foxx setup --pin` writes. `names=None` declares every
     first-party DECODER package and the closure of what they depend on, which
     is the reading power every such repository had before phase 2; a test of
     P3 or P5 passes the few it means. Written only when absent unless `force`:
     a test that wrote its own declaration keeps it. Returns whether it wrote.
     """
-    from fux import plugins
+    from foxx import plugins
 
     target = plugins.path(root)
     if target.exists() and not force:
@@ -171,19 +171,19 @@ def configured_root() -> Path:
     """
     import tempfile
 
-    root = Path(tempfile.mkdtemp(prefix="fux-l12-root-"))
+    root = Path(tempfile.mkdtemp(prefix="foxx-l12-root-"))
     write_config(root)
     return root
 
 
 def shipped_output() -> dict:
-    """Every `.fux/config/output.toml` value as the template ships it, flat by key.
+    """Every `.foxx/config/output.toml` value as the template ships it, flat by key.
 
     What the retired `output_config.BUILT_IN` held — derived from the one
     template instead of a second copy (L12), with `json` meaning `[cli.json]
     enabled` as it always did.
     """
-    from fux import output_config
+    from foxx import output_config
 
     t = output_config.template()
     out: dict = {"json": t.resolve_json("ask")}
@@ -209,7 +209,7 @@ def cli_args(**given):
 def url_limits() -> dict:
     """`fetch_all`'s two required bounds as the template ships them — what a
     fresh repo's `[sources.url]` hands it (W-225 stage 3b)."""
-    from fux import setup as setup_mod
+    from foxx import setup as setup_mod
 
     url = setup_mod.template_config()["sources"]["url"]
     return {
@@ -221,18 +221,18 @@ def url_limits() -> dict:
     }
 
 
-def template_fux_toml() -> dict:
-    """`fux.toml` as the template ships it, parsed (W-225 stage 5e)."""
-    from fux import setup as setup_mod
+def template_foxx_toml() -> dict:
+    """`foxx.toml` as the template ships it, parsed (W-225 stage 5e)."""
+    from foxx import setup as setup_mod
 
     return setup_mod.template_config()
 
 
 def refusals_scan() -> dict:
-    """`.fux/config/refusals.toml [scan]` as the template ships it (W-225 stage 4b)."""
+    """`.foxx/config/refusals.toml [scan]` as the template ships it (W-225 stage 4b)."""
     import tomllib
 
-    from fux import setup as setup_mod
+    from foxx import setup as setup_mod
 
     return tomllib.loads(setup_mod.template_bytes(setup_mod.REFUSALS_TEMPLATE).decode("utf-8"))["scan"]
 
@@ -243,41 +243,41 @@ def refusals_scan_text() -> str:
 
 
 def inspect_template():
-    """`.fux/config/inspect.toml` as the template ships it — an `InspectConfig` (W-225 4c)."""
-    from fux import inspect_config
+    """`.foxx/config/inspect.toml` as the template ships it — an `InspectConfig` (W-225 4c)."""
+    from foxx import inspect_config
 
     return inspect_config.load(None)
 
 
 def inspect_args(**given) -> dict:
-    """`inspect_index`'s four required values as `fux inspect` resolves them with no
+    """`inspect_index`'s four required values as `foxx inspect` resolves them with no
     flags: the template's samples and `[report] top`, unless the test names one."""
     t = inspect_template()
     return {
         "retrieval_sample": t.retrieval_sample, "probe_sample": t.probe_sample, "top": t.top,
-        # W-225 stage 5f (R8): the flag has no default; `fux inspect` passes False.
+        # W-225 stage 5f (R8): the flag has no default; `foxx inspect` passes False.
         "rebuild_dictionary": False, **given,
     }
 
 
-# -- `.fux/sources.yaml` (W-294) ----------------------------------------------
+# -- `.foxx/sources.yaml` (W-294) ----------------------------------------------
 #
-# The retired `.fux/sources/dirs` and `.fux/sources/urls` were line-grammar
+# The retired `.foxx/sources/dirs` and `.foxx/sources/urls` were line-grammar
 # lists, and most hand-built repositories in this suite wrote one in one line.
 # These helpers keep that one line: they take the OLD grammar — what a reader of
-# the test already knows — and write the file fux reads now. `!` lines become
-# anchored `.fux/.fuxignore` patterns, as `fux setup`'s conversion makes them.
+# the test already knows — and write the file foxx reads now. `!` lines become
+# anchored `.foxx/.foxxignore` patterns, as `foxx setup`'s conversion makes them.
 # Writing paths keeps the URL entries already listed, and the reverse.
 
 
 def sources_path(root: Path) -> Path:
-    from fux.acquire import sourcesfile
+    from foxx.acquire import sourcesfile
 
     return Path(root) / sourcesfile.FILE
 
 
 def _existing_sources(root: Path):
-    from fux.acquire import sourcesfile
+    from foxx.acquire import sourcesfile
 
     path = sources_path(root)
     if not path.is_file():
@@ -286,9 +286,9 @@ def _existing_sources(root: Path):
 
 
 def render_sources(paths=(), urls=()) -> str:
-    """`.fux/sources.yaml` text for `sourcelist.Entry` rows — paths grouped by
+    """`.foxx/sources.yaml` text for `sourcelist.Entry` rows — paths grouped by
     flag, each URL entry stating the attributes its row declared."""
-    from fux.acquire import sourcelist, sourcesfile
+    from foxx.acquire import sourcelist, sourcesfile
 
     lists: dict[str, list[str]] = {name: [] for name in sourcesfile.PATH_LISTS}
     for entry in sorted(paths, key=lambda e: e.value):
@@ -316,8 +316,8 @@ def render_sources(paths=(), urls=()) -> str:
 
 def write_dirs(root: Path, text: str) -> Path:
     """The `paths:` half, from a retired-`dirs`-grammar `text`; `!` lines go to
-    `.fux/.fuxignore`, anchored. Returns the manifest's path."""
-    from fux.acquire import fuxignore, sourcelist
+    `.foxx/.foxxignore`, anchored. Returns the manifest's path."""
+    from foxx.acquire import foxxignore, sourcelist
 
     root = Path(root)
     entries = sourcelist.parse(text, sourcelist.DIRS, origin="<fixture dirs>")
@@ -325,9 +325,9 @@ def write_dirs(root: Path, text: str) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(render_sources([e for e in entries if not e.exclude], _existing_sources(root).urls),
                     encoding="utf-8")
-    excludes = [fuxignore.exclusion_pattern(e.value, is_dir=False) for e in entries if e.exclude]
+    excludes = [foxxignore.exclusion_pattern(e.value, is_dir=False) for e in entries if e.exclude]
     if excludes:
-        ignore = root / fuxignore.IGNORE_FILE
+        ignore = root / foxxignore.IGNORE_FILE
         have = ignore.read_text(encoding="utf-8") if ignore.is_file() else ""
         lines = [p for p in excludes if p not in have.split("\n")]
         if lines:
@@ -338,7 +338,7 @@ def write_dirs(root: Path, text: str) -> Path:
 
 def write_urls(root: Path, text: str) -> Path:
     """The `urls:` half, from a retired-`urls`-grammar `text`. Returns the path."""
-    from fux.acquire import sourcelist
+    from foxx.acquire import sourcelist
 
     root = Path(root)
     entries = sourcelist.parse(text, sourcelist.URLS, origin="<fixture urls>")
@@ -349,10 +349,10 @@ def write_urls(root: Path, text: str) -> Path:
 
 
 def listed_urls(root: Path) -> list[str]:
-    """The URLs `.fux/sources.yaml` lists, sorted."""
+    """The URLs `.foxx/sources.yaml` lists, sorted."""
     return [e.value for e in _existing_sources(root).urls]
 
 
 def listed_paths(root: Path) -> list[str]:
-    """The paths `.fux/sources.yaml` lists, sorted."""
+    """The paths `.foxx/sources.yaml` lists, sorted."""
     return [e.value for e in _existing_sources(root).paths]

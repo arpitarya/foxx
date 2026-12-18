@@ -1,14 +1,14 @@
 /** `run_query` — the shared spine of `ask`, `find` and `answer`.
  *
- * Twin of the pure half of `src/fux/query/__init__.py`. Everything that
+ * Twin of the pure half of `src/foxx/query/__init__.py`. Everything that
  * decides an answer lives here; the verbs are projections of it, which is why
  * `find` cannot rank differently from `ask`.
  *
- * 🔴 **This is where `.fux/config/tune.toml` enters, and where it did not until
+ * 🔴 **This is where `.foxx/config/tune.toml` enters, and where it did not until
  * 2026-09-12.** The gap was invisible for a month because the differential
  * arm's Python side called `scan.ask` directly — the same seam Node's `find`
  * called — so **both readers were ignoring the same file**. Pointed at
- * `run_query`, the path `fux find` actually uses, fux's own repo went 90 of 174
+ * `run_query`, the path `foxx find` actually uses, foxx's own repo went 90 of 174
  * discordant. [SR-NODE-SEARCH](../../../records/0153_node-search.md)
  * decision 8.
  *
@@ -25,7 +25,7 @@
  * precisely to change which document is first.
  */
 import { ask as scanAsk, mergedAsk, mergedHashes, queryTermHashes } from "./scan.mjs";
-import { FuxError } from "../errors.mjs";
+import { FoxxError } from "../errors.mjs";
 import { fold as minedFold, mergeTables, tableFromShards } from "./mined.mjs";
 import { fixed } from "../config/constants.mjs";
 import { indexes } from "../config/plugins.mjs";
@@ -56,8 +56,8 @@ import { forRepo as offForRepo } from "./off.mjs";
 
 /** The document-level multipliers and the directories they apply to.
  *
- * The weights come from `.fux/config/tune.toml`; the archived **declaration** still
- * comes from the committed `.fux/sources.yaml`, never from a path convention
+ * The weights come from `.foxx/config/tune.toml`; the archived **declaration** still
+ * comes from the committed `.foxx/sources.yaml`, never from a path convention
  * (SR-SOURCES). `archivedDirSet` carries the tolerance: a corpus
  * whose manifest cannot be read still answers, demoting nothing. */
 export function archivedRanking(root, tune, query = "") {
@@ -103,7 +103,7 @@ function maybeRerank(root, query, results, tune, top) {
 export function segmentsFor(root, scope, shards = null) {
   const [repo, packages, everything] = ["repo", "packages", "all"].map((k) => fixed("scope", k));
   if (![repo, packages, everything].includes(scope)) {
-    throw new FuxError(`scope must be one of ${repo}, ${packages}, ${everything} — got '${scope}'`);
+    throw new FoxxError(`scope must be one of ${repo}, ${packages}, ${everything} — got '${scope}'`);
   }
   const out = [];
   if (scope === repo || scope === everything) {
@@ -198,7 +198,7 @@ function withTier(tune, overrides) {
 
 /** One arm: tune, scan, rank, rerank, band.
  *
- * `useTune=false` is `--no-tune`: `.fux/config/tune.toml` is not read at all, so the
+ * `useTune=false` is `--no-tune`: `.foxx/config/tune.toml` is not read at all, so the
  * answer is the engine's own (SR-TUNE decision 11). A caller that has already
  * loaded a `Tune` passes it as `tune` rather than paying for a second parse.
  *
@@ -207,7 +207,7 @@ function withTier(tune, overrides) {
  * committed shard once. A caller that brings none gets one for this call only;
  * a verb brings its own so its display reads (`headings`) share it too.
  *
- * `fast` is `--fast` (W-242 Tier 1): read `.fux/runtime/` when it exists and is
+ * `fast` is `--fast` (W-242 Tier 1): read `.foxx/runtime/` when it exists and is
  * fresh, exactly as `run_query` does, and scan otherwise — never an error. The
  * scan stays the default. `path` in the result says which one answered. */
 export function runQuery(root, query, top, {
@@ -216,9 +216,9 @@ export function runQuery(root, query, top, {
   overlayOverride = null,
 }) {
   // Required, and a JS destructure cannot say so: a missing `compose` would read
-  // as `fux lexical` and silently drop the graph tier (W-225 stage 6, L12 R8).
+  // as `foxx lexical` and silently drop the graph tier (W-225 stage 6, L12 R8).
   for (const [name, value] of [["useTune", useTune], ["wantConfidence", wantConfidence], ["compose", compose]]) {
-    if (value !== true && value !== false) throw new FuxError(`runQuery: \`${name}\` is required (true or false)`);
+    if (value !== true && value !== false) throw new FoxxError(`runQuery: \`${name}\` is required (true or false)`);
   }
   const set = shardsFor(root, shards);
   // W-307 phase 3 (SR-LAW-16): this checkout's own edits win in its own
@@ -233,7 +233,7 @@ export function runQuery(root, query, top, {
   if (overlayOverride === null) set.overlay = overlay;
   let resolved = tune ?? loadTune(root, { enabled: useTune });
   // 🔴 **The freeze, enforced on the one line where it could be lost.**
-  // `compose: false` is `fux lexical`, which has no graph tier by definition;
+  // `compose: false` is `foxx lexical`, which has no graph tier by definition;
   // forcing both booleans off here rather than trusting the caller means a
   // repository whose `tune.toml` turns the tier on cannot make the frozen
   // baseline verb stop being a baseline.

@@ -8,10 +8,10 @@ status: accepted
 date: 2026-08-22
 amended: 2026-10-20
 feature: the prediction system — the R ids, their register, the rules that make a frozen claim mean something, and the classification of the runs those claims are measured by
-owns: [tests/test_regression_runs.py@5d8ba6a4bdcd, tools/t2-eval@cc5410393ce4, tools/quality-controls@2d9d50fe997f, tools/vector-gate@54116ebffca4, tools/section-size@610cd81f5c4c]
+owns: [tests/test_regression_runs.py@eb966c0c9149, tools/t2-eval@ca2d483bfc19, tools/quality-controls@9846ba109784, tools/vector-gate@94cc7a842db0, tools/section-size@f23f7121c3a1]
 laws: [L4, L13]
 timestamp: 2026-08-22T00:00:00Z
-content_sha: b8bdc557d9c5638cddc5b26b6c1afeafc33234fe80f393260693ad2f8d6b93c3
+content_sha: 1082860117748fa00a4d83d0b66ab282920b21179898a0379394cb6b4f618306
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -125,7 +125,7 @@ the tuned weights, the analysis. If any of those was authored by someone who had
 already read the evaluation queries, **the number is about *those queries*, not
 about the engine**, and no amount of threshold discipline recovers it.
 
-⚠ **Fux learned this the expensive way.** An enrichment written by an author who
+⚠ **Foxx learned this the expensive way.** An enrichment written by an author who
 had seen the failing queries measured **+9**; the same intervention written
 blind measured **+1**, and a second blind author measured **−1**. **The tell was
 not the score — it was that the informed arm broke *nothing*,** on a corpus
@@ -272,7 +272,7 @@ measure against it.
 - **The reproduce command must actually reproduce.** Findings that warrant a
   change graduate to [`work/proposals/`](../work/proposals/README.md) and, when
   accepted, to a record. **The evidence a ranking change needs is decision 19's
-  paired floor, measured in `fux-lab` on the golden test data** —
+  paired floor, measured in `foxx-lab` on the golden test data** —
   [SR-WORK-ENVIRONMENTS](0052_WORK-environments.md) decision 2 names the only
   place a measurement runs, and [SR-LAW-0](0002_LAW-0-authority.md) decision 2a
   is why no second corpus is demanded here.
@@ -370,7 +370,7 @@ asserts a known direction *and* a bounded magnitude; a leaked measurement has
 estimate."**
 
 **14. A delta smaller than the set's resolution is reported as "no detected
-change", whoever authored it.** Fux's engine is deterministic, so *run-to-run*
+change", whoever authored it.** Foxx's engine is deterministic, so *run-to-run*
 variance is zero — **and that is not the variance that matters.** The variance
 that matters is **author-to-author**, and it has been sampled exactly twice:
 `+1` and `−1` on a 50-query set.
@@ -382,7 +382,7 @@ meta-analysis of >120 Kaggle competitions recommends **≥10 000 examples** to b
 safe from adaptive effects. **Fifty queries is under-powered and this record
 says so rather than letting a future reader discover it.**
 
-⚠ **This applies retroactively to fux's own numbers, and that is the point.**
+⚠ **This applies retroactively to foxx's own numbers, and that is the point.**
 The blind arms' `+1` and `−1` are below the floor: the honest reading is **no
 detected effect**, not `+1`. What survives is the **concordance** — both blind
 authors broke the same two queries, the informed author preserved exactly those
@@ -393,7 +393,7 @@ the *broke nothing* sentence that was actually filed, and the one to cite.
 BUILT 2026-08-28, and BUILT IS NOT PROVEN.** *Neural Retrievers are Biased Towards LLM-Generated Content* (KDD 2024)
 establishes **source bias**: retrievers rank LLM-written text higher
 independently of whether it informs, and the effect reaches re-rankers. Every
-fux enrichment arm added ~70 tokens of fluent LLM prose to nine of ten documents
+foxx enrichment arm added ~70 tokens of fluent LLM prose to nine of ten documents
 with **no matched control**, so **text *presence* and text *content* are not
 separable in any number this project has filed.**
 
@@ -520,7 +520,7 @@ and W-87 P2's headline metric is not computable from what exists today.
 
 ✅ **CONFIRMED by a second blind annotator, 2026-08-28** —
 [the agreement run](../work/regression/2026-08-28-annotator-agreement/report.md).
-A different fresh session, denied the goldens, the scores, `fux` itself **and
+A different fresh session, denied the goldens, the scores, `foxx` itself **and
 the first annotator's answers**, judged **26 of 50** multi-document. The two
 agree at **Cohen's κ = 0.960** — 49/50 on the multi/single call, 86 % on the
 exact document set, mean Jaccard 0.943 — and **both name the same 25**.
@@ -535,7 +535,7 @@ corpus three ways needs the blind/informed question answered before any number
 from it may be cited.
 
 ⚠ **`tools/vector-gate/` was retargeted 2026-09-12 and this record owns it.**
-Its README defaulted `$Q` to `fux-playground`'s goldens; **there is no default
+Its README defaulted `$Q` to `foxx-playground`'s goldens; **there is no default
 now**, and the directory carries what the retirement costs: the *retrieval* half
 of the gate cannot be re-run as filed, and `cross_arm.py` — which compares two
 implementations' **vectors** and needs no goldens at all — is the half that can.
@@ -543,10 +543,10 @@ That half then ran on golden data:
 [`2026-09-12-vector-gate-crossarch`](../work/regression/2026-09-12-vector-gate-crossarch/report.md).
 
 🔴 **And the corpus it was run on is gone.** Every number in this decision was
-produced on `fux-playground`, which [SR-WORK-ENVIRONMENTS](0052_WORK-environments.md) made
+produced on `foxx-playground`, which [SR-WORK-ENVIRONMENTS](0052_WORK-environments.md) made
 Arpit's hands alone on 2026-09-11. **The filed numbers stand exactly as
 measured** (SR-WORK-ENVIRONMENTS decision 4, forward only); **a re-run does not exist**
-until the control is rebuilt on a golden rung in `fux-lab`
+until the control is rebuilt on a golden rung in `foxx-lab`
 ([`work/golden/`](../work/golden/README.md)). A session that re-runs any of
 the three controls against the old corpus is breaking a law, not reproducing a
 number.
@@ -588,11 +588,11 @@ close the P2 `recall@k` question W-87 filed:
 - [`relevance_audit.py`](../tools/quality-controls/relevance_audit.py) —
   checks whether the goldens' relevance format needs new annotation before
   `recall@k` can be computed. **Its first run (2026-08-27) was vacuous**: it
-  read an `expect`-list schema key that `fux-playground/goldens/queries.jsonl`
+  read an `expect`-list schema key that `foxx-playground/goldens/queries.jsonl`
   has never had, and reported "0 asserted" for all 50 — a reading of a field
   that does not exist, not a finding. **Fixed 2026-08-28** (Claude Code) to the
   real schema — one scalar `doc` + `max_rank` per golden, confirmed against
-  `fux-playground/check.py` — and re-run: all 50 goldens assert exactly one
+  `foxx-playground/check.py` — and re-run: all 50 goldens assert exactly one
   `doc`. `recall@k` over this set **is** `hit@k`; what remains is a
   completeness declaration (is the asserted `doc` the only relevant one?),
   `arpit` lane, tracked in [W-87 → W-204](../work/regression/2026-09-22-golden-final-score/FINAL-SCORE.md) P2.
@@ -695,7 +695,7 @@ legal, complete state — `pre-registered, not yet measured`.** Added 2026-08-27
 
 - **The situation.** R10's threshold was frozen and committed to
   `work/regression/2026-08-27-r10-separation-floor/evidence/PRE-REGISTRATION.md`
-  and the measurement could not start — it needed `fux-playground`, which did
+  and the measurement could not start — it needed `foxx-playground`, which did
   not exist on the build machine. ⚠ **Since 2026-09-11 it needs something
   else**: [SR-WORK-ENVIRONMENTS](0052_WORK-environments.md) put every measurement on the golden
   ladder, so R10 is measured on a rung or re-registered, never restarted where
@@ -1142,7 +1142,7 @@ exercise it — and every pre-registration names the rows it relies on. A featur
 with no row is not measurable yet, and says so.
 
 **23d. Where the data lives is SR-WORK-ENVIRONMENTS's call, and who writes it is the blind rule's.**
-Test data is fux-lab's golden data ([SR-WORK-ENVIRONMENTS](0052_WORK-environments.md)); anything
+Test data is foxx-lab's golden data ([SR-WORK-ENVIRONMENTS](0052_WORK-environments.md)); anything
 answer-bearing — documents a question depends on, and the questions and answers —
 is written by the key's author, never by a session that tests the engine
 (decision 11). Mechanics that carry no answer (declaring an archived directory,
@@ -1191,21 +1191,21 @@ it never carries the list as a literal that a later addition leaves behind.
 
 **24b. [`arm_corpus.py`](../tools/quality-controls/arm_corpus.py) builds an arm's
 corpus, and an arm gets its OWN copy.** Two engines writing different index
-formats cannot share a `.fux/`, and two analyzers writing different terms must
+formats cannot share a `.foxx/`, and two analyzers writing different terms must
 not; the comparison is **end to end** — same document bytes, ingested, indexed,
 ranked and answered by each arm separately.
 
-- 🔴 **It never writes into `fux-lab/corpora/golden/rung-*/`.** Those are the
+- 🔴 **It never writes into `foxx-lab/corpora/golden/rung-*/`.** Those are the
   frozen rungs, and **`corpora/` is kept, not scratch** (Arpit, 2026-09-12).
-  Copies go under `fux-lab/arms/runs/`, and it **deletes and recreates** rather
+  Copies go under `foxx-lab/arms/runs/`, and it **deletes and recreates** rather
   than re-using: a copy ingested twice by two engines is not an arm, it is a
   mixture.
-- **Each arm's own `fux setup` writes its own config**, so every default in it is
+- **Each arm's own `foxx setup` writes its own config**, so every default in it is
   that arm's. `[bm25f] b` differing between arms **is** the arm.
 - **The source declarations are held identical**, because *what is in the corpus*
   is not the variable under test.
 - 🔴 **A seed document an arm SKIPS is reported and is never patched away.**
-  `fux-engine 1.0.0` has no `formats.toml` and indexes `.md`/`.txt` only, so it
+  `foxx 1.0.0` has no `formats.toml` and indexes `.md`/`.txt` only, so it
   cannot see 4 of the 28 golden seed documents. **That is the arm**; forcing it
   would measure an engine nobody ships, and hiding it would attribute a
   capability difference to ranking.
@@ -1214,12 +1214,12 @@ ranked and answered by each arm separately.
   own history instead.
 
 **24c. The golden harness takes its ENGINE as a parameter, and its band flag with
-it.** `golden_run.py` gained `--fux`, `--tree`, `--arm` and `--no-band` so that
+it.** `golden_run.py` gained `--foxx`, `--tree`, `--arm` and `--no-band` so that
 one harness serves a single-arm run and a version benchmark alike, with every row
 stamped with the arm that produced it.
 
 🔴 **`--band` had to become per arm, and hardcoding it would have failed
-silently in the worst available way.** `fux-engine 1.0.0`'s `ask` has no
+silently in the worst available way.** `foxx 1.0.0`'s `ask` has no
 `--band`, and **argparse exits 2 on an unknown flag** — so an arm run with it
 hardcoded records an *empty result* for every question, thousands of them, and
 those rows read as a catastrophic ranking collapse rather than as a flag error.
@@ -1230,7 +1230,7 @@ the trap is not hypothetical.** The harness now passes `ask --band --why` and
 records `derivation.gates` on every hand-off row, because
 [SR-WORK-QUALITY](0056_WORK-quality.md) decision 13 requires the run that
 produces the funnel's counts to capture them — **that rule is stated there and
-not here**. `fux-engine 1.0.0`'s `ask` has **no `--why` either**, measured
+not here**. `foxx 1.0.0`'s `ask` has **no `--why` either**, measured
 against the arm venv phase B actually ran, so the harness carries `--no-why`
 beside `--no-band` and that arm's `gates` are **`null`, never zeros**. 🔴 **Zeros
 would be the worse failure of the two**: an unknown-flag collapse at least looks
@@ -1415,9 +1415,9 @@ the baseline arm, never by the capturing hand. ⚠ **Its first capture STOPPED o
 G0** (a build defect: tie-breaks on a display string) and was re-captured on the
 fixed engine with the bar unchanged — the STOP is filed beside it, unscored.
 
-**Filed under this record, no decision moved** (W-288, 2026-10-20): `tools/section-size/measure.py` imports the heading grammar and the limits seam from `fux.decode.ext` ([SR-DECODE](0139_decode.md) decision 24). What it measures is unchanged.
+**Filed under this record, no decision moved** (W-288, 2026-10-20): `tools/section-size/measure.py` imports the heading grammar and the limits seam from `foxx.decode.ext` ([SR-DECODE](0139_decode.md) decision 24). What it measures is unchanged.
 
-**W-289 phase 2 (2026-10-20) — no decision here moved.** `tools/quality-controls/w115_instrument.py` imports the four decoders it instruments from their plugin packages (`fux_decoder_json.json`, `.jsonl`, `fux_decoder_xml.xml`, `fux_decoder_config.yaml`); what it measures is unchanged.
+**W-289 phase 2 (2026-10-20) — no decision here moved.** `tools/quality-controls/w115_instrument.py` imports the four decoders it instruments from their plugin packages (`foxx_decoder_json.json`, `.jsonl`, `foxx_decoder_xml.xml`, `foxx_decoder_config.yaml`); what it measures is unchanged.
 
 ### Consequences
 
@@ -1460,7 +1460,7 @@ fixed engine with the bar unchanged — the STOP is filed beside it, unscored.
   threshold and states no delta, so a classification on it would be a label with
   nothing to label. The check reads the same declaration the evidence rule
   reads, so the two cannot drift apart.
-- ⚠ **Fux's own enrichment numbers are downgraded by its own rule** — decision
+- ⚠ **Foxx's own enrichment numbers are downgraded by its own rule** — decision
   14. **A discipline whose first act is to weaken the evidence that motivated it
   is behaving correctly.**
 
@@ -1474,7 +1474,7 @@ fixed engine with the bar unchanged — the STOP is filed beside it, unscored.
 | **"An artifact whose author has seen the evaluation set is not evidence"** | **refused.** Four faults, each named by a standard: *has seen* is the binary CONSORT 2025 abandons; *seen* is undefined exactly where teams fail (queries? judgments? a thread naming a bad query?); *is not evidence* is a prohibition and will be violated quietly where TREC's reclassification would not; and *upper bound* asserts a bounded magnitude a leak does not have. It was also silent on power and on controls |
 | **Ban informed artifacts outright** | **you cannot unsee.** Everyone working on this project accumulates exposure, so a ban ends with nobody eligible to author anything — and the rule would then be ignored rather than repealed |
 | **Rely on disclosure alone, with no sealed set** | BIG-bench's canary is the counter-example: a marker embedded *so that* labs could exclude it, and reproducible by a model trained on it regardless. Disclosure is the fallback; decision 15 owes the control |
-| **Enforce it in `fux enrich`** | fux never calls a model — **the author is outside the program**, so there is nothing for the code to check. This is a measurement-protocol rule and its enforcement lives where runs are filed |
+| **Enforce it in `foxx enrich`** | foxx never calls a model — **the author is outside the program**, so there is nothing for the code to check. This is a measurement-protocol rule and its enforcement lives where runs are filed |
 
 ### Reference (required)
 
