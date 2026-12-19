@@ -710,6 +710,13 @@ that starts passing is reported as **XPASS** and *fails* the run, so a closed
 gap gets recorded deliberately instead of drifting. Borrowed from pytest.
 See [SETUP-PLAYGROUND](../work/setup/foxx-playground.md).
 
+**Playbook** — What a team has written down about how work is done here, in
+four kinds of page: **decisions** (what we chose, and why), **rules** (what must
+always or never happen), **runbooks** (the steps, in order) and **lessons** (what
+went wrong, and what we do now instead). foxx is its index. No layout is
+required — foxx needs only a path. How to start one:
+[`playbook.md`](playbook.md); the agent's version is the `foxx-playbook` skill.
+
 **Playground (`foxx-playground`)** — A **separate sibling repository** that is
 Arpit's sandbox, and nothing else. Who may touch it and what it may be used for
 are stated by [SR-WORK-ENVIRONMENTS](../records/0052_WORK-environments.md); this entry does not restate

@@ -140,6 +140,11 @@ GUIDE_SKILLS: tuple[tuple[str, str], ...] = (
     # section is *propose the command, do not run it*, because the moment an
     # agent notices a bad result is exactly when it would be tempted to.
     ("foxx-correct", "CORRECT-SKILL.md"),
+    # `foxx-playbook` writes the PAGES foxx indexes -- decisions, rules,
+    # runbooks, lessons -- not foxx's own files. Committed and read by every
+    # agent, so it is a skill and never ambient (decision 9a), and its rule is
+    # the same as `foxx-correct`'s: write when asked, otherwise propose.
+    ("foxx-playbook", "PLAYBOOK-SKILL.md"),
 )
 
 #: **Path-scoped pointers** (decision 15): a short rule that loads when an agent
