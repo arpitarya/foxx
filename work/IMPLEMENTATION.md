@@ -28,6 +28,14 @@ Rules:
 
 ---
 
+## 2026-12-19 — **W-309, W-310: leftover worktrees dropped by Arpit**
+
+| | |
+|---|---|
+| **shipped** | Worktrees `W-307`, `W-307-p5`, `strange-margulis-0481e9`, `beautiful-euler-ab4ae0` and the lockmaster landing worktree for the last removed on the Mac; branches `lm/W-307`, `lm/W-307-p5`, `claude/strange-margulis-0481e9`, `claude/beautiful-euler-ab4ae0` deleted; merged PR branches `claude/project-thread-dsua96` and `claude/project-thread-9p3mjk` deleted on GitHub. |
+| **evidence** | Arpit's ruling 2026-12-19 ("do the cleanup … do all of that"); W-309's 2026-12-19 check (nothing missing from main); `git rev-list origin/main..<branch>` = 0 for every deleted branch but `lm/W-307-p5`, whose commit was carried onto main on 2026-12-19. |
+| **outcome** | W-309 and W-310 closed, both archived. W-311 (`reverent-austin-e52458`, another live session's) not ruled and left open. |
+
 ## 2026-12-19 — **How to write a playbook: `docs/playbook.md` and the `foxx-playbook` skill**
 
 | | |
