@@ -100,6 +100,7 @@ docs/               WHAT THE PROJECT IS
   how-foxx-is-used.md            the five usage stories — the README's long form, for marketing and adoption
   why-foxx.md                    plain words, foxx vs grep, measured results, who it is for, the FAQ — moved out of the README 2026-12-16
   features.md                   what foxx does in full: who reads it, setup, agents, packages, formats, commands — moved out of the README 2026-12-16
+  playbook.md                   what a playbook is, a suggested layout, how to write a page foxx finds — the foxx-playbook skill's human twin
   under-the-hood.md             diagrams, the laws, security, roadmap, status, contributor reading order — moved out of the README 2026-12-16
   publish-an-index-package.md   the package author's recipe: ingest, `foxx pack`, ship
   index.md          the OKF bundle root — this file

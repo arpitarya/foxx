@@ -5,13 +5,13 @@ name: SR-AGENT-POLICY
 title: "SR-AGENT-POLICY (0132) — Foxx ships the policy its consumers need to read it correctly"
 description: "Foxx's readers are AI agents, and an engine whose output is misread is an engine that does not work. Foxx emits intent-neutral facts and ships one canonical policy rendered into each agent's native format, installed by foxx setup from a declaration, never from detection, and never clobbering a file the consumer owns."
 status: accepted
-amended: 2026-10-20
+amended: 2026-12-19
 date: 2026-08-22
 feature: the agent-facing policy and skill artifacts Foxx ships, and their installer
-owns: [src/foxx/templates/agents@21e4399d4490]
+owns: [src/foxx/templates/agents@d9b9ee1e7dd6]
 laws: [L2, L6]
 timestamp: 2026-08-22T00:00:00Z
-content_sha: bff321a28724b9aa5610385dda43659a321d8bf973487882b7b0d3970392550d
+content_sha: 0ea2a6d06363eb09732589dc7674ee3134b70c5aac02b074c4da66e68f08660f
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -531,7 +531,7 @@ the drift test) and the hook is **executable or inert**.
 
 | kind | count | destinations | loads |
 |---|---|---|---|
-| **guide skills** — `foxx-search`, `foxx-answer`, `foxx-graph`, `foxx-index`, `foxx-maintain`, `foxx-mcp`, `foxx-sources`, `foxx-config`, `foxx-fetcher`, `foxx-pii`, `foxx-inspect`, `foxx-correct`, `foxx-serve` | 13 templates | every vendor's skill surface, byte-identical (decision 10) — three directories since decision 16 | on a description match, or when invoked |
+| **guide skills** — `foxx-search`, `foxx-answer`, `foxx-graph`, `foxx-index`, `foxx-maintain`, `foxx-mcp`, `foxx-sources`, `foxx-config`, `foxx-fetcher`, `foxx-pii`, `foxx-inspect`, `foxx-correct`, `foxx-serve`, `foxx-playbook` | 14 templates | every vendor's skill surface, byte-identical (decision 10) — three directories since decision 16 | on a description match, or when invoked |
 | **path-scoped pointers** — `sources`, `decoder`, `enrich`, `fetcher`, `pii`, `config`, `index` | 7 topics × 3 templates | `.kiro/steering/foxx-<t>-files.md` (`fileMatch`), `.claude/rules/foxx-<t>-files.md` (`paths:`), `.github/instructions/foxx-<t>-files.instructions.md` (`applyTo:` explicit globs) | when the agent works on that plane's own files under `.foxx/` or `foxx.toml` |
 | **Kiro auto guides** — `usage`, `search`, `answer`, `graph`, `mcp` | 5 templates | `.kiro/steering/foxx-<t>-guide.md` (`inclusion: auto`) | on a description match |
 
@@ -539,6 +539,17 @@ the drift test) and the hook is **executable or inert**.
 `setup.GUIDE_SKILLS`, `PATH_SCOPED_TOPICS` and `AUTO_GUIDE_TOPICS` are the
 roster; `AGENT_FILES` expands them, so the table is still the whole of the
 routing.
+
+⚠ **`foxx-playbook` joined on 2026-12-19 (Arpit's ask: *"create a skill for
+the same"*), the one guide about the pages foxx indexes rather than foxx
+itself** — how to start a playbook, the four kinds of page, how to write a page
+foxx can find, and how a mistake becomes a line. Its human twin is
+[`docs/playbook.md`](../docs/playbook.md). The pages it writes are committed
+and every agent follows them, so it is a skill and never ambient (decision 9a),
+and it carries `foxx-correct`'s rule: **write when asked, otherwise propose.**
+**No path-scoped pointer and no Kiro auto guide:** a playbook has no fixed path
+for a pointer to match (the layout is the consumer's; foxx needs only a path),
+and a description-triggered load would have an agent volunteering pages unasked.
 
 ⚠ **`foxx-serve` joined on 2026-09-22 ([SR-SERVE](0158_serve.md)), the SECOND
 guide whose verb writes nothing at all**, and it takes `foxx-inspect`'s

@@ -177,12 +177,19 @@ Your teammates, their editors, your CI and their agents now get the same answers
 | See it all in a browser | `foxx serve` |
 | Check the setup | `foxx doctor` (read-only, offline) |
 
+**Working in several git worktrees?** Each checkout answers for itself: your own
+uncommitted edit wins in your own questions, and another worktree's unmerged
+change appears under the answer in a *pending* lane — labelled, with the lines
+that changed, never mixed into the results (`foxx worktrees` lists the checkouts;
+`--no-pending` hides the lane). See [how foxx is used](docs/how-foxx-is-used.md).
+
 **Every verb and flag** is in [`docs/commands.md`](docs/commands.md).
 
 ## Learn more
 
 | | |
 |---|---|
+| [**Write a playbook**](docs/playbook.md) | what a playbook is, a suggested layout, how to write a page foxx finds, how a mistake becomes a line |
 | [**Why foxx**](docs/why-foxx.md) | foxx in plain words, foxx vs grep, what is measured (failures included), who it's for, the FAQ |
 | [**What foxx does**](docs/features.md) | who reads the index, setup in detail, agents, packages that ship their own index, the formats it reads, everyday commands |
 | [**How foxx is used**](docs/how-foxx-is-used.md) | five short stories: the terminal, a pull request, a coding agent, a package, no AI at all |
@@ -192,7 +199,7 @@ Your teammates, their editors, your CI and their agents now get the same answers
 
 ## Status
 
-**`7.0.0` is the latest release** on PyPI and npm (`foxx-engine`). Every change is in [`CHANGELOG.md`](CHANGELOG.md).
+**`7.0.1` is the latest release** on PyPI and npm (`foxx-engine`). Every change is in [`CHANGELOG.md`](CHANGELOG.md).
 
 ⭐ **Star the repo** if foxx saved you, or your agent, from one confident wrong answer.
 

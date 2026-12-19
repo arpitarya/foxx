@@ -11,60 +11,60 @@
 
 [[package]]
 name = "foxx-decoder-config"
-version = "7.0.0"
+version = "7.0.1"
 digest = "sha256:c0b02ffe6db83065cab210c1687372f89d17b9f40404ea2a08190f529eef31ab"
 
 [[package]]
 name = "foxx-decoder-html"
-version = "7.0.0"
+version = "7.0.1"
 digest = "sha256:0bc66260fc74589eb5021fb1d984bef580f62b22108a59863c8f3839aefb4759"
 
 [[package]]
 name = "foxx-decoder-image"
-version = "7.0.0"
+version = "7.0.1"
 digest = "sha256:35c9c7b7bccbf994d8ca6e4e1a93189bfdc6d8780f6c771c7fca77b4cc6630c9"
 
 [[package]]
 name = "foxx-decoder-json"
-version = "7.0.0"
+version = "7.0.1"
 digest = "sha256:c695c035c101ef007762bd21492e488b53ceb0f3ab8caf9d3f2a3de492516e61"
 
 [[package]]
 name = "foxx-decoder-mail"
-version = "7.0.0"
+version = "7.0.1"
 digest = "sha256:975670d297120c9a618100ad30aa7aab4772bc019aff3f77ff3cf7fad8ecfbd1"
 
 [[package]]
 name = "foxx-decoder-office"
-version = "7.0.0"
+version = "7.0.1"
 digest = "sha256:297944cfb2f97e26c74670514c1e473362da271e89491d4e3d8edfa6b2f978ab"
 
 [[package]]
 name = "foxx-decoder-pdf"
-version = "7.0.0"
+version = "7.0.1"
 digest = "sha256:c5ed6e09c4aac3dae1fb3ef841d8e861319403af34f3f10f938d3765629589f7"
 
 [[package]]
 name = "foxx-decoder-sheet"
-version = "7.0.0"
+version = "7.0.1"
 digest = "sha256:9465057f01d5c4bcb0fe45b006b8aa2cf37d6bd85146903c065d128a7171af79"
 
 [[package]]
 name = "foxx-decoder-svg"
-version = "7.0.0"
+version = "7.0.1"
 digest = "sha256:9a1cfe72d74de113edf58cb9e3249f323fa37bf3a9b49151622b82b05354e6bb"
 
 [[package]]
 name = "foxx-extension-table"
-version = "7.0.0"
+version = "7.0.1"
 digest = "sha256:71a73737d013623430aec919d9df9bc840347f89951e6d5694343849a26b45c2"
 
 [[package]]
 name = "foxx-fetcher-cdp"
-version = "7.0.0"
+version = "7.0.1"
 digest = "sha256:34f9a0a3879aefa668d8978f67b624dceb23779df6125edf3c85059b284be5bf"
 
 [[package]]
 name = "foxx-fetcher-http"
-version = "7.0.0"
+version = "7.0.1"
 digest = "sha256:f848a9a969bb1e1850ffc84b104fa9bf95fe817b60d8eb659a64d6b3f138cf4d"

@@ -121,6 +121,11 @@ OPERATING_GUIDES = frozenset(
         # that rule rather than paraphrasing it. A block copied in here would be
         # a third copy of a rule the page already renders.
         "SERVE",
+        # The playbook guide. It is about writing the pages foxx indexes, and it
+        # POINTS at `foxx-archived-results` for reading an archived result
+        # rather than carrying the block; its own archived advice is how to
+        # retire a page (`supersedes:`, an archived path), not how to read one.
+        "PLAYBOOK",
     )}
     | {f"steering-foxx-{t}-files.md" for t in (
         "sources", "decoder", "enrich", "fetcher", "pii", "config", "index",
@@ -197,7 +202,7 @@ def test_the_operating_guides_are_deliberate():
     exempt a file that does not exist yet from a check it should face."""
     from foxx import setup as setup_mod
 
-    assert len(OPERATING_GUIDES) == 39
+    assert len(OPERATING_GUIDES) == 40
     assert not OPERATING_GUIDES & NOT_A_POLICY_RENDERING
     shipped = {tpl for files in setup_mod.AGENT_FILES.values() for _rel, tpl in files}
     assert OPERATING_GUIDES <= shipped, sorted(OPERATING_GUIDES - shipped)

@@ -28,6 +28,27 @@ play: the worklog is the granular, per-exchange trail.
 
 
 
+## 2026-12-19 — how to write a playbook: a guide and the `foxx-playbook` skill  ·  Claude Code, cloud (Opus 5.5)
+
+- **Asked (Arpit):** *"creating a playbook is not a common practice — create a documentation of what a playbook is and how to create one, create a skill for the same … this kind of playbook structure is a suggestion from me but can be done in any other manner as well, foxx just needs a path. Research and propose, create AI-facing docs."*
+- **Researched:** decision records (Nygard), runbooks, GitLab's handbook-first, Diátaxis, and the AAIF guidance on `AGENTS.md` (keep it short, only what the agent cannot infer; mixed measured effect on task success) — the case for a playbook read on demand rather than an instruction file read on every request.
+- **Done:** `docs/playbook.md` (For humans / For AI agents): the four kinds of page, *foxx needs a path, nothing else*, a suggested `docs/playbook/` layout marked as a suggestion, starting one, a findability table quoting the shipped field weights (heading 3.0, title 2.0, path 1.5, body/tags/link text 1.0 — checked against `tune.toml.txt`, `parse.py` and `extract.py`), templates, a mistake becomes a line, `supersedes:` (repo-root relative) and archived paths. **`foxx-playbook`** joins `GUIDE_SKILLS` (14), written by `foxx setup` to every skill surface; write when asked, otherwise propose; no path-scoped pointer or Kiro auto guide (SR-AGENT-POLICY 15a amended). Router row in `foxx-usage`; glossary term; README *Learn more*; registry rows; CHANGELOG *Unreleased*.
+- **Not done, for Arpit:** whether `foxx setup` should offer to scaffold `docs/playbook/` — deliberately not built, since an empty page is found and says nothing.
+
+## 2026-12-19 — W-258 §1 run from the cloud; two defects fixed  ·  Claude Code, cloud (Opus 5.5)
+
+- **Asked (Arpit):** *"implement all build and testing work items resolve the blockers"*, after PR 53 merged.
+- **Done:** W-258 §1, pre-registered first, then run from the cloud container on seven `raw.githubusercontent.com` sources, with one page (on this branch) taken down mid-run. PASS 4/4, `informed`. The setup found two defects, fixed with tests: a URL whose first decode failed was never fetched again (`validate()` said "unchanged" about a record that did not exist), and every query crashed on an empty index (Python only; Node already guarded it). SR-ACQUIRED, SR-INGEST and SR-RANKING were restated.
+- **Not done:** W-258 §2 can't run here, because the proxy authenticates GitHub's API (15 000/h), so no 429 comes back. W-281 needs the `foxx-lab` ladder on the Mac. W-309 needs Arpit's word before anything on his Mac is deleted, and this session's link to the Mac dropped mid-session.
+
+## 2026-12-19 — the queue brought up to date; W-307 closed  ·  Claude Code, cloud (Opus 5.5)
+
+- **Asked (Arpit, voice):** *"Get the open work file up to date, and then start implementing whatever is in green."*
+- **Found:** W-307 phase 5 was written on 2026-12-18 (`lm/W-307-p5`, `089b282c`, Sonnet 5.5) and never landed — it queued behind an edit in main's checkout, then the rename to Foxx moved every path under it. All three worktrees on the Mac are *prunable* (their `.git` files name the old `my_programs/fux`).
+- **Done:** phase 5 carried onto main with fux → foxx applied (README paragraph, *Five worktrees at once* in `how-foxx-is-used.md`, W-307 archived, SR-LAW-15/16 and SR-WORKTREES links repointed, registry rows, IMPLEMENTATION row), plus the two record edits left uncommitted in that worktree. Ages recomputed. W-309 now says what each worktree holds — nothing that is not on main — and recommends dropping all three; the call stays Arpit's. Session 8a8e6fb3's NOW.md rows closed (its worktree is in W-309).
+- **Also fixed:** `test_the_email_is_read_once_and_held_in_memory_only` failed on any host that sets a `GIT_CONFIG*` variable (this container sets three), because `asker_email` turns its cache off by design there; the test now clears them. `llms-full.txt` regenerated. CI's Node arm then showed the differential harness itself ignored W-307 phase 3: its Python side took headings from the committed record while both readers use the edited file's overlay record; `node_arm.py` now reads `overlay.record_for` (shard 8/10: 1 discordant → 0).
+- **Not done:** W-281 DoD 5 is a timed capture inside the next measured run on the Mac (`foxx-lab` rungs); there is no run to time from the cloud. Research items are Cowork's (rule 37a). W-258 and W-309 are Arpit's.
+
 ## 2026-12-18 — fux is renamed Foxx, everywhere  ·  Cowork (Opus 5.5)
 
 - **Asked (Arpit, voice):** pick a short, playful name; chose **Foxx** (still said "fox"); "rename it everywhere, including the directory and the repository", full depth, sibling repos too, commit and push.

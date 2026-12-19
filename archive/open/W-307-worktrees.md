@@ -5,8 +5,8 @@ description: "Arpit, 2026-12-10 and 2026-12-12 (voice, then chat): foxx works pr
 item: W-307
 filed: 2026-12-12
 filed_by: "Arpit (Claude Code, Fable 5.2)"
-updated: 2026-12-17
-updated_by: "Claude Code (Sonnet 5.5)"
+updated: 2026-12-19
+updated_by: "Claude Code (Opus 5.5)"
 ball: agent
 ---
 
@@ -21,7 +21,7 @@ ball: agent
 | 2 | One local config file, never committed, names the worktrees — a folder that holds them, or each one by path — and works through symlinks | foxx knows every checkout of this repository | ✅ 2026-12-16 |
 | 3 | In any checkout, files edited since the last index are re-read at question time | your own latest edit is the copy that answers | ✅ 2026-12-17 (Python; Node reads the overlay Python built — see SR-WORKTREES d14) |
 | 4 | Main (and every checkout) shows what other worktrees have changed, beside its own answer, labelled "not merged" | "Node 18 now, Node 20 pending" | ✅ 2026-12-17 (`ask` and `foxx_search`, Python and Node — see SR-WORKTREES d16–23; `answer`/`serve` show none by decision) |
-| 5 | Node does the same; docs written; each phase creates or amends its record and updates this table | one behaviour on both readers, records true | ⏳ |
+| 5 | Docs written (README, how-foxx-is-used); the item closed and archived. Node reads what Python's questions left (overlay, pending lane) — no Node register, by decision (SR-WORKTREES d22) | the worktree story is told; records true | ✅ 2026-12-19 (written 2026-12-18 on `lm/W-307-p5`, which never landed; carried onto main after the Foxx rename) |
 
 **Arpit, 2026-12-10 (voice):** *"I work on work trees … there will be two indexes
 … How do we make sure that the updated document is the only one that gets

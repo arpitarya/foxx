@@ -28,6 +28,30 @@ Rules:
 
 ---
 
+## 2026-12-19 — **How to write a playbook: `docs/playbook.md` and the `foxx-playbook` skill**
+
+| | |
+|---|---|
+| **shipped** | `docs/playbook.md` (what a playbook is, a suggested layout, writing a page foxx finds, templates, a mistake becomes a line, For AI agents); `src/foxx/templates/agents/PLAYBOOK-SKILL.md`, the fourteenth `GUIDE_SKILLS` entry, written by `foxx setup` to every skill surface; a router row in `foxx-usage`. |
+| **evidence** | `tests/test_setup_agents.py` (14 guides, each on every skill surface), `tests/test_agent_policy_agreement.py` (40 operating guides); full fast suite green. |
+| **outcome** | SR-AGENT-POLICY 15a amended (14 templates, why no pointer or auto guide). Open for Arpit: should `foxx setup` scaffold `docs/playbook/`? Not built. |
+
+## 2026-12-19 — **W-258 §1: a source that disappears, on a real network (PASS); two defects fixed**
+
+| | |
+|---|---|
+| **shipped** | `ingest/run.py` asks `validate()` only about URLs that have a prior record, so a URL whose first decode failed is fetched again once its line is fixed; `query/rank.py` `Corpus.avg_wlen` is 0.0 on an empty index (Node already was), so `ask`/`find`/`answer` answer "No confident matches." instead of crashing. |
+| **evidence** | [`2026-12-19-w258-live-captures`](regression/2026-12-19-w258-live-captures/VERDICT.md) — PASS 4/4, `informed`; `tests/ingest/test_url_first_decode_failure.py`, `tests/query/test_empty_index_query.py` (both fail without the fix). |
+| **outcome** | W-258 §1 done; SR-ACQUIRED, SR-INGEST, SR-RANKING restated. §2 (a real 429) still owed on a machine without the cloud proxy. |
+
+## 2026-12-19 — **W-307 phase 5: the worktree story told; the item closed** (written 2026-12-18 on `lm/W-307-p5`, carried onto main after the rename)
+
+| | |
+|---|---|
+| **shipped** | The README paragraph and `docs/how-foxx-is-used.md` §*Five worktrees at once* (the Node 18 → Node 20 example: your edit wins in your checkout, main still says Node 18, the change shows as *pending* under main's answer); the item archived to `archive/open/W-307-worktrees.md` and its row removed from OPEN-WORK; SR-LAW-16's "built in part" note rewritten. |
+| **evidence** | Docs and records only — `tests/test_doc_registry.py`, `test_okf_bundle.py`, `test_doc_links.py`, `test_sr_owns_hash.py` green; no code moved. The behaviour the story describes is held by `tests/test_pending.py`, `tests/test_overlay.py` and their Node twins (phases 3–4). |
+| **outcome** | W-307 closed. Not built, filed as B-276: the lane in `serve`, the stale-worktree doctor row, the 10 000-document latency measurement. **Decided, not a gap:** Node has no worktree register — it reads the overlay and pending caches Python's questions leave (SR-WORKTREES d14, d22). |
+
 ## 2026-12-17 — **W-307 phase 4: other worktrees' unmerged changes, in a lane of their own (the pending lane)**
 
 | | |
@@ -6589,6 +6613,7 @@ it closed by ratification, not by landing; see the W-27 row above.
 | W-269-SECTION-GAIN-ONLY | 🔴 **FAIL — drift** (2026-10-10; decider run by Arpit) — B2's gain-only variant `S_doc + λ · max(0, max_k S_sec − S_self)`, `section_weight ∈ {0.25, 0.5, 1.0, 2.0}` vs `0.0`, W-236's bar unchanged plus G3. G0, G1, G3 PASS. **Every arm loses baseline rank-1 hits (2 · 4 · 4 · 5)** while pool misses fall 23 → 23 · 21 · 19 · 13. Built on branch `claude/gracious-galileo-aqrg8b`, never merged. `informed`; second mechanism on the same 90 questions. | [VERDICT](regression/2026-10-10-section-gain-only/VERDICT.md) |
 | W-298-STEP-1-CODELAW-RULES | ✅ **PASS** (2026-10-25, Cowork) — free-text search over the published codelaw rules pack (140 rules) with today's foxx: 19 of 20 plain-words intents place the expected rule in the top 5 of `foxx ask`, against a bar of 16 set in W-298 before the run; `informed`. Unblocked W-299 and W-302 | [verdict](regression/2026-10-25-w298-step1-codelaw-rules/VERDICT.md) |
 | W-300-MERGED-QUERY | ✅ **PASS — ruled by Arpit** (2026-10-25, Cowork; filed INCONCLUSIVE → Arpit by the building session, Claude Code; `scope = all` kept; the right test is W-303) — the merged query (`scope = all`) vs the repository alone on the W-299 fixture package pinned beside a 6-doc consumer, 30 questions, L13 defaults. Gates G0a–c (no pin / `scope=repo` / this repo, vs `9688d479`) and Node≡Python all 0/30 differ; slice `hit@1` 16 wins / 0 losses (`net needed 10`); outside the slice 0 / 0; `hit@5` 14 → 30. **The table reads PASS; filed INCONCLUSIVE by the pre-registration's own rule** (SR-RS d6 — the builder decided its own run; golden G0 not run; `section@1` and latency unmeasurable). `informed` | [verdict](regression/2026-10-25-w300-merged-query/VERDICT.md) |
+| W-258-S1-VANISHING-SOURCE | ✅ **PASS 4/4** (2026-12-19, Claude Code, cloud; `informed`) — B-124's live half: seven `keep=true` URL sources on `raw.githubusercontent.com` through a real proxy and CDN, one page taken down mid-run. 0 of 70 citations `as-ingested` while all were reachable; the vanished page's 2 citations `as-ingested` with matching retained bytes; doctor named the share (1 %). [VERDICT](regression/2026-12-19-w258-live-captures/VERDICT.md) |
 | W-270-SECTION-RETEST-SET-6 | ⏸ **STOP by the frozen table, filed INCONCLUSIVE** (2026-10-11; decider run by Arpit) — the gain-only term at `section_weight = 2.0` on `set-6-claude` under L13: the baseline's `step10_section` slice was **11, below the floor of 15**, a data defect and never a verdict on the term; gates G0, G1, G3 PASS; the latency guardrail had failed (+328 ms). Successor: W-278 on `set-7-claude` | [verdict](regression/2026-10-11-section-retest-set-6/VERDICT.md) |
 | W-278-SECTION-TERM-V3 | 🟡 **INCONCLUSIVE, ruled ship by Arpit** (2026-10-13; decider run by Arpit) — the third form at `section_weight = 1.0` on `set-7-claude` under L13: gates G0 · G1 · G3 · G4 PASS; latency +49.5 ms; whole set `hit@1` 117 → 123, **0 losses**; slice 5 of 24, below SR-RS d19's floor. Ruled: ship as an opt-in pair (`section_records = true` + `section_weight = 1.0`, both off by default). [verdict](regression/2026-10-13-section-term-v3/VERDICT.md) |
 | W-287-TABLE-COLUMNS | 🔴 **FAIL — guardrail** (2026-10-19; decider run by Arpit) — three-field table-row scoring + column selector + key column + record tables at `table_column_weight = 1.0` on a seeded tabular set (102 questions) under L13: G0 · G1 PASS; slice `hit@1` and `cell@1` each **59 wins, 0 losses**; no prose collateral; `ask` unchanged — but `answer` p95 on a 20 000-row sheet **1.74×** (limit 1.2×). Stays `0.0`. [verdict](regression/2026-10-19-w287-table-columns/VERDICT.md) |

@@ -530,8 +530,13 @@ def test_every_operating_guide_reaches_every_skill_surface_and_no_ambient_one():
     carries the same *propose the lever, never apply it* rule, because its page
     prints a lever beside every single result and applying one changes what the
     index holds for everybody on the repository.
+
+    **Fourteen since 2026-12-19** — `foxx-playbook`, the one guide about the
+    pages foxx indexes rather than foxx itself. It writes committed pages every
+    agent follows, so it carries `foxx-correct`'s rule: write when asked,
+    otherwise propose.
     """
-    assert len(setup_mod.GUIDE_SKILLS) == 13
+    assert len(setup_mod.GUIDE_SKILLS) == 14
     for name, template in setup_mod.GUIDE_SKILLS:
         assert _surfaces(template) == SKILL_SURFACES, template
         for files in setup_mod.AGENT_FILES.values():

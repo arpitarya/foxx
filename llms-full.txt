@@ -217,12 +217,19 @@ Your teammates, their editors, your CI and their agents now get the same answers
 | See it all in a browser | `foxx serve` |
 | Check the setup | `foxx doctor` (read-only, offline) |
 
+**Working in several git worktrees?** Each checkout answers for itself: your own
+uncommitted edit wins in your own questions, and another worktree's unmerged
+change appears under the answer in a *pending* lane — labelled, with the lines
+that changed, never mixed into the results (`foxx worktrees` lists the checkouts;
+`--no-pending` hides the lane). See [how foxx is used](docs/how-foxx-is-used.md).
+
 **Every verb and flag** is in [`docs/commands.md`](docs/commands.md).
 
 ## Learn more
 
 | | |
 |---|---|
+| [**Write a playbook**](docs/playbook.md) | what a playbook is, a suggested layout, how to write a page foxx finds, how a mistake becomes a line |
 | [**Why foxx**](docs/why-foxx.md) | foxx in plain words, foxx vs grep, what is measured (failures included), who it's for, the FAQ |
 | [**What foxx does**](docs/features.md) | who reads the index, setup in detail, agents, packages that ship their own index, the formats it reads, everyday commands |
 | [**How foxx is used**](docs/how-foxx-is-used.md) | five short stories: the terminal, a pull request, a coding agent, a package, no AI at all |
@@ -232,7 +239,7 @@ Your teammates, their editors, your CI and their agents now get the same answers
 
 ## Status
 
-**`7.0.0` is the latest release** on PyPI and npm (`foxx-engine`). Every change is in [`CHANGELOG.md`](CHANGELOG.md).
+**`7.0.1` is the latest release** on PyPI and npm (`foxx-engine`). Every change is in [`CHANGELOG.md`](CHANGELOG.md).
 
 ⭐ **Star the repo** if foxx saved you, or your agent, from one confident wrong answer.
 
@@ -955,6 +962,13 @@ that starts passing is reported as **XPASS** and *fails* the run, so a closed
 gap gets recorded deliberately instead of drifting. Borrowed from pytest.
 See [SETUP-PLAYGROUND](../work/setup/foxx-playground.md).
 
+**Playbook** — What a team has written down about how work is done here, in
+four kinds of page: **decisions** (what we chose, and why), **rules** (what must
+always or never happen), **runbooks** (the steps, in order) and **lessons** (what
+went wrong, and what we do now instead). foxx is its index. No layout is
+required — foxx needs only a path. How to start one:
+[`playbook.md`](playbook.md); the agent's version is the `foxx-playbook` skill.
+
 **Playground (`foxx-playground`)** — A **separate sibling repository** that is
 Arpit's sandbox, and nothing else. Who may touch it and what it may be used for
 are stated by [SR-WORK-ENVIRONMENTS](../records/0052_WORK-environments.md); this entry does not restate
@@ -1282,6 +1296,7 @@ docs/               WHAT THE PROJECT IS
   how-foxx-is-used.md            the five usage stories — the README's long form, for marketing and adoption
   why-foxx.md                    plain words, foxx vs grep, measured results, who it is for, the FAQ — moved out of the README 2026-12-16
   features.md                   what foxx does in full: who reads it, setup, agents, packages, formats, commands — moved out of the README 2026-12-16
+  playbook.md                   what a playbook is, a suggested layout, how to write a page foxx finds — the foxx-playbook skill's human twin
   under-the-hood.md             diagrams, the laws, security, roadmap, status, contributor reading order — moved out of the README 2026-12-16
   publish-an-index-package.md   the package author's recipe: ingest, `foxx pack`, ship
   index.md          the OKF bundle root — this file
@@ -7300,7 +7315,7 @@ flowchart LR
 
 </details>
 
-**Built (W-306, 2026-12-16)** on every surface except the pending lane, which is [W-307](../work/open/W-307-worktrees.md)'s ([L16](0018_LAW-16-a-checkout-answers-for-itself.md)). Its tests are `tests/query/test_off.py`, `tests/query/test_off_node_twin.py`, `tests/serve/test_off_routes.py` and `tests_e2e/test_off_verb.py`.
+**Built (W-306, 2026-12-16)** on every surface except the pending lane, which is [W-307](../archive/open/W-307-worktrees.md)'s ([L16](0018_LAW-16-a-checkout-answers-for-itself.md)). Its tests are `tests/query/test_off.py`, `tests/query/test_off_node_twin.py`, `tests/serve/test_off_routes.py` and `tests_e2e/test_off_verb.py`.
 
 ---
 
@@ -7447,7 +7462,7 @@ flowchart TD
 
 </details>
 
-⚠ **Built in part.** The mechanism is [W-307](../work/open/W-307-worktrees.md), in five phases. **Landed:** phase 1 (another checkout is never indexed; hooks install where git runs them), phase 2 (the worktree register, [SR-WORKTREES](0167_worktrees.md)), phase 3 (the freshness overlay — a checkout's own edits win in its own questions, with Node reading the overlay Python built) and phase 4 (the pending lane — other worktrees' changes beside the answer, never in it, on `ask` and `foxx_search`, both readers). **Not built:** the lane on `answer` and `serve`, the stale-worktree doctor row, and the docs (5) — their parts of this law are still design.
+⚠ **Built, with three named gaps.** The mechanism is [W-307](../archive/open/W-307-worktrees.md), in five phases. **Landed:** phase 1 (another checkout is never indexed; hooks install where git runs them), phase 2 (the worktree register, [SR-WORKTREES](0167_worktrees.md)), phase 3 (the freshness overlay — a checkout's own edits win in its own questions, with Node reading the overlay Python built), phase 4 (the pending lane — other worktrees' changes beside the answer, never in it, on `ask` and `foxx_search`, both readers) and phase 5 (the worktree story in the README and `docs/how-foxx-is-used.md`). **Not built:** the lane in `serve`, the stale-worktree doctor row and the 10 000-document latency measurement ([B-276](../work/BACKLOG.md)); `answer` shows no lane by decision.
 
 ---
 
@@ -7544,7 +7559,7 @@ branch point until something re-indexes it; and nothing tells a question in
 
 ### Reference (required)
 
-- [W-307](../work/open/W-307-worktrees.md) — the build, in five phases, with
+- [W-307](../archive/open/W-307-worktrees.md) — the build, in five phases, with
   the evidence and the measurements.
 - [SR-LAW-12](0014_LAW-12-values-live-in-config.md) decision 3a — the exception
   decision 12 uses.
@@ -7562,7 +7577,7 @@ branch point until something re-indexes it; and nothing tells a question in
 
 **Records** — [SR-LAW-4](0006_LAW-4-deterministic.md) · [SR-LAW-5](0007_LAW-5-offline-by-default.md) · [SR-LAW-12](0014_LAW-12-values-live-in-config.md) · [SR-LAW-15](0017_LAW-15-off-means-off.md) · [SR-WORK-CLEANUP](0070_WORK-cleanup.md)
 
-**Project docs** — [`work/open/W-307-worktrees.md`](../work/open/W-307-worktrees.md)
+**Project docs** — [`archive/open/W-307-worktrees.md`](../archive/open/W-307-worktrees.md)
 
 ---
 

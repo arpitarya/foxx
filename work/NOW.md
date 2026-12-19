@@ -13,10 +13,10 @@ Rule: [SR-WORK-NOW](../records/0069_WORK-now.md).
 | session | surface | started | working on |
 |---|---|---|---|
 | 94a8ebb5-9151-44c3-8a2b-51ed87fadede | Claude Code | 2026-12-19 22:41 |  |
-| 1d2a5129-5871-4923-8eba-852a42f2eb5b | Claude Code | 2026-12-19 22:52 |  |
+| 1d2a5129-5871-4923-8eba-852a42f2eb5b | Claude Code | 2026-12-19 22:52 | W-310 landed (29d6af78); origin/main merge resolved + staged, awaiting Arpit's `git commit --no-edit` |
+| f8ef3048-3088-4eeb-a502-4e3012eb5187 | Claude Code | 2026-12-18 11:56 |  |
 
 ## Resources this session created
 
 | kind | where | host | session | created |
 |---|---|---|---|---|
-| worktree | `/Users/arpitarya/my_programs/foxx/.claude/worktrees/save-20261219-225317` | Arpits-MacBook | 1d2a5129-5871-4923-8eba-852a42f2eb5b | 2026-12-19 |

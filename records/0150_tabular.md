@@ -8,10 +8,10 @@ status: accepted
 date: 2026-09-06
 amended: 2026-10-20
 feature: tabular documents — row granularity, the admitted-row limit, the one table emitter, and what a table citation is
-owns: [packages/foxx-decoder-sheet@8fcaa1a1b038, src/foxx/decode/ext/limits.py@c72471a43e0b, packages/foxx-extension-table@b6c8fa44c3f9]
+owns: [packages/foxx-decoder-sheet@6e6af61e38d0, src/foxx/decode/ext/limits.py@c72471a43e0b, packages/foxx-extension-table@3aef5b64fef5]
 laws: [L2, L3, L4]
 timestamp: 2026-09-06T00:00:00Z
-content_sha: eb6c1ec03a59d870a6533749981322c371004e9bbb4b649e2092e613c494364b
+content_sha: 04391b19f3b5d1f385f0e1cc884bfb7e600c9bef54377e9f7474598030f9023a
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->

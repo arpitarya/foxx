@@ -1,0 +1,48 @@
+{"arm": "phase-A", "cited": "w258-vanishing-source.md", "expected": "current", "freshness": "current", "id": "q01", "pass": true, "question": "rollback window for the payments service"}
+{"arm": "phase-A", "cited": "w258-vanishing-source.md", "expected": "current", "freshness": "current", "id": "q02", "pass": true, "question": "who approves the payments rollback"}
+{"arm": "phase-A", "cited": "why-foxx.md", "expected": "current", "freshness": "current", "id": "q03", "pass": true, "question": "why foxx and not grep"}
+{"arm": "phase-A", "cited": "why-foxx.md", "expected": "current", "freshness": "current", "id": "q04", "pass": true, "question": "what is measured and what failed"}
+{"arm": "phase-A", "cited": "features.md", "expected": "current", "freshness": "current", "id": "q05", "pass": true, "question": "who is foxx for"}
+{"arm": "phase-A", "cited": "why-foxx.md", "expected": "current", "freshness": "current", "id": "q06", "pass": true, "question": "how do agents use foxx"}
+{"arm": "phase-A", "cited": "features.md", "expected": "current", "freshness": "current", "id": "q07", "pass": true, "question": "what formats does foxx read"}
+{"arm": "phase-A", "cited": "features.md", "expected": "current", "freshness": "current", "id": "q08", "pass": true, "question": "packages that ship their own index"}
+{"arm": "phase-A", "cited": "features.md", "expected": "current", "freshness": "current", "id": "q09", "pass": true, "question": "everyday commands"}
+{"arm": "phase-A", "cited": "how-foxx-is-used.md", "expected": "current", "freshness": "current", "id": "q10", "pass": true, "question": "how is foxx used in a pull request"}
+{"arm": "phase-A", "cited": "how-foxx-is-used.md", "expected": "current", "freshness": "current", "id": "q11", "pass": true, "question": "the coding agent story"}
+{"arm": "phase-A", "cited": "how-foxx-is-used.md", "expected": "current", "freshness": "current", "id": "q12", "pass": true, "question": "search with no AI at all"}
+{"arm": "phase-A", "cited": "how-foxx-is-used.md", "expected": "current", "freshness": "current", "id": "q13", "pass": true, "question": "five worktrees at once"}
+{"arm": "phase-A", "cited": "under-the-hood.md", "expected": "current", "freshness": "current", "id": "q14", "pass": true, "question": "architecture diagrams"}
+{"arm": "phase-A", "cited": "CONTRIBUTING.md", "expected": "current", "freshness": "current", "id": "q15", "pass": true, "question": "the laws foxx follows"}
+{"arm": "phase-A", "cited": "under-the-hood.md", "expected": "current", "freshness": "current", "id": "q16", "pass": true, "question": "security of the index"}
+{"arm": "phase-A", "cited": "under-the-hood.md", "expected": "current", "freshness": "current", "id": "q17", "pass": true, "question": "roadmap and status"}
+{"arm": "phase-A", "cited": "under-the-hood.md", "expected": "current", "freshness": "current", "id": "q18", "pass": true, "question": "contributor reading order"}
+{"arm": "phase-A", "cited": "SECURITY.md", "expected": "current", "freshness": "current", "id": "q19", "pass": true, "question": "how to report a security issue"}
+{"arm": "phase-A", "cited": "SECURITY.md", "expected": "current", "freshness": "current", "id": "q20", "pass": true, "question": "supported versions"}
+{"arm": "phase-A", "cited": "CONTRIBUTING.md", "expected": "current", "freshness": "current", "id": "q21", "pass": true, "question": "how to run the test suites"}
+{"arm": "phase-A", "cited": "under-the-hood.md", "expected": "current", "freshness": "current", "id": "q22", "pass": true, "question": "what a pull request owes"}
+{"arm": "phase-A", "cited": "features.md", "expected": "current", "freshness": "current", "id": "q23", "pass": true, "question": "how to set up a development environment"}
+{"arm": "phase-A", "cited": "CONTRIBUTING.md", "expected": "current", "freshness": "current", "id": "q24", "pass": true, "question": "code of conduct contact"}
+{"arm": "phase-B", "cited": "w258-vanishing-source.md", "expected": "as-ingested", "freshness": "as-ingested", "id": "q01", "pass": true, "question": "rollback window for the payments service"}
+{"arm": "phase-B", "cited": "w258-vanishing-source.md", "expected": "as-ingested", "freshness": "as-ingested", "id": "q02", "pass": true, "question": "who approves the payments rollback"}
+{"arm": "phase-B", "cited": "why-foxx.md", "expected": "current", "freshness": "current", "id": "q03", "pass": true, "question": "why foxx and not grep"}
+{"arm": "phase-B", "cited": "why-foxx.md", "expected": "current", "freshness": "current", "id": "q04", "pass": true, "question": "what is measured and what failed"}
+{"arm": "phase-B", "cited": "features.md", "expected": "current", "freshness": "current", "id": "q05", "pass": true, "question": "who is foxx for"}
+{"arm": "phase-B", "cited": "why-foxx.md", "expected": "current", "freshness": "current", "id": "q06", "pass": true, "question": "how do agents use foxx"}
+{"arm": "phase-B", "cited": "features.md", "expected": "current", "freshness": "current", "id": "q07", "pass": true, "question": "what formats does foxx read"}
+{"arm": "phase-B", "cited": "features.md", "expected": "current", "freshness": "current", "id": "q08", "pass": true, "question": "packages that ship their own index"}
+{"arm": "phase-B", "cited": "features.md", "expected": "current", "freshness": "current", "id": "q09", "pass": true, "question": "everyday commands"}
+{"arm": "phase-B", "cited": "how-foxx-is-used.md", "expected": "current", "freshness": "current", "id": "q10", "pass": true, "question": "how is foxx used in a pull request"}
+{"arm": "phase-B", "cited": "how-foxx-is-used.md", "expected": "current", "freshness": "current", "id": "q11", "pass": true, "question": "the coding agent story"}
+{"arm": "phase-B", "cited": "how-foxx-is-used.md", "expected": "current", "freshness": "current", "id": "q12", "pass": true, "question": "search with no AI at all"}
+{"arm": "phase-B", "cited": "how-foxx-is-used.md", "expected": "current", "freshness": "current", "id": "q13", "pass": true, "question": "five worktrees at once"}
+{"arm": "phase-B", "cited": "under-the-hood.md", "expected": "current", "freshness": "current", "id": "q14", "pass": true, "question": "architecture diagrams"}
+{"arm": "phase-B", "cited": "CONTRIBUTING.md", "expected": "current", "freshness": "current", "id": "q15", "pass": true, "question": "the laws foxx follows"}
+{"arm": "phase-B", "cited": "under-the-hood.md", "expected": "current", "freshness": "current", "id": "q16", "pass": true, "question": "security of the index"}
+{"arm": "phase-B", "cited": "under-the-hood.md", "expected": "current", "freshness": "current", "id": "q17", "pass": true, "question": "roadmap and status"}
+{"arm": "phase-B", "cited": "under-the-hood.md", "expected": "current", "freshness": "current", "id": "q18", "pass": true, "question": "contributor reading order"}
+{"arm": "phase-B", "cited": "SECURITY.md", "expected": "current", "freshness": "current", "id": "q19", "pass": true, "question": "how to report a security issue"}
+{"arm": "phase-B", "cited": "SECURITY.md", "expected": "current", "freshness": "current", "id": "q20", "pass": true, "question": "supported versions"}
+{"arm": "phase-B", "cited": "CONTRIBUTING.md", "expected": "current", "freshness": "current", "id": "q21", "pass": true, "question": "how to run the test suites"}
+{"arm": "phase-B", "cited": "under-the-hood.md", "expected": "current", "freshness": "current", "id": "q22", "pass": true, "question": "what a pull request owes"}
+{"arm": "phase-B", "cited": "features.md", "expected": "current", "freshness": "current", "id": "q23", "pass": true, "question": "how to set up a development environment"}
+{"arm": "phase-B", "cited": "CONTRIBUTING.md", "expected": "current", "freshness": "current", "id": "q24", "pass": true, "question": "code of conduct contact"}

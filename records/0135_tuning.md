@@ -11,7 +11,7 @@ feature: the tuning surface — `.foxx/config/tune.toml`, its closed key set, it
 owns: [src/foxx/tune.py@1ebae44816cc, .foxx/config/tune.toml@acefae738dde, node/src/config/tune.mjs@606ec1d654a6]
 laws: [L2, L4, L7]
 timestamp: 2026-08-22T00:00:00Z
-content_sha: 21fabc5c7f8d9692de6928ea5cb83f9e8d08a52ad6abfebe00d2b3aeb78be70f
+content_sha: 7209eae2ef280e24e095cfb28eb8a609644f83a33d749c58dc7ee44e4316d7b3
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -1132,6 +1132,8 @@ this moved where they are written, not what they are.
 **Documents turned off (W-306, [SR-LAW-15](0017_LAW-15-off-means-off.md)).** `[priority]` zero stays refused, and its message now names the two homes exclusion has: `.foxx/.foxxignore` (never indexed) and `off:` in `.foxx/sources.yaml` (indexed, never shown). Off is a third thing, not a weight.
 
 ### Consequences
+
+**No decision here moved** (W-258, 2026-12-19): `query/rank.py` changed only `Corpus.avg_wlen`, which returns 0.0 on an index with no documents instead of raising. `Weighting` and the `[priority]` resolution are untouched.
 
 - 🔴 **`pinned` is not a tunable and may not become one** (2026-09-14, W-162).
   A `foxx correct --pin` is an **editorial override applied after the ranking**:

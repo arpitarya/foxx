@@ -8,11 +8,11 @@ status: accepted
 amended: 2026-10-25
 date: 2026-09-12
 feature: "`node/` — the zero-dependency Node.js read plane, published as `foxx-engine` and installed by `npm install foxx-engine` alone (W-292), and held byte-equal to Python by the third arm of the differential law"
-owns: [node@0c0c22543c07, src/foxx/store/nodebundle.py@ebb84448b933]
+owns: [node@6268eb790739, src/foxx/store/nodebundle.py@ebb84448b933]
 laws: [L2, L4, L5, L6]
 ratifies: "Arpit, 2026-09-12 — R1-R6 in W-107, which closed the same day (archive/open/W-107-node-read-plane.md); and decisions 13-16, ruled the same day in the exchange recorded in work/open/W-149-the-consumer-gets-no-source.md §1. Arpit, 2026-10-21 (W-292) — the Node reader installs from npm only, superseding 13, 15 and 16 and narrowing 14"
 timestamp: 2026-09-12T00:00:00Z
-content_sha: dc94e264b938b2ced443ad98b504e1b60ff5d7ee5f8ffccd7fd8a9bde8f6405b
+content_sha: 1db37538a6b399720706e60c3bc75d6c41b595cdb9b9ea306010c91ece3d8d11
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -403,6 +403,11 @@ Nothing could have caught this except comparing the two servers: each was
 internally consistent, and the shared descriptions file held only the
 descriptions, not the handlers. `node_arm.py::compare_mcp` now drives both over
 one stdio session per run.
+
+**No decision here moved** (W-307, 2026-12-19): the arm's Python side now takes
+`headings` from `overlay.record_for` — the record the question saw — as the CLI
+and this reader do. Reading the committed record had reported a false
+discordance on a tree with an edited, not-yet-indexed file.
 
 🔴 **SUPERSEDED by W-292 (Arpit, 2026-10-21) — `foxx setup` vendors nothing.**
 The rule this decision made — *the consumer gets build output, never source* —

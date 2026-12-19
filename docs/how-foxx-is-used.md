@@ -20,7 +20,7 @@ foxx is AI, so an index built for an agent can be read by anything. The stories
 run in the order a team meets them — a person first, then the agent — not in
 the order foxx is built for.
 
-Everything here is released in `7.0.0` unless it is marked **in build**. Nothing
+Everything here is released in `7.0.1` unless it is marked **in build**. Nothing
 is promised that the queue does not hold.
 
 ## The one idea
@@ -132,6 +132,30 @@ The framing Arpit uses for this is the Google test: if a question is asked and
 the agent gets the best ten documents, its answer will be mostly right, or the
 right answer will be one click away. foxx is built and measured against that
 test, not against how many tokens it indexed.
+
+### Five worktrees at once
+
+An agent rarely works in one checkout. Priya runs five git worktrees, one per
+task, and each has its own committed index. foxx keeps them honest:
+
+- **Your own edit wins.** In the worktree where Priya changed `docs/setup.md`
+  from *Node 18* to *Node 20* and has not committed, `foxx ask` answers from
+  the edited copy. The committed index is untouched; the edit is re-read at
+  question time and the overlay empties itself when the index catches up.
+- **Nobody else's edit leaks into your answer.** From main, the same question
+  still answers *Node 18* — the document main has — because a checkout answers
+  for itself.
+- **Other work is shown as pending, never as the answer.** Under main's
+  results foxx adds a lane: `~ Setup (docs/setup.md) pending in wt-auth
+  (W-901, queued), would rank #1, replaces #1 Setup`, with the changed lines
+  (`-Install node 18…` / `+Install node 20…`). Two worktrees that change the
+  same document differently are flagged as conflicting. `--no-pending` turns
+  the lane off for one question.
+
+The list of worktrees is one local file in git's common directory, never
+committed (`foxx worktrees`); a missing file means git's own list. `foxx answer`
+shows no lane: it cites the current answer, and nothing unmerged is ever
+presented as that.
 
 ## Story 4 — The package that ships its own index
 

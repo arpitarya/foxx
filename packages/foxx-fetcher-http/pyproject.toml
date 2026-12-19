@@ -7,7 +7,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "foxx-fetcher-http"
-version = "7.0.0"
+version = "7.0.1"
 description = "Foxx fetcher package: a plain HTTP GET, standard library only."
 readme = "README.md"
 requires-python = ">=3.12"

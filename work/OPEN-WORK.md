@@ -25,28 +25,26 @@ here. Read that record before changing anything below it.
 |---|---|---|
 | 🔴 **W-310** — keep or drop each worktree in [the item](open/W-310-session-cleanup.md): removing it would lose data (SR-WORK-CLEANUP decision 3) | 2026-12-19 | 0d |
 | ↳ **blocks:** nothing else in the queue | | |
-| 🔴 **W-309** — keep or drop each worktree in [the item](open/W-309-session-cleanup.md): removing it would lose data (SR-WORK-CLEANUP decision 3) | 2026-12-17 | 1d |
+| 🔴 **W-309** — keep or drop the old worktrees in [the item](open/W-309-session-cleanup.md); checked 2026-12-19: none holds work that is not on main, so dropping is safe | 2026-12-17 | 2d |
 | ↳ **blocks:** nothing else in the queue | | |
-| 🔴 **W-258** — **on hold by his word** (2026-10-25, again): say when to run §1 (vanishing source, ~20 min) and §2 (a real 429). §3 parked as B-274. [the item](open/W-258-live-network-captures.md) | 2026-10-04 | 75d |
+| 🔴 **W-258** — §1 done (PASS, 2026-12-19). §2, a real "slow down" (429) reply, needs your Mac's network: run it, or let an agent run it there by Remote Control (~10 min). [the item](open/W-258-live-network-captures.md) | 2026-10-04 | 76d |
 | ↳ **blocks:** nothing else in the queue | | |
 
 ---
 
-## Open items (12)
+## Open items (11)
 
-### foxx build (3)
+### foxx build (2)
 
 - 🔴 **W-310** · `arpit` — Worktrees left by session 8a8e6fb3-0776-41b1-8aac-947d2cfe5ed2 would lose data if removed. Filed by now-ledger.py (Claude Code). [detail](open/W-310-session-cleanup.md)
 
-- 🔴 **W-309** · `arpit` — Worktrees left by session a0fcc2d3-a588-4cd0-a00f-a03730c0d568 would lose data if removed. Filed by now-ledger.py (Claude Code). [detail](open/W-309-session-cleanup.md)
-
-- 🟢 **W-307** · `agent` — foxx across worktrees: never index another checkout, your own edits win, main shows unmerged changes as "pending", one local config names them. All ruled; ready to build. **Opus.** Filed by Arpit (Claude Code). [detail](open/W-307-worktrees.md)
+- 🔴 **W-309** · `arpit` — old worktrees under `.claude/worktrees/` on the Mac: keep or drop each. Checked 2026-12-19: nothing in them is missing from main. **No model — Arpit's call.** Filed by now-ledger.py (Claude Code). [detail](open/W-309-session-cleanup.md)
 
 
 ### testing (2)
 
 - 🟢 **W-281** · `agent` — capture driver built (DoD 1–4, never run); DoD 5 (≤ 30 min, timed) owed by the next capture. **Sonnet.** Filed by Arpit (Claude Code). [detail](open/W-281-capture-harness-speed.md)
-- 🔴 **W-258** · `arpit` — on hold by Arpit's word (2026-10-25): §1 (a source vanishes, ~20 min) and §2 (a real 429) run when he says; §3 parked as B-274. Checklist and bars written. Filed by Arpit (Cowork). [detail](open/W-258-live-network-captures.md)
+- 🔴 **W-258** · `arpit` — §1 (a source vanishes) PASS 2026-12-19 from the cloud; §2 (a real 429) needs a network without the cloud proxy — your Mac. §3 parked as B-274. Filed by Arpit (Cowork). [detail](open/W-258-live-network-captures.md)
 
 ### adr update (0)
 
