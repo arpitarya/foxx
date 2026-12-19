@@ -28,6 +28,14 @@ Rules:
 
 ---
 
+## 2026-12-19 — **W-307 phase 5: the worktree story told; the item closed** (written 2026-12-18 on `lm/W-307-p5`, carried onto main after the rename)
+
+| | |
+|---|---|
+| **shipped** | The README paragraph and `docs/how-foxx-is-used.md` §*Five worktrees at once* (the Node 18 → Node 20 example: your edit wins in your checkout, main still says Node 18, the change shows as *pending* under main's answer); the item archived to `archive/open/W-307-worktrees.md` and its row removed from OPEN-WORK; SR-LAW-16's "built in part" note rewritten. |
+| **evidence** | Docs and records only — `tests/test_doc_registry.py`, `test_okf_bundle.py`, `test_doc_links.py`, `test_sr_owns_hash.py` green; no code moved. The behaviour the story describes is held by `tests/test_pending.py`, `tests/test_overlay.py` and their Node twins (phases 3–4). |
+| **outcome** | W-307 closed. Not built, filed as B-276: the lane in `serve`, the stale-worktree doctor row, the 10 000-document latency measurement. **Decided, not a gap:** Node has no worktree register — it reads the overlay and pending caches Python's questions leave (SR-WORKTREES d14, d22). |
+
 ## 2026-12-17 — **W-307 phase 4: other worktrees' unmerged changes, in a lane of their own (the pending lane)**
 
 | | |

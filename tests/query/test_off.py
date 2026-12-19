@@ -10,6 +10,7 @@ silent; pins losing to off; and every surface that shows a document.
 from __future__ import annotations
 
 import dataclasses
+import os
 import subprocess
 from pathlib import Path
 
@@ -166,6 +167,10 @@ def test_a_directory_rule_covers_what_is_under_it_at_a_slash_boundary():
 def test_the_email_is_read_once_and_held_in_memory_only(tmp_path, monkeypatch):
     _git(tmp_path, "init", "-q")
     _git(tmp_path, "config", "user.email", "One@Corp.com")
+    # A GIT_CONFIG* variable turns the cache off by design (asker_email); a host
+    # that sets one (a cloud container does) must not decide this test.
+    for name in [n for n in os.environ if n.startswith(off_mod._ENV)]:
+        monkeypatch.delenv(name)
     calls = []
     real = off_mod._read_git
     monkeypatch.setattr(off_mod, "_read_git", lambda root: (calls.append(root), real(root))[1])

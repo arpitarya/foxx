@@ -217,6 +217,12 @@ Your teammates, their editors, your CI and their agents now get the same answers
 | See it all in a browser | `foxx serve` |
 | Check the setup | `foxx doctor` (read-only, offline) |
 
+**Working in several git worktrees?** Each checkout answers for itself: your own
+uncommitted edit wins in your own questions, and another worktree's unmerged
+change appears under the answer in a *pending* lane — labelled, with the lines
+that changed, never mixed into the results (`foxx worktrees` lists the checkouts;
+`--no-pending` hides the lane). See [how foxx is used](docs/how-foxx-is-used.md).
+
 **Every verb and flag** is in [`docs/commands.md`](docs/commands.md).
 
 ## Learn more
@@ -7300,7 +7306,7 @@ flowchart LR
 
 </details>
 
-**Built (W-306, 2026-12-16)** on every surface except the pending lane, which is [W-307](../work/open/W-307-worktrees.md)'s ([L16](0018_LAW-16-a-checkout-answers-for-itself.md)). Its tests are `tests/query/test_off.py`, `tests/query/test_off_node_twin.py`, `tests/serve/test_off_routes.py` and `tests_e2e/test_off_verb.py`.
+**Built (W-306, 2026-12-16)** on every surface except the pending lane, which is [W-307](../archive/open/W-307-worktrees.md)'s ([L16](0018_LAW-16-a-checkout-answers-for-itself.md)). Its tests are `tests/query/test_off.py`, `tests/query/test_off_node_twin.py`, `tests/serve/test_off_routes.py` and `tests_e2e/test_off_verb.py`.
 
 ---
 
@@ -7447,7 +7453,7 @@ flowchart TD
 
 </details>
 
-⚠ **Built in part.** The mechanism is [W-307](../work/open/W-307-worktrees.md), in five phases. **Landed:** phase 1 (another checkout is never indexed; hooks install where git runs them), phase 2 (the worktree register, [SR-WORKTREES](0167_worktrees.md)), phase 3 (the freshness overlay — a checkout's own edits win in its own questions, with Node reading the overlay Python built) and phase 4 (the pending lane — other worktrees' changes beside the answer, never in it, on `ask` and `foxx_search`, both readers). **Not built:** the lane on `answer` and `serve`, the stale-worktree doctor row, and the docs (5) — their parts of this law are still design.
+⚠ **Built, with three named gaps.** The mechanism is [W-307](../archive/open/W-307-worktrees.md), in five phases. **Landed:** phase 1 (another checkout is never indexed; hooks install where git runs them), phase 2 (the worktree register, [SR-WORKTREES](0167_worktrees.md)), phase 3 (the freshness overlay — a checkout's own edits win in its own questions, with Node reading the overlay Python built), phase 4 (the pending lane — other worktrees' changes beside the answer, never in it, on `ask` and `foxx_search`, both readers) and phase 5 (the worktree story in the README and `docs/how-foxx-is-used.md`). **Not built:** the lane in `serve`, the stale-worktree doctor row and the 10 000-document latency measurement ([B-276](../work/BACKLOG.md)); `answer` shows no lane by decision.
 
 ---
 
@@ -7544,7 +7550,7 @@ branch point until something re-indexes it; and nothing tells a question in
 
 ### Reference (required)
 
-- [W-307](../work/open/W-307-worktrees.md) — the build, in five phases, with
+- [W-307](../archive/open/W-307-worktrees.md) — the build, in five phases, with
   the evidence and the measurements.
 - [SR-LAW-12](0014_LAW-12-values-live-in-config.md) decision 3a — the exception
   decision 12 uses.
@@ -7562,7 +7568,7 @@ branch point until something re-indexes it; and nothing tells a question in
 
 **Records** — [SR-LAW-4](0006_LAW-4-deterministic.md) · [SR-LAW-5](0007_LAW-5-offline-by-default.md) · [SR-LAW-12](0014_LAW-12-values-live-in-config.md) · [SR-LAW-15](0017_LAW-15-off-means-off.md) · [SR-WORK-CLEANUP](0070_WORK-cleanup.md)
 
-**Project docs** — [`work/open/W-307-worktrees.md`](../work/open/W-307-worktrees.md)
+**Project docs** — [`archive/open/W-307-worktrees.md`](../archive/open/W-307-worktrees.md)
 
 ---
 

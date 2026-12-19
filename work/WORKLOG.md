@@ -28,6 +28,14 @@ play: the worklog is the granular, per-exchange trail.
 
 
 
+## 2026-12-19 — the queue brought up to date; W-307 closed  ·  Claude Code, cloud (Opus 5.5)
+
+- **Asked (Arpit, voice):** *"Get the open work file up to date, and then start implementing whatever is in green."*
+- **Found:** W-307 phase 5 was written on 2026-12-18 (`lm/W-307-p5`, `089b282c`, Sonnet 5.5) and never landed — it queued behind an edit in main's checkout, then the rename to Foxx moved every path under it. All three worktrees on the Mac are *prunable* (their `.git` files name the old `my_programs/fux`).
+- **Done:** phase 5 carried onto main with fux → foxx applied (README paragraph, *Five worktrees at once* in `how-foxx-is-used.md`, W-307 archived, SR-LAW-15/16 and SR-WORKTREES links repointed, registry rows, IMPLEMENTATION row), plus the two record edits left uncommitted in that worktree. Ages recomputed. W-309 now says what each worktree holds — nothing that is not on main — and recommends dropping all three; the call stays Arpit's. Session 8a8e6fb3's NOW.md rows closed (its worktree is in W-309).
+- **Also fixed:** `test_the_email_is_read_once_and_held_in_memory_only` failed on any host that sets a `GIT_CONFIG*` variable (this container sets three), because `asker_email` turns its cache off by design there; the test now clears them. `llms-full.txt` regenerated. CI's Node arm then showed the differential harness itself ignored W-307 phase 3: its Python side took headings from the committed record while both readers use the edited file's overlay record; `node_arm.py` now reads `overlay.record_for` (shard 8/10: 1 discordant → 0).
+- **Not done:** W-281 DoD 5 is a timed capture inside the next measured run on the Mac (`foxx-lab` rungs); there is no run to time from the cloud. Research items are Cowork's (rule 37a). W-258 and W-309 are Arpit's.
+
 ## 2026-12-18 — fux is renamed Foxx, everywhere  ·  Cowork (Opus 5.5)
 
 - **Asked (Arpit, voice):** pick a short, playful name; chose **Foxx** (still said "fox"); "rename it everywhere, including the directory and the repository", full depth, sibling repos too, commit and push.

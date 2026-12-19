@@ -23,20 +23,18 @@ here. Read that record before changing anything below it.
 
 | what he decides | filed | age |
 |---|---|---|
-| 🔴 **W-309** — keep or drop each worktree in [the item](open/W-309-session-cleanup.md): removing it would lose data (SR-WORK-CLEANUP decision 3) | 2026-12-17 | 1d |
+| 🔴 **W-309** — keep or drop the old worktrees in [the item](open/W-309-session-cleanup.md); checked 2026-12-19: none holds work that is not on main, so dropping is safe | 2026-12-17 | 2d |
 | ↳ **blocks:** nothing else in the queue | | |
-| 🔴 **W-258** — **on hold by his word** (2026-10-25, again): say when to run §1 (vanishing source, ~20 min) and §2 (a real 429). §3 parked as B-274. [the item](open/W-258-live-network-captures.md) | 2026-10-04 | 75d |
+| 🔴 **W-258** — **on hold by his word** (2026-10-25, again): say when to run §1 (vanishing source, ~20 min) and §2 (a real 429). §3 parked as B-274. [the item](open/W-258-live-network-captures.md) | 2026-10-04 | 76d |
 | ↳ **blocks:** nothing else in the queue | | |
 
 ---
 
-## Open items (11)
+## Open items (10)
 
-### foxx build (2)
+### foxx build (1)
 
-- 🔴 **W-309** · `arpit` — Worktrees left by session a0fcc2d3-a588-4cd0-a00f-a03730c0d568 would lose data if removed. Filed by now-ledger.py (Claude Code). [detail](open/W-309-session-cleanup.md)
-
-- 🟢 **W-307** · `agent` — foxx across worktrees: never index another checkout, your own edits win, main shows unmerged changes as "pending", one local config names them. All ruled; ready to build. **Opus.** Filed by Arpit (Claude Code). [detail](open/W-307-worktrees.md)
+- 🔴 **W-309** · `arpit` — old worktrees under `.claude/worktrees/` on the Mac: keep or drop each. Checked 2026-12-19: nothing in them is missing from main. **No model — Arpit's call.** Filed by now-ledger.py (Claude Code). [detail](open/W-309-session-cleanup.md)
 
 
 ### testing (2)

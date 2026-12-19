@@ -10,7 +10,7 @@ feature: "foxx across git worktrees — one index per checkout, own edits win, p
 owns: []
 laws: [L0, L16]
 timestamp: 2026-12-16T00:00:00Z
-content_sha: 0335d24f2a18fe4f66e0b1b8f05822af57004603b5bd92f30bbf76b318ee0106
+content_sha: 0213cb8649be068791b0717702d04f7c5c2482b77bf049eb39c9f45a809e7897
 ratifies: "Arpit, 2026-12-10 (voice): I work on work trees … there will be two indexes … How do we make sure that the updated document is the only one that gets fetched? … I am in the main branch and I ask what is the latest node version … in the edited one it says node 20 … the answer should be that it is node 20 but the PR is yet to be merged. → 2026-12-12 (chat): the worktree could be symlinked so i want a place where i can mention the path of worktree dir … it should work with symlinked worktrees as well. → 2026-12-16 (voice), ruling each open question in turn, then: make sure laws are created. Everything that we discussed, we create laws for it."
 ---
 
@@ -55,7 +55,7 @@ flowchart TD
 
 </details>
 
-⚠ **Built in part.** The mechanism is [W-307](../work/open/W-307-worktrees.md), in five phases. **Landed:** phase 1 (another checkout is never indexed; hooks install where git runs them), phase 2 (the worktree register, [SR-WORKTREES](0167_worktrees.md)), phase 3 (the freshness overlay — a checkout's own edits win in its own questions, with Node reading the overlay Python built) and phase 4 (the pending lane — other worktrees' changes beside the answer, never in it, on `ask` and `foxx_search`, both readers). **Not built:** the lane on `answer` and `serve`, the stale-worktree doctor row, and the docs (5) — their parts of this law are still design.
+⚠ **Built, with three named gaps.** The mechanism is [W-307](../archive/open/W-307-worktrees.md), in five phases. **Landed:** phase 1 (another checkout is never indexed; hooks install where git runs them), phase 2 (the worktree register, [SR-WORKTREES](0167_worktrees.md)), phase 3 (the freshness overlay — a checkout's own edits win in its own questions, with Node reading the overlay Python built), phase 4 (the pending lane — other worktrees' changes beside the answer, never in it, on `ask` and `foxx_search`, both readers) and phase 5 (the worktree story in the README and `docs/how-foxx-is-used.md`). **Not built:** the lane in `serve`, the stale-worktree doctor row and the 10 000-document latency measurement ([B-276](../work/BACKLOG.md)); `answer` shows no lane by decision.
 
 ---
 
@@ -152,7 +152,7 @@ branch point until something re-indexes it; and nothing tells a question in
 
 ### Reference (required)
 
-- [W-307](../work/open/W-307-worktrees.md) — the build, in five phases, with
+- [W-307](../archive/open/W-307-worktrees.md) — the build, in five phases, with
   the evidence and the measurements.
 - [SR-LAW-12](0014_LAW-12-values-live-in-config.md) decision 3a — the exception
   decision 12 uses.
@@ -170,4 +170,4 @@ branch point until something re-indexes it; and nothing tells a question in
 
 **Records** — [SR-LAW-4](0006_LAW-4-deterministic.md) · [SR-LAW-5](0007_LAW-5-offline-by-default.md) · [SR-LAW-12](0014_LAW-12-values-live-in-config.md) · [SR-LAW-15](0017_LAW-15-off-means-off.md) · [SR-WORK-CLEANUP](0070_WORK-cleanup.md)
 
-**Project docs** — [`work/open/W-307-worktrees.md`](../work/open/W-307-worktrees.md)
+**Project docs** — [`archive/open/W-307-worktrees.md`](../archive/open/W-307-worktrees.md)
