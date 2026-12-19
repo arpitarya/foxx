@@ -11,7 +11,7 @@ feature: the acquired plane
 owns: [src/foxx/store/acquired.py@94d9a43870ec]
 laws: []
 timestamp: 2026-09-01T00:00:00Z
-content_sha: a8d274c73959ebfcda6dca5d1c7c6cf6dcc6119ebd63d4b7735d83be637753b9
+content_sha: 718dcf2848a77ea5ad3eb8bfa31e179711d1169b211c7880bbf5854642fd0387
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -383,6 +383,17 @@ this moved where they are written, not what they are.
 ⚠ **What it can be run *against* is narrower than the veto's wording, and that limit is stated rather than hidden.** A freshness verdict exists only at answer time, and the only thing that persists one is the **opt-in** receipt journal (`--journal`, `.foxx/runtime/provenance.jsonl`, gitignored — L9; ⚠ this sentence named `ingest-log.jsonl`, which is the unrelated ingest ledger of the first bullet above, until 2026-10-04). So the share is computed over **journalled answers**, not over every answer ever given, and a repo that has never journalled reports **unknown** rather than a zero share. Collapsing those two would let a repo that never looked read as one that looked and found nothing. **Nothing new is retained to make this work**: the journal already existed, and if it is off there is no number.
 
 ⚠ **The veto's instrument has now been exercised, on loopback only** (W-256, 2026-10-04, [`2026-10-04-loopback-network`](../work/regression/2026-10-04-loopback-network/VERDICT.md), `informed`). Until then `freshness_counts()` and the `freshness verdicts` row had only ever been run against an empty journal — the captured output below is `{}`. On eight `keep=true` documents served from `127.0.0.1`, with the server up every journalled verdict was `current`; with it taken down every verdict was `as-ingested` and carried `fetched_sha == indexed_sha` (the retained bytes agree with the index); `foxx doctor --json`'s `freshness` block equalled an independent count of the journal at every stage, and the row warned if and only if the share exceeded the quarter (20 % silent, 33 % warning). **This shows the mechanism is wired end to end and nothing more**: no real host, no real outage and no real corpus has been measured, so the veto itself — whether `as-ingested` exceeds a quarter *on a corpus whose sources are all reachable* — is still unruled, and that live half is [W-258](../work/open/W-258-live-network-captures.md)'s.
+
+⚠ **And now once on a real network path** (W-258 §1, 2026-12-19,
+[`2026-12-19-w258-live-captures`](../work/regression/2026-12-19-w258-live-captures/VERDICT.md),
+`informed`, PASS 4/4). The setup was seven `keep=true` sources on
+`raw.githubusercontent.com`, reached through TLS, a proxy and a CDN, one of them a
+page taken down mid-run. With every source reachable, 0 of 70 journalled citations
+were `as-ingested`. After the takedown, which took 3 min 32 s to reach 404 through
+the CDN, the page's two citations were `as-ingested` with
+`fetched_sha == indexed_sha`, and every other citation stayed `current`. Doctor's
+row read *as-ingested 1%*. That is one real data point under the quarter, not a
+usage history, so the veto is still unruled. It is no longer untested off loopback.
 
 ### Alternatives considered
 

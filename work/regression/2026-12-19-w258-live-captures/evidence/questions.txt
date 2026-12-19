@@ -1,0 +1,24 @@
+rollback window for the payments service
+who approves the payments rollback
+why foxx and not grep
+what is measured and what failed
+who is foxx for
+how do agents use foxx
+what formats does foxx read
+packages that ship their own index
+everyday commands
+how is foxx used in a pull request
+the coding agent story
+search with no AI at all
+five worktrees at once
+architecture diagrams
+the laws foxx follows
+security of the index
+roadmap and status
+contributor reading order
+how to report a security issue
+supported versions
+how to run the test suites
+what a pull request owes
+how to set up a development environment
+code of conduct contact

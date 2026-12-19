@@ -8,10 +8,10 @@ status: accepted
 date: 2026-08-18
 amended: 2026-09-24
 feature: scoring, ordering, and the analyzer they share with ingest
-owns: [src/foxx/query/rank.py@0e9ba7fea72c, src/foxx/query/intent.py@4e5ef1ac46b4, node/src/query/intent.mjs@125c0d09df5c, src/foxx/query/bm25f.py@38da8c6bfe7e, src/foxx/text/tokenize.py@63f4c4872bd7, src/foxx/text/analyzer.py@be911bf404b3, src/foxx/text/stem.py@5714ba4c8773, node/src/query/analyzer.mjs@3fb2b42944e4, node/src/query/bm25f.mjs@4656fb8bfc74, node/src/query/rank.mjs@dd2b03a1f986, node/src/query/stem.mjs@638447e5ad63, node/src/query/tokenize.mjs@d54e43890f6b, node/test/analyzer.test.mjs@498a90973728, src/foxx/text@49856098f268]
+owns: [src/foxx/query/rank.py@24e844a1efba, src/foxx/query/intent.py@4e5ef1ac46b4, node/src/query/intent.mjs@125c0d09df5c, src/foxx/query/bm25f.py@38da8c6bfe7e, src/foxx/text/tokenize.py@63f4c4872bd7, src/foxx/text/analyzer.py@be911bf404b3, src/foxx/text/stem.py@5714ba4c8773, node/src/query/analyzer.mjs@3fb2b42944e4, node/src/query/bm25f.mjs@4656fb8bfc74, node/src/query/rank.mjs@dd2b03a1f986, node/src/query/stem.mjs@638447e5ad63, node/src/query/tokenize.mjs@d54e43890f6b, node/test/analyzer.test.mjs@498a90973728, src/foxx/text@49856098f268]
 laws: [L2, L4]
 timestamp: 2026-08-18T00:00:00Z
-content_sha: 86d8937e0f10b84e0bdef0566cdaff46c6032948fa78b281c3e8cce1ff4b9e1c
+content_sha: 33c0fbe1b914c483d6a16161767a6acb296895dc0f1dac411c6460042b517d0f
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -296,6 +296,10 @@ unrepresentable.**
 **5. Corpus statistics are inputs, never derived inside the scorer.** `df`, `n`
 and `avg_wlen` are computed by the candidate generator in the same pass that
 finds candidates, and never stored pre-weighted.
+An index with no documents has `avg_wlen = 0.0`, as the Node twin always had.
+No document is scored, so the formula never sees it. Python raised
+`ZeroDivisionError` on every query against such an index until 2026-12-19
+(W-258 capture; `tests/query/test_empty_index_query.py`).
 
 **6. One scorer, one sort, one file.** `rank()` scores, sorts and truncates for
 both paths, and **nothing else may compute a BM25F score against the corpus.**

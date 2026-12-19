@@ -5,8 +5,8 @@ description: "One hands-on session on Arpit's machine for the three captures onl
 item: W-258
 filed: 2026-10-04
 filed_by: "Arpit (Cowork, Fable 5.1)"
-updated: 2026-10-25
-updated_by: "Cowork (Opus 5.5)"
+updated: 2026-12-19
+updated_by: "Claude Code (Opus 5.5)"
 ball: arpit
 ---
 
@@ -16,11 +16,22 @@ ball: arpit
 
 | step | what we do | what it gives us | state |
 |---|---|---|---|
-| 0 | Arpit says when to run | the go-ahead | 🔴 on hold by his word (2026-10-25) — scope ruled: §1 + §2, §3 parked |
-| 1 | Ask foxx questions, take one source offline, ask again (about 20 min, no logins) | proof foxx still answers honestly when a source disappears | ⏳ |
-| 2 | Point foxx at a real website that rate-limits us | proof a "slow down" page is never indexed as a document | ⏳ |
+| 0 | Arpit says when to run | the go-ahead | ✅ 2026-12-19 — *"implement all build and testing work items resolve the blockers"* |
+| 1 | Ask foxx questions, take one source offline, ask again (about 20 min, no logins) | proof foxx still answers honestly when a source disappears | ✅ PASS 4/4, 2026-12-19, from the cloud container ([run](../regression/2026-12-19-w258-live-captures/VERDICT.md)) |
+| 2 | Point foxx at a real website that rate-limits us | proof a "slow down" page is never indexed as a document | ⏳ needs plain egress: the cloud proxy authenticates GitHub (limit 15 000/h), so no 429 there |
 | 3 | Fetch 12+ signed-in pages in parallel Chrome tabs (recommended: park this one) | a safe parallel setting for consumers | parked 2026-10-25 → [B-274](../BACKLOG.md) |
-| 4 | An agent writes the pass bars down first, then reports the results | the records restated on real numbers | ⏳ |
+| 4 | An agent writes the pass bars down first, then reports the results | the records restated on real numbers | §1 ✅ (SR-ACQUIRED restated) · §2 ⏳ |
+
+**2026-12-19 (Claude Code, cloud, Opus 5.5) — §1 run, §2 still owed.** Arpit's
+*"implement all build and testing work items resolve the blockers"* lifted the
+hold. §1 ran from Claude's cloud container, which has real egress (TLS, a proxy,
+a CDN) and needs no credentials. It passed 4/4, `informed`. The setup found two
+defects, both fixed in the same change: a URL whose first decode failed was never
+fetched again, and every query crashed on an empty index. **§2 cannot run there:**
+the container's proxy authenticates GitHub API calls, so the 60/h limit never
+trips, and no other rate-limiting host is reachable. **What §2 needs now: a
+machine with plain egress** (Arpit's Mac). An agent can run it there by Remote
+Control, about 10 minutes, with the bars already written below.
 
 **Arpit, 2026-10-25 (later, Cowork):** *"W258, let's keep it blocked for some more
 time."* — the scope ruling below stands (§1 + §2; §3 parked); **when** to run is

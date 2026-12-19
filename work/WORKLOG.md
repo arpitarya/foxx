@@ -28,6 +28,12 @@ play: the worklog is the granular, per-exchange trail.
 
 
 
+## 2026-12-19 — W-258 §1 run from the cloud; two defects fixed  ·  Claude Code, cloud (Opus 5.5)
+
+- **Asked (Arpit):** *"implement all build and testing work items resolve the blockers"*, after PR 53 merged.
+- **Done:** W-258 §1, pre-registered first, then run from the cloud container on seven `raw.githubusercontent.com` sources, with one page (on this branch) taken down mid-run. PASS 4/4, `informed`. The setup found two defects, fixed with tests: a URL whose first decode failed was never fetched again (`validate()` said "unchanged" about a record that did not exist), and every query crashed on an empty index (Python only; Node already guarded it). SR-ACQUIRED, SR-INGEST and SR-RANKING were restated.
+- **Not done:** W-258 §2 can't run here, because the proxy authenticates GitHub's API (15 000/h), so no 429 comes back. W-281 needs the `foxx-lab` ladder on the Mac. W-309 needs Arpit's word before anything on his Mac is deleted, and this session's link to the Mac dropped mid-session.
+
 ## 2026-12-19 — the queue brought up to date; W-307 closed  ·  Claude Code, cloud (Opus 5.5)
 
 - **Asked (Arpit, voice):** *"Get the open work file up to date, and then start implementing whatever is in green."*
