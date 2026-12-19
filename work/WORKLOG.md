@@ -28,6 +28,11 @@ play: the worklog is the granular, per-exchange trail.
 
 
 
+## 2026-12-19 — release 7.1.0; after a merge, pull main and clean up  ·  Claude Code, cloud (Opus 5.5)
+
+- **Asked (Arpit, voice):** merge PR 56, do another release, pull the latest changes; and *"create a work record … once the PR is merged, always the main branch is supposed to be pulled … and cleanup needs to be done for that branch, be it for that pull request, be it the branch, be it work trees"*.
+- **Done:** PR 56 merged on green CI. 7.0.1 was prepared but never published (no tag, no release), so this release is **7.1.0**: the playbook guide and skill (a feature, hence the minor) plus 7.0.1's two fixes; version at all 26 sites, plugin pins, `uv.lock`, owning records restamped, CHANGELOG folds 7.0.1 into 7.1.0. **SR-WORK-CLEANUP amended, decisions 12–15** — an amendment, not a new record, because worktree and branch cleanup is already that record's subject and a second record would state it twice.
+
 ## 2026-12-19 — how to write a playbook: a guide and the `foxx-playbook` skill  ·  Claude Code, cloud (Opus 5.5)
 
 - **Asked (Arpit):** *"creating a playbook is not a common practice — create a documentation of what a playbook is and how to create one, create a skill for the same … this kind of playbook structure is a suggestion from me but can be done in any other manner as well, foxx just needs a path. Research and propose, create AI-facing docs."*

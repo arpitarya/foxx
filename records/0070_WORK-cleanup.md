@@ -6,12 +6,13 @@ title: "SR-WORK-CLEANUP (0070) — worktrees, lock files and session leftovers: 
 description: "When a session ends, every worktree it made is removed automatically if its branch is fully in main and nothing in it would be lost; otherwise it is left untouched and becomes a red item blocked on Arpit. Every lock a session takes is cleaned. Never --force, never branch -D, without Arpit's word."
 status: accepted
 date: 2026-10-24
+amended: 2026-12-19
 feature: "cleanup — worktrees, lock files, what a session leaves behind"
 owns: [.claude/hooks/worktree-cleanup.py@cdaeb8a41606, .claude/hooks/release-locks.sh@da32d663fae1]
 laws: [L0]
 timestamp: 2026-10-24T13:30:00Z
-content_sha: 0275d2608817243e4ba45c636d32c7565ab73502e9b8d21d61472d9900a367b8
-ratifies: "Arpit, 2026-10-24 (Cowork): whenever .lock file is created, it needs to be cleaned out as well → then: whenever a work tree's cleanup happens, always make sure everything is merged into main branch and no data is lost. If any data is supposed to be lost, mark it as red, block it on me, and I'll make a call. Otherwise, automatically do the cleanup when the session ends. Create a work SR for work trees, lock files, cleanup."
+content_sha: c38e7f4ff80588540df00400305a5e006f6537cb5d5526c7333e2fe995ae907d
+ratifies: "Arpit, 2026-10-24 (Cowork): whenever .lock file is created, it needs to be cleaned out as well → then: whenever a work tree's cleanup happens, always make sure everything is merged into main branch and no data is lost. If any data is supposed to be lost, mark it as red, block it on me, and I'll make a call. Otherwise, automatically do the cleanup when the session ends. Create a work SR for work trees, lock files, cleanup." · Arpit, 2026-12-19 (voice, decisions 12–15): once the PR is merged, always the main branch is supposed to be pulled, so that everything is up to date, and cleanup needs to be done — for that pull request, the branch, work trees or anything like that."
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -34,6 +35,13 @@ touched: the worktree becomes a **red item, blocked on Arpit**, who decides
 whether to keep it or drop it. Every lock a session takes is cleaned too.
 
 **Ruled by Arpit, 2026-10-24:** *"whenever .lock file is created, it needs to be cleaned out as well"* — and then *"whenever a work tree's cleanup happens, always make sure everything is merged into main branch and no data is lost. If any data is supposed to be lost, mark it as red, block it on me, and I'll make a call. Otherwise, automatically do the cleanup when the session ends. Create a work SR for work trees, lock files, cleanup."*
+
+**After a pull request merges, `main` is pulled and the change is cleaned up**
+(Arpit, 2026-12-19, decisions 12–15). The session that merged it pulls `main`
+into every checkout it can reach, Arpit's own included, then deletes the PR's
+branch — on GitHub and locally — and removes its worktree. The same rule as
+above holds: nothing is deleted unless it is already in `main`, and anything
+that would be lost goes red to Arpit.
 
 ```mermaid
 flowchart LR
@@ -121,6 +129,28 @@ of it and Arpit's call on the other.
 11. **The Cowork bridge cannot unlink, so a Cowork session cannot clean.** It
     files the item instead — `🟢` if nothing would be lost, `🔴` with an inbox
     row if something would.
+
+**After a pull request merges** (Arpit, 2026-12-19: *"once the PR is merged,
+always the main branch is supposed to be pulled, so that everything is up to
+date, and cleanup needs to be done — for that pull request, the branch, work
+trees or anything like that"*)
+
+12. **`main` is pulled the moment a PR merges** — in every checkout the merging
+    session can reach, **Arpit's own checkout on his Mac included** when it is
+    linked: `git switch main` only if that checkout is on a branch now fully in
+    `main` and has no unsaved file, then `git pull --ff-only`. **A pull that is
+    not a fast-forward, or a checkout with unsaved files, is not forced** — no
+    merge, reset or stash; it is red under decision 3.
+13. **Then the PR's branch is cleaned.** Its remote branch is deleted on GitHub
+    and its local branch with `git branch -d`, **only once its head is in
+    `main`** (a merged PR's is). A branch that a later, still-open PR builds on
+    is left alone.
+14. **And its worktree, by decisions 1–3**, now rather than at session end;
+    lockmaster's claim for the change is released with it.
+15. **The merging session owns this, in the same turn as the merge.** What it
+    cannot reach — a cloud session with no link to the Mac, a Cowork bridge that
+    cannot unlink (decision 11) — it says in its reply and files as a `🟢` item
+    (decision 7), never silently skips.
 
 ### Consequences
 
