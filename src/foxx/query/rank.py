@@ -137,7 +137,9 @@ class Corpus:
 
     @property
     def avg_wlen(self) -> float:
-        return self.total_wlen / self.n
+        # An index with no documents (a fresh `foxx setup` + `ingest` over
+        # nothing) has no average; 0.0 is the Node twin's answer (rank.mjs).
+        return self.total_wlen / self.n if self.n else 0.0
 
 
 def _record_is_archived(record: dict, archived_dirs: frozenset[str]) -> bool:

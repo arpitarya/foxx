@@ -1,0 +1,14 @@
+{
+ "checks": [
+  {
+   "detail": "70 verified citation(s) journalled: current 70 - as-ingested 0%",
+   "level": "warn",
+   "name": "freshness verdicts",
+   "ok": true
+  }
+ ],
+ "freshness": {
+  "current": 70
+ },
+ "version": "7.0.0"
+}

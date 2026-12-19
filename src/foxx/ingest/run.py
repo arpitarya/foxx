@@ -293,8 +293,13 @@ def run(
         from ..acquire import urlstate as _urlstate
 
         _prior = _urlstate.read(root)
+        # Only a URL whose prior RECORD exists may be skipped by validate():
+        # "unchanged" means "keep the record you have", and a URL whose first
+        # fetch never became a record (a bad `decoder=`, then fixed) has none —
+        # skipping it dropped the document for good (W-258 capture, 2026-12-19).
         known_tokens = {
-            url: h.token_sha for url, h in _prior.urls.items() if h.token_sha
+            url: h.token_sha for url, h in _prior.urls.items()
+            if h.token_sha and f"url:{url}" in existing_urls
         }
         validation: dict = {}
         fetched, url_skipped = urlsrc.fetch_all(

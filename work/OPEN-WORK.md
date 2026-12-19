@@ -25,7 +25,7 @@ here. Read that record before changing anything below it.
 |---|---|---|
 | 🔴 **W-309** — keep or drop the old worktrees in [the item](open/W-309-session-cleanup.md); checked 2026-12-19: none holds work that is not on main, so dropping is safe | 2026-12-17 | 2d |
 | ↳ **blocks:** nothing else in the queue | | |
-| 🔴 **W-258** — **on hold by his word** (2026-10-25, again): say when to run §1 (vanishing source, ~20 min) and §2 (a real 429). §3 parked as B-274. [the item](open/W-258-live-network-captures.md) | 2026-10-04 | 76d |
+| 🔴 **W-258** — §1 done (PASS, 2026-12-19). §2, a real "slow down" (429) reply, needs your Mac's network: run it, or let an agent run it there by Remote Control (~10 min). [the item](open/W-258-live-network-captures.md) | 2026-10-04 | 76d |
 | ↳ **blocks:** nothing else in the queue | | |
 
 ---
@@ -40,7 +40,7 @@ here. Read that record before changing anything below it.
 ### testing (2)
 
 - 🟢 **W-281** · `agent` — capture driver built (DoD 1–4, never run); DoD 5 (≤ 30 min, timed) owed by the next capture. **Sonnet.** Filed by Arpit (Claude Code). [detail](open/W-281-capture-harness-speed.md)
-- 🔴 **W-258** · `arpit` — on hold by Arpit's word (2026-10-25): §1 (a source vanishes, ~20 min) and §2 (a real 429) run when he says; §3 parked as B-274. Checklist and bars written. Filed by Arpit (Cowork). [detail](open/W-258-live-network-captures.md)
+- 🔴 **W-258** · `arpit` — §1 (a source vanishes) PASS 2026-12-19 from the cloud; §2 (a real 429) needs a network without the cloud proxy — your Mac. §3 parked as B-274. Filed by Arpit (Cowork). [detail](open/W-258-live-network-captures.md)
 
 ### adr update (0)
 

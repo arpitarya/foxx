@@ -11,7 +11,7 @@ feature: what happens once a document is declared archived — the record proper
 owns: [tools/archived-signal-eval@326798ac203c]
 laws: [L4, L6]
 timestamp: 2026-08-22T00:00:00Z
-content_sha: bb23943775bf2accb0b657226c48e4d5d9e65b54a7c79bae6bfc8331b50bee65
+content_sha: 3a56bee71d9ab6aa52e28321b228ed0df580fb9c094c34395f2de33a539e851d
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -503,6 +503,8 @@ A carried `url:` record re-derived because the identifier-family digest moved ke
 **W-289 phase 2 (2026-10-20) — no decision here moved.** `acquire/urlsrc.py`, which this record describes, gained [SR-PLUGINS](0165_plugins.md) P3's named skip for a `decoder=` whose package is undeclared. `archived=` is untouched.
 
 ### Consequences
+
+**No decision here moved** (W-258, 2026-12-19): `ingest/run.py` changed only which URLs `validate()` is asked about (those with a prior record). `_archived_url_ids` and `_with_archived` are untouched.
 
 - ⚠ **W-200 (2026-09-20) added the ingest provenance ledger**,
   `.foxx/runtime/ingest-log.jsonl` — one runtime line per consumed document

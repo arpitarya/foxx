@@ -8,10 +8,10 @@ status: accepted
 amended: 2026-10-20
 date: 2026-08-18
 feature: the `foxx ingest` pipeline — sources to committed records
-owns: [src/foxx/acquire/ingestlog.py@77f28d2334f5, src/foxx/ingest@bc0ab10f8baf, src/foxx/ingest/priors.py@3ad899da4129, node/src/ingest/gitdir.mjs@669191817593, node/src/ingest/priors.mjs@e3e92a04dd7e, src/foxx/acquire@2312c6c9ed64]
+owns: [src/foxx/acquire/ingestlog.py@77f28d2334f5, src/foxx/ingest@43151f651548, src/foxx/ingest/priors.py@3ad899da4129, node/src/ingest/gitdir.mjs@669191817593, node/src/ingest/priors.mjs@e3e92a04dd7e, src/foxx/acquire@2312c6c9ed64]
 laws: [L3, L4, L5]
 timestamp: 2026-08-20T00:00:00Z
-content_sha: fb6270e8c41e502bdac023518e0df3bad0f08a1db38d647cf129ae57ef01cc6c
+content_sha: 8d870e212d627b1014603515b835214ac02fbdfbda43b4738cdb0ee19c7e36b5
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -782,6 +782,13 @@ two URL lines after — the validated count and one `! <url> — <reason>; prior
 record kept` per failure. **Exit stays `0` when a fetch fails.** A listed URL
 whose fetch failed keeps its prior record; the run is not a failure because a
 site was down, and the only thing that says so is that line.
+
+⚠ **A validated URL is one that already HAS a record** (W-258 capture,
+2026-12-19). `validate()`'s *unchanged* means *keep the record you have*, so
+`ingest/run.py` asks it only about URLs whose prior record exists. Before this,
+a URL whose first fetch never became a record (a bad `decoder=`, fixed
+afterwards) was skipped as unchanged on every later run, `--refetch-all`
+included, and never indexed. Test: `tests/ingest/test_url_first_decode_failure.py`.
 
 **21b. `--check` wins over `--list-skipped`, and the order is RULED rather than
 argparse's.** Both are read-only, offline, and print-then-exit, so giving both
