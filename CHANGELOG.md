@@ -8,6 +8,10 @@ history is archived at [`archive/v0.26/CHANGELOG.md`](archive/v0.26/CHANGELOG.md
 
 ## [Unreleased]
 
+### Changed
+
+- **foxx is positioned as the companion to [Graphify](https://github.com/safishamsi/graphify)**: Graphify answers questions about the code, foxx about the playbook. The README and `docs/why-foxx.md` say which tool an agent asks, and the PyPI and npm keywords gain `playbook`, `ai-agents`, `claude-code`, `codex`, `copilot`, `mcp` and `graphify`.
+
 ## [7.1.0] - 2026-12-19
 
 How to write a playbook, and the two fixes prepared as 7.0.1 (which was never published). No index format change.

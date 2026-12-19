@@ -11,6 +11,6 @@
   "repository": { "type": "git", "url": "git+https://github.com/arpitarya/foxx.git" },
   "homepage": "https://github.com/arpitarya/foxx#readme",
   "bugs": { "url": "https://github.com/arpitarya/foxx/issues" },
-  "keywords": ["knowledge", "documentation", "search", "index", "bm25", "adr", "runbook"],
+  "keywords": ["playbook", "ai-agents", "claude-code", "codex", "copilot", "mcp", "graphify", "graphify-companion", "knowledge-base", "documentation", "search", "index", "bm25", "adr", "runbook"],
   "publishConfig": { "access": "public", "tag": "alpha" }
 }

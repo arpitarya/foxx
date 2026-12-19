@@ -1,6 +1,6 @@
 ---
 type: Guide
-description: "Why foxx, in detail — foxx in plain words, how it differs from grep, what has been measured (failures included), who it is for and who it is not, and the FAQ. Moved out of the README on 2026-12-16 (Arpit's ruling, SR-WORK-DOCS decision 15) so the README sells the playbook and shows how to use it."
+description: "Why foxx, in detail — foxx in plain words, how it differs from grep, how it pairs with Graphify, what has been measured (failures included), who it is for and who it is not, and the FAQ. Moved out of the README on 2026-12-16 (Arpit's ruling, SR-WORK-DOCS decision 15) so the README sells the playbook and shows how to use it."
 ---
 
 # Why foxx
@@ -48,6 +48,36 @@ Every claim ships with a pre-registered bar and a published run, **including the
 - 📦 **19/20** plain-words questions found the right rule in the top five of a published rule pack, the spike that gated package indexes ([run](../work/regression/2026-10-25-w298-step1-codelaw-rules/report.md)).
 - 🪦 **Failures kept on file.** Index pruning failed its gate ([verdict](../work/regression/2026-08-09-pruning-rerun/VERDICT.md)). A dense embedding lane fixed 0 queries and broke 2, so it was deleted ([verdict](../work/regression/2026-08-24-dense-lane-gate/VERDICT.md)).
 
+## foxx and Graphify
+
+**[Graphify](https://github.com/safishamsi/graphify) maps your code. foxx indexes your playbook.** They are two halves of what a coding agent needs to know, and they are built to sit side by side.
+
+| | **Graphify** | **foxx** |
+|---|---|---|
+| Answers | *how the code is built* — what calls what, where a thing lives | *how the team works* — decisions, rules, runbooks, lessons |
+| Reads | source code (tree-sitter, about 40 languages), plus docs and media through a model-assisted pass | what your team wrote down: Markdown, PDF, Office, wiki pages, through declared decoders |
+| Hands the agent | a graph of nodes and edges to walk | the ranked page, its exact lines, and a *current / stale* verdict |
+| When nothing matches | the nearest part of the graph | a refusal: *the playbook is silent* |
+| Model inside | none for code; the doc pass uses your assistant's model | none, ever — the same answer on every machine |
+| Lives | built locally from the repo | committed to git, so a clone searches the same thing |
+
+**Which one does the agent ask?**
+
+- *"What calls `charge()`?"*, *"Where is retry handled?"*, *"What depends on this module?"* → **Graphify**.
+- *"How do we deploy payments?"*, *"Why did we choose Postgres?"*, *"What must never happen in a migration?"* → **foxx**.
+- *"Change the retry logic the way we agreed after the outage"* → **both**: Graphify finds the code, foxx finds the decision and the lesson that bind the change.
+
+**Why not let one tool do both?** Code changes every commit and is best read as structure. A rule is read as words, and the agent has to quote it exactly and know it is still true. foxx does only that second job, so its answer can be cited, checked and refused.
+
+**Running both:**
+
+```bash
+pip install foxx-engine && foxx setup && foxx ingest   # the playbook
+uv tool install graphifyy && graphify install           # the code (see Graphify's README)
+```
+
+`foxx setup` writes the skills and `AGENTS.md` lines that send playbook questions to foxx; Graphify installs its own `/graphify` skill. Both also serve MCP (`foxx mcp`).
+
 ## Is foxx for you?
 
 **Choose foxx when:**
@@ -60,11 +90,14 @@ Every claim ships with a pre-registered bar and a published run, **including the
 
 **Look elsewhere when:**
 
-- **you want code search.** foxx has no AST, no symbols and no call graph. Pair it with a code-graph tool; foxx covers what you *wrote down*.
+- **you want code search.** foxx has no AST, no symbols and no call graph. Pair it with [Graphify](https://github.com/safishamsi/graphify) or another code-graph tool; foxx covers what you *wrote down*. See [foxx and Graphify](#foxx-and-graphify).
 - **you want semantic matching out of the box.** Ranking is lexical. If your docs say "revert" and you ask "undo", use `--expand`, or teach it once with `foxx correct`.
 - **you are building a chat feature into a product.** That is a vector store, an embedding model and a server, run for your end users at runtime. foxx is the developer-side index of a team's own documents, committed next to them. Different job; see the FAQ.
 
 ## FAQ
+
+**Does foxx replace Graphify?**
+No, and Graphify doesn't replace foxx. Graphify answers questions about the code; foxx answers questions about the playbook your team wrote down. Most teams with a coding agent want both. See [foxx and Graphify](#foxx-and-graphify).
 
 **Do I need an AI to use foxx?**
 No. foxx is built for AI coding agents first, and that is where most teams start. But no AI runs inside it, so the same index is a plain search engine with a terminal, a browser page, an editor plug-in and a library interface. Scripts and people are the second audience, and they need nothing extra.

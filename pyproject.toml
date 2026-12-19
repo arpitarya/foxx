@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "MIT" }
 authors = [{ name = "arpit arya", email = "arpitarya.me@gmail.com" }]
-keywords = ["knowledge", "documentation", "search", "index", "bm25", "adr", "runbook", "frontmatter", "agent"]
+keywords = ["playbook", "ai-agents", "claude-code", "codex", "copilot", "mcp", "agent-skills", "graphify", "graphify-companion", "knowledge-base", "documentation", "search", "index", "bm25", "adr", "runbook", "frontmatter", "agent"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
