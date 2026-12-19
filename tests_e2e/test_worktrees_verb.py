@@ -43,7 +43,7 @@ def test_the_verb_lists_adds_and_removes_and_doctor_fix_writes_the_file(tmp_path
     listed = json.loads(_foxx(root, "worktrees", "--json").stdout)
     assert {w["real_path"] for w in listed["worktrees"]} == {str(root.resolve()), str(wt.resolve())}
     assert {w["state"] for w in listed["worktrees"]} == {"ok"}
-    assert listed["config"].endswith(".git/foxx/worktrees.toml")
+    assert Path(listed["config"]).as_posix().endswith(".git/foxx/worktrees.toml")
 
     fixed = _foxx(root, "doctor", "--fix")
     assert "worktrees.toml" in fixed.stderr
