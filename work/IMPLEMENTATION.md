@@ -28,6 +28,14 @@ Rules:
 
 ---
 
+## 2026-12-19 — **How to write a playbook: `docs/playbook.md` and the `foxx-playbook` skill**
+
+| | |
+|---|---|
+| **shipped** | `docs/playbook.md` (what a playbook is, a suggested layout, writing a page foxx finds, templates, a mistake becomes a line, For AI agents); `src/foxx/templates/agents/PLAYBOOK-SKILL.md`, the fourteenth `GUIDE_SKILLS` entry, written by `foxx setup` to every skill surface; a router row in `foxx-usage`. |
+| **evidence** | `tests/test_setup_agents.py` (14 guides, each on every skill surface), `tests/test_agent_policy_agreement.py` (40 operating guides); full fast suite green. |
+| **outcome** | SR-AGENT-POLICY 15a amended (14 templates, why no pointer or auto guide). Open for Arpit: should `foxx setup` scaffold `docs/playbook/`? Not built. |
+
 ## 2026-12-19 — **W-258 §1: a source that disappears, on a real network (PASS); two defects fixed**
 
 | | |

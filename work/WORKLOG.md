@@ -28,6 +28,13 @@ play: the worklog is the granular, per-exchange trail.
 
 
 
+## 2026-12-19 — how to write a playbook: a guide and the `foxx-playbook` skill  ·  Claude Code, cloud (Opus 5.5)
+
+- **Asked (Arpit):** *"creating a playbook is not a common practice — create a documentation of what a playbook is and how to create one, create a skill for the same … this kind of playbook structure is a suggestion from me but can be done in any other manner as well, foxx just needs a path. Research and propose, create AI-facing docs."*
+- **Researched:** decision records (Nygard), runbooks, GitLab's handbook-first, Diátaxis, and the AAIF guidance on `AGENTS.md` (keep it short, only what the agent cannot infer; mixed measured effect on task success) — the case for a playbook read on demand rather than an instruction file read on every request.
+- **Done:** `docs/playbook.md` (For humans / For AI agents): the four kinds of page, *foxx needs a path, nothing else*, a suggested `docs/playbook/` layout marked as a suggestion, starting one, a findability table quoting the shipped field weights (heading 3.0, title 2.0, path 1.5, body/tags/link text 1.0 — checked against `tune.toml.txt`, `parse.py` and `extract.py`), templates, a mistake becomes a line, `supersedes:` (repo-root relative) and archived paths. **`foxx-playbook`** joins `GUIDE_SKILLS` (14), written by `foxx setup` to every skill surface; write when asked, otherwise propose; no path-scoped pointer or Kiro auto guide (SR-AGENT-POLICY 15a amended). Router row in `foxx-usage`; glossary term; README *Learn more*; registry rows; CHANGELOG *Unreleased*.
+- **Not done, for Arpit:** whether `foxx setup` should offer to scaffold `docs/playbook/` — deliberately not built, since an empty page is found and says nothing.
+
 ## 2026-12-19 — W-258 §1 run from the cloud; two defects fixed  ·  Claude Code, cloud (Opus 5.5)
 
 - **Asked (Arpit):** *"implement all build and testing work items resolve the blockers"*, after PR 53 merged.

@@ -189,6 +189,7 @@ that changed, never mixed into the results (`foxx worktrees` lists the checkouts
 
 | | |
 |---|---|
+| [**Write a playbook**](docs/playbook.md) | what a playbook is, a suggested layout, how to write a page foxx finds, how a mistake becomes a line |
 | [**Why foxx**](docs/why-foxx.md) | foxx in plain words, foxx vs grep, what is measured (failures included), who it's for, the FAQ |
 | [**What foxx does**](docs/features.md) | who reads the index, setup in detail, agents, packages that ship their own index, the formats it reads, everyday commands |
 | [**How foxx is used**](docs/how-foxx-is-used.md) | five short stories: the terminal, a pull request, a coding agent, a package, no AI at all |

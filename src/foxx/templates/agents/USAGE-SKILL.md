@@ -194,6 +194,7 @@ This skill is the router. Load the one that matches the job:
 | `.foxx/config/pii.toml` | `foxx-pii` |
 | a file format foxx reads badly or not at all | `foxx-decoder` |
 | enrichment questions in `.foxx/enrich/` | `foxx-enrich` |
+| start or grow the playbook itself: decisions, rules, runbooks, lessons | `foxx-playbook` |
 
 **`foxx-sources`, `foxx-config`, `foxx-fetcher`, `foxx-pii`, `foxx-decoder` and
 `foxx-enrich` write committed files that change the index**, and `foxx setup`,
