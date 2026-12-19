@@ -8,10 +8,10 @@ status: accepted
 date: 2026-10-19
 amended: 2026-10-24
 feature: plugin packages — the declaration, its verification, the loader and the scan that proposes it
-owns: [src/foxx/plugins.py@c6fb5c05f8cf, .foxx/config/plugins.toml@6987b606595d, tests/test_plugins.py@c4f60f6c927c, tests/test_plugin_fence.py@4d9525f3a1d3, tests/test_plugin_packages.py@6780a24dd0a8, tests/test_plugin_registry.py@ffb42f855e3a]
+owns: [src/foxx/plugins.py@c6fb5c05f8cf, .foxx/config/plugins.toml@dfcc0bc35391, tests/test_plugins.py@c4f60f6c927c, tests/test_plugin_fence.py@4d9525f3a1d3, tests/test_plugin_packages.py@6780a24dd0a8, tests/test_plugin_registry.py@ffb42f855e3a]
 laws: [L2, L4, L5, L12]
 timestamp: 2026-10-19T00:00:00Z
-content_sha: e3d31ab722443ede2445a5969de8882d2ee08056d5c7db850da76514aac3f1aa
+content_sha: f74950b9e164d0d549ac1d55b966eacc2c89ef78f1c6301d6a482b8ceaa135ba
 ratifies: "Arpit, 2026-10-19 (Cowork), on W-289: 'maybe we can build out a mechanism of extensions, decoders, plugins, and fetchers as separate packages that can be plugged into Fox' -> 'I want to go with the third option' (C: declared, pinned, committed) -> 'i like the recommendation now create a list what are mandatory and what are optional. because we dont need all' -> 'foxx-decoder-json and config should also be optional only use if needed' -> 'okay file a work item for this', given in reply to confirming the SR-LAW-2 wording"
 ---
 

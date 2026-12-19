@@ -30,7 +30,7 @@ classifiers = [
 # W-282: foxx-engine is the one install of everything — the three role
 # packages, pinned to this release's one version (held equal by
 # scripts/check-version-parity.py), plus the engine's own verbs.
-dependencies = ["foxx-core==7.0.1", "foxx-reader==7.0.1", "foxx-writer==7.0.1"]
+dependencies = ["foxx-core==7.1.0", "foxx-reader==7.1.0", "foxx-writer==7.1.0"]
 
 [project.urls]
 Homepage = "https://github.com/arpitarya/foxx"

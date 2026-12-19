@@ -2,7 +2,7 @@
   "name": "foxx",
   "displayName": "Foxx",
   "description": "Your repository's foxx index in the editor: MCP tools for agent mode, plus search, link hovers, backlinks and archived-link warnings over LSP.",
-  "version": "7.0.1",
+  "version": "7.1.0",
   "publisher": "arpitarya",
   "license": "MIT",
   "repository": { "type": "git", "url": "https://github.com/arpitarya/foxx.git" },

@@ -20,7 +20,7 @@ foxx is AI, so an index built for an agent can be read by anything. The stories
 run in the order a team meets them — a person first, then the agent — not in
 the order foxx is built for.
 
-Everything here is released in `7.0.1` unless it is marked **in build**. Nothing
+Everything here is released in `7.1.0` unless it is marked **in build**. Nothing
 is promised that the queue does not hold.
 
 ## The one idea
