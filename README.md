@@ -177,6 +177,12 @@ Your teammates, their editors, your CI and their agents now get the same answers
 | See it all in a browser | `foxx serve` |
 | Check the setup | `foxx doctor` (read-only, offline) |
 
+**Working in several git worktrees?** Each checkout answers for itself: your own
+uncommitted edit wins in your own questions, and another worktree's unmerged
+change appears under the answer in a *pending* lane — labelled, with the lines
+that changed, never mixed into the results (`foxx worktrees` lists the checkouts;
+`--no-pending` hides the lane). See [how foxx is used](docs/how-foxx-is-used.md).
+
 **Every verb and flag** is in [`docs/commands.md`](docs/commands.md).
 
 ## Learn more

@@ -10,7 +10,7 @@ feature: "the local register of this repository's checkouts (W-307 phase 2), the
 owns: [src/foxx/worktrees.py@5499ae7cc883, src/foxx/worktrees_cmd.py@8e38d830acf6, src/foxx/overlay.py@a991633a5217, src/foxx/pending.py@506b13dd5fb5, src/foxx/ingest/overlay_build.py@e88dd0f70fef]
 laws: [L0, L12, L16]
 timestamp: 2026-12-16T00:00:00Z
-content_sha: ea699ed719e7c3547c8c004784a61cf30e5364ce54b07f20e5ceab74a93c2c93
+content_sha: 2a9f4c12e58118ce84f595bac7916c2072d64a57ae7974ddd82f8a5325a95bb2
 ratifies: "Arpit, 2026-12-12 (chat): the worktree could be symlinked so i want a place where i can mention the path of worktree dir which will have all worktrees or independently mention all worktree. it should work with symlinked worktrees as well. → 2026-12-16 (voice): Why do we have to maintain the work list in GitHub repo? Because work trees are only for local setup. They don't need to be tracked in Git."
 ---
 
@@ -310,7 +310,7 @@ reads) and phase 3 (the overlay that makes a checkout's own edits win).
 ### Reference (required)
 
 - [SR-LAW-16](0018_LAW-16-a-checkout-answers-for-itself.md) — the law it serves.
-- [W-307](../work/open/W-307-worktrees.md) — the build.
+- [W-307](../archive/open/W-307-worktrees.md) — the build.
 - [SR-LAW-12](0014_LAW-12-values-live-in-config.md) — decision 3a, the missing-file exception.
 - [SR-CLI](0101_cli-surface.md) — the verb · [SR-DOCTOR](0152_doctor.md) — the row.
 - [SR-ASK](0103_ask.md) · [SR-SECTIONS](0161_sections.md) · [SR-NODE-SEARCH](0153_node-search.md) · [SR-INGEST](0106_ingest.md) — what the overlay reaches into.
@@ -327,4 +327,4 @@ reads) and phase 3 (the overlay that makes a checkout's own edits win).
 
 **Records** — [SR-LAW-16](0018_LAW-16-a-checkout-answers-for-itself.md) · [SR-LAW-12](0014_LAW-12-values-live-in-config.md) · [SR-CLI](0101_cli-surface.md) · [SR-DOCTOR](0152_doctor.md)
 
-**Project docs** — [`work/open/W-307-worktrees.md`](../work/open/W-307-worktrees.md)
+**Project docs** — [`archive/open/W-307-worktrees.md`](../archive/open/W-307-worktrees.md)

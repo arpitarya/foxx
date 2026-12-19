@@ -10,7 +10,7 @@ feature: "documents turned off — indexed, never shown — as a law"
 owns: []
 laws: [L0, L15]
 timestamp: 2026-12-16T00:00:00Z
-content_sha: fde42657a9f73609033b787485640b2c74a4b8774b8a18ac54f8bc7e9458372b
+content_sha: ca6dcef7fb44de95543fede6ba32c1eb08f1c3f27ca6a308566967b232e2f5de
 ratifies: "Arpit, 2026-12-10 (voice, then chat): let's say I want certain documents to be turned off, and even though they are indexed, but never reply from those … I was thinking maybe based on get user email … It should go off everywhere. → 2026-12-16 (voice), ruling each open question in turn, then: Yes, write that exception. And make sure laws are created. Everything that we discussed, we create laws for it. And write it down. It could be one or multiple laws."
 ---
 
@@ -47,7 +47,7 @@ flowchart LR
 
 </details>
 
-**Built (W-306, 2026-12-16)** on every surface except the pending lane, which is [W-307](../work/open/W-307-worktrees.md)'s ([L16](0018_LAW-16-a-checkout-answers-for-itself.md)). Its tests are `tests/query/test_off.py`, `tests/query/test_off_node_twin.py`, `tests/serve/test_off_routes.py` and `tests_e2e/test_off_verb.py`.
+**Built (W-306, 2026-12-16)** on every surface except the pending lane, which is [W-307](../archive/open/W-307-worktrees.md)'s ([L16](0018_LAW-16-a-checkout-answers-for-itself.md)). Its tests are `tests/query/test_off.py`, `tests/query/test_off_node_twin.py`, `tests/serve/test_off_routes.py` and `tests_e2e/test_off_verb.py`.
 
 ---
 
