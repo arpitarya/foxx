@@ -8,10 +8,10 @@ status: accepted
 date: 2026-08-26
 amended: 2026-10-20
 feature: the decoder plane — the protocol, the registry, the consumer seam, the enrichment queue and the decoder extensions
-owns: [src/foxx/decode@1963177c8f5c, src/foxx/decode/ext/__init__.py@be2e688dfaf5, src/foxx/decode/ext/markdown.py@da499c4c0544, src/foxx/decode/ext/ooxml.py@0052415c36c0, src/foxx/decode/ext/xml.py@15bbcbca9a58, src/foxx/decode/ext/zip.py@caf3a581d7c7, src/foxx/templates/agents/DECODER-SKILL.md@a9e3bba12b05, node/src/decode/markdown.mjs@b8d1a3256cc6, node/src/decode/registry.mjs@4cca6fa80069, packages/foxx-decoder-config@7ca35643b5b4, packages/foxx-decoder-drawio@c99b396e166f, packages/foxx-decoder-html@273f6796be39, packages/foxx-decoder-image@977c8f44a63b, packages/foxx-decoder-json@125d784cd00d, packages/foxx-decoder-mail@9ea4880e1ed2, packages/foxx-decoder-office@067f691a0a09, packages/foxx-decoder-pdf@1ba9d0a8261b, packages/foxx-decoder-rtf@f12f15e9f2f4, packages/foxx-decoder-svg@85568a1a2268, packages/foxx-decoder-xml@481d6f073172]
+owns: [src/foxx/decode@1963177c8f5c, src/foxx/decode/ext/__init__.py@be2e688dfaf5, src/foxx/decode/ext/markdown.py@da499c4c0544, src/foxx/decode/ext/ooxml.py@0052415c36c0, src/foxx/decode/ext/xml.py@15bbcbca9a58, src/foxx/decode/ext/zip.py@caf3a581d7c7, src/foxx/templates/agents/DECODER-SKILL.md@a9e3bba12b05, node/src/decode/markdown.mjs@b8d1a3256cc6, node/src/decode/registry.mjs@4cca6fa80069, packages/foxx-decoder-config@b67cdbf32d6f, packages/foxx-decoder-drawio@98247c0d1f4f, packages/foxx-decoder-html@0e5b322af992, packages/foxx-decoder-image@22477ab165c1, packages/foxx-decoder-json@504f70986634, packages/foxx-decoder-mail@7ed3a0fcd4b4, packages/foxx-decoder-office@874ffb682d70, packages/foxx-decoder-pdf@5b6602196bd0, packages/foxx-decoder-rtf@34180f008180, packages/foxx-decoder-svg@1481c7994f86, packages/foxx-decoder-xml@7d4f59ba084b]
 laws: [L2, L3, L4, L5]
 timestamp: 2026-08-26T00:00:00Z
-content_sha: 1d299cd8299c475a62753514bd445ba01f444d7cdb8311dfe20a37b7a10ba19e
+content_sha: 06a91561cf6f1771090dd21c2ff3ac4e218224bb0906a3e2ae310217f418ffaf
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->

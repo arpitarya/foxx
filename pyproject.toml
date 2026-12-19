@@ -30,7 +30,7 @@ classifiers = [
 # W-282: foxx-engine is the one install of everything — the three role
 # packages, pinned to this release's one version (held equal by
 # scripts/check-version-parity.py), plus the engine's own verbs.
-dependencies = ["foxx-core==6.0.0", "foxx-reader==6.0.0", "foxx-writer==6.0.0"]
+dependencies = ["foxx-core==7.0.0", "foxx-reader==7.0.0", "foxx-writer==7.0.0"]
 
 [project.urls]
 Homepage = "https://github.com/arpitarya/foxx"
@@ -87,7 +87,7 @@ layer = "engine"
 [tool.hatch.build.targets.sdist]
 # The sdist is the buildable source + its tests/docs — never the archived old
 # build, lockfile, or CI plumbing. Nor the measured runs (work/regression), the
-# golden sets or a local runtime: 6.0.0's sdist crossed PyPI's 100 MB project
+# golden sets or a local runtime: 7.0.0's sdist crossed PyPI's 100 MB project
 # limit with them in (2026-10-26).
 exclude = ["/archive", "/uv.lock", "/.github", "/scripts", "/.DS_Store", "**/.DS_Store",
            "/work/regression", "/work/golden", "/.foxx/runtime"]

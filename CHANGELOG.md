@@ -8,6 +8,19 @@ history is archived at [`archive/v0.26/CHANGELOG.md`](archive/v0.26/CHANGELOG.md
 
 ## [Unreleased]
 
+## [7.0.0] - 2026-12-19
+
+**The first Foxx release published entirely by the pipeline.** No engine change from 6.0.0: one GitHub release puts all nineteen PyPI distributions and both npm packages up through trusted publishing, with no hand step.
+
+### Fixed (since the 6.0.0 tag was cut, already in its build)
+
+- **Windows:** the Node reader's freshness overlay named index shards by their whole path, so on Windows it never matched Python's and answered from the committed index; it now uses the file name.
+- **npm:** the `bin` path is written `foxx.mjs`, so npm 11 keeps the `foxx` command.
+
+### Changed
+
+- The old `fux-*` projects on PyPI are archived and the old npm packages are deprecated, each pointing at its `foxx-*` successor.
+
 ## [6.0.0] - 2026-12-18
 
 **fux is now Foxx** (still said "fox"). A breaking release: everything that carried the old name carries the new one.
