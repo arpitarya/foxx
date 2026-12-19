@@ -24,6 +24,8 @@ These worktrees were left untouched. Rule per worktree: **keep** (merge it or co
 
 - `/Users/arpitarya/my_programs/foxx/.claude/worktrees/reverent-austin-e52458` — ignored `.claude/.disk-usage` is not build output; ignored `.claude/.now-nudged` is not build output; ignored `.claude/.sessions` is not build output
 
+**Model: NONE — Arpit's keep-or-drop call on his own Mac; no model decides it.**
+
 ## Record affected
 
 No SR affected — the rule is SR-WORK-CLEANUP.
