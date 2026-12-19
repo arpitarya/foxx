@@ -82,6 +82,6 @@ From the live queue, [`work/OPEN-WORK.md`](../work/OPEN-WORK.md):
 
 ## Status
 
-**`7.0.0` is the latest release** on PyPI (`pip install foxx-engine`) and npm (`npm install foxx-engine`). The index format is versioned, and foxx tells you when to run `foxx ingest --full`. Every change is in [`CHANGELOG.md`](../CHANGELOG.md).
+**`7.0.1` is the latest release** on PyPI (`pip install foxx-engine`) and npm (`npm install foxx-engine`). The index format is versioned, and foxx tells you when to run `foxx ingest --full`. Every change is in [`CHANGELOG.md`](../CHANGELOG.md).
 
 ⭐ **Star the repo** if foxx saved you, or your agent, from one confident wrong answer. It's how other people find it. 👀 **Watch → Custom → Releases** to hear about new versions.

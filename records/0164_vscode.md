@@ -7,10 +7,10 @@ description: "One dependency-free extension that registers `foxx mcp` through VS
 status: accepted
 date: 2026-10-19
 feature: the VS Code extension — the editor install for both protocols
-owns: [vscode@90936967978a, scripts/build-vsix.py@fac1035361cc]
+owns: [vscode@15781242009c, scripts/build-vsix.py@fac1035361cc]
 laws: [L2, L5, L10]
 timestamp: 2026-10-19T00:00:00Z
-content_sha: 9cef4dcf8469c5897288e7d34370cf1a6546b03becd103bcb50f3762c13575e4
+content_sha: f2a3fa43377ca41b5f324e7234920a42d87f524b731d910a047f30a612b68923
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->

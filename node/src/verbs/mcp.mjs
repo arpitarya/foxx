@@ -418,7 +418,7 @@ export function handle(root, message, top, maxHeadings, resident = null) {
     return ok(id, {
       protocolVersion: PROTOCOL_VERSION,
       capabilities: { tools: {} },
-      serverInfo: { name: "foxx", version: "7.0.0" },
+      serverInfo: { name: "foxx", version: "7.0.1" },
     });
   }
   if (method === "tools/list") return ok(id, { tools: tools(top) });

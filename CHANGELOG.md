@@ -8,6 +8,10 @@ history is archived at [`archive/v0.26/CHANGELOG.md`](archive/v0.26/CHANGELOG.md
 
 ## [Unreleased]
 
+## [7.0.1] - 2026-12-19
+
+Two bug fixes found by W-258's live capture. No index format change.
+
 ### Fixed
 
 - **A URL whose first fetch failed to decode is fetched again** once its `decoder=` is fixed. Before, `validate()` reported it unchanged on every later `foxx ingest`, `--refetch-all` included, and it was never indexed.
