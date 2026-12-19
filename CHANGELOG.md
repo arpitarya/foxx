@@ -8,13 +8,13 @@ history is archived at [`archive/v0.26/CHANGELOG.md`](archive/v0.26/CHANGELOG.md
 
 ## [Unreleased]
 
+## [7.1.0] - 2026-12-19
+
+How to write a playbook, and the two fixes prepared as 7.0.1 (which was never published). No index format change.
+
 ### Added
 
 - **`docs/playbook.md` and the `foxx-playbook` skill.** What a playbook is (decisions, rules, runbooks, lessons), how to start one, and how to write a page foxx finds. `foxx setup` now writes `foxx-playbook` to every vendor's skill surface; it writes pages only when asked and otherwise proposes them.
-
-## [7.0.1] - 2026-12-19
-
-Two bug fixes found by W-258's live capture. No index format change.
 
 ### Fixed
 

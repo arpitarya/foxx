@@ -8,7 +8,7 @@ bind this — cost, determinism, network, content — are stated once each in
 `from foxx import open` is the read API (SR-API); the CLI is `foxx`.
 """
 
-__version__ = "7.0.1"
+__version__ = "7.1.0"
 
 __all__ = ["__version__", "open"]
 

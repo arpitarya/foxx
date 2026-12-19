@@ -7,7 +7,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "foxx-fetcher-cdp"
-version = "7.0.1"
+version = "7.1.0"
 description = "Foxx fetcher package: your signed-in Chrome, over the DevTools protocol."
 readme = "README.md"
 requires-python = ">=3.12"
