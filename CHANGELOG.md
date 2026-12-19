@@ -8,6 +8,11 @@ history is archived at [`archive/v0.26/CHANGELOG.md`](archive/v0.26/CHANGELOG.md
 
 ## [Unreleased]
 
+### Fixed
+
+- **A URL whose first fetch failed to decode is fetched again** once its `decoder=` is fixed. Before, `validate()` reported it unchanged on every later `foxx ingest`, `--refetch-all` included, and it was never indexed.
+- **`foxx ask`, `find` and `answer` on an index with no documents** print *"No confident matches."* instead of crashing with `ZeroDivisionError`. The Node reader already did this.
+
 ## [7.0.0] - 2026-12-19
 
 **The first Foxx release published entirely by the pipeline.** No engine change from 6.0.0: one GitHub release puts all nineteen PyPI distributions and both npm packages up through trusted publishing, with no hand step.
