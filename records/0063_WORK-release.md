@@ -8,10 +8,10 @@ status: accepted
 date: 2026-10-21
 amended: 2026-10-24
 feature: how a release reaches two registries, how the version stays equal across its sites, and what the branch wall does not do
-owns: [scripts/check-version-parity.py@08e2621d217d, scripts/law-gate.py@8cb485f7fab4, scripts/smoke.py@320a26f69381, scripts/withdraw.sh@4f228cb1ca69, tests/test_law_gate.py@36e36560f79b, tests/test_version_parity.py@6a31800ac240, scripts/ci-key.py@86e5a1048262, tests/test_ci_key.py@d3657f4fa7a8, packages@bec398c2c284, scripts/npm-scoped.py@5b7fe2e1213a]
+owns: [scripts/check-version-parity.py@0be642e6a567, scripts/law-gate.py@8cb485f7fab4, scripts/smoke.py@320a26f69381, scripts/withdraw.sh@4f228cb1ca69, tests/test_law_gate.py@36e36560f79b, tests/test_version_parity.py@6a31800ac240, scripts/ci-key.py@86e5a1048262, tests/test_ci_key.py@d3657f4fa7a8, packages@bec398c2c284, scripts/npm-scoped.py@5b7fe2e1213a]
 laws: []
 timestamp: 2026-10-21T00:00:00Z
-content_sha: 872e35890a3205366a6ff945ce0c7aec8f7f5bf84d3a8adbc98155a967434452
+content_sha: 3366d14683bdade4332969bf630cf1b72369107066a2a52ae6d8d3f16143a15a
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -122,7 +122,7 @@ rather than a string somebody might forget to edit.
    `pyproject.toml` reads dynamically. **That component belongs to SR-LAWS and is
    not claimed here** — one component, one owner.
 
-3. **It is the SOURCE, not the only copy.** Twenty-three hand-written sites
+3. **It is the SOURCE, not the only copy.** Twenty-six hand-written sites
    exist today: the source, `node/package.json`, `node/foxx.mjs`,
    `node/src/verbs/mcp.mjs`, the distribution pins in `pyproject.toml`,
    `packages/foxx-reader/pyproject.toml` and `packages/foxx-writer/pyproject.toml`
@@ -130,7 +130,7 @@ rather than a string somebody might forget to edit.
    and **the fifteen plugin packages' `pyproject.toml`** — each a static
    `version` plus its `foxx-core` / `foxx-extension-table` pins (decision 15,
    [SR-PLUGINS](0165_plugins.md) P11). The plugin sites are the directories on
-   disk, so a sixteenth package is checked the day it is added.
+   disk, so a sixteenth package is checked the day it is added. The last three are the public docs' "latest release" sentences (decision 21).
 
 4. **[`scripts/check-version-parity.py`](../scripts/check-version-parity.py) is
    the enforcement**, run by
@@ -419,6 +419,17 @@ rather than a string somebody might forget to edit.
     packages and prints each PyPI yank page. **Arpit runs it** — an OIDC token
     may publish but not deprecate, and PyPI has no yank API — and the next
     patch is cut after it.
+
+21. **The docs name the latest release, and that sentence is a site**
+    (Arpit, 2026-12-19: *"make sure the README version is always up to
+    date"*). `README.md` and `docs/under-the-hood.md` each say
+    **"`X` is the latest release"**, and `docs/how-foxx-is-used.md` says
+    *"Everything here is released in `X`"*. All three are in `SITES`, so a
+    release-prep commit that bumps the source without them fails
+    `tests/test_version_parity.py` on that push, and the release workflow
+    refuses to build. ⚠ **Why it is a rule:** `README.md` said `5.1.0` through
+    the whole 6.0.0 rename and nothing noticed. A sentence naming an *older*
+    release ("released in 5.1.0") is history and is not a site.
 
 ### Consequences
 

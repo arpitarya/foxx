@@ -19,6 +19,7 @@ history is archived at [`archive/v0.26/CHANGELOG.md`](archive/v0.26/CHANGELOG.md
 
 ### Changed
 
+- **The docs' "latest release" sentences are version sites** (README, `docs/under-the-hood.md`, `docs/how-foxx-is-used.md`), held equal by `check-version-parity.py` like the rest — SR-WORK-RELEASE decision 21.
 - The old `fux-*` projects on PyPI are archived and the old npm packages are deprecated, each pointing at its `foxx-*` successor.
 
 ## [6.0.0] - 2026-12-18

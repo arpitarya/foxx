@@ -78,6 +78,12 @@ SITES = {
     # W-286: the VS Code extension ships on the same version, as a .vsix on
     # the release — the eighth site (SR-VSCODE).
     "vscode/package.json": _re("vscode/package.json", r'^\s*"version":\s*"([^"]+)"'),
+    # Arpit, 2026-12-19: the public docs' "latest release" sentences are sites
+    # too — README.md said 5.1.0 through the whole 6.0.0 rename. SR-WORK-RELEASE
+    # decision 21.
+    "README.md": _re("README.md", r"\*\*`([0-9][^`]*)` is the latest release\*\*"),
+    "docs/under-the-hood.md": _re("docs/under-the-hood.md", r"\*\*`([0-9][^`]*)` is the latest release\*\*"),
+    "docs/how-foxx-is-used.md": _re("docs/how-foxx-is-used.md", r"Everything here is released in `([0-9][^`]*)`"),
 }
 
 

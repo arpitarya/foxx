@@ -232,7 +232,7 @@ Your teammates, their editors, your CI and their agents now get the same answers
 
 ## Status
 
-**`5.1.0` is the latest release** on PyPI and npm (`foxx-engine`). Every change is in [`CHANGELOG.md`](CHANGELOG.md).
+**`7.0.0` is the latest release** on PyPI and npm (`foxx-engine`). Every change is in [`CHANGELOG.md`](CHANGELOG.md).
 
 ⭐ **Star the repo** if foxx saved you, or your agent, from one confident wrong answer.
 
