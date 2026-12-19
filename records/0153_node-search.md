@@ -8,11 +8,11 @@ status: accepted
 amended: 2026-10-25
 date: 2026-09-12
 feature: "`node/` — the zero-dependency Node.js read plane, published as `foxx-engine` and installed by `npm install foxx-engine` alone (W-292), and held byte-equal to Python by the third arm of the differential law"
-owns: [node@822186b0a1a8, src/foxx/store/nodebundle.py@ebb84448b933]
+owns: [node@f6f977236b63, src/foxx/store/nodebundle.py@ebb84448b933]
 laws: [L2, L4, L5, L6]
 ratifies: "Arpit, 2026-09-12 — R1-R6 in W-107, which closed the same day (archive/open/W-107-node-read-plane.md); and decisions 13-16, ruled the same day in the exchange recorded in work/open/W-149-the-consumer-gets-no-source.md §1. Arpit, 2026-10-21 (W-292) — the Node reader installs from npm only, superseding 13, 15 and 16 and narrowing 14"
 timestamp: 2026-09-12T00:00:00Z
-content_sha: 46a7b656e892d7617b15deaf129a0229536c74a76ee490281fcc00bcb7ab3aa3
+content_sha: 96d8e3ae28f558b7e53c57670c7fb11d3753b7a0fee6fbeebc6e20fac8b64f22
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->

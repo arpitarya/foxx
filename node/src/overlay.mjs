@@ -28,7 +28,7 @@
  * Nothing is written: the manifest and the cache are Python's.
  */
 import { readFileSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { blake2bHex } from "./hash/blake2b.mjs";
 import { fixed } from "./config/constants.mjs";
 import { cmpCodePoints } from "./compat/pyfloat.mjs";
@@ -119,7 +119,7 @@ function indexSignature(root) {
   let text = "";
   for (const path of iterShardPaths(root)) {
     const st = statSync(path, { bigint: true });
-    text += `${path.slice(path.lastIndexOf("/") + 1)}:${st.size}:${st.mtimeNs};`;
+    text += `${basename(path)}:${st.size}:${st.mtimeNs};`;
   }
   return blake2bHex(Buffer.from(text, "utf8"), DIGEST_BYTES);
 }
