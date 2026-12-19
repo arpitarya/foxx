@@ -12,11 +12,13 @@ Rule: [SR-WORK-NOW](../records/0069_WORK-now.md).
 
 | session | surface | started | working on |
 |---|---|---|---|
-| 94a8ebb5-9151-44c3-8a2b-51ed87fadede | Claude Code | 2026-12-19 22:41 |  |
-| 1d2a5129-5871-4923-8eba-852a42f2eb5b | Claude Code | 2026-12-19 22:52 | W-310 landed (29d6af78); origin/main merge resolved + staged, awaiting Arpit's `git commit --no-edit` |
-| f8ef3048-3088-4eeb-a502-4e3012eb5187 | Claude Code | 2026-12-18 11:56 |  |
+| 07685872-5dcf-48f6-9497-d22ea507db92 | Claude Code | 2026-12-19 23:07 | milo W-89 pull done; awaiting Arpit server restart for CDP check |
+| 1d2a5129-5871-4923-8eba-852a42f2eb5b | Claude Code | 2026-12-19 23:17 | W-309, W-310 dropped and closed; landing, then push main |
 
 ## Resources this session created
 
 | kind | where | host | session | created |
 |---|---|---|---|---|
+| worktree | `/Users/arpitarya/my_programs/foxx/.claude/worktrees/exciting-fermi-87a0f6` | Arpits-MacBook | 07685872-5dcf-48f6-9497-d22ea507db92 | 2026-12-19 |
+| worktree | `/Users/arpitarya/my_programs/foxx/.claude/worktrees/heuristic-blackburn-c6108f` | Arpits-MacBook | 07685872-5dcf-48f6-9497-d22ea507db92 | 2026-12-19 |
+| worktree | `/Users/arpitarya/my_programs/foxx/.claude/worktrees/reverent-austin-e52458` | Arpits-MacBook | 07685872-5dcf-48f6-9497-d22ea507db92 | 2026-12-19 |
