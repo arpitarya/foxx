@@ -4,7 +4,7 @@
   "description": "Read a foxx index from Node. foxx (pronounced \"fox\") is the index for the playbook of how an AI agent should work: ranked, cited answers from a small index committed to git — no server, no model, no Python.",
   "type": "module",
   "engines": { "node": ">=22" },
-  "bin": { "foxx": "./foxx.mjs" },
+  "bin": { "foxx": "foxx.mjs" },
   "exports": { ".": "./foxx.mjs" },
   "files": ["foxx.mjs", "mcp-tools.json", "README.md"],
   "license": "MIT",
