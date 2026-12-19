@@ -79,6 +79,7 @@ sys.path.insert(0, str(ENGINE / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import rungs  # noqa: E402
+from foxx import overlay as py_overlay  # noqa: E402
 from foxx.constants import fixed  # noqa: E402
 from foxx.query import run_query  # noqa: E402
 from foxx.query.headings import headings_for  # noqa: E402
@@ -208,7 +209,10 @@ class Arm:
         if not want_confidence:
             return {"results": rows}
         for row, r in zip(rows, results):
-            row["headings"] = headings_for(self.records.get(r.id), query, limit=self.max_headings)
+            # The record THIS question saw (W-307 phase 3): an edited file's
+            # overlay record, as the CLI and Node read it, not the committed one.
+            record = py_overlay.record_for(self.root, r.id, self.records.get(r.id))
+            row["headings"] = headings_for(record, query, limit=self.max_headings)
         confidence = out.get("confidence")
         return {"results": rows, "confidence": confidence.as_dict() if confidence else None}
 

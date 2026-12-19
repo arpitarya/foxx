@@ -7,10 +7,10 @@ description: A disposable term-major index under .foxx/runtime/ that makes warm 
 status: accepted
 date: 2026-08-18
 feature: "`.foxx/runtime/` — the derived index, `foxx build`, and the block bound that makes skipping provable"
-owns: [src/foxx/derive@830422ac2087, node/src/derive@0d3315c03bac, tools/differential@87b5b91afb64, src/foxx/schemas/runtime.schema.json@ce7862a86c3f]
+owns: [src/foxx/derive@830422ac2087, node/src/derive@0d3315c03bac, tools/differential@3c5b3f5eeccb, src/foxx/schemas/runtime.schema.json@ce7862a86c3f]
 laws: [L2, L4]
 timestamp: 2026-08-18T00:00:00Z
-content_sha: c77f4f19901b063d8439848d96bf8d3e0e900f7b21920aa4057d1d0c5662480a
+content_sha: 8b684f25d5b071052e90345e52525c3c039f0a8d31993b432e9a0ec1e48c33ab
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -749,6 +749,8 @@ on 2026-10-04 (Arpit) and BUILT the same day (W-259;
 **No decision here moved** (2026-10-03, the alpha.10 release CI): `tools/differential/node_arm.py`'s `api` lane now compares scores at `round(9)`, through the `_scores_at_round9` the `graph` lane already used. That is [SR-RANKING](0111_ranking.md) decision 8a's resolution, applied in every lane. A 2-ulp difference on a graph-boosted score failed all six OS x Node cells of shard 2/3, and the ruling accepts it. It is the second lane found stricter than the ruling, so `tests/test_node_arm_tolerance.py` is the gate (SR-WORK-SESSION decision 13).
 
 **No decision here moved** (W-262, 2026-10-05): the arm's `api` lane calls `ix.graph(q)` without the retired `hops`/`top` arguments — the library's graph verbs now return the CLI's `--json` payloads ([SR-API](0154_api.md) decision 1, Arpit 2026-10-04, W-251 #4). What the lane compares, and at what tolerance, is unchanged.
+
+**No decision here moved** (W-307, 2026-12-19, PR CI): `node_arm.py`'s Python side took each result's `headings` from the committed record, while both readers take them from the record the question saw — an edited file's overlay record ([SR-WORKTREES](0167_worktrees.md) decision 10 onwards). The arm now reads `overlay.record_for`, as the CLI does. It showed only on a tree with an edited, not-yet-indexed file.
 
 **No decision here moved** (W-261, 2026-10-05): the four runtime companions' writers moved out of `derive/_build.py` into files their records own — `docstable.py`, `manifest.py`, `stamp.py`, `stats.py`, each with a Node twin beside `build.mjs`. `_build.py` still decides when each is written, in the same order, and `format.py` gained `write_json` (Node: `writeJson`), the serializer `_build.py` used to hold. Every `DETERMINISTIC_FILES` byte is identical. `tools/differential` imports `source_paths` from `acquire/sourcesfile.py`.
 
