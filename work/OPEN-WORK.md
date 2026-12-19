@@ -23,7 +23,7 @@ here. Read that record before changing anything below it.
 
 | what he decides | filed | age |
 |---|---|---|
-| 🔴 **W-309** — keep or drop the old worktrees in [the item](open/W-309-session-cleanup.md); checked 2026-12-19: none holds work that is not on main, so dropping is safe | 2026-12-17 | 2d |
+| 🔴 **W-311** — keep or drop each worktree in [the item](open/W-311-session-cleanup.md): removing it would lose data (SR-WORK-CLEANUP decision 3) | 2026-12-19 | 0 d |
 | ↳ **blocks:** nothing else in the queue | | |
 | 🔴 **W-258** — §1 done (PASS, 2026-12-19). §2, a real "slow down" (429) reply, needs your Mac's network: run it, or let an agent run it there by Remote Control (~10 min). [the item](open/W-258-live-network-captures.md) | 2026-10-04 | 76d |
 | ↳ **blocks:** nothing else in the queue | | |
@@ -34,7 +34,7 @@ here. Read that record before changing anything below it.
 
 ### foxx build (1)
 
-- 🔴 **W-309** · `arpit` — old worktrees under `.claude/worktrees/` on the Mac: keep or drop each. Checked 2026-12-19: nothing in them is missing from main. **No model — Arpit's call.** Filed by now-ledger.py (Claude Code). [detail](open/W-309-session-cleanup.md)
+- 🔴 **W-311** · `arpit` — Worktrees left by session f7cc2368-5ca4-4d6d-a0f5-58767c5c2011 would lose data if removed. Filed by now-ledger.py (Claude Code). [detail](open/W-311-session-cleanup.md)
 
 
 ### testing (2)
