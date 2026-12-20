@@ -23,7 +23,7 @@ here. Read that record before changing anything below it.
 
 | what he decides | filed | age |
 |---|---|---|
-| 🔴 **W-311** — keep or drop each worktree in [the item](open/W-311-session-cleanup.md): removing it would lose data (SR-WORK-CLEANUP decision 3) | 2026-12-19 | 0 d |
+| 🔴 **W-311** — keep or drop each worktree in [the item](open/W-311-session-cleanup.md): removing it would lose data (SR-WORK-CLEANUP decision 3) | 2026-12-19 | 0d |
 | ↳ **blocks:** nothing else in the queue | | |
 | 🔴 **W-258** — §1 done (PASS, 2026-12-19). §2, a real "slow down" (429) reply, needs your Mac's network: run it, or let an agent run it there by Remote Control (~10 min). [the item](open/W-258-live-network-captures.md) | 2026-10-04 | 76d |
 | ↳ **blocks:** nothing else in the queue | | |
