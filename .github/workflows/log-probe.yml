@@ -42,13 +42,13 @@ jobs:
         node: ["22", "24"]
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
 
@@ -81,7 +81,7 @@ jobs:
           python "$E/compare.py" /tmp/self-scored.json /tmp/per-query.csv | tee -a /tmp/glibc-probe.txt
 
       - name: Upload — the artifact IS the evidence
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: log-probe-glibc-node${{ matrix.node }}
           path: |

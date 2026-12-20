@@ -13,7 +13,7 @@ jobs:
       actions: read   # to read CI's verdict on the commit being released
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: CI must hold a green verdict for the code being released
         # Two strikes, so a gate (SR-WORK-SESSION d13). 3.0.0-alpha.2 and
@@ -54,7 +54,7 @@ jobs:
             exit 1
           fi
 
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -91,7 +91,7 @@ jobs:
         # a fifth copy (W-149 §3.7).
         run: python scripts/check-version-parity.py --with-bundle node/dist/foxx.mjs
 
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         with:
           name: node-bundle
           path: node/dist/
@@ -101,7 +101,7 @@ jobs:
         # Same bytes; only package.json's `name` (and public access) differ.
         run: python scripts/npm-scoped.py node/dist node/dist-scoped
 
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         with:
           name: node-bundle-scoped
           path: node/dist-scoped/
@@ -153,7 +153,7 @@ jobs:
         # directories this release uploads, before either registry job runs.
         run: python scripts/law-gate.py dist --npm node/dist node/dist-scoped
 
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         with:
           name: dist
           path: dist/
@@ -169,7 +169,7 @@ jobs:
       url: https://pypi.org/project/foxx-core/
 
     steps:
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
           name: dist
           path: dist/
@@ -207,7 +207,7 @@ jobs:
       url: https://pypi.org/project/foxx-decoder-html/
 
     steps:
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
           name: dist
           path: dist/
@@ -235,7 +235,7 @@ jobs:
       url: https://pypi.org/project/foxx-engine/
 
     steps:
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
           name: dist
           path: dist/
@@ -269,15 +269,15 @@ jobs:
       url: https://www.npmjs.com/package/foxx-engine
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
           registry-url: https://registry.npmjs.org
 
       - name: Take the bundle the build job made — never rebuild it here
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: node-bundle
           path: node/dist/
@@ -357,15 +357,15 @@ jobs:
       url: https://www.npmjs.com/package/@foxx-engine/reader
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
           registry-url: https://registry.npmjs.org
 
       - name: Take the scoped bundle the build job made — never rebuild it here
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: node-bundle-scoped
           path: node/dist-scoped/
@@ -397,9 +397,9 @@ jobs:
       contents: write   # to upload a release asset
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
