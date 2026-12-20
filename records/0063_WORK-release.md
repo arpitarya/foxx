@@ -8,10 +8,10 @@ status: accepted
 date: 2026-10-21
 amended: 2026-10-24
 feature: how a release reaches two registries, how the version stays equal across its sites, and what the branch wall does not do
-owns: [scripts/check-version-parity.py@0be642e6a567, scripts/law-gate.py@8cb485f7fab4, scripts/smoke.py@320a26f69381, scripts/withdraw.sh@4f228cb1ca69, tests/test_law_gate.py@36e36560f79b, tests/test_version_parity.py@6a31800ac240, scripts/ci-key.py@86e5a1048262, tests/test_ci_key.py@d3657f4fa7a8, packages@988907984770, scripts/npm-scoped.py@5b7fe2e1213a]
+owns: [scripts/check-version-parity.py@0be642e6a567, scripts/law-gate.py@8cb485f7fab4, scripts/smoke.py@320a26f69381, scripts/withdraw.sh@4f228cb1ca69, tests/test_law_gate.py@36e36560f79b, tests/test_version_parity.py@6a31800ac240, scripts/ci-key.py@86e5a1048262, tests/test_ci_key.py@b171df273597, packages@988907984770, scripts/npm-scoped.py@5b7fe2e1213a]
 laws: []
 timestamp: 2026-10-21T00:00:00Z
-content_sha: 31124053555ebe138b882c0317392282da978f6f4917ad7e0ef29d20448caa0b
+content_sha: 6ea2d6a578e29f168cf566fdf9c88ff48282634d421af8e7dd3fca2382bf4286
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
