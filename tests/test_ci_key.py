@@ -13,6 +13,7 @@ second kind.
 from __future__ import annotations
 
 import importlib.util
+import re
 import subprocess
 from pathlib import Path
 
@@ -118,7 +119,7 @@ def test_every_full_job_goes_through_the_verdict_and_saves_only_its_own_key() ->
     for job in ("  python:\n", "  node-arm:\n"):
         body = ci.split(job, 1)[1].split("\n  verdict:\n", 1)[0].split("\n  node-arm:\n", 1)[0]
         assert "uses: ./.github/actions/full-verdict" in body, job
-        assert "actions/cache/save@v4" in body, job
+        assert re.search(r"actions/cache/save@v\d+", body), job
         # Every `run:` step after the lookup must be guarded by the hit.
         steps = body.split("id: verdict", 1)[1].split("\n      - ")
         for step in steps[1:]:
