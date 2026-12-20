@@ -7,6 +7,8 @@
 **Write it down once. Every AI agent follows it.**<br>
 No server · no API key · no model · zero dependencies · offline by default
 
+**foxx answers questions about how your team works.** Pair it with [Graphify](https://github.com/safishamsi/graphify) for questions about your code.
+
 [![PyPI](https://img.shields.io/pypi/v/foxx-engine?label=pypi&color=3b82f6)](https://pypi.org/project/foxx-engine/)
 [![npm](https://img.shields.io/npm/v/foxx-engine?label=npm&color=3b82f6)](https://www.npmjs.com/package/foxx-engine)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-3b82f6)](https://pypi.org/project/foxx-engine/)
@@ -16,7 +18,7 @@ No server · no API key · no model · zero dependencies · offline by default
 
 *foxx is pronounced "fox".*
 
-[The playbook](#the-playbook) · [A week with the playbook](#a-week-with-the-playbook) · [How it was thought through](#how-it-was-thought-through) · [How to use it](#how-to-use-it) · [Learn more](#learn-more)
+[The playbook](#the-playbook) · [foxx + Graphify](#foxx--graphify) · [A week with the playbook](#a-week-with-the-playbook) · [How it was thought through](#how-it-was-thought-through) · [How to use it](#how-to-use-it) · [Learn more](#learn-more)
 
 </div>
 
@@ -45,6 +47,29 @@ No server · no API key · no model · zero dependencies · offline by default
 - **It lives in git, next to the code.** Clone the repo and you have the index. Nothing to host, no key, no server.
 - **Every answer points to the page it came from**, and checks that the lines still say that today.
 - **When the playbook is silent, foxx says so.** A confident wrong answer is worse than none.
+
+### foxx + Graphify
+
+**foxx indexes your playbook. [Graphify](https://github.com/safishamsi/graphify) maps your code. Run both.**
+
+Your agent asks two kinds of question, and they need two kinds of index:
+
+| The agent asks… | Ask | Because |
+|---|---|---|
+| *"How do we deploy payments? Why did we pick Postgres? What must never happen in a migration?"* | **foxx** | the page of the playbook that says so, quoted with its line numbers |
+| *"What calls `charge()`? Where is retry handled?"* | **Graphify** | a knowledge graph of the code: symbols, calls, imports |
+| *"Change the retry logic the way we agreed after the outage"* | **both** | foxx finds the decision and the lesson; Graphify finds the code |
+
+- **They don't overlap, they meet.** foxx reads what your team *wrote down*, which was never in the code. Graphify reads the code's structure.
+- **Same habits.** Both are built from your repository, both run locally, both plug into Claude Code, Codex, Copilot and other agents, and both have an MCP server.
+- **foxx adds what an answer about *rules* needs:** the exact lines, a check that they still say that today, and a plain *"the playbook is silent"* when nothing answers. No model runs inside foxx, so the answer is the same on every machine.
+
+```bash
+pip install foxx-engine && foxx setup && foxx ingest   # the playbook
+uv tool install graphifyy && graphify install           # the code (see Graphify's README)
+```
+
+More in [foxx and Graphify](docs/why-foxx.md#foxx-and-graphify).
 
 ## A week with the playbook
 

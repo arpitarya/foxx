@@ -34,6 +34,13 @@ play: the worklog is the granular, per-exchange trail.
 - **Done:** W-310's hook-filed rows landed with `lockmaster save` (the main checkout's `.venv` still held the pre-rename `fux-*` packages; `uv sync --extra dev` fixed the index rebuild). origin/main merged twice, both sides kept in the work files. Worktrees and branches dropped as ruled; W-309 and W-310 archived. main pushed.
 - **Left:** W-311 (`reverent-austin-e52458`) belongs to a live session and was not ruled. The merged `claude/release-7.1.0` branch on GitHub was not in the approved list and is still there.
 
+## 2026-12-19 — position foxx as Graphify's companion  ·  Claude Code, cloud (Opus 5.5)
+
+- **Asked (Arpit, voice):** improve foxx's tags, and say it is meant to be used with Graphify — Graphify answers code questions, foxx answers playbook and document questions — to win the people already looking for Graphify.
+- **Researched:** Graphify (`safishamsi/graphify`, about 159k stars) turns a codebase into a tree-sitter knowledge graph, with docs and media through a model-assisted pass; its GitHub topics include `claude-code`, `codex`, `mcp`, `ai-agents`, `knowledge-graph`. The paper (ref. 16) and BIBLIOGRAPHY already name it the complement, not the competitor.
+- **Done:** README hero line and a *foxx + Graphify* section; `docs/why-foxx.md` gains *foxx and Graphify* (side-by-side table, routing, install both) and a FAQ; PyPI/npm keywords; CHANGELOG *Unreleased*; registry rows for both docs. GitHub About text, homepage (was the old `fux-engine` PyPI page) and topics set through the API.
+- **Not done, proposed:** `foxx setup` detecting a Graphify install and writing the routing line into `AGENTS.md` and the skills — a product change, needs Arpit's go.
+
 ## 2026-12-19 — release 7.1.0; after a merge, pull main and clean up  ·  Claude Code, cloud (Opus 5.5)
 
 - **Asked (Arpit, voice):** merge PR 56, do another release, pull the latest changes; and *"create a work record … once the PR is merged, always the main branch is supposed to be pulled … and cleanup needs to be done for that branch, be it for that pull request, be it the branch, be it work trees"*.
