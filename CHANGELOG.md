@@ -8,17 +8,17 @@ history is archived at [`archive/v0.26/CHANGELOG.md`](archive/v0.26/CHANGELOG.md
 
 ## [Unreleased]
 
+### Changed
+
+- **foxx is positioned to pair with [Graphify](https://github.com/safishamsi/graphify)**: foxx answers questions about the playbook, Graphify about the code. The README and `docs/why-foxx.md` say which tool an agent asks, and the PyPI and npm keywords gain `playbook`, `ai-agents`, `claude-code`, `codex`, `copilot`, `mcp` and `graphify`.
+
 ## [7.1.0] - 2026-12-20
 
-How to write a playbook, foxx positioned as the companion to Graphify, and the two fixes prepared as 7.0.1 (which was never published). No index format change.
+How to write a playbook, and the two fixes prepared as 7.0.1 (which was never published). No index format change.
 
 ### Added
 
 - **`docs/playbook.md` and the `foxx-playbook` skill.** What a playbook is (decisions, rules, runbooks, lessons), how to start one, and how to write a page foxx finds. `foxx setup` now writes `foxx-playbook` to every vendor's skill surface; it writes pages only when asked and otherwise proposes them.
-
-### Changed
-
-- **foxx is positioned to pair with [Graphify](https://github.com/safishamsi/graphify)**: foxx answers questions about the playbook, Graphify about the code. The README and `docs/why-foxx.md` say which tool an agent asks, and the PyPI and npm keywords gain `playbook`, `ai-agents`, `claude-code`, `codex`, `copilot`, `mcp` and `graphify`.
 
 ### Fixed
 
