@@ -47,7 +47,7 @@ Source: https://raw.githubusercontent.com/arpitarya/foxx/main/README.md
 **Write it down once. Every AI agent follows it.**<br>
 No server · no API key · no model · zero dependencies · offline by default
 
-**The companion to [Graphify](https://github.com/safishamsi/graphify):** Graphify answers questions about your code; foxx answers questions about how your team works.
+**foxx answers questions about how your team works.** Pair it with [Graphify](https://github.com/safishamsi/graphify) for questions about your code.
 
 [![PyPI](https://img.shields.io/pypi/v/foxx-engine?label=pypi&color=3b82f6)](https://pypi.org/project/foxx-engine/)
 [![npm](https://img.shields.io/npm/v/foxx-engine?label=npm&color=3b82f6)](https://www.npmjs.com/package/foxx-engine)
@@ -90,17 +90,17 @@ No server · no API key · no model · zero dependencies · offline by default
 
 ### foxx + Graphify
 
-**[Graphify](https://github.com/safishamsi/graphify) maps your code. foxx indexes your playbook. Run both.**
+**foxx indexes your playbook. [Graphify](https://github.com/safishamsi/graphify) maps your code. Run both.**
 
 Your agent asks two kinds of question, and they need two kinds of index:
 
 | The agent asks… | Ask | Because |
 |---|---|---|
-| *"What calls `charge()`? Where is retry handled?"* | **Graphify** | a knowledge graph of the code: symbols, calls, imports |
 | *"How do we deploy payments? Why did we pick Postgres? What must never happen in a migration?"* | **foxx** | the page of the playbook that says so, quoted with its line numbers |
-| *"Change the retry logic the way we agreed after the outage"* | **both** | Graphify finds the code; foxx finds the decision and the lesson |
+| *"What calls `charge()`? Where is retry handled?"* | **Graphify** | a knowledge graph of the code: symbols, calls, imports |
+| *"Change the retry logic the way we agreed after the outage"* | **both** | foxx finds the decision and the lesson; Graphify finds the code |
 
-- **They don't overlap, they meet.** Graphify reads the code's structure. foxx reads what your team *wrote down* and was never in the code.
+- **They don't overlap, they meet.** foxx reads what your team *wrote down*, which was never in the code. Graphify reads the code's structure.
 - **Same habits.** Both are built from your repository, both run locally, both plug into Claude Code, Codex, Copilot and other agents, and both have an MCP server.
 - **foxx adds what an answer about *rules* needs:** the exact lines, a check that they still say that today, and a plain *"the playbook is silent"* when nothing answers. No model runs inside foxx, so the answer is the same on every machine.
 

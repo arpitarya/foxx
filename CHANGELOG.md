@@ -18,7 +18,7 @@ How to write a playbook, foxx positioned as the companion to Graphify, and the t
 
 ### Changed
 
-- **foxx is positioned as the companion to [Graphify](https://github.com/safishamsi/graphify)**: Graphify answers questions about the code, foxx about the playbook. The README and `docs/why-foxx.md` say which tool an agent asks, and the PyPI and npm keywords gain `playbook`, `ai-agents`, `claude-code`, `codex`, `copilot`, `mcp` and `graphify`.
+- **foxx is positioned to pair with [Graphify](https://github.com/safishamsi/graphify)**: foxx answers questions about the playbook, Graphify about the code. The README and `docs/why-foxx.md` say which tool an agent asks, and the PyPI and npm keywords gain `playbook`, `ai-agents`, `claude-code`, `codex`, `copilot`, `mcp` and `graphify`.
 
 ### Fixed
 

@@ -50,22 +50,22 @@ Every claim ships with a pre-registered bar and a published run, **including the
 
 ## foxx and Graphify
 
-**[Graphify](https://github.com/safishamsi/graphify) maps your code. foxx indexes your playbook.** They are two halves of what a coding agent needs to know, and they are built to sit side by side.
+**foxx indexes your playbook. [Graphify](https://github.com/safishamsi/graphify) maps your code.** They are two halves of what a coding agent needs to know, and they are built to sit side by side.
 
-| | **Graphify** | **foxx** |
+| | **foxx** | **Graphify** |
 |---|---|---|
-| Answers | *how the code is built* — what calls what, where a thing lives | *how the team works* — decisions, rules, runbooks, lessons |
-| Reads | source code (tree-sitter, about 40 languages), plus docs and media through a model-assisted pass | what your team wrote down: Markdown, PDF, Office, wiki pages, through declared decoders |
-| Hands the agent | a graph of nodes and edges to walk | the ranked page, its exact lines, and a *current / stale* verdict |
-| When nothing matches | the nearest part of the graph | a refusal: *the playbook is silent* |
-| Model inside | none for code; the doc pass uses your assistant's model | none, ever — the same answer on every machine |
-| Lives | built locally from the repo | committed to git, so a clone searches the same thing |
+| Answers | *how the team works* — decisions, rules, runbooks, lessons | *how the code is built* — what calls what, where a thing lives |
+| Reads | what your team wrote down: Markdown, PDF, Office, wiki pages, through declared decoders | source code (tree-sitter, about 40 languages), plus docs and media through a model-assisted pass |
+| Hands the agent | the ranked page, its exact lines, and a *current / stale* verdict | a graph of nodes and edges to walk |
+| When nothing matches | a refusal: *the playbook is silent* | the nearest part of the graph |
+| Model inside | none, ever — the same answer on every machine | none for code; the doc pass uses your assistant's model |
+| Lives | committed to git, so a clone searches the same thing | built locally from the repo |
 
 **Which one does the agent ask?**
 
-- *"What calls `charge()`?"*, *"Where is retry handled?"*, *"What depends on this module?"* → **Graphify**.
 - *"How do we deploy payments?"*, *"Why did we choose Postgres?"*, *"What must never happen in a migration?"* → **foxx**.
-- *"Change the retry logic the way we agreed after the outage"* → **both**: Graphify finds the code, foxx finds the decision and the lesson that bind the change.
+- *"What calls `charge()`?"*, *"Where is retry handled?"*, *"What depends on this module?"* → **Graphify**.
+- *"Change the retry logic the way we agreed after the outage"* → **both**: foxx finds the decision and the lesson that bind the change, Graphify finds the code.
 
 **Why not let one tool do both?** Code changes every commit and is best read as structure. A rule is read as words, and the agent has to quote it exactly and know it is still true. foxx does only that second job, so its answer can be cited, checked and refused.
 
