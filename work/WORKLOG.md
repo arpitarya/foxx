@@ -28,6 +28,12 @@ play: the worklog is the granular, per-exchange trail.
 
 
 
+## 2026-12-19 — W-310 filed and landed; main pulled; W-309 and W-310 dropped and closed  ·  Claude Code, Mac (Opus 5.5)
+
+- **Asked (Arpit):** *"do the cleanup commit and then pull the latest changes"*, then *"do the cleanup … Do all of that"* (delete the old worktrees, the W-307-p5 worktree and the two merged PR branches; pull and push main).
+- **Done:** W-310's hook-filed rows landed with `lockmaster save` (the main checkout's `.venv` still held the pre-rename `fux-*` packages; `uv sync --extra dev` fixed the index rebuild). origin/main merged twice, both sides kept in the work files. Worktrees and branches dropped as ruled; W-309 and W-310 archived. main pushed.
+- **Left:** W-311 (`reverent-austin-e52458`) belongs to a live session and was not ruled. The merged `claude/release-7.1.0` branch on GitHub was not in the approved list and is still there.
+
 ## 2026-12-19 — release 7.1.0; after a merge, pull main and clean up  ·  Claude Code, cloud (Opus 5.5)
 
 - **Asked (Arpit, voice):** merge PR 56, do another release, pull the latest changes; and *"create a work record … once the PR is merged, always the main branch is supposed to be pulled … and cleanup needs to be done for that branch, be it for that pull request, be it the branch, be it work trees"*.
