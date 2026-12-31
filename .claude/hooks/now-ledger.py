@@ -89,35 +89,15 @@ def read_now():
     return head.rstrip() + "\n", flight, res
 
 
-def command_env():
-    """The site-packages of the `lockmaster` command on PATH (`uv tool`, pipx)."""
-    import shutil
-    exe = shutil.which("lockmaster")
-    if not exe:
-        return None
-    env = Path(exe).resolve().parent.parent
-    for site in sorted(env.glob("lib/python3*/site-packages")) + [env / "Lib" / "site-packages"]:
-        if (site / "lockmaster" / "now.py").is_file():
-            return site
-    return None
-
-
 def renderer():
-    """lockmaster's NOW.md renderer (`lockmaster.now`) when it is reachable —
-    this repository's own src/, importable, or the `lockmaster` command's
-    environment — so NOW.md always equals `lockmaster status --now`
-    (SR-ARCHITECTURE decision 14, W-07)."""
-    for extra in (None, ROOT / "src", "command"):
-        if extra == "command":
-            extra = command_env()
-            if extra is None:
-                continue
-        if extra is not None:
-            if not (Path(extra) / "lockmaster" / "now.py").is_file():
-                continue
-            sys.path.insert(0, str(extra))
+    """The landing engine's NOW.md renderer (`scripts/landing/now.py`, this
+    repository's own), so NOW.md always equals `scripts/land status --now`."""
+    for extra in (ROOT / "scripts",):
+        if not (extra / "landing" / "now.py").is_file():
+            continue
+        sys.path.insert(0, str(extra))
         try:
-            from lockmaster import now
+            from landing import now
             return now
         except ImportError:
             continue
@@ -129,7 +109,7 @@ def write_now(head, flight, res):
     if mod is not None:
         text = mod.format_now(head, flight, mod.normalise(res, ROOT))
     else:
-        # The same shape lockmaster.now writes, for a repo without lockmaster.
+        # The same shape landing.now writes, for a repo without landing.
         def table(header, rows, n):
             out = [header, "|" + "---|" * n]
             out += ["| " + " | ".join((r + [""] * n)[:n]) + " |" for r in rows]

@@ -17,11 +17,11 @@
 .foxx/index/REGISTER merge=foxx-index
 .foxx/index/sections/*.jsonl merge=foxx-index
 
-# lockmaster:begin — written by `lockmaster drivers` from lockmaster.toml [merge]; edit that, not this
-work/WORKLOG.md merge=lockmaster-append-newest-first
-work/LESSONS.md merge=lockmaster-append-newest-first
-work/IMPLEMENTATION.md merge=lockmaster-append-newest-first
-work/OPEN-WORK.md merge=lockmaster-table-rows
-work/BACKLOG.md merge=lockmaster-table-rows
-archive/README.md merge=lockmaster-table-rows
-# lockmaster:end
+# landing:begin — written by `scripts/land drivers` from landing.toml [merge]; edit that, not this
+work/WORKLOG.md merge=landing-append-newest-first
+work/LESSONS.md merge=landing-append-newest-first
+work/IMPLEMENTATION.md merge=landing-append-newest-first
+work/OPEN-WORK.md merge=landing-table-rows
+work/BACKLOG.md merge=landing-table-rows
+archive/README.md merge=landing-table-rows
+# landing:end

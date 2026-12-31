@@ -31,32 +31,33 @@ its `commit-msg` hook once:
 ln -sf ../../scripts/sr-guard.sh .git/hooks/commit-msg
 ```
 
-## Landing on main — lockmaster
+## Landing on main — `scripts/land`
 
-**An agent session never commits to `main`** — the kit's `block-main.py`
-refuses it (SR-WORK-SESSION decision 15). Work goes through
-[lockmaster](https://github.com/arpitarya/lockmaster), which lands claimed
-paths one change at a time after the checks in [`lockmaster.toml`](lockmaster.toml), and
+**An agent session never commits to `main`** — `block-main.py` refuses it
+(SR-WORK-SESSION decision 15). Work goes through **`scripts/land`, this
+repository's own landing engine** (`scripts/landing/`, standard-library Python,
+nothing to install — it was lockmaster until W-312), which lands claimed paths
+one change at a time after the checks in [`landing.toml`](landing.toml), and
 **rebuilds `.foxx/index` and `llms*.txt` in every landing** — so a change never
-claims `.foxx/index`, and foxx's own re-index hooks stay out of lockmaster's git steps:
+claims `.foxx/index`, and foxx's own re-index hooks stay out of the engine's git steps:
 
 ```bash
-# `lockmaster` = PYTHONPATH=~/my_programs/lockmaster/src python3 -m lockmaster  (until it is on PyPI)
-lockmaster start W-nn --paths <path> …   # branch + worktree + claim
-lockmaster submit -m "W-nn: …"           # commit the claimed paths and land them
-lockmaster queue · status · doctor
+scripts/land start W-nn --paths <path> …   # branch + worktree + claim
+scripts/land submit -m "W-nn: …"           # commit the claimed paths and land them
+scripts/land queue · status · doctor
+scripts/land drivers                       # once per clone: register the work files' merge drivers
 ```
 
-**Nothing waits for `submit`:** the kit's `auto-land.py` lands a session's
-change at the end of every turn (the change stays open, its worktree follows
-`main`) and lands what Cowork handed over. **From Cowork, never commit:**
-`lockmaster save -m "W-nn: …" <path> …` lands the edits, or hands them to the
-next Claude Code session. The [`landing`](.claude/skills/landing/SKILL.md)
+**Nothing waits for `submit`:** `auto-land.py` lands a session's change at the
+end of every turn (the change stays open, its worktree follows `main`) and lands
+what Cowork handed over. **From Cowork, never commit:**
+`scripts/land save -m "W-nn: …" <path> …` lands the edits, or hands them to the
+next Claude Code session. A cloud session with no route to the Mac works on its
+own branch and opens a pull request. The [`landing`](.claude/skills/landing/SKILL.md)
 skill has the rest.
 
-The hooks pinned in `.claude/lockmaster.lock` are lockmaster's kit: change them
-in `~/my_programs/lockmaster/kit/`, then `lockmaster install .` — an edit made
-here is reported by `lockmaster doctor` and overwritten by the next install.
+The engine and its hooks are this repository's code: edit them here, and run
+`python3 -m unittest discover -s scripts/landing-tests` (the `landing` workflow runs it in CI).
 
 ## Triage first — a human-blocked queue stops the session
 

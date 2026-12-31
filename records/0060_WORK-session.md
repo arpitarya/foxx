@@ -7,10 +7,10 @@ description: "Three files every session touches — the append-only worklog, the
 status: accepted
 date: 2026-09-14
 feature: the session contract — the three files, the running pointer, and how an agent narrates and answers
-owns: [scripts/commit-paths.py@e262f7c6be7d, .claude/hooks/require-progress.sh@1f18eb786a47, .claude/hooks/block-main.py@57d209ceeed9, .claude/hooks/claim-guard.py@ad102d604eda, lockmaster.toml@ef0f9fe548bd]
+owns: [scripts/commit-paths.py@e262f7c6be7d, .claude/hooks/require-progress.sh@1f18eb786a47, .claude/hooks/block-main.py@6a395174843b, .claude/hooks/claim-guard.py@2f4228394c5e, landing.toml@db04eb627671, scripts/landing@534b8f7a5243, scripts/land@9fa1c5741a55, scripts/landing-tests@bb14b888f180]
 laws: []
 timestamp: 2026-09-14T00:00:00Z
-content_sha: 6cf3b189f339575e420dbfa19ba1150c02ac83125142717dca86a01aaf9e4cf5
+content_sha: 03a9ae99a6ae5c2038ff307f22b9e5314fff86e32f80d11e4fa320b0ee5129b4
 ---
 
 <!-- COMPONENTS-START — GENERATED from records/README.md's OWNERSHIP and DESCRIBES tables by scripts/gen-components.py. Do not edit by hand: change the table, then run `python scripts/gen-components.py --write`. -->
@@ -20,8 +20,11 @@ content_sha: 6cf3b189f339575e420dbfa19ba1150c02ac83125142717dca86a01aaf9e4cf5
 - [`.claude/hooks/block-main.py`](../.claude/hooks/block-main.py) · file
 - [`.claude/hooks/claim-guard.py`](../.claude/hooks/claim-guard.py) · file
 - [`.claude/hooks/require-progress.sh`](../.claude/hooks/require-progress.sh) · file
-- [`lockmaster.toml`](../lockmaster.toml) · file
+- [`landing.toml`](../landing.toml) · file
 - [`scripts/commit-paths.py`](../scripts/commit-paths.py) · file
+- [`scripts/land`](../scripts/land) · file
+- [`scripts/landing/`](../scripts/landing) · dir
+- [`scripts/landing-tests/`](../scripts/landing-tests) · dir
 
 <!-- COMPONENTS-END -->
 
@@ -205,26 +208,28 @@ real regression and would have been filed as one.
     58's durable record of a closure and backs no live claim
     ([SR-WORK-ARCHIVE](0062_WORK-archive.md) decision 5). **First cut: 3.0.0
     GA.**
-15. 🔴 **Changes land on `main` through lockmaster** (Arpit, 2026-10-26 —
-    lockmaster W-09: *"implement in codelaw and foxx"*). An agent session never
+15. 🔴 **Changes land on `main` through `scripts/land`, this repository's own
+    landing engine** (Arpit, 2026-10-26 — *"implement in codelaw and foxx"*;
+    without lockmaster since W-312, Arpit 2026-12-31: *"Everything the lock
+    master did should be done without lockmaster"*). An agent session never
     commits to `main`: `.claude/hooks/block-main.py` refuses it (a plain
     `git push` of `main` passes — every option on its allow-list, no `+` or `:`
     refspec; the decider, 2026-10-26), and `claim-guard.py` warns on a write
     outside the change's claim, and on an edit in the primary checkout to a path
     a live change claims. The way round
-    is `lockmaster start W-nn --paths …` → edit in its worktree →
-    `lockmaster submit -m "…"`, which lands only the claimed paths, one change
-    at a time, after the checks in [`lockmaster.toml`](../lockmaster.toml) —
+    is `scripts/land start W-nn --paths …` → edit in its worktree →
+    `scripts/land submit -m "…"`, which lands only the claimed paths, one change
+    at a time, after the checks in [`landing.toml`](../landing.toml) —
     and **rebuilds the committed index in every landing** (Arpit, 2026-10-26:
     *"Rebuild on landing"*), so `main`'s `.foxx/index` is always its docs'.
-    **The hooks pinned in `.claude/lockmaster.lock` are lockmaster's kit**
-    (`disk-budget`, `now-ledger`, `worktree-cleanup`, `release-locks`,
-    `session-lock`, `inject-inbox`, `stop-if-blocked`, `require-progress`,
-    `guard-open-work-inbox`, `block-main`, `claim-guard`) — changed in the
-    lockmaster repository's `kit/` and re-installed with `lockmaster install .`,
-    never edited here; their behaviour is tested there
-    (`tests/test_kit_hooks.py`). The golden guards and `foxx-index-hint.sh` stay
-    foxx's own. The decider's own terminal can still commit by hand.
+    **The engine is `scripts/landing/`** — lockmaster's, copied in and renamed
+    (W-312): standard-library Python, nothing installed, its state in
+    `<git common dir>/landing/`, its tests in `scripts/landing-tests/`. The
+    hooks it drives (`auto-land`, `block-main`, `claim-guard`, `now-ledger`,
+    `work-files`, `worktree-cleanup`) and the rest of `.claude/hooks/` are this
+    repository's own code, edited here; nothing pins or overwrites them. A
+    cloud session with no route to the Mac works on its own branch and lands
+    by pull request. The decider's own terminal can still commit by hand.
 
 ### Consequences
 

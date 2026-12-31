@@ -28,6 +28,12 @@ play: the worklog is the granular, per-exchange trail.
 
 
 
+## 2026-12-31 — W-312: land on main without lockmaster  ·  Claude Code, cloud (Opus 5.5)
+
+- **Asked (Arpit):** *"Everything the lock master did should be done without lockmaster"* (after *"remove lockmaster from all 4 repos"*, 12-20).
+- **Done:** lockmaster's engine copied in as `scripts/landing/`, run by `scripts/land`; hooks pointed at it; `landing.toml` replaces `lockmaster.toml`; `.claude/lockmaster.lock` gone; 102 engine tests in `scripts/landing-tests/`; `tests/test_agent_hooks.py` reworked; SR-WORK-SESSION decision 15 rewritten.
+- **Left:** the pending-lane reader still reads `lockmaster/changes` (product behaviour, kept). On the Mac, run `scripts/land drivers` once.
+
 ## 2026-12-19 — W-310 filed and landed; main pulled; W-309 and W-310 dropped and closed  ·  Claude Code, Mac (Opus 5.5)
 
 - **Asked (Arpit):** *"do the cleanup commit and then pull the latest changes"*, then *"do the cleanup … Do all of that"* (delete the old worktrees, the W-307-p5 worktree and the two merged PR branches; pull and push main).

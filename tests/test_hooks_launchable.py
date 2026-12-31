@@ -37,7 +37,7 @@ def _registered() -> list[str]:
             for hook in group["hooks"]:
                 if hook.get("type") != "command":
                     continue
-                # `$CLAUDE_PROJECT_DIR/.claude/hooks/x.sh`, or lockmaster's kit form
+                # `$CLAUDE_PROJECT_DIR/.claude/hooks/x.sh`, or the Python form
                 # `python3 "$CLAUDE_PROJECT_DIR/.claude/hooks/x.py" mode` (SR-WORK-SESSION decision 15).
                 m = re.search(r"\$CLAUDE_PROJECT_DIR/([^\"\s]+)", hook["command"])
                 assert m, f"hook `{hook['command']}` is not launched from the project dir"

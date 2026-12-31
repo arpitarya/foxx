@@ -1,0 +1,20 @@
+# SR-WORK-SESSION decision 15: the repository's own landing engine (scripts/landing/) and the
+# hooks that drive it are tested here — standard-library Python, nothing installed.
+name: landing
+on:
+  pull_request:
+    paths: ["scripts/landing/**", "scripts/landing-tests/**", "scripts/land", ".claude/hooks/**", "landing.toml"]
+  push:
+    branches: [main]
+    paths: ["scripts/landing/**", "scripts/landing-tests/**", "scripts/land", ".claude/hooks/**", "landing.toml"]
+permissions:
+  contents: read
+jobs:
+  landing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 -m unittest discover -s scripts/landing-tests

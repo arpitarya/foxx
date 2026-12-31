@@ -1,0 +1,5 @@
+#!/bin/sh
+# This repository's landing engine (scripts/landing/): `scripts/land <command>`.
+# Standard-library Python >= 3.9; nothing is installed. `scripts/land --help`.
+here="$(cd "$(dirname "$0")" && pwd)"
+PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m landing "$@"
