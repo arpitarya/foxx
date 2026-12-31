@@ -28,6 +28,14 @@ Rules:
 
 ---
 
+## 2026-12-31 — **W-312: land on main without lockmaster**
+
+| | |
+|---|---|
+| **shipped** | `scripts/landing/` (lockmaster's engine, renamed, `install` dropped), `scripts/land`, `landing.toml` (was `lockmaster.toml`), `.gitattributes` landing block, the six engine-facing hooks pointed at `scripts/`, the `landing` skill rewritten, `.claude/lockmaster.lock` removed, `scripts/landing-tests/` |
+| **evidence** | `python3 -m unittest discover -s scripts/landing-tests` 102 OK; `scripts/land doctor` all well; both foxx suites |
+| **outcome** | W-312 closed and archived. SR-WORK-SESSION decision 15, SR-WORK-CLEANUP decision 14, SR-LAW-17 and the register follow. |
+
 ## 2026-12-19 — **W-309, W-310: leftover worktrees dropped by Arpit**
 
 | | |

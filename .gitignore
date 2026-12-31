@@ -92,6 +92,6 @@ work/.NOW.md.tmp
 .claude/.disk-usage
 .claude/.disk-nudged
 
-# lockmaster kit — runtime state its hooks write (lockmaster W-09)
+# work-system hooks — runtime state they write
 .claude/.disk-approved
 .claude/worktrees/

@@ -8,10 +8,10 @@ status: accepted
 date: 2026-10-24
 amended: 2026-12-19
 feature: "cleanup — worktrees, lock files, what a session leaves behind"
-owns: [.claude/hooks/worktree-cleanup.py@cdaeb8a41606, .claude/hooks/release-locks.sh@da32d663fae1]
+owns: [.claude/hooks/worktree-cleanup.py@d47115bd02ae, .claude/hooks/release-locks.sh@da32d663fae1]
 laws: [L0]
 timestamp: 2026-10-24T13:30:00Z
-content_sha: c38e7f4ff80588540df00400305a5e006f6537cb5d5526c7333e2fe995ae907d
+content_sha: bed8fa3d11c0d9d23184bbc54110632bfd291dc4e8ea0098e082315c4302c662
 ratifies: "Arpit, 2026-10-24 (Cowork): whenever .lock file is created, it needs to be cleaned out as well → then: whenever a work tree's cleanup happens, always make sure everything is merged into main branch and no data is lost. If any data is supposed to be lost, mark it as red, block it on me, and I'll make a call. Otherwise, automatically do the cleanup when the session ends. Create a work SR for work trees, lock files, cleanup." · Arpit, 2026-12-19 (voice, decisions 12–15): once the PR is merged, always the main branch is supposed to be pulled, so that everything is up to date, and cleanup needs to be done — for that pull request, the branch, work trees or anything like that."
 ---
 
@@ -146,7 +146,7 @@ trees or anything like that"*)
     `main`** (a merged PR's is). A branch that a later, still-open PR builds on
     is left alone.
 14. **And its worktree, by decisions 1–3**, now rather than at session end;
-    lockmaster's claim for the change is released with it.
+    the landing engine's claim for the change is released with it (W-312).
 15. **The merging session owns this, in the same turn as the merge.** What it
     cannot reach — a cloud session with no link to the Mac, a Cowork bridge that
     cannot unlink (decision 11) — it says in its reply and files as a `🟢` item

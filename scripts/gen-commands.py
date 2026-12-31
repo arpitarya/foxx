@@ -11,7 +11,7 @@ opening and the one-line *how it works* pointer, which live in this file.
 
 [`tests/test_commands_doc.py`](../tests/test_commands_doc.py) holds
 `docs/commands.md` byte-equal to this generator, and every landing rebuilds it
-(`lockmaster.toml [generated]`), so the page on `main` always matches the CLI
+(`landing.toml [generated]`), so the page on `main` always matches the CLI
 on `main`.
 
 Usage::

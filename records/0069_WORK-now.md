@@ -7,10 +7,10 @@ description: "One row per live session, Claude Code or Cowork; what a live sessi
 status: accepted
 date: 2026-10-24
 feature: "work/NOW.md — the live view"
-owns: [.claude/hooks/now-ledger.py@df88b3ffe4c2]
+owns: [.claude/hooks/now-ledger.py@b74aa760ad14]
 laws: [L0]
 timestamp: 2026-10-24T13:00:00Z
-content_sha: c46d03f7c77339591fbe9b9c4924dd67d55a7bca1076fab67676b8b52d1fdb3f
+content_sha: f6a6e02ead02e8970108e7298047e03b1127342604f9737e141ba191f283cecc
 ratifies: "Arpit, 2026-10-24 (Cowork): now.md should track everything that is being worked in the chat right now, either through Claude Cowork or through Claude Code. But once it ends, now.md should have nothing … when the session is about to end, if there is any cleanup that is supposed to happen and that hasn't been done … create work items, but make sure now.md is empty."
 ---
 

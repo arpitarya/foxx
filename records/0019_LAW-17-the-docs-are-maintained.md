@@ -7,10 +7,10 @@ description: "Every command foxx has — what it does, its arguments, every flag
 status: accepted
 date: 2026-12-16
 feature: "the command documentation is always maintained — as a law"
-owns: [scripts/gen-commands.py@bf676abf4b7f, tests/test_commands_doc.py@a0510e2b9c06]
+owns: [scripts/gen-commands.py@2b4558560c26, tests/test_commands_doc.py@a0510e2b9c06]
 laws: [L0, L17]
 timestamp: 2026-12-16T00:00:00Z
-content_sha: 6f1fb2cca8a83398923ca9f9c9e23126aad2128849ea30a45407943d593ff1ab
+content_sha: 1e16049f77496fb648a6e8c538a6f804b2b407bd7a76021058cdebf6e0248a48
 ratifies: "Arpit, 2026-12-16 (voice): Here is what I want. I want a doc detailed documentation on how Fox works and what all commands are there. and how they can be used. And it should always be maintained. → Create a law that the document should be maintained."
 ---
 
@@ -92,7 +92,7 @@ every command and flag. The handbook's registry trigger said *"a verb … change
 6. **Three gates, each mechanical.**
    [`tests/test_commands_doc.py`](../tests/test_commands_doc.py) checks decisions
    1–4 on every run of the unit suite (CI runs it on every change);
-   `lockmaster.toml [generated]` rebuilds `docs/commands.md` at every landing, so
+   `landing.toml [generated]` rebuilds `docs/commands.md` at every landing, so
    `main`'s page matches `main`'s CLI; and the doc registry names the three
    documents with this law as their trigger.
 7. **What the tests cannot check stays a duty.** Whether the handbook's prose
